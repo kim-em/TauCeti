@@ -6,34 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancelling equal sub-products over set differences
 
-In a commutative monoid with right cancellation, an equation between two products over finsets,
-each possibly with an extra factor in front, may be tested after removing from both index sets
-subfinsets whose products agree: by `Finset.prod_sdiff`, each product splits as the product over
-the set difference times the product over the removed subfinset, and the two removed products
-cancel on the right.
+In a commutative monoid with right cancellation, an equation between two products over finsets, each
+possibly with an extra factor in front, may be tested after removing from both index sets subfinsets
+whose products agree: by {name}`Finset.prod_sdiff`, each product splits as the product over the set
+difference times the product over the removed subfinset, and the two removed products cancel on the
+right.
 
 ## Main results
 
-* `Finset.mul_prod_eq_mul_prod_iff_sdiff`, `Finset.add_sum_eq_add_sum_iff_sdiff`: removing two
-  subfinsets with equal products (sums) from both sides of `a * ∏ = b * ∏` (`a + ∑ = b + ∑`).
-* `Finset.prod_eq_prod_iff_sdiff`, `Finset.sum_eq_sum_iff_sdiff`: the case without the extra
-  factor (summand).
-* `Finset.prod_sdiff_mul_prod_sdiff`, `Finset.sum_sdiff_add_sum_sdiff`: for `u ⊆ t ⊆ s`, the
-  products (sums) over `s \ t` and `t \ u` combine to the product (sum) over `s \ u`.
+* {forward}`Finset.mul_prod_eq_mul_prod_iff_sdiff`, {forward}`Finset.add_sum_eq_add_sum_iff_sdiff`:
+  removing two subfinsets with equal products (sums) from both sides of
+  $`a \cdot \prod = b \cdot \prod` ($`a + \sum = b + \sum`).
+* {forward}`Finset.prod_eq_prod_iff_sdiff`, {forward}`Finset.sum_eq_sum_iff_sdiff`: the case without
+  the extra factor (summand).
+* {forward}`Finset.prod_sdiff_mul_prod_sdiff`, {forward}`Finset.sum_sdiff_add_sum_sdiff`: for
+  $`u \subseteq t \subseteq s`, the products (sums) over $`s \setminus t` and $`t \setminus u`
+  combine to the product (sum) over $`s \setminus u`.
 -/
 
 public section
 
 namespace Finset
 
-/-- For `u ⊆ t ⊆ s`, the products over the chained set differences `s \ t` and `t \ u` multiply
-to the product over `s \ u`, since `s \ u` is their disjoint union. -/
-@[to_additive /-- For `u ⊆ t ⊆ s`, the sums over the chained set differences `s \ t` and `t \ u`
-add up to the sum over `s \ u`, since `s \ u` is their disjoint union. -/]
+/-- For $`u \subseteq t \subseteq s`, the products over the chained set differences {lean}`s \ t`
+and {lean}`t \ u` multiply to the product over {lean}`s \ u`, since {lean}`s \ u` is their disjoint
+union. -/
+@[to_additive /-- For $`u \subseteq t \subseteq s`, the sums over the chained set differences
+{lean}`s \ t` and {lean}`t \ u` add up to the sum over {lean}`s \ u`, since {lean}`s \ u` is their
+disjoint union. -/]
 theorem prod_sdiff_mul_prod_sdiff {α M : Type*} [DecidableEq α] [CommMonoid M] {s t u : Finset α}
     {f : α → M} (hts : t ⊆ s) (hut : u ⊆ t) :
     (∏ x ∈ s \ t, f x) * ∏ x ∈ t \ u, f x = ∏ x ∈ s \ u, f x := by

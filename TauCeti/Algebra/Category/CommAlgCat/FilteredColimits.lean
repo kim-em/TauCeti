@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.AlgCat.FilteredColimits
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import TauCeti.Algebra.Category.CommAlgCat.Basic
 
+set_option doc.verso true
+
 /-!
 # Filtered colimits in commutative algebras
 
@@ -16,7 +18,7 @@ The forgetful functor from commutative algebras over a base ring to commutative 
 filtered colimits: a colimit of the underlying diagram of rings carries the algebra structure
 induced by any one of its legs, and is then a colimit of commutative algebras. This follows the
 construction of filtered colimits of algebras in Mathlib
-(`Mathlib/Algebra/Category/AlgCat/FilteredColimits.lean`). Hence commutative algebras in any
+({module}`Mathlib.Algebra.Category.AlgCat.FilteredColimits`). Hence commutative algebras in any
 universe have the filtered colimits that commutative rings have, and the forgetful functor to
 commutative rings preserves small filtered colimits. Consequently the forgetful functor from
 commutative algebras to types preserves small filtered colimits, and, since the forgetful functor
@@ -38,16 +40,16 @@ section
 
 variable {F : J ⥤ CommAlgCat.{v} Base} {c : Cocone (F ⋙ forget₂ _ CommRingCat.{v})}
 
-/-- (Implementation): The algebra structure on the cocone point of the underlying diagram of
-rings induced by the `j`-th leg. When `J` is filtered, every choice of `j` gives the same
-structure. -/
+/-- (Implementation): The algebra structure on the cocone point of the underlying diagram of rings
+induced by the {lean}`j`-th leg. When {lean}`J` is filtered, every choice of {lean}`j` gives the
+same structure. -/
 private abbrev algebraOfIsFiltered (j : J) : Algebra Base c.pt :=
   ((c.ι.app j).hom.comp (algebraMap Base (F.obj j))).toAlgebra
 
 variable [IsFilteredOrEmpty J]
 
-/-- The cocone of the underlying diagram of rings lifted to `CommAlgCat Base`, with the algebra
-structure on the cocone point induced by the `j`-th leg. -/
+/-- The cocone of the underlying diagram of rings lifted to {lean}`CommAlgCat Base`, with the
+algebra structure on the cocone point induced by the {lean}`j`-th leg. -/
 private def coconeOfIsFiltered (j : J) : Cocone F where
   pt :=
     letI : Algebra Base c.pt := algebraOfIsFiltered j

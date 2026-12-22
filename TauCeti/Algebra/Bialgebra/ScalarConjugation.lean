@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Bialgebra.BaseChange
 import TauCeti.Algebra.Coalgebra.GroupLike.ScalarAut
 
+set_option doc.verso true
+
 /-!
 # Scalar conjugation of bialgebra morphisms
 

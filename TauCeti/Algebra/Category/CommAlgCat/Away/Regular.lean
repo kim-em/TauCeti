@@ -10,19 +10,22 @@ public import TauCeti.Algebra.Category.CommAlgCat.Away.Basic
 import TauCeti.Algebra.Algebra.Hom
 import TauCeti.RingTheory.Localization.Away.Basic
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing principal localizations along a weakly regular pair
 
-For a weakly regular sequence `[f, g]` on a commutative `R`-algebra `A`, morphisms of commutative
-`R`-algebras into `A[1/f]` and `A[1/g]` that agree in `A[1/(f g)]` glue to a unique morphism into
-`A`. This is the morphism form of the ring-level gluing theorem
-`RingTheory.Sequence.IsWeaklyRegular.existsUnique_algebraMap_eq`.
+For a weakly regular sequence $`[f, g]` on a commutative $`R`-algebra $`A`, morphisms of commutative
+$`R`-algebras into $`A[1/f]` and $`A[1/g]` that agree in $`A[1/(fg)]` glue to a unique morphism into
+$`A`. This is the morphism form of the ring-level gluing theorem
+{name}`RingTheory.Sequence.IsWeaklyRegular.existsUnique_algebraMap_eq`.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.existsUnique_comp_principalLocalizationMap_eq_of_isWeaklyRegular`: the
-  gluing.
+* {forward}`TauCeti.CommAlgCat.existsUnique_comp_principalLocalizationMap_eq_of_isWeaklyRegular`:
+  the gluing.
 -/
 
 public section
@@ -37,8 +40,9 @@ open _root_.CommAlgCat
 
 variable {R : Type u} [CommRing R] {A : CommAlgCat.{u} R}
 
-/-- For a weakly regular sequence `[f, g]` on `A`, morphisms `α : C ⟶ A[1/f]` and
-`β : C ⟶ A[1/g]` that agree in `A[1/(f g)]` glue to a unique morphism `γ : C ⟶ A`. -/
+/-- For a weakly regular sequence $`[f, g]` on {lean}`A`, morphisms
+$`\alpha : C \longrightarrow A[1/f]` and $`\beta : C \longrightarrow A[1/g]` that agree in
+$`A[1/(fg)]` glue to a unique morphism $`\gamma : C \longrightarrow A`. -/
 theorem existsUnique_comp_principalLocalizationMap_eq_of_isWeaklyRegular {f g : A}
     (hfg : RingTheory.Sequence.IsWeaklyRegular A [f, g]) {C : CommAlgCat.{u} R}
     (α : C ⟶ of R (Localization.Away f)) (β : C ⟶ of R (Localization.Away g))

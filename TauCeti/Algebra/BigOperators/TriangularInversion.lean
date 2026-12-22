@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of lower-triangular transforms of sequences
 
-Let `v` be a lower-triangular array indexed by `ℕ × ℕ` and `u` an array with `u v = 1` on and
-below the diagonal, as infinite matrices. If a sequence `b` is the transform
-`bₙ = ∑_{k ≤ n} v(n, k) aₖ` of a sequence `a`, then `a` is recovered as
-`aₙ = ∑_{k ≤ n} u(n, k) bₖ`. Stirling inversion, `TauCeti.forall_eq_sum_stirlingSecond_iff`, is an
-instance.
+Let $`v` be a lower-triangular array indexed by $`\mathbb{N} \times \mathbb{N}` and $`u` an array
+with $`u v = 1` on and below the diagonal, as infinite matrices. If a sequence $`b` is the transform
+$`b_n = \sum_{k \le n} v(n, k) a_k` of a sequence $`a`, then $`a` is recovered as
+$`a_n = \sum_{k \le n} u(n, k) b_k`. Stirling inversion,
+{name (scope := "TauCeti.Combinatorics.Enumerative.Stirling.Basic")}`TauCeti.forall_eq_sum_stirlingSecond_iff`,
+is an instance.
 
 ## Main results
 
-* `Finset.eq_sum_of_eq_sum_of_lowerTriangular`: the inversion formula.
+* {forward}`Finset.eq_sum_of_eq_sum_of_lowerTriangular`: the inversion formula.
 -/
 
 public section
 
 namespace Finset
 
-/-- **Inversion for a pair of lower-triangular arrays**: if `∑_{k ≤ n} u(n, k) v(k, m) = δₙₘ` for
-`m ≤ n` and `v(k, j) = 0` for `k < j`, then `bₙ = ∑_{k ≤ n} v(n, k) aₖ` for all `n` gives
-`aₙ = ∑_{k ≤ n} u(n, k) bₖ` for all `n`. -/
+/-- *Inversion for a pair of lower-triangular arrays*: if
+$`\sum_{k \le n} u(n, k) v(k, m) = \delta_{nm}` for $`m \le n` and $`v(k, j) = 0` for $`k < j`, then
+$`b_n = \sum_{k \le n} v(n, k) a_k` for all {lean}`n` gives $`a_n = \sum_{k \le n} u(n, k) b_k` for
+all {lean}`n`. -/
 theorem eq_sum_of_eq_sum_of_lowerTriangular {R : Type*} [Semiring R] {u v : ℕ → ℕ → R}
     (hv : ∀ k j, k < j → v k j = 0)
     (huv : ∀ n m, m ≤ n → ∑ k ∈ range (n + 1), u n k * v k m = if n = m then 1 else 0)

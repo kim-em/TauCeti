@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Algebra.Category.CommAlgCat.PolynomialResolution.Augmented
 public import TauCeti.AlgebraicTopology.SimplicialObject.ExtraDegeneracy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard polynomial resolution is a resolution
 
-For a commutative `R`-algebra `B`, the standard simplicial polynomial resolution `P• → B` has its
-evaluation augmentation. After forgetting to `R`-modules, the augmentation of its alternating face
-map complex `C(P•) ⟶ B[0]` is a quasi-isomorphism
-(`CommAlgCat.quasiIso_polynomialAugmentedResolution_ε`). No flatness or finiteness of `B` is
-needed. The proof applies `SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget` to the
-extra degeneracy `CommAlgCat.polynomialResolutionExtraDegeneracy`, which sends an element to the
-polynomial variable it indexes and is only a map of sets.
+For a commutative $`R`-algebra $`B`, the standard simplicial polynomial resolution $`P\cdot \to B`
+has its evaluation augmentation. After forgetting to $`R`-modules, the augmentation of its
+alternating face map complex $`C(P\cdot) \longrightarrow B[0]` is a quasi-isomorphism
+({forward}`CommAlgCat.quasiIso_polynomialAugmentedResolution_ε`). No flatness or finiteness of $`B`
+is needed. The proof applies
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget)}`SimplicialObject.Augmented.ExtraDegeneracy.quasiIso_ε_of_forget`
+to the extra degeneracy {name}`CommAlgCat.polynomialResolutionExtraDegeneracy`, which sends an
+element to the polynomial variable it indexes and is only a map of sets.
 
 ## References
 
@@ -32,10 +36,10 @@ namespace CommAlgCat
 
 universe u v
 
-/-- **The standard polynomial resolution is a resolution.** For a commutative `R`-algebra `B`, the
-evaluation augmentation of the standard simplicial polynomial resolution induces a
-quasi-isomorphism from the alternating face map complex of its underlying `R`-modules to `B`
-placed in degree zero. -/
+/-- *The standard polynomial resolution is a resolution.* For a commutative {lean}`R`-algebra
+{lean}`B`, the evaluation augmentation of the standard simplicial polynomial resolution induces a
+quasi-isomorphism from the alternating face map complex of its underlying {lean}`R`-modules to
+{lean}`B` placed in degree zero. -/
 theorem quasiIso_polynomialAugmentedResolution_ε {R : Type u} [CommRing R]
     (B : CommAlgCat.{max u v} R) :
     QuasiIso (AlternatingFaceMapComplex.ε.app

@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.BrauerGroup.BaseChange
 public import TauCeti.Algebra.BrauerGroup.ULift
 public import TauCeti.Algebra.CrossedProduct.TwoTorsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Base change of the `2`-torsion Brauer subgroup
+# Base change of the $`2`-torsion Brauer subgroup
 
 Scalar extension preserves the subgroup of Brauer classes whose square is trivial. This file
-restricts the Brauer-group base-change homomorphism to that subgroup and records its
-functoriality. It also restricts the identification `TauCeti.BrauerGroup.uliftEquiv` of the Brauer
-group of `K` with that of its universe lift `ULift K` to the `2`-torsion subgroups.
+restricts the Brauer-group base-change homomorphism to that subgroup and records its functoriality.
+It also restricts the identification {name}`TauCeti.BrauerGroup.uliftEquiv` of the Brauer group of
+$`K` with that of its universe lift {forward_lean}`ULift K` to the $`2`-torsion subgroups.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TauCeti.BrauerGroup
 
 variable (K : Type u) [Field K] (L : Type u) [Field L] [Algebra K L]
 
-/-- The restriction of Brauer base change to the `2`-torsion subgroups. -/
+/-- The restriction of Brauer base change to the $`2`-torsion subgroups. -/
 def twoTorsionBaseChange : twoTorsion K →* twoTorsion L where
   toFun x := ⟨baseChange K L x, mem_twoTorsion.2 (by
     rw [← map_pow, mem_twoTorsion.mp x.property, map_one])⟩
@@ -40,7 +43,7 @@ change. -/
 theorem coe_twoTorsionBaseChange (x : twoTorsion K) :
     ((twoTorsionBaseChange K L x : twoTorsion L) : BrauerGroup L) = baseChange K L x := (rfl)
 
-/-- Base change along the identity restricts to the identity on `2`-torsion. -/
+/-- Base change along the identity restricts to the identity on $`2`-torsion. -/
 @[simp]
 theorem twoTorsionBaseChange_self : twoTorsionBaseChange K K = MonoidHom.id (twoTorsion K) := by
   ext x
@@ -60,9 +63,9 @@ theorem twoTorsionBaseChange_comp :
 
 section ULift
 
-/-- **The `2`-torsion of the Brauer group of a universe lift.** The restriction of
-`TauCeti.BrauerGroup.uliftEquiv`, scalar extension from `K` to `ULift K`, to the `2`-torsion
-subgroups. -/
+/-- *The $`2`-torsion of the Brauer group of a universe lift.* The restriction of
+{name}`TauCeti.BrauerGroup.uliftEquiv`, scalar extension from {lean}`K` to {lean}`ULift K`, to the
+$`2`-torsion subgroups. -/
 noncomputable def twoTorsionUliftEquiv : twoTorsion K ≃* twoTorsion (ULift.{w} K) where
   toFun x := ⟨uliftEquiv.{u, w} K x, mem_twoTorsion.2 (by
     rw [← map_pow, mem_twoTorsion.mp x.property, map_one])⟩
@@ -73,7 +76,7 @@ noncomputable def twoTorsionUliftEquiv : twoTorsion K ≃* twoTorsion (ULift.{w}
   map_mul' x y := Subtype.ext
     (map_mul (uliftEquiv.{u, w} K) (x : BrauerGroup K) (y : BrauerGroup K))
 
-/-- Coercing the restricted identification to the Brauer group gives `uliftEquiv`. -/
+/-- Coercing the restricted identification to the Brauer group gives {name}`uliftEquiv`. -/
 @[simp]
 theorem coe_twoTorsionUliftEquiv (x : twoTorsion K) :
     ((twoTorsionUliftEquiv.{u, w} K x : twoTorsion (ULift.{w} K)) : BrauerGroup (ULift.{w} K)) =
@@ -81,7 +84,7 @@ theorem coe_twoTorsionUliftEquiv (x : twoTorsion K) :
   (rfl)
 
 /-- Coercing the inverse of the restricted identification to the Brauer group gives the inverse of
-`uliftEquiv`. -/
+{name}`uliftEquiv`. -/
 @[simp]
 theorem coe_twoTorsionUliftEquiv_symm (y : twoTorsion (ULift.{w} K)) :
     (((twoTorsionUliftEquiv.{u, w} K).symm y : twoTorsion K) : BrauerGroup K) =

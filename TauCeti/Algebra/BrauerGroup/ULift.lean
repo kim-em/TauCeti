@@ -12,34 +12,38 @@ import TauCeti.Algebra.BrauerGroup.Splitting
 import Mathlib.Algebra.Algebra.Shrink
 import Mathlib.RingTheory.Finiteness.Small
 import Mathlib.RingTheory.SimpleRing.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer group of a universe lift
 
-For a field `K : Type u`, the lift `ULift.{w} K` is a field in the larger universe `max u w`, and
-its Brauer group is formed from central simple algebras in that larger universe. This file
-identifies it with the Brauer group of `K`:
+For a field $`K : \operatorname{Type}(u)`, the lift {forward_lean}`ULift.{w} K` is a field in the
+larger universe $`\max(u, w)`, and its Brauer group is formed from central simple algebras in that
+larger universe. This file identifies it with the Brauer group of $`K`:
 
-`TauCeti.BrauerGroup.uliftEquiv K : BrauerGroup K ≃* BrauerGroup (ULift.{w} K)`.
+{forward}`TauCeti.BrauerGroup.uliftEquiv` $`K`, a multiplicative isomorphism from
+{name}`BrauerGroup` of $`K` to {name}`BrauerGroup` of {forward_lean}`ULift.{w} K`.
 
-The map is scalar extension `A ↦ ULift K ⊗[K] A` along the field isomorphism `K → ULift K`
-(`TauCeti.BrauerGroup.uliftEquiv_mk`). The same-universe homomorphism
-`TauCeti.BrauerGroup.baseChange` cannot be used, because it binds both fields to one universe so
-that the base field can serve as the identity class; here the tensor product lands in the universe
-of `ULift K`, which is where its Brauer group lives.
+The map is scalar extension $`A \mapsto \operatorname{ULift}(K) \otimes_K A` along the field
+isomorphism {forward_lean}`K → ULift K` ({forward}`TauCeti.BrauerGroup.uliftEquiv_mk`). The
+same-universe homomorphism {name}`TauCeti.BrauerGroup.baseChange` cannot be used, because it binds
+both fields to one universe so that the base field can serve as the identity class; here the tensor
+product lands in the universe of {forward_lean}`ULift K`, which is where its Brauer group lives.
 
-Injectivity is the splitting criterion: an algebra split by `ULift K` is a matrix algebra over
-`ULift K`, hence over `K`. Surjectivity needs a model of a central simple `ULift K`-algebra `B` in
-the smaller universe: `B` regarded as a `K`-algebra is finite-dimensional over `K`, hence small,
-and its shrinking `Shrink.{u} B` is a central simple `K`-algebra whose scalar extension is `B`
-again.
+Injectivity is the splitting criterion: an algebra split by {forward_lean}`ULift K` is a matrix
+algebra over {forward_lean}`ULift K`, hence over $`K`. Surjectivity needs a model of a central
+simple {forward_lean}`ULift K`-algebra $`B` in the smaller universe: $`B` regarded as a $`K`-algebra
+is finite-dimensional over $`K`, hence small, and its shrinking {forward_lean}`Shrink.{u} B` is a
+central simple $`K`-algebra whose scalar extension is $`B` again.
 
 The universe lift is an actual field in a larger universe, not a field postulated to be
-equivalent to one in a smaller universe, so no smallness hypothesis on `K` is involved.
+equivalent to one in a smaller universe, so no smallness hypothesis on $`K` is involved.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology*, §2.4.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_, §2.4.
 -/
 
 public section
@@ -56,8 +60,8 @@ namespace BrauerGroup
 
 variable (K : Type u) [Field K]
 
-/-- Scalar extension of Brauer classes along `K → ULift K`, landing in the Brauer group formed in
-the universe of `ULift K`. It is bundled as `TauCeti.BrauerGroup.uliftEquiv`. -/
+/-- Scalar extension of Brauer classes along {lean}`K → ULift K`, landing in the Brauer group formed
+in the universe of {lean}`ULift K`. It is bundled as {forward}`TauCeti.BrauerGroup.uliftEquiv`. -/
 private def ulift : BrauerGroup.{u, u} K →* BrauerGroup.{max u w, max u w} (ULift.{w} K) where
   toFun x := Quotient.liftOn x (fun A ↦ mk (CSA.baseChange (ULift.{w} K) A))
     fun _ _ h ↦ Quotient.sound (isBrauerEquivalent_baseChange_congr _ h)
@@ -69,7 +73,7 @@ private theorem ulift_mk (A : CSA.{u, u} K) :
     ulift.{u, w} K (mk A) = mk (CSA.baseChange (ULift.{w} K) A) :=
   (rfl)
 
-/-- A central simple `K`-algebra split by `ULift K` is split by `K`. -/
+/-- A central simple {lean}`K`-algebra split by {lean}`ULift K` is split by {lean}`K`. -/
 private theorem ulift_injective : Function.Injective (ulift.{u, w} K) := by
   refine (injective_iff_map_eq_one _).2 fun x hx ↦ ?_
   induction x using BrauerGroup.inductionOn with
@@ -83,8 +87,8 @@ private theorem ulift_injective : Function.Injective (ulift.{u, w} K) := by
     ((Algebra.TensorProduct.congr (ULift.algEquiv (R := K) (A := K)).symm AlgEquiv.refl).trans
       ((e.restrictScalars K).trans (ULift.algEquiv (R := K) (A := K)).mapMatrix))
 
-/-- Every central simple `ULift K`-algebra `B` is the scalar extension of `Shrink.{u} B`, where
-`B` is regarded as a `K`-algebra. -/
+/-- Every central simple {lean}`ULift K`-algebra $`B` is the scalar extension of
+{forward_lean}`Shrink.{u} B`, where $`B` is regarded as a {lean}`K`-algebra. -/
 private theorem ulift_surjective : Function.Surjective (ulift.{u, w} K) := by
   intro x
   induction x using BrauerGroup.inductionOn with
@@ -108,14 +112,14 @@ private theorem ulift_surjective : Function.Surjective (ulift.{u, w} K) := by
       (Shrink.algEquiv K B)).trans (Algebra.TensorProduct.lid K B)).toRingEquiv) fun c ↦ ?_)
   simp [Algebra.smul_def, IsScalarTower.algebraMap_apply K (ULift.{w} K) B, ULift.ext_iff]
 
-/-- **The Brauer group of a universe lift**: scalar extension along the field isomorphism
-`K → ULift K` identifies the Brauer group of `K : Type u` with the Brauer group of
-`ULift.{w} K`, formed from central simple algebras in the universe `max u w`. -/
+/-- *The Brauer group of a universe lift*: scalar extension along the field isomorphism
+{lean}`K → ULift K` identifies the Brauer group of {lean}`K : Type u` with the Brauer group of
+{lean}`ULift.{w} K`, formed from central simple algebras in the universe $`\max(u, w)`. -/
 def uliftEquiv : BrauerGroup.{u, u} K ≃* BrauerGroup.{max u w, max u w} (ULift.{w} K) :=
   MulEquiv.ofBijective (ulift.{u, w} K) ⟨ulift_injective K, ulift_surjective K⟩
 
-/-- `TauCeti.BrauerGroup.uliftEquiv` sends the class of `A` to the class of its scalar extension
-`ULift K ⊗[K] A`. -/
+/-- {name}`TauCeti.BrauerGroup.uliftEquiv` sends the class of {lean}`A` to the class of its scalar
+extension {lean}`ULift K ⊗[K] A`. -/
 @[simp]
 theorem uliftEquiv_mk (A : CSA.{u, u} K) :
     uliftEquiv.{u, w} K (mk A) = mk (CSA.baseChange (ULift.{w} K) A) :=

@@ -12,116 +12,136 @@ public import Mathlib.Order.Filter.Cofinite
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regrouping finitely supported products
 
-`Fintype.prod_sum_type` splits a product over `α ⊕ β` into the two partial products, but it needs
-both index types to be finite.  This file records the `finprod` analogue, which only needs the two
-restricted families to have finite multiplicative support. A family has finite multiplicative
-support exactly when it is `1` cofinitely, and the product of `Pi.mulSingle j a` is `a`.
-Regrouping by the fibers of an arbitrary map is also available, without finiteness assumptions
-on the fibers, as is cancelling a finitely supported factor whose product is `1`.
-A finitely supported telescoping product
-`∏ᶠ i : ℕ, f i / f (i + 1)` equals `f 0`, and a family indexed by `S × ℕ` telescopes along each
-ray `{i} × ℕ` to its starting values. Shifting the index of an alternating product over
-`ℤ` by one inverts it, so multiplying each factor `f j` by `δ (j + 1) * δ j` does not change the
-product; this is how changes of boundary bases cancel in Reidemeister torsion.
-On pairwise disjoint sets, a product of indicators glues different functions on the pieces.
-A sum weighted by a finitely supported family of scalars, such as the translates of a cutoff
-function, is a finite sum over the support of the weights, and it cancels against its shift by
-`r` when the weights change sign under that shift.
-A product over a finset is compared with the `finprod` of a finitely supported family whose
-factors off the finset are all at least `1`, or all at most `1`. A `finsum` whose terms are fixed by
-multiplication by an element is fixed by it. Over a ring with no zero divisors, a product of two
-`finsum`s is the `finsum` over pairs of the products of their terms. A product over an open
-interval `(p, r)` with finitely many nontrivial factors splits at any `q ∈ (p, r)`. Finally, left
-multiplication by a left-regular element commutes with `finsum` even when the support is infinite.
+{name}`Fintype.prod_sum_type` splits a product over $`\alpha \oplus \beta` into the two partial
+products, but it needs both index types to be finite. This file records the {name}`finprod`
+analogue, which only needs the two restricted families to have finite multiplicative support. A
+family has finite multiplicative support exactly when it is $`1` cofinitely, and the product of
+{name}`Pi.mulSingle` at $`j` with value $`a` is $`a`. Regrouping by the fibers of an arbitrary map
+is also available, without finiteness assumptions on the fibers, as is cancelling a finitely
+supported factor whose product is $`1`. A finitely supported telescoping product
+$`\prod_{i \in \mathbb{N}} f(i) / f(i + 1)` equals $`f(0)`, and a family indexed by
+$`S \times \mathbb{N}` telescopes along each ray $`\{i\} \times \mathbb{N}` to its starting values.
+Shifting the index of an alternating product over $`\mathbb{Z}` by one inverts it, so multiplying
+each factor $`f(j)` by $`\delta(j + 1) \cdot \delta(j)` does not change the product; this is how
+changes of boundary bases cancel in Reidemeister torsion. On pairwise disjoint sets, a product of
+indicators glues different functions on the pieces. A sum weighted by a finitely supported family of
+scalars, such as the translates of a cutoff function, is a finite sum over the support of the
+weights, and it cancels against its shift by $`r` when the weights change sign under that shift. A
+product over a finset is compared with the {name}`finprod` of a finitely supported family whose
+factors off the finset are all at least $`1`, or all at most $`1`. A {name}`finsum` whose terms are
+fixed by multiplication by an element is fixed by it. Over a ring with no zero divisors, a product
+of two {name}`finsum`s is the {name}`finsum` over pairs of the products of their terms. A product
+over an open interval $`(p, r)` with finitely many nontrivial factors splits at any $`q \in (p, r)`.
+Finally, left multiplication by a left-regular element commutes with {name}`finsum` even when the
+support is infinite.
 
 ## Main results
 
-* `TauCeti.hasFiniteMulSupport_iff_eventually_eq_one`: a family has finite multiplicative support
-  if and only if it is `1` cofinitely.
-* `TauCeti.finprod_mulSingle` and `TauCeti.finsum_single`: `∏ᶠ i, Pi.mulSingle j a i = a`, and
-  likewise for sums.
-* `TauCeti.hasFiniteMulSupport_sum_type`: a family on `α ⊕ β` has finite multiplicative support as
-  soon as its two restrictions do.
-* `TauCeti.finprod_sum_type`: `∏ᶠ v : α ⊕ β, f v = (∏ᶠ a, f (.inl a)) * ∏ᶠ b, f (.inr b)`.
-* `TauCeti.finprod_eq_prod_mul_finprod_compl`: a finitely supported product splits at a finset as
-  the product over the finset times the product over its complement.
-* `TauCeti.exists_ne_one_of_finprod_ne_one`, `TauCeti.exists_ne_zero_of_finsum_ne_zero`: a
-  product that is not `1` has a factor that is not `1`, and likewise for sums.
-* `TauCeti.finprod_comp_eq_of_injective` and `TauCeti.finsum_comp_eq_of_injective`: reindex
-  along an injection when the family is trivial outside its range.
-* `TauCeti.finprod_fiberwise`: regroup a finitely supported product by the fibers of a map.
-* `TauCeti.finprod_sigma`: a finitely supported product over `Σ i, κ i` is the iterated product
-  over `i` and the fiber `κ i`.
-* `TauCeti.finprod_mem_fiberwise`: regroup a product over a preimage `g ⁻¹' t` by the fibers of
-  `g` over `t`.
-* `TauCeti.finprod_mul_eq_right_of_finprod_eq_one`: multiplying by a finitely supported family
-  with product `1` preserves a product, without any finiteness assumption on the other factor.
-* `TauCeti.finprod_mem_Ioo_eq_mul` and `TauCeti.finsum_mem_Ioo_eq_add`: a product over an open
-  interval splits at an interior point, when only finitely many factors differ from `1`.
-* `TauCeti.finprod_comm`: the two iterated products of a family of two variables agree when the
-  family has finite multiplicative support jointly in both variables.
-* `TauCeti.finprod_mem_eq_prod_filter_of_mulSupport_subset`: a product over `s` of a family
-  supported in a finset `t` is the product over the elements of `t` that lie in `s`.
-* `TauCeti.finprod_mem_eq_prod_of_mulSupport_inter_finite` and
-  `TauCeti.finsum_mem_eq_sum_of_support_inter_finite`: a product over `s` of a family that is
-  trivial wherever `D` is trivial is the finite product over the points of `s` where `D` is not.
-* `TauCeti.hasFiniteMulSupport_of_forall_eq_one` and
-  `TauCeti.hasFiniteSupport_of_forall_eq_zero`: a sequence on `ℕ` whose values from `K` onwards
-  are `1` (or `0`) has finite multiplicative (or additive) support.
-* `TauCeti.finprod_eq_prod_range_of_forall_eq_one` and
-  `TauCeti.finsum_eq_sum_range_of_forall_eq_zero`: a product over `ℕ` whose factors from `K`
-  onwards are `1` equals the finite product over `Finset.range K`, and likewise for sums.
-* `TauCeti.finprod_div_add_one` and `TauCeti.finsum_sub_add_one`: a finitely supported
-  telescoping product `∏ᶠ i : ℕ, f i / f (i + 1)` is `f 0`, and likewise for sums.
-  `TauCeti.finprod_div_add_one_prod` and `TauCeti.finsum_sub_add_one_prod` telescope a family
-  indexed by `S × ℕ` along each ray `{i} × ℕ`.
-* `TauCeti.finprod_zpow_negOnePow_add_one`: `∏ᶠ j, f (j + 1) ^ (-1) ^ j` is the inverse of
-  `∏ᶠ j, f j ^ (-1) ^ j`.
-* `TauCeti.finprod_mul_mul_add_one_zpow_negOnePow`: multiplying each factor `f j` of
-  `∏ᶠ j, f j ^ (-1) ^ j` by `δ (j + 1) * δ j`, for a finitely supported family `δ` of nonzero
-  elements, does not change the product.
-* `TauCeti.finprod_mulIndicator_of_mem` and `TauCeti.finsum_indicator_of_mem`: for pairwise
-  disjoint sets `s k`, the product of the indicators of `f k` on `s k` glues the functions `f k`.
-* `TauCeti.finsum_smul_eq_sum`: a sum weighted by a finitely supported family of scalars is a
-  finite sum over the support of the weights.
-* `TauCeti.finsum_smul_inv_smul`: translating the point of a sum weighted by the translates of a
-  function translates the summation variable.
-* `TauCeti.finsum_const`: the sum of a constant over any type is its `Nat.card` times the
-  constant.
-* `TauCeti.finsum_ite_mul_succ_eq`: the sum of `e (k + 1)` over the `k : ℕ` with
-  `p * (k + 1) = n`, for positive `n`, is `e (n / p)` if `p ∣ n` and `0` otherwise.
-* `TauCeti.inv_natCard_smul_finsum_const`: over a finite nonempty type, the sum of a constant
-  weighted by the inverse cardinality is the constant.
-* `TauCeti.finsum_smul_add_finsum_comp_add_right_smul_eq_zero`: a finitely supported weighted
-  sum cancels against its shift by `r` when the weights change sign under that shift.
-* `Finset.prod_le_finprod_of_one_le₀` and `Finset.finprod_le_prod_of_le_one₀`: a product over a
-  finset is at most, respectively at least, the `finprod` when the factors off the finset are at
-  least, respectively at most, `1`.
-* `TauCeti.mul_finsum_of_forall` and `TauCeti.finsum_mul_of_forall`: a `finsum` whose terms are
-  fixed by left, respectively right, multiplication by `c` is fixed by it, whatever the support.
-* `TauCeti.finsum_mul_finsum`: `(∑ᶠ i, f i) * ∑ᶠ j, g j = ∑ᶠ p : ι × κ, f p.1 * g p.2` over a
-  ring with no zero divisors, whatever the supports.
-* `IsLeftRegular.mul_finsum`: left multiplication by a left-regular element commutes with
-  `finsum`, whatever the support.
-* `IsUnit.smul_finsum`: a unit acting through a distributive monoid action commutes with
-  `finsum`, whatever the support.
-* `Multiset.finsum_count_nsmul_eq_sum_map`: summing against the multiplicities of a multiset is
-  summing over the multiset.
-* `Multiset.finsum_count_eq_card`: the multiplicities of a multiset add up to its cardinality.
-* `Set.Finite.finprod_mem_comp_eq_multiset_prod_map` and
-  `Set.Finite.finsum_mem_comp_eq_multiset_sum_map`: a product or sum of `g (f x)` over a finite
-  set `s` factors through the multiset `hs.toFinset.val.map f`.
-* `Set.Finite.finsum_mem_insert_sdiff_singleton_add`: exchanging one element of a finite set
-  changes its sum by the difference of the exchanged weights, expressed without subtraction.
-* `Set.exists_finprod_mem_comp_eq_multiset_prod_map` and
-  `Set.exists_finsum_mem_comp_eq_multiset_sum_map`: for any set `s`, `∏ᶠ x ∈ s, g (f x)` (or
-  `∑ᶠ x ∈ s, g (f x)`) equals `(m.map g).prod` (or `(m.map g).sum`) for some multiset `m`.
-* `Set.finprod_mem_const` and `Set.finsum_mem_const`: the product of a constant `c` over any set
-  `s` is `c ^ s.ncard`, and the sum is `s.ncard • c`.
+* {forward}`TauCeti.hasFiniteMulSupport_iff_eventually_eq_one`: a family has finite multiplicative
+  support if and only if it is $`1` cofinitely.
+* {forward}`TauCeti.finprod_mulSingle` and {forward}`TauCeti.finsum_single`:
+  $`\prod^{\mathrm{f}}_i \operatorname{Pi.mulSingle}(j, a)(i) = a`, and likewise for sums.
+* {forward}`TauCeti.hasFiniteMulSupport_sum_type`: a family on $`\alpha \oplus \beta` has finite
+  multiplicative support as soon as its two restrictions do.
+* {forward}`TauCeti.finprod_sum_type`:
+  $`\prod_{v \in \alpha \oplus \beta} f(v) = \left(\prod_a f(\operatorname{inl}(a))\right) \cdot \prod_b f(\operatorname{inr}(b))`.
+* {forward}`TauCeti.finprod_eq_prod_mul_finprod_compl`: a finitely supported product splits at a
+  finset as the product over the finset times the product over its complement.
+* {forward}`TauCeti.exists_ne_one_of_finprod_ne_one`,
+  {forward}`TauCeti.exists_ne_zero_of_finsum_ne_zero`: a product that is not $`1` has a factor that
+  is not $`1`, and likewise for sums.
+* {forward}`TauCeti.finprod_comp_eq_of_injective` and
+  {forward}`TauCeti.finsum_comp_eq_of_injective`: reindex along an injection when the family is
+  trivial outside its range.
+* {forward}`TauCeti.finprod_fiberwise`: regroup a finitely supported product by the fibers of a map.
+* {forward}`TauCeti.finprod_sigma`: a finitely supported product over $`\Sigma i, \kappa i` is the
+  iterated product over $`i` and the fiber $`\kappa i`.
+* {forward}`TauCeti.finprod_mem_fiberwise`: regroup a product over a preimage
+  {forward_lean}`g ⁻¹' t` by the fibers of $`g` over $`t`.
+* {forward}`TauCeti.finprod_mul_eq_right_of_finprod_eq_one`: multiplying by a finitely supported
+  family with product $`1` preserves a product, without any finiteness assumption on the other
+  factor.
+* {forward}`TauCeti.finprod_mem_Ioo_eq_mul` and {forward}`TauCeti.finsum_mem_Ioo_eq_add`: a product
+  over an open interval splits at an interior point, when only finitely many factors differ from
+  $`1`.
+* {forward}`TauCeti.finprod_comm`: the two iterated products of a family of two variables agree when
+  the family has finite multiplicative support jointly in both variables.
+* {forward}`TauCeti.finprod_mem_eq_prod_filter_of_mulSupport_subset`: a product over $`s` of a
+  family supported in a finset $`t` is the product over the elements of $`t` that lie in $`s`.
+* {forward}`TauCeti.finprod_mem_eq_prod_of_mulSupport_inter_finite` and
+  {forward}`TauCeti.finsum_mem_eq_sum_of_support_inter_finite`: a product over $`s` of a family that
+  is trivial wherever $`D` is trivial is the finite product over the points of $`s` where $`D` is
+  not.
+* {forward}`TauCeti.hasFiniteMulSupport_of_forall_eq_one` and
+  {forward}`TauCeti.hasFiniteSupport_of_forall_eq_zero`: a sequence on $`\mathbb{N}` whose values
+  from $`K` onwards are $`1` (or $`0`) has finite multiplicative (or additive) support.
+* {forward}`TauCeti.finprod_eq_prod_range_of_forall_eq_one` and
+  {forward}`TauCeti.finsum_eq_sum_range_of_forall_eq_zero`: a product over $`\mathbb{N}` whose
+  factors from $`K` onwards are $`1` equals the finite product over {forward_lean}`Finset.range K`,
+  and likewise for sums.
+* {forward}`TauCeti.finprod_div_add_one` and {forward}`TauCeti.finsum_sub_add_one`: a finitely
+  supported telescoping product $`\prod_{i \in \mathbb{N}} f(i) / f(i + 1)` is $`f(0)`, and likewise
+  for sums. {forward}`TauCeti.finprod_div_add_one_prod` and
+  {forward}`TauCeti.finsum_sub_add_one_prod` telescope a family indexed by $`S \times \mathbb{N}`
+  along each ray $`\{i\} \times \mathbb{N}`.
+* {forward}`TauCeti.finprod_zpow_negOnePow_add_one`: $`\prod_j f(j + 1)^{(-1)^j}` is the inverse of
+  $`\prod_j f(j)^{(-1)^j}`.
+* {forward}`TauCeti.finprod_mul_mul_add_one_zpow_negOnePow`: multiplying each factor $`f(j)` of
+  $`\prod_j f(j)^{(-1)^j}` by $`\delta(j + 1) \cdot \delta(j)`, for a finitely supported family
+  $`\delta` of nonzero elements, does not change the product.
+* {forward}`TauCeti.finprod_mulIndicator_of_mem` and {forward}`TauCeti.finsum_indicator_of_mem`: for
+  pairwise disjoint sets $`s(k)`, the product of the indicators of $`f(k)` on $`s(k)` glues the
+  functions $`f(k)`.
+* {forward}`TauCeti.finsum_smul_eq_sum`: a sum weighted by a finitely supported family of scalars is
+  a finite sum over the support of the weights.
+* {forward}`TauCeti.finsum_smul_inv_smul`: translating the point of a sum weighted by the translates
+  of a function translates the summation variable.
+* {forward}`TauCeti.finsum_const`: the sum of a constant over any type is its {name}`Nat.card` times
+  the constant.
+* {forward}`TauCeti.finsum_ite_mul_succ_eq`: the sum of $`e(k + 1)` over the $`k : \mathbb{N}` with
+  $`p \cdot (k + 1) = n`, for positive $`n`, is $`e(n / p)` if $`p \mid n` and $`0` otherwise.
+* {forward}`TauCeti.inv_natCard_smul_finsum_const`: over a finite nonempty type, the sum of a
+  constant weighted by the inverse cardinality is the constant.
+* {forward}`TauCeti.finsum_smul_add_finsum_comp_add_right_smul_eq_zero`: a finitely supported
+  weighted sum cancels against its shift by $`r` when the weights change sign under that shift.
+* {forward}`Finset.prod_le_finprod_of_one_le₀` and {forward}`Finset.finprod_le_prod_of_le_one₀`: a
+  product over a finset is at most, respectively at least, the {name}`finprod` when the factors off
+  the finset are at least, respectively at most, $`1`.
+* {forward}`TauCeti.mul_finsum_of_forall` and {forward}`TauCeti.finsum_mul_of_forall`: a
+  {name}`finsum` whose terms are fixed by left, respectively right, multiplication by $`c` is fixed
+  by it, whatever the support.
+* {forward}`TauCeti.finsum_mul_finsum`:
+  $`\left(\sum_i f(i)\right) \cdot \sum_j g(j) = \sum_{p \in \iota \times \kappa} f(p_1) \cdot g(p_2)`
+  over a ring with no zero divisors, whatever the supports.
+* {forward}`IsLeftRegular.mul_finsum`: left multiplication by a left-regular element commutes with
+  {name}`finsum`, whatever the support.
+* {forward}`IsUnit.smul_finsum`: a unit acting through a distributive monoid action commutes with
+  {name}`finsum`, whatever the support.
+* {forward}`Multiset.finsum_count_nsmul_eq_sum_map`: summing against the multiplicities of a
+  multiset is summing over the multiset.
+* {forward}`Multiset.finsum_count_eq_card`: the multiplicities of a multiset add up to its
+  cardinality.
+* {forward}`Set.Finite.finprod_mem_comp_eq_multiset_prod_map` and
+  {forward}`Set.Finite.finsum_mem_comp_eq_multiset_sum_map`: a product or sum of $`g(f(x))` over a
+  finite set $`s` factors through the multiset $`f` mapped by {name}`Multiset.map` over the
+  {name}`Finset.val` of {name}`Set.Finite.toFinset` applied to $`hs`.
+* {forward}`Set.Finite.finsum_mem_insert_sdiff_singleton_add`: exchanging one element of a finite
+  set changes its sum by the difference of the exchanged weights, expressed without subtraction.
+* {forward}`Set.exists_finprod_mem_comp_eq_multiset_prod_map` and
+  {forward}`Set.exists_finsum_mem_comp_eq_multiset_sum_map`: for any set $`s`,
+  $`\prod_{x \in s} g(f(x))` (or $`\sum_{x \in s} g(f(x))`) equals {name}`Multiset.prod` of
+  {name}`Multiset.map` $`g` $`m` (or {name}`Multiset.sum` of {name}`Multiset.map` $`g` $`m`) for
+  some multiset $`m`.
+* {forward}`Set.finprod_mem_const` and {forward}`Set.finsum_mem_const`: the product of a constant
+  $`c` over any set $`s` is $`c^{\operatorname{ncard}(s)}`, and the sum is
+  $`\operatorname{ncard}(s) \bullet c`.
 -/
 
 public section
@@ -151,8 +171,8 @@ theorem hasFiniteMulSupport_sum_type (hl : HasFiniteMulSupport (f ∘ Sum.inl))
   rw [HasFiniteMulSupport, mulSupport_sum_type]
   exact (Set.Finite.image _ hl).union (Set.Finite.image _ hr)
 
-/-- A family has finite multiplicative support if and only if it is `1` cofinitely. -/
-@[to_additive /-- A family has finite support if and only if it is `0` cofinitely. -/]
+/-- A family has finite multiplicative support if and only if it is $`1` cofinitely. -/
+@[to_additive /-- A family has finite support if and only if it is $`0` cofinitely. -/]
 theorem hasFiniteMulSupport_iff_eventually_eq_one {g : α → M} :
     HasFiniteMulSupport g ↔ ∀ᶠ a in Filter.cofinite, g a = 1 :=
   Filter.eventually_cofinite.symm
@@ -181,10 +201,10 @@ theorem finprod_sum_type (f : α ⊕ β → M) (hl : HasFiniteMulSupport (f ∘ 
     finprod_mem_union' isCompl_range_inl_range_inr.disjoint hfl hfr,
     finprod_mem_range Sum.inl_injective, finprod_mem_range Sum.inr_injective]
 
-/-- A finitely supported product splits at a finset `T` as the product over `T` times the
-product over the complement of `T`. -/
-@[to_additive /-- A finitely supported sum splits at a finset `T` as the sum over `T` plus the
-sum over the complement of `T`. -/]
+/-- A finitely supported product splits at a finset {lean}`T` as the product over {lean}`T` times
+the product over the complement of {lean}`T`. -/
+@[to_additive /-- A finitely supported sum splits at a finset {lean}`T` as the sum over {lean}`T`
+plus the sum over the complement of {lean}`T`. -/]
 theorem finprod_eq_prod_mul_finprod_compl {ι : Type*} {f : ι → M} (hf : HasFiniteMulSupport f)
     (T : Finset ι) :
     ∏ᶠ i, f i = (∏ i : T, f i.val) * ∏ᶠ i : {i // i ∉ T}, f i.val := by
@@ -194,17 +214,17 @@ theorem finprod_eq_prod_mul_finprod_compl {ι : Type*} {f : ι → M} (hf : HasF
       (hf.preimage Subtype.val_injective.injOn), finprod_eq_prod_of_fintype]
   simp
 
-/-- If a product is not `1`, then one of its factors is not `1`. This is the case `s = univ` of
-`exists_ne_one_of_finprod_mem_ne_one`. -/
-@[to_additive /-- If a sum is not `0`, then one of its terms is not `0`. This is the case
-`s = univ` of `exists_ne_zero_of_finsum_mem_ne_zero`. -/]
+/-- If a product is not $`1`, then one of its factors is not $`1`. This is the case
+{forward_lean}`s = univ` of {name}`exists_ne_one_of_finprod_mem_ne_one`. -/
+@[to_additive /-- If a sum is not $`0`, then one of its terms is not $`0`. This is the case
+{forward_lean}`s = univ` of {name}`exists_ne_zero_of_finsum_mem_ne_zero`. -/]
 theorem exists_ne_one_of_finprod_ne_one {f : α → M} (h : ∏ᶠ a, f a ≠ 1) : ∃ a, f a ≠ 1 := by
   obtain ⟨a, -, ha⟩ := exists_ne_one_of_finprod_mem_ne_one (s := univ) (f := f)
     (by rwa [finprod_mem_univ])
   exact ⟨a, ha⟩
 
-/-- Reindex a product along an injection when every factor outside its range is `1`. -/
-@[to_additive /-- Reindex a sum along an injection when every term outside its range is `0`. -/]
+/-- Reindex a product along an injection when every factor outside its range is $`1`. -/
+@[to_additive /-- Reindex a sum along an injection when every term outside its range is $`0`. -/]
 theorem finprod_comp_eq_of_injective {g : α → β} (hg : Function.Injective g) (F : β → M)
     (hF : ∀ x ∉ Set.range g, F x = 1) : (∏ᶠ y, F (g y)) = ∏ᶠ x, F x := by
   rw [← finprod_mem_range (f := F) hg, ← finprod_mem_univ (f := F)]
@@ -238,10 +258,10 @@ theorem finprod_sigma {ι M : Type*} [CommMonoid M] {κ : ι → Type*} (f : (Σ
   exact finprod_congr fun i ↦
     (finprod_comp_equiv (Equiv.sigmaSubtype i).symm (f := fun x ↦ f x.val)).symm
 
-/-- Regroup a product over a preimage `g ⁻¹' t` by the fibers of `g` over the points of `t`, when
-only finitely many factors over `t` differ from `1`. -/
-@[to_additive /-- Regroup a sum over a preimage `g ⁻¹' t` by the fibers of `g` over the points of
-`t`, when only finitely many terms over `t` are nonzero. -/]
+/-- Regroup a product over a preimage {lean}`g ⁻¹' t` by the fibers of {lean}`g` over the points of
+{lean}`t`, when only finitely many factors over {lean}`t` differ from $`1`. -/
+@[to_additive /-- Regroup a sum over a preimage {lean}`g ⁻¹' t` by the fibers of {lean}`g` over the
+points of {lean}`t`, when only finitely many terms over {lean}`t` are nonzero. -/]
 theorem finprod_mem_fiberwise {α β M : Type*} [CommMonoid M] (g : α → β) (t : Set β) (f : α → M)
     (hf : (g ⁻¹' t ∩ mulSupport f).Finite) :
     ∏ᶠ b ∈ t, ∏ᶠ a ∈ g ⁻¹' {b}, f a = ∏ᶠ a ∈ g ⁻¹' t, f a := by
@@ -261,12 +281,12 @@ theorem finprod_mem_fiberwise {α β M : Type*} [CommMonoid M] (g : α → β) (
     · exact mulIndicator_of_notMem (by simp_all) f
     · rfl
 
-/-- Multiplying a family by a finitely supported family whose product is `1` does not change its
+/-- Multiplying a family by a finitely supported family whose product is $`1` does not change its
 product. The other family need not have finite multiplicative support: if it does not, neither
-does the product family, and both products are `1`. -/
-@[to_additive /-- Adding a finitely supported family whose sum is `0` to a family does not change
+does the product family, and both products are $`1`. -/
+@[to_additive /-- Adding a finitely supported family whose sum is $`0` to a family does not change
 its sum. The other family need not have finite support: if it does not, neither does the sum
-family, and both sums are `0`. -/]
+family, and both sums are $`0`. -/]
 theorem finprod_mul_eq_right_of_finprod_eq_one {ι : Type*} {f g : ι → M}
     (hf : HasFiniteMulSupport f) (hf1 : ∏ᶠ i, f i = 1) : ∏ᶠ i, f i * g i = ∏ᶠ i, g i := by
   by_cases hg : HasFiniteMulSupport g
@@ -279,10 +299,11 @@ theorem finprod_mul_eq_right_of_finprod_eq_one {ι : Type*} {f g : ι → M}
     rw [finprod_of_infinite_mulSupport hfg, finprod_of_infinite_mulSupport hg]
 
 /-- The two iterated products of a family of two variables agree when the family has finite
-multiplicative support jointly in both variables. This is the `finprod` analogue of
-`Finset.prod_comm`. -/
+multiplicative support jointly in both variables. This is the {name}`finprod` analogue of
+{name}`Finset.prod_comm`. -/
 @[to_additive /-- The two iterated sums of a family of two variables agree when the family has
-finite support jointly in both variables. This is the `finsum` analogue of `Finset.sum_comm`. -/]
+finite support jointly in both variables. This is the {name}`finsum` analogue of
+{name}`Finset.sum_comm`. -/]
 theorem finprod_comm {ι κ : Type*} {f : ι → κ → M} (hf : HasFiniteMulSupport (uncurry f)) :
     ∏ᶠ i, ∏ᶠ k, f i k = ∏ᶠ k, ∏ᶠ i, f i k := by
   have hf' : HasFiniteMulSupport fun x : κ × ι ↦ f x.2 x.1 :=
@@ -293,10 +314,10 @@ theorem finprod_comm {ι κ : Type*} {f : ι → κ → M} (hf : HasFiniteMulSup
       (finprod_comp_equiv (Equiv.prodComm κ ι) (f := fun x : ι × κ ↦ f x.1 x.2)).symm
     _ = ∏ᶠ k, ∏ᶠ i, f i k := finprod_curry _ hf'
 
-/-- A product over `s` of a family supported in a finset `t` is the product over the elements of
-`t` that lie in `s`. -/
-@[to_additive /-- A sum over `s` of a family supported in a finset `t` is the sum over the
-elements of `t` that lie in `s`. -/]
+/-- A product over {lean}`s` of a family supported in a finset {lean}`t` is the product over the
+elements of {lean}`t` that lie in {lean}`s`. -/
+@[to_additive /-- A sum over {lean}`s` of a family supported in a finset {lean}`t` is the sum over
+the elements of {lean}`t` that lie in {lean}`s`. -/]
 theorem finprod_mem_eq_prod_filter_of_mulSupport_subset (f : α → M) (s : Set α)
     [DecidablePred (· ∈ s)] {t : Finset α} (ht : mulSupport f ⊆ t) :
     ∏ᶠ i ∈ s, f i = ∏ i ∈ t with i ∈ s, f i :=
@@ -305,10 +326,10 @@ theorem finprod_mem_eq_prod_filter_of_mulSupport_subset (f : α → M) (s : Set 
     simp only [mem_inter_iff, Finset.coe_filter, mem_ofPred_eq]
     exact ⟨fun h ↦ ⟨⟨ht h.2, h.1⟩, h.2⟩, fun h ↦ ⟨h.1.2, h.2⟩⟩
 
-/-- A product over `s` of a family `g` that is `1` wherever `D` is `1` is the product over the
-finitely many points of `s` where `D` is not `1`. -/
-@[to_additive /-- A sum over `s` of a family `g` that is `0` wherever `D` is `0` is the sum over
-the finitely many points of `s` where `D` is not `0`. -/]
+/-- A product over {lean}`s` of a family {lean}`g` that is $`1` wherever {lean}`D` is $`1` is the
+product over the finitely many points of {lean}`s` where {lean}`D` is not $`1`. -/
+@[to_additive /-- A sum over {lean}`s` of a family {lean}`g` that is $`0` wherever {lean}`D` is $`0`
+is the sum over the finitely many points of {lean}`s` where {lean}`D` is not $`0`. -/]
 theorem finprod_mem_eq_prod_of_mulSupport_inter_finite {N : Type*} [One N] {D : α → N}
     {g : α → M} {s : Set α} (hg : ∀ x ∈ s, D x = 1 → g x = 1)
     (hfin : (mulSupport D ∩ s).Finite) : ∏ᶠ x ∈ s, g x = ∏ x ∈ hfin.toFinset, g x := by
@@ -318,27 +339,30 @@ theorem finprod_mem_eq_prod_of_mulSupport_inter_finite {N : Type*} [One N] {D : 
   · rw [Finite.coe_toFinset] at hx
     exact hx.2
 
-/-- A sequence on `ℕ` whose values from `K` onwards are `1` has finite multiplicative support. -/
-@[to_additive /-- A sequence on `ℕ` whose values from `K` onwards are `0` has finite support. -/]
+/-- A sequence on $`\mathbb{N}` whose values from {lean}`K` onwards are $`1` has finite
+multiplicative support. -/
+@[to_additive /-- A sequence on $`\mathbb{N}` whose values from {lean}`K` onwards are $`0` has
+finite support. -/]
 theorem hasFiniteMulSupport_of_forall_eq_one {M : Type*} [One M] {f : ℕ → M} (K : ℕ)
     (hf : ∀ i : ℕ, K ≤ i → f i = 1) : HasFiniteMulSupport f :=
   (Finset.finite_toSet (Finset.range K)).subset fun i hi ↦ by
     simpa only [Finset.mem_coe, Finset.mem_range] using lt_of_not_ge fun hle ↦ hi (hf i hle)
 
-/-- A product over `ℕ` whose factors from `K` onwards are `1` equals the finite product over
-`Finset.range K`. -/
-@[to_additive /-- A sum over `ℕ` whose terms from `K`
-onwards are `0` equals the finite sum over `Finset.range K`. -/]
+/-- A product over $`\mathbb{N}` whose factors from {lean}`K` onwards are $`1` equals the finite
+product over {lean}`Finset.range K`. -/
+@[to_additive /-- A sum over $`\mathbb{N}` whose terms from {lean}`K`
+onwards are $`0` equals the finite sum over {lean}`Finset.range K`. -/]
 theorem finprod_eq_prod_range_of_forall_eq_one {f : ℕ → M} {K : ℕ}
     (hf : ∀ i, K ≤ i → f i = 1) : ∏ᶠ i, f i = ∏ i ∈ Finset.range K, f i :=
   finprod_eq_prod_of_mulSupport_subset f fun i hi ↦
     Finset.mem_coe.2 (Finset.mem_range.2 (not_le.1 fun hle ↦ hi (hf i hle)))
 
-/-- A finitely supported telescoping product over `ℕ` equals `f 0`: the factors
-`f i / f (i + 1)` multiply to `f 0`. This is the `finprod` analogue of `Finset.prod_range_div'`. -/
-@[to_additive finsum_sub_add_one /-- A finitely supported telescoping sum over `ℕ` equals
-`f 0`: the terms `f i - f (i + 1)` add up to `f 0`. This is the `finsum` analogue of
-`Finset.sum_range_sub'`. -/]
+/-- A finitely supported telescoping product over $`\mathbb{N}` equals {lean}`f 0`: the factors
+$`f(i) / f(i + 1)` multiply to {lean}`f 0`. This is the {name}`finprod` analogue of
+{name}`Finset.prod_range_div'`. -/
+@[to_additive finsum_sub_add_one /-- A finitely supported telescoping sum over $`\mathbb{N}` equals
+{lean}`f 0`: the terms $`f(i) - f(i + 1)` add up to {lean}`f 0`. This is the {name}`finsum` analogue
+of {name}`Finset.sum_range_sub'`. -/]
 theorem finprod_div_add_one {G : Type*} [CommGroup G] {f : ℕ → G} (hf : HasFiniteMulSupport f) :
     ∏ᶠ i, f i / f (i + 1) = f 0 := by
   obtain ⟨N, hN⟩ := hf.bddAbove
@@ -348,11 +372,12 @@ theorem finprod_div_add_one {G : Type*} [CommGroup G] {f : ℕ → G} (hf : HasF
   exact Finset.mem_range.2 (lt_of_not_ge fun h ↦ hi <| by
     simp [hf₁ (show N < i by omega), hf₁ (show N < i + 1 by omega)])
 
-/-- A finitely supported family indexed by `S × ℕ` telescopes along each ray `{i} × ℕ`: the factors
-`f (i, k) / f (i, k + 1)` multiply to the product of the starting values `f (i, 0)`. -/
-@[to_additive finsum_sub_add_one_prod /-- A finitely supported family indexed by `S × ℕ`
-telescopes along each ray `{i} × ℕ`: the terms `f (i, k) - f (i, k + 1)` add up to the sum of the
-starting values `f (i, 0)`. -/]
+/-- A finitely supported family indexed by $`S \times \mathbb{N}` telescopes along each ray
+$`\{i\} \times \mathbb{N}`: the factors $`f(i, k) / f(i, k + 1)` multiply to the product of the
+starting values $`f(i, 0)`. -/
+@[to_additive finsum_sub_add_one_prod /-- A finitely supported family indexed by
+$`S \times \mathbb{N}` telescopes along each ray $`\{i\} \times \mathbb{N}`: the terms
+$`f(i, k) - f(i, k + 1)` add up to the sum of the starting values $`f(i, 0)`. -/]
 theorem finprod_div_add_one_prod {S G : Type*} [CommGroup G] {f : S × ℕ → G}
     (hf : HasFiniteMulSupport f) :
     ∏ᶠ ik, f ik / f (ik.1, ik.2 + 1) = ∏ᶠ i, f (i, 0) := by
@@ -362,9 +387,9 @@ theorem finprod_div_add_one_prod {S G : Type*} [CommGroup G] {f : S × ℕ → G
   rw [finprod_curry _ ((hf.union hf').subset (mulSupport_div _ _))]
   exact finprod_congr fun i ↦ finprod_div_add_one (hf.preimage (Prod.mk_right_injective i).injOn)
 
-/-- Shifting the index of an alternating product over `ℤ` by one inverts it: the factor `f (j + 1)`
-enters `∏ᶠ j, f (j + 1) ^ (-1) ^ j` with the exponent opposite to its exponent `(-1) ^ (j + 1)` in
-`∏ᶠ j, f j ^ (-1) ^ j`. No finiteness assumption is needed. -/
+/-- Shifting the index of an alternating product over $`\mathbb{Z}` by one inverts it: the factor
+$`f(j + 1)` enters $`\prod_j f(j + 1)^{(-1)^j}` with the exponent opposite to its exponent
+$`(-1)^{j + 1}` in $`\prod_j f(j)^{(-1)^j}`. No finiteness assumption is needed. -/
 theorem finprod_zpow_negOnePow_add_one {G : Type*} [DivisionCommMonoid G] (f : ℤ → G) :
     ∏ᶠ j : ℤ, f (j + 1) ^ (j.negOnePow : ℤ) = (∏ᶠ j : ℤ, f j ^ (j.negOnePow : ℤ))⁻¹ := by
   rw [← finprod_inv_distrib,
@@ -372,10 +397,11 @@ theorem finprod_zpow_negOnePow_add_one {G : Type*} [DivisionCommMonoid G] (f : �
   refine finprod_congr fun j ↦ ?_
   simp [Int.negOnePow_succ, zpow_neg]
 
-/-- Multiplying each factor `f j` of an alternating product over `ℤ` by `δ (j + 1) * δ j`, for a
-finitely supported family `δ` of nonzero elements, does not change the product: by
-`TauCeti.finprod_zpow_negOnePow_add_one` the factors `δ (j + 1)` contribute the inverse of the
-contribution of the factors `δ j`. No finiteness assumption on `f` is needed. -/
+/-- Multiplying each factor $`f(j)` of an alternating product over $`\mathbb{Z}` by
+$`\delta(j + 1) \cdot \delta(j)`, for a finitely supported family {lean}`δ` of nonzero elements,
+does not change the product: by {name}`TauCeti.finprod_zpow_negOnePow_add_one` the factors
+$`\delta (j + 1)` contribute the inverse of the contribution of the factors $`\delta j`. No
+finiteness assumption on {lean}`f` is needed. -/
 theorem finprod_mul_mul_add_one_zpow_negOnePow {G : Type*} [CommGroupWithZero G] (f : ℤ → G)
     {δ : ℤ → G} (hδ : HasFiniteMulSupport δ) (hδ₀ : ∀ j, δ j ≠ 0) :
     ∏ᶠ j : ℤ, (f j * (δ (j + 1) * δ j)) ^ (j.negOnePow : ℤ) =
@@ -392,12 +418,16 @@ theorem finprod_mul_mul_add_one_zpow_negOnePow {G : Type*} [CommGroupWithZero G]
 
 section Indicator
 
-/-- If the sets `s k` are pairwise disjoint, then at a point of `s j` the product of the
-multiplicative indicators of `f k` on `s k` is `f j`: the product glues the functions `f k` on the
-pieces. Compare `tprod_mulIndicator_of_mem_union_disjoint`, which glues a single function. -/
-@[to_additive /-- If the sets `s k` are pairwise disjoint, then at a point of `s j` the sum of the
-indicators of `f k` on `s k` is `f j`: the sum glues the functions `f k` on the pieces. Compare
-`tsum_indicator_of_mem_union_disjoint`, which glues a single function. -/]
+/-- If the sets $`s(k)` are pairwise disjoint, then at a point of {lean}`s j` the product of the
+multiplicative indicators of $`f(k)` on $`s(k)` is {lean}`f j`: the product glues the functions
+$`f(k)` on the pieces. Compare
+{name (scope := "Mathlib.Topology.Algebra.InfiniteSum.Basic")}`tprod_mulIndicator_of_mem_union_disjoint`,
+which glues a single function. -/
+@[to_additive /-- If the sets $`s(k)` are pairwise disjoint, then at a point of {lean}`s j` the sum
+of the indicators of $`f(k)` on $`s(k)` is {lean}`f j`: the sum glues the functions $`f(k)` on the
+pieces. Compare
+{name (scope := "Mathlib.Topology.Algebra.InfiniteSum.Basic")}`tsum_indicator_of_mem_union_disjoint`,
+which glues a single function. -/]
 theorem finprod_mulIndicator_of_mem {ι : Type*} {s : ι → Set α} (hs : Pairwise (Disjoint on s))
     (f : ι → α → M) {j : ι} {x : α} (hx : x ∈ s j) :
     ∏ᶠ k, (s k).mulIndicator (f k) x = f j x := by
@@ -415,16 +445,17 @@ theorem finsum_smul_eq_sum {ι R V : Type*} [Zero R] [AddCommMonoid V] [SMulWith
     ∑ᶠ i, w i • v i = ∑ i ∈ hw.toFinset, w i • v i :=
   finsum_eq_sum_of_support_subset _ fun i hi ↦ hw.mem_toFinset.2 fun h ↦ hi (by simp [h])
 
-/-- Translating the point `x` of a sum over a group weighted by `g ↦ c (g • x)` by `a⁻¹`
-translates the summation variable by `a`. -/
+/-- Translating the point {lean}`x` of a sum over a group weighted by $`g \mapsto c (g \cdot x)` by
+$`a^{-1}` translates the summation variable by {lean}`a`. -/
 theorem finsum_smul_inv_smul {G X R V : Type*} [Group G] [MulAction G X] [AddCommMonoid V]
     [SMul R V] (c : X → R) (a : G) (x : X) (v : G → V) :
     ∑ᶠ g : G, c (g • a⁻¹ • x) • v g = ∑ᶠ g : G, c (g • x) • v (g * a) := by
   rw [← finsum_comp_equiv (Equiv.mulRight a)]
   simp [mul_smul]
 
-/-- A sum weighted by a finitely supported family of scalars `b` cancels against its shift by `r`
-when the weights `w` change sign under that shift: `∑ᶠ p, b p • w p + ∑ᶠ p, b (p + r) • w p = 0`.
+/-- A sum weighted by a finitely supported family of scalars {lean}`b` cancels against its shift by
+{lean}`r` when the weights {lean}`w` change sign under that shift:
+{lean}`∑ᶠ p, b p • w p + ∑ᶠ p, b (p + r) • w p = 0`.
 -/
 theorem finsum_smul_add_finsum_comp_add_right_smul_eq_zero {ι R A : Type*} [AddGroup ι]
     [Semiring R] [AddCommGroup A] [Module R A] {b : ι → R} (hb : HasFiniteSupport b) {r : ι}
@@ -440,8 +471,8 @@ theorem finsum_smul_add_finsum_comp_add_right_smul_eq_zero {ι R A : Type*} [Add
   rw [sub_add_cancel] at hq
   rw [← smul_add, hq, neg_add_cancel, smul_zero]
 
-/-- The sum of a constant `c` over any type `α` is `Nat.card α • c`. No finiteness is needed:
-for infinite `α` both sides are `0`. -/
+/-- The sum of a constant {lean}`c` over any type {lean}`α` is {lean}`Nat.card α • c`. No finiteness
+is needed: for infinite {lean}`α` both sides are $`0`. -/
 theorem finsum_const {α V : Type*} [AddCommMonoid V] (c : V) :
     ∑ᶠ _ : α, c = Nat.card α • c := by
   rcases finite_or_infinite α with hα | hα
@@ -452,9 +483,9 @@ theorem finsum_const {α V : Type*} [AddCommMonoid V] (c : V) :
     · simp [hc]
     · exact finsum_of_infinite_support (by rwa [support_const hc, infinite_univ_iff])
 
-/-- Among the multiples `p * (k + 1)`, `k : ℕ`, of `p`, a given `n > 0` occurs once if
-`p ∣ n`, for `k + 1 = n / p`, and not at all otherwise: so the sum of `e (k + 1)` over the `k`
-with `p * (k + 1) = n` is `e (n / p)` if `p ∣ n`, and `0` otherwise. -/
+/-- Among the multiples $`p \cdot (k + 1)`, $`k : \mathbb{N}`, of {lean}`p`, a given $`n > 0` occurs
+once if $`p \mid n`, for $`k + 1 = n / p`, and not at all otherwise: so the sum of $`e(k + 1)` over
+the $`k` with $`p \cdot (k + 1) = n` is {lean}`e (n / p)` if $`p \mid n`, and $`0` otherwise. -/
 theorem finsum_ite_mul_succ_eq {V : Type*} [AddCommMonoid V] {p n : ℕ} (hn : 0 < n)
     (e : ℕ → V) :
     (∑ᶠ k : ℕ, if p * (k + 1) = n then e (k + 1) else 0) = if p ∣ n then e (n / p) else 0 := by
@@ -469,8 +500,9 @@ theorem finsum_ite_mul_succ_eq {V : Type*} [AddCommMonoid V] {p n : ℕ} (hn : 0
     · rw [Nat.sub_add_cancel hj, ite_eq_left rfl]
   · exact finsum_eq_zero_of_forall_eq_zero fun k ↦ ite_eq_right fun h ↦ hdvd ⟨k + 1, h.symm⟩
 
-/-- Averaging a constant: over a finite nonempty type `α`, the sum of the constant `c`, weighted
-by `(Nat.card α)⁻¹` in a division semiring of characteristic zero, is `c`. -/
+/-- Averaging a constant: over a finite nonempty type {lean}`α`, the sum of the constant {lean}`c`,
+weighted by {lean}`(Nat.card α : R)⁻¹` in a division semiring of characteristic zero, is {lean}`c`.
+-/
 theorem inv_natCard_smul_finsum_const {α R V : Type*} [Finite α] [Nonempty α] [DivisionSemiring R]
     [CharZero R] [AddCommMonoid V] [Module R V] (c : V) :
     (Nat.card α : R)⁻¹ • ∑ᶠ _ : α, c = c := by
@@ -483,13 +515,13 @@ section FixedByMul
 
 variable {ι R : Type*} [NonUnitalNonAssocSemiring R] {f : ι → R} {c : R}
 
-/-- A `finsum` whose terms are all fixed by left multiplication by `c` is fixed by it, without any
-finiteness assumption on the support. -/
+/-- A {name}`finsum` whose terms are all fixed by left multiplication by {lean}`c` is fixed by it,
+without any finiteness assumption on the support. -/
 theorem mul_finsum_of_forall (h : ∀ i, c * f i = f i) : c * ∑ᶠ i, f i = ∑ᶠ i, f i :=
   finsum_induction (fun x => c * x = x) (mul_zero c) (fun x y hx hy => by rw [mul_add, hx, hy]) h
 
-/-- A `finsum` whose terms are all fixed by right multiplication by `c` is fixed by it, without
-any finiteness assumption on the support. -/
+/-- A {name}`finsum` whose terms are all fixed by right multiplication by {lean}`c` is fixed by it,
+without any finiteness assumption on the support. -/
 theorem finsum_mul_of_forall (h : ∀ i, f i * c = f i) : (∑ᶠ i, f i) * c = ∑ᶠ i, f i :=
   finsum_induction (fun x => x * c = x) (zero_mul c) (fun x y hx hy => by rw [add_mul, hx, hy]) h
 
@@ -499,10 +531,10 @@ section ProdMul
 
 variable {ι κ R : Type*} [NonUnitalNonAssocSemiring R] [NoZeroDivisors R]
 
-/-- Over a ring with no zero divisors, the product of two `finsum`s is the `finsum` of the
-products over the product of the index types, without any finiteness assumption on the supports:
-when one factor has infinite support and the other is nonzero somewhere, so does the double sum,
-and both sides are `0`. -/
+/-- Over a ring with no zero divisors, the product of two {name}`finsum`s is the {name}`finsum` of
+the products over the product of the index types, without any finiteness assumption on the supports:
+when one factor has infinite support and the other is nonzero somewhere, so does the double sum, and
+both sides are $`0`. -/
 theorem finsum_mul_finsum (f : ι → R) (g : κ → R) :
     (∑ᶠ i, f i) * ∑ᶠ j, g j = ∑ᶠ p : ι × κ, f p.1 * g p.2 := by
   by_cases h : (support fun p : ι × κ => f p.1 * g p.2).Finite
@@ -520,12 +552,12 @@ end ProdMul
 
 section Interval
 
-/-- A product over an open interval `(p, r)` splits at a point `q` of it into the products over
-`(p, q)` and `(q, r)` and the factor at `q`, when only finitely many factors on `(p, r)` differ
-from `1`. -/
-@[to_additive /-- A sum over an open interval `(p, r)` splits at a point `q` of it into the sums
-over `(p, q)` and `(q, r)` and the term at `q`, when only finitely many terms on `(p, r)` are
-nonzero. -/]
+/-- A product over an open interval $`(p, r)` splits at a point {lean}`q` of it into the products
+over $`(p, q)` and $`(q, r)` and the factor at {lean}`q`, when only finitely many factors on
+$`(p, r)` differ from $`1`. -/
+@[to_additive /-- A sum over an open interval $`(p, r)` splits at a point {lean}`q` of it into the
+sums over $`(p, q)` and $`(q, r)` and the term at {lean}`q`, when only finitely many terms on
+$`(p, r)` are nonzero. -/]
 theorem finprod_mem_Ioo_eq_mul {ι : Type*} [LinearOrder ι] {f : ι → M} {p q r : ι} (hpq : p < q)
     (hqr : q < r) (hf : (Set.Ioo p r ∩ Function.mulSupport f).Finite) :
     ∏ᶠ t ∈ Set.Ioo p r, f t = (∏ᶠ t ∈ Set.Ioo p q, f t) * (f q * ∏ᶠ t ∈ Set.Ioo q r, f t) := by
@@ -553,9 +585,9 @@ section OrderedWithZero
 variable {ι M₀ : Type*} [CommMonoidWithZero M₀] [PartialOrder M₀] [ZeroLEOneClass M₀]
   [PosMulMono M₀] {f : ι → M₀}
 
-/-- A product over a finset is at most the `finprod` of a finitely supported family whose factors
-off the finset are at least `1`. This is the `finprod` analogue of
-`Finset.prod_le_prod_of_subset_of_one_le₀`. -/
+/-- A product over a finset is at most the {name}`finprod` of a finitely supported family whose
+factors off the finset are at least $`1`. This is the {name}`finprod` analogue of
+{name}`Finset.prod_le_prod_of_subset_of_one_le₀`. -/
 theorem prod_le_finprod_of_one_le₀ (s : Finset ι) (hf : HasFiniteMulSupport f)
     (hf₀ : ∀ i ∈ s, 0 ≤ f i) (hf₁ : ∀ i ∉ s, 1 ≤ f i) : ∏ i ∈ s, f i ≤ ∏ᶠ i, f i := by
   classical
@@ -565,9 +597,9 @@ theorem prod_le_finprod_of_one_le₀ (s : Finset ι) (hf : HasFiniteMulSupport f
     fun i _ hi ↦ hf₁ i hi
 
 omit [ZeroLEOneClass M₀] in
-/-- The `finprod` of a finitely supported nonnegative family whose factors off a finset are at
-most `1` is at most the product over that finset. This is the `finprod` analogue of
-`Finset.prod_le_prod_of_subset_of_le_one₀`. -/
+/-- The {name}`finprod` of a finitely supported nonnegative family whose factors off a finset are at
+most $`1` is at most the product over that finset. This is the {name}`finprod` analogue of
+{name}`Finset.prod_le_prod_of_subset_of_le_one₀`. -/
 theorem finprod_le_prod_of_le_one₀ (s : Finset ι) (hf : HasFiniteMulSupport f)
     (hf₀ : ∀ i, 0 ≤ f i) (hf₁ : ∀ i ∉ s, f i ≤ 1) : ∏ᶠ i, f i ≤ ∏ i ∈ s, f i := by
   classical
@@ -584,25 +616,25 @@ end OrderedWithZero
 
 end Finset
 
-/-- Multiplication on the left by a left-regular element commutes with `finsum`, without any
-finiteness assumption on the support. This generalizes `mul_finsum`, which assumes that the ring
-has no zero divisors. -/
+/-- Multiplication on the left by a left-regular element commutes with {name}`finsum`, without any
+finiteness assumption on the support. This generalizes {name}`mul_finsum`, which assumes that the
+ring has no zero divisors. -/
 theorem IsLeftRegular.mul_finsum {ι R : Type*} [NonUnitalNonAssocSemiring R] {r : R}
     (hr : IsLeftRegular r) (f : ι → R) : r * ∑ᶠ i, f i = ∑ᶠ i, r * f i :=
   (AddMonoidHom.mulLeft r).map_finsum_of_injective hr f
 
-/-- A unit acting through a distributive monoid action commutes with `finsum`, without any
+/-- A unit acting through a distributive monoid action commutes with {name}`finsum`, without any
 finiteness assumption on the support: the action of a unit is an additive automorphism. Compare
-`smul_finsum'`, which assumes a finite support. -/
+{name}`smul_finsum'`, which assumes a finite support. -/
 theorem IsUnit.smul_finsum {ι N A : Type*} [Monoid N] [AddCommMonoid A] [DistribMulAction N A]
     {a : N} (ha : IsUnit a) (f : ι → A) : a • ∑ᶠ i, f i = ∑ᶠ i, a • f i := by
   obtain ⟨u, rfl⟩ := ha
   simpa only [DistribMulAction.toAddEquiv_apply, Units.smul_def] using
     (DistribMulAction.toAddEquiv A u).map_finsum f
 
-/-- Summing `f` against the multiplicities of the elements of a multiset, with `finsum` over the
-whole type, gives the sum of `f` over the multiset. This is the `finsum` form of
-`Finset.sum_multiset_map_count`. -/
+/-- Summing {lean}`f` against the multiplicities of the elements of a multiset, with {name}`finsum`
+over the whole type, gives the sum of {lean}`f` over the multiset. This is the {name}`finsum` form
+of {name}`Finset.sum_multiset_map_count`. -/
 theorem Multiset.finsum_count_nsmul_eq_sum_map {α M : Type*} [DecidableEq α] [AddCommMonoid M]
     (s : Multiset α) (f : α → M) : ∑ᶠ a, s.count a • f a = (s.map f).sum := by
   rw [finsum_eq_sum_of_support_subset _ (s := s.toFinset) fun a ha ↦ ?_,
@@ -611,8 +643,9 @@ theorem Multiset.finsum_count_nsmul_eq_sum_map {α M : Type*} [DecidableEq α] [
   exact Finset.mem_coe.2 <| Multiset.mem_toFinset.2 <|
     Multiset.count_ne_zero.1 fun h ↦ ha (by simp [h])
 
-/-- The multiplicities of the elements of a multiset, summed with `finsum` over the whole type,
-add up to its cardinality. This is the `finsum` form of `Multiset.toFinset_sum_count_eq`. -/
+/-- The multiplicities of the elements of a multiset, summed with {name}`finsum` over the whole
+type, add up to its cardinality. This is the {name}`finsum` form of
+{name}`Multiset.toFinset_sum_count_eq`. -/
 @[simp]
 theorem Multiset.finsum_count_eq_card {α R : Type*} [DecidableEq α] [AddCommMonoidWithOne R]
     (s : Multiset α) : ∑ᶠ a, (s.count a : R) = Multiset.card s := by
@@ -621,7 +654,7 @@ theorem Multiset.finsum_count_eq_card {α R : Type*} [DecidableEq α] [AddCommMo
 
 namespace Set.Finite
 
-/-- Exchanging `f ∈ B` for `e ∉ B` preserves the sum after adding back the removed weight
+/-- Exchanging $`f \in B` for $`e \notin B` preserves the sum after adding back the removed weight
 on the left and the inserted weight on the right. No cancellation is needed. -/
 theorem finsum_mem_insert_sdiff_singleton_add {α R : Type*} [AddCommMonoid R]
     {B : Set α} {w : α → R} {e f : α} (hB : B.Finite) (he : e ∉ B) (hf : f ∈ B) :
@@ -630,10 +663,10 @@ theorem finsum_mem_insert_sdiff_singleton_add {α R : Type*} [AddCommMonoid R]
     ← finsum_mem_add_sdiff (singleton_subset_iff.2 hf) hB, finsum_mem_singleton]
   ac_rfl
 
-/-- Taking the product of `g (f x)` over a finite set `s` factors through the multiset
-`hs.toFinset.val.map f` of values of `f` on `s`. -/
-@[to_additive /-- Summing `g (f x)` over a finite set `s` factors through the multiset
-`hs.toFinset.val.map f` of values of `f` on `s`. -/]
+/-- Taking the product of $`g(f(x))` over a finite set {lean}`s` factors through the multiset
+{lean}`hs.toFinset.val.map f` of values of {lean}`f` on {lean}`s`. -/
+@[to_additive /-- Summing $`g(f(x))` over a finite set {lean}`s` factors through the multiset
+{lean}`hs.toFinset.val.map f` of values of {lean}`f` on {lean}`s`. -/]
 theorem finprod_mem_comp_eq_multiset_prod_map {α β M : Type*} [CommMonoid M] {s : Set α}
     (hs : s.Finite) (f : α → β) (g : β → M) :
     ∏ᶠ x ∈ s, g (f x) = ((hs.toFinset.val.map f).map g).prod := by
@@ -644,10 +677,12 @@ end Set.Finite
 
 namespace Set
 
-/-- For any set `s : Set α`, `f : α → β`, and `g : β → M`, there exists a multiset `m : Multiset β`
-such that `∏ᶠ x ∈ s, g (f x) = (m.map g).prod`. -/
-@[to_additive /-- For any set `s : Set α`, `f : α → β`, and `g : β → M`, there exists a multiset
-`m : Multiset β` such that `∑ᶠ x ∈ s, g (f x) = (m.map g).sum`. -/]
+/-- For any set {lean}`s : Set α`, $`f : \alpha \to \beta`, and $`g : \beta \to M`, there exists a
+multiset $`m` of type {lean}`Multiset β` such that
+$`\prod_{x \in s} g(f(x)) = \operatorname{prod}(\operatorname{map}(g, m))`. -/
+@[to_additive /-- For any set {lean}`s : Set α`, $`f : \alpha \to \beta`, and $`g : \beta \to M`,
+there exists a multiset $`m` of type {lean}`Multiset β` such that
+$`\sum_{x \in s} g(f(x)) = \operatorname{sum}(\operatorname{map}(g, m))`. -/]
 theorem exists_finprod_mem_comp_eq_multiset_prod_map {α β M : Type*} [CommMonoid M]
     (s : Set α) (f : α → β) (g : β → M) :
     ∃ m : Multiset β, ∏ᶠ x ∈ s, g (f x) = (m.map g).prod := by
@@ -656,10 +691,10 @@ theorem exists_finprod_mem_comp_eq_multiset_prod_map {α β M : Type*} [CommMono
       rw [← finprod_mem_inter_mulSupport, ht.finprod_mem_comp_eq_multiset_prod_map]⟩
   · exact ⟨0, by rw [finprod_mem_eq_one_of_infinite ht, Multiset.map_zero, Multiset.prod_zero]⟩
 
-/-- The product of a constant `c` over a set `s` is `c ^ s.ncard`. For infinite `s` both sides are
-`1`, since `s.ncard = 0`. -/
-@[to_additive (attr := simp) /-- The sum of a constant `c` over a set `s` is `s.ncard • c`. For
-infinite `s` both sides are `0`, since `s.ncard = 0`. -/]
+/-- The product of a constant {lean}`c` over a set {lean}`s` is {lean}`c ^ s.ncard`. For infinite
+{lean}`s` both sides are $`1`, since {lean}`s.ncard = 0`. -/
+@[to_additive (attr := simp) /-- The sum of a constant {lean}`c` over a set {lean}`s` is
+{lean}`s.ncard • c`. For infinite {lean}`s` both sides are $`0`, since {lean}`s.ncard = 0`. -/]
 theorem finprod_mem_const {α M : Type*} [CommMonoid M] (s : Set α) (c : M) :
     ∏ᶠ _ ∈ s, c = c ^ s.ncard := by
   by_cases hs : s.Finite

@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Algebra maps under an algebra in `CommAlgCat`
+# Algebra maps under an algebra in {name}`CommAlgCat`
 
-Let `A` and `B` be commutative `R`-algebras with `B` an `A`-algebra, and let `C` be an `R`-algebra
-and an `A`-algebra compatibly. Then `A`-algebra maps `B →ₐ[A] C` are the same as morphisms
-`B ⟶ C` in `CommAlgCat R` whose composite with the structure map `A ⟶ B` is the structure map
-`A ⟶ C`.
+Let $`A` and $`B` be commutative $`R`-algebras with $`B` an $`A`-algebra, and let $`C` be an
+$`R`-algebra and an $`A`-algebra compatibly. Then $`A`-algebra maps $`B \to_{A} C` are the same as
+morphisms $`B \longrightarrow C` in {name}`CommAlgCat` $`R` whose composite with the structure map
+$`A \longrightarrow B` is the structure map $`A \longrightarrow C`.
 
 ## Main declarations
 
-* `CommAlgCat.ofHom_comp_ofHom_restrictScalars`: an `A`-algebra map is a morphism under `A`.
-* `CommAlgCat.algHomOfComp`: a morphism under `A` is an `A`-algebra map.
+* {forward}`CommAlgCat.ofHom_comp_ofHom_restrictScalars`: an $`A`-algebra map is a morphism under
+  $`A`.
+* {forward}`CommAlgCat.algHomOfComp`: a morphism under $`A` is an $`A`-algebra map.
 -/
 
 public section
@@ -32,14 +36,16 @@ namespace CommAlgCat
 variable {R : Type u} [CommRing R] {A B : CommAlgCat.{v} R} [Algebra A B] [IsScalarTower R A B]
   {C : Type v} [CommRing C] [Algebra R C] [Algebra A C] [IsScalarTower R A C]
 
-/-- An `A`-algebra map `B →ₐ[A] C` is a morphism `B ⟶ C` of `R`-algebras under `A`. -/
+/-- An {lean}`A`-algebra map {lean}`B →ₐ[A] C` is a morphism $`B \longrightarrow C` of
+{lean}`R`-algebras under {lean}`A`. -/
 lemma ofHom_comp_ofHom_restrictScalars (g : B →ₐ[A] C) :
     ofHom (IsScalarTower.toAlgHom R A B) ≫ ofHom (g.restrictScalars R) =
       ofHom (IsScalarTower.toAlgHom R A C) := by
   ext a
   exact g.commutes a
 
-/-- A morphism `B ⟶ C` of `R`-algebras under `A` is an `A`-algebra map. -/
+/-- A morphism $`B \longrightarrow C` of {lean}`R`-algebras under {lean}`A` is an {lean}`A`-algebra
+map. -/
 def algHomOfComp (h : B ⟶ of R C)
     (hh : ofHom (IsScalarTower.toAlgHom R A B) ≫ h = ofHom (IsScalarTower.toAlgHom R A C)) :
     B →ₐ[A] C :=

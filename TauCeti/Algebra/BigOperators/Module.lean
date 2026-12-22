@@ -10,38 +10,45 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Algebra.Module.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums in modules: summation by parts and centring at a weighted mean
 
-Mathlib's `Finset.sum_range_by_parts'` differences the module factor in `∑ i ∈ range n, f i • g i`.
-Arithmetic sums over `Icc 1 (m + 1)` index their partial sums from `1` rather than `0`; reindexing
-`range (m + 1)` along `i ↦ 1 + i` transfers `Finset.sum_range_by_parts'` directly to
-`Icc 1 (m + 1)`. Iterating on `Icc 1 (m + 2)` — optionally after subtracting a constant shift `μ`
-from the first partial sums so that zero-mean periodic sequences retain bounded iterated partial
-sums — expresses `∑ i ∈ Icc 1 (m + 2), f i • g i` in terms of the second forward differences of `g`.
+Mathlib's {name}`Finset.sum_range_by_parts'` differences the module factor in
+$`\sum_{i \in \operatorname{range}(n)} f(i) \bullet g(i)`. Arithmetic sums over
+{forward_lean (ns := Finset)}`Icc 1 (m + 1)` index their partial sums from $`1` rather than $`0`;
+reindexing {forward_lean (ns := Finset)}`range (m + 1)` along $`i \mapsto 1 + i` transfers
+{name}`Finset.sum_range_by_parts'` directly to {forward_lean (ns := Finset)}`Icc 1 (m + 1)`.
+Iterating on {forward_lean (ns := Finset)}`Icc 1 (m + 2)` — optionally after subtracting a constant
+shift $`\mu` from the first partial sums so that zero-mean periodic sequences retain bounded
+iterated partial sums — expresses $`\sum_{i \in \operatorname{Icc}(1, m + 2)} f(i) \bullet g(i)` in
+terms of the second forward differences of $`g`.
 
 ## Main results
 
-* `Finset.sum_Icc_succ_by_parts'`: summation by parts on `Icc 1 (m + 1)`, differencing the module
-  factor `g` against the partial sums `i ↦ ∑ j ∈ Icc 1 i, f j`.
-* `Finset.sum_Icc_add_two_by_parts'_sub` and `Finset.sum_Icc_add_two_by_parts'`: second-order
-  summation by parts on `Icc 1 (m + 2)` with and without a constant shift `μ` subtracted from the
-  first partial sums.
-* `TauCeti.sum_smul_sub_sum_smul`: weights summing to one centre points at their weighted mean,
-  `∑ j, p_j • (x_j - ∑ l, p_l • x_l) = 0`.
-* `TauCeti.sum_mul_map_sub_smul_sub_sum_smul`: in the sum
-  `∑ j, (p_j f(x_j - c)) • (x_j - μ)` with `μ = ∑ l, p_l • x_l` and `f` linear, the centre `c`
-  can be replaced by `μ`.
+* {forward}`Finset.sum_Icc_succ_by_parts'`: summation by parts on
+  {forward_lean (ns := Finset)}`Icc 1 (m + 1)`, differencing the module factor $`g` against the
+  partial sums $`i \mapsto \sum_{j \in \operatorname{Icc}(1, i)} f(j)`.
+* {forward}`Finset.sum_Icc_add_two_by_parts'_sub` and {forward}`Finset.sum_Icc_add_two_by_parts'`:
+  second-order summation by parts on {forward_lean (ns := Finset)}`Icc 1 (m + 2)` with and without a
+  constant shift $`\mu` subtracted from the first partial sums.
+* {forward}`TauCeti.sum_smul_sub_sum_smul`: weights summing to one centre points at their weighted
+  mean, $`\sum_j p_j \bullet (x_j - \sum_l p_l \bullet x_l) = 0`.
+* {forward}`TauCeti.sum_mul_map_sub_smul_sub_sum_smul`: in the sum
+  $`\sum_j (p_j f(x_j - c)) \bullet (x_j - \mu)` with $`\mu = \sum_l p_l \bullet x_l` and $`f`
+  linear, the centre $`c` can be replaced by $`\mu`.
 -/
 
 public section
 
 namespace Finset
 
-/-- **Summation by parts** on `Icc 1 (m + 1)`, differencing the second (module) factor against the
-partial sums `∑ j ∈ Icc 1 i, f j`: the `Icc 1`-indexed counterpart of
-`Finset.sum_range_by_parts'`. -/
+/-- *Summation by parts* on {lean}`Icc 1 (m + 1)`, differencing the second (module) factor against
+the partial sums $`\sum_{j \in \operatorname{Icc}(1, i)} f(j)`: the {lean}`Icc 1`-indexed
+counterpart of {name}`Finset.sum_range_by_parts'`. -/
 theorem sum_Icc_succ_by_parts' {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     (f : ℕ → R) (g : ℕ → M) (m : ℕ) :
     ∑ i ∈ Icc 1 (m + 1), f i • g i =
@@ -51,10 +58,10 @@ theorem sum_Icc_succ_by_parts' {R M : Type*} [Ring R] [AddCommGroup M] [Module R
   simpa only [Nat.add_sub_cancel, Nat.add_comm 1, Nat.add_assoc] using
     sum_range_by_parts' (fun i ↦ f (1 + i)) (fun i ↦ g (1 + i)) (m + 1)
 
-/-- **Shifted second-order summation by parts** on `Icc 1 (m + 2)`, expressing
-`∑ i ∈ Icc 1 (m + 2), f i • g i` in terms of the second forward differences of `g` and the partial
-sums `i ↦ ∑ j ∈ Icc 1 i, ((∑ k ∈ Icc 1 j, f k) - μ)` of the `μ`-shifted first partial sums of
-`f`. -/
+/-- *Shifted second-order summation by parts* on {lean}`Icc 1 (m + 2)`, expressing
+{lean}`∑ i ∈ Icc 1 (m + 2), f i • g i` in terms of the second forward differences of {lean}`g` and
+the partial sums {lean}`fun i ↦ ∑ j ∈ Icc 1 i, ((∑ k ∈ Icc 1 j, f k) - μ)` of the {lean}`μ`-shifted
+first partial sums of {lean}`f`. -/
 theorem sum_Icc_add_two_by_parts'_sub {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     (f : ℕ → R) (g : ℕ → M) (μ : R) (m : ℕ) :
     ∑ i ∈ Icc 1 (m + 2), f i • g i =
@@ -76,8 +83,9 @@ theorem sum_Icc_add_two_by_parts'_sub {R M : Type*} [Ring R] [AddCommGroup M] [M
   rw [hsbp1, hsplit, hsbp2]
   abel
 
-/-- **Second-order summation by parts** on `Icc 1 (m + 2)`, differencing the module factor `g`
-twice against the iterated partial sums `i ↦ ∑ j ∈ Icc 1 i, ∑ k ∈ Icc 1 j, f k`. -/
+/-- *Second-order summation by parts* on {lean}`Icc 1 (m + 2)`, differencing the module factor
+{lean}`g` twice against the iterated partial sums {lean}`fun i ↦ ∑ j ∈ Icc 1 i, ∑ k ∈ Icc 1 j, f k`.
+-/
 theorem sum_Icc_add_two_by_parts' {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     (f : ℕ → R) (g : ℕ → M) (m : ℕ) :
     ∑ i ∈ Icc 1 (m + 2), f i • g i =
@@ -95,15 +103,16 @@ namespace TauCeti
 variable {ι R M : Type*} [Fintype ι] [AddCommGroup M]
 
 /-- Weights summing to one centre points at their weighted mean:
-`∑ j, p_j • (x_j - ∑ l, p_l • x_l) = 0`. -/
+$`\sum_j p_j \bullet (x_j - \sum_l p_l \bullet x_l) = 0`. -/
 theorem sum_smul_sub_sum_smul [Semiring R] [Module R M] {p : ι → R} (hp : ∑ j, p j = 1)
     (x : ι → M) :
     ∑ j, p j • (x j - ∑ l, p l • x l) = 0 := by
   simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hp, one_smul, sub_self]
 
-/-- For weights summing to one and a linear form `f`, the centre `c` in
-`∑ j, (p_j f(x_j - c)) • (x_j - μ)` can be replaced by the weighted mean
-`μ = ∑ l, p_l • x_l`: the difference `f(μ - c) • ∑ j, p_j • (x_j - μ)` vanishes. -/
+/-- For weights summing to one and a linear form {lean}`f`, the centre {lean}`c` in
+$`\sum_j (p_j f(x_j - c)) \bullet (x_j - \mu)` can be replaced by the weighted mean
+$`\mu = \sum_l p_l \bullet x_l`: the difference $`f(\mu - c) \bullet \sum_j p_j \bullet (x_j - \mu)`
+vanishes. -/
 theorem sum_mul_map_sub_smul_sub_sum_smul [CommSemiring R] [Module R M] {p : ι → R}
     (hp : ∑ j, p j = 1) (x : ι → M) (f : M →ₗ[R] R) (c : M) :
     ∑ j, (p j * f (x j - c)) • (x j - ∑ l, p l • x l) =

@@ -8,31 +8,37 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import TauCeti.Algebra.Category.CoefficientSemifieldCat.Basic
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free coefficient semifield
 
-The universal coefficient semifield `TauCeti.Qsf K` of subtraction-free rational functions is the
-free coefficient semifield on `K`: renaming the variables makes it a functor from types to
-`TauCeti.CoefficientSemifieldCat`, left adjoint to the forgetful functor. The hom-set bijection
-of the adjunction restricts a homomorphism to the variables, and its inverse is evaluation
-`TauCeti.Qsf.eval`. Its naturality in the two variables is the compatibility of evaluation with
-renaming and with maps of the target.
+The universal coefficient semifield {forward_lean}`TauCeti.Qsf K` of subtraction-free rational
+functions is the free coefficient semifield on $`K`: renaming the variables makes it a functor from
+types to {name}`TauCeti.CoefficientSemifieldCat`, left adjoint to the forgetful functor. The hom-set
+bijection of the adjunction restricts a homomorphism to the variables, and its inverse is evaluation
+{name}`TauCeti.Qsf.eval`. Its naturality in the two variables is the compatibility of evaluation
+with renaming and with maps of the target.
 
 ## Main definitions and results
 
-* `TauCeti.CoefficientSemifieldCat.free`: the functor `K ↦ Qsf K` on types, acting on maps by
-  `TauCeti.Qsf.rename`.
-* `TauCeti.CoefficientSemifieldCat.adj`: `free` is left adjoint to the forgetful functor.
-* `TauCeti.CoefficientSemifieldCat.adj_homEquiv_apply`,
-  `TauCeti.CoefficientSemifieldCat.adj_homEquiv_symm_apply_hom`: the hom-set bijection is
+* {forward}`TauCeti.CoefficientSemifieldCat.free`: the functor {lean}`fun K => TauCeti.Qsf K` on
+  types, acting on maps by {name}`TauCeti.Qsf.rename`.
+* {forward}`TauCeti.CoefficientSemifieldCat.adj`:
+  {forward (full := TauCeti.CoefficientSemifieldCat.free)}`free` is left adjoint to the forgetful
+  functor.
+* {forward}`TauCeti.CoefficientSemifieldCat.adj_homEquiv_apply`,
+  {forward}`TauCeti.CoefficientSemifieldCat.adj_homEquiv_symm_apply_hom`: the hom-set bijection is
   restriction to the variables, with inverse evaluation.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §2, Definition 2.2.
-* Mathlib's `ModuleCat.adj` and `CommRingCat.adj`, for the naming.
+* Mathlib's {name (scope := "Mathlib.Algebra.Category.ModuleCat.Adjunctions")}`ModuleCat.adj` and
+  {name (scope := "Mathlib.Algebra.Category.Ring.Adjunctions")}`CommRingCat.adj`, for the naming.
 -/
 
 public section
@@ -45,8 +51,8 @@ namespace TauCeti.CoefficientSemifieldCat
 
 open Qsf
 
-/-- The free coefficient semifield functor: `K ↦ Qsf K`, acting on maps by renaming the
-variables. -/
+/-- The free coefficient semifield functor: {lean}`fun K => TauCeti.Qsf K`, acting on maps by
+renaming the variables. -/
 -- `@[expose]`: the statements below need `free.obj K` to unfold to `of (Qsf K)`. Without it,
 -- `free_map_hom` fails with `Type mismatch: rename ⇑(ConcreteCategory.hom r) has type
 -- CoefficientSemifieldHom (Qsf K) (Qsf L) but is expected to have type
@@ -65,8 +71,8 @@ noncomputable def free : Type u ⥤ CoefficientSemifieldCat.{u} where
 theorem free_map_hom {K L : Type u} (r : K ⟶ L) : (free.map r).hom = rename r :=
   hom_ofHom _
 
-/-- **`Qsf K` is the free coefficient semifield on `K`.** Evaluation identifies homomorphisms
-`Qsf K → P` with maps `K → P`, naturally in `K` and `P`. -/
+/-- *{forward_lean}`Qsf K` is the free coefficient semifield on $`K`.* Evaluation identifies
+homomorphisms {forward_lean}`Qsf K → P` with maps $`K \to P`, naturally in $`K` and $`P`. -/
 noncomputable def adj : free.{u} ⊣ forget CoefficientSemifieldCat.{u} :=
   Adjunction.mkOfHomEquiv
     { homEquiv K P :=
@@ -84,7 +90,7 @@ noncomputable def adj : free.{u} ⊣ forget CoefficientSemifieldCat.{u} :=
         ext i
         exact CoefficientSemifieldHom.comp_apply _ _ _ }
 
-/-- The hom-set bijection of `adj` restricts a homomorphism to the variables. -/
+/-- The hom-set bijection of {name}`adj` restricts a homomorphism to the variables. -/
 @[simp]
 theorem adj_homEquiv_apply {K : Type u} {P : CoefficientSemifieldCat.{u}} (f : free.obj K ⟶ P)
     (i : K) : adj.homEquiv K P f i = f.hom (X i) := by
@@ -92,7 +98,7 @@ theorem adj_homEquiv_apply {K : Type u} {P : CoefficientSemifieldCat.{u}} (f : f
   -- `TypeCat.ofHom g i` is `g i` by definition.
   rfl
 
-/-- The inverse of the hom-set bijection of `adj` is evaluation. -/
+/-- The inverse of the hom-set bijection of {name}`adj` is evaluation. -/
 @[simp]
 theorem adj_homEquiv_symm_apply_hom {K : Type u} {P : CoefficientSemifieldCat.{u}}
     (y : K ⟶ (forget CoefficientSemifieldCat).obj P) :

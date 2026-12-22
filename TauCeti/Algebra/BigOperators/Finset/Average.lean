@@ -7,31 +7,36 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra of finite averages
 
-Over a ring in which the number of terms is invertible, the average `⅟#s • ∑ i ∈ s, f i` of a
-family is the usual normalised sum. Averaging a constant family returns the constant. This is the
-step that closes averaging arguments (Reynolds operators, Bochner averages, Maschke-type
-projections) once the averaged terms have been shown to coincide.
+Over a ring in which the number of terms is invertible, the average
+$`\frac{1}{\#s} \bullet \sum_{i \in s} f(i)` of a family is the usual normalised sum. Averaging a
+constant family returns the constant. This is the step that closes averaging arguments (Reynolds
+operators, Bochner averages, Maschke-type projections) once the averaged terms have been shown to
+coincide.
 
-The mean of a nonempty finite family in an ordered `ℚ≥0`-module with finite joins is at most its
-supremum.
+The mean of a nonempty finite family in an ordered $`\mathbb{Q}\ge0`-module with finite joins is at
+most its supremum.
 
-Over any ring in which `#s` is invertible, the squared deviation from an average expands into the
+Over any ring in which $`\#s` is invertible, the squared deviation from an average expands into the
 double sum of centered products. This identity is useful for second-moment calculations without any
 independence assumptions.
 
 ## Main results
 
-* `Finset.invOf_card_smul_sum_const`: `⅟#s • ∑ _i ∈ s, v = v`.
-* `Fintype.invOf_card_smul_sum_const`: the same over all of a finite type.
-* `Finset.expect_le_sup'`: the mean over a nonempty finset is at most its `Finset.sup'`.
-* `Fintype.expect_le_ciSup`: the mean of a nonempty finite family is at most its supremum.
-* `Finset.invOf_card_mul_sum_sub_sq`: the squared deviation as a double sum over any ring in which
-  `#s` is invertible.
-* `Finset.inv_card_mul_sum_sub_sq`: the division-ring form when `(#s : R) ≠ 0`.
+* {forward}`Finset.invOf_card_smul_sum_const`: $`\frac{1}{\#s} \bullet \sum_{i \in s} v = v`.
+* {forward}`Fintype.invOf_card_smul_sum_const`: the same over all of a finite type.
+* {forward}`Finset.expect_le_sup'`: the mean over a nonempty finset is at most its
+  {name}`Finset.sup'`.
+* {forward}`Fintype.expect_le_ciSup`: the mean of a nonempty finite family is at most its supremum.
+* {forward}`Finset.invOf_card_mul_sum_sub_sq`: the squared deviation as a double sum over any ring
+  in which $`\#s` is invertible.
+* {forward}`Finset.inv_card_mul_sum_sub_sq`: the division-ring form when $`(\#s : R) \ne 0`.
 -/
 
 public section
@@ -58,16 +63,16 @@ end Invertible
 
 section Expect
 
-/-- The mean over a nonempty finset in an ordered `ℚ≥0`-module with finite joins is at most its
-supremum. -/
+/-- The mean over a nonempty finset in an ordered $`\mathbb{Q}\ge0`-module with finite joins is at
+most its supremum. -/
 theorem Finset.expect_le_sup' {ι α : Type*} [SemilatticeSup α] [AddCommMonoid α]
     [IsOrderedAddMonoid α] [Module ℚ≥0 α] [PosSMulMono ℚ≥0 α]
     (s : Finset ι) (hs : s.Nonempty) (f : ι → α) :
     𝔼 i ∈ s, f i ≤ s.sup' hs f :=
   Finset.expect_le hs fun _ hi ↦ Finset.le_sup' f hi
 
-/-- The mean of a nonempty finite family in an ordered `ℚ≥0`-module with a conditionally complete
-lattice structure is at most its supremum. -/
+/-- The mean of a nonempty finite family in an ordered $`\mathbb{Q}\ge0`-module with a conditionally
+complete lattice structure is at most its supremum. -/
 theorem Fintype.expect_le_ciSup {ι α : Type*} [Fintype ι] [Nonempty ι]
     [ConditionallyCompleteLattice α] [AddCommMonoid α] [IsOrderedAddMonoid α]
     [Module ℚ≥0 α] [PosSMulMono ℚ≥0 α] (f : ι → α) :
@@ -77,9 +82,9 @@ theorem Fintype.expect_le_ciSup {ι α : Type*} [Fintype ι] [Nonempty ι]
 
 end Expect
 
-/-- **The squared deviation of an average, as a double sum.** Over any ring in which `#s` is
-invertible, the square of `⅟(#s) * ∑ i ∈ s, a i - b` is `⅟(#s) ^ 2` times the double sum of
-`(a i - b) * (a j - b)` over `s × s`. -/
+/-- *The squared deviation of an average, as a double sum.* Over any ring in which $`\#s` is
+invertible, the square of {lean}`⅟(s.card : R) * (∑ i ∈ s, a i) - b` is {lean}`⅟(s.card : R) ^ 2`
+times the double sum of $`(a(i) - b) \cdot (a(j) - b)` over $`s \times s`. -/
 theorem Finset.invOf_card_mul_sum_sub_sq {ι R : Type*} [Ring R] (s : Finset ι)
     [Invertible (s.card : R)] (a : ι → R) (b : R) :
     (⅟(s.card : R) * (∑ i ∈ s, a i) - b) ^ 2 =
@@ -90,9 +95,10 @@ theorem Finset.invOf_card_mul_sum_sub_sq {ι R : Type*} [Ring R] (s : Finset ι)
     rw [Finset.sum_sub_distrib, mul_sub, hconst]
   rw [h1, (Nat.cast_commute _ _).invOf_left.mul_pow, sq (∑ i ∈ s, (a i - b)), Finset.sum_mul_sum]
 
-/-- **The squared deviation of an average, as a double sum.** Over a division ring in which
-`(#s : R) ≠ 0`, the square of `(#s)⁻¹ * ∑ i ∈ s, a i - b` is `(#s)⁻¹ ^ 2` times the double sum of
-`(a i - b) * (a j - b)` over `s × s`. -/
+/-- *The squared deviation of an average, as a double sum.* Over a division ring in which
+$`(\#s : R) \ne 0`, the square of {lean}`(s.card : R)⁻¹ * (∑ i ∈ s, a i) - b` is
+{lean}`(s.card : R)⁻¹ ^ 2` times the double sum of $`(a(i) - b) \cdot (a(j) - b)` over
+$`s \times s`. -/
 theorem Finset.inv_card_mul_sum_sub_sq {ι R : Type*} [DivisionRing R] (s : Finset ι)
     (hs : (s.card : R) ≠ 0) (a : ι → R) (b : R) :
     ((s.card : R)⁻¹ * (∑ i ∈ s, a i) - b) ^ 2 =

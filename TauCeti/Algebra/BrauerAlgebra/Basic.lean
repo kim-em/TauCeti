@@ -14,79 +14,89 @@ import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import TauCeti.Combinatorics.Brauer.Associativity
 import TauCeti.Combinatorics.Brauer.WeightedAssociativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer algebra
 
-The **Brauer algebra** `B_k(δ)` on `k` strands with loop value `δ`, over a commutative semiring
-`R`, is the free `R`-module on the Brauer diagrams on `k` strands (`TauCeti.BrauerDiagram k`),
-multiplied by stacking: for diagrams `D₁` and `D₂`,
+The *Brauer algebra* $`B_k(\delta)` on $`k` strands with loop value $`\delta`, over a commutative
+semiring $`R`, is the free $`R`-module on the Brauer diagrams on $`k` strands
+({forward_lean}`TauCeti.BrauerDiagram k`), multiplied by stacking: for diagrams $`D_1` and $`D_2`,
 
-`D₁ * D₂ = δ ^ c • (D₁ ∘ D₂)`,
+$`D_1 \cdot D_2 = \delta^c \cdot (D_1 \circ D_2)`,
 
-where `D₁ ∘ D₂ = TauCeti.composeDiagram D₁ D₂` is the diagram read off by placing `D₁` above `D₂`
-and `c = TauCeti.middleLoopCount D₁ D₂` is the number of closed loops left in the middle. It is a
-unital associative `R`-algebra with the identity diagram as unit and the diagrams as a basis, so
-it has rank `(2 * k - 1)‼`. Brauer introduced it because, for `V = ℂⁿ` with its standard
-symmetric form, `B_k(n)` acts on the tensor power `V^{⊗k}` with image the commutant of the
-orthogonal group, and with `δ = -2l` the same holds for the symplectic group on `ℂ^{2l}`. This file
-builds the algebra itself; its action on tensor powers is not constructed here.
+where $`D_1 \circ D_2` = {forward_lean}`TauCeti.composeDiagram D₁ D₂` is the diagram read off by
+placing $`D_1` above $`D_2` and {forward_lean}`c = TauCeti.middleLoopCount D₁ D₂` is the number of
+closed loops left in the middle. It is a unital associative $`R`-algebra with the identity diagram
+as unit and the diagrams as a basis, so it has rank $`(2k - 1)!!`. Brauer introduced it because, for
+$`V = \mathbb{C}^n` with its standard symmetric form, $`B_k(n)` acts on the tensor power
+$`V^{\otimes k}` with image the commutant of the orthogonal group, and with $`\delta = -2l` the same
+holds for the symplectic group on $`\mathbb{C}^{2l}`. This file builds the algebra itself; its
+action on tensor powers is not constructed here.
 
 All of the combinatorics is already available: stacking is associative
-(`TauCeti.composeDiagram_assoc`), the loop counts of the two bracketings of a triple stack agree
-(`TauCeti.middleLoopCount_add_middleLoopCount_composeDiagram`), and the identity diagram is a
-two-sided unit for stacking that closes no loop. Those are exactly the associativity and unit laws
-of the multiplication on the diagram basis, and bilinear extension does the rest.
+({name}`TauCeti.composeDiagram_assoc`), the loop counts of the two bracketings of a triple stack
+agree ({name}`TauCeti.middleLoopCount_add_middleLoopCount_composeDiagram`), and the identity diagram
+is a two-sided unit for stacking that closes no loop. Those are exactly the associativity and unit
+laws of the multiplication on the diagram basis, and bilinear extension does the rest.
 
-The symmetric group sits inside: a permutation diagram closes no loop against anything, and
-stacking permutation diagrams multiplies the permutations (`TauCeti.composeDiagram_permToBrauer`),
-so `σ ↦ permToBrauer σ` extends to an injective algebra map from the group algebra of `Sₖ`
-(`TauCeti.BrauerAlgebra.ofPerm`). The cap-cup generators satisfy Brauer's relations
-`e * e = δ • e`, `s * e = e = e * s` and `σ e_{a,b} σ⁻¹ = e_{σ a, σ b}`.
+The symmetric group sits inside: a permutation diagram closes no loop against anything, and stacking
+permutation diagrams multiplies the permutations ({name}`TauCeti.composeDiagram_permToBrauer`), so
+{lean}`fun σ ↦ TauCeti.permToBrauer σ` extends to an injective algebra map from the group algebra of
+$`S_k` ({forward}`TauCeti.BrauerAlgebra.ofPerm`). The cap-cup generators satisfy Brauer's relations
+$`e \cdot e = \delta \cdot e`, $`s \cdot e = e = e \cdot s` and
+$`\sigma e_{a,b} \sigma^{-1} = e_{\sigma a, \sigma b}`.
 
 ## Main definitions
 
-* `TauCeti.BrauerAlgebra R δ k`: the Brauer algebra, with its coefficients
-  `TauCeti.BrauerAlgebra.coeff` in the diagram basis.
-* `TauCeti.BrauerAlgebra.of`: the basis element of a Brauer diagram.
-* `TauCeti.BrauerAlgebra.basis`: the diagram basis.
-* `TauCeti.BrauerAlgebra.lift`: the algebra map out of the Brauer algebra extending an assignment
-  on the diagrams that sends the identity diagram to `1` and obeys the loop rule.
-* `TauCeti.BrauerAlgebra.ofPerm`: the algebra map from the group algebra of `Sₖ`.
+* {forward_lean}`TauCeti.BrauerAlgebra R δ k`: the Brauer algebra, with its coefficients
+  {forward}`TauCeti.BrauerAlgebra.coeff` in the diagram basis.
+* {forward}`TauCeti.BrauerAlgebra.of`: the basis element of a Brauer diagram.
+* {forward}`TauCeti.BrauerAlgebra.basis`: the diagram basis.
+* {forward}`TauCeti.BrauerAlgebra.lift`: the algebra map out of the Brauer algebra extending an
+  assignment on the diagrams that sends the identity diagram to $`1` and obeys the loop rule.
+* {forward}`TauCeti.BrauerAlgebra.ofPerm`: the algebra map from the group algebra of $`S_k`.
 
 ## Main results
 
-* `TauCeti.BrauerAlgebra.of_mul_of`: **the loop rule**, the multiplication on the diagram basis,
-  and `TauCeti.BrauerAlgebra.of_mul_of_of_middleLoopCount_eq_zero`: a loop-free stack is a product.
-* `TauCeti.BrauerAlgebra.one_def`: the unit is the identity diagram.
-* `TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`: the Brauer algebra has rank `(2 * k - 1)‼`.
-* `TauCeti.BrauerAlgebra.algHom_ext`: an algebra map out of the Brauer algebra is determined by
-  its values on the diagrams; `TauCeti.BrauerAlgebra.eq_lift` identifies it with a lift.
-* `TauCeti.BrauerAlgebra.ofPerm_injective`: the group algebra of `Sₖ` embeds.
-* `TauCeti.BrauerAlgebra.of_capCup_mul_of_capCup`,
-  `TauCeti.BrauerAlgebra.of_permToBrauer_swap_mul_of_capCup` and
-  `TauCeti.BrauerAlgebra.of_capCup_mul_of_permToBrauer_swap`: the relations `e * e = δ • e`,
-  `s * e = e` and `e * s = e`.
-* `TauCeti.BrauerAlgebra.of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv`: the relation
-  `σ e_{a,b} σ⁻¹ = e_{σ a, σ b}`.
+* {forward}`TauCeti.BrauerAlgebra.of_mul_of`: *the loop rule*, the multiplication on the diagram
+  basis, and {forward}`TauCeti.BrauerAlgebra.of_mul_of_of_middleLoopCount_eq_zero`: a loop-free
+  stack is a product.
+* {forward}`TauCeti.BrauerAlgebra.one_def`: the unit is the identity diagram.
+* {forward}`TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`: the Brauer algebra has rank
+  $`(2k - 1)!!`.
+* {forward}`TauCeti.BrauerAlgebra.algHom_ext`: an algebra map out of the Brauer algebra is
+  determined by its values on the diagrams; {forward}`TauCeti.BrauerAlgebra.eq_lift` identifies it
+  with a lift.
+* {forward}`TauCeti.BrauerAlgebra.ofPerm_injective`: the group algebra of $`S_k` embeds.
+* {forward}`TauCeti.BrauerAlgebra.of_capCup_mul_of_capCup`,
+  {forward}`TauCeti.BrauerAlgebra.of_permToBrauer_swap_mul_of_capCup` and
+  {forward}`TauCeti.BrauerAlgebra.of_capCup_mul_of_permToBrauer_swap`: the relations
+  $`e \cdot e = \delta \cdot e`, $`s \cdot e = e` and $`e \cdot s = e`.
+* {forward}`TauCeti.BrauerAlgebra.of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv`: the
+  relation $`\sigma e_{a,b} \sigma^{-1} = e_{\sigma a, \sigma b}`.
 
 ## Implementation notes
 
-`TauCeti.BrauerAlgebra R δ k` is a one-field structure around the coefficient function
-`BrauerDiagram k →₀ R`, as Mathlib's `MonoidAlgebra` is, rather than a type synonym: the loop value
-`δ` enters only the multiplication, and a structure keeps the loop-weighted product from being
-confused with the pointwise product that `Finsupp` already carries. The additive and module
-structures are transported from the coefficients along `TauCeti.BrauerAlgebra.coeffEquiv`.
+{forward_lean}`TauCeti.BrauerAlgebra R δ k` is a one-field structure around the coefficient
+function {forward_lean}`TauCeti.BrauerDiagram k →₀ R`, as Mathlib's {name}`MonoidAlgebra` is,
+rather than a type synonym: the loop value $`\delta` enters only the multiplication, and a
+structure keeps the loop-weighted product from being confused with the pointwise product that
+{name}`Finsupp` already carries. The additive and module structures are transported from the
+coefficients along {forward}`TauCeti.BrauerAlgebra.coeffEquiv`.
 
-The twisted monoid algebra `TauCeti.twistedMonoidAlgebra` does not apply: it twists a monoid by a
-factor set with values in the units of the base ring, whereas the weight `δ ^ c` of the loop rule
-is not a unit in general (it vanishes at `δ = 0`).
+The twisted monoid algebra
+{name (scope := "TauCeti.Algebra.MonoidAlgebra.Twisted.Basic")}`TauCeti.twistedMonoidAlgebra` does
+not apply: it twists a monoid by a factor set with values in the units of the base ring, whereas the
+weight $`\delta^c` of the loop rule is not a unit in general (it vanishes at $`\delta = 0`).
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §10.1.
 -/
 
@@ -96,11 +106,11 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- **The Brauer algebra** `B_k(δ)` on `k` strands with loop value `δ` over `R`: the free
-`R`-module on the Brauer diagrams on `k` strands, with the multiplication that stacks two diagrams
-and weights the result by `δ` to the number of closed loops left in the middle
-(`TauCeti.BrauerAlgebra.of_mul_of`). An element is given by its coefficients in the diagram
-basis. -/
+/-- *The Brauer algebra* $`B_k(\delta)` on {lean}`k` strands with loop value {lean}`δ` over
+{lean}`R`: the free {lean}`R`-module on the Brauer diagrams on {lean}`k` strands, with the
+multiplication that stacks two diagrams and weights the result by {lean}`δ` to the number of closed
+loops left in the middle ({forward}`TauCeti.BrauerAlgebra.of_mul_of`). An element is given by its
+coefficients in the diagram basis. -/
 structure BrauerAlgebra (R : Type*) [CommSemiring R] (δ : R) (k : ℕ) where
   /-- The element of the Brauer algebra with the given coefficients in the diagram basis. -/
   ofCoeff ::
@@ -182,7 +192,8 @@ theorem coeffLinearEquiv_symm_apply (f : BrauerDiagram k →₀ R) :
 
 variable (δ) in
 /-- The loop-weighted stacking on coefficients, as a bilinear map: on basis vectors it sends
-`(D₁, D₂)` to `δ ^ middleLoopCount D₁ D₂` times the basis vector of `composeDiagram D₁ D₂`. -/
+$`(D_1, D_2)` to $`\delta^{\operatorname{middleLoopCount}(D_1, D_2)}` times the basis vector of
+{forward_lean}`composeDiagram D₁ D₂`. -/
 noncomputable def mulCoeff :
     (BrauerDiagram k →₀ R) →ₗ[R] (BrauerDiagram k →₀ R) →ₗ[R] (BrauerDiagram k →₀ R) :=
   Finsupp.lsum R fun D₁ => LinearMap.smulRight LinearMap.id
@@ -198,8 +209,8 @@ theorem mulCoeff_single_single (D₁ D₂ : BrauerDiagram k) (a b : R) :
   ring
 
 /-- The loop-weighted stacking is associative: this is where the associativity of stacking
-(`TauCeti.composeDiagram_assoc`) and the agreement of the loop counts of the two bracketings
-(`TauCeti.middleLoopCount_add_middleLoopCount_composeDiagram`) enter. -/
+({name}`TauCeti.composeDiagram_assoc`) and the agreement of the loop counts of the two bracketings
+({name}`TauCeti.middleLoopCount_add_middleLoopCount_composeDiagram`) enter. -/
 theorem mulCoeff_assoc (f g h : BrauerDiagram k →₀ R) :
     mulCoeff δ (mulCoeff δ f g) h = mulCoeff δ f (mulCoeff δ g h) := by
   induction f using Finsupp.induction_linear with
@@ -249,7 +260,7 @@ theorem coeff_mul (x y : BrauerAlgebra R δ k) : (x * y).coeff = mulCoeff δ x.c
 noncomputable instance : One (BrauerAlgebra R δ k) where
   one := ofCoeff (Finsupp.single (permToBrauer 1) 1)
 
-/-- The coefficients of the unit: the identity diagram, with coefficient `1`. -/
+/-- The coefficients of the unit: the identity diagram, with coefficient $`1`. -/
 theorem coeff_one : (1 : BrauerAlgebra R δ k).coeff = Finsupp.single (permToBrauer 1) 1 := (rfl)
 
 noncomputable instance instSemiring : Semiring (BrauerAlgebra R δ k) where
@@ -288,7 +299,7 @@ end Ring
 
 /-! ### The diagram basis -/
 
-/-- The basis element of the Brauer algebra at the Brauer diagram `D`. -/
+/-- The basis element of the Brauer algebra at the Brauer diagram {lean}`D`. -/
 noncomputable def of (D : BrauerDiagram k) : BrauerAlgebra R δ k :=
   ofCoeff (Finsupp.single D 1)
 
@@ -302,7 +313,7 @@ theorem ofCoeff_single (D : BrauerDiagram k) (r : R) :
     (ofCoeff (Finsupp.single D r) : BrauerAlgebra R δ k) = r • of D :=
   ext <| by simp [Finsupp.smul_single]
 
-/-- **The loop rule.** The product of two diagrams is their stack, weighted by `δ` to the number
+/-- *The loop rule.* The product of two diagrams is their stack, weighted by {lean}`δ` to the number
 of closed loops left in the middle. -/
 @[simp]
 theorem of_mul_of (D₁ D₂ : BrauerDiagram k) :
@@ -311,8 +322,8 @@ theorem of_mul_of (D₁ D₂ : BrauerDiagram k) :
   ext : 1
   simp [coeff_mul, mulCoeff_single_single, Finsupp.smul_single]
 
-/-- **A loop-free stack is a product**: when stacking `D₁` above `D₂` closes up no loop, the product
-of the two diagrams is their composite, with no power of `δ`. -/
+/-- *A loop-free stack is a product*: when stacking {lean}`D₁` above {lean}`D₂` closes up no loop,
+the product of the two diagrams is their composite, with no power of {lean}`δ`. -/
 theorem of_mul_of_of_middleLoopCount_eq_zero {D₁ D₂ : BrauerDiagram k}
     (h : middleLoopCount D₁ D₂ = 0) :
     (of D₁ * of D₂ : BrauerAlgebra R δ k) = of (composeDiagram D₁ D₂) := by
@@ -322,7 +333,7 @@ theorem of_mul_of_of_middleLoopCount_eq_zero {D₁ D₂ : BrauerDiagram k}
 theorem one_def : (1 : BrauerAlgebra R δ k) = of (permToBrauer 1) := ext coeff_one
 
 variable (R δ k) in
-/-- **The diagram basis** of the Brauer algebra. -/
+/-- *The diagram basis* of the Brauer algebra. -/
 noncomputable def basis : Module.Basis (BrauerDiagram k) R (BrauerAlgebra R δ k) :=
   .ofRepr (coeffLinearEquiv R δ k)
 
@@ -337,13 +348,13 @@ instance : Module.Free R (BrauerAlgebra R δ k) := .of_basis (basis R δ k)
 instance : Module.Finite R (BrauerAlgebra R δ k) := .of_basis (basis R δ k)
 
 variable (R δ k) in
-/-- **The rank of the Brauer algebra**: it is free on the `(2 * k - 1)‼` Brauer diagrams on `k`
-strands. -/
+/-- *The rank of the Brauer algebra*: it is free on the {lean}`(2 * k - 1)‼` Brauer diagrams on
+{lean}`k` strands. -/
 theorem finrank_eq_doubleFactorial [StrongRankCondition R] :
     Module.finrank R (BrauerAlgebra R δ k) = (2 * k - 1)‼ := by
   rw [Module.finrank_eq_card_basis (basis R δ k), card_brauerDiagram]
 
-/-- **An algebra map out of the Brauer algebra is determined by its values on the diagrams.** -/
+/-- *An algebra map out of the Brauer algebra is determined by its values on the diagrams.* -/
 @[ext]
 theorem algHom_ext {A : Type*} [Semiring A] [Algebra R A] {f g : BrauerAlgebra R δ k →ₐ[R] A}
     (h : ∀ D, f (of D) = g (of D)) : f = g :=
@@ -353,8 +364,8 @@ section lift
 
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-/-- **Maps out of the Brauer algebra.** An assignment of elements of an `R`-algebra to the
-diagrams that sends the identity diagram to `1` and obeys the loop rule extends to an algebra
+/-- *Maps out of the Brauer algebra.* An assignment of elements of an {lean}`R`-algebra to the
+diagrams that sends the identity diagram to $`1` and obeys the loop rule extends to an algebra
 map. -/
 noncomputable def lift (F : BrauerDiagram k → A) (h_one : F (permToBrauer 1) = 1)
     (h_mul : ∀ D₁ D₂, F D₁ * F D₂ = δ ^ middleLoopCount D₁ D₂ • F (composeDiagram D₁ D₂)) :
@@ -393,7 +404,7 @@ theorem of_permToBrauer_mul_of_permToBrauer (σ τ : Equiv.Perm (Fin k)) :
   simp
 
 variable (R δ k) in
-/-- **The group algebra of `Sₖ` inside the Brauer algebra**: the algebra map sending a permutation
+/-- *The group algebra of $`S_k` inside the Brauer algebra*: the algebra map sending a permutation
 to its diagram. -/
 noncomputable def ofPerm : MonoidAlgebra R (Equiv.Perm (Fin k)) →ₐ[R] BrauerAlgebra R δ k :=
   MonoidAlgebra.lift R _ _
@@ -407,7 +418,7 @@ theorem ofPerm_single (σ : Equiv.Perm (Fin k)) (r : R) :
   MonoidAlgebra.lift_single ..
 
 /-- The coefficients of the image of an element of the group algebra are its coefficients moved
-along `permToBrauer`. -/
+along {name}`permToBrauer`. -/
 theorem coeff_ofPerm (x : MonoidAlgebra R (Equiv.Perm (Fin k))) :
     (ofPerm R δ k x).coeff = Finsupp.mapDomain permToBrauer x.coeff := by
   induction x using MonoidAlgebra.induction_linear with
@@ -415,7 +426,7 @@ theorem coeff_ofPerm (x : MonoidAlgebra R (Equiv.Perm (Fin k))) :
   | add x y hx hy => simp [hx, hy, Finsupp.mapDomain_add]
   | single σ r => simp [Finsupp.smul_single]
 
-/-- **The group algebra of `Sₖ` embeds in the Brauer algebra**, because distinct permutations
+/-- *The group algebra of $`S_k` embeds in the Brauer algebra*, because distinct permutations
 have distinct diagrams. -/
 theorem ofPerm_injective : Function.Injective (ofPerm R δ k) := fun x y h => by
   have := congrArg coeff h
@@ -424,12 +435,13 @@ theorem ofPerm_injective : Function.Injective (ofPerm R δ k) := fun x y h => by
 
 /-! ### Brauer's relations for the cap-cup generators -/
 
-/-- **`e * e = δ • e`**: stacking a cap-cup diagram on itself closes exactly one loop. -/
+/-- *$`e \cdot e = \delta \cdot e`*: stacking a cap-cup diagram on itself closes exactly one loop.
+-/
 theorem of_capCup_mul_of_capCup {a b : Fin k} (hab : a ≠ b) :
     (of (capCup a b) * of (capCup a b) : BrauerAlgebra R δ k) = δ • of (capCup a b) := by
   rw [of_mul_of, composeDiagram_capCup_capCup, middleLoopCount_capCup_capCup hab, pow_one]
 
-/-- **`s * e = e`**: the transposition of the pair of a cap-cup diagram, stacked above it, is
+/-- *$`s \cdot e = e`*: the transposition of the pair of a cap-cup diagram, stacked above it, is
 absorbed. -/
 theorem of_permToBrauer_swap_mul_of_capCup (a b : Fin k) :
     (of (permToBrauer (Equiv.swap a b)) * of (capCup a b) : BrauerAlgebra R δ k) =
@@ -437,7 +449,7 @@ theorem of_permToBrauer_swap_mul_of_capCup (a b : Fin k) :
   rw [of_mul_of, composeDiagram_permToBrauer_swap_capCup, middleLoopCount_permToBrauer_left,
     pow_zero, one_smul]
 
-/-- **`e * s = e`**: the transposition of the pair of a cap-cup diagram, stacked below it, is
+/-- *$`e \cdot s = e`*: the transposition of the pair of a cap-cup diagram, stacked below it, is
 absorbed. -/
 theorem of_capCup_mul_of_permToBrauer_swap (a b : Fin k) :
     (of (capCup a b) * of (permToBrauer (Equiv.swap a b)) : BrauerAlgebra R δ k) =
@@ -445,8 +457,9 @@ theorem of_capCup_mul_of_permToBrauer_swap (a b : Fin k) :
   rw [of_mul_of, composeDiagram_capCup_permToBrauer_swap, middleLoopCount_permToBrauer_right,
     pow_zero, one_smul]
 
-/-- **The mixed permutation/generator relation `σ e_{a,b} σ⁻¹ = e_{σ a, σ b}`**: conjugating a
-cap-cup diagram by a permutation diagram renames its pair. -/
+/-- *The mixed permutation/generator relation
+$`\sigma e_{a,b} \sigma^{-1} = e_{\sigma a, \sigma b}`*: conjugating a cap-cup diagram by a
+permutation diagram renames its pair. -/
 theorem of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv (a b : Fin k)
     (σ : Equiv.Perm (Fin k)) :
     (of (permToBrauer σ) * of (capCup a b) * of (permToBrauer σ⁻¹) : BrauerAlgebra R δ k) =

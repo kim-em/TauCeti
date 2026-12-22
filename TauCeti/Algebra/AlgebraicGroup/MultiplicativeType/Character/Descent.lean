@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Faithful
 import TauCeti.Algebra.Bialgebra.GaloisDescent
 import Mathlib.FieldTheory.Perfect
 
+set_option doc.verso true
+
 /-!
 # Descent of geometric character maps over perfect fields
 
@@ -25,11 +27,11 @@ assumption on the extension.
 
 Over an arbitrary field, morphisms between two groups of multiplicative type, and hence between
 tori, descend instead through the separable closure; see
-`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.SeparableDescent`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.Character.SeparableDescent`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Appendix A.64.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Appendix A.64.
 -/
 
 public section

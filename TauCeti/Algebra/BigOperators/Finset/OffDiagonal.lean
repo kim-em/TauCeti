@@ -10,47 +10,51 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Group.Even
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Off-diagonal sums and products
 
 Most results are stated for products in a commutative monoid and transferred to sums by
-`to_additive`; the additive forms are described below. The final two results concern quadratic
-sums in semirings and commutative rings.
+{name (full := Mathlib.Tactic.ToAdditive.to_additive)}`to_additive`; the additive forms are
+described below. The final two results concern quadratic sums in semirings and commutative rings.
 
-The off-diagonal sum of `f : α → α → M` over a finite set `s` is
-`∑ i ∈ s, ∑ j ∈ s.erase i, f i j`: every ordered pair of distinct elements of `s` contributes
-once. When `f` is symmetric the two members of each unordered pair contribute equal terms, so the
-whole sum is even; this is `Finset.even_sum_sum_erase`, proved by induction on `s`. When `f` is
-antisymmetric the two contributions cancel, so the whole sum vanishes; this is
-`Finset.sum_sum_erase_eq_zero`, proved by pairing each ordered pair with its transpose. If the
-diagonal terms vanish too, then so does the full double sum (`Finset.sum_sum_eq_zero_of_diag`).
-A function equal to `1` on the diagonal has the same product over the off-diagonal pairs of `s`
-as over `s ×ˢ s` (`Finset.prod_offDiag_eq_prod_product`), since the two index sets differ only by
-the diagonal. Each element of `s` is the first coordinate of `#s - 1` off-diagonal pairs, and
-the second coordinate of as many; splitting `s ×ˢ s` into the diagonal and the off-diagonal pairs
-expands the square of a sum.
+The off-diagonal sum of $`f : \alpha \to \alpha \to M` over a finite set $`s` is
+$`\sum_{i \in s} \sum_{j \in s \setminus \{i\}} f(i, j)`: every ordered pair of distinct elements of
+$`s` contributes once. When $`f` is symmetric the two members of each unordered pair contribute
+equal terms, so the whole sum is even; this is {forward}`Finset.even_sum_sum_erase`, proved by
+induction on $`s`. When $`f` is antisymmetric the two contributions cancel, so the whole sum
+vanishes; this is {forward}`Finset.sum_sum_erase_eq_zero`, proved by pairing each ordered pair with
+its transpose. If the diagonal terms vanish too, then so does the full double sum
+({forward}`Finset.sum_sum_eq_zero_of_diag`). A function equal to $`1` on the diagonal has the same
+product over the off-diagonal pairs of $`s` as over {forward_lean}`s ×ˢ s`
+({forward}`Finset.prod_offDiag_eq_prod_product`), since the two index sets differ only by the
+diagonal. Each element of $`s` is the first coordinate of $`\#s - 1` off-diagonal pairs, and the
+second coordinate of as many; splitting {forward_lean}`s ×ˢ s` into the diagonal and the
+off-diagonal pairs expands the square of a sum.
 
 ## Main results
 
-* `Finset.even_sum_sum_erase`: the off-diagonal sum of a symmetric function over a finite set is
-  even.
-* `Finset.sum_sum_erase_eq_zero`: the off-diagonal sum of an antisymmetric function over a finite
-  set vanishes.
-* `Finset.sum_sum_eq_zero_of_diag`: the full double sum of an antisymmetric function vanishing on
-  the diagonal vanishes.
-* `Finset.prod_offDiag_eq_prod_product`: a function equal to `1` on the diagonal has the same
-  product over the off-diagonal pairs as over `s ×ˢ s` (`Finset.sum_offDiag_eq_sum_product`
-  additively).
-* `Finset.prod_offDiag_insert`: the product over the off-diagonal pairs of `insert a s`, for
-  `a ∉ s`, is the product over those of `s` times `∏ b ∈ s, f (a, b) * f (b, a)`
-  (`Finset.sum_offDiag_insert` additively).
-* `Finset.prod_offDiag_fst`, `Finset.prod_offDiag_snd`: a function of one coordinate has product
-  `(∏ i ∈ s, f i) ^ (#s - 1)` over the off-diagonal pairs (`Finset.sum_offDiag_fst`,
-  `Finset.sum_offDiag_snd` additively).
-* `Finset.sq_sum_eq_sum_sq_add_sum_offDiag`: the square of a sum is the sum of the squares plus
-  the off-diagonal sum of the products.
-* `Finset.sum_sum_erase_mul_sub`: the change of an off-diagonal quadratic sum when one
+* {forward}`Finset.even_sum_sum_erase`: the off-diagonal sum of a symmetric function over a finite
+  set is even.
+* {forward}`Finset.sum_sum_erase_eq_zero`: the off-diagonal sum of an antisymmetric function over a
+  finite set vanishes.
+* {forward}`Finset.sum_sum_eq_zero_of_diag`: the full double sum of an antisymmetric function
+  vanishing on the diagonal vanishes.
+* {forward}`Finset.prod_offDiag_eq_prod_product`: a function equal to $`1` on the diagonal has the
+  same product over the off-diagonal pairs as over {forward_lean}`s ×ˢ s`
+  ({forward}`Finset.sum_offDiag_eq_sum_product` additively).
+* {forward}`Finset.prod_offDiag_insert`: the product over the off-diagonal pairs of
+  $`\operatorname{insert}(a, s)`, for $`a \notin s`, is the product over those of $`s` times
+  $`\prod_{b \in s} f(a, b) \cdot f(b, a)` ({forward}`Finset.sum_offDiag_insert` additively).
+* {forward}`Finset.prod_offDiag_fst`, {forward}`Finset.prod_offDiag_snd`: a function of one
+  coordinate has product $`\left(\prod_{i \in s} f(i)\right)^{\#s - 1}` over the off-diagonal pairs
+  ({forward}`Finset.sum_offDiag_fst`, {forward}`Finset.sum_offDiag_snd` additively).
+* {forward}`Finset.sq_sum_eq_sum_sq_add_sum_offDiag`: the square of a sum is the sum of the squares
+  plus the off-diagonal sum of the products.
+* {forward}`Finset.sum_sum_erase_mul_sub`: the change of an off-diagonal quadratic sum when one
   coordinate changes.
 -/
 
@@ -58,12 +62,12 @@ public section
 
 namespace Finset
 
-/-- **The off-diagonal product of a symmetric function is a square.** The ordered pairs of
-distinct elements of `s` come in transposed couples contributing equal factors, so `f` need only
-be symmetric on `s`. -/
-@[to_additive /-- **The off-diagonal sum of a symmetric function is even.** The ordered pairs of
-distinct elements of `s` come in transposed couples contributing equal terms, so `f` need only be
-symmetric on `s`. -/]
+/-- *The off-diagonal product of a symmetric function is a square.* The ordered pairs of distinct
+elements of {lean}`s` come in transposed couples contributing equal factors, so {lean}`f` need only
+be symmetric on {lean}`s`. -/
+@[to_additive /-- *The off-diagonal sum of a symmetric function is even.* The ordered pairs of
+distinct elements of {lean}`s` come in transposed couples contributing equal terms, so {lean}`f`
+need only be symmetric on {lean}`s`. -/]
 theorem isSquare_prod_prod_erase {α M : Type*} [DecidableEq α] [CommMonoid M] {f : α → α → M}
     (s : Finset α) (hf : ∀ i ∈ s, ∀ j ∈ s, f i j = f j i) :
     IsSquare (∏ i ∈ s, ∏ j ∈ s.erase i, f i j) := by
@@ -83,12 +87,12 @@ theorem isSquare_prod_prod_erase {α M : Type*} [DecidableEq α] [CommMonoid M] 
       hf i (mem_insert_of_mem hi) a (mem_insert_self a s)]
     exact ⟨_, rfl⟩
 
-/-- **The off-diagonal product of an antisymmetric function is trivial.** The ordered pairs of
-distinct elements of `s` come in transposed couples contributing mutually inverse factors, so `f`
-need only be antisymmetric off the diagonal of `s`. -/
-@[to_additive /-- **The off-diagonal sum of an antisymmetric function vanishes.** The ordered
-pairs of distinct elements of `s` come in transposed couples contributing opposite terms, so `f`
-need only be antisymmetric off the diagonal of `s`. -/]
+/-- *The off-diagonal product of an antisymmetric function is trivial.* The ordered pairs of
+distinct elements of {lean}`s` come in transposed couples contributing mutually inverse factors, so
+{lean}`f` need only be antisymmetric off the diagonal of {lean}`s`. -/
+@[to_additive /-- *The off-diagonal sum of an antisymmetric function vanishes.* The ordered pairs of
+distinct elements of {lean}`s` come in transposed couples contributing opposite terms, so {lean}`f`
+need only be antisymmetric off the diagonal of {lean}`s`. -/]
 theorem prod_prod_erase_eq_one {α M : Type*} [DecidableEq α] [CommMonoid M] {f : α → α → M}
     (s : Finset α) (hf : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i j * f j i = 1) :
     ∏ i ∈ s, ∏ j ∈ s.erase i, f i j = 1 := by
@@ -106,12 +110,12 @@ theorem prod_prod_erase_eq_one {α M : Type*} [DecidableEq α] [CommMonoid M] {f
   · rintro ⟨i, j⟩ _
     rfl
 
-/-- **The double product of an antisymmetric function trivial on the diagonal is trivial.** The
-diagonal factors are `1`, and the off-diagonal product is `1` by
-`Finset.prod_prod_erase_eq_one`. -/
-@[to_additive /-- **The double sum of an antisymmetric function vanishing on the diagonal
-vanishes.** The diagonal terms are zero, and the off-diagonal sum vanishes by
-`Finset.sum_sum_erase_eq_zero`. -/]
+/-- *The double product of an antisymmetric function trivial on the diagonal is trivial.* The
+diagonal factors are $`1`, and the off-diagonal product is $`1` by
+{name}`Finset.prod_prod_erase_eq_one`. -/
+@[to_additive /-- *The double sum of an antisymmetric function vanishing on the diagonal
+vanishes.* The diagonal terms are zero, and the off-diagonal sum vanishes by
+{name}`Finset.sum_sum_erase_eq_zero`. -/]
 theorem prod_prod_eq_one_of_diag {α M : Type*} [CommMonoid M] {f : α → α → M} (s : Finset α)
     (hdiag : ∀ i ∈ s, f i i = 1) (hf : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i j * f j i = 1) :
     ∏ i ∈ s, ∏ j ∈ s, f i j = 1 := by
@@ -119,10 +123,10 @@ theorem prod_prod_eq_one_of_diag {α M : Type*} [CommMonoid M] {f : α → α �
   rw [← s.prod_prod_erase_eq_one hf]
   exact prod_congr rfl fun i hi ↦ by rw [← mul_prod_erase s _ hi, hdiag i hi, one_mul]
 
-/-- A function equal to `1` on the diagonal of `s` has the same product over the off-diagonal
-pairs of `s` as over `s ×ˢ s`. -/
-@[to_additive /-- A function vanishing on the diagonal of `s` has the same sum over the
-off-diagonal pairs of `s` as over `s ×ˢ s`. -/]
+/-- A function equal to $`1` on the diagonal of {lean}`s` has the same product over the off-diagonal
+pairs of {lean}`s` as over {lean}`s ×ˢ s`. -/
+@[to_additive /-- A function vanishing on the diagonal of {lean}`s` has the same sum over the
+off-diagonal pairs of {lean}`s` as over {lean}`s ×ˢ s`. -/]
 theorem prod_offDiag_eq_prod_product {ι M : Type*} [CommMonoid M] (s : Finset ι)
     {f : ι × ι → M} (hf : ∀ a ∈ s, f (a, a) = 1) :
     ∏ p ∈ s.offDiag, f p = ∏ p ∈ s ×ˢ s, f p := by
@@ -135,11 +139,12 @@ theorem prod_offDiag_eq_prod_product {ι M : Type*} [CommMonoid M] (s : Finset �
     obtain ⟨ha, rfl : a = b⟩ := hp
     exact hf a ha
 
-/-- The product over the off-diagonal pairs of `insert a s`, for `a ∉ s`: the pairs of `s`
-contribute as before, and each `b ∈ s` contributes the two new pairs `(a, b)` and `(b, a)`. -/
-@[to_additive /-- The sum over the off-diagonal pairs of `insert a s`, for `a ∉ s`: the pairs of
-`s` contribute as before, and each `b ∈ s` contributes the two new pairs `(a, b)` and
-`(b, a)`. -/]
+/-- The product over the off-diagonal pairs of {lean}`insert a s`, for $`a \notin s`: the pairs of
+{lean}`s` contribute as before, and each $`b \in s` contributes the two new pairs $`(a, b)` and
+$`(b, a)`. -/
+@[to_additive /-- The sum over the off-diagonal pairs of {lean}`insert a s`, for $`a \notin s`: the
+pairs of {lean}`s` contribute as before, and each $`b \in s` contributes the two new pairs $`(a, b)`
+and $`(b, a)`. -/]
 theorem prod_offDiag_insert {ι M : Type*} [DecidableEq ι] [CommMonoid M] {s : Finset ι} {a : ι}
     (ha : a ∉ s) (f : ι × ι → M) :
     ∏ p ∈ (insert a s).offDiag, f p = (∏ p ∈ s.offDiag, f p) * ∏ b ∈ s, f (a, b) * f (b, a) := by
@@ -156,10 +161,10 @@ theorem prod_offDiag_insert {ι M : Type*} [DecidableEq ι] [CommMonoid M] {s : 
   rw [offDiag_insert ha, prod_union h₁, prod_union h₂, prod_product, prod_product_right,
     prod_singleton, prod_singleton, mul_assoc, ← prod_mul_distrib]
 
-/-- The product over the off-diagonal pairs of `s` of a function of the first coordinate: each
-element of `s` is the first coordinate of `#s - 1` such pairs. -/
-@[to_additive /-- The sum over the off-diagonal pairs of `s` of a function of the first
-coordinate: each element of `s` is the first coordinate of `#s - 1` such pairs. -/]
+/-- The product over the off-diagonal pairs of {lean}`s` of a function of the first coordinate: each
+element of {lean}`s` is the first coordinate of {lean}`#s - 1` such pairs. -/
+@[to_additive /-- The sum over the off-diagonal pairs of {lean}`s` of a function of the first
+coordinate: each element of {lean}`s` is the first coordinate of {lean}`#s - 1` such pairs. -/]
 theorem prod_offDiag_fst {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : ι → M) :
     ∏ p ∈ s.offDiag, f p.1 = (∏ i ∈ s, f i) ^ (#s - 1) := by
   classical
@@ -167,10 +172,10 @@ theorem prod_offDiag_fst {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : ι �
     simp [mem_offDiag, and_comm, ne_comm], ← prod_pow]
   exact prod_congr rfl fun i hi ↦ (prod_const (f i)).trans (by rw [card_erase_of_mem hi])
 
-/-- The product over the off-diagonal pairs of `s` of a function of the second coordinate: each
-element of `s` is the second coordinate of `#s - 1` such pairs. -/
-@[to_additive /-- The sum over the off-diagonal pairs of `s` of a function of the second
-coordinate: each element of `s` is the second coordinate of `#s - 1` such pairs. -/]
+/-- The product over the off-diagonal pairs of {lean}`s` of a function of the second coordinate:
+each element of {lean}`s` is the second coordinate of {lean}`#s - 1` such pairs. -/
+@[to_additive /-- The sum over the off-diagonal pairs of {lean}`s` of a function of the second
+coordinate: each element of {lean}`s` is the second coordinate of {lean}`#s - 1` such pairs. -/]
 theorem prod_offDiag_snd {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : ι → M) :
     ∏ p ∈ s.offDiag, f p.2 = (∏ i ∈ s, f i) ^ (#s - 1) := by
   rw [← prod_offDiag_fst]
@@ -188,12 +193,13 @@ theorem sq_sum_eq_sum_sq_add_sum_offDiag {ι R : Type*} [Semiring R] (s : Finset
     sum_union (disjoint_diag_offDiag s), sum_diag]
   simp only [sq]
 
-/-- The change of an off-diagonal quadratic sum when `b` and `b'` agree on `s` away from `i`.
-Only the pairs `(i, k)` and `(k, i)` with `k ∈ s.erase i` contribute, without any symmetry
-assumption on `β`.
+/-- The change of an off-diagonal quadratic sum when {lean}`b` and {lean}`b'` agree on {lean}`s`
+away from {lean}`i`. Only the pairs $`(i, k)` and $`(k, i)` with $`k` in {lean}`s.erase i`
+contribute, without any symmetry assumption on {lean}`β`.
 
-Adapted from `sum_interaction_incident` in B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), file `MSSS/Lattice/MarkovField.lean`. -/
+Adapted from the source's lemma on the sum of the interactions incident to a site in B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), file MSSS/Lattice/MarkovField.lean. -/
 theorem sum_sum_erase_mul_sub {α R : Type*} [DecidableEq α] [CommRing R] (s : Finset α)
     {β : α → α → R} {i : α} (hi : i ∈ s) {b b' : α → R}
     (hb : ∀ j ∈ s, j ≠ i → b j = b' j) :

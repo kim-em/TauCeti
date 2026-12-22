@@ -10,35 +10,40 @@ public import TauCeti.Algebra.MvPolynomial.PolynomialPresentation
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.CategoryTheory.Monad.Coequalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical polynomial presentation of a commutative algebra
 
-The free commutative `R`-algebra on a set is its multivariable polynomial ring.
-The free-forgetful adjunction gives the polynomial comonad `P(B) = R[B]`,
-with counit evaluating variables and comultiplication taking `X b` to `X (X b)`.
+The free commutative $`R`-algebra on a set is its multivariable polynomial ring.
+The free-forgetful adjunction gives the polynomial comonad $`P(B) = R[B]`,
+with counit evaluating variables and comultiplication taking $`X(b)` to $`X(X(b))`.
 
-Every commutative `R`-algebra `B` is the coequalizer of the two canonical maps
-`P(P(B)) ⇉ P(B)`: evaluation of the outer variables and renaming by evaluation
+Every commutative $`R`-algebra $`B` is the coequalizer of the two canonical maps
+$`P(P(B)) \rightrightarrows P(B)`: evaluation of the outer variables and renaming by evaluation
 of the inner polynomials. After forgetting to sets this is a split coequalizer,
-with sections `b ↦ X b` and `p ↦ X p`. This is the augmented first stage of the
+with sections $`b \mapsto X b` and $`p \mapsto X p`. This is the augmented first stage of the
 standard simplicial polynomial resolution. The difference of the two faces has image
-exactly the augmentation kernel, giving exactness at `R[B]` of its underlying module complex.
+exactly the augmentation kernel, giving exactness at $`R[B]` of its underlying module complex.
 
-Two consequences of freeness describe maps out of polynomial rings. The polynomial ring
-`R[T]` in one variable corepresents the forgetful functor, by evaluation at `T`
-(`CommAlgCat.forgetCorepresentableBy`). The polynomial ring `R[σ]` on a type `σ` is the
-coproduct of `σ` copies of `R[T]`, the `x`-th inclusion sending `T` to the variable `x`
-(`CommAlgCat.isColimitMvPolynomialCofan`). Hence a functor sending colimits of commutative
-algebras to limits takes `R[σ]` to the `σ`-fold power of its value on `R[T]`.
+Two consequences of freeness describe maps out of polynomial rings. The polynomial ring $`R[T]` in
+one variable corepresents the forgetful functor, by evaluation at $`T`
+({forward}`CommAlgCat.forgetCorepresentableBy`). The polynomial ring $`R[\sigma]` on a type
+$`\sigma` is the coproduct of $`\sigma` copies of $`R[T]`, the $`x`-th inclusion sending $`T` to the
+variable $`x` ({forward}`CommAlgCat.isColimitMvPolynomialCofan`). Hence a functor sending colimits
+of commutative algebras to limits takes $`R[\sigma]` to the $`\sigma`-fold power of its value on
+$`R[T]`.
 
 ## References
 
 * The Stacks Project, Definition 92.3.1 (Tag 08PM), the standard polynomial resolution.
-* The free functor and adjunction follow the construction of `CommRingCat.free` and
-  `CommRingCat.adj` by Kim Morrison, Johannes Hölzl and Andrew Yang, with coefficients in `R`.
-  The comonad and the underlying split coequalizer use Mathlib's
-  `Adjunction.toComonad` and `Monad.beckSplitCoequalizer`.
+* The free functor and adjunction follow the construction of {name}`CommRingCat.free` and
+  {name}`CommRingCat.adj` by Kim Morrison, Johannes Hölzl and Andrew Yang, with coefficients in
+  $`R`. The comonad and the underlying split coequalizer use Mathlib's
+  {name (full := CategoryTheory.Adjunction.toComonad)}`Adjunction.toComonad` and
+  {name (full := CategoryTheory.Monad.beckSplitCoequalizer)}`Monad.beckSplitCoequalizer`.
 -/
 
 public noncomputable section
@@ -51,7 +56,7 @@ namespace CommAlgCat
 
 variable (R : Type u) [CommRing R]
 
-/-- The free commutative `R`-algebra functor, with variables in `Type (max u v)`.
+/-- The free commutative {lean}`R`-algebra functor, with variables in {lean}`Type (max u v)`.
 The body is exposed so its elements can be used as multivariable polynomials. -/
 @[expose] def free : Type (max u v) ⥤ CommAlgCat.{max u v} R where
   obj X := of R (MvPolynomial X R)
@@ -109,7 +114,7 @@ lemma adj_unit_app (X : Type (max u v)) :
 lemma adj_counit_app_hom (B : CommAlgCat.{max u v} R) :
     ((adj R).counit.app B).hom = aeval (id : B → B) := (rfl)
 
-/-- The polynomial comonad `P(B) = R[B]` of the free-forgetful adjunction.
+/-- The polynomial comonad $`P(B) = R[B]` of the free-forgetful adjunction.
 The body is exposed so iterating it gives the corresponding iterated polynomial rings. -/
 @[expose] def polynomialComonad : Comonad (CommAlgCat.{max u v} R) :=
   (adj R).toComonad
@@ -129,7 +134,7 @@ lemma polynomialComonad_map_hom {B C : CommAlgCat.{max u v} R} (f : B ⟶ C) :
 lemma polynomialComonad_ε_app_hom (B : CommAlgCat.{max u v} R) :
     ((polynomialComonad R).ε.app B).hom = aeval (id : B → B) := (rfl)
 
-/-- The polynomial comonad comultiplication replaces `X b` with `X (X b)`. -/
+/-- The polynomial comonad comultiplication replaces $`X(b)` with $`X(X(b))`. -/
 @[simp]
 lemma polynomialComonad_δ_app_hom (B : CommAlgCat.{max u v} R) :
     ((polynomialComonad R).δ.app B).hom =
@@ -149,9 +154,9 @@ lemma polynomialComonad_ε_app_obj (B : CommAlgCat.{max u v} R) :
 
 variable {R} (B : CommAlgCat.{max u v} R)
 
-/-- The canonical cofork `R[R[B]] ⇉ R[B] → B`: the first arrow renames each polynomial
-variable by its value in `B`, and the second evaluates the polynomial variables in `R[B]`.
-The body is exposed so the cofork point is definitionally `B`. -/
+/-- The canonical cofork $`R[R[B]] \rightrightarrows R[B] \to B`: the first arrow renames each
+polynomial variable by its value in {lean}`B`, and the second evaluates the polynomial variables in
+$`R[B]`. The body is exposed so the cofork point is definitionally {lean}`B`. -/
 @[expose] def polynomialCofork :
     Cofork (ofHom (rename (R := R) (aeval (id : B → B))))
       (ofHom (aeval (R := R) (id : MvPolynomial B R → MvPolynomial B R))) :=
@@ -178,7 +183,7 @@ def polynomialSplitCoequalizer :
   -- `T.map X.a`, `T.μ.app _` and `X.a` with these three underlying polynomial maps.
   exact Monad.beckSplitCoequalizer ((Monad.comparison (adj R)).obj B)
 
-/-- The first splitting inserts variables indexed by elements of `B`. -/
+/-- The first splitting inserts variables indexed by elements of {lean}`B`. -/
 @[simp]
 lemma polynomialSplitCoequalizer_rightSection (b : B) :
     B.polynomialSplitCoequalizer.rightSection b = MvPolynomial.X b := by
@@ -192,7 +197,7 @@ lemma polynomialSplitCoequalizer_leftSection (p : MvPolynomial B R) :
   -- Beck's left section is the same unit at the underlying free algebra.
   exact congrArg (fun f => f p) (adj_unit_app.{u, v} R (MvPolynomial B R))
 
-/-- The canonical polynomial cofork is a coequalizer in commutative `R`-algebras. -/
+/-- The canonical polynomial cofork is a coequalizer in commutative {lean}`R`-algebras. -/
 def polynomialCoequalizer : IsColimit B.polynomialCofork := by
   refine Cofork.IsColimit.mk' _ fun s ↦ ?_
   let q : MvPolynomial B R →ₐ[R] s.pt := s.π.hom
@@ -224,7 +229,7 @@ section Free
 variable (R)
 
 /-- The polynomial ring in one variable corepresents the forgetful functor: an algebra map out
-of `R[T]` is determined by the image of `T`. -/
+of $`R[T]` is determined by the image of $`T`. -/
 def forgetCorepresentableBy :
     (forget (CommAlgCat.{max u v} R)).CorepresentableBy
       (of R (MvPolynomial PUnit.{max u v + 1} R)) :=
@@ -237,7 +242,7 @@ lemma forgetCorepresentableBy_homEquiv {B : CommAlgCat.{max u v} R}
     (f : of R (MvPolynomial PUnit.{max u v + 1} R) ⟶ B) :
     (forgetCorepresentableBy.{u, v} R).homEquiv f = f.hom (X PUnit.unit) := (rfl)
 
-/-- The inverse of the corepresentation sends `b` to evaluation at `b`. -/
+/-- The inverse of the corepresentation sends {lean}`b` to evaluation at {lean}`b`. -/
 @[simp]
 lemma forgetCorepresentableBy_homEquiv_symm {B : CommAlgCat.{max u v} R} (b : B) :
     (forgetCorepresentableBy.{u, v} R).homEquiv.symm b = ofHom (aeval fun _ ↦ b) := by
@@ -245,25 +250,25 @@ lemma forgetCorepresentableBy_homEquiv_symm {B : CommAlgCat.{max u v} R} (b : B)
   rw [Equiv.apply_symm_apply]
   exact (aeval_X (fun _ ↦ b) PUnit.unit).symm
 
-/-- The forgetful functor on commutative `R`-algebras in the universe of `R` is corepresentable.
-In particular it preserves all limits, of any size. Other universes are covered by
-`CommAlgCat.forgetCorepresentableBy`, but cannot be found by instance search. -/
+/-- The forgetful functor on commutative {lean}`R`-algebras in the universe of {lean}`R` is
+corepresentable. In particular it preserves all limits, of any size. Other universes are covered by
+{name}`CommAlgCat.forgetCorepresentableBy`, but cannot be found by instance search. -/
 instance : (forget (CommAlgCat.{u} R)).IsCorepresentable :=
   (forgetCorepresentableBy.{u, u} R).isCorepresentable
 
-/-- The polynomial ring on `σ` as the coproduct of `σ` copies of the polynomial ring in one
-variable: the `x`-th inclusion sends the variable to `X x`. -/
+/-- The polynomial ring on {lean}`σ` as the coproduct of {lean}`σ` copies of the polynomial ring in
+one variable: the $`x`-th inclusion sends the variable to $`X(x)`. -/
 abbrev mvPolynomialCofan (σ : Type v) :
     Cofan fun _ : σ ↦ of R (MvPolynomial PUnit.{max u v + 1} R) :=
   Cofan.mk (of R (MvPolynomial σ R)) fun x ↦ ofHom (rename fun _ ↦ x)
 
-/-- The `x`-th inclusion of `mvPolynomialCofan` renames the variable to `x`. -/
+/-- The {lean}`x`-th inclusion of {name}`mvPolynomialCofan` renames the variable to {lean}`x`. -/
 @[simp]
 lemma mvPolynomialCofan_inj (σ : Type v) (x : σ) :
     (mvPolynomialCofan.{u, v} R σ).inj x = ofHom (rename fun _ ↦ x) := (rfl)
 
-/-- The polynomial ring on `σ` is the coproduct of `σ` copies of the polynomial ring in one
-variable. -/
+/-- The polynomial ring on {lean}`σ` is the coproduct of {lean}`σ` copies of the polynomial ring in
+one variable. -/
 def isColimitMvPolynomialCofan (σ : Type v) : IsColimit (mvPolynomialCofan.{u, v} R σ) :=
   Cofan.IsColimit.mk _ (fun s ↦ ofHom (aeval fun x ↦ (s.inj x).hom (X PUnit.unit)))
     (fun _ _ ↦ by ext; simp)

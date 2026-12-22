@@ -13,28 +13,32 @@ import Mathlib.Algebra.Ring.NonZeroDivisors
 import Mathlib.RingTheory.Finiteness.Nakayama
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Category.FGModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective finitely generated modules
 
 A monomorphism of finitely generated modules is an injective linear map, so the inclusion of
-`FGModuleCat R` into `ModuleCat R` preserves monomorphisms. Consequently, a finitely generated
-module that is injective as a module is an injective object of `FGModuleCat R`. Over a left
-Noetherian ring the converse holds by Baer's criterion, since the ideals are finitely generated.
+{name}`FGModuleCat` $`R` into {name}`ModuleCat` $`R` preserves monomorphisms. Consequently, a
+finitely generated module that is injective as a module is an injective object of
+{name}`FGModuleCat` $`R`. Over a left Noetherian ring the converse holds by Baer's criterion, since
+the ideals are finitely generated.
 
 ## Main results
 
-* `FGModuleCat.injective_of_moduleInjective`: an injective module that is finitely generated is an
-  injective object of `FGModuleCat R`.
-* `FGModuleCat.moduleInjective_of_injective`: over a left Noetherian ring, an injective object of
-  `FGModuleCat R` is an injective module.
-* `FGModuleCat.injective_obj_iff`: over a left Noetherian ring, a finitely generated module is
-  injective in `ModuleCat R` exactly when it is injective in `FGModuleCat R`.
-* `FGModuleCat.exists_smul_eq_of_injective`: an injective object of `FGModuleCat R` is divisible
-  by every right non-zero-divisor of `R`.
-* `FGModuleCat.subsingleton_of_injective_of_not_isField`: over a domain that is not a field, such
-  as `ℤ`, every injective object of `FGModuleCat R` is zero: it is divisible, and by Nakayama's
-  lemma it is killed by a nonzero element.
+* {forward}`FGModuleCat.injective_of_moduleInjective`: an injective module that is finitely
+  generated is an injective object of {name}`FGModuleCat` $`R`.
+* {forward}`FGModuleCat.moduleInjective_of_injective`: over a left Noetherian ring, an injective
+  object of {name}`FGModuleCat` $`R` is an injective module.
+* {forward}`FGModuleCat.injective_obj_iff`: over a left Noetherian ring, a finitely generated module
+  is injective in {name}`ModuleCat` $`R` exactly when it is injective in {name}`FGModuleCat` $`R`.
+* {forward}`FGModuleCat.exists_smul_eq_of_injective`: an injective object of
+  {name}`FGModuleCat` $`R` is divisible by every right non-zero-divisor of $`R`.
+* {forward}`FGModuleCat.subsingleton_of_injective_of_not_isField`: over a domain that is not a
+  field, such as $`\mathbb{Z}`, every injective object of {name}`FGModuleCat` $`R` is zero: it is
+  divisible, and by Nakayama's lemma it is killed by a nonzero element.
 -/
 
 public section
@@ -47,16 +51,17 @@ universe u v
 
 variable {R : Type u} [Ring R]
 
-/-- A finitely generated injective module is an injective object of `FGModuleCat R`. -/
+/-- A finitely generated injective module is an injective object of {lean}`FGModuleCat R`. -/
 theorem injective_of_moduleInjective (X : FGModuleCat.{v} R)
     [Module.Injective R X] : Injective X :=
   (ModuleCat.isFG.{v} R).ι.injective_of_map_injective
     ((Module.injective_iff_injective_object R X).mp inferInstance)
 
-/-- **Baer's criterion in `FGModuleCat R`.** Over a left Noetherian ring, an injective object among
-the finitely generated modules is an injective `R`-module: the ideals of `R` are finitely
-generated, so `FGModuleCat R` contains the inclusions that Baer's criterion tests. The smallness
-hypothesis holds automatically when the modules live in a universe containing `R`. -/
+/-- *Baer's criterion in {lean}`FGModuleCat R`.* Over a left Noetherian ring, an injective object
+among the finitely generated modules is an injective {lean}`R`-module: the ideals of {lean}`R` are
+finitely generated, so {lean}`FGModuleCat R` contains the inclusions that Baer's criterion tests.
+The smallness hypothesis holds automatically when the modules live in a universe containing
+{lean}`R`. -/
 theorem moduleInjective_of_injective [IsNoetherianRing R] [Small.{v} R] (X : FGModuleCat.{v} R)
     [Injective X] : Module.Injective R X := by
   refine Module.Baer.injective fun I g ↦ ?_
@@ -75,7 +80,7 @@ theorem moduleInjective_of_injective [IsNoetherianRing R] [Small.{v} R] (X : FGM
   simpa [i, -Injective.comp_factorThru] using congrArg (fun φ ↦ φ.hom.hom (eI.symm ⟨x, hx⟩)) h
 
 /-- Over a left Noetherian ring, a finitely generated module is injective among all modules exactly
-when it is an injective object of `FGModuleCat R`. -/
+when it is an injective object of {lean}`FGModuleCat R`. -/
 theorem injective_obj_iff [IsNoetherianRing R] [Small.{v} R] (X : FGModuleCat.{v} R) :
     Injective X.obj ↔ Injective X :=
   (Module.injective_iff_injective_object R X).symm.trans
@@ -89,9 +94,9 @@ open CategoryTheory
 
 universe u
 
-/-- **An injective object of `mod R` is divisible by every right non-zero-divisor** of a ring
-`R`: every element is a multiple of `n` whenever right multiplication by `n` on `R` is
-injective. -/
+/-- *An injective object of $`\operatorname{mod}(R)` is divisible by every right non-zero-divisor*
+of a ring {lean}`R`: every element is a multiple of {lean}`n` whenever right multiplication by
+{lean}`n` on {lean}`R` is injective. -/
 theorem exists_smul_eq_of_injective {R : Type u} [Ring R]
     (I : FGModuleCat.{u} R) [Injective I] {n : R} (hn : n ∈ nonZeroDivisorsRight R) (x : I) :
     ∃ y : I, n • y = x := by
@@ -111,8 +116,8 @@ section Domain
 
 variable {R : Type u} [CommRing R] [IsDomain R]
 
-/-- **`mod R` has no nonzero injective object** when `R` is a domain that is not a field, such as
-`ℤ`. -/
+/-- *$`\operatorname{mod}(R)` has no nonzero injective object* when {lean}`R` is a domain that is
+not a field, such as $`\mathbb{Z}`. -/
 theorem subsingleton_of_injective_of_not_isField (hR : ¬ IsField R)
     (I : FGModuleCat.{u} R) [Injective I] : Subsingleton I := by
   have hdiv (n : R) (hn : n ≠ 0) (x : I) : ∃ y : I, n • y = x :=

@@ -8,14 +8,17 @@ module
 public import Mathlib.RingTheory.Bialgebra.SymmetricAlgebra
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of symmetric bialgebras
 
-For a commutative semiring extension `k → K` and a `k`-module `M`, scalar extension of the
-symmetric bialgebra on `M` is canonically the symmetric bialgebra on the scalar extension of `M`:
+For a commutative semiring extension $`k \to K` and a $`k`-module $`M`, scalar extension of the
+symmetric bialgebra on $`M` is canonically the symmetric bialgebra on the scalar extension of $`M`:
 
-```text
+```
 K ⊗[k] SymmetricAlgebra k M ≃ₐc[K] SymmetricAlgebra K (K ⊗[k] M).
 ```
 
@@ -23,27 +26,27 @@ The equivalence preserves the counit and comultiplication and is characterized i
 on pure-tensor generators.
 
 In rank one this is the coordinate-bialgebra calculation behind base change of the additive
-group, in `TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.BaseChange`.
+group, in {module -checked}`TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.BaseChange`.
 
 ## Main declarations
 
-* `SymmetricAlgebra.scalarTensorBialgEquiv`: scalar extension of a symmetric bialgebra is
+* {forward}`SymmetricAlgebra.scalarTensorBialgEquiv`: scalar extension of a symmetric bialgebra is
   the symmetric bialgebra on the scalar-extended module.
-* `SymmetricAlgebra.scalarTensorBialgEquiv_tmul_ι`: the equivalence on pure-tensor
+* {forward}`SymmetricAlgebra.scalarTensorBialgEquiv_tmul_ι`: the equivalence on pure-tensor
   generators.
-* `SymmetricAlgebra.scalarTensorBialgEquiv_symm_ι_tmul`: the inverse on pure-tensor
+* {forward}`SymmetricAlgebra.scalarTensorBialgEquiv_symm_ι_tmul`: the inverse on pure-tensor
   generators.
-* `SymmetricAlgebra.scalarTensorBialgEquiv_tmul_one`: the equivalence on scalar copies.
+* {forward}`SymmetricAlgebra.scalarTensorBialgEquiv_tmul_one`: the equivalence on scalar copies.
 
-* `LinearMap.scalarTensorBialgEquiv_comp_map`: naturality under linear maps.
+* {forward}`LinearMap.scalarTensorBialgEquiv_comp_map`: naturality under linear maps.
 
 ## References
 
-The construction follows W. C. Waterhouse, *Introduction to Affine Group Schemes*, §1. It uses
-Mathlib's `AlgHom.liftEquiv`, `SymmetricAlgebra.lift`, and
-`BialgEquiv.ofAlgEquiv`, together with the bialgebra structures from
-`Mathlib.RingTheory.Bialgebra.SymmetricAlgebra` and
-`Mathlib.RingTheory.Bialgebra.TensorProduct`.
+The construction follows W. C. Waterhouse, _Introduction to Affine Group Schemes_, §1. It uses
+Mathlib's {name}`AlgHom.liftEquiv`, {name}`SymmetricAlgebra.lift`, and
+{name}`BialgEquiv.ofAlgEquiv`, together with the bialgebra structures from
+{module}`Mathlib.RingTheory.Bialgebra.SymmetricAlgebra` and
+{module}`Mathlib.RingTheory.Bialgebra.TensorProduct`.
 -/
 
 public section
@@ -220,25 +223,25 @@ private theorem scalarTensorAlgEquiv_map_comp_comul :
     intro m
     exact scalarTensorAlgEquiv_comul_tmul_ι (k := k) (K := K) (M := M) m
 
-/-- **Symmetric bialgebras commute with scalar extension.**
+/-- *Symmetric bialgebras commute with scalar extension.*
 
-The equivalence sends `s ⊗ ι(m)` to the generator `ι(s ⊗ m)` of the symmetric algebra on the
-scalar-extended module. -/
+The equivalence sends $`s \otimes \iota(m)` to the generator $`\iota(s \otimes m)` of the symmetric
+algebra on the scalar-extended module. -/
 noncomputable def scalarTensorBialgEquiv :
     K ⊗[k] SymmetricAlgebra k M ≃ₐc[K] SymmetricAlgebra K (K ⊗[k] M) :=
   BialgEquiv.ofAlgEquiv (scalarTensorAlgEquiv (k := k) (K := K) (M := M))
     (scalarTensorAlgEquiv_counit_comp (k := k) (K := K) (M := M))
     (scalarTensorAlgEquiv_map_comp_comul (k := k) (K := K) (M := M))
 
-/-- The scalar-extension equivalence sends `s ⊗ ι(m)` to `ι(s ⊗ m)`. -/
+/-- The scalar-extension equivalence sends $`s \otimes \iota(m)` to $`\iota(s \otimes m)`. -/
 @[simp]
 theorem scalarTensorBialgEquiv_tmul_ι (s : K) (m : M) :
     scalarTensorBialgEquiv (k := k) (K := K) (M := M) (s ⊗ₜ[k] ι k M m) =
       ι K (K ⊗[k] M) (s ⊗ₜ[k] m) :=
   scalarTensorAlgEquiv_tmul_ι (k := k) (K := K) (M := M) s m
 
-/-- The inverse scalar-extension equivalence sends the generator indexed by `s ⊗ m` to
-`s ⊗ ι(m)`. -/
+/-- The inverse scalar-extension equivalence sends the generator indexed by $`s \otimes m` to
+$`s \otimes \iota(m)`. -/
 @[simp]
 theorem scalarTensorBialgEquiv_symm_ι_tmul (s : K) (m : M) :
     (scalarTensorBialgEquiv (k := k) (K := K) (M := M)).symm (ι K (K ⊗[k] M) (s ⊗ₜ[k] m)) =
@@ -246,7 +249,7 @@ theorem scalarTensorBialgEquiv_symm_ι_tmul (s : K) (m : M) :
   rw [← scalarTensorBialgEquiv_tmul_ι]
   exact BialgEquiv.symm_apply_apply _ _
 
-/-- The scalar-extension equivalence identifies the scalar copy of `K` on both sides. -/
+/-- The scalar-extension equivalence identifies the scalar copy of {lean}`K` on both sides. -/
 @[simp]
 theorem scalarTensorBialgEquiv_tmul_one (s : K) :
     scalarTensorBialgEquiv (k := k) (K := K) (M := M) (s ⊗ₜ[k] 1) =

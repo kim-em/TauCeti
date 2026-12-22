@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import TauCeti.RingTheory.PiTensorProduct.Map
 
+set_option doc.verso true
+
 /-!
 # Finite coproducts of commutative algebras
 

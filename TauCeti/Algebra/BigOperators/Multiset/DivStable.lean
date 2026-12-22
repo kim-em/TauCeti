@@ -10,31 +10,37 @@ public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Group.Even
 import Mathlib.Algebra.Group.Int.Even
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multisets stable under `x ↦ c / x`
+# Multisets stable under $`x \mapsto c / x`
 
-Let `S` be a multiset of nonzero elements of a field which is stable under the involution
-`x ↦ c / x`, that is `S.map (c / ·) = S`, and let `s * s = c`. The fixed points of the involution
-are `s` and `-s`, and the other elements of `S` come in pairs `{x, c / x}` whose product is
-`c = s * s`. Hence
+Let $`S` be a multiset of nonzero elements of a field which is stable under the involution
+$`x \mapsto c / x`, that is $`\operatorname{map}(c / \cdot, S) = S`, and let $`s \cdot s = c`. The
+fixed points of the involution are $`s` and $`-s`, and the other elements of $`S` come in pairs
+$`\{x, c / x\}` whose product is $`c = s \cdot s`. Hence
 
-* `S.prod = (-1) ^ count (-s) S * s ^ card S`
-  (`Multiset.prod_eq_neg_one_pow_count_mul_pow_card_of_map_div_eq`), in any characteristic;
-* if `2 ≠ 0`, so that `s ≠ -s`, the number `card S - count s S - count (-s) S` of elements other
-  than `±s` is even (`Multiset.even_card_sub_count_sub_count_of_map_div_eq`). In characteristic
-  two this fails: `S = {s}` has `card S - count s S - count (-s) S = -1`.
+* {forward_lean (ns := Multiset)}`S.prod = (-1) ^ count (-s) S * s ^ card S`
+  ({forward}`Multiset.prod_eq_neg_one_pow_count_mul_pow_card_of_map_div_eq`), in any characteristic;
+* if $`2 \ne 0`, so that $`s \ne -s`, the number
+  {forward_lean (ns := Multiset)}`card S - count s S - count (-s) S` of elements other than $`\pm s`
+  is even ({forward}`Multiset.even_card_sub_count_sub_count_of_map_div_eq`). In characteristic two
+  this fails: $`S = \{s\}` has
+  $`\operatorname{card}(S) - \operatorname{count}(s, S) - \operatorname{count}(-s, S) = -1`.
 
 The main example is the multiset of eigenvalues, with algebraic multiplicity, of a similitude of
-multiplier `c` of a nondegenerate bilinear form: it is stable under `x ↦ c / x`, which gives the
-determinant of the similitude up to the sign `(-1) ^ count (-s) S`.
+multiplier $`c` of a nondegenerate bilinear form: it is stable under $`x \mapsto c / x`, which gives
+the determinant of the similitude up to the sign
+{forward_lean (ns := Multiset)}`(-1) ^ count (-s) S`.
 
-For `c ≠ 0`, stability under `x ↦ c / x` says that each `a` and `c / a` occur equally often
-(`Multiset.map_div_eq_self_iff`).
+For $`c \ne 0`, stability under $`x \mapsto c / x` says that each $`a` and $`c / a` occur equally
+often ({forward}`Multiset.map_div_eq_self_iff`).
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), (2.6).
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), (2.6).
 -/
 
 public section
@@ -43,8 +49,8 @@ namespace Multiset
 
 variable {K : Type*} [Field K] {c s : K}
 
-/-- For `c ≠ 0`, a multiset is stable under the involution `x ↦ c / x` exactly when each `a` and
-`c / a` occur in it equally often. -/
+/-- For $`c \ne 0`, a multiset is stable under the involution $`x \mapsto c / x` exactly when each
+$`a` and $`c / a` occur in it equally often. -/
 theorem map_div_eq_self_iff [DecidableEq K] (hc : c ≠ 0) {S : Multiset K} :
     S.map (c / ·) = S ↔ ∀ a, S.count (c / a) = S.count a := by
   have hinv : Function.Involutive (c / · : K → K) := fun x ↦ div_div_cancel₀ hc
@@ -54,9 +60,9 @@ theorem map_div_eq_self_iff [DecidableEq K] (hc : c ≠ 0) {S : Multiset K} :
     exact count_map_eq_count' _ _ hinv.injective _
   simp only [Multiset.ext, hcount]
 
-/-- **Induction on a multiset stable under `x ↦ c / x`.** A multiset of nonzero elements stable
-under `x ↦ c / x` is built from `0` by adding fixed points `a` of the involution (`a * a = c`) and
-pairs `{a, c / a}` of distinct elements. -/
+/-- *Induction on a multiset stable under $`x \mapsto c / x`.* A multiset of nonzero elements stable
+under $`x \mapsto c / x` is built from $`0` by adding fixed points $`a` of the involution
+($`a \cdot a = c`) and pairs $`\{a, c / a\}` of distinct elements. -/
 private theorem induction_of_map_div_eq {P : Multiset K → Prop} (zero : P 0)
     (fixed : ∀ a T, a ≠ 0 → a * a = c → P T → P (a ::ₘ T))
     (pair : ∀ a T, a ≠ 0 → c ≠ 0 → a * a ≠ c → P T → P (a ::ₘ c / a ::ₘ T)) :
@@ -87,8 +93,8 @@ private theorem induction_of_map_div_eq {P : Multiset K → Prop} (zero : P 0)
       (ih _ ((card_erase_lt_of_mem hca').trans hcard) _ rfl ?_ fun h ↦ h0a (mem_of_mem_erase h))
     rw [map_erase _ hinv.injective, herase, div_div_cancel₀ hc, erase_comm]
 
-/-- If `s * s = c` and `c ≠ 0`, the elements `s` and `-s` are not the left half of a pair
-`{a, c / a}` with `a * a ≠ c`, nor its right half. -/
+/-- If $`s \cdot s = c` and $`c \ne 0`, the elements {lean}`s` and $`-s` are not the left half of a
+pair $`\{a, c / a\}` with $`a \cdot a \ne c`, nor its right half. -/
 private theorem ne_of_mul_self_ne {a : K} (hs : s * s = c) (ha0 : a ≠ 0) (hc : c ≠ 0)
     (haa : a * a ≠ c) : a ≠ s ∧ a ≠ -s ∧ c / a ≠ s ∧ c / a ≠ -s := by
   have hb : c / a * (c / a) ≠ c := fun h ↦ haa <| by
@@ -100,10 +106,10 @@ private theorem ne_of_mul_self_ne {a : K} (hs : s * s = c) (ha0 : a ≠ 0) (hc :
   · exact hb (h ▸ hs)
   · exact hb (by rw [h, neg_mul_neg, hs])
 
-/-- **The product of a multiset stable under `x ↦ c / x`.** If `S` consists of nonzero elements,
-`S.map (c / ·) = S` and `s * s = c`, then `S.prod = (-1) ^ count (-s) S * s ^ card S`: the
-elements other than `±s` pair off into pairs of product `c = s * s`. No assumption on the
-characteristic is needed. -/
+/-- *The product of a multiset stable under $`x \mapsto c / x`.* If {lean}`S` consists of nonzero
+elements, {lean}`S.map (c / ·) = S` and $`s \cdot s = c`, then
+{lean}`S.prod = (-1) ^ count (-s) S * s ^ card S`: the elements other than $`\pm s` pair off into
+pairs of product $`c = s \cdot s`. No assumption on the characteristic is needed. -/
 theorem prod_eq_neg_one_pow_count_mul_pow_card_of_map_div_eq [DecidableEq K] {S : Multiset K}
     (hs : s * s = c) (hS : S.map (c / ·) = S) (h0 : (0 : K) ∉ S) :
     S.prod = (-1) ^ S.count (-s) * s ^ card S := by
@@ -121,9 +127,9 @@ theorem prod_eq_neg_one_pow_count_mul_pow_card_of_map_div_eq [DecidableEq K] {S 
       card_cons, card_cons, ← mul_assoc, mul_div_cancel₀ c ha0, ← hs]
     ring
 
-/-- **Elements other than `±s` of a multiset stable under `x ↦ c / x` are even in number.** If
-`2 ≠ 0`, `S` consists of nonzero elements, `S.map (c / ·) = S` and `s * s = c`, then
-`card S - count s S - count (-s) S` is even. -/
+/-- *Elements other than $`\pm s` of a multiset stable under $`x \mapsto c / x` are even in number.*
+If $`2 \ne 0`, {lean}`S` consists of nonzero elements, {lean}`S.map (c / ·) = S` and
+$`s \cdot s = c`, then {lean}`card S - count s S - count (-s) S` is even. -/
 theorem even_card_sub_count_sub_count_of_map_div_eq [DecidableEq K] (h2 : (2 : K) ≠ 0)
     {S : Multiset K} (hs : s * s = c) (hS : S.map (c / ·) = S) (h0 : (0 : K) ∉ S) :
     Even ((card S : ℤ) - S.count s - S.count (-s)) := by

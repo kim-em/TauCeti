@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over a choice of representatives
 
-Given a map `π : α → β` onto a finite type, a right inverse `r` of `π` chooses a representative
-`r b` of each fibre, and `∑ b, T (r b)` sums a function `T : α → A` over these representatives.
-Such sums typically come with a proof that they do not depend on the choice, for instance when
-`π` is the projection onto a quotient such as the double cosets `H \ G / K`.
+Given a map $`\pi : \alpha \to \beta` onto a finite type, a right inverse $`r` of $`\pi` chooses a
+representative $`r(b)` of each fibre, and $`\sum_{b} T(r(b))` sums a function $`T : \alpha \to A`
+over these representatives. Such sums typically come with a proof that they do not depend on the
+choice, for instance when $`\pi` is the projection onto a quotient such as the double cosets
+$`H \backslash G / K`.
 
-If they do not, and `A` is cancellative, then `T` itself is constant on the fibres of `π`:
+If they do not, and $`A` is cancellative, then $`T` itself is constant on the fibres of $`\pi`:
 comparing a fixed choice with the one that replaces the representative of a single fibre leaves
 only the two terms at that fibre.
 
 ## Main statements
 
-* `Function.RightInverse.eq_of_sum_eq`: a function whose sums over the representatives chosen by
-  the right inverses of `π` all agree is constant on the fibres of `π`.
+* {forward}`Function.RightInverse.eq_of_sum_eq`: a function whose sums over the representatives
+  chosen by the right inverses of $`\pi` all agree is constant on the fibres of $`\pi`.
 -/
 
 public section
@@ -31,9 +35,10 @@ namespace Function.RightInverse
 
 open Finset
 
-/-- **A function is constant on fibres if its sums over representatives are**: if the sum over
-a finite type `β` of the values of `T` at the representatives `r b` chosen by a right inverse `r`
-of `π : α → β` does not depend on `r`, then `T a = T a'` whenever `π a = π a'`. -/
+/-- *A function is constant on fibres if its sums over representatives are*: if the sum over a
+finite type {lean}`β` of the values of {lean}`T` at the representatives $`r(b)` chosen by a right
+inverse $`r` of $`\pi : \alpha \to \beta` does not depend on $`r`, then {lean}`T a = T a'` whenever
+{lean}`π a = π a'`. -/
 theorem eq_of_sum_eq {α β A : Type*} [Fintype β] [AddCancelCommMonoid A]
     {π : α → β} {r₀ : β → α} (hr₀ : Function.RightInverse r₀ π) (T : α → A)
     (hT : ∀ r : β → α, Function.RightInverse r π → ∑ b, T (r b) = ∑ b, T (r₀ b))

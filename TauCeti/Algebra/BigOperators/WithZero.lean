@@ -7,17 +7,22 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.GroupWithZero.WithZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exponential `M → Mᵐ⁰` turns finite sums into finite products
+# The exponential $`M \to M^{m0}` turns finite sums into finite products
 
-Mathlib's `WithZero.exp : M → Mᵐ⁰` is `Multiplicative.ofAdd` followed by the coercion into
-`WithZero`, so it is additive-to-multiplicative (`WithZero.exp_add`). This file records the
-corresponding statement for finite sums.
+Mathlib's {forward_lean}`(WithZero.exp : M → WithZero (Multiplicative M))` is
+{name}`Multiplicative.ofAdd` followed by the coercion into {name}`WithZero`, so it is
+additive-to-multiplicative ({name}`WithZero.exp_add`). This file records the corresponding
+statement for finite sums.
 
 ## Main results
 
-* `WithZero.exp_sum`: `WithZero.exp (∑ i ∈ s, f i) = ∏ i ∈ s, WithZero.exp (f i)`.
+* {forward}`WithZero.exp_sum`:
+  $`\operatorname{exp}(\sum_{i \in s} f(i)) = \prod_{i \in s} \operatorname{exp}(f(i))`.
 -/
 
 public section
@@ -26,7 +31,7 @@ namespace WithZero
 
 variable {ι M : Type*} [AddCommMonoid M]
 
-/-- `WithZero.exp` turns a finite sum into the product of the exponentials. -/
+/-- {name}`WithZero.exp` turns a finite sum into the product of the exponentials. -/
 theorem exp_sum (s : Finset ι) (f : ι → M) :
     exp (∑ i ∈ s, f i) = ∏ i ∈ s, exp (f i) := by
   simp only [exp_eq_coe_ofAdd, ofAdd_sum]

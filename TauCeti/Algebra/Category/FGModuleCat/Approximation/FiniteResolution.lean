@@ -8,38 +8,43 @@ module
 public import TauCeti.Algebra.Category.FGModuleCat.Approximation.Special
 public import TauCeti.CategoryTheory.ObjectProperty.Resolving.FiniteResolution
 
+set_option doc.verso true
+
 /-!
 # Bounded coresolutions in resolving subcategories of finite modules
 
-Let `P` be a contravariantly finite resolving subcategory and let `W` be its
-intersection with its positive right Ext orthogonal. In the induced exact structure on `P`,
-the objects of `W` are precisely the injectives. Given enough ambient injectives, the
-special approximation sequences supply a short exact sequence
-`0 ⟶ M ⟶ Y ⟶ X ⟶ 0` for every `M` in `P`, with `Y` in `W` and `X` in `P`.
+Let $`P` be a contravariantly finite resolving subcategory and let $`W` be its intersection with its
+positive right Ext orthogonal. In the induced exact structure on $`P`, the objects of $`W` are
+precisely the injectives. Given enough ambient injectives, the special approximation sequences
+supply a short exact sequence
+$`0 \longrightarrow M \longrightarrow Y \longrightarrow X \longrightarrow 0` for every $`M` in $`P`,
+with $`Y` in $`W` and $`X` in $`P`.
 
-The length of a coresolution by `W` is detected by vanishing of Ext from `P`. If every
-object of `P` has projective dimension at most `n`, then `P` consists precisely of the
-objects admitting a length-`n` coresolution by `W`. The same holds for coresolutions of
-arbitrary finite length. In particular `W` determines both the right orthogonal of `P`
-and `P` itself. Conversely, `W` is the only summand-closed self-orthogonal class with this
-finite coresolution property. The order comparison tests inclusion in `P` by reverse
+The length of a coresolution by $`W` is detected by vanishing of Ext from $`P`. If every
+object of $`P` has projective dimension at most $`n`, then $`P` consists precisely of the
+objects admitting a length-$`n` coresolution by $`W`. The same holds for coresolutions of
+arbitrary finite length. In particular $`W` determines both the right orthogonal of $`P`
+and $`P` itself. Conversely, $`W` is the only summand-closed self-orthogonal class with this
+finite coresolution property. The order comparison tests inclusion in $`P` by reverse
 inclusion of right orthogonals. These results give the coresolution step in the inverse
-Auslander–Reiten correspondence, before choosing a finite additive generator for `W`.
+Auslander–Reiten correspondence, before choosing a finite additive generator for $`W`.
 
-The dual results concern covariantly finite coresolving subcategories and a uniform
-injective dimension bound. Both sets of results apply to Artin algebras. In a module
-universe containing the algebra and the coefficient ring, use
-`TauCeti.FGModuleCat.enoughInjectives_of_artinAlgebra` from `MatlisDuality.Injective`
-and `FGModuleCat.enoughProjectives` from `FGModuleCat.Projective`.
+The dual results concern covariantly finite coresolving subcategories and a uniform injective
+dimension bound. Both sets of results apply to Artin algebras. In a module universe containing the
+algebra and the coefficient ring, use
+{name (scope := "TauCeti.Algebra.Category.FGModuleCat.MatlisDuality.Injective")}`TauCeti.FGModuleCat.enoughInjectives_of_artinAlgebra`
+from the Matlis duality injectivity file and
+{name (scope := "TauCeti.Algebra.Category.FGModuleCat.Projective")}`FGModuleCat.enoughProjectives`
+from the projectivity file for finitely generated modules.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Theorem 5.5.
-* O. Iyama and X. Zhang, *Tilting modules over Auslander–Gorenstein algebras*,
+* O. Iyama and X. Zhang, _Tilting modules over Auslander–Gorenstein algebras_,
   Pacific Journal of Mathematics 298 (2019), 399–416, Theorem 2.1, for right modules
   over finite-dimensional algebras over an algebraically closed field.
-* H. Krause, *Homological Theory of Representations*, Cambridge University Press, 2021,
+* H. Krause, _Homological Theory of Representations_, Cambridge University Press, 2021,
   Remark 7.1.9(1), for the terms of the special approximation sequences.
 -/
 
@@ -66,8 +71,8 @@ private theorem coresolutionStep (hP : P.IsContravariantlyFinite)
     exists_shortExact_isLeftApproximation_positiveExtRightOrthogonal P hP M
   exact ⟨X, Y, f, g, zero, hS, hY.prop, hX⟩
 
-/-- A finite module has a length-`n` coresolution by the Ext-injectives of `P` exactly when
-it belongs to `P` and has vanishing Ext from `P` in degree `n + 1`. -/
+/-- A finite module has a length-{lean}`n` coresolution by the Ext-injectives of {lean}`P` exactly
+when it belongs to {lean}`P` and has vanishing Ext from {lean}`P` in degree $`n + 1`. -/
 theorem hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal_iff
     (hP : P.IsContravariantlyFinite) (n : ℕ) (M : FGModuleCat.{v} A) :
     (P ⊓ P.positiveExtRightOrthogonal.{w}).op.hasFiniteResolutionOfLength n (op M) ↔
@@ -75,8 +80,8 @@ theorem hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal_iff
   P.hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal_iff
     (fun M _ ↦ coresolutionStep P hP M) n M
 
-/-- If every object of `P` has projective dimension at most `n`, then `P` consists exactly
-of the objects admitting a length-`n` coresolution by its Ext-injectives. -/
+/-- If every object of {lean}`P` has projective dimension at most {lean}`n`, then {lean}`P` consists
+exactly of the objects admitting a length-{lean}`n` coresolution by its Ext-injectives. -/
 theorem hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal_eq
     (hP : P.IsContravariantlyFinite) {n : ℕ} (hd : ∀ X, P X → HasProjectiveDimensionLE X n) :
     ((P ⊓ P.positiveExtRightOrthogonal.{w}).op.hasFiniteResolutionOfLength n).unop = P :=
@@ -84,7 +89,7 @@ theorem hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal_eq
     (fun M _ ↦ coresolutionStep P hP M) hd
 
 /-- Under a uniform projective dimension bound, allowing arbitrary finite coresolution
-lengths by the Ext-injectives of `P` recovers exactly `P`. -/
+lengths by the Ext-injectives of {lean}`P` recovers exactly {lean}`P`. -/
 theorem hasFiniteCoresolution_inf_positiveExtRightOrthogonal_eq
     (hP : P.IsContravariantlyFinite) {n : ℕ} (hd : ∀ X, P X → HasProjectiveDimensionLE X n) :
     (P ⊓ P.positiveExtRightOrthogonal.{w}).op.hasFiniteResolution.unop = P :=
@@ -111,7 +116,7 @@ theorem positiveExtLeftOrthogonal_positiveExtRightOrthogonal_inf_eq
     (exists_special_epi_positiveExtRightOrthogonal P hP)
 
 /-- The Ext-injectives are the unique summand-closed self-orthogonal class whose finite
-coresolutions give `P`. -/
+coresolutions give {lean}`P`. -/
 theorem hasFiniteCoresolution_eq_iff_eq_inf_positiveExtRightOrthogonal
     (hP : P.IsContravariantlyFinite) {n : ℕ} (hd : ∀ X, P X → HasProjectiveDimensionLE X n)
     (Q : ObjectProperty (FGModuleCat.{v} A)) [Q.IsStableUnderRetracts]
@@ -145,8 +150,8 @@ private theorem resolutionStep (hP : P.IsCovariantlyFinite)
     exists_shortExact_isRightApproximation_positiveExtLeftOrthogonal P hP M
   exact ⟨X, Y, f, g, zero, hS, hX.prop, hY⟩
 
-/-- A finite module has a length-`n` resolution by the Ext-projectives of `P` exactly when
-it belongs to `P` and has vanishing Ext into `P` in degree `n + 1`. -/
+/-- A finite module has a length-{lean}`n` resolution by the Ext-projectives of {lean}`P` exactly
+when it belongs to {lean}`P` and has vanishing Ext into {lean}`P` in degree $`n + 1`. -/
 theorem hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal_iff
     (hP : P.IsCovariantlyFinite) (n : ℕ) (M : FGModuleCat.{v} A) :
     (P ⊓ P.positiveExtLeftOrthogonal.{w}).hasFiniteResolutionOfLength n M ↔
@@ -154,8 +159,8 @@ theorem hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal_iff
   P.hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal_iff
     (fun M _ ↦ resolutionStep P hP M) n M
 
-/-- If every object of `P` has injective dimension at most `n`, then `P` consists exactly
-of the objects admitting a length-`n` resolution by its Ext-projectives. -/
+/-- If every object of {lean}`P` has injective dimension at most {lean}`n`, then {lean}`P` consists
+exactly of the objects admitting a length-{lean}`n` resolution by its Ext-projectives. -/
 theorem hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal_eq
     (hP : P.IsCovariantlyFinite) {n : ℕ} (hd : ∀ X, P X → HasInjectiveDimensionLE X n) :
     (P ⊓ P.positiveExtLeftOrthogonal.{w}).hasFiniteResolutionOfLength n = P :=
@@ -163,7 +168,7 @@ theorem hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal_eq
     (fun M _ ↦ resolutionStep P hP M) hd
 
 /-- Under a uniform injective dimension bound, allowing arbitrary finite resolution
-lengths by the Ext-projectives of `P` recovers exactly `P`. -/
+lengths by the Ext-projectives of {lean}`P` recovers exactly {lean}`P`. -/
 theorem hasFiniteResolution_inf_positiveExtLeftOrthogonal_eq
     (hP : P.IsCovariantlyFinite) {n : ℕ} (hd : ∀ X, P X → HasInjectiveDimensionLE X n) :
     (P ⊓ P.positiveExtLeftOrthogonal.{w}).hasFiniteResolution = P :=
@@ -190,7 +195,7 @@ theorem positiveExtRightOrthogonal_positiveExtLeftOrthogonal_inf_eq
     (exists_special_mono_positiveExtLeftOrthogonal P hP)
 
 /-- The Ext-projectives are the unique summand-closed self-orthogonal class whose finite
-resolutions give `P`. -/
+resolutions give {lean}`P`. -/
 theorem hasFiniteResolution_eq_iff_eq_inf_positiveExtLeftOrthogonal
     (hP : P.IsCovariantlyFinite) {n : ℕ} (hd : ∀ X, P X → HasInjectiveDimensionLE X n)
     (Q : ObjectProperty (FGModuleCat.{v} A)) [Q.IsStableUnderRetracts]

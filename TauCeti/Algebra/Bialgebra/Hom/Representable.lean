@@ -10,65 +10,81 @@ public import TauCeti.Algebra.Bialgebra.BaseChange
 public import TauCeti.RingTheory.WeilRestriction.Basic
 import TauCeti.Algebra.Bialgebra.Equiv
 import TauCeti.Algebra.Coalgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scheme of homomorphisms from a finite locally free monoid scheme
 
-Let `R` be a commutative ring, `G` a commutative `R`-bialgebra that is finitely generated and
-projective as an `R`-module, and `H` a commutative `R`-bialgebra. Thus
-`Spec G` is an affine monoid scheme that is finite locally free over `Spec R`, and `Spec H` is an
-affine monoid scheme over `Spec R`. For an `R`-algebra `T`, homomorphisms of
-monoid schemes `Spec (T ⊗[R] G) → Spec (T ⊗[R] H)` over `Spec T` are the `T`-bialgebra
-homomorphisms `T ⊗[R] H →ₐc[T] T ⊗[R] G`. This file constructs an `R`-algebra
-`TauCeti.Bialgebra.HomAlgebra R H G` representing the functor
+Let $`R` be a commutative ring, $`G` a commutative $`R`-bialgebra that is finitely generated and
+projective as an $`R`-module, and $`H` a commutative $`R`-bialgebra. Thus $`\operatorname{Spec} G`
+is an affine monoid scheme that is finite locally free over $`\operatorname{Spec} R`, and
+$`\operatorname{Spec} H` is an affine monoid scheme over $`\operatorname{Spec} R`. For an
+$`R`-algebra $`T`, homomorphisms of monoid schemes
+$`\operatorname{Spec} (T \otimes_{R} G) \to \operatorname{Spec} (T \otimes_{R} H)` over
+$`\operatorname{Spec} T` are the $`T`-bialgebra homomorphisms
+$`\operatorname{Hom}_{T\text{-bialg}}(T \otimes_{R} H, T \otimes_{R} G)`. This file constructs an
+$`R`-algebra {forward}`TauCeti.Bialgebra.HomAlgebra` applied to $`R`, $`H` and $`G` representing the
+functor
 
-```text
+```
 T ↦ (T ⊗[R] H →ₐc[T] T ⊗[R] G).
 ```
 
-When `G` and `H` are Hopf algebras, a bialgebra homomorphism between them commutes with the
-antipodes, so `Spec (HomAlgebra R H G)` is the affine scheme of homomorphisms of group schemes
-from `Spec G` to `Spec H`.
+When $`G` and $`H` are Hopf algebras, a bialgebra homomorphism between them commutes with the
+antipodes, so $`\operatorname{Spec}(\operatorname{HomAlgebra}(R, H, G))` is the affine scheme of
+homomorphisms of group schemes from $`\operatorname{Spec} G` to $`\operatorname{Spec} H`.
 
-The construction starts from the Weil restriction `WeilRestriction R G (G ⊗[R] H)`, whose
-`T`-points are the `R`-algebra homomorphisms `f : H → T ⊗[R] G`
-(`TauCeti.Algebra.WeilRestriction.tensorHomEquiv`), that is, the `T`-algebra homomorphisms
-`T ⊗[R] H → T ⊗[R] G`. Compatibility with the counits says that two points of `Spec H` with values
-in `T` agree, and compatibility with the comultiplications says that two points of the Weil
-restriction along `G ⊗[R] G` agree. Both conditions are therefore equalities between composites
-of the classifying map with two fixed algebra homomorphisms. These equations cut out a closed
-subscheme. When `H` is of finite type, it suffices to impose them on finitely many generators, so
-they cut out a finitely generated ideal. When `H` is finitely presented, the representing algebra
-is consequently finitely presented as well.
+The construction starts from the Weil restriction {name}`TauCeti.Algebra.WeilRestriction` of $`R`,
+$`G` and $`G \otimes_{R} H`, whose $`T`-points are the $`R`-algebra homomorphisms
+$`f : H \to T \otimes_{R} G` ({name}`TauCeti.Algebra.WeilRestriction.tensorHomEquiv`), that is, the
+$`T`-algebra homomorphisms $`T \otimes_{R} H \to T \otimes_{R} G`. Compatibility with the counits
+says that two points of $`\operatorname{Spec} H` with values in $`T` agree, and compatibility with
+the comultiplications says that two points of the Weil restriction along $`G \otimes_{R} G` agree.
+Both conditions are therefore equalities between composites of the classifying map with two fixed
+algebra homomorphisms. These equations cut out a closed subscheme. When $`H` is of finite type, it
+suffices to impose them on finitely many generators, so they cut out a finitely generated ideal.
+When $`H` is finitely presented, the representing algebra is consequently finitely presented as
+well.
 
-The formation of `HomAlgebra R H G` commutes with an arbitrary base change `R → S`: the
-`S`-algebra `S ⊗[R] HomAlgebra R H G` is isomorphic to `HomAlgebra S (S ⊗[R] H) (S ⊗[R] G)`.
-Both represent the same functor on `S`-algebras `T`, because the tower comparisons
-`T ⊗[S] (S ⊗[R] H) ≃ₐc[T] T ⊗[R] H` identify the two sets of bialgebra homomorphisms, naturally
-in `T`; the isomorphism is the one that the Yoneda lemma produces.
+The formation of {forward}`TauCeti.Bialgebra.HomAlgebra` applied to $`R`, $`H` and $`G` commutes
+with an arbitrary base change $`R \to S`: the $`S`-algebra
+$`S \otimes_{R} \operatorname{HomAlgebra}(R, H, G)` is isomorphic to
+$`\operatorname{HomAlgebra}(S, S \otimes_{R} H, S \otimes_{R} G)`. Both represent the same functor
+on $`S`-algebras $`T`, because the tower comparisons (the $`T`-bialgebra isomorphisms from
+$`T \otimes_{S} (S \otimes_{R} H)` to $`T \otimes_{R} H`) identify the two sets of bialgebra
+homomorphisms, naturally in $`T`; the isomorphism is the one that the Yoneda lemma produces.
 
 ## Main definitions
 
-* `TauCeti.Bialgebra.HomAlgebra R H G`: an `R`-algebra representing the functor
-  `T ↦ (T ⊗[R] H →ₐc[T] T ⊗[R] G)`.
-* `TauCeti.Bialgebra.HomAlgebra.homEquiv R H G T`: the bijection
-  `(HomAlgebra R H G →ₐ[R] T) ≃ (T ⊗[R] H →ₐc[T] T ⊗[R] G)`.
-* `TauCeti.Bialgebra.HomAlgebra.baseChangeAlgEquiv R H G S`: the `S`-algebra isomorphism
-  `S ⊗[R] HomAlgebra R H G ≃ₐ[S] HomAlgebra S (S ⊗[R] H) (S ⊗[R] G)`.
+* {forward}`TauCeti.Bialgebra.HomAlgebra` applied to $`R`, $`H` and $`G`: an $`R`-algebra
+  representing the functor
+  $`T \mapsto \operatorname{Hom}_{T\text{-bialg}}(T \otimes_{R} H, T \otimes_{R} G)`.
+* {forward}`TauCeti.Bialgebra.HomAlgebra.homEquiv` applied to $`R`, $`H`, $`G` and $`T`: the
+  bijection
+  $`\operatorname{Hom}_{R\text{-alg}}(\operatorname{HomAlgebra}(R, H, G), T) \simeq \operatorname{Hom}_{T\text{-bialg}}(T \otimes_{R} H, T \otimes_{R} G)`.
+* {forward}`TauCeti.Bialgebra.HomAlgebra.baseChangeAlgEquiv` applied to $`R`, $`H`, $`G` and $`S`:
+  the $`S`-algebra isomorphism
+  $`S \otimes_{R} \operatorname{HomAlgebra}(R, H, G) \simeq_{S\text{-alg}} \operatorname{HomAlgebra}(S, S \otimes_{R} H, S \otimes_{R} G)`.
 
 ## Main results
 
-* `TauCeti.Bialgebra.HomAlgebra.homEquiv_comp_one_tmul`: `homEquiv` is natural in `T`.
-* `TauCeti.Bialgebra.HomAlgebra.instFinitePresentation`: `HomAlgebra R H G` is of finite
-  presentation over `R` whenever `H` is.
-* `TauCeti.Bialgebra.HomAlgebra.instModuleFinite`: `HomAlgebra R H G` is module-finite over
-  `R` whenever the ambient Weil restriction `WeilRestriction R G (G ⊗[R] H)` is.
-* `TauCeti.Bialgebra.HomAlgebra.homEquiv_comp_baseChangeAlgEquiv`: `baseChangeAlgEquiv` is
+* {forward}`TauCeti.Bialgebra.HomAlgebra.homEquiv_comp_one_tmul`:
+  {forward (full := TauCeti.Bialgebra.HomAlgebra.homEquiv)}`homEquiv` is natural in $`T`.
+* {forward}`TauCeti.Bialgebra.HomAlgebra.instFinitePresentation`:
+  {forward}`TauCeti.Bialgebra.HomAlgebra` applied to $`R`, $`H` and $`G` is of finite presentation
+  over $`R` whenever $`H` is.
+* {forward}`TauCeti.Bialgebra.HomAlgebra.instModuleFinite`: {forward}`TauCeti.Bialgebra.HomAlgebra`
+  applied to $`R`, $`H` and $`G` is module-finite over $`R` whenever the ambient Weil restriction
+  {name}`TauCeti.Algebra.WeilRestriction` of $`R`, $`G` and $`G \otimes_{R} H` is.
+* {forward}`TauCeti.Bialgebra.HomAlgebra.homEquiv_comp_baseChangeAlgEquiv`:
+  {forward (full := TauCeti.Bialgebra.HomAlgebra.baseChangeAlgEquiv)}`baseChangeAlgEquiv` is
   compatible with the universal properties.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, §7.6, for the Weil restriction.
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, §7.6, for the Weil restriction.
 -/
 
 public noncomputable section
@@ -279,9 +295,10 @@ variable (R H G : Type*) [CommRing R] [CommRing H] [CommRing G] [_root_.Bialgebr
   [Module.Projective R G]
 
 /-- The coordinate ring of the scheme of homomorphisms from the finite locally free monoid scheme
-`Spec G` to the affine monoid scheme `Spec H`: an `R`-algebra representing the
-functor sending an `R`-algebra `T` to the set `T ⊗[R] H →ₐc[T] T ⊗[R] G` of `T`-bialgebra
-homomorphisms, see `HomAlgebra.homEquiv`. -/
+$`\operatorname{Spec} G` to the affine monoid scheme $`\operatorname{Spec} H`: an {lean}`R`-algebra
+representing the functor sending an {lean}`R`-algebra $`T` to the set
+$`\operatorname{Hom}_{T\text{-bialg}}(T \otimes_{R} H, T \otimes_{R} G)` of $`T`-bialgebra
+homomorphisms, see {forward}`HomAlgebra.homEquiv`. -/
 def HomAlgebra : Type _ :=
   HomAlgebra.Rep R H G
 deriving CommRing, Algebra R
@@ -290,24 +307,26 @@ namespace HomAlgebra
 
 variable (T : Type*) [CommRing T] [Algebra R T]
 
-/-- The universal property of `HomAlgebra R H G`: `R`-algebra homomorphisms
-`HomAlgebra R H G →ₐ[R] T` correspond to `T`-bialgebra homomorphisms
-`T ⊗[R] H →ₐc[T] T ⊗[R] G`, naturally in `T` (see `HomAlgebra.homEquiv_comp_one_tmul`). -/
+/-- The universal property of {lean}`HomAlgebra R H G`: {lean}`R`-algebra homomorphisms
+{lean}`HomAlgebra R H G →ₐ[R] T` correspond to {lean}`T`-bialgebra homomorphisms
+{lean}`T ⊗[R] H →ₐc[T] T ⊗[R] G`, naturally in {lean}`T` (see
+{forward}`HomAlgebra.homEquiv_comp_one_tmul`). -/
 def homEquiv : (HomAlgebra R H G →ₐ[R] T) ≃ (T ⊗[R] H →ₐc[T] T ⊗[R] G) :=
   quotEquiv R H G T
 
 variable {R H G T}
 
-/-- Naturality of `HomAlgebra.homEquiv` in the `R`-algebra `T`: for `k : T →ₐ[R] T'`, the
-bialgebra homomorphism classified by `k.comp g` is the base change along `k` of the one classified
-by `g`. The values on `1 ⊗ h` determine the resulting `T'`-algebra homomorphism. -/
+/-- Naturality of {name}`HomAlgebra.homEquiv` in the {lean}`R`-algebra {lean}`T`: for
+{lean}`k : T →ₐ[R] T'`, the bialgebra homomorphism classified by {lean}`k.comp g` is the base change
+along {lean}`k` of the one classified by {lean}`g`. The values on $`1 \otimes h` determine the
+resulting {lean}`T'`-algebra homomorphism. -/
 theorem homEquiv_comp_one_tmul {T' : Type*} [CommRing T'] [Algebra R T']
     (g : HomAlgebra R H G →ₐ[R] T) (k : T →ₐ[R] T') (h : H) :
     homEquiv R H G T' (k.comp g) (1 ⊗ₜ h) =
       map k (AlgHom.id R G) (homEquiv R H G T g (1 ⊗ₜ h)) :=
   quotEquiv_comp_one_tmul g k h
 
-/-- `HomAlgebra R H G` is of finite presentation over `R` whenever `H` is. -/
+/-- {lean}`HomAlgebra R H G` is of finite presentation over {lean}`R` whenever {lean}`H` is. -/
 instance instFinitePresentation [Algebra.FinitePresentation R H] :
     Algebra.FinitePresentation R (HomAlgebra R H G) :=
   Algebra.FinitePresentation.quotient (ideal_fg R H G)
@@ -357,10 +376,11 @@ private lemma baseChangeHomEquiv_eq_comp (f : S ⊗[R] HomAlgebra R H G →ₐ[S
   rw [← baseChangeHomEquiv_comp, AlgHom.comp_id]
 
 variable (R H G S) in
-/-- **The scheme of homomorphisms commutes with base change.** For a commutative `R`-algebra `S`,
-this is an isomorphism of `S`-algebras from `S ⊗[R] HomAlgebra R H G` to the coordinate ring
-`HomAlgebra S (S ⊗[R] H) (S ⊗[R] G)` of the scheme of homomorphisms between the base changes. It
-is compatible with the universal properties, see `HomAlgebra.homEquiv_comp_baseChangeAlgEquiv`. -/
+/-- *The scheme of homomorphisms commutes with base change.* For a commutative {lean}`R`-algebra
+{lean}`S`, this is an isomorphism of {lean}`S`-algebras from {lean}`S ⊗[R] HomAlgebra R H G` to the
+coordinate ring {lean}`HomAlgebra S (S ⊗[R] H) (S ⊗[R] G)` of the scheme of homomorphisms between
+the base changes. It is compatible with the universal properties, see
+{forward}`HomAlgebra.homEquiv_comp_baseChangeAlgEquiv`. -/
 def baseChangeAlgEquiv : S ⊗[R] HomAlgebra R H G ≃ₐ[S] HomAlgebra S (S ⊗[R] H) (S ⊗[R] G) :=
   -- `baseChangeHomEquiv` takes a target `T` with `[Algebra R T] [IsScalarTower R S T]`: make
   -- `HomAlgebra S (S ⊗[R] H) (S ⊗[R] G)` an `R`-algebra through `R → S`
@@ -383,11 +403,13 @@ private lemma baseChangeHomEquiv_comp_baseChangeAlgEquiv
     rw [baseChangeAlgEquiv, AlgEquiv.ofAlgHom_symm, AlgEquiv.toAlgHom_ofAlgHom]
   rw [baseChangeHomEquiv_eq_comp, AlgHom.comp_assoc, ← h, AlgEquiv.comp_symm, AlgHom.comp_id]
 
-/-- Compatibility of `HomAlgebra.baseChangeAlgEquiv` with the universal properties. Let `T` be an
-`S`-algebra, `g : HomAlgebra S (S ⊗[R] H) (S ⊗[R] G) →ₐ[S] T`, and `g₀ : HomAlgebra R H G →ₐ[R] T`
-the restriction of `g ∘ baseChangeAlgEquiv` along `HomAlgebra R H G → S ⊗[R] HomAlgebra R H G`.
-Then the tower comparisons `T ⊗[S] (S ⊗[R] -) ≃ₐc[T] T ⊗[R] -` carry the bialgebra homomorphism
-classified by `g` to the one classified by `g₀`. -/
+/-- Compatibility of {name}`HomAlgebra.baseChangeAlgEquiv` with the universal properties. Let
+{lean}`T` be an {lean}`S`-algebra, {lean}`g : HomAlgebra S (S ⊗[R] H) (S ⊗[R] G) →ₐ[S] T`, and
+$`g_0` of type {lean}`HomAlgebra R H G →ₐ[R] T` the restriction of
+{lean}`g.comp (baseChangeAlgEquiv R H G S).toAlgHom` along
+{lean}`HomAlgebra R H G → S ⊗[R] HomAlgebra R H G`. Then the tower comparisons (the $`T`-bialgebra
+isomorphisms from $`T \otimes_{S} (S \otimes_{R} -)` to $`T \otimes_{R} -`) carry the bialgebra
+homomorphism classified by {lean}`g` to the one classified by $`g_0`. -/
 theorem homEquiv_comp_baseChangeAlgEquiv (g : HomAlgebra S (S ⊗[R] H) (S ⊗[R] G) →ₐ[S] T) :
     (homEquiv R H G T ((AlgHom.liftEquiv R S _ T).symm
         (g.comp (baseChangeAlgEquiv R H G S).toAlgHom))).comp
@@ -398,9 +420,10 @@ theorem homEquiv_comp_baseChangeAlgEquiv (g : HomAlgebra S (S ⊗[R] H) (S ⊗[R
   ext x
   simp [baseChangeHomEquiv]
 
-/-- `HomAlgebra.homEquiv_comp_baseChangeAlgEquiv` evaluated on `1 ⊗ h`: the bialgebra homomorphism
-classified by the restriction of `g ∘ baseChangeAlgEquiv` sends `1 ⊗ h` to the image under the
-tower comparison of the value at `1 ⊗ (1 ⊗ h)` of the one classified by `g`. -/
+/-- {name}`HomAlgebra.homEquiv_comp_baseChangeAlgEquiv` evaluated on $`1 \otimes h`: the bialgebra
+homomorphism classified by the restriction of {lean}`g.comp (baseChangeAlgEquiv R H G S).toAlgHom`
+sends $`1 \otimes h` to the image under the tower comparison of the value at
+$`1 \otimes (1 \otimes h)` of the one classified by {lean}`g`. -/
 theorem homEquiv_comp_baseChangeAlgEquiv_one_tmul
     (g : HomAlgebra S (S ⊗[R] H) (S ⊗[R] G) →ₐ[S] T) (h : H) :
     homEquiv R H G T ((AlgHom.liftEquiv R S _ T).symm

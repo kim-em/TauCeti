@@ -12,30 +12,37 @@ import Mathlib.Algebra.Category.ModuleCat.Subobject
 import TauCeti.Algebra.Category.FGModuleCat.Basic
 import TauCeti.Algebra.Category.ModuleCat.Length
 import TauCeti.CategoryTheory.Subobject.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The length of a finitely generated module as an object of `FGModuleCat`
+# The length of a finitely generated module as an object of {name}`FGModuleCat`
 
-The length `CategoryTheory.length X` of a finitely generated module `X` as an object of
-`FGModuleCat A` is its length as a module (`FGModuleCat.length_eq`), over any ring `A`.
+The length {name}`CategoryTheory.length` $`X` of a finitely generated module $`X` as an object of
+{name}`FGModuleCat` $`A` is its length as a module ({forward}`FGModuleCat.length_eq`), over any ring
+$`A`.
 
 ## Main results
 
-* `FGModuleCat.length_eq`: `CategoryTheory.length X = Module.length A X.obj`.
+* {forward}`FGModuleCat.length_eq`: {name}`CategoryTheory.length` $`X` equals {name}`Module.length`
+  over $`A` of the underlying module {name}`CategoryTheory.ObjectProperty.FullSubcategory.obj` of
+  $`X`.
 
 ## Implementation notes
 
-A monomorphism of `FGModuleCat A` is injective (`FGModuleCat.preservesMonomorphisms_ι`), so the
-subobjects of `X` in `FGModuleCat A` embed into the submodules of `X.obj`
-(`CategoryTheory.ObjectProperty.subobjectOrderEmbedding`), giving
-`length X ≤ Module.length A X.obj`, and every finitely generated submodule is in the image.
-If `X.obj` is Noetherian, all its submodules are finitely generated, so the two lengths agree.
-Otherwise the finitely generated submodules contain a strictly increasing sequence
-(`isNoetherian_iff_fg_wellFounded`), so both lengths are infinite.
+A monomorphism of {name}`FGModuleCat` $`A` is injective
+({name}`FGModuleCat.preservesMonomorphisms_ι`), so the subobjects of $`X` in {name}`FGModuleCat`
+$`A` embed into the submodules of `X.obj`
+({name}`CategoryTheory.ObjectProperty.subobjectOrderEmbedding`), giving that the length of $`X` is
+at most its {name}`Module.length` over $`A` as a module, and every finitely generated submodule is
+in the image. If the underlying module of $`X` is Noetherian, all its submodules are finitely
+generated, so the two lengths agree. Otherwise the finitely generated submodules contain a strictly
+increasing sequence ({name}`isNoetherian_iff_fg_wellFounded`), so both lengths are infinite.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Chapter VI, Section 1.
 -/
 
@@ -47,8 +54,8 @@ universe w v
 
 variable {A : Type v} [Ring A]
 
-/-- **The length of a finitely generated module as an object of `FGModuleCat A`** is its length as
-a module, over any ring `A`. -/
+/-- *The length of a finitely generated module as an object of {lean}`FGModuleCat A`* is its length
+as a module, over any ring {lean}`A`. -/
 theorem FGModuleCat.length_eq (X : FGModuleCat.{w} A) : length X = Module.length A X.obj := by
   let e := (ModuleCat.isFG.{w} A).subobjectOrderEmbedding X
   -- The finitely generated submodules of `X.obj`, as subobjects of `X`.

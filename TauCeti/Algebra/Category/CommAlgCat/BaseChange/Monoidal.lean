@@ -9,13 +9,17 @@ public import TauCeti.Algebra.Category.CommAlgCat.BaseChange
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 public import TauCeti.CategoryTheory.Monoidal.Internal.Module
 import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal comparison for base change of commutative algebras
 
-Extension of scalars of commutative `R`-algebras `CommAlgCat.extendScalars R S` is naturally
-isomorphic to the functor induced on commutative monoid objects in `ModuleCat` by
-`ModuleCat.extendScalars (algebraMap R S)` (`CommAlgCat.extendScalarsIsoMapCommMon`).
+Extension of scalars of commutative $`R`-algebras {name}`CommAlgCat.extendScalars` applied to $`R`
+and $`S` is naturally isomorphic to the functor induced on commutative monoid objects in
+{name}`ModuleCat` by {name}`ModuleCat.extendScalars` along {name}`algebraMap` from $`R` to $`S`
+({forward}`CommAlgCat.extendScalarsIsoMapCommMon`).
 -/
 
 public section
@@ -27,8 +31,8 @@ universe u
 
 namespace CommAlgCat
 
-/-- Component isomorphism identifying `S ⊗[R] A` with the commutative algebra attached to
-`(ModuleCat.extendScalars (algebraMap R S)).mapCommMon`. -/
+/-- Component isomorphism identifying $`S \otimes_{R} A` with the commutative algebra attached to
+{lean}`(ModuleCat.extendScalars (algebraMap R S)).mapCommMon`. -/
 private noncomputable def extendScalarsObjIsoMapCommMonObj (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] (A : CommAlgCat.{u} R) :
     (extendScalars.{u, u, u} R S).obj A ≅
@@ -75,8 +79,8 @@ private theorem extendScalarsObjIsoMapCommMonObj_hom_tmul (R S : Type u) [CommRi
         (ModuleCat.CommMonModuleEquivalenceCommAlgebra.inverse.obj A))) _ _ _ _).trans
     (ModuleCat.extendScalarsAlgebraMapIso_inv_tmul (ModuleCat.of R A) s a)
 
-/-- Extension of scalars of commutative `R`-algebras along `algebraMap R S` is naturally
-isomorphic to the functor induced by `ModuleCat.extendScalars (algebraMap R S)` on commutative
+/-- Extension of scalars of commutative {lean}`R`-algebras along {lean}`algebraMap R S` is naturally
+isomorphic to the functor induced by {lean}`ModuleCat.extendScalars (algebraMap R S)` on commutative
 monoid objects. -/
 noncomputable def extendScalarsIsoMapCommMon (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] :
@@ -107,7 +111,7 @@ noncomputable def extendScalarsIsoMapCommMon (R S : Type u) [CommRing R] [CommRi
       simpa [hom_comp] using htmul 1 a
 
 -- Normalize `CommAlgCat.of` carrier projections so `@[simp]` matches after projection reduction.
-/-- `extendScalarsIsoMapCommMon` sends `s ⊗ a` to `s ⊗ a`. -/
+/-- {name}`extendScalarsIsoMapCommMon` sends $`s \otimes a` to $`s \otimes a`. -/
 @[simp]
 theorem extendScalarsIsoMapCommMon_hom_app_tmul (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] (A : CommAlgCat.{u} R) (s : S) (a : A) :
@@ -115,7 +119,7 @@ theorem extendScalarsIsoMapCommMon_hom_app_tmul (R S : Type u) [CommRing R] [Com
       s ⊗ₜ[R, algebraMap R S] a :=
   extendScalarsObjIsoMapCommMonObj_hom_tmul R S A s a
 
-/-- The inverse of `extendScalarsIsoMapCommMon` sends `s ⊗ a` to `s ⊗ a`. -/
+/-- The inverse of {name}`extendScalarsIsoMapCommMon` sends $`s \otimes a` to $`s \otimes a`. -/
 @[simp]
 theorem extendScalarsIsoMapCommMon_inv_app_tmul (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] (A : CommAlgCat.{u} R) (s : S) (a : A) :

@@ -9,15 +9,17 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.Algebra.Category.CommAlgCat.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Base change of commutative algebras
 
-Extension of scalars sends a commutative `R`-algebra `A` to `S ⊗[R] A`. It is left adjoint
+Extension of scalars sends a commutative $`R`-algebra $`A` to $`S \otimes_{R} A`. It is left adjoint
 to restriction of scalars, and therefore preserves colimits. In particular, a filtered
 presentation of an algebra base changes to a filtered presentation over the new base.
 
-The adjunction packages Mathlib's `Algebra.TensorProduct.liftEquivRight`, with the forward
-map given by restriction to `1 ⊗ a` and the inverse by `s ⊗ a ↦ s • f(a)`.
+The adjunction packages Mathlib's {name}`Algebra.TensorProduct.liftEquivRight`, with the forward
+map given by restriction to $`1 \otimes a` and the inverse by $`s \otimes a \mapsto s \cdot f(a)`.
 -/
 
 public section
@@ -31,7 +33,7 @@ namespace CommAlgCat
 
 variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Extension of scalars for commutative algebras, with scalar ring `S`. -/
+/-- Extension of scalars for commutative algebras, with scalar ring {lean}`S`. -/
 noncomputable abbrev extendScalars : CommAlgCat.{w} R ⥤ CommAlgCat.{max v w} S where
   obj A := of S (S ⊗[R] A)
   map f := ofHom (Algebra.TensorProduct.map (AlgHom.id S S) f.hom)
@@ -43,13 +45,13 @@ lemma extendScalars_obj (A : CommAlgCat.{w} R) :
     (extendScalars R S).obj A = of S (S ⊗[R] A) :=
   (rfl)
 
-/-- The morphism part of base change tensors a morphism with the identity on `S`. -/
+/-- The morphism part of base change tensors a morphism with the identity on {lean}`S`. -/
 lemma extendScalars_map_hom {A A' : CommAlgCat.{w} R} (f : A ⟶ A') :
     ((extendScalars R S).map f).hom = Algebra.TensorProduct.map (AlgHom.id S S) f.hom :=
   (rfl)
 
-/-- As a map of rings, the base change of `f` along `R → S` is the `R`-algebra map
-`S ⊗[R] A → S ⊗[R] A'` tensoring `f` with the identity on `S`. -/
+/-- As a map of rings, the base change of {lean}`f` along $`R \to S` is the {lean}`R`-algebra map
+$`S \otimes_{R} A \to S \otimes_{R} A'` tensoring {lean}`f` with the identity on {lean}`S`. -/
 lemma forget₂_commRingCat_map_extendScalars_map {A A' : CommAlgCat.{w} R} (f : A ⟶ A') :
     (forget₂ (CommAlgCat.{max v w} S) CommRingCat.{max v w}).map ((extendScalars R S).map f) =
       CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id R S) f.hom).toRingHom := by
@@ -76,7 +78,7 @@ lemma extendScalarsHomEquiv_apply (A : CommAlgCat.{max v w} R)
     (extendScalarsHomEquiv R S A B f).hom a = f.hom (1 ⊗ₜ[R] a) :=
   (rfl)
 
-/-- The adjunction's inverse extends a map by `S`-linearity. -/
+/-- The adjunction's inverse extends a map by {lean}`S`-linearity. -/
 @[simp]
 lemma extendScalarsHomEquiv_symm_tmul (A : CommAlgCat.{max v w} R)
     (B : CommAlgCat.{max v w} S)
@@ -117,19 +119,19 @@ section Self
 
 variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Base change of `R` itself along `R → S` is `S`: the isomorphism `S ⊗[R] R ≅ S` of
-`S`-algebras given by `Algebra.TensorProduct.rid`. -/
+/-- Base change of {lean}`R` itself along $`R \to S` is {lean}`S`: the isomorphism
+$`S \otimes_{R} R \cong S` of {lean}`S`-algebras given by {name}`Algebra.TensorProduct.rid`. -/
 noncomputable def extendScalarsObjSelfIso :
     (extendScalars.{u, u, u} R S).obj (of R R) ≅ of S S :=
   isoMk (Algebra.TensorProduct.rid R S S)
 
-/-- The isomorphism `S ⊗[R] R ≅ S` sends `s ⊗ r` to `r • s`. -/
+/-- The isomorphism $`S \otimes_{R} R \cong S` sends $`s \otimes r` to $`r \cdot s`. -/
 @[simp]
 lemma extendScalarsObjSelfIso_hom_hom :
     (extendScalarsObjSelfIso R S).hom.hom = (Algebra.TensorProduct.rid R S S).toAlgHom :=
   (rfl)
 
-/-- The inverse of `S ⊗[R] R ≅ S` sends `s` to `s ⊗ 1`. -/
+/-- The inverse of $`S \otimes_{R} R \cong S` sends $`s` to $`s \otimes 1`. -/
 @[simp]
 lemma extendScalarsObjSelfIso_inv_hom :
     (extendScalarsObjSelfIso R S).inv.hom = (Algebra.TensorProduct.rid R S S).symm.toAlgHom :=

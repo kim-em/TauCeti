@@ -10,39 +10,46 @@ public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper-face sums
 
-For a finite index type `ι` and coefficients `c : Finset ι → R`, the *proper-face sum*
+For a finite index type $`\iota` and coefficients $`c : \operatorname{Finset}(\iota) \to R`, the
+_proper-face sum_
 
-```text
+```
 B_c(x) = ∑_{s ⊊ ι} c_s ∏_{i ∈ s} x_i
 ```
 
-runs over the proper subsets of `ι`: it is a multiaffine polynomial in `x` whose top monomial
-`∏_i x_i` is missing (the coefficient `c univ` is never used). This file gives the definition and
-its order-free API: linearity in the coefficients, single coefficients, reindexing and
-translation of the variables.
+runs over the proper subsets of $`\iota`: it is a multiaffine polynomial in $`x` whose top monomial
+$`\prod_i x_i` is missing (the coefficient $`c(\operatorname{univ})` is never used). This file gives
+the definition and its order-free API: linearity in the coefficients, single coefficients,
+reindexing and translation of the variables.
 
 ## Main definitions
 
-* `TauCeti.properFaceSum c x`: the proper-face sum `B_c(x)`.
+* {forward}`TauCeti.properFaceSum` applied to $`c` and $`x`: the proper-face sum $`B_c(x)`.
 
 ## Main results
 
-* `TauCeti.properFaceSum_add`, `TauCeti.properFaceSum_smul`, `TauCeti.properFaceSum_equiv`:
-  linearity in the coefficients and invariance under reindexing.
-* `TauCeti.properFaceSum_add_vec`: translating `x` by a vector `a` gives a proper-face sum
-  with explicit new coefficients.
+* {forward}`TauCeti.properFaceSum_add`, {forward}`TauCeti.properFaceSum_smul`,
+  {forward}`TauCeti.properFaceSum_equiv`: linearity in the coefficients and invariance under
+  reindexing.
+* {forward}`TauCeti.properFaceSum_add_vec`: translating $`x` by a vector $`a` gives a proper-face
+  sum with explicit new coefficients.
 
 The order-theoretic bounds, including the saving at the smallest coordinate, are in
-`TauCeti.Algebra.Order.BigOperators.ProperFace`, and the corresponding `MvPolynomial`,
-`TauCeti.properFacePolynomial`, is in `TauCeti.Algebra.MvPolynomial.ProperFace`.
+{module -checked}`TauCeti.Algebra.Order.BigOperators.ProperFace`, and the corresponding
+{name (scope := "Mathlib.Algebra.MvPolynomial.Basic")}`MvPolynomial`,
+{name (scope := "TauCeti.Algebra.MvPolynomial.ProperFace")}`TauCeti.properFacePolynomial`, is in
+{module -checked}`TauCeti.Algebra.MvPolynomial.ProperFace`.
 
 ## References
 
-* Weibo Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Ann. of Math. 200
+* Weibo Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Ann. of Math. 200
   (2024), 123–152; arXiv:2201.11190, Theorem 1.2, Theorem 1.4 and §§6–7.
 -/
 
@@ -54,9 +61,9 @@ open Finset
 
 variable {ι κ R : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R]
 
-/-- The proper-face sum `B_c(x) = ∑_{s ⊊ ι} c_s ∏_{i ∈ s} x_i`: the multiaffine polynomial with
-coefficients `c` in which the top monomial `∏_i x_i` is omitted. The value `c univ` is never
-used. -/
+/-- The proper-face sum $`B_c(x) = \sum_{s \subsetneq \iota} c_s \prod_{i \in s} x_i`: the
+multiaffine polynomial with coefficients {lean}`c` in which the top monomial $`\prod_i x_i` is
+omitted. The value {lean}`c univ` is never used. -/
 def properFaceSum (c : Finset ι → R) (x : ι → R) : R :=
   ∑ s ∈ (univ : Finset ι).ssubsets, c s * ∏ i ∈ s, x i
 
@@ -84,8 +91,8 @@ theorem properFaceSum_sum {α : Type*} (t : Finset α) (c : α → Finset ι →
   simp only [properFaceSum, Finset.sum_apply, sum_mul]
   exact sum_comm
 
-/-- A single coefficient at a proper subset `s` contributes exactly `a ∏_{i ∈ s} x_i`; at the
-full subset it contributes nothing. -/
+/-- A single coefficient at a proper subset {lean}`s` contributes exactly $`a \prod_{i \in s} x_i`;
+at the full subset it contributes nothing. -/
 theorem properFaceSum_single (s : Finset ι) (a : R) (x : ι → R) :
     properFaceSum (Pi.single s a) x = if s = univ then 0 else a * ∏ i ∈ s, x i := by
   rw [properFaceSum]
@@ -110,8 +117,8 @@ theorem properFaceSum_equiv [Fintype κ] [DecidableEq κ] (e : ι ≃ κ) (c : F
     rw [← map_univ_equiv e, map_ssubset_map]
   · simp [Equiv.finsetCongr_apply, prod_map]
 
-/-- Translating the variables by a vector `a` gives a proper-face sum again: the coefficient at
-`t` is `∑_{t ⊆ s ⊊ ι} c_s ∏_{i ∈ s \ t} a_i`. -/
+/-- Translating the variables by a vector {lean}`a` gives a proper-face sum again: the coefficient
+at $`t` is $`\sum_{t \subseteq s \subsetneq \iota} c_s \prod_{i \in s \setminus t} a_i`. -/
 theorem properFaceSum_add_vec (c : Finset ι → R) (x a : ι → R) :
     properFaceSum c (x + a) =
       properFaceSum

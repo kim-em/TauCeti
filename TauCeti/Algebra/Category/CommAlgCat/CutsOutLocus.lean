@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import TauCeti.Algebra.Category.CommAlgCat.AffineSpace
 import TauCeti.Algebra.Category.CommAlgCat.Quotient
 
+set_option doc.verso true
+
 /-!
 # Equations cutting out loci of functors on commutative algebras
 
@@ -43,7 +45,7 @@ Grothendieck-symbol and point-class constructions.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, files
+* ShortProof: `grh-lean`, https://github.com/lsernau/grh-lean, files
   `src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean` (`New.Variety.CutsOutLocus`,
   `New.Variety.CutsOutLocus.preimage_fieldLocus_not`) and
   `src/Lib/General/Geometry/EtaleCharts.lean` (`New.Variety.fieldLocus`);
@@ -61,8 +63,8 @@ namespace CategoryTheory.Functor
 
 variable {k : Type u} [CommRing k]
 
-/-- The subfunctor of `X` of points whose image in `X(K)` satisfies `P` for every morphism
-`φ : A ⟶ K` to a field `K`. -/
+/-- The subfunctor of {lean}`X` of points whose image in $`X(K)` satisfies {lean}`P` for every
+morphism $`\varphi : A \longrightarrow K` to a field $`K`. -/
 def fieldLocus (X : CommAlgCat.{w} k ⥤ Type w')
     (P : ∀ (K : CommAlgCat.{w} k), X.obj K → Prop) : Subfunctor X where
   obj A := {x | ∀ (K : CommAlgCat.{w} k) (φ : A ⟶ K), IsField K → P K (X.map φ x)}
@@ -70,7 +72,7 @@ def fieldLocus (X : CommAlgCat.{w} k ⥤ Type w')
     rw [← Functor.map_comp_apply]
     exact hx K (f ≫ φ) hK
 
-/-- Membership in `fieldLocus`. -/
+/-- Membership in {name}`fieldLocus`. -/
 @[simp]
 lemma mem_fieldLocus_iff {X : CommAlgCat.{w} k ⥤ Type w'}
     {P : ∀ (K : CommAlgCat.{w} k), X.obj K → Prop} {A : CommAlgCat.{w} k} {x : X.obj A} :
@@ -78,15 +80,17 @@ lemma mem_fieldLocus_iff {X : CommAlgCat.{w} k ⥤ Type w'}
       ∀ (K : CommAlgCat.{w} k) (φ : A ⟶ K), IsField K → P K (X.map φ x) := by
   rfl
 
-/-- A family `f : ι → R` *cuts out* the locus `P` at `x ∈ X(R)` if a `k`-algebra morphism
-`α : R ⟶ C` kills every `f i` if and only if `X.map α x` satisfies `P`. -/
+/-- A family $`f : \iota \to R` _cuts out_ the locus {lean}`P` at $`x \in X(R)` if a
+{lean}`k`-algebra morphism $`\alpha : R \longrightarrow C` kills every $`f(i)` if and only if
+{lean}`X.map` applied to α and {lean}`x` satisfies {lean}`P`. -/
 def CutsOutLocus (X : CommAlgCat.{w} k ⥤ Type w')
     (P : ∀ (K : CommAlgCat.{w} k), X.obj K → Prop) {R : CommAlgCat.{w} k}
     (x : X.obj R) {ι : Type v} (f : ι → R) : Prop :=
   ∀ (C : CommAlgCat.{w} k) (α : R ⟶ C),
     Ideal.span (Set.range f) ≤ RingHom.ker (α.hom : R →+* C) ↔ P C (X.map α x)
 
-/-- Characterization of `CutsOutLocus` in terms of coordinatewise vanishing of the equations. -/
+/-- Characterization of {name}`CutsOutLocus` in terms of coordinatewise vanishing of the equations.
+-/
 lemma cutsOutLocus_iff {X : CommAlgCat.{w} k ⥤ Type w'}
     {P : ∀ (K : CommAlgCat.{w} k), X.obj K → Prop} {R : CommAlgCat.{w} k}
     {x : X.obj R} {ι : Type v} {f : ι → R} :
@@ -95,7 +99,8 @@ lemma cutsOutLocus_iff {X : CommAlgCat.{w} k ⥤ Type w'}
         (∀ i, α.hom (f i) = 0) ↔ P C (X.map α x) := by
   simp [CutsOutLocus, Ideal.span_le, Set.range_subset_iff]
 
-/-- Cutting out a locus is preserved under base change along any morphism `β : R ⟶ S`. -/
+/-- Cutting out a locus is preserved under base change along any morphism
+$`\beta : R \longrightarrow S`. -/
 lemma CutsOutLocus.map {X : CommAlgCat.{w} k ⥤ Type w'}
     {P : ∀ (K : CommAlgCat.{w} k), X.obj K → Prop} {R S : CommAlgCat.{w} k}
     {x : X.obj R} {ι : Type v} {f : ι → R} (hf : X.CutsOutLocus P x f) (β : R ⟶ S) :
@@ -104,8 +109,9 @@ lemma CutsOutLocus.map {X : CommAlgCat.{w} k ⥤ Type w'}
   intro C α
   simpa [CommAlgCat.hom_comp] using cutsOutLocus_iff.mp hf C (β ≫ α)
 
-/-- If `g : ι → R` cuts out `P` at `x ∈ X(R)`, then the preimage along `x` of the field locus where
-`P` fails equals the preimage along `g` of the unimodular subfunctor of affine space. -/
+/-- If $`g : \iota \to R` cuts out {lean}`P` at $`x \in X(R)`, then the preimage along {lean}`x` of
+the field locus where {lean}`P` fails equals the preimage along {lean}`g` of the unimodular
+subfunctor of affine space. -/
 lemma CutsOutLocus.preimage_fieldLocus_not {X : CommAlgCat.{w} k ⥤ Type (max v w)}
     {P : ∀ (K : CommAlgCat.{w} k), X.obj K → Prop} {R : CommAlgCat.{w} k}
     {x : X.obj R} {ι : Type v} {g : ι → R} (h : X.CutsOutLocus P x g) :

@@ -9,18 +9,22 @@ public import TauCeti.Algebra.BrauerGroup.BaseChange
 public import TauCeti.Algebra.CentralSimple.Index
 import TauCeti.Algebra.BrauerGroup.Division
 import TauCeti.Algebra.BrauerGroup.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index of a Brauer class
 
-Matrix invariance of `TauCeti.Algebra.index` lets it descend to Mathlib’s `BrauerGroup` as
-`BrauerGroup.index`. The rule `BrauerGroup.index_mk` computes the index from any representative,
-in particular the central division representative. The lemmas `BrauerGroup.index_one` and
-`BrauerGroup.index_eq_one_iff` describe the identity class using the index, and
-`BrauerGroup.index_pos` and `BrauerGroup.index_ne_zero` record positivity and nonvanishing. Scalar
-extension replaces the index by a divisor (`BrauerGroup.index_baseChange_dvd`), and a class is
-represented by a central simple algebra of every positive degree divisible by its index
-(`BrauerGroup.exists_mk_eq_and_deg_eq_of_index_dvd`).
+Matrix invariance of {name}`TauCeti.Algebra.index` lets it descend to Mathlib’s {name}`BrauerGroup`
+as {forward}`BrauerGroup.index`. The rule {forward}`BrauerGroup.index_mk` computes the index from
+any representative, in particular the central division representative. The lemmas
+{forward}`BrauerGroup.index_one` and {forward}`BrauerGroup.index_eq_one_iff` describe the identity
+class using the index, and {forward}`BrauerGroup.index_pos` and {forward}`BrauerGroup.index_ne_zero`
+record positivity and nonvanishing. Scalar extension replaces the index by a divisor
+({forward}`BrauerGroup.index_baseChange_dvd`), and a class is represented by a central simple
+algebra of every positive degree divisible by its index
+({forward}`BrauerGroup.exists_mk_eq_and_deg_eq_of_index_dvd`).
 -/
 
 public section
@@ -35,7 +39,7 @@ variable {K : Type u} [Field K]
 
 /-- The index of a Brauer class is the index of its central division representative, equivalently
 the index of any finite-dimensional central simple algebra in the class. See Benoist,
-*The period-index problem for real surfaces*, §0.1. -/
+_The period-index problem for real surfaces_, §0.1. -/
 noncomputable def index (x : BrauerGroup.{u, v} K) : ℕ :=
   Quotient.liftOn x (fun A : CSA.{u, v} K ↦ TauCeti.Algebra.index K A) <| by
     intro A B h
@@ -45,8 +49,8 @@ noncomputable def index (x : BrauerGroup.{u, v} K) : ℕ :=
     exact (TauCeti.Algebra.index_matrix n).symm.trans
       ((TauCeti.Algebra.index_eq_of_algEquiv e).trans (TauCeti.Algebra.index_matrix m))
 
-/-- The index of the class of a finite-dimensional central simple algebra `A` is the index
-of `A`. -/
+/-- The index of the class of a finite-dimensional central simple algebra {lean}`A` is the index
+of {lean}`A`. -/
 @[simp]
 theorem index_mk (A : CSA.{u, v} K) : index (mk A) = TauCeti.Algebra.index K A := by
   rw [index, mk, Quotient.liftOn_mk]
@@ -85,9 +89,9 @@ theorem index_baseChange_dvd (L : Type u) [Field L] [Algebra K L] (x : BrauerGro
     rw [TauCeti.BrauerGroup.baseChange_mk, index_mk, index_mk]
     exact TauCeti.Algebra.index_baseChange_dvd L
 
-/-- **A Brauer class is represented in every degree divisible by its index**: if the index of `x`
-divides `a ≠ 0`, then `x` is the class of a central simple algebra of degree `a`, a matrix algebra
-over the central division algebra in `x`. -/
+/-- *A Brauer class is represented in every degree divisible by its index*: if the index of
+{lean}`x` divides $`a \ne 0`, then {lean}`x` is the class of a central simple algebra of degree
+{lean}`a`, a matrix algebra over the central division algebra in {lean}`x`. -/
 theorem exists_mk_eq_and_deg_eq_of_index_dvd {x : BrauerGroup.{u, v} K} {a : ℕ} (ha : a ≠ 0)
     (h : index x ∣ a) : ∃ A : CSA.{u, v} K, mk A = x ∧ TauCeti.Algebra.deg K A = a := by
   obtain ⟨D, _, _, _, _, rfl⟩ := TauCeti.BrauerGroup.exists_eq_mk_centralDivisionRing K x

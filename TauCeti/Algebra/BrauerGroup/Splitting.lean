@@ -24,69 +24,76 @@ import TauCeti.Algebra.CentralSimple.Wedderburn
 -- `TauCeti.length_eq_card_of_ringEquiv_matrix`, the invariance of the size of a matrix
 -- presentation, are the engine of the proofs and are mentioned by no exported statement.
 import TauCeti.RingTheory.Semisimple.MatrixDivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Brauer-trivial algebra is split
 
-`TauCeti/Algebra/BrauerGroup/Trivial.lean` proves that an algebra **split** by its own base field
--- one isomorphic to a full matrix algebra `Mₙ(K)` -- has the identity Brauer class, and leaves the
-converse open: nothing there rules out an algebra that becomes a matrix algebra only after passing
-to matrices over it. This file closes that gap, and so identifies the identity class of
-`BrauerGroup K` exactly.
+{module}`TauCeti.Algebra.BrauerGroup.Trivial` proves that an algebra *split* by its own base field
+-- one isomorphic to a full matrix algebra $`M_n(K)` -- has the identity Brauer class, and leaves
+the converse open: nothing there rules out an algebra that becomes a matrix algebra only after
+passing to matrices over it. This file closes that gap, and so identifies the identity class of
+{forward_lean}`BrauerGroup K` exactly.
 
-The missing ingredient is the **uniqueness of the size of a matrix presentation**, proved in
-`TauCeti/RingTheory/Semisimple/MatrixDivisionRing.lean`. Given
-`Mₚ(A) ≃ₐ[K] M_q(K)`, write `A ≃ₐ[K] M_r(D)` for a central division algebra `D`
-(`IsSimpleRing.exists_algEquiv_matrix_centralDivisionRing`). Then `Mₚ(A)` is presented as a
-matrix ring over a division ring in two ways, of sizes `p * r` over `D` and `q` over `K`, so
-`TauCeti.card_eq_of_ringEquiv_matrix` forces `p * r = q`. Comparing dimensions,
-`p² · dim_K A = q² = p² r²`, so `dim_K A = r²`, and the Wedderburn dimension count
-`dim_K A = r² · dim_K D` collapses `D` to `K`. Hence `A ≃ₐ[K] M_r(K)` already.
+The missing ingredient is the *uniqueness of the size of a matrix presentation*, proved in
+{module}`TauCeti.RingTheory.Semisimple.MatrixDivisionRing`. Given a $`K`-algebra isomorphism
+$`M_p(A) \simeq M_q(K)`, write a $`K`-algebra isomorphism $`A \simeq M_r(D)` for a central division
+algebra $`D` ({name}`IsSimpleRing.exists_algEquiv_matrix_centralDivisionRing`). Then $`M_p(A)` is
+presented as a matrix ring over a division ring in two ways, of sizes $`p \cdot r` over $`D` and
+$`q` over $`K`, so {name}`TauCeti.card_eq_of_ringEquiv_matrix` forces $`p \cdot r = q`. Comparing
+dimensions, $`p^2 \cdot \dim_K A = q^2 = p^2 r^2`, so $`\dim_K A = r^2`, and the Wedderburn
+dimension count $`\dim_K A = r^2 \cdot \dim_K D` collapses $`D` to $`K`. Hence a $`K`-algebra
+isomorphism $`A \simeq M_r(K)` already.
 
-A consequence follows for division algebras: a **central division algebra** has the identity Brauer
-class only if it *is* the base field, since a division ring is a matrix ring only in size one (its
+A consequence follows for division algebras: a *central division algebra* has the identity Brauer
+class only if it _is_ the base field, since a division ring is a matrix ring only in size one (its
 regular module has length one). This is the base case of the statement that each Brauer class has a
-unique division-algebra representative, and it is the standard source of *nonidentity* classes,
-hence of the hypothesis that `TauCeti.BrauerGroup.orderOf_mk_eq_two` needs to sharpen
-`TauCeti.BrauerGroup.orderOf_mk_dvd_two`; the real quaternions are the worked example, in
-`TauCeti/Algebra/BrauerGroup/Quaternion.lean`.
+unique division-algebra representative, and it is the standard source of _nonidentity_ classes,
+hence of the hypothesis that {name}`TauCeti.BrauerGroup.orderOf_mk_eq_two` needs to sharpen
+{name}`TauCeti.BrauerGroup.orderOf_mk_dvd_two`; the real quaternions are the worked example, in
+{module -checked}`TauCeti.Algebra.BrauerGroup.Quaternion`.
 
 ## Main results
 
-* `TauCeti.Algebra.isSplittingField_self_of_isBrauerTrivial`: **a Brauer-trivial algebra is split by
-  its own base field**, the converse of `TauCeti.isBrauerTrivial_of_isSplittingField`, packaged as
-  the equivalences `TauCeti.isBrauerTrivial_iff_isSplittingField` and
-  `TauCeti.BrauerGroup.mk_eq_one_iff_isSplittingField`.
-* `TauCeti.isBrauerTrivial_iff_finrank_eq_one`: **a central division algebra is Brauer trivial
-  exactly when it is the base field**, with `TauCeti.baseFieldAlgEquivOfIsBrauerTrivial` the
-  isomorphism this produces and `TauCeti.BrauerGroup.mk_eq_one_iff_finrank_eq_one` the form for
-  classes. Its easy direction holds for every central simple algebra:
-  `TauCeti.BrauerGroup.mk_eq_one_of_finrank_eq_one`.
+* {forward}`TauCeti.Algebra.isSplittingField_self_of_isBrauerTrivial`: *a Brauer-trivial algebra is
+  split by its own base field*, the converse of {name}`TauCeti.isBrauerTrivial_of_isSplittingField`,
+  packaged as the equivalences {forward}`TauCeti.isBrauerTrivial_iff_isSplittingField` and
+  {forward}`TauCeti.BrauerGroup.mk_eq_one_iff_isSplittingField`.
+* {forward}`TauCeti.isBrauerTrivial_iff_finrank_eq_one`: *a central division algebra is Brauer
+  trivial exactly when it is the base field*, with
+  {forward}`TauCeti.baseFieldAlgEquivOfIsBrauerTrivial` the isomorphism this produces and
+  {forward}`TauCeti.BrauerGroup.mk_eq_one_iff_finrank_eq_one` the form for classes. Its easy
+  direction holds for every central simple algebra:
+  {forward}`TauCeti.BrauerGroup.mk_eq_one_of_finrank_eq_one`.
 
 ## Implementation notes
 
 Only the size half of the Wedderburn uniqueness is used, in the form
-`TauCeti.card_eq_of_ringEquiv_matrix`: the division ring is pinned here by a dimension count
-instead, which keeps the argument inside `Module.finrank` and avoids having to promote the ring
-isomorphism `D ≃+* K` that `TauCeti.wedderburn_data_unique` also supplies to an isomorphism of
-`K`-algebras.
+{name}`TauCeti.card_eq_of_ringEquiv_matrix`: the division ring is pinned here by a dimension count
+instead, which keeps the argument inside {name}`Module.finrank` and avoids having to promote the
+ring isomorphism $`D \simeq_{+*} K` that {name}`TauCeti.wedderburn_data_unique` also supplies to an
+isomorphism of $`K`-algebras.
 
-The general `IsBrauerTrivial` equivalence is the `simp` normal form of `TauCeti.IsBrauerTrivial`.
-The division-algebra equivalence is deliberately not a `simp` lemma: after importing
-`TauCeti.Algebra.BrauerGroup.Division`, simplification instead passes through
-`TauCeti.BrauerGroup.isBrauerEquivalent_iff_nonempty_algEquiv` and Mathlib's
-`Module.nonempty_algEquiv_iff_finrank_eq_one`. The two `TauCeti.BrauerGroup.mk` forms are likewise
-not `simp` lemmas because `TauCeti.BrauerGroup.mk_eq_one_iff` already normalizes their left-hand
-sides.
+The general {name (full := TauCeti.IsBrauerTrivial)}`IsBrauerTrivial` equivalence is the
+{tactic}`simp` normal form of {name}`TauCeti.IsBrauerTrivial`. The division-algebra equivalence is
+deliberately not a {tactic}`simp` lemma: after importing
+{module -checked}`TauCeti.Algebra.BrauerGroup.Division`, simplification instead passes through
+{name (scope := "TauCeti.Algebra.BrauerGroup.Division")}`TauCeti.BrauerGroup.isBrauerEquivalent_iff_nonempty_algEquiv`
+and Mathlib's {name}`Module.nonempty_algEquiv_iff_finrank_eq_one`. The two
+{name}`TauCeti.BrauerGroup.mk` forms are likewise not {tactic}`simp` lemmas because
+{name}`TauCeti.BrauerGroup.mk_eq_one_iff` already normalizes their left-hand sides.
 
-As in `TauCeti/Algebra/BrauerGroup/Trivial.lean`, the statements mentioning `TauCeti.CSA.base K`
-are for a `CSA.{u, u} K`, an algebra in the universe of its own base field, because Mathlib's
-`IsBrauerEquivalent` relates two algebras in one universe.
+As in {module}`TauCeti.Algebra.BrauerGroup.Trivial`, the statements mentioning
+{name}`TauCeti.CSA.base` of $`K` are for a {forward_lean}`CSA.{u, u} K`, an algebra in the
+universe of its own base field, because Mathlib's {name}`IsBrauerEquivalent` relates two algebras
+in one universe.
 
 ## References
 
-See P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology*, CUP (2006), §2.4, and
-R. S. Pierce, *Associative Algebras*, Springer GTM 88 (1982), Chapter 12.
+See P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_, CUP (2006), §2.4, and
+R. S. Pierce, _Associative Algebras_, Springer GTM 88 (1982), Chapter 12.
 -/
 
 public section
@@ -102,11 +109,12 @@ variable (K : Type u) [Field K] (A : Type u) [Ring A] [Algebra K A] [Algebra.IsC
 
 /-! ### A Brauer-trivial algebra is split by its own base field -/
 
-/-- **A Brauer-trivial algebra is split by its own base field**: if `Mₚ(A) ≃ₐ[K] M_q(K)` for some
-positive `p` and `q`, then already `A ≃ₐ[K] M_r(K)`.
+/-- *A Brauer-trivial algebra is split by its own base field*: if a $`K`-algebra isomorphism
+$`M_p(A) \simeq M_q(K)` for some positive $`p` and $`q`, then already a $`K`-algebra isomorphism
+$`A \simeq M_r(K)`.
 
-This is the converse of `TauCeti.isBrauerTrivial_of_isSplittingField`, and it is not formal: it
-needs the uniqueness of the Wedderburn data. -/
+This is the converse of {name}`TauCeti.isBrauerTrivial_of_isSplittingField`, and it is not formal:
+it needs the uniqueness of the Wedderburn data. -/
 theorem Algebra.isSplittingField_self_of_isBrauerTrivial (h : IsBrauerTrivial (CSA.of K A)) :
     Algebra.IsSplittingField K A K := by
   obtain ⟨p, q, hp, -, ⟨e⟩⟩ := h
@@ -138,21 +146,22 @@ theorem Algebra.isSplittingField_self_of_isBrauerTrivial (h : IsBrauerTrivial (C
     (AlgEquiv.ofBijective (_root_.Algebra.ofId K D)
       (_root_.Algebra.finrank_eq_one_iff_bijective_algebraMap.1 hD)).symm)⟩⟩
 
-/-- **Brauer triviality is exactly splitting by the base field.**
+/-- *Brauer triviality is exactly splitting by the base field.*
 
-This is the `simp` normal form of `TauCeti.IsBrauerTrivial` for a general central simple algebra;
-it is at low priority so that the sharper `TauCeti.isBrauerTrivial_iff_finrank_eq_one` wins on a
-division algebra, whose `IsBrauerTrivial` hypothesis matches both. -/
+This is the {tactic}`simp` normal form of {name}`TauCeti.IsBrauerTrivial` for a general central
+simple algebra; it is at low priority so that the sharper
+{forward}`TauCeti.isBrauerTrivial_iff_finrank_eq_one` wins on a division algebra, whose
+{name}`IsBrauerTrivial` hypothesis matches both. -/
 @[simp low]
 theorem isBrauerTrivial_iff_isSplittingField :
     IsBrauerTrivial (CSA.of K A) ↔ Algebra.IsSplittingField K A K :=
   ⟨Algebra.isSplittingField_self_of_isBrauerTrivial K A, isBrauerTrivial_of_isSplittingField K⟩
 
-/-- **A Brauer class is the identity exactly when its algebras are split by the base field.** This
-is the sharp form of `TauCeti.BrauerGroup.mk_eq_one_of_isSplittingField`.
+/-- *A Brauer class is the identity exactly when its algebras are split by the base field.* This
+is the sharp form of {name}`TauCeti.BrauerGroup.mk_eq_one_of_isSplittingField`.
 
-Not a `simp` lemma: `TauCeti.BrauerGroup.mk_eq_one_iff` is one already, so `simp` reaches the
-right-hand side through it. -/
+Not a {tactic}`simp` lemma: {name}`TauCeti.BrauerGroup.mk_eq_one_iff` is one already, so
+{tactic}`simp` reaches the right-hand side through it. -/
 theorem BrauerGroup.mk_eq_one_iff_isSplittingField :
     BrauerGroup.mk (CSA.of K A) = 1 ↔ Algebra.IsSplittingField K A K :=
   BrauerGroup.mk_eq_one_iff.trans (isBrauerTrivial_iff_isSplittingField K A)
@@ -161,7 +170,7 @@ end CentralSimple
 
 /-! ### One-dimensional algebras -/
 
-/-- **A one-dimensional central simple algebra has identity Brauer class**: the structure map
+/-- *A one-dimensional central simple algebra has identity Brauer class*: the structure map
 identifies it with the base field. -/
 theorem BrauerGroup.mk_eq_one_of_finrank_eq_one {K : Type u} [Field K] (A : CSA.{u, u} K)
     (h : Module.finrank K A = 1) : BrauerGroup.mk A = 1 :=
@@ -177,15 +186,16 @@ section DivisionRing
 variable (K : Type u) [Field K] (D : Type u) [DivisionRing D] [Algebra K D]
   [Algebra.IsCentral K D] [FiniteDimensional K D]
 
-/-- **A central division algebra is Brauer trivial exactly when it is the base field.**
+/-- *A central division algebra is Brauer trivial exactly when it is the base field.*
 
 This is the base case of the statement that every Brauer class has a unique division-algebra
 representative, and it is what makes a Brauer group nontrivial in practice: exhibiting a central
 division algebra of dimension greater than one exhibits a nonidentity class.
 
-Not a `simp` lemma: `TauCeti.BrauerGroup.isBrauerEquivalent_iff_nonempty_algEquiv` already rewrites
-the left-hand side, and `Module.nonempty_algEquiv_iff_finrank_eq_one` is the dimension criterion for
-what it leaves. -/
+Not a {tactic}`simp` lemma:
+{name (scope := "TauCeti.Algebra.BrauerGroup.Division")}`TauCeti.BrauerGroup.isBrauerEquivalent_iff_nonempty_algEquiv`
+already rewrites the left-hand side, and {name}`Module.nonempty_algEquiv_iff_finrank_eq_one` is the
+dimension criterion for what it leaves. -/
 theorem isBrauerTrivial_iff_finrank_eq_one :
     IsBrauerTrivial (CSA.of K D) ↔ Module.finrank K D = 1 := by
   constructor
@@ -200,31 +210,33 @@ theorem isBrauerTrivial_iff_finrank_eq_one :
     rw [e.toLinearEquiv.finrank_eq, Module.finrank_matrix, Fintype.card_fin, Module.finrank_self]
   · exact fun h => BrauerGroup.mk_eq_one_iff.1 (BrauerGroup.mk_eq_one_of_finrank_eq_one _ h)
 
-/-- **A Brauer-trivial central division algebra is the base field**, as an isomorphism of
-`K`-algebras. This is the division-algebra companion of `TauCeti.baseFieldAlgEquivOfFinite`, with
-the finiteness hypothesis there replaced by triviality of the Brauer class. -/
+/-- *A Brauer-trivial central division algebra is the base field*, as an isomorphism of
+{lean}`K`-algebras. This is the division-algebra companion of
+{name}`TauCeti.baseFieldAlgEquivOfFinite`, with the finiteness hypothesis there replaced by
+triviality of the Brauer class. -/
 noncomputable def baseFieldAlgEquivOfIsBrauerTrivial (h : IsBrauerTrivial (CSA.of K D)) :
     D ≃ₐ[K] K :=
   (AlgEquiv.ofBijective (_root_.Algebra.ofId K D)
     (_root_.Algebra.finrank_eq_one_iff_bijective_algebraMap.1
       ((isBrauerTrivial_iff_finrank_eq_one K D).1 h))).symm
 
-/-- The inverse of `TauCeti.baseFieldAlgEquivOfIsBrauerTrivial` is the structure map. -/
+/-- The inverse of {name}`TauCeti.baseFieldAlgEquivOfIsBrauerTrivial` is the structure map. -/
 @[simp]
 theorem baseFieldAlgEquivOfIsBrauerTrivial_symm_apply (h : IsBrauerTrivial (CSA.of K D)) (a : K) :
     (baseFieldAlgEquivOfIsBrauerTrivial K D h).symm a = algebraMap K D a :=
   (rfl)
 
-/-- `TauCeti.baseFieldAlgEquivOfIsBrauerTrivial` is a section of the structure map. -/
+/-- {name}`TauCeti.baseFieldAlgEquivOfIsBrauerTrivial` is a section of the structure map. -/
 @[simp]
 theorem algebraMap_baseFieldAlgEquivOfIsBrauerTrivial (h : IsBrauerTrivial (CSA.of K D)) (x : D) :
     algebraMap K D (baseFieldAlgEquivOfIsBrauerTrivial K D h x) = x := by
   rw [← baseFieldAlgEquivOfIsBrauerTrivial_symm_apply K D h, AlgEquiv.symm_apply_apply]
 
-/-- **The Brauer class of a central division algebra is the identity exactly when the algebra is
-one-dimensional.**
+/-- *The Brauer class of a central division algebra is the identity exactly when the algebra is
+one-dimensional.*
 
-Not a `simp` lemma, for the same reason as `TauCeti.BrauerGroup.mk_eq_one_iff_isSplittingField`. -/
+Not a {tactic}`simp` lemma, for the same reason as
+{name}`TauCeti.BrauerGroup.mk_eq_one_iff_isSplittingField`. -/
 theorem BrauerGroup.mk_eq_one_iff_finrank_eq_one :
     BrauerGroup.mk (CSA.of K D) = 1 ↔ Module.finrank K D = 1 :=
   BrauerGroup.mk_eq_one_iff.trans (isBrauerTrivial_iff_finrank_eq_one K D)

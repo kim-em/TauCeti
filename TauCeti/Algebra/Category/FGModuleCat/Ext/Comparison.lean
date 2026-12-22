@@ -14,25 +14,30 @@ public import TauCeti.CategoryTheory.Exact.YonedaExt.Abelian.Derived
 
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
 import TauCeti.Algebra.Category.FGModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of finitely generated modules
 
-Over a left Noetherian ring, `Ext` between finitely generated modules may be computed in the
-category of finitely generated modules: the inclusion into all modules induces a linear
-equivalence on `Ext` in every degree (`FGModuleCat.extLinearEquiv`). In degree one it gives a
-linear equivalence on Yoneda `Ext¹` (`FGModuleCat.ext1LinearEquiv`), which commutes with base
-and cobase change, so dualities expressed via ambient module extensions can be transported to the
-exact category of finitely generated modules. Finite length of this `Ext¹` over an Artin algebra is
-`FGModuleCat.isFiniteLength_ext1` in `TauCeti/Algebra/Category/FGModuleCat/Ext/FiniteLength.lean`.
+Over a left Noetherian ring, $`\operatorname{Ext}` between finitely generated modules may be
+computed in the category of finitely generated modules: the inclusion into all modules induces a
+linear equivalence on $`\operatorname{Ext}` in every degree ({forward}`FGModuleCat.extLinearEquiv`).
+In degree one it gives a linear equivalence on Yoneda $`\operatorname{Ext}^1`
+({forward}`FGModuleCat.ext1LinearEquiv`), which commutes with base and cobase change, so dualities
+expressed via ambient module extensions can be transported to the exact category of finitely
+generated modules. Finite length of this $`\operatorname{Ext}^1` over an Artin algebra is
+{name (scope := "TauCeti.Algebra.Category.FGModuleCat.Ext.FiniteLength")}`FGModuleCat.isFiniteLength_ext1`
+in {module -checked}`TauCeti.Algebra.Category.FGModuleCat.Ext.FiniteLength`.
 
 The comparison uses Mathlib's bijectivity theorem for a fully faithful exact functor preserving
 projectives and, in degree one, the linear identification of Yoneda extensions with derived
-`Ext¹`.
+$`\operatorname{Ext}^1`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Section IV.4, for the formulas relating module extensions to stable morphisms.
 -/
 
@@ -53,11 +58,11 @@ variable [IsNoetherianRing A]
 
 local instance : HasExt.{w} (FGModuleCat.{w} A) := hasExt_of_enoughProjectives _
 
-/-- **`Ext` of finitely generated modules.** Over a left Noetherian ring, the inclusion of
-finitely generated modules into all modules induces an `R`-linear equivalence
-`Extⁿ_{mod A}(M, N) ≃ Extⁿ_{Mod A}(M, N)` in every degree: the inclusion is exact, fully faithful
-and preserves projective objects. The smallness hypothesis allows projective presentations in the
-universe of the modules. -/
+/-- *{name}`Ext` of finitely generated modules.* Over a left Noetherian ring, the inclusion of
+finitely generated modules into all modules induces an {lean}`R`-linear equivalence
+$`\operatorname{Ext}^n_{\operatorname{mod} A}(M, N) \simeq_{R} \operatorname{Ext}^n_{\operatorname{Mod} A}(M, N)`
+in every degree: the inclusion is exact, fully faithful and preserves projective objects. The
+smallness hypothesis allows projective presentations in the universe of the modules. -/
 noncomputable def extLinearEquiv (M N : FGModuleCat.{w} A) (n : ℕ) :
     Ext.{w} M N n ≃ₗ[R] Ext.{w} M.obj N.obj n :=
   let F := forget₂ (FGModuleCat.{w} A) (ModuleCat.{w} A)
@@ -69,15 +74,15 @@ noncomputable def extLinearEquiv (M N : FGModuleCat.{w} A) (n : ℕ) :
     simpa only [Functor.mapExtLinearMap_coe, Functor.mapExtAddHom_coe] using
       F.mapExt_bijective_of_preservesProjectiveObjects M N n)
 
-/-- The comparison `FGModuleCat.extLinearEquiv` is the map induced by the inclusion. -/
+/-- The comparison {name}`FGModuleCat.extLinearEquiv` is the map induced by the inclusion. -/
 @[simp]
 theorem extLinearEquiv_apply {M N : FGModuleCat.{w} A} {n : ℕ} (α : Ext.{w} M N n) :
     extLinearEquiv R M N n α =
       α.mapExactFunctor (forget₂ (FGModuleCat.{w} A) (ModuleCat.{w} A)) :=
   (rfl)
 
-/-- The inverse of `FGModuleCat.extLinearEquiv` recovers a class of `mod A` from its image in
-`Mod A`. -/
+/-- The inverse of {name}`FGModuleCat.extLinearEquiv` recovers a class of $`\operatorname{mod}(A)`
+from its image in {lean}`Mod A`. -/
 @[simp]
 theorem extLinearEquiv_symm_mapExactFunctor {M N : FGModuleCat.{w} A} {n : ℕ} (α : Ext.{w} M N n) :
     (extLinearEquiv R M N n).symm
@@ -85,8 +90,8 @@ theorem extLinearEquiv_symm_mapExactFunctor {M N : FGModuleCat.{w} A} {n : ℕ} 
   (LinearEquiv.symm_apply_eq _).2 (extLinearEquiv_apply R α).symm
 
 /-- The inclusion of finitely generated modules into all modules induces an equivalence on
-Yoneda `Ext¹` for the abelian exact structures: the case `n = 1` of
-`FGModuleCat.extLinearEquiv`. -/
+Yoneda $`\operatorname{Ext}^1` for the abelian exact structures: the case $`n = 1` of
+{name}`FGModuleCat.extLinearEquiv`. -/
 noncomputable def ext1LinearEquiv (M N : FGModuleCat.{w} A) :
     (ExactStructure.abelian _).Ext1 M N ≃ₗ[R]
       (ExactStructure.abelian _).Ext1 M.obj N.obj :=

@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Algebra.Category.CommAlgCat.PolynomialResolution.Basic
 
+set_option doc.verso true
+
 /-!
 # Varying-base maps on iterated polynomial algebras
 
 A commutative square of ring maps induces maps on the augmented polynomial stages
-`B`, `R[B]`, `R[R[B]]`, and so on, by mapping coefficients and renaming variables.
+$`B`, $`R[B]`, $`R[R[B]]`, and so on, by mapping coefficients and renaming variables.
 These maps preserve the counit faces and comultiplication degeneracies, including
 the augmentation, and respect identities and composition.
 
-The stages and operators are iterates of `CommAlgCat.polynomialComonad`, not a separate
+The stages and operators are iterates of {name}`CommAlgCat.polynomialComonad`, not a separate
 choice of polynomial presentations. This supplies varying-base compatibility before
 assembling the stages into an augmented simplicial algebra. No resolution or acyclicity
 assertion is made here.

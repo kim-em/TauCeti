@@ -11,20 +11,22 @@ public import Mathlib.Order.Monotone.Defs
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.Order.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Sums of strictly increasing tuples
 
-The sums of `s` distinct elements of `{0, …, s + k - 1}` fill the interval from
-`s.choose 2` to `s.choose 2 + s * k`. This lets one choose distinct exponents
-with a prescribed total degree when applying the Combinatorial Nullstellensatz.
+The sums of $`s` distinct elements of $`\{0, \ldots, s + k - 1\}` fill the interval from
+{forward_lean}`Nat.choose s 2` to {forward_lean}`Nat.choose s 2 + s * k`. This lets one choose
+distinct exponents with a prescribed total degree when applying the Combinatorial Nullstellensatz.
 -/
 
 public section
 
 namespace Fin
 
-/-- Every increment up to `s * k` above the sum of `0, …, s - 1` is attained by
-a strictly increasing tuple of `s` natural numbers below `s + k`. -/
+/-- Every increment up to $`s \cdot k` above the sum of $`0, \ldots, s - 1` is attained by
+a strictly increasing tuple of {lean}`s` natural numbers below $`s + k`. -/
 theorem exists_strictMono_sum_eq_add_choose_two {s k m : ℕ} (hm : m ≤ s * k) :
     ∃ f : Fin s → ℕ, StrictMono f ∧ (∀ i, f i < s + k) ∧ ∑ i, f i = m + s.choose 2 := by
   induction s generalizing k m with

@@ -9,20 +9,24 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Nat.ModEq
 
+set_option doc.verso true
+
 /-!
 # Reindexing products and sums of residues
 
-Multiplication by a unit modulo `n` permutes `0, …, n - 1`.
+Multiplication by a unit modulo $`n` permutes $`0, \ldots, n - 1`.
 -/
 
 public section
 
 namespace Nat
 
-/-- Multiplication by `a` coprime to `n` permutes the residues `0, …, n - 1`, so a product over
-them may be reindexed by `r ↦ a r mod n`. -/
-@[to_additive Nat.Coprime.sum_range_mul_mod /-- Multiplication by `a` coprime to `n` permutes the
-residues `0, …, n - 1`, so a sum over them may be reindexed by `r ↦ a r mod n`. -/]
+/-- Multiplication by {lean}`a` coprime to {lean}`n` permutes the residues $`0, \ldots, n - 1`, so a
+product over them may be reindexed by $`r \mapsto a r \bmod n`. -/
+@[to_additive Nat.Coprime.sum_range_mul_mod /-- Multiplication by {lean}`a` coprime to {lean}`n`
+permutes the residues $`0, \ldots, n - 1`, so a sum over them may be reindexed by
+$`r \mapsto a r \bmod n`.
+-/]
 theorem Coprime.prod_range_mul_mod {M : Type*} [CommMonoid M] {a n : ℕ} (han : a.Coprime n)
     (f : ℕ → M) : ∏ r ∈ Finset.range n, f (a * r % n) = ∏ r ∈ Finset.range n, f r := by
   have hinj : Set.InjOn (fun r ↦ a * r % n) (Finset.range n) := fun x hx y hy hxy ↦

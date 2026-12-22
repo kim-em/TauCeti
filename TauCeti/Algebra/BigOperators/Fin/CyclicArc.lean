@@ -11,6 +11,8 @@ public import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Algebra.BigOperators.Group.List
 import Mathlib.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # Products over cyclic arcs
 
@@ -22,7 +24,7 @@ public section
 
 open Fin.NatCast
 
-/-- The product over `Fin m` is the product of the products over the arcs starting at the
+/-- The product over {lean}`Fin m` is the product of the products over the arcs starting at the
 selected positions. Each arc includes its starting position and excludes its final endpoint. -/
 theorem OrderEmbedding.prod_univ_eq_prod_cyclicArc {m t : ℕ} [NeZero m] [NeZero t]
     {M : Type*} [CommMonoid M] (f : Fin t ↪o Fin m) (hf0 : f 0 = 0) (g : Fin m → M) :

@@ -17,6 +17,9 @@ import Mathlib.Tactic.Abel
 import TauCeti.Data.Finset.Basic
 import TauCeti.Data.Finset.Sort
 import TauCeti.Data.Fintype.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite partial sums
@@ -25,51 +28,57 @@ This file contains basic facts about finite partial sums.
 
 ## Main definitions
 
-* `TauCeti.prefixSum k x`: the sum of the first `k` coordinates of a tuple `x : Fin n → M`.
+* {forward}`TauCeti.prefixSum` $`k` $`x`: the sum of the first $`k` coordinates of a tuple
+  {forward_lean}`x : Fin n → M`.
 
 ## Main results
 
-* `TauCeti.prefixSum_succ`, `TauCeti.prefixSum_of_le`: the recurrence for prefix sums, and the
-  prefix sum of full length is the total sum.
-* `TauCeti.sum_sub_prefixSum`, `TauCeti.sum_sub_sum_filter_le_filter_lt`: successive differences
-  of a function of the prefix sums (or of initial-segment sums along an injective ranking)
-  telescope.
-* `TauCeti.eq_of_forall_prefixSum_eq`, `TauCeti.monotone_prefixSum`: a tuple is determined by its
-  prefix sums, which are monotone in the length for nonnegative tuples.
-* `TauCeti.prefixSum_eq_sum_castLE`, `TauCeti.prefixSum_comp_rev`: up to `n`, prefix sums are sums
-  over the first indices, and prefix sums of a reversed tuple are suffix sums.
-* `TauCeti.prefixSum_comp_rev_eq_sum_sub`: a reversed prefix sum is the total minus the
+* {forward}`TauCeti.prefixSum_succ`, {forward}`TauCeti.prefixSum_of_le`: the recurrence for prefix
+  sums, and the prefix sum of full length is the total sum.
+* {forward}`TauCeti.sum_sub_prefixSum`, {forward}`TauCeti.sum_sub_sum_filter_le_filter_lt`:
+  successive differences of a function of the prefix sums (or of initial-segment sums along an
+  injective ranking) telescope.
+* {forward}`TauCeti.eq_of_forall_prefixSum_eq`, {forward}`TauCeti.monotone_prefixSum`: a tuple is
+  determined by its prefix sums, which are monotone in the length for nonnegative tuples.
+* {forward}`TauCeti.prefixSum_eq_sum_castLE`, {forward}`TauCeti.prefixSum_comp_rev`: up to $`n`,
+  prefix sums are sums over the first indices, and prefix sums of a reversed tuple are suffix sums.
+* {forward}`TauCeti.prefixSum_comp_rev_eq_sum_sub`: a reversed prefix sum is the total minus the
   complementary prefix sum.
-* `TauCeti.prefixSum_neg_comp_rev`: a prefix sum of the reversed, negated tuple is the
+* {forward}`TauCeti.prefixSum_neg_comp_rev`: a prefix sum of the reversed, negated tuple is the
   complementary prefix sum minus the total.
-* `TauCeti.prefixSum_sub_neg_comp_rev`: the complementary prefix sum of the reversed,
+* {forward}`TauCeti.prefixSum_sub_neg_comp_rev`: the complementary prefix sum of the reversed,
   negated tuple is the original prefix sum minus the total sum.
-* `TauCeti.prod_filter_val_lt_eq_prod_range`, `TauCeti.sum_filter_val_lt_eq_sum_range`: the
-  product (sum) of a sequence over the indices `i : Fin n` with `i < k` is its partial product
-  (sum) over `range`, capped at `n`.
-* `TauCeti.prefixSum_eq_sum_range`, `TauCeti.prefixSum_eq_sum_range_dite`: prefix sums of a
-  sequence restricted to `Fin n` are its partial sums over `range`, capped at `n`, and prefix sums
-  of a tuple equal the `range` sum padded with `0` beyond `n`.
-* `TauCeti.prefixSum_comp_castLE`: prefix sums of the restriction of a tuple to its first `m`
-  coordinates are its prefix sums, capped at `m`.
-* `TauCeti.prefixSum_sum`, `TauCeti.prefixSum_sub`, `TauCeti.prefixSum_single`: prefix sums of
-  finite sums and differences of tuples, and of a tuple supported at one coordinate.
-* `TauCeti.prefixSum_sum_single_castSucc_sub_single_succ`: prefix sums of a combination
-  `∑ᵢ cᵢ (eᵢ - eᵢ₊₁)` of consecutive coordinate differences.
-* `TauCeti.map_prefixSum`, `TauCeti.prefixSum_smul`: additive monoid homomorphisms and
-  distributive scalar actions commute with prefix sums.
-* `TauCeti.sum_smul_by_parts_prefixSum`, `TauCeti.sum_smul_by_parts_prefixSum_extend`: summation
-  by parts, writing `∑ᵢ yᵢ • xᵢ` through the prefix sums of `x`.
-* `TauCeti.prefixSum_le_of_sum_le`: a tuple with smaller total sum and larger tail has smaller
-  prefix sums.
-* `Antitone.sum_le_prefixSum`: the sum of an antitone tuple over a set of indices is at most its
-  prefix sum of the same length.
-* `Antitone.sum_le_add_prefixSum`: for an antitone tuple, the sum over a set that contains `i` is
-  at most the coordinate `i` plus the prefix sum of length one less than the size of the set.
-* `TauCeti.eq_zero_of_forall_sum_Iic_eq_zero`: a function on a locally finite order whose sums
-  over all lower intervals `Iic k` vanish is zero.
-* `TauCeti.sum_range_ite_sum_le_le`: stopping a sum of nonnegative terms before its partial sums
-  first exceed `δ ≥ 0` gives at most `δ`.
+* {forward}`TauCeti.prod_filter_val_lt_eq_prod_range`,
+  {forward}`TauCeti.sum_filter_val_lt_eq_sum_range`: the product (sum) of a sequence over the
+  indices {forward_lean}`i : Fin n` with $`i < k` is its partial product (sum) over
+  {name (full := Finset.range)}`range`, capped at $`n`.
+* {forward}`TauCeti.prefixSum_eq_sum_range`, {forward}`TauCeti.prefixSum_eq_sum_range_dite`: prefix
+  sums of a sequence restricted to {forward_lean}`Fin n` are its partial sums over
+  {name (full := Finset.range)}`range`, capped at $`n`, and prefix sums of a tuple equal the
+  {name (full := Finset.range)}`range` sum padded with $`0` beyond $`n`.
+* {forward}`TauCeti.prefixSum_comp_castLE`: prefix sums of the restriction of a tuple to its first
+  $`m` coordinates are its prefix sums, capped at $`m`.
+* {forward}`TauCeti.prefixSum_sum`, {forward}`TauCeti.prefixSum_sub`,
+  {forward}`TauCeti.prefixSum_single`: prefix sums of finite sums and differences of tuples, and of
+  a tuple supported at one coordinate.
+* {forward}`TauCeti.prefixSum_sum_single_castSucc_sub_single_succ`: prefix sums of a combination
+  $`\sum_i c_i (e_i - e_{i+1})` of consecutive coordinate differences.
+* {forward}`TauCeti.map_prefixSum`, {forward}`TauCeti.prefixSum_smul`: additive monoid homomorphisms
+  and distributive scalar actions commute with prefix sums.
+* {forward}`TauCeti.sum_smul_by_parts_prefixSum`,
+  {forward}`TauCeti.sum_smul_by_parts_prefixSum_extend`: summation by parts, writing
+  $`\sum_i y_i \bullet x_i` through the prefix sums of $`x`.
+* {forward}`TauCeti.prefixSum_le_of_sum_le`: a tuple with smaller total sum and larger tail has
+  smaller prefix sums.
+* {forward}`Antitone.sum_le_prefixSum`: the sum of an antitone tuple over a set of indices is at
+  most its prefix sum of the same length.
+* {forward}`Antitone.sum_le_add_prefixSum`: for an antitone tuple, the sum over a set that contains
+  $`i` is at most the coordinate $`i` plus the prefix sum of length one less than the size of the
+  set.
+* {forward}`TauCeti.eq_zero_of_forall_sum_Iic_eq_zero`: a function on a locally finite order whose
+  sums over all lower intervals {name (full := Finset.Iic)}`Iic` $`k` vanish is zero.
+* {forward}`TauCeti.sum_range_ite_sum_le_le`: stopping a sum of nonnegative terms before its partial
+  sums first exceed $`\delta \ge 0` gives at most $`\delta`.
 -/
 
 public section
@@ -82,12 +91,12 @@ section PrefixSum
 
 variable {M : Type*} [AddCommMonoid M] {n : ℕ}
 
-/-- The prefix sum `∑_{i < k} x i` of the first `k` coordinates of `x`. For `n ≤ k` it is the
-sum of all coordinates. -/
+/-- The prefix sum $`\sum_{i < k} x i` of the first {lean}`k` coordinates of {lean}`x`. For
+$`n \le k` it is the sum of all coordinates. -/
 def prefixSum (k : ℕ) (x : Fin n → M) : M :=
   ∑ i : Fin n with i.val < k, x i
 
-/-- The defining formula of `prefixSum` as a filtered sum. -/
+/-- The defining formula of {name}`prefixSum` as a filtered sum. -/
 theorem prefixSum_def (k : ℕ) (x : Fin n → M) :
     prefixSum k x = ∑ i : Fin n with i.val < k, x i := by
   rw [prefixSum]
@@ -115,7 +124,7 @@ theorem prefixSum_succ {k : ℕ} (hk : k < n) (x : Fin n → M) :
 theorem prefixSum_one (x : Fin (n + 1) → M) : prefixSum 1 x = x 0 := by
   rw [prefixSum_succ n.succ_pos, prefixSum_zero, zero_add, Fin.mk_zero]
 
-/-- A prefix sum of length at least `n` is the total sum. -/
+/-- A prefix sum of length at least {lean}`n` is the total sum. -/
 theorem prefixSum_of_le {k : ℕ} (hk : n ≤ k) (x : Fin n → M) : prefixSum k x = ∑ i, x i := by
   rw [prefixSum, filter_true_of_mem fun i _ ↦ i.isLt.trans_le hk]
 
@@ -135,10 +144,10 @@ theorem sum_sub_prefixSum {G : Type*} [AddCommGroup G] (F : M → G) (k : ℕ) (
     · rw [filter_congr (q := fun i : Fin n ↦ i.val < k) (fun i _ ↦ by omega), ih,
         prefixSum_of_le (by omega), prefixSum_of_le (by omega)]
 
-/-- Ranking-indexed telescoping sum: for an injective ranking `o : ι → α` into a linear order and
-a down-closed finset `T : Finset ι`, the sum over `k ∈ T` of
-`F (∑ l with o l ≤ o k, x l) - F (∑ l with o l < o k, x l)` telescopes to
-`F (∑ k ∈ T, x k) - F 0`. -/
+/-- Ranking-indexed telescoping sum: for an injective ranking $`o : \iota \to \alpha` into a linear
+order and a down-closed finset {lean}`T : Finset ι`, the sum over $`k \in T` of
+{lean}`fun k : ι => F (∑ l with o l ≤ o k, x l) - F (∑ l with o l < o k, x l)` telescopes to
+{lean}`F (∑ k ∈ T, x k) - F 0`. -/
 theorem sum_sub_sum_filter_le_filter_lt {ι α G : Type*} [Fintype ι]
     [LinearOrder α] [AddCommGroup G] (F : M → G) {o : ι → α} (ho : Function.Injective o)
     (x : ι → M) (T : Finset ι) (hT : ∀ l ∉ T, ∀ k ∈ T, o k < o l) :
@@ -180,7 +189,8 @@ theorem eq_of_forall_prefixSum_eq [IsLeftCancelAdd M] {x y : Fin n → M}
   have := h (i.val + 1)
   rwa [prefixSum_succ i.isLt, prefixSum_succ i.isLt, h, add_right_inj] at this
 
-/-- For `k ≤ n`, the prefix sum of length `k` is the sum over the first `k` indices of `Fin n`. -/
+/-- For $`k \le n`, the prefix sum of length {lean}`k` is the sum over the first {lean}`k` indices
+of {lean}`Fin n`. -/
 theorem prefixSum_eq_sum_castLE {k : ℕ} (hk : k ≤ n) (x : Fin n → M) :
     prefixSum k x = ∑ j : Fin k, x (Fin.castLE hk j) := by
   have hmap := sum_map univ (Fin.castLEEmb hk) x
@@ -191,8 +201,8 @@ theorem prefixSum_eq_sum_castLE {k : ℕ} (hk : k ≤ n) (x : Fin n → M) :
   simp only [mem_filter, mem_univ, true_and, mem_map, Fin.castLEEmb_apply]
   exact ⟨fun hi ↦ ⟨⟨i, hi⟩, rfl⟩, fun ⟨j, hj⟩ ↦ hj ▸ j.isLt⟩
 
-/-- For `k ≤ n`, the prefix sum of length `k` of `i ↦ x i.rev` is the suffix sum over indices
-`n - k ≤ j`. -/
+/-- For $`k \le n`, the prefix sum of length {lean}`k` of $`i \mapsto x(\operatorname{rev}(i))` is
+the suffix sum over indices $`n - k \le j`. -/
 theorem prefixSum_comp_rev {k : ℕ} (hk : k ≤ n) (x : Fin n → M) :
     prefixSum k (fun i ↦ x i.rev) = ∑ j : Fin n with n - k ≤ j.val, x j := by
   rw [prefixSum_def, sum_filter, sum_filter]
@@ -203,15 +213,15 @@ theorem prefixSum_comp_rev {k : ℕ} (hk : k ≤ n) (x : Fin n → M) :
   · rw [ite_eq_left hi, ite_eq_left (by omega)]
   · rw [ite_eq_right hi, ite_eq_right (by have := i.isLt; omega)]
 
-/-- Capping the length of a prefix sum at `n` does not change it. -/
+/-- Capping the length of a prefix sum at {lean}`n` does not change it. -/
 @[simp]
 theorem prefixSum_min (k : ℕ) (x : Fin n → M) : prefixSum (min k n) x = prefixSum k x := by
   rcases le_total k n with hk | hk
   · rw [min_eq_left hk]
   · rw [min_eq_right hk, prefixSum_of_le le_rfl, prefixSum_of_le hk]
 
-/-- The prefix sum of length `n - k` of a reversed, negated tuple is the prefix sum of length
-`k` of the original tuple minus its total sum. -/
+/-- The prefix sum of length $`n - k` of a reversed, negated tuple is the prefix sum of length
+{lean}`k` of the original tuple minus its total sum. -/
 theorem prefixSum_sub_neg_comp_rev {G : Type*} [AddCommGroup G] (k : ℕ) (x : Fin n → G) :
     prefixSum (n - k) (fun i ↦ -x i.rev) = prefixSum k x - ∑ i, x i := by
   rw [prefixSum_comp_rev (Nat.sub_le n k) (fun i ↦ -x i), Nat.sub_sub_eq_min, min_comm n k,
@@ -221,8 +231,8 @@ theorem prefixSum_sub_neg_comp_rev {G : Type*} [AddCommGroup G] (k : ℕ) (x : F
       sum_filter_add_sum_filter_not univ (fun i : Fin n ↦ i.val < min k n) x
   rw [← prefixSum_min k x, ← hsplit, sub_add_cancel_left]
 
-/-- The prefix sum of length `k` of a reversed, negated tuple is the prefix sum of length `n - k` of
-the original tuple minus its total sum. -/
+/-- The prefix sum of length {lean}`k` of a reversed, negated tuple is the prefix sum of length
+$`n - k` of the original tuple minus its total sum. -/
 theorem prefixSum_neg_comp_rev {G : Type*} [AddCommGroup G] (k : ℕ) (x : Fin n → G) :
     prefixSum k (fun i ↦ -x i.rev) = prefixSum (n - k) x - ∑ i, x i := by
   have h := prefixSum_sub_neg_comp_rev (n - k) x
@@ -235,10 +245,11 @@ theorem prefixSum_comp_rev_eq_sum_sub {G : Type*} [AddCommGroup G] (k : ℕ) (x 
   rw [Nat.sub_sub_eq_min, min_comm n k, prefixSum_min] at h
   simpa only [prefixSum, sum_neg_distrib, neg_eq_iff_eq_neg, neg_sub] using h
 
-/-- The product of a sequence `f : ℕ → N` over the indices `i : Fin n` with `i < k` is its
-partial product over `range`, capped at `n`. -/
-@[to_additive /-- The sum of a sequence `f : ℕ → M` over the indices `i : Fin n` with `i < k` is
-its partial sum over `range`, capped at `n`. -/]
+/-- The product of a sequence $`f : \mathbb{N} \to N` over the indices {forward_lean}`i : Fin n`
+with $`i < k` is its partial product over {name}`range`, capped at {lean}`n`. -/
+@[to_additive /-- The sum of a sequence $`f : \mathbb{N} \to M` over the indices
+{forward_lean}`i : Fin n` with $`i < k` is its partial sum over {name}`range`, capped at {lean}`n`.
+-/]
 theorem prod_filter_val_lt_eq_prod_range {N : Type*} [CommMonoid N] (k : ℕ) (f : ℕ → N) :
     ∏ i : Fin n with i.val < k, f i = ∏ i ∈ range (min k n), f i := by
   rw [prod_filter, Fin.prod_univ_eq_prod_range (fun i ↦ if i < k then f i else 1),
@@ -247,14 +258,14 @@ theorem prod_filter_val_lt_eq_prod_range {N : Type*} [CommMonoid N] (k : ℕ) (f
   ext i
   simp [lt_min_iff, and_comm]
 
-/-- The prefix sums of the first `n` terms of a sequence `f : ℕ → M` are its partial sums, capped
-at `n`. -/
+/-- The prefix sums of the first {lean}`n` terms of a sequence $`f : \mathbb{N} \to M` are its
+partial sums, capped at {lean}`n`. -/
 theorem prefixSum_eq_sum_range (k : ℕ) (f : ℕ → M) :
     prefixSum k (fun i : Fin n ↦ f i) = ∑ i ∈ range (min k n), f i :=
   sum_filter_val_lt_eq_sum_range k f
 
-/-- The prefix sum of length `k` of a tuple `x : Fin n → M` equals the `range k` sum padded with
-`0` beyond `n`. -/
+/-- The prefix sum of length {lean}`k` of a tuple {lean}`x : Fin n → M` equals the {lean}`range k`
+sum padded with $`0` beyond {lean}`n`. -/
 theorem prefixSum_eq_sum_range_dite (k : ℕ) (x : Fin n → M) :
     prefixSum k x = ∑ i ∈ range k, if h : i < n then x ⟨i, h⟩ else 0 := by
   let f : ℕ → M := fun i ↦ if h : i < n then x ⟨i, h⟩ else 0
@@ -268,8 +279,8 @@ theorem prefixSum_eq_sum_range_dite (k : ℕ) (x : Fin n → M) :
         rw [mem_range] at hi hni
         exact dite_eq_right (by omega)
 
-/-- The prefix sums of the restriction of `x` to its first `m` coordinates are the prefix sums of
-`x`, capped at `m`. -/
+/-- The prefix sums of the restriction of {lean}`x` to its first {lean}`m` coordinates are the
+prefix sums of {lean}`x`, capped at {lean}`m`. -/
 theorem prefixSum_comp_castLE {m : ℕ} (h : m ≤ n) (k : ℕ) (x : Fin n → M) :
     prefixSum k (x ∘ Fin.castLE h) = prefixSum (min k m) x := by
   rw [← prefixSum_min k (x ∘ Fin.castLE h), prefixSum_eq_sum_range_dite,
@@ -291,8 +302,8 @@ theorem prefixSum_sum {ι : Type*} (s : Finset ι) (k : ℕ) (x : ι → Fin n �
   simp only [prefixSum, Finset.sum_apply]
   exact sum_comm
 
-/-- The prefix sum of length `k` of the tuple supported at `a` with value `m` is `m` when `a` is
-among the first `k` coordinates, and `0` otherwise. -/
+/-- The prefix sum of length {lean}`k` of the tuple supported at {lean}`a` with value {lean}`m` is
+{lean}`m` when {lean}`a` is among the first {lean}`k` coordinates, and $`0` otherwise. -/
 @[simp]
 theorem prefixSum_single [DecidableEq (Fin n)] (k : ℕ) (a : Fin n) (m : M) :
     prefixSum k (Pi.single a m) = if (a : ℕ) < k then m else 0 := by
@@ -304,8 +315,9 @@ theorem prefixSum_sub {G : Type*} [SubtractionCommMonoid G] (k : ℕ) (x y : Fin
     prefixSum k (x - y) = prefixSum k x - prefixSum k y := by
   simp [prefixSum, sum_sub_distrib]
 
-/-- The prefix sums of the combination `∑ᵢ cᵢ (eᵢ - eᵢ₊₁)` of consecutive coordinate differences:
-the prefix sum of length `k` is `c (k - 1)` when `1 ≤ k ≤ n`, and `0` otherwise. -/
+/-- The prefix sums of the combination $`\sum_i c_i (e_i - e_{i+1})` of consecutive coordinate
+differences: the prefix sum of length {lean}`k` is $`c(k - 1)` when $`1 \le k \le n`, and $`0`
+otherwise. -/
 theorem prefixSum_sum_single_castSucc_sub_single_succ {G : Type*} [AddCommGroup G]
     (c : Fin n → G) (k : ℕ) :
     prefixSum k (∑ i, (Pi.single i.castSucc (c i) - Pi.single i.succ (c i))) =
@@ -338,8 +350,8 @@ theorem monotone_prefixSum [Preorder M] [IsOrderedAddMonoid M] {x : Fin n → M}
     (fun i hi ↦ by simp only [mem_filter, mem_univ, true_and] at hi ⊢; omega)
     (fun i _ _ ↦ hx i)
 
-/-- The prefix sums of an antitone tuple are concave in the length: the increment from `k + 1`
-to `k + 2` is at most the increment from `k` to `k + 1`. -/
+/-- The prefix sums of an antitone tuple are concave in the length: the increment from $`k + 1`
+to $`k + 2` is at most the increment from {lean}`k` to $`k + 1`. -/
 theorem prefixSum_add_prefixSum_add_two_le [Preorder M] [IsOrderedAddMonoid M] {x : Fin n → M}
     (hx : Antitone x) {k : ℕ} (hk : k + 2 ≤ n) :
     prefixSum k x + prefixSum (k + 2) x ≤ prefixSum (k + 1) x + prefixSum (k + 1) x := by
@@ -353,8 +365,8 @@ theorem prefixSum_add_prefixSum_add_two_le [Preorder M] [IsOrderedAddMonoid M] {
         gcongr; exact hx (Fin.mk_le_mk.mpr (by omega))
     _ = prefixSum (k + 1) x + prefixSum (k + 1) x := by rw [← h₁]
 
-/-- If `y` has at least the total sum of `x` and lies below `x` from coordinate `k` on, then the
-prefix sum of length `k` of `x` is at most that of `y`. -/
+/-- If {lean}`y` has at least the total sum of {lean}`x` and lies below {lean}`x` from coordinate
+{lean}`k` on, then the prefix sum of length {lean}`k` of {lean}`x` is at most that of {lean}`y`. -/
 theorem prefixSum_le_of_sum_le [Preorder M] [IsOrderedCancelAddMonoid M] {k : ℕ}
     {x y : Fin n → M} (hsum : ∑ i, x i ≤ ∑ i, y i) (h : ∀ i : Fin n, k ≤ (i : ℕ) → y i ≤ x i) :
     prefixSum k x ≤ prefixSum k y := by
@@ -368,8 +380,8 @@ theorem prefixSum_le_of_sum_le [Preorder M] [IsOrderedCancelAddMonoid M] {k : �
 /-- The sum of an antitone tuple over a set of indices is at most its prefix sum of the same
 length.
 
-Adapted from `sum_le_sumInitial_of_antitone` in `CKMA/Analysis/Convex/Majorization.lean` of the
-lean-CKMA project. -/
+Adapted from the source's lemma bounding sums of an antitone tuple by its initial sums in the
+source's majorization file of the lean-CKMA project. -/
 theorem _root_.Antitone.sum_le_prefixSum [Preorder M] [IsOrderedAddMonoid M] {f : Fin n → M}
     (hf : Antitone f) (s : Finset (Fin n)) : ∑ i ∈ s, f i ≤ prefixSum #s f := by
   have hk : #s ≤ n := by simpa using s.card_le_univ
@@ -383,15 +395,15 @@ theorem _root_.Antitone.sum_le_prefixSum [Preorder M] [IsOrderedAddMonoid M] {f 
     _ ≤ ∑ j : Fin #s, f (Fin.castLE hk j) := sum_le_sum fun j _ ↦ hf (hle j)
     _ = prefixSum #s f := (prefixSum_eq_sum_castLE hk f).symm
 
-/-- For an antitone tuple, the sum over a set `s` that contains `i` is at most the coordinate `i`
-plus the prefix sum of length `#s - 1`. -/
+/-- For an antitone tuple, the sum over a set {lean}`s` that contains {lean}`i` is at most the
+coordinate {lean}`i` plus the prefix sum of length {lean}`#s - 1`. -/
 theorem _root_.Antitone.sum_le_add_prefixSum [Preorder M] [IsOrderedAddMonoid M] {u : Fin n → M}
     (hu : Antitone u) {s : Finset (Fin n)} {i : Fin n} (hi : i ∈ s) :
     ∑ l ∈ s, u l ≤ u i + prefixSum (#s - 1) u := by
   rw [← add_sum_erase s u hi, ← card_erase_of_mem hi]
   exact add_le_add le_rfl (hu.sum_le_prefixSum _)
 
-/-- Prefix sums of length `k` only see the coordinates below `k`. -/
+/-- Prefix sums of length {lean}`k` only see the coordinates below {lean}`k`. -/
 theorem prefixSum_congr {k : ℕ} {x y : Fin n → M} (h : ∀ i : Fin n, (i : ℕ) < k → x i = y i) :
     prefixSum k x = prefixSum k y :=
   sum_congr rfl fun i hi ↦ h i (mem_filter.1 hi).2
@@ -408,8 +420,8 @@ theorem prefixSum_append_zero {m : ℕ} (k : ℕ) (x : Fin n → M) :
     prefixSum k (Fin.append x (0 : Fin m → M)) = prefixSum k x := by
   simp [prefixSum, sum_filter, Fin.sum_univ_add]
 
-/-- **Summation by parts** for prefix sums: for coefficients `y : ℕ → R`,
-`∑ᵢ yᵢ xᵢ = ∑ₖ (yₖ - yₖ₊₁) (x₀ + ⋯ + xₖ) + yₙ (x₀ + ⋯ + xₙ₋₁)`. -/
+/-- *Summation by parts* for prefix sums: for coefficients $`y : \mathbb{N} \to R`,
+$`\sum_i y_i x_i = \sum_k (y_k - y_{k+1}) (x_0 + \cdots + x_k) + y_n (x_0 + \cdots + x_{n-1})`. -/
 theorem sum_smul_by_parts_prefixSum {R : Type*} [Ring R] {G : Type*} [AddCommGroup G] [Module R G]
     (y : ℕ → R) (x : Fin n → G) :
     ∑ i : Fin n, y i • x i =
@@ -427,8 +439,8 @@ theorem sum_smul_by_parts_prefixSum {R : Type*} [Ring R] {G : Type*} [AddCommGro
     simp only [sub_smul, smul_add]
     abel
 
-/-- **Summation by parts** for prefix sums with weights `y : Fin n → R`: extending `y` by zero
-to `ℕ`, `∑ᵢ yᵢ xᵢ = ∑ₖ (yₖ - yₖ₊₁) (x₀ + ⋯ + xₖ)`. -/
+/-- *Summation by parts* for prefix sums with weights {lean}`y : Fin n → R`: extending {lean}`y` by
+zero to $`\mathbb{N}`, $`\sum_i y_i x_i = \sum_k (y_k - y_{k+1}) (x_0 + \cdots + x_k)`. -/
 theorem sum_smul_by_parts_prefixSum_extend {R : Type*} [Ring R] {G : Type*} [AddCommGroup G]
     [Module R G] (y : Fin n → R) (x : Fin n → G) :
     ∑ i, y i • x i = ∑ k : Fin n,
@@ -442,8 +454,9 @@ theorem sum_smul_by_parts_prefixSum_extend {R : Type*} [Ring R] {G : Type*} [Add
 
 end PrefixSum
 
-/-- **A function all of whose sums over the lower intervals `Iic k` vanish is zero.** The index
-type is any partial order whose lower intervals are finite, such as `Fin n` or `ℕ`. -/
+/-- *A function all of whose sums over the lower intervals {name (full := Finset.Iic)}`Iic` $`k`
+vanish is zero.* The index type is any partial order whose lower intervals are finite, such as
+{forward_lean}`Fin n` or $`\mathbb{N}`. -/
 theorem eq_zero_of_forall_sum_Iic_eq_zero {ι M : Type*} [PartialOrder ι] [LocallyFiniteOrderBot ι]
     [AddCommMonoid M] {y : ι → M} (hy : ∀ k, ∑ j ∈ Iic k, y j = 0) : y = 0 := by
   funext k
@@ -453,8 +466,9 @@ theorem eq_zero_of_forall_sum_Iic_eq_zero {ι M : Type*} [PartialOrder ι] [Loca
     rw [Iic_eq_cons_Iio, sum_cons, sum_eq_zero fun j hj ↦ ih j (mem_Iio.mp hj), add_zero] at h
     exact h
 
-/-- **A stopped sum is at most its threshold.** For nonnegative terms `p j` and `0 ≤ δ`, the terms
-whose partial sum `∑_{i ≤ j} p i` is still at most `δ` add up to at most `δ`. -/
+/-- *A stopped sum is at most its threshold.* For nonnegative terms $`p(j)` and $`0 \le \delta`, the
+terms whose partial sum $`\sum_{i \le j} p i` is still at most {lean}`δ` add up to at most
+{lean}`δ`. -/
 theorem sum_range_ite_sum_le_le {M : Type*} [AddCommMonoid M] [LinearOrder M]
     [IsOrderedAddMonoid M] {p : ℕ → M} {δ : M} (hp : ∀ j, 0 ≤ p j) (hδ : 0 ≤ δ) (N : ℕ) :
     ∑ j ∈ range N, (if ∑ i ∈ range (j + 1), p i ≤ δ then p j else 0) ≤ δ := by

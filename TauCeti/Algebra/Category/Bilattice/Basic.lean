@@ -10,53 +10,57 @@ public import TauCeti.Algebra.Module.Lattice.ElementaryDivisors
 public import TauCeti.Algebra.Module.Lattice.ValuationRing
 import Mathlib.RingTheory.Nakayama
 import TauCeti.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilattices and their short exact sequences
 
-Let `R` be a ring with an algebra map to a field `K`; the case of interest is a discrete valuation
-ring with fraction field `K`, such as `B_dR⁺` inside `B_dR`. A *bilattice* `(V, L₁, L₂)` is a
-`K`-vector space `V` with two full `R`-lattices `L₁` and `L₂`. A morphism of bilattices is a
-`K`-linear map carrying each lattice of the source into the corresponding lattice of the target.
+Let $`R` be a ring with an algebra map to a field $`K`; the case of interest is a discrete valuation
+ring with fraction field $`K`, such as $`B_{\mathrm{dR}}^+` inside $`B_{\mathrm{dR}}`. A _bilattice_
+$`(V, L_1, L_2)` is a $`K`-vector space $`V` with two full $`R`-lattices $`L_1` and $`L_2`. A
+morphism of bilattices is a $`K`-linear map carrying each lattice of the source into the
+corresponding lattice of the target.
 
-A morphism `f : V → V'` is *strict* when `f (Lᵢ) = f (V) ∩ Lᵢ'` for `i = 1, 2`. A pair of
-morphisms `V' → V → V''` is a *short exact sequence* when the underlying sequence of `K`-spaces
-and both sequences of lattices `0 → Lᵢ' → Lᵢ → Lᵢ'' → 0` are short exact. This is the exact
-structure on bilattices: a sequence is short exact exactly when it is short exact on `K`-spaces
-and both arrows are strict (`TauCeti.Bilattice.shortExact_iff`). Short exactness of the
-`K`-spaces alone is not enough: for an element `r` of the Jacobson radical of `R` whose image in
-`K` is nonzero, such as a uniformizer of a discrete valuation ring, multiplication by `r` on a
-nonzero bilattice is a bijection that is not strict (`TauCeti.Bilattice.not_isStrict_smulHom`),
-hence not an isomorphism.
-A morphism is an isomorphism exactly when it is bijective and strict
-(`TauCeti.Bilattice.isIso_iff_bijective_isStrict`).
+A morphism $`f : V \to V'` is _strict_ when $`f (L_i) = f (V) \cap L_i'` for $`i = 1, 2`. A pair of
+morphisms $`V' \to V \to V''` is a _short exact sequence_ when the underlying sequence of
+$`K`-spaces and both sequences of lattices $`0 \to L_i' \to L_i \to L_i'' \to 0` are short exact.
+This is the exact structure on bilattices: a sequence is short exact exactly when it is short exact
+on $`K`-spaces and both arrows are strict ({forward}`TauCeti.Bilattice.shortExact_iff`). Short
+exactness of the $`K`-spaces alone is not enough: for an element $`r` of the Jacobson radical of
+$`R` whose image in $`K` is nonzero, such as a uniformizer of a discrete valuation ring,
+multiplication by $`r` on a nonzero bilattice is a bijection that is not strict
+({forward}`TauCeti.Bilattice.not_isStrict_smulHom`), hence not an isomorphism. A morphism is an
+isomorphism exactly when it is bijective and strict
+({forward}`TauCeti.Bilattice.isIso_iff_bijective_isStrict`).
 
-Over a valuation ring with fraction field `K`, every `K`-subspace `W` of a bilattice carries the
-induced bilattice `(W, L₁ ∩ W, L₂ ∩ W)`, the quotient `V / W` carries the image bilattice, and
-`W → V → V / W` is a short exact sequence of bilattices
-(`TauCeti.Bilattice.shortExact_subtype_mkQ`). Morphisms killing `W` descend to the quotient
-(`TauCeti.Bilattice.liftQ`) and morphisms landing in `W` factor through the subspace
-(`TauCeti.Bilattice.codRestrict`).
+Over a valuation ring with fraction field $`K`, every $`K`-subspace $`W` of a bilattice carries the
+induced bilattice $`(W, L_1 \cap W, L_2 \cap W)`, the quotient $`V / W` carries the image bilattice,
+and $`W \to V \to V / W` is a short exact sequence of bilattices
+({forward}`TauCeti.Bilattice.shortExact_subtype_mkQ`). Morphisms killing $`W` descend to the
+quotient ({forward}`TauCeti.Bilattice.liftQ`) and morphisms landing in $`W` factor through the
+subspace ({forward}`TauCeti.Bilattice.codRestrict`).
 
-Over a discrete valuation ring the *type* of a bilattice is the multiset of elementary divisors of
-`L₂` relative to `L₁` (`Submodule.latticeElementaryDivisors`); isomorphic bilattices have the same
-type (`TauCeti.Bilattice.type_eq_of_iso`), and exchanging the two lattices negates it
-(`TauCeti.Bilattice.type_swap`).
+Over a discrete valuation ring the _type_ of a bilattice is the multiset of elementary divisors of
+$`L_2` relative to $`L_1` ({name}`Submodule.latticeElementaryDivisors`); isomorphic bilattices have
+the same type ({forward}`TauCeti.Bilattice.type_eq_of_iso`), and exchanging the two lattices negates
+it ({forward}`TauCeti.Bilattice.type_swap`).
 
 ## Main definitions
 
-* `TauCeti.Bilattice R K`: the category of bilattices.
-* `TauCeti.Bilattice.Hom.IsStrict`: strict morphisms.
-* `TauCeti.Bilattice.ShortExact`: short exact sequences of bilattices.
-* `TauCeti.Bilattice.subspace`, `TauCeti.Bilattice.quotient`: the bilattices induced on a subspace
-  and on the quotient by it.
-* `TauCeti.Bilattice.type`: the elementary-divisor type.
-* `TauCeti.Bilattice.swap`: the bilattice with the two lattices exchanged.
+* {forward}`TauCeti.Bilattice` over $`R` and $`K`: the category of bilattices.
+* {forward}`TauCeti.Bilattice.Hom.IsStrict`: strict morphisms.
+* {forward}`TauCeti.Bilattice.ShortExact`: short exact sequences of bilattices.
+* {forward}`TauCeti.Bilattice.subspace`, {forward}`TauCeti.Bilattice.quotient`: the bilattices
+  induced on a subspace and on the quotient by it.
+* {forward}`TauCeti.Bilattice.type`: the elementary-divisor type.
+* {forward}`TauCeti.Bilattice.swap`: the bilattice with the two lattices exchanged.
 
 ## References
 
-* S. Howe and C. Klevdal, *Admissible pairs and p-adic Hodge structures I*, §3.1 and
-  Definition 3.2.1, <https://arxiv.org/abs/2308.11065>.
+* S. Howe and C. Klevdal, _Admissible pairs and p-adic Hodge structures I_, §3.1 and
+  Definition 3.2.1, {url}`https://arxiv.org/abs/2308.11065`.
 -/
 
 public section
@@ -67,9 +71,9 @@ universe w u v
 
 namespace TauCeti
 
-/-- A **bilattice** over `R ⊆ K`: a `K`-vector space `V` with two full `R`-lattices `L₁` and `L₂`,
-finitely generated `R`-submodules spanning `V` over `K` in which `R`-linearly independent families
-are `K`-linearly independent. -/
+/-- A *bilattice* over $`R \subseteq K`: a {lean}`K`-vector space $`V` with two full
+{lean}`R`-lattices $`L_1` and $`L_2`, finitely generated {lean}`R`-submodules spanning $`V` over
+{lean}`K` in which {lean}`R`-linearly independent families are {lean}`K`-linearly independent. -/
 structure Bilattice (R : Type u) (K : Type v) [CommRing R] [Field K] [Algebra R K] where
   /-- The underlying vector space. -/
   carrier : Type w
@@ -77,9 +81,9 @@ structure Bilattice (R : Type u) (K : Type v) [CommRing R] [Field K] [Algebra R 
   [isVectorSpace : Module K carrier]
   [isModule : Module R carrier]
   [isScalarTower : IsScalarTower R K carrier]
-  /-- The first lattice `L₁`. -/
+  /-- The first lattice $`L_1`. -/
   lattice₁ : Submodule R carrier
-  /-- The second lattice `L₂`. -/
+  /-- The second lattice $`L_2`. -/
   lattice₂ : Submodule R carrier
   [isFullLattice₁ : lattice₁.IsFullLattice K]
   [isFullLattice₂ : lattice₂.IsFullLattice K]
@@ -99,17 +103,17 @@ instance : CoeSort (Bilattice.{w} R K) (Type w) := ⟨carrier⟩
 instance (X : Bilattice.{w} R K) : FiniteDimensional K X :=
   Module.Finite.of_isFullLattice X.lattice₁
 
-/-- Bundle two full lattices `L₁`, `L₂` of a `K`-vector space as a bilattice. -/
+/-- Bundle two full lattices {lean}`L₁`, {lean}`L₂` of a {lean}`K`-vector space as a bilattice. -/
 abbrev of (K : Type v) [Field K] [Algebra R K] {V : Type w} [AddCommGroup V] [Module K V]
     [Module R V] [IsScalarTower R K V] (L₁ L₂ : Submodule R V) [L₁.IsFullLattice K]
     [L₂.IsFullLattice K] : Bilattice.{w} R K :=
   ⟨V, L₁, L₂⟩
 
-/-- A morphism of bilattices: a `K`-linear map carrying each lattice of the source into the
+/-- A morphism of bilattices: a {lean}`K`-linear map carrying each lattice of the source into the
 corresponding lattice of the target. -/
 @[ext]
 structure Hom (X Y : Bilattice.{w} R K) where
-  /-- The underlying `K`-linear map. -/
+  /-- The underlying {lean}`K`-linear map. -/
   hom : X →ₗ[K] Y
   /-- The map carries the first lattice into the first lattice. -/
   apply_mem_lattice₁ : ∀ x ∈ X.lattice₁, hom x ∈ Y.lattice₁
@@ -151,11 +155,11 @@ theorem map_lattice₁_le (f : X ⟶ Y) : X.lattice₁.map (f.hom.restrictScalar
 theorem map_lattice₂_le (f : X ⟶ Y) : X.lattice₂.map (f.hom.restrictScalars R) ≤ Y.lattice₂ :=
   map_le_iff_le_comap.2 f.apply_mem_lattice₂
 
-/-- The `R`-linear map `L₁ → L₁'` induced by a morphism of bilattices. -/
+/-- The {lean}`R`-linear map $`L_1 \to L_1'` induced by a morphism of bilattices. -/
 def Hom.lattice₁Map (f : X ⟶ Y) : X.lattice₁ →ₗ[R] Y.lattice₁ :=
   (f.hom.restrictScalars R).restrict f.apply_mem_lattice₁
 
-/-- The `R`-linear map `L₂ → L₂'` induced by a morphism of bilattices. -/
+/-- The {lean}`R`-linear map $`L_2 \to L_2'` induced by a morphism of bilattices. -/
 def Hom.lattice₂Map (f : X ⟶ Y) : X.lattice₂ →ₗ[R] Y.lattice₂ :=
   (f.hom.restrictScalars R).restrict f.apply_mem_lattice₂
 
@@ -199,13 +203,13 @@ theorem isoMk_inv_hom (e : X ≃ₗ[K] Y)
 
 /-! ### Strict morphisms -/
 
-/-- A morphism `f : V → V'` of bilattices is **strict** when it maps each lattice `Lᵢ` onto the
-part `f (V) ∩ Lᵢ'` of the corresponding target lattice lying in its image. -/
+/-- A morphism $`f : V \to V'` of bilattices is *strict* when it maps each lattice $`L_i` onto the
+part $`f (V) \cap L_i'` of the corresponding target lattice lying in its image. -/
 structure Hom.IsStrict (f : X ⟶ Y) : Prop where
-  /-- The image of `L₁` is `f (V) ∩ L₁'`. -/
+  /-- The image of $`L_1` is $`f (V) \cap L_1'`. -/
   map_lattice₁ : X.lattice₁.map (f.hom.restrictScalars R) =
     Y.lattice₁ ⊓ LinearMap.range (f.hom.restrictScalars R)
-  /-- The image of `L₂` is `f (V) ∩ L₂'`. -/
+  /-- The image of $`L_2` is $`f (V) \cap L_2'`. -/
   map_lattice₂ : X.lattice₂.map (f.hom.restrictScalars R) =
     Y.lattice₂ ⊓ LinearMap.range (f.hom.restrictScalars R)
 
@@ -258,38 +262,39 @@ theorem isStrict_of_isIso (f : X ⟶ Y) [IsIso f] : f.IsStrict :=
 
 /-! ### Short exact sequences -/
 
-/-- A pair of morphisms `V' → V → V''` of bilattices is a **short exact sequence** when the
-underlying sequence `0 → V' → V → V'' → 0` of `K`-spaces and both sequences of lattices
-`0 → Lᵢ' → Lᵢ → Lᵢ'' → 0` are short exact. On the lattices, injectivity of `Lᵢ' → Lᵢ` follows
-from that of `V' → V` (`TauCeti.Bilattice.ShortExact.injective_lattice₁Map`). -/
+/-- A pair of morphisms $`V' \to V \to V''` of bilattices is a *short exact sequence* when the
+underlying sequence $`0 \to V' \to V \to V'' \to 0` of {lean}`K`-spaces and both sequences of
+lattices $`0 \to L_i' \to L_i \to L_i'' \to 0` are short exact. On the lattices, injectivity of
+$`L_i' \to L_i` follows from that of $`V' \to V`
+({forward}`TauCeti.Bilattice.ShortExact.injective_lattice₁Map`). -/
 structure ShortExact (f : X ⟶ Y) (g : Y ⟶ Z) : Prop where
-  /-- The map `V' → V` is injective. -/
+  /-- The map $`V' \to V` is injective. -/
   injective : Function.Injective f.hom
-  /-- The sequence `V' → V → V''` is exact. -/
+  /-- The sequence $`V' \to V \to V''` is exact. -/
   exact : Function.Exact f.hom g.hom
-  /-- The map `V → V''` is surjective. -/
+  /-- The map $`V \to V''` is surjective. -/
   surjective : Function.Surjective g.hom
-  /-- The sequence `L₁' → L₁ → L₁''` is exact. -/
+  /-- The sequence $`L_1' \to L_1 \to L_1''` is exact. -/
   exact_lattice₁Map : Function.Exact f.lattice₁Map g.lattice₁Map
-  /-- The map `L₁ → L₁''` is surjective. -/
+  /-- The map $`L_1 \to L_1''` is surjective. -/
   surjective_lattice₁Map : Function.Surjective g.lattice₁Map
-  /-- The sequence `L₂' → L₂ → L₂''` is exact. -/
+  /-- The sequence $`L_2' \to L_2 \to L_2''` is exact. -/
   exact_lattice₂Map : Function.Exact f.lattice₂Map g.lattice₂Map
-  /-- The map `L₂ → L₂''` is surjective. -/
+  /-- The map $`L_2 \to L_2''` is surjective. -/
   surjective_lattice₂Map : Function.Surjective g.lattice₂Map
 
-/-- The map `L₁' → L₁` in a short exact sequence of bilattices is injective. -/
+/-- The map $`L_1' \to L_1` in a short exact sequence of bilattices is injective. -/
 theorem ShortExact.injective_lattice₁Map {f : X ⟶ Y} {g : Y ⟶ Z} (h : ShortExact f g) :
     Function.Injective f.lattice₁Map :=
   fun _ _ hxy ↦ Subtype.ext (h.injective (congrArg Subtype.val hxy))
 
-/-- The map `L₂' → L₂` in a short exact sequence of bilattices is injective. -/
+/-- The map $`L_2' \to L_2` in a short exact sequence of bilattices is injective. -/
 theorem ShortExact.injective_lattice₂Map {f : X ⟶ Y} {g : Y ⟶ Z} (h : ShortExact f g) :
     Function.Injective f.lattice₂Map :=
   fun _ _ hxy ↦ Subtype.ext (h.injective (congrArg Subtype.val hxy))
 
-/-- **The exact structure on bilattices.** A pair of morphisms of bilattices is a short exact
-sequence exactly when it is short exact on the underlying `K`-spaces and both morphisms are
+/-- *The exact structure on bilattices.* A pair of morphisms of bilattices is a short exact
+sequence exactly when it is short exact on the underlying {lean}`K`-spaces and both morphisms are
 strict. -/
 theorem shortExact_iff {f : X ⟶ Y} {g : Y ⟶ Z} :
     ShortExact f g ↔ Function.Injective f.hom ∧ Function.Exact f.hom g.hom ∧
@@ -319,7 +324,7 @@ theorem ShortExact.isStrict_right {f : X ⟶ Y} {g : Y ⟶ Z} (h : ShortExact f 
 
 /-! ### Multiplication by a scalar -/
 
-/-- Multiplication by a scalar `r ∈ R` as an endomorphism of a bilattice. -/
+/-- Multiplication by a scalar $`r \in R` as an endomorphism of a bilattice. -/
 def smulHom (X : Bilattice.{w} R K) (r : R) : X ⟶ X :=
   ofHom (algebraMap R K r • LinearMap.id)
     (fun x hx ↦ by simpa [algebraMap_smul] using X.lattice₁.smul_mem r hx)
@@ -330,7 +335,7 @@ theorem smulHom_hom_apply (X : Bilattice.{w} R K) (r : R) (x : X) :
     (X.smulHom r).hom x = r • x := by
   simp [smulHom, algebraMap_smul]
 
-/-- Multiplication by a scalar whose image in `K` is nonzero is bijective. -/
+/-- Multiplication by a scalar whose image in {lean}`K` is nonzero is bijective. -/
 theorem bijective_smulHom (X : Bilattice.{w} R K) {r : R} (hr : algebraMap R K r ≠ 0) :
     Function.Bijective (X.smulHom r).hom := by
   have : (X.smulHom r).hom = (LinearEquiv.smulOfNeZero K X _ hr).toLinearMap := by
@@ -339,11 +344,12 @@ theorem bijective_smulHom (X : Bilattice.{w} R K) {r : R} (hr : algebraMap R K r
   rw [this]
   exact LinearEquiv.bijective _
 
-/-- **Multiplication by an element of the Jacobson radical is not strict.** Multiplication by an
-element `r` of the Jacobson radical of `R` (for a local ring, of its maximal ideal) whose image in
-`K` is nonzero, on a nonzero bilattice, is a bijection, but it is not strict: strictness would
-give `r L₁ = L₁`, which Nakayama's lemma rules out. The hypothesis on the image of `r` is needed:
-for `algebraMap R K r = 0` the map is zero, and the zero map is strict. -/
+/-- *Multiplication by an element of the Jacobson radical is not strict.* Multiplication by an
+element {lean}`r` of the Jacobson radical of {lean}`R` (for a local ring, of its maximal ideal)
+whose image in {lean}`K` is nonzero, on a nonzero bilattice, is a bijection, but it is not strict:
+strictness would give $`r L_1 = L_1`, which Nakayama's lemma rules out. The hypothesis on the image
+of {lean}`r` is needed: for {lean}`algebraMap R K r = 0` the map is zero, and the zero map is
+strict. -/
 theorem not_isStrict_smulHom (X : Bilattice.{w} R K) [Nontrivial X] {r : R}
     (hr : r ∈ Ring.jacobson R) (hr₀ : algebraMap R K r ≠ 0) : ¬ (X.smulHom r).IsStrict := by
   intro h
@@ -359,9 +365,9 @@ theorem not_isStrict_smulHom (X : Bilattice.{w} R K) [Nontrivial X] {r : R}
   rw [hbot, bot_coe, span_zero_singleton] at this
   exact bot_ne_top this
 
-/-- Multiplication by an element of the Jacobson radical of `R` on a nonzero bilattice is not an
-isomorphism. When its image in `K` is nonzero it is bijective but not strict
-(`TauCeti.Bilattice.not_isStrict_smulHom`); otherwise it is the zero map. -/
+/-- Multiplication by an element of the Jacobson radical of {lean}`R` on a nonzero bilattice is not
+an isomorphism. When its image in {lean}`K` is nonzero it is bijective but not strict
+({name}`TauCeti.Bilattice.not_isStrict_smulHom`); otherwise it is the zero map. -/
 theorem not_isIso_smulHom (X : Bilattice.{w} R K) [Nontrivial X] {r : R}
     (hr : r ∈ Ring.jacobson R) : ¬ IsIso (X.smulHom r) := by
   intro h
@@ -371,7 +377,7 @@ theorem not_isIso_smulHom (X : Bilattice.{w} R K) [Nontrivial X] {r : R}
     exact hx (hb.1 (by simp [← algebraMap_smul K r, hr₀]))
   · exact X.not_isStrict_smulHom hr hr₀ hs
 
-/-- The bilattice `(V, L₂, L₁)` obtained by exchanging the two lattices. -/
+/-- The bilattice $`(V, L_2, L_1)` obtained by exchanging the two lattices. -/
 abbrev swap (X : Bilattice.{w} R K) : Bilattice.{w} R K :=
   of K X.lattice₂ X.lattice₁
 
@@ -384,7 +390,7 @@ theorem swap_lattice₂ (X : Bilattice.{w} R K) : X.swap.lattice₂ = X.lattice�
 @[simp]
 theorem swap_swap (X : Bilattice.{w} R K) : X.swap.swap = X := (rfl)
 
-/-- The rank-one bilattice `(K, R, R)`, both lattices being the `R`-span of `1`. -/
+/-- The rank-one bilattice $`(K, R, R)`, both lattices being the {lean}`R`-span of $`1`. -/
 abbrev unit (R : Type u) (K : Type v) [CommRing R] [Field K] [Algebra R K] [FaithfulSMul R K] :
     Bilattice.{v} R K :=
   have := isFullLattice_span_singleton R (K := K) (v := (1 : K)) (by simp)
@@ -404,8 +410,8 @@ section Quotient
 
 variable {R : Type u} {K : Type v} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- The bilattice `(V / W, L₁ / (L₁ ∩ W), L₂ / (L₂ ∩ W))` induced on the quotient by a subspace
-`W`: its lattices are the images of `L₁` and `L₂`. -/
+/-- The bilattice $`(V / W, L_1 / (L_1 \cap W), L_2 / (L_2 \cap W))` induced on the quotient by a
+subspace {lean}`W`: its lattices are the images of $`L_1` and $`L_2`. -/
 abbrev quotient (X : Bilattice.{w} R K) (W : Submodule K X) : Bilattice.{w} R K :=
   of K (X.lattice₁.map (W.mkQ.restrictScalars R)) (X.lattice₂.map (W.mkQ.restrictScalars R))
 
@@ -428,7 +434,8 @@ theorem mkQ_hom (X : Bilattice.{w} R K) (W : Submodule K X) : (X.mkQ W).hom = W.
 theorem isStrict_mkQ (X : Bilattice.{w} R K) (W : Submodule K X) : (X.mkQ W).IsStrict :=
   (isStrict_iff_of_surjective W.mkQ_surjective).2 ⟨rfl, rfl⟩
 
-/-- A morphism of bilattices killing `W` descends to the bilattice induced on the quotient by `W`.
+/-- A morphism of bilattices killing {lean}`W` descends to the bilattice induced on the quotient by
+{lean}`W`.
 -/
 def liftQ (X : Bilattice.{w} R K) (W : Submodule K X) {Y : Bilattice.{w} R K} (f : X ⟶ Y)
     (h : W ≤ LinearMap.ker f.hom) : X.quotient W ⟶ Y :=
@@ -464,7 +471,7 @@ section Subspace
 variable {R : Type u} {K : Type v} [CommRing R] [IsDomain R] [ValuationRing R] [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-/-- The bilattice `(W, L₁ ∩ W, L₂ ∩ W)` induced on a subspace `W`. -/
+/-- The bilattice $`(W, L_1 \cap W, L_2 \cap W)` induced on a subspace {lean}`W`. -/
 abbrev subspace (X : Bilattice.{w} R K) (W : Submodule K X) : Bilattice.{w} R K :=
   of K (X.lattice₁.comap (W.subtype.restrictScalars R))
     (X.lattice₂.comap (W.subtype.restrictScalars R))
@@ -489,7 +496,8 @@ theorem subtype_hom (X : Bilattice.{w} R K) (W : Submodule K X) :
 theorem isStrict_subtype (X : Bilattice.{w} R K) (W : Submodule K X) : (X.subtype W).IsStrict :=
   (isStrict_iff_of_injective W.injective_subtype).2 ⟨rfl, rfl⟩
 
-/-- A morphism of bilattices landing in `W` factors through the bilattice induced on `W`. -/
+/-- A morphism of bilattices landing in {lean}`W` factors through the bilattice induced on
+{lean}`W`. -/
 def codRestrict (X : Bilattice.{w} R K) (W : Submodule K X) {Y : Bilattice.{w} R K} (f : Y ⟶ X)
     (h : ∀ y, f.hom y ∈ W) : Y ⟶ X.subspace W :=
   ofHom (f.hom.codRestrict W h) (fun y hy ↦ f.apply_mem_lattice₁ y hy)
@@ -517,8 +525,8 @@ theorem codRestrict_unique (X : Bilattice.{w} R K) (W : Submodule K X) {Y : Bila
     g = X.codRestrict W f h :=
   X.subspace_hom_ext W (by rw [hg, codRestrict_subtype])
 
-/-- **Subspaces give short exact sequences.** For a subspace `W` of a bilattice `V`, the
-sequence `W → V → V / W` of induced bilattices is short exact. -/
+/-- *Subspaces give short exact sequences.* For a subspace {lean}`W` of a bilattice $`V`, the
+sequence $`W \to V \to V / W` of induced bilattices is short exact. -/
 theorem shortExact_subtype_mkQ (X : Bilattice.{w} R K) (W : Submodule K X) :
     ShortExact (X.subtype W) (X.mkQ W) :=
   shortExact_iff.2 ⟨W.injective_subtype, LinearMap.exact_subtype_mkQ W, W.mkQ_surjective,
@@ -533,8 +541,8 @@ section ElementaryDivisors
 variable {R : Type u} {K : Type v} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   [Field K] [Algebra R K] [IsFractionRing R K] {X Y : Bilattice.{w} R K}
 
-/-- The **type** of a bilattice `(V, L₁, L₂)`: the multiset of elementary divisors `aⱼ` for which
-`L₂` has a basis `t ^ aⱼ bⱼ` with `b` a basis of `L₁` and `t` a uniformizer. -/
+/-- The *type* of a bilattice $`(V, L_1, L_2)`: the multiset of elementary divisors $`a_j` for which
+$`L_2` has a basis $`t^a_j b_j` with $`b` a basis of $`L_1` and $`t` a uniformizer. -/
 noncomputable def type (X : Bilattice.{w} R K) : Multiset ℤ :=
   X.lattice₁.latticeElementaryDivisors K X.lattice₂
 
@@ -555,7 +563,7 @@ theorem type_eq_of_iso (e : X ≅ Y) : X.type = Y.type := by
 theorem type_swap (X : Bilattice.{w} R K) : X.swap.type = X.type.map Neg.neg :=
   Submodule.latticeElementaryDivisors_swap X.lattice₁ X.lattice₂
 
-/-- The rank-one bilattice `(K, R, R)` has type `{0}`. -/
+/-- The rank-one bilattice $`(K, R, R)` has type $`\{0\}`. -/
 @[simp]
 theorem type_unit : (unit R K).type = {0} := by
   rw [type_def, Submodule.latticeElementaryDivisors_self]

@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lifting complexes of modules to `FGModuleCat`
+# Lifting complexes of modules to {name}`FGModuleCat`
 
 A homological complex of modules whose terms are finitely generated lifts to a complex in
-`FGModuleCat` by Mathlib's `HomologicalComplex.liftObjectProperty`. This file records that the
-lift recovers the original complex after forgetting finite generation
-(`HomologicalComplex.liftFGModuleCatIso`).
+{name}`FGModuleCat` by Mathlib's {name}`HomologicalComplex.liftObjectProperty`. This file records
+that the lift recovers the original complex after forgetting finite generation
+({forward}`HomologicalComplex.liftFGModuleCatIso`).
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace HomologicalComplex
 variable {R : Type u} [Ring R] {ι : Type*} {c : ComplexShape ι}
   (K : HomologicalComplex (ModuleCat.{v} R) c) (hK : ∀ i, Module.Finite R (K.X i))
 
-/-- A homological complex of modules with finitely generated terms, lifted to `FGModuleCat R`
-by Mathlib's `HomologicalComplex.liftObjectProperty`, recovers the original complex after
+/-- A homological complex of modules with finitely generated terms, lifted to {lean}`FGModuleCat R`
+by Mathlib's {name}`HomologicalComplex.liftObjectProperty`, recovers the original complex after
 forgetting finite generation. -/
 noncomputable def liftFGModuleCatIso :
     ((forget₂ (FGModuleCat.{v} R) (ModuleCat.{v} R)).mapHomologicalComplex c).obj

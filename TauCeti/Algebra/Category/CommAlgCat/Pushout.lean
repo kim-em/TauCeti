@@ -8,16 +8,20 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushouts of commutative algebras are pushouts of commutative rings
 
-A pushout square in `CommAlgCat R` stays a pushout square in `CommRingCat` after forgetting the
-`R`-algebra structures (`CommAlgCat.isPushout_forget₂`). A cocone of commutative rings over a span
-of `R`-algebras is an `R`-algebra cocone for the `R`-algebra structure on its vertex induced by
-either leg, since both legs agree on the image of `R`. Together with Mathlib's
-`CommRingCat.isPushout_iff_isPushout`, a pushout square in `CommAlgCat R` therefore satisfies
-`Algebra.IsPushout` for the algebra structures given by its maps.
+A pushout square in {name}`CommAlgCat` over $`R` stays a pushout square in {name}`CommRingCat` after
+forgetting the $`R`-algebra structures ({forward}`CommAlgCat.isPushout_forget₂`). A cocone of
+commutative rings over a span of $`R`-algebras is an $`R`-algebra cocone for the $`R`-algebra
+structure on its vertex induced by either leg, since both legs agree on the image of $`R`. Together
+with Mathlib's {name}`CommRingCat.isPushout_iff_isPushout`, a pushout square in {name}`CommAlgCat`
+over $`R` therefore satisfies {name}`Algebra.IsPushout` for the algebra structures given by its
+maps.
 -/
 
 public section
@@ -33,15 +37,15 @@ open Limits
 variable {R : Type u} [CommRing R] {A B C D : CommAlgCat.{v} R} {φ : A ⟶ B} {ψ : A ⟶ C}
   {φ' : B ⟶ D} {ψ' : C ⟶ D}
 
-/-- An `R`-algebra structure on the vertex of a pushout cocone of commutative rings over a span
-of `R`-algebras, through the first leg. -/
+/-- An {lean}`R`-algebra structure on the vertex of a pushout cocone of commutative rings over a
+span of {lean}`R`-algebras, through the first leg. -/
 private noncomputable abbrev coconeAlgebra
     (s : PushoutCocone ((forget₂ _ CommRingCat).map φ) ((forget₂ _ CommRingCat).map ψ)) :
     Algebra R s.pt :=
   (s.inl.hom.comp (algebraMap R B)).toAlgebra
 
-/-- The forgetful functor from commutative `R`-algebras to commutative rings preserves pushout
-squares: a ring cocone over the span becomes an `R`-algebra cocone through either leg. -/
+/-- The forgetful functor from commutative {lean}`R`-algebras to commutative rings preserves pushout
+squares: a ring cocone over the span becomes an {lean}`R`-algebra cocone through either leg. -/
 theorem isPushout_forget₂ (h : IsPushout φ ψ φ' ψ') :
     IsPushout ((forget₂ _ CommRingCat).map φ) ((forget₂ _ CommRingCat).map ψ)
       ((forget₂ _ CommRingCat).map φ') ((forget₂ _ CommRingCat).map ψ') := by

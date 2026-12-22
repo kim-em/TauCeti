@@ -18,85 +18,98 @@ import TauCeti.Algebra.Category.ModuleCat.Indecomposable
 import TauCeti.RingTheory.SimpleModule.Basic
 import TauCeti.Algebra.Subalgebra.Center.Basic
 import TauCeti.RingTheory.Artinian.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Generator-cogenerators of `mod A` for an Artin algebra
+# Generator-cogenerators of $`\operatorname{mod}(A)` for an Artin algebra
 
-Let `R` be a commutative Artinian ring and `A` an Artin `R`-algebra. A finitely generated module
-`M` is a **generator-cogenerator** of `mod A = FGModuleCat A` (`TauCeti.IsGeneratorCogenerator`: a
-separator and a coseparator) exactly when both the regular module `A` and its dual `D A` lie in the
-additive closure `add M`, and exactly when every indecomposable projective and every
-indecomposable injective object of `mod A` is a direct summand of `M`
-(`TauCeti.isGeneratorCogenerator_iff_forall_indecomposable`). The base ring `R` may live in any
-universe; the statements about `D A` ask that it be small in the universe of `A` and its modules,
-which can always be arranged by replacing `R` with the centre of `A`, a commutative Artinian ring
-over which `A` is again an Artin algebra. The descriptions through indecomposable objects hold for
-modules in any universe in which `A` is small.
+Let $`R` be a commutative Artinian ring and $`A` an Artin $`R`-algebra. A finitely generated module
+$`M` is a *generator-cogenerator* of $`\operatorname{mod}(A) = \operatorname{FGModuleCat}(A)`
+({name}`TauCeti.IsGeneratorCogenerator`: a separator and a coseparator) exactly when both the
+regular module $`A` and its dual $`D(A)` lie in the additive closure $`\operatorname{add}(M)`, and
+exactly when every indecomposable projective and every indecomposable injective object of
+$`\operatorname{mod}(A)` is a direct summand of $`M`
+({forward}`TauCeti.isGeneratorCogenerator_iff_forall_indecomposable`). The base ring $`R` may live
+in any universe; the statements about $`D(A)` ask that it be small in the universe of $`A` and its
+modules, which can always be arranged by replacing $`R` with the centre of $`A`, a commutative
+Artinian ring over which $`A` is again an Artin algebra. The descriptions through indecomposable
+objects hold for modules in any universe in which $`A` is small.
 
-The generator half holds over any ring (`FGModuleCat.isSeparator_iff_additiveClosure`). For the
-cogenerator half, the Matlis duality `(mod A)ᵒᵖ ≌ mod Aᵐᵒᵖ`
-(`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`) turns the regular right module, a
-separator of `mod Aᵐᵒᵖ`, into a coseparator `D A` of `mod A`
-(`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegular`, with its API in
-`TauCeti/Algebra/Category/FGModuleCat/MatlisDuality/Basic.lean`). Conversely `D A` is injective and
-finitely generated, hence Artinian, and an Artinian injective object embeds into a finite sum of
-copies of any coseparator `M`, as a direct summand
-(`CategoryTheory.IsCoseparator.additiveClosure_of_injective`). So `M` is a coseparator exactly when
-`D A ∈ add M` (`TauCeti.IsInjectiveEnvelope.isCoseparator_iff_additiveClosure`). The descriptions
-through indecomposable objects then follow from the Krull-Schmidt property of `mod A`, with
-`FGModuleCat.indecomposable_obj_iff` and `FGModuleCat.additiveClosure_of_isGenerator_of_projective`:
-a projective object lies in `add M` for every separator `M`, and dually an Artinian injective object
-lies in `add M` for every coseparator `M`.
+The generator half holds over any ring ({name}`FGModuleCat.isSeparator_iff_additiveClosure`). For
+the cogenerator half, the Matlis duality
+$`\operatorname{mod}(A)^{\mathrm{op}} \simeq \operatorname{mod}(A^{\mathrm{mop}})`
+({name}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`) turns the regular right module, a
+separator of $`\operatorname{mod}(A^{mop})`, into a coseparator $`D(A)` of $`\operatorname{mod}(A)`
+({name}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegular`, with its API in
+{module}`TauCeti.Algebra.Category.FGModuleCat.MatlisDuality.Basic`). Conversely $`D(A)` is injective
+and finitely generated, hence Artinian, and an Artinian injective object embeds into a finite sum of
+copies of any coseparator $`M`, as a direct summand
+({name}`CategoryTheory.IsCoseparator.additiveClosure_of_injective`). So $`M` is a coseparator
+exactly when $`D(A) \in \operatorname{add}(M)`
+({forward}`TauCeti.IsInjectiveEnvelope.isCoseparator_iff_additiveClosure`). The descriptions through
+indecomposable objects then follow from the Krull-Schmidt property of $`\operatorname{mod}(A)`, with
+{name}`FGModuleCat.indecomposable_obj_iff` and
+{name}`FGModuleCat.additiveClosure_of_isGenerator_of_projective`: a projective object lies in
+$`\operatorname{add}(M)` for every separator $`M`, and dually an Artinian injective object lies in
+$`\operatorname{add}(M)` for every coseparator $`M`.
 
 The two halves are not symmetric outside the categorical statements. Over every ring the regular
-module is a finitely generated projective generator, so separators of `mod R` have the elementwise
-description `Module.IsGenerator` (`FGModuleCat.isSeparator_iff_isGenerator`). Coseparators of
-`mod R` also have an elementwise description, but only on finitely generated modules: linear maps
-into `M` separate the points of every finitely generated module (`FGModuleCat.isCoseparator_iff`).
-This is weaker than being a cogenerator of the category of all `R`-modules, which embeds every
-module into a possibly infinite product of copies of itself and need not be finitely generated,
-while `mod R` may have no coseparator at all (`mod ℤ` has none). A finitely generated cogenerator,
-`D A`, comes from the duality, which is why the cogenerator results here are stated for Artin
-algebras.
+module is a finitely generated projective generator, so separators of $`\operatorname{mod}(R)` have
+the elementwise description {name (full := TauCeti.Module.IsGenerator)}`Module.IsGenerator`
+({name}`FGModuleCat.isSeparator_iff_isGenerator`). Coseparators of $`\operatorname{mod}(R)` also
+have an elementwise description, but only on finitely generated modules: linear maps into $`M`
+separate the points of every finitely generated module ({name}`FGModuleCat.isCoseparator_iff`). This
+is weaker than being a cogenerator of the category of all $`R`-modules, which embeds every module
+into a possibly infinite product of copies of itself and need not be finitely generated, while
+$`\operatorname{mod}(R)` may have no coseparator at all ($`\operatorname{mod}(\mathbb{Z})` has
+none). A finitely generated cogenerator, $`D(A)`, comes from the duality, which is why the
+cogenerator results here are stated for Artin algebras.
 
-The Artin hypothesis is needed for the indecomposable description. Over `ℤ`, the regular module is
-not a coseparator of `mod ℤ`, since every morphism `ℤ/2ℤ ⟶ ℤ` is zero
-(`FGModuleCat.not_isCoseparator_int`). Yet `mod ℤ` has no nonzero injective object, and more
-generally neither has `mod R` for a domain `R` that is not a field
-(`FGModuleCat.subsingleton_of_injective_of_not_isField`): an injective object `I` is divisible, so
-for a nonzero nonunit `p` Nakayama's lemma applied to `I = p I` gives a nonzero `r` killing `I`, and
-every element of `I` is a multiple of `r`. Over a principal ideal domain, every indecomposable
-projective object of `mod R` is isomorphic to `R`
-(`FGModuleCat.nonempty_iso_of_projective_of_indecomposable`), being free. So every indecomposable
-projective and every indecomposable injective object of `mod ℤ` is a direct summand of `ℤ`, which is
-not a generator-cogenerator.
+The Artin hypothesis is needed for the indecomposable description. Over $`\mathbb{Z}`, the regular
+module is not a coseparator of $`\operatorname{mod}(\mathbb{Z})`, since every morphism
+$`\mathbb{Z}/2\mathbb{Z} \longrightarrow \mathbb{Z}` is zero
+({forward}`FGModuleCat.not_isCoseparator_int`). Yet $`\operatorname{mod}(\mathbb{Z})` has no nonzero
+injective object, and more generally neither has $`\operatorname{mod}(R)` for a domain $`R` that is
+not a field ({name}`FGModuleCat.subsingleton_of_injective_of_not_isField`): an injective object $`I`
+is divisible, so for a nonzero nonunit $`p` Nakayama's lemma applied to $`I = p I` gives a nonzero
+$`r` killing $`I`, and every element of $`I` is a multiple of $`r`. Over a principal ideal domain,
+every indecomposable projective object of $`\operatorname{mod}(R)` is isomorphic to $`R`
+({forward}`FGModuleCat.nonempty_iso_of_projective_of_indecomposable`), being free. So every
+indecomposable projective and every indecomposable injective object of
+$`\operatorname{mod}(\mathbb{Z})` is a direct summand of $`\mathbb{Z}`, which is not a
+generator-cogenerator.
 
 ## Main results
 
-* `FGModuleCat.isSeparator_iff_forall_indecomposable`: over a left Artinian ring, `M` is a
-  separator of `mod A` exactly when every indecomposable projective is a direct summand of `M`.
-* `TauCeti.IsInjectiveEnvelope.isCoseparator_iff_additiveClosure`: `M` is a coseparator of `mod A`
-  exactly when `D A ∈ add M`.
-* `TauCeti.IsInjectiveEnvelope.isGeneratorCogenerator_iff_additiveClosure`: `M` is a
-  generator-cogenerator exactly when `A ∈ add M` and `D A ∈ add M`.
-* `FGModuleCat.exists_injective_isCoseparator`: `mod A` has an injective coseparator in any
-  universe in which `A` is small.
-* `FGModuleCat.isCoseparator_iff_forall_indecomposable`: `M` is a coseparator exactly when every
-  indecomposable injective is a direct summand of `M`.
-* `TauCeti.isGeneratorCogenerator_iff_forall_indecomposable`: `M` is a generator-cogenerator exactly
-  when every indecomposable projective and every indecomposable injective is a direct summand of
-  `M`.
-* `TauCeti.IsInjectiveEnvelope.isGeneratorCogenerator_regular_biprod_fgModuleCatMatlisDualRegular`:
-  `A ⊕ D A` is a generator-cogenerator.
-* `FGModuleCat.not_isCoseparator_int`: `ℤ` is not a coseparator of `mod ℤ`.
-* `FGModuleCat.isAdditiveGenerator_of_nontrivial`: over a division ring, every nonzero object of
-  `mod k` is an additive generator.
-* `FGModuleCat.nonempty_iso_of_projective_of_indecomposable`: over a principal ideal domain, an
-  indecomposable projective object of `mod R` is isomorphic to `R`.
+* {forward}`FGModuleCat.isSeparator_iff_forall_indecomposable`: over a left Artinian ring, $`M` is a
+  separator of $`\operatorname{mod}(A)` exactly when every indecomposable projective is a direct
+  summand of $`M`.
+* {forward}`TauCeti.IsInjectiveEnvelope.isCoseparator_iff_additiveClosure`: $`M` is a coseparator of
+  $`\operatorname{mod}(A)` exactly when $`D(A) \in \operatorname{add}(M)`.
+* {forward}`TauCeti.IsInjectiveEnvelope.isGeneratorCogenerator_iff_additiveClosure`: $`M` is a
+  generator-cogenerator exactly when $`A \in \operatorname{add}(M)` and
+  $`D(A) \in \operatorname{add}(M)`.
+* {forward}`FGModuleCat.exists_injective_isCoseparator`: $`\operatorname{mod}(A)` has an injective
+  coseparator in any universe in which $`A` is small.
+* {forward}`FGModuleCat.isCoseparator_iff_forall_indecomposable`: $`M` is a coseparator exactly when
+  every indecomposable injective is a direct summand of $`M`.
+* {forward}`TauCeti.isGeneratorCogenerator_iff_forall_indecomposable`: $`M` is a
+  generator-cogenerator exactly when every indecomposable projective and every indecomposable
+  injective is a direct summand of $`M`.
+* {forward}`TauCeti.IsInjectiveEnvelope.isGeneratorCogenerator_regular_biprod_fgModuleCatMatlisDualRegular`:
+  $`A \oplus D A` is a generator-cogenerator.
+* {forward}`FGModuleCat.not_isCoseparator_int`: $`\mathbb{Z}` is not a coseparator of
+  $`\operatorname{mod}(\mathbb{Z})`.
+* {forward}`FGModuleCat.isAdditiveGenerator_of_nontrivial`: over a division ring, every nonzero
+  object of $`\operatorname{mod}(k)` is an additive generator.
+* {forward}`FGModuleCat.nonempty_iso_of_projective_of_indecomposable`: over a principal ideal
+  domain, an indecomposable projective object of $`\operatorname{mod}(R)` is isomorphic to $`R`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Sections II.3 and VI.5.
 -/
 
@@ -112,9 +125,10 @@ universe u v w
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
-/-- **The separators of `mod A` through indecomposables**: over a left Artinian ring, `M` is a
-separator of `mod A` exactly when every indecomposable projective object is a direct summand of
-`M`. The modules may live in any universe in which `A` is small. -/
+/-- *The separators of $`\operatorname{mod}(A)` through indecomposables*: over a left Artinian ring,
+{lean}`M` is a separator of $`\operatorname{mod}(A)` exactly when every indecomposable projective
+object is a direct summand of {lean}`M`. The modules may live in any universe in which {lean}`A` is
+small. -/
 theorem _root_.FGModuleCat.isSeparator_iff_forall_indecomposable {A : Type u} [Ring A]
     [IsArtinianRing A] [Small.{w} A] (M : FGModuleCat.{w} A) :
     IsSeparator M ↔
@@ -137,10 +151,11 @@ variable {R : Type u} [CommRing R] [IsArtinianRing R] {E : Type v} [AddCommGroup
   [Small.{v} R] {f : R ⧸ Ring.jacobson R →ₗ[R] E} {A : Type v} [Ring A] [Algebra R A]
   [Module.Finite R A]
 
-/-- **The coseparators of `mod A`**: `M` is a coseparator of `mod A` exactly when `D A` lies in
-`add M`. The forward direction holds as `D A` is a finitely generated, hence Artinian, injective
-object (`CategoryTheory.IsCoseparator.additiveClosure_of_injective`), and the converse as `D A` is a
-coseparator. -/
+/-- *The coseparators of $`\operatorname{mod}(A)`*: {lean}`M` is a coseparator of
+$`\operatorname{mod}(A)` exactly when $`D(A)` lies in $`\operatorname{add}(M)`. The forward
+direction holds as $`D(A)` is a finitely generated, hence Artinian, injective object
+({name}`CategoryTheory.IsCoseparator.additiveClosure_of_injective`), and the converse as $`D(A)` is
+a coseparator. -/
 theorem IsInjectiveEnvelope.isCoseparator_iff_additiveClosure (hf : IsInjectiveEnvelope f)
     (M : FGModuleCat.{v} A) :
     IsCoseparator M ↔ additiveClosure M (hf.fgModuleCatMatlisDualRegular (A := A)) :=
@@ -148,8 +163,8 @@ theorem IsInjectiveEnvelope.isCoseparator_iff_additiveClosure (hf : IsInjectiveE
   ⟨fun hM ↦ hM.additiveClosure_of_injective _,
     hf.isCoseparator_fgModuleCatMatlisDualRegular.of_additiveClosure⟩
 
-/-- **The generator-cogenerators of `mod A`**: `M` is a generator-cogenerator exactly when the
-regular module `A` and its dual `D A` lie in `add M`. -/
+/-- *The generator-cogenerators of $`\operatorname{mod}(A)`*: {lean}`M` is a generator-cogenerator
+exactly when the regular module {lean}`A` and its dual $`D(A)` lie in $`\operatorname{add}(M)`. -/
 theorem IsInjectiveEnvelope.isGeneratorCogenerator_iff_additiveClosure
     (hf : IsInjectiveEnvelope f) (M : FGModuleCat.{v} A) :
     IsGeneratorCogenerator M ↔ additiveClosure M (FGModuleCat.of A A) ∧
@@ -157,7 +172,7 @@ theorem IsInjectiveEnvelope.isGeneratorCogenerator_iff_additiveClosure
   isGeneratorCogenerator_iff.trans <| and_congr (FGModuleCat.isSeparator_iff_additiveClosure M)
     (hf.isCoseparator_iff_additiveClosure M)
 
-/-- **`A ⊕ D A` is a generator-cogenerator** of `mod A`. -/
+/-- *$`A \oplus D A` is a generator-cogenerator* of $`\operatorname{mod}(A)`. -/
 theorem IsInjectiveEnvelope.isGeneratorCogenerator_regular_biprod_fgModuleCatMatlisDualRegular
     (hf : IsInjectiveEnvelope f) :
     IsGeneratorCogenerator (FGModuleCat.of A A ⊞ hf.fgModuleCatMatlisDualRegular (A := A)) :=
@@ -188,9 +203,10 @@ theorem _root_.FGModuleCat.exists_injective_isCoseparator (R : Type u) [CommRing
   exact ⟨(Φ.inverse.obj G).unop, inferInstanceAs (Injective (unop _)),
     (isCoseparator_unop_iff _).2 ((FGModuleCat.isSeparator_shrink Aᵐᵒᵖ).of_equivalence Φ.symm)⟩
 
-/-- **The coseparators of `mod A` through indecomposables**: over an Artin algebra, `M` is a
-coseparator of `mod A` exactly when every indecomposable injective object is a direct summand of
-`M`. The modules may live in any universe in which `A` is small. -/
+/-- *The coseparators of $`\operatorname{mod}(A)` through indecomposables*: over an Artin algebra,
+{lean}`M` is a coseparator of $`\operatorname{mod}(A)` exactly when every indecomposable injective
+object is a direct summand of {lean}`M`. The modules may live in any universe in which {lean}`A` is
+small. -/
 theorem _root_.FGModuleCat.isCoseparator_iff_forall_indecomposable (R : Type u) [CommRing R]
     [IsArtinianRing R] {A : Type v} [Ring A] [Algebra R A] [Module.Finite R A] [Small.{w} A]
     (M : FGModuleCat.{w} A) :
@@ -205,10 +221,10 @@ theorem _root_.FGModuleCat.isCoseparator_iff_forall_indecomposable (R : Type u) 
     refine hD.of_additiveClosure (additiveClosure_iff_forall_indecomposable.2 fun Y hY ⟨r⟩ ↦ ?_)
     exact h Y r.injective ((FGModuleCat.indecomposable_obj_iff Y).2 hY)
 
-/-- **Generator-cogenerators through indecomposables**: over an Artin algebra, `M` is a
-generator-cogenerator of `mod A` exactly when every indecomposable projective and every
-indecomposable injective object of `mod A` is a direct summand of `M`. The modules may live in any
-universe in which `A` is small. -/
+/-- *Generator-cogenerators through indecomposables*: over an Artin algebra, {lean}`M` is a
+generator-cogenerator of $`\operatorname{mod}(A)` exactly when every indecomposable projective and
+every indecomposable injective object of $`\operatorname{mod}(A)` is a direct summand of {lean}`M`.
+The modules may live in any universe in which {lean}`A` is small. -/
 theorem isGeneratorCogenerator_iff_forall_indecomposable (R : Type u) [CommRing R]
     [IsArtinianRing R] {A : Type v} [Ring A] [Algebra R A] [Module.Finite R A] [Small.{w} A]
     (M : FGModuleCat.{w} A) :
@@ -220,8 +236,8 @@ theorem isGeneratorCogenerator_iff_forall_indecomposable (R : Type u) [CommRing 
     (FGModuleCat.isSeparator_iff_forall_indecomposable M)
       (FGModuleCat.isCoseparator_iff_forall_indecomposable R M)
 
-/-- **Over a division ring, every nonzero object of `mod k` is an additive generator**: it is a
-generator, and every object is projective. -/
+/-- *Over a division ring, every nonzero object of $`\operatorname{mod}(k)` is an additive
+generator*: it is a generator, and every object is projective. -/
 theorem _root_.FGModuleCat.isAdditiveGenerator_of_nontrivial {k : Type u} [DivisionRing k]
     (M : FGModuleCat.{v} k) [Nontrivial M] : IsAdditiveGenerator M :=
   isAdditiveGenerator_def.2 fun X ↦
@@ -232,8 +248,8 @@ section PrincipalIdealRing
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
 
-/-- **An indecomposable projective object of `mod R` is isomorphic to `R`** when `R` is a principal
-ideal domain. -/
+/-- *An indecomposable projective object of $`\operatorname{mod}(R)` is isomorphic to {lean}`R`*
+when {lean}`R` is a principal ideal domain. -/
 theorem _root_.FGModuleCat.nonempty_iso_of_projective_of_indecomposable (P : FGModuleCat.{u} R)
     [Projective P] (hP : Indecomposable P) : Nonempty (P ≅ FGModuleCat.of R R) := by
   -- `P` is projective, hence flat and torsion-free, and therefore free; an indecomposable free
@@ -245,7 +261,7 @@ theorem _root_.FGModuleCat.nonempty_iso_of_projective_of_indecomposable (P : FGM
 
 end PrincipalIdealRing
 
-/-- **`ℤ` is not a coseparator of `mod ℤ`.** -/
+/-- *$`\mathbb{Z}` is not a coseparator of $`\operatorname{mod}(\mathbb{Z})`.* -/
 theorem _root_.FGModuleCat.not_isCoseparator_int : ¬ IsCoseparator (FGModuleCat.of ℤ ℤ) := by
   -- Every morphism `ℤ/2ℤ ⟶ ℤ` is zero, so the identity of `ℤ/2ℤ` is not detected by them.
   intro h

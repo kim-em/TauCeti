@@ -11,32 +11,34 @@ import TauCeti.Algebra.Category.FGModuleCat.Ext.FiniteLength
 import TauCeti.CategoryTheory.Exact.YonedaExt.Abelian.Basic
 import TauCeti.Algebra.Category.FGModuleCat.KrullSchmidt
 
+set_option doc.verso true
+
 /-!
 # Auslander–Reiten duality on finitely generated modules over Artin algebras
 
-For an Artin algebra `A` over a commutative Artinian ring `R`, the category of finitely generated
-left `A`-modules has Auslander–Reiten duality for its abelian exact structure. The coefficient
-module can be an injective hull of `R ⧸ J(R)`. The specialization of
-`ExactStructure.nonempty_auslanderReitenDuality` uses almost-split sequences and
-`FGModuleCat.isFiniteLength_ext1`, the Artin-algebra case of
-`FGModuleCat.isFiniteLength_ext1_of_isFiniteLength`, which follows from projective presentations
-in this category.
+For an Artin algebra $`A` over a commutative Artinian ring $`R`, the category of finitely generated
+left $`A`-modules has Auslander–Reiten duality for its abelian exact structure. The coefficient
+module can be an injective hull of $`R / J(R)`. The specialization of
+{name (full := TauCeti.ExactStructure.nonempty_auslanderReitenDuality)}`ExactStructure.nonempty_auslanderReitenDuality`
+uses almost-split sequences and {name}`FGModuleCat.isFiniteLength_ext1`, the Artin-algebra case of
+{name}`FGModuleCat.isFiniteLength_ext1_of_isFiniteLength`, which follows from projective
+presentations in this category.
 
-For a duality with injective coefficients `Q` satisfying
-`length_R Hom_R(R/𝔪, Q) = 1` for every maximal ideal `𝔪`, its translate on an indecomposable
-module agrees in the injectively stable category with the dual of the minimal
-transpose using the same `Q`. The comparison uses
-`ExactStructure.AuslanderReitenDuality.isoTranslateOfIsAlmostSplit` and
-`FGModuleCat.exists_isAlmostSplit_arTranslate` to identify both with the starting term of an
-almost-split sequence.
+For a duality with injective coefficients $`Q` satisfying
+$`\operatorname{length}_R \operatorname{Hom}_R(R/\mathfrak{m}, Q) = 1` for every maximal ideal
+$`\mathfrak{m}`, its translate on an indecomposable module agrees in the injectively stable category
+with the dual of the minimal transpose using the same $`Q`. The comparison uses
+{name (full := TauCeti.ExactStructure.AuslanderReitenDuality.isoTranslateOfIsAlmostSplit)}`ExactStructure.AuslanderReitenDuality.isoTranslateOfIsAlmostSplit`
+and {name}`FGModuleCat.exists_isAlmostSplit_arTranslate` to identify both with the starting term of
+an almost-split sequence.
 
 ## References
 
-* O. Iyama, H. Nakaoka, Y. Palu, *Auslander–Reiten theory in extriangulated categories*,
+* O. Iyama, H. Nakaoka, Y. Palu, _Auslander–Reiten theory in extriangulated categories_,
   arXiv:1805.03776v3, Theorem 3.6, over a field.
-* H. Enomoto, *Classifications of exact structures and Cohen–Macaulay-finite algebras*,
+* H. Enomoto, _Classifications of exact structures and Cohen–Macaulay-finite algebras_,
   arXiv:1705.02163v4, Theorem A.9, over a complete local Noetherian ring.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Theorem V.1.15, for the almost-split sequences.
 -/
 
@@ -54,8 +56,9 @@ variable {R : Type u} {A : Type v} [CommRing R] [IsArtinianRing R] [Ring A] [Alg
 
 variable (R) {Q : Type x} [AddCommGroup Q] [Module R Q] [Module.Injective R Q] [Small.{x} R] in
 /-- The abelian exact structure on the finitely generated left modules over an Artin algebra has
-Auslander–Reiten duality with coefficients in any injective `R`-module `Q` such that
-`Hom_R(R ⧸ 𝔪, Q)` has length one for every maximal ideal `𝔪` of `R`. -/
+Auslander–Reiten duality with coefficients in any injective {lean}`R`-module {lean}`Q` such that
+$`\operatorname{Hom}_R(R / \mathfrak{m}, Q)` has length one for every maximal ideal $`\mathfrak{m}`
+of {lean}`R`. -/
 theorem nonempty_auslanderReitenDuality [Small.{w} A]
     (hQ : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] Q) = 1) :
     letI : IsArtinianRing A := IsArtinianRing.of_finite R A
@@ -76,10 +79,10 @@ theorem nonempty_auslanderReitenDuality [Small.{w} A]
 
 variable {Q : Type u} [AddCommGroup Q] [Module R Q] [Module.Injective R Q]
 
-/-- On an indecomposable module, an Auslander–Reiten duality with injective coefficients `Q`
-satisfying `length_R Hom_R(R/𝔪, Q) = 1` for every maximal ideal `𝔪` has translate isomorphic in
-the injectively stable category to the minimal transpose dualized with the same `Q`. For a
-projective module both sides are zero objects. -/
+/-- On an indecomposable module, an Auslander–Reiten duality with injective coefficients {lean}`Q`
+satisfying $`\operatorname{length}_R \operatorname{Hom}_R(R/\mathfrak{m}, Q) = 1` for every maximal
+ideal $`\mathfrak{m}` has translate isomorphic in the injectively stable category to the minimal
+transpose dualized with the same {lean}`Q`. For a projective module both sides are zero objects. -/
 theorem nonempty_iso_quotientFunctor_obj_arTranslate_of_auslanderReitenDuality :
     letI : IsNoetherianRing A := IsNoetherianRing.of_finite R A
     ∀ (D : (ExactStructure.abelian (FGModuleCat.{max u v w} A)).AuslanderReitenDuality R Q)

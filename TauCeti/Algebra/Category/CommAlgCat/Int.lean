@@ -7,25 +7,32 @@ module
 
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.Algebra.Algebra.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutative algebras over `ULift ℤ` are commutative rings
+# Commutative algebras over {lean}`ULift ℤ` are commutative rings
 
-Every commutative ring is uniquely an algebra over `ULift.{u} ℤ`, and every ring homomorphism
-between such rings is automatically `ULift ℤ`-linear. This file packages this as an equivalence
-of categories `CommAlgCat.{u} (ULift.{u} ℤ) ≌ CommRingCat.{u}`, the commutative counterpart of
-Mathlib's `AlgCat.intEquivalence`. The universe lift of `ℤ` is what lets the base ring live in
-the same universe `u` as the test algebras.
+Every commutative ring is uniquely an algebra over {forward_lean}`ULift.{u} ℤ`, and every ring
+homomorphism between such rings is automatically {lean}`ULift ℤ`-linear. This file packages this as
+an equivalence of categories {forward_lean}`CommAlgCat.{u} (ULift.{u} ℤ) ≌ CommRingCat.{u}`, the
+commutative counterpart of Mathlib's {name}`AlgCat.intEquivalence`. The universe lift of
+$`\mathbb{Z}` is what lets the base ring live in the same universe $`u` as the test algebras.
 
 The induced equivalences of the affine sites and of their presheaf categories are Mathlib's
-`intEquivalence.op` and `intEquivalence.op.op.congrLeft`; their objects and morphisms are
-computed by the `simp` lemmas of `Equivalence.op` and `Equivalence.congrLeft` together with
-the lemmas below.
+{forward_lean (ns := TauCeti.CommAlgCat)}`intEquivalence.op` and
+{forward_lean (ns := TauCeti.CommAlgCat)}`(intEquivalence.op.op).congrLeft (E := Type)`; their
+objects and morphisms are computed by the {tactic}`simp` lemmas of
+{name (full := CategoryTheory.Equivalence.op)}`Equivalence.op` and
+{name (full := CategoryTheory.Equivalence.congrLeft)}`Equivalence.congrLeft` together with the
+lemmas below.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.intEquivalence`: the equivalence
-  `CommAlgCat.{u} (ULift.{u} ℤ) ≌ CommRingCat.{u}`, whose functor is the forgetful functor.
+* {forward}`TauCeti.CommAlgCat.intEquivalence`: the equivalence
+  {forward_lean}`CommAlgCat.{u} (ULift.{u} ℤ) ≌ CommRingCat.{u}`, whose functor is the forgetful
+  functor.
 -/
 
 public section
@@ -36,9 +43,9 @@ universe u
 
 namespace TauCeti.CommAlgCat
 
-/-- Commutative algebras over `ULift.{u} ℤ` are equivalent to commutative rings in universe `u`.
-The functor is the forgetful functor; the inverse equips a ring with its unique `ULift ℤ`-algebra
-structure `ULift.algebra'`. -/
+/-- Commutative algebras over {lean}`ULift.{u} ℤ` are equivalent to commutative rings in universe
+$`u`. The functor is the forgetful functor; the inverse equips a ring with its unique
+{lean}`ULift ℤ`-algebra structure {name}`ULift.algebra'`. -/
 @[expose, simps! functor]
 noncomputable def intEquivalence : _root_.CommAlgCat.{u} (ULift.{u} ℤ) ≌ CommRingCat.{u} where
   functor := forget₂ _ _
@@ -51,7 +58,7 @@ noncomputable def intEquivalence : _root_.CommAlgCat.{u} (ULift.{u} ℤ) ≌ Com
     @AlgEquiv.ofCommutes _ _ _ _ _ _ _ (ULift.algebra' ℤ A) (.refl A) fun r ↦ by simp
   counitIso := Iso.refl _
 
-/-- The underlying ring of `intEquivalence.inverse.obj A` is `A`. -/
+/-- The underlying ring of {lean}`intEquivalence.inverse.obj A` is {lean}`A`. -/
 @[simp]
 lemma coe_intEquivalence_inverse_obj (A : CommRingCat.{u}) :
     (intEquivalence.inverse.obj A : Type u) = A :=

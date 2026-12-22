@@ -12,32 +12,39 @@ public import Mathlib.Data.Nat.Factorial.Basic
 public import TauCeti.Algebra.BigOperators.Finset.Powerset
 public import TauCeti.Algebra.Ring.SquareZero
 import Mathlib.Algebra.Module.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of a sum of commuting square-zero elements
 
-Let `x i` be pairwise commuting elements of a semiring with `x i * x i = 0`. In the multinomial
-expansion of `(∑ i ∈ s, x i) ^ n` every monomial with a repeated factor vanishes, and each
-product of `n` distinct factors occurs `n !` times, once for each ordering. Hence
+Let $`x(i)` be pairwise commuting elements of a semiring with $`x(i) \cdot x(i) = 0`. In the
+multinomial expansion of $`\left(\sum_{i \in s} x(i)\right)^n` every monomial with a repeated factor
+vanishes, and each product of $`n` distinct factors occurs $`n!` times, once for each ordering.
+Hence
 
-  `(∑ i ∈ s, x i) ^ n = n ! • ∑_{t ⊆ s, #t = n} ∏_{i ∈ t} x i`,
+  $`\left(\sum_{i \in s} x(i)\right)^n = n! \cdot \sum_{t \subseteq s,\ \#t = n} \prod_{i \in t} x(i)`,
 
-so `(∑ i ∈ s, x i) ^ n` is `n !` times an explicit element with no denominators: the elementary
-symmetric sum is a divided power `(∑ i ∈ s, x i) ^ n / n !` over any base, including `ℤ`.
+so $`\left(\sum_{i \in s} x(i)\right)^n` is $`n!` times an explicit element with no denominators:
+the elementary symmetric sum is a divided power $`\left(\sum_{i \in s} x(i)\right)^n / n!` over any
+base, including $`\mathbb{Z}`.
 
-These elementary symmetric sums `e k = ∑_{t ⊆ s, #t = k} ∏_{i ∈ t} x i` multiply like divided
-powers, `e m * e n = (m + n).choose m • e (m + n)`, again with no division by factorials.
+These elementary symmetric sums $`e(k) = \sum_{t \subseteq s,\ \#t = k} \prod_{i \in t} x(i)`
+multiply like divided powers, $`e(m) \cdot e(n) = \binom{m + n}{m} \cdot e(m + n)`, again with no
+division by factorials.
 
 ## Main results
 
-* `Finset.sum_pow_of_commute_of_mul_self_eq_zero`: the displayed formula, with the product over
-  `t` the noncommutative product `Finset.noncommProd` of the pairwise commuting family.
-* `Finset.sum_pow_of_pairwise_commute_of_mul_self_eq_zero`: the same formula as a sum over
-  `s.powersetCard n`, for a family commuting pairwise everywhere.
-* `Finset.sum_noncommProd_powersetCard_mul_of_commute_of_mul_self_eq_zero`:
-  `e m * e n = (m + n).choose m • e (m + n)`, and
-  `Finset.sum_noncommProd_powersetCard_mul_of_pairwise_commute_of_mul_self_eq_zero`, the same
-  identity as sums over `powersetCard` for a family commuting pairwise everywhere.
+* {forward}`Finset.sum_pow_of_commute_of_mul_self_eq_zero`: the displayed formula, with the product
+  over $`t` the noncommutative product {name}`Finset.noncommProd` of the pairwise commuting family.
+* {forward}`Finset.sum_pow_of_pairwise_commute_of_mul_self_eq_zero`: the same formula as a sum over
+  {name}`Finset.powersetCard` $`n` of $`s`, for a family commuting pairwise everywhere.
+* {forward}`Finset.sum_noncommProd_powersetCard_mul_of_commute_of_mul_self_eq_zero`:
+  $`e(m) \cdot e(n) = \binom{m + n}{m} \cdot e(m + n)`, and
+  {forward}`Finset.sum_noncommProd_powersetCard_mul_of_pairwise_commute_of_mul_self_eq_zero`, the
+  same identity as sums over {forward_lean (ns := Finset)}`powersetCard` for a family commuting
+  pairwise everywhere.
 -/
 
 public section
@@ -51,8 +58,8 @@ namespace Finset
 variable {ι : Type*}
 
 /-- The multinomial theorem for square-zero elements, for a family commuting pairwise everywhere:
-`(∑ i ∈ s, x i) ^ n` is `n !` times the sum, over the `n`-element subsets `t` of `s`, of the
-products of the `x i` with `i ∈ t`. -/
+{lean}`(∑ i ∈ s, x i) ^ n` is {lean}`n !` times the sum, over the {lean}`n`-element subsets $`t` of
+{lean}`s`, of the products of the $`x(i)` with $`i \in t`. -/
 theorem sum_pow_of_pairwise_commute_of_mul_self_eq_zero (s : Finset ι) (x : ι → R)
     (hc : Pairwise (Commute on x)) (hx : ∀ i ∈ s, x i * x i = 0) (n : ℕ) :
     (∑ i ∈ s, x i) ^ n =
@@ -74,9 +81,9 @@ theorem sum_pow_of_pairwise_commute_of_mul_self_eq_zero (s : Finset ι) (x : ι 
         sum_noncommProd_powersetCard_succ_insert_of_pairwise_commute ha x hc]
       simp only [ih hxs, mul_smul_comm, smul_smul, Nat.factorial_succ, smul_add]
 
-/-- **Multinomial theorem for square-zero elements.** If the `x i` commute pairwise and square to
-zero on `s`, then `(∑ i ∈ s, x i) ^ n` is `n !` times the sum, over the `n`-element subsets `t` of
-`s`, of the products of the `x i` with `i ∈ t`. -/
+/-- *Multinomial theorem for square-zero elements.* If the $`x(i)` commute pairwise and square to
+zero on {lean}`s`, then {lean}`(∑ i ∈ s, x i) ^ n` is {lean}`n !` times the sum, over the
+{lean}`n`-element subsets $`t` of {lean}`s`, of the products of the $`x(i)` with $`i \in t`. -/
 theorem sum_pow_of_commute_of_mul_self_eq_zero (s : Finset ι) (x : ι → R)
     (hc : (s : Set ι).Pairwise (Commute on x)) (hx : ∀ i ∈ s, x i * x i = 0) (n : ℕ) :
     (∑ i ∈ s, x i) ^ n =
@@ -89,8 +96,9 @@ theorem sum_pow_of_commute_of_mul_self_eq_zero (s : Finset ι) (x : ι → R)
     (fun i hi ↦ by rw [hxs i hi, hx i hi]) n
 
 /-- Multiplication of elementary symmetric sums of square-zero elements, for a family commuting
-pairwise everywhere: if the `x i` square to zero on `s`, then the sums `e k` of the products over
-the `k`-element subsets of `s` satisfy `e m * e n = (m + n).choose m • e (m + n)`. -/
+pairwise everywhere: if the $`x(i)` square to zero on {lean}`s`, then the sums $`e(k)` of the
+products over the $`k`-element subsets of {lean}`s` satisfy
+$`e(m) \cdot e(n) = \binom{m + n}{m} \cdot e(m + n)`. -/
 theorem sum_noncommProd_powersetCard_mul_of_pairwise_commute_of_mul_self_eq_zero (s : Finset ι)
     (x : ι → R) (hc : Pairwise (Commute on x)) (hx : ∀ i ∈ s, x i * x i = 0) (m n : ℕ) :
     (∑ t ∈ s.powersetCard m, t.noncommProd x (hc.set_pairwise _)) *
@@ -139,10 +147,10 @@ theorem sum_noncommProd_powersetCard_mul_of_pairwise_commute_of_mul_self_eq_zero
         simp only [add_mul, mul_add, hsq, add_zero, ih]
         rw [add_assoc, hcross, show m + 1 + (n + 1) = m + n + 1 + 1 by omega, smul_add]
 
-/-- **Multiplication of elementary symmetric sums of square-zero elements.** If the `x i` commute
-pairwise and square to zero on `s`, then the sums `e k` of the products over the `k`-element subsets
-of `s` satisfy `e m * e n = (m + n).choose m • e (m + n)`: they are the divided powers of
-`e 1 = ∑ i ∈ s, x i`, with no division by factorials. -/
+/-- *Multiplication of elementary symmetric sums of square-zero elements.* If the $`x(i)` commute
+pairwise and square to zero on {lean}`s`, then the sums $`e(k)` of the products over the
+$`k`-element subsets of {lean}`s` satisfy $`e(m) \cdot e(n) = \binom{m + n}{m} \cdot e(m + n)`: they
+are the divided powers of $`e(1) = \sum_{i \in s} x(i)`, with no division by factorials. -/
 theorem sum_noncommProd_powersetCard_mul_of_commute_of_mul_self_eq_zero (s : Finset ι)
     (x : ι → R) (hc : (s : Set ι).Pairwise (Commute on x)) (hx : ∀ i ∈ s, x i * x i = 0)
     (m n : ℕ) :

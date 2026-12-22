@@ -8,15 +8,18 @@ module
 public import TauCeti.Algebra.Category.CommAlgCat.PolynomialResolution.Simplicial
 public import TauCeti.CategoryTheory.Monad.SimplicialResolution.Augmented
 
+set_option doc.verso true
+
 /-!
 # The augmented standard polynomial resolution
 
-The standard simplicial polynomial algebra is augmented to its original algebra
-by evaluating all layers of polynomial variables. After forgetting to sets, the
-map sending an element to its indexed variable is an extra degeneracy. Thus the
-augmentation has a section and a simplicial contraction supplied by Mathlib's
-`SimplicialObject.Augmented.ExtraDegeneracy.section_` and
-`SimplicialObject.Augmented.ExtraDegeneracy.homotopy`.
+The standard simplicial polynomial algebra is augmented to its original algebra by evaluating all
+layers of polynomial variables. After forgetting to sets, the map sending an element to its indexed
+variable is an extra degeneracy. Thus the augmentation has a section and a simplicial contraction
+supplied by Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.section_)}`SimplicialObject.Augmented.ExtraDegeneracy.section_`
+and
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopy)}`SimplicialObject.Augmented.ExtraDegeneracy.homotopy`.
 
 The extra degeneracy is a map of sets: it need not preserve addition or scalars.
 This file does not assert a contraction of the underlying module complex.

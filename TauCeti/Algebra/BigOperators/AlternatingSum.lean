@@ -15,18 +15,21 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Alternating sums
 
 This file gives a telescoping formula for alternating sums of consecutive pairs in an additive
 commutative group, the evaluation of the alternating triangular double sum
-`∑_{j = 0}^n ∑_{r ≤ j} (-1)^(j - r) = n / 2 + 1`, and the cancellation of alternating double sums
-whose terms satisfy the simplicial identity, which is the combinatorial core of `d ∘ d = 0` for
-alternating face map differentials. It also provides finite Euler sums for explicitly supported
-`ℤ`-graded families, including support independence, additivity, and translation of the grading.
-Finally, it relates the alternating sums `xₙ - xₙ₋₁ + ⋯ ± x₀`, which appear in the strong Morse
-inequalities, to the Euler sums `x₀ - x₁ + ⋯ ± xₙ` and to each other, and computes an alternating
-sum of a finitely supported sequence shifted up by `r` as `(-1)ʳ` times its alternating `finsum`.
+$`\sum_{j = 0}^n \sum_{r \le j} (-1)^{j - r} = n / 2 + 1`, and the cancellation of alternating
+double sums whose terms satisfy the simplicial identity, which is the combinatorial core of
+$`d \circ d = 0` for alternating face map differentials. It also provides finite Euler sums for
+explicitly supported $`\mathbb{Z}`-graded families, including support independence, additivity, and
+translation of the grading. Finally, it relates the alternating sums
+$`x_n - x_{n-1} + \cdots \pm x_0`, which appear in the strong Morse inequalities, to the Euler sums
+$`x_0 - x_1 + \cdots \pm x_n` and to each other, and computes an alternating sum of a finitely
+supported sequence shifted up by $`r` as $`(-1)^r` times its alternating {name}`finsum`.
 -/
 
 public section
@@ -35,9 +38,9 @@ namespace TauCeti
 
 variable {G : Type*} [AddCommGroup G]
 
-/-! ### Finite Euler sums -/
+/-! ## Finite Euler sums -/
 
-/-- The Euler sum of a `ℤ`-indexed family over an explicit finite set of degrees. -/
+/-- The Euler sum of a $`\mathbb{Z}`-indexed family over an explicit finite set of degrees. -/
 def finiteEulerSum (f : ℤ → G) (s : Finset ℤ) : G :=
   ∑ n ∈ s, (n.negOnePow : ℤ) • f n
 
@@ -81,8 +84,8 @@ theorem finiteEulerSum_eq_of_eq_zero (f : ℤ → G) {s t : Finset ℤ}
   exact Finset.sum_congr_of_eq_on_inter (fun n hn hnt ↦ by rw [ht n hn hnt, smul_zero])
     (fun n hn hns ↦ by rw [hs n hn hns, smul_zero]) fun _ _ _ ↦ rfl
 
-/-- Translating the grading by `m` multiplies its Euler sum by `(-1)ᵐ`. The set on the right is
-the corresponding translate of the finite summation range. -/
+/-- Translating the grading by {lean}`m` multiplies its Euler sum by $`(-1)^m`. The set on the right
+is the corresponding translate of the finite summation range. -/
 theorem finiteEulerSum_reindex_add (f : ℤ → G) (m : ℤ) (s : Finset ℤ) :
     finiteEulerSum (fun n ↦ f (n + m)) s =
       (m.negOnePow : ℤ) •
@@ -113,11 +116,12 @@ theorem sum_Icc_negOnePow_smul_add (f : ℤ → G) (a b : ℤ)
     simp only [Units.val_neg, neg_smul]
     abel
 
-/-- An alternating double sum `∑ i, (-1)ⁱ • ∑ j, (-1)ʲ • F i j` vanishes when its terms satisfy
-the simplicial identity `F (j + 1) i = F i j` for `i ≤ j`: the terms with `i ≤ j` cancel against
-those with `j < i`. With `F i j = φ (d_j (d_i x))` this is `d ∘ d = 0` for an alternating sum of
-faces `dᵢ`; the argument is that of Mathlib's
-`AlgebraicTopology.AlternatingFaceMapComplex.d_squared`. -/
+/-- An alternating double sum $`\sum_i (-1)^i \sum_j (-1)^j F(i, j)` vanishes when its terms satisfy
+the simplicial identity $`F(j + 1, i) = F(i, j)` for $`i \le j`: the terms with $`i \le j` cancel
+against those with $`j < i`. With $`F(i, j) = \varphi(d_j(d_i(x)))` this is $`d \circ d = 0` for an
+alternating sum of faces $`d_i`; the argument is that of Mathlib's
+{name (scope := "Mathlib.AlgebraicTopology.AlternatingFaceMapComplex")}`AlgebraicTopology.AlternatingFaceMapComplex.d_squared`.
+-/
 theorem sum_neg_one_pow_smul_sum_neg_one_pow_smul_eq_zero {G : Type*} [AddCommGroup G] {n : ℕ}
     (F : Fin (n + 2) → Fin (n + 1) → G)
     (hF : ∀ i j : Fin (n + 1), i ≤ j → F j.succ i = F i.castSucc j) :
@@ -153,8 +157,8 @@ theorem sum_neg_one_pow_smul_sum_neg_one_pow_smul_eq_zero {G : Type*} [AddCommGr
     congr 1
     ring
 
-/-- In any ring, the alternating triangular double sum `∑_{j = 0}^n ∑_{r ≤ j} (-1)^(j - r)` equals
-`n / 2 + 1`: the inner sum is `1` when `j` is even and `0` when `j` is odd. -/
+/-- In any ring, the alternating triangular double sum $`\sum_{j = 0}^n \sum_{r \le j} (-1)^{j - r}`
+equals $`n / 2 + 1`: the inner sum is $`1` when $`j` is even and $`0` when $`j` is odd. -/
 theorem sum_Iic_neg_one_pow_sub {R : Type*} [Ring R] (n : ℕ) :
     ∑ j : Fin (n + 1), ∑ r ∈ Finset.Iic j, (-1 : R) ^ ((j : ℕ) - r) = (n / 2 + 1 : ℕ) := by
   induction n with
@@ -182,9 +186,10 @@ theorem sum_Iic_neg_one_pow_sub {R : Type*} [Ring R] (n : ℕ) :
       push_cast
       abel
 
-/-! ### Alternating sums ending in degree `n` -/
+/-! ### Alternating sums ending in degree $`n` -/
 
-/-- The alternating sum `xₙ - xₙ₋₁ + ⋯ ± x₀` is `(-1)ⁿ (x₀ - x₁ + ⋯ ± xₙ)`. -/
+/-- The alternating sum $`x_n - x_{n-1} + \cdots \pm x_0` is $`(-1)^n (x_0 - x_1 + \cdots \pm x_n)`.
+-/
 theorem sum_range_neg_one_pow_sub_smul (x : ℕ → G) (n : ℕ) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - i) • x i =
       (-1 : ℤ) ^ n • ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i • x i := by
@@ -197,7 +202,8 @@ theorem sum_range_neg_one_pow_sub_smul (x : ℕ → G) (n : ℕ) :
   have hsq : ((-1 : ℤ) ^ i) ^ 2 = 1 := by rw [pow_right_comm, neg_one_sq, one_pow]
   linear_combination (-(-1 : ℤ) ^ i) * h - (-1 : ℤ) ^ (n - i) * hsq
 
-/-- The alternating sums `sₙ = xₙ - xₙ₋₁ + ⋯ ± x₀` satisfy `sₙ₊₁ = xₙ₊₁ - sₙ`. -/
+/-- The alternating sums $`s_n = x_n - x_{n-1} + \cdots \pm x_0` satisfy $`s_{n+1} = x_{n+1} - s_n`.
+-/
 theorem sum_range_succ_neg_one_pow_sub_smul (x : ℕ → G) (n : ℕ) :
     ∑ i ∈ Finset.range (n + 2), (-1 : ℤ) ^ (n + 1 - i) • x i =
       x (n + 1) - ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - i) • x i := by
@@ -207,22 +213,24 @@ theorem sum_range_succ_neg_one_pow_sub_smul (x : ℕ → G) (n : ℕ) :
   refine Finset.sum_congr rfl fun i hi ↦ ?_
   rw [Nat.sub_add_comm (Finset.mem_range_succ_iff.1 hi), pow_succ, mul_neg_one, neg_smul]
 
-/-- The alternating sum `xₙ - xₙ₋₁ + ⋯ ± x₀` in a ring is `(-1)ⁿ (x₀ - x₁ + ⋯ ± xₙ)`. -/
+/-- The alternating sum $`x_n - x_{n-1} + \cdots \pm x_0` in a ring is
+$`(-1)^n (x_0 - x_1 + \cdots \pm x_n)`. -/
 theorem sum_range_neg_one_pow_sub_mul {R : Type*} [Ring R] (x : ℕ → R) (n : ℕ) :
     ∑ i ∈ Finset.range (n + 1), (-1 : R) ^ (n - i) * x i =
       (-1 : R) ^ n * ∑ i ∈ Finset.range (n + 1), (-1 : R) ^ i * x i := by
   simpa only [zsmul_eq_mul, Int.cast_pow, Int.cast_neg, Int.cast_one] using
     sum_range_neg_one_pow_sub_smul x n
 
-/-- The alternating sums `sₙ = xₙ - xₙ₋₁ + ⋯ ± x₀` in a ring satisfy `sₙ₊₁ = xₙ₊₁ - sₙ`. -/
+/-- The alternating sums $`s_n = x_n - x_{n-1} + \cdots \pm x_0` in a ring satisfy
+$`s_{n+1} = x_{n+1} - s_n`. -/
 theorem sum_range_succ_neg_one_pow_sub_mul {R : Type*} [Ring R] (x : ℕ → R) (n : ℕ) :
     ∑ i ∈ Finset.range (n + 2), (-1 : R) ^ (n + 1 - i) * x i =
       x (n + 1) - ∑ i ∈ Finset.range (n + 1), (-1 : R) ^ (n - i) * x i := by
   simpa only [zsmul_eq_mul, Int.cast_pow, Int.cast_neg, Int.cast_one] using
     sum_range_succ_neg_one_pow_sub_smul x n
 
-/-- A shifted alternating sum: if `t` vanishes from `N` on and `r + N ≤ n + 1`, then
-`∑_{r ≤ k ≤ n} (-1)ᵏ t (k - r) = (-1)^r ∑ᶠ m, (-1)ᵐ t m`. -/
+/-- A shifted alternating sum: if {lean}`t` vanishes from {lean}`N` on and $`r + N \le n + 1`, then
+$`\sum_{r \le k \le n} (-1)^k t(k - r) = (-1)^r \sum\nolimits^{\mathrm{f}}_{m} (-1)^m t(m)`. -/
 theorem sum_range_ite_neg_one_pow_mul_eq_neg_one_pow_mul_finsum {R : Type*} [Ring R]
     {t : ℕ → R} {r N n : ℕ} (ht : ∀ m, N ≤ m → t m = 0) (hn : r + N ≤ n + 1) :
     ∑ k ∈ Finset.range (n + 1), (if r ≤ k then (-1 : R) ^ k * t (k - r) else 0) =

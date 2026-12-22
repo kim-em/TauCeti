@@ -14,36 +14,40 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bialgebra maps out of a symmetric algebra
 
-A linear map `f : M → A` into a commutative bialgebra whose values are primitive extends to the
-algebra map `SymmetricAlgebra R M → A`, and this extension is a bialgebra map, because the
-generators `ι m` of the symmetric algebra are primitive. So bialgebra maps out of
-`SymmetricAlgebra R M` correspond to linear maps from `M` to the primitive elements.
+A linear map $`f : M \to A` into a commutative bialgebra whose values are primitive extends to the
+algebra map {name}`SymmetricAlgebra` $`R` $`M` $`\to A`, and this extension is a bialgebra map,
+because the generators $`\iota m` of the symmetric algebra are primitive. So bialgebra maps out of
+{name}`SymmetricAlgebra` $`R` $`M` correspond to linear maps from $`M` to the primitive elements.
 
 Over a field of characteristic zero the extension of an injective map is injective: linearly
-independent primitive elements of a commutative bialgebra are algebraically independent. The
-proof is by induction along the degree filtration of the symmetric algebra. An element `x` of
-degree at most `d + 1` has reduced coproduct `Δ x - x ⊗ 1 - 1 ⊗ x + ε(x) (1 ⊗ 1)` of bidegree at
-most `(d, d)`. If `x` is in the kernel, the bialgebra map is injective in degree `d` by induction,
-so this reduced coproduct vanishes, `x - ε(x)` is primitive, and in characteristic zero it is
-therefore a generator `ι m`; injectivity of `f` forces it to vanish. In positive characteristic
-the statement is false: `x ^ p` is primitive in `SymmetricAlgebra k k`.
+independent primitive elements of a commutative bialgebra are algebraically independent. The proof
+is by induction along the degree filtration of the symmetric algebra. An element $`x` of degree at
+most $`d + 1` has reduced coproduct
+$`\Delta x - x \otimes 1 - 1 \otimes x + \varepsilon(x) (1 \otimes 1)` of bidegree at most
+$`(d, d)`. If $`x` is in the kernel, the bialgebra map is injective in degree $`d` by induction, so
+this reduced coproduct vanishes, $`x - \varepsilon(x)` is primitive, and in characteristic zero it
+is therefore a generator $`\iota m`; injectivity of $`f` forces it to vanish. In positive
+characteristic the statement is false: $`x^p` is primitive in {name}`SymmetricAlgebra` $`k` $`k`.
 
 ## Main declarations
 
-* `SymmetricAlgebra.liftBialgHom`: the bialgebra map extending a linear map with primitive
+* {forward}`SymmetricAlgebra.liftBialgHom`: the bialgebra map extending a linear map with primitive
   values.
-* `SymmetricAlgebra.bialgHomEquivPrimitive`: bialgebra maps `SymmetricAlgebra R M → A` are the
-  linear maps from `M` to the primitive elements of `A`.
-* `SymmetricAlgebra.liftBialgHom_injective`: over a field of characteristic zero it is injective
-  when the linear map is.
+* {forward}`SymmetricAlgebra.bialgHomEquivPrimitive`: bialgebra maps {name}`SymmetricAlgebra` $`R`
+  $`M` $`\to A` are the linear maps from $`M` to the primitive elements of $`A`.
+* {forward}`SymmetricAlgebra.liftBialgHom_injective`: over a field of characteristic zero it is
+  injective when the linear map is.
 
 ## References
 
-* J. W. Milnor and J. C. Moore, *On the structure of Hopf algebras*, Ann. of Math. 81 (1965),
+* J. W. Milnor and J. C. Moore, _On the structure of Hopf algebras_, Ann. of Math. 81 (1965),
   211–264.
 -/
 
@@ -72,13 +76,13 @@ noncomputable def liftBialgHom (f : M →ₗ[R] A) (hf : ∀ m, Bialgebra.IsPrim
     (algHom_ext <| LinearMap.ext fun m ↦ by
       simp [(hf m).comul_eq_tmul_add_tmul, add_comm])
 
-/-- As an algebra map, `liftBialgHom f hf` is the extension `lift f`. -/
+/-- As an algebra map, {lean}`liftBialgHom f hf` is the extension {lean}`lift f`. -/
 @[simp]
 theorem liftBialgHom_apply (f : M →ₗ[R] A) (hf : ∀ m, Bialgebra.IsPrimitiveElem R (f m))
     (x : SymmetricAlgebra R M) : liftBialgHom f hf x = lift f x :=
   (rfl)
 
-/-- `liftBialgHom f hf` extends `f`. -/
+/-- {lean}`liftBialgHom f hf` extends {lean}`f`. -/
 theorem liftBialgHom_ι (f : M →ₗ[R] A) (hf : ∀ m, Bialgebra.IsPrimitiveElem R (f m)) (m : M) :
     liftBialgHom f hf (ι R M m) = f m := by
   simp
@@ -93,9 +97,9 @@ theorem eq_liftBialgHom (φ : SymmetricAlgebra R M →ₐc[R] A) :
   ext m
   simp
 
-/-- **Bialgebra maps out of a symmetric algebra.** A bialgebra map `SymmetricAlgebra R M → A`
-corresponds to the linear map from `M` to the primitive elements of `A` given by its values on the
-generators `ι R M m`. -/
+/-- *Bialgebra maps out of a symmetric algebra.* A bialgebra map {lean}`SymmetricAlgebra R M → A`
+corresponds to the linear map from {lean}`M` to the primitive elements of {lean}`A` given by its
+values on the generators $`\iota R M m`. -/
 noncomputable def bialgHomEquivPrimitive :
     (SymmetricAlgebra R M →ₐc[R] A) ≃ (M →ₗ[R] Coalgebra.skewPrimitive R (1 : A) 1) where
   toFun φ := LinearMap.codRestrict _ ((φ : SymmetricAlgebra R M →ₗ[R] A) ∘ₗ ι R M) fun m ↦ by
@@ -106,13 +110,13 @@ noncomputable def bialgHomEquivPrimitive :
   right_inv f := LinearMap.ext fun m ↦ Subtype.ext <|
     liftBialgHom_ι ((Coalgebra.skewPrimitive R (1 : A) 1).subtype ∘ₗ f) (fun m ↦ (f m).property) m
 
-/-- `bialgHomEquivPrimitive φ` sends `m` to `φ (ι R M m)`. -/
+/-- {lean}`bialgHomEquivPrimitive φ` sends {lean}`m` to {lean}`φ (ι R M m)`. -/
 @[simp]
 theorem coe_bialgHomEquivPrimitive_apply (φ : SymmetricAlgebra R M →ₐc[R] A) (m : M) :
     (bialgHomEquivPrimitive φ m : A) = φ (ι R M m) :=
   (rfl)
 
-/-- The bialgebra map attached to `f` extends `f`. -/
+/-- The bialgebra map attached to {lean}`f` extends {lean}`f`. -/
 @[simp]
 theorem bialgHomEquivPrimitive_symm_apply_ι (f : M →ₗ[R] Coalgebra.skewPrimitive R (1 : A) 1)
     (m : M) : bialgHomEquivPrimitive.symm f (ι R M m) = f m :=
@@ -128,7 +132,7 @@ local notation "S" => SymmetricAlgebra k M
 local notation "F" => wordFiltration (ι k M)
 
 variable (k M) in
-/-- The span of the tensors `p ⊗ q` with `p` and `q` of degree at most `d`. -/
+/-- The span of the tensors $`p \otimes q` with $`p` and $`q` of degree at most {lean}`d`. -/
 private abbrev tensorFiltration (d : ℕ) : Submodule k (S ⊗[k] S) :=
   LinearMap.range (TensorProduct.map (F d).subtype (F d).subtype)
 
@@ -136,8 +140,8 @@ private theorem tmul_mem_tensorFiltration {d : ℕ} {p q : S} (hp : p ∈ F d) (
     p ⊗ₜ[k] q ∈ tensorFiltration k M d :=
   ⟨⟨p, hp⟩ ⊗ₜ ⟨q, hq⟩, rfl⟩
 
-/-- Multiplying by a tensor `a ⊗ b` with `a` and `b` of degree at most one raises the tensor
-filtration by one. -/
+/-- Multiplying by a tensor $`a \otimes b` with {lean}`a` and {lean}`b` of degree at most one raises
+the tensor filtration by one. -/
 private theorem mul_mem_tensorFiltration_succ {d : ℕ} {t : S ⊗[k] S}
     (ht : t ∈ tensorFiltration k M d) {a b : S} (ha : a ∈ F 1) (hb : b ∈ F 1) :
     t * (a ⊗ₜ[k] b) ∈ tensorFiltration k M (d + 1) := by
@@ -171,8 +175,8 @@ private theorem reducedComul_eq_zero_of_mem_one {x : S} (hx : x ∈ F 1) :
   obtain ⟨c, rfl⟩ := Submodule.mem_one.mp hy
   simp [(isPrimitiveElem_ι m).reducedComul_eq_zero]
 
-/-- **The reduced coproduct of an element of degree at most `d + 1` has bidegree at most
-`(d, d)`.** -/
+/-- *The reduced coproduct of an element of degree at most $`d + 1` has bidegree at most
+$`(d, d)`.* -/
 private theorem reducedComul_mem_tensorFiltration (d : ℕ) {x : S} (hx : x ∈ F (d + 1)) :
     reducedComul k S x ∈ tensorFiltration k M d := by
   induction d generalizing x with
@@ -213,8 +217,8 @@ variable {k M A : Type*} [Field k] [AddCommMonoid M] [Module k M] [CommRing A] [
 local notation "S" => SymmetricAlgebra k M
 local notation "F" => wordFiltration (ι k M)
 
-/-- If a bialgebra map out of the symmetric algebra is injective in degree at most `d`, then
-every kernel element of degree at most `d + 1` has vanishing reduced coproduct defect. -/
+/-- If a bialgebra map out of the symmetric algebra is injective in degree at most {lean}`d`, then
+every kernel element of degree at most $`d + 1` has vanishing reduced coproduct defect. -/
 private theorem reducedComul_eq_zero_of_injOn {φ : S →ₐc[k] A} {d : ℕ}
     (hd : Set.InjOn φ (F d)) {x : S} (hx : x ∈ F (d + 1)) (hφx : φ x = 0) :
     reducedComul k S x = 0 := by
@@ -230,9 +234,10 @@ private theorem reducedComul_eq_zero_of_injOn {φ : S →ₐc[k] A} {d : ℕ}
   rw [← hu, hu0, map_zero]
 
 /-- The induction step: if the extension of an injective linear map with primitive values is
-injective in degree at most `d`, it is injective in degree at most `d + 1`. A kernel element `x`
-has vanishing reduced coproduct defect, so `x - ε(x)` is primitive, hence a generator `ι m` in
-characteristic zero, and then `f m = -ε(x)` forces `m = 0` and `x = 0`. -/
+injective in degree at most {lean}`d`, it is injective in degree at most $`d + 1`. A kernel element
+$`x` has vanishing reduced coproduct defect, so $`x - \varepsilon(x)` is primitive, hence a
+generator $`\iota m` in characteristic zero, and then $`f m = -\varepsilon(x)` forces $`m = 0` and
+$`x = 0`. -/
 private theorem injOn_wordFiltration_succ [CharZero k] {f : M →ₗ[k] A}
     (hf : ∀ m, Bialgebra.IsPrimitiveElem k (f m)) (hinj : Function.Injective f) {d : ℕ}
     (hd : Set.InjOn (liftBialgHom f hf) (F d)) : Set.InjOn (liftBialgHom f hf) (F (d + 1)) := by
@@ -282,8 +287,8 @@ variable {k M A : Type*} [Field k] [AddCommMonoid M] [Module k M] [CommSemiring 
 
 local notation "F" => wordFiltration (ι k M)
 
-/-- **Over a field of characteristic zero, the bialgebra map out of a symmetric algebra
-extending an injective linear map with primitive values is injective.** Equivalently, linearly
+/-- *Over a field of characteristic zero, the bialgebra map out of a symmetric algebra
+extending an injective linear map with primitive values is injective.* Equivalently, linearly
 independent primitive elements of a commutative bialgebra are algebraically independent. -/
 theorem liftBialgHom_injective [CharZero k] {f : M →ₗ[k] A}
     (hf : ∀ m, Bialgebra.IsPrimitiveElem k (f m)) (hinj : Function.Injective f) :

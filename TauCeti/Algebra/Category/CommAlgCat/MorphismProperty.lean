@@ -10,18 +10,22 @@ public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.RingTheory.RingHom.FinitePresentation
 
 import TauCeti.Algebra.Category.CommAlgCat.ConnectedColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented morphisms of affine test objects
 
-On the opposite category `(CommAlgCat R)ᵒᵖ` of commutative `R`-algebras, the morphisms whose
-algebra map is of finite presentation form a multiplicative morphism property that is stable under
-base change: pullbacks in `(CommAlgCat R)ᵒᵖ` are pushouts of algebras, which the forgetful functor
-to commutative rings preserves.
+On the opposite category $`(\operatorname{CommAlgCat} R)^{\mathrm{op}}` of commutative
+$`R`-algebras, the morphisms whose algebra map is of finite presentation form a multiplicative
+morphism property that is stable under base change: pullbacks in
+$`(\operatorname{CommAlgCat} R)^{\mathrm{op}}` (the opposite of {name}`CommAlgCat` over $`R`) are
+pushouts of algebras, which the forgetful functor to commutative rings preserves.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.finitePresentation`: the arrows with finitely presented algebra map.
+* {forward}`TauCeti.CommAlgCat.finitePresentation`: the arrows with finitely presented algebra map.
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace TauCeti.CommAlgCat
 
 variable (R : Type u) [CommRing R]
 
-/-- The arrows of `(CommAlgCat R)ᵒᵖ` whose algebra map is of finite presentation. -/
+/-- The arrows of {lean}`(CommAlgCat R)ᵒᵖ` whose algebra map is of finite presentation. -/
 def finitePresentation : MorphismProperty (CommAlgCat.{u} R)ᵒᵖ :=
   fun _ _ f ↦ f.unop.hom.toRingHom.FinitePresentation
 

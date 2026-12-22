@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Big operators over finite sets of optional values
 
-This file splits a product or sum over `Finset (Option α)` into the terms indexed by `some`
-and the possible term indexed by `none`.
+This file splits a product or sum over {forward_lean}`Finset (Option α)` into the terms indexed by
+{name}`some` and the possible term indexed by {name}`none`.
 
 ## Main results
 
-* `Finset.prod_option`: split a product into its `some` terms and its possible `none` term.
-* `Finset.sum_option`: additive version of `Finset.prod_option`.
+* {forward}`Finset.prod_option`: split a product into its {name}`some` terms and its possible
+  {name}`none` term.
+* {forward}`Finset.sum_option`: additive version of {forward}`Finset.prod_option`.
 -/
 
 public section
@@ -25,9 +29,10 @@ namespace Finset
 
 variable {α M : Type*} [DecidableEq α] [CommMonoid M]
 
-/-- Split a product over optional values into its `some` terms and its possible `none` term. -/
-@[to_additive /-- Split a sum over optional values into its `some` terms and its possible `none`
-term. -/]
+/-- Split a product over optional values into its {name}`some` terms and its possible {name}`none`
+term. -/
+@[to_additive /-- Split a sum over optional values into its {name}`some` terms and its possible
+{name}`none` term. -/]
 theorem prod_option (s : Finset (Option α)) (f : Option α → M) :
     ∏ x ∈ s, f x = (∏ x ∈ s.eraseNone, f (some x)) * if none ∈ s then f none else 1 := by
   by_cases h : none ∈ s

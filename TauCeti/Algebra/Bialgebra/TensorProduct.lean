@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Bialgebra.TensorProduct
 public import TauCeti.Algebra.TensorProduct.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Bialgebra maps and base change for tensor products
 
@@ -21,15 +23,15 @@ For a commutative bialgebra multiplication retracts each of the two inclusions, 
 identities identify the restrictions of the product of two maps.
 
 Scalar extension also commutes with tensor products of bialgebras. The resulting bialgebra
-equivalence upgrades `TauCeti.Algebra.TensorProduct.baseChangeTensorAlgEquiv` and records its
+equivalence upgrades {name}`TauCeti.Algebra.TensorProduct.baseChangeTensorAlgEquiv` and records its
 action on pure tensors in both directions.
 
 The underlying algebra equivalence upgrades Mathlib's
-`TensorProduct.AlgebraTensorModule.distribBaseChange`. The bialgebra comparison supplies the
+{name}`TensorProduct.AlgebraTensorModule.distribBaseChange`. The bialgebra comparison supplies the
 product/base-change identification for coordinate rings of direct products of affine group schemes.
 
 The tensor-product bialgebra structure and its unit isomorphisms are from Mathlib's
-`Mathlib.RingTheory.Bialgebra.TensorProduct`.
+{module}`Mathlib.RingTheory.Bialgebra.TensorProduct`.
 -/
 
 public section
@@ -45,16 +47,16 @@ universe u v w x
 variable {R H₁ H₂ : Type*} [CommSemiring R]
 variable [Semiring H₁] [Semiring H₂] [_root_.Bialgebra R H₁] [_root_.Bialgebra R H₂]
 
-/-- The left inclusion `x ↦ x ⊗ₜ 1` of a bialgebra into a tensor product of bialgebras,
-packaged as a bialgebra morphism. It is the unit `R →ₐc[R] H₂` tensored on the right with `H₁`,
-precomposed with the right-unit isomorphism `H₁ ≃ₐc[R] H₁ ⊗[R] R`. -/
+/-- The left inclusion {lean}`fun x : H₁ ↦ x ⊗ₜ[R] (1 : H₂)` of a bialgebra into a tensor product of
+bialgebras, packaged as a bialgebra morphism. It is the unit {lean}`R →ₐc[R] H₂` tensored on the
+right with {lean}`H₁`, precomposed with the right-unit isomorphism {lean}`H₁ ≃ₐc[R] H₁ ⊗[R] R`. -/
 noncomputable def includeLeft : H₁ →ₐc[R] H₁ ⊗[R] H₂ :=
   (_root_.Bialgebra.TensorProduct.map (BialgHom.id R H₁) (_root_.Bialgebra.unitBialgHom R H₂)).comp
     (_root_.Bialgebra.TensorProduct.rid R R H₁).symm.toBialgHom
 
-/-- The right inclusion `y ↦ 1 ⊗ₜ y` of a bialgebra into a tensor product of bialgebras,
-packaged as a bialgebra morphism. It is the unit `R →ₐc[R] H₁` tensored on the left with `H₂`,
-precomposed with the left-unit isomorphism `H₂ ≃ₐc[R] R ⊗[R] H₂`. -/
+/-- The right inclusion {lean}`fun y : H₂ ↦ (1 : H₁) ⊗ₜ[R] y` of a bialgebra into a tensor product
+of bialgebras, packaged as a bialgebra morphism. It is the unit {lean}`R →ₐc[R] H₁` tensored on the
+left with {lean}`H₂`, precomposed with the left-unit isomorphism {lean}`H₂ ≃ₐc[R] R ⊗[R] H₂`. -/
 noncomputable def includeRight : H₂ →ₐc[R] H₁ ⊗[R] H₂ :=
   (_root_.Bialgebra.TensorProduct.map (_root_.Bialgebra.unitBialgHom R H₁) (BialgHom.id R H₂)).comp
     (_root_.Bialgebra.TensorProduct.lid R H₂).symm.toBialgHom
@@ -79,15 +81,15 @@ theorem includeRight_toAlgHom :
   ext y
   simp only [BialgHom.coe_toAlgHom, includeRight_apply, Algebra.TensorProduct.includeRight_apply]
 
-/-- The left projection `H₁ ⊗[R] H₂ → H₁`, given on pure tensors by
-`x ⊗ₜ y ↦ ε(y) • x`, as a bialgebra morphism. -/
+/-- The left projection $`H_1 \otimes_{R} H_2 \to H_1`, given on pure tensors by
+$`x \otimes y \mapsto \varepsilon(y) \cdot x`, as a bialgebra morphism. -/
 noncomputable def projectLeft : H₁ ⊗[R] H₂ →ₐc[R] H₁ :=
   (_root_.Bialgebra.TensorProduct.rid R R H₁).toBialgHom.comp <|
     _root_.Bialgebra.TensorProduct.map (BialgHom.id R H₁)
       (_root_.Bialgebra.counitBialgHom R H₂)
 
-/-- The right projection `H₁ ⊗[R] H₂ → H₂`, given on pure tensors by
-`x ⊗ₜ y ↦ ε(x) • y`, as a bialgebra morphism. -/
+/-- The right projection $`H_1 \otimes_{R} H_2 \to H_2`, given on pure tensors by
+$`x \otimes y \mapsto \varepsilon(x) \cdot y`, as a bialgebra morphism. -/
 noncomputable def projectRight : H₁ ⊗[R] H₂ →ₐc[R] H₂ :=
   (_root_.Bialgebra.TensorProduct.lid R H₂).toBialgHom.comp <|
     _root_.Bialgebra.TensorProduct.map (_root_.Bialgebra.counitBialgHom R H₁)
@@ -119,27 +121,31 @@ theorem projectRight_comp_includeRight :
   ext y
   simp
 
-/-- The left projection is `rid ∘ (id ⊗ ε)` as a linear map. -/
+/-- The left projection is $`\operatorname{rid} \circ (\operatorname{id} \otimes \varepsilon)` as a
+linear map. -/
 theorem projectLeft_toLinearMap :
     (projectLeft (R := R) (H₁ := H₁) (H₂ := H₂)).toLinearMap =
       (_root_.TensorProduct.rid R H₁).toLinearMap ∘ₗ
         (Coalgebra.counit (R := R) (A := H₂)).lTensor H₁ :=
   _root_.TensorProduct.ext' fun x y => by simp
 
-/-- The right projection is `lid ∘ (ε ⊗ id)` as a linear map. -/
+/-- The right projection is $`\operatorname{lid} \circ (\varepsilon \otimes \operatorname{id})` as a
+linear map. -/
 theorem projectRight_toLinearMap :
     (projectRight (R := R) (H₁ := H₁) (H₂ := H₂)).toLinearMap =
       (_root_.TensorProduct.lid R H₂).toLinearMap ∘ₗ
         (Coalgebra.counit (R := R) (A := H₁)).rTensor H₂ :=
   _root_.TensorProduct.ext' fun x y => by simp
 
-/-- The left projection is a left inverse of the comultiplication: `(id ⊗ ε) (Δ a) = a`. -/
+/-- The left projection is a left inverse of the comultiplication:
+$`(id \otimes \varepsilon) (\Delta a) = a`. -/
 @[simp]
 theorem projectLeft_comul {A : Type*} [Semiring A] [_root_.Bialgebra R A] (a : A) :
     projectLeft (R := R) (H₁ := A) (H₂ := A) (Coalgebra.comul a) = a := by
   simpa using LinearMap.congr_fun projectLeft_toLinearMap (Coalgebra.comul (R := R) a)
 
-/-- The right projection is a left inverse of the comultiplication: `(ε ⊗ id) (Δ a) = a`. -/
+/-- The right projection is a left inverse of the comultiplication:
+$`(\varepsilon \otimes id) (\Delta a) = a`. -/
 @[simp]
 theorem projectRight_comul {A : Type*} [Semiring A] [_root_.Bialgebra R A] (a : A) :
     projectRight (R := R) (H₁ := A) (H₂ := A) (Coalgebra.comul a) = a := by
@@ -249,12 +255,12 @@ private theorem baseChangeTensorAlgEquiv_map_comp_comul :
   simp [← (Coalgebra.Repr.arbitrary k h).eq, ← (Coalgebra.Repr.arbitrary k l).eq,
     TensorProduct.tmul_sum, TensorProduct.sum_tmul]
 
-/-- **Base change commutes with tensor products of bialgebras.**
+/-- *Base change commutes with tensor products of bialgebras.*
 
 The underlying algebra equivalence distributes scalar extension across a tensor product. This
 bundling records that it also preserves the counit and comultiplication. For commutative Hopf
-algebras, it is contravariantly the canonical identification `(G × H)_K ≅ G_K × H_K` of affine
-groups. -/
+algebras, it is contravariantly the canonical identification $`(G \times H)_K \cong G_K \times H_K`
+of affine groups. -/
 noncomputable def baseChangeTensorBialgEquiv :
     K ⊗[k] (H ⊗[k] L) ≃ₐc[K]
       ((K ⊗[k] H) ⊗[K] (K ⊗[k] L)) :=

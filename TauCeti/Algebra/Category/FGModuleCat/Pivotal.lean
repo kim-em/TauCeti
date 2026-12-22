@@ -9,36 +9,39 @@ public import TauCeti.Algebra.Category.FGModuleCat.Basic
 public import TauCeti.Algebra.Category.FGModuleCat.Rigid
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur.Symmetric
 public import TauCeti.LinearAlgebra.Trace.Coevaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard spherical structure on finite-dimensional vector spaces
 
-The category `FGModuleCat K` of finite-dimensional vector spaces over a field `K` is symmetric
-and rigid, so it carries the canonical spherical structure of a symmetric rigid category, whose
-pivotal isomorphisms are the Drinfeld isomorphisms. This file identifies that structure with the
-classical one:
+The category {name}`FGModuleCat` $`K` of finite-dimensional vector spaces over a field $`K` is
+symmetric and rigid, so it carries the canonical spherical structure of a symmetric rigid category,
+whose pivotal isomorphisms are the Drinfeld isomorphisms. This file identifies that structure with
+the classical one:
 
-* the pivotal isomorphism `V ≅ Vᘁᘁ` is the evaluation map `Module.Dual.eval K V` of a vector space
-  into its double dual;
-* the categorical trace of an endomorphism `f` is its linear trace `LinearMap.trace K V f`, read as
-  the scalar endomorphism of the unit object `K`;
-* consequently the quantum dimension of `V` is its dimension `finrank K V`, and every
-  Frobenius–Schur indicator `ν_n(V)` equals `finrank K V`.
+* the pivotal isomorphism $`V \cong V^{ᘁᘁ}` is the evaluation map {name}`Module.Dual.eval` applied
+  to $`K` and $`V` of a vector space into its double dual;
+* the categorical trace of an endomorphism $`f` is its linear trace {name}`LinearMap.trace` applied
+  to $`K`, $`V` and $`f`, read as the scalar endomorphism of the unit object $`K`;
+* consequently the quantum dimension of $`V` is its dimension $`\operatorname{finrank}(K, V)`, and
+  every Frobenius–Schur indicator $`\nu_n(V)` equals $`\operatorname{finrank}(K, V)`.
 
 ## Main results
 
-* `FGModuleCat.drinfeldIso_hom_hom_hom`: the pivotal isomorphism, which is the Drinfeld isomorphism,
-  is the double-dual evaluation map;
-* `FGModuleCat.trace_eq_smul` and `FGModuleCat.trace_hom_hom_one`: the categorical trace is the
-  linear trace;
-* `FGModuleCat.quantumDim_eq_smul` and `FGModuleCat.quantumDim_hom_hom_one`: the quantum dimension
-  is the dimension;
-* `FGModuleCat.frobeniusSchurIndicator_eq_finrank`: every Frobenius–Schur indicator `ν_n(V)` of a
-  finite-dimensional vector space is `(finrank K V : K)`.
+* {forward}`FGModuleCat.drinfeldIso_hom_hom_hom`: the pivotal isomorphism, which is the Drinfeld
+  isomorphism, is the double-dual evaluation map;
+* {forward}`FGModuleCat.trace_eq_smul` and {forward}`FGModuleCat.trace_hom_hom_one`: the categorical
+  trace is the linear trace;
+* {forward}`FGModuleCat.quantumDim_eq_smul` and {forward}`FGModuleCat.quantumDim_hom_hom_one`: the
+  quantum dimension is the dimension;
+* {forward}`FGModuleCat.frobeniusSchurIndicator_eq_finrank`: every Frobenius–Schur indicator
+  $`\nu_n(V)` of a finite-dimensional vector space is $`(\operatorname{finrank}(K, V) : K)`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.7
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7
 -/
 
 public section
@@ -51,9 +54,10 @@ universe u
 
 variable {K : Type u} [Field K]
 
-/-- The Drinfeld isomorphism `V ≅ Vᘁᘁ` of a finite-dimensional vector space, which is the
-canonical pivotal isomorphism `pivotalIsoApp V` by `TauCeti.pivotalIsoApp_eq_drinfeldIso`, is the
-evaluation map of `V` into its double dual. -/
+/-- The Drinfeld isomorphism $`V \cong V^{ᘁᘁ}` of a finite-dimensional vector space, which is the
+canonical pivotal isomorphism {lean}`pivotalIsoApp V` by
+{name}`TauCeti.pivotalIsoApp_eq_drinfeldIso`, is the evaluation map of {lean}`V` into its double
+dual. -/
 @[simp]
 theorem drinfeldIso_hom_hom_hom (V : FGModuleCat.{u} K) :
     (drinfeldIso V).hom.hom.hom = Dual.eval K V := by
@@ -90,7 +94,8 @@ theorem trace_eq_smul {V : FGModuleCat.{u} K} (f : V ⟶ V) :
   -- definition, since Mathlib's `Vᘁ` is `FGModuleCat.FGModuleCatDual K V`, built on `Dual K V`.
   rfl
 
-/-- Evaluating the categorical trace of `f : V ⟶ V` at `1 : K` recovers its linear trace. -/
+/-- Evaluating the categorical trace of $`f : V \longrightarrow V` at $`1 : K` recovers its linear
+trace. -/
 theorem trace_hom_hom_one {V : FGModuleCat.{u} K} (f : V ⟶ V) :
     (trace f).hom.hom 1 = LinearMap.trace K V f.hom.hom := by
   rw [trace_eq_smul]
@@ -103,13 +108,13 @@ theorem quantumDim_eq_smul (V : FGModuleCat.{u} K) :
     quantumDim V = (finrank K V : K) • 𝟙 (𝟙_ (FGModuleCat K)) := by
   rw [← trace_id, trace_eq_smul, hom_hom_id, LinearMap.trace_id]
 
-/-- Evaluating the quantum dimension of `V` at `1 : K` recovers `finrank K V`. -/
+/-- Evaluating the quantum dimension of {lean}`V` at $`1 : K` recovers {lean}`finrank K V`. -/
 theorem quantumDim_hom_hom_one (V : FGModuleCat.{u} K) :
     (quantumDim V).hom.hom 1 = (finrank K V : K) := by
   rw [← trace_id, trace_hom_hom_one, hom_hom_id, LinearMap.trace_id]
 
-/-- Every Frobenius–Schur indicator `ν_n(V)` of a finite-dimensional vector space in `FGModuleCat K`
-equals `(finrank K V : K)`. -/
+/-- Every Frobenius–Schur indicator $`\nu_n(V)` of a finite-dimensional vector space in
+{lean}`FGModuleCat K` equals {lean}`(finrank K V : K)`. -/
 @[simp]
 theorem frobeniusSchurIndicator_eq_finrank (V : FGModuleCat.{u} K) (n : ℕ+) :
     frobeniusSchurIndicator K V n = (finrank K V : K) := by

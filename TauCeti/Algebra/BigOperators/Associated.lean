@@ -8,41 +8,46 @@ module
 public import Mathlib.Algebra.BigOperators.Associated
 import TauCeti.Algebra.Prime.Basic
 import TauCeti.Algebra.Regular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of primes and divisors of prime powers
 
 In a commutative monoid with zero:
-1. If each member of a finite family of primes divides `n`, and no member of the family divides
-   another, then the product of the family divides `n`. Mathlib's `Finset.prod_primes_dvd` states
-   this for a finset of primes in a cancellative monoid with trivial units, and
-   `Multiset.prod_primes_dvd` for a multiset counted up to association; this is the form for an
-   indexed family. For instance, in a polynomial ring over a domain the differences `X j - X i`
-   of pairs of variables with `i < j` are such a family, and their product is the Vandermonde
-   product. For left-regular primes the same holds for powers `f i ^ e i`.
-2. For a left-regular prime `p`, the divisors of a prime power `p ^ n` are associated to `p ^ i`
-   for `i ≤ n`. This file extends that characterization first to multiples `p ^ n * a` and then,
-   by induction on a finite index set, to finite products `∏ i ∈ s, p i ^ m i` of powers of
-   left-regular primes. No unique factorization hypothesis or global cancellation is required, and
-   the prime factors `p i` need not be distinct.
+1. If each member of a finite family of primes divides $`n`, and no member of the family divides
+   another, then the product of the family divides $`n`. Mathlib's {name}`Finset.prod_primes_dvd`
+   states this for a finset of primes in a cancellative monoid with trivial units, and
+   {name}`Multiset.prod_primes_dvd` for a multiset counted up to association; this is the form for
+   an indexed family. For instance, in a polynomial ring over a domain the differences
+   $`X(j) - X(i)` of pairs of variables with $`i < j` are such a family, and their product is the
+   Vandermonde product. For left-regular primes the same holds for powers $`f i^e i`.
+2. For a left-regular prime $`p`, the divisors of a prime power $`p^n` are associated to $`p^i` for
+   $`i \le n`. This file extends that characterization first to multiples $`p^n \cdot a` and then,
+   by induction on a finite index set, to finite products $`\prod_{i \in s} p(i)^{m(i)}` of powers
+   of left-regular primes. No unique factorization hypothesis or global cancellation is required,
+   and the prime factors $`p(i)` need not be distinct.
 
 ## Main results
 
-* `Finset.prod_primes_dvd_of_pairwise_not_dvd`: the product of a finite family of primes, each
-  dividing `n` and none dividing another, divides `n`.
-* `Finset.prod_dvd_of_dvd_cancel_of_forall_dvd`: the product of a finite family whose
+* {forward}`Finset.prod_primes_dvd_of_pairwise_not_dvd`: the product of a finite family of primes,
+  each dividing $`n` and none dividing another, divides $`n`.
+* {forward}`Finset.prod_dvd_of_dvd_cancel_of_forall_dvd`: the product of a finite family whose
   members each cancel the product of the others divides any element divisible by each member.
-* `Prime.dvd_of_dvd_finsetProd_mul`: a prime `p` cancels a finite product from
-  `p ∣ (∏ j ∈ s, f j) * y` if it divides none of the factors `f j`.
-* `Finset.prod_pow_dvd_of_pairwise_not_dvd`: for left-regular primes, none dividing another, the
-  product of powers `∏ i ∈ s, f i ^ e i` divides `n` once each `f i ^ e i` does.
-* `TauCeti.dvd_prime_pow_mul_iff`: `q ∣ p ^ n * a` if and only if `q` is associated to `p ^ i * b`
-  for some `i ≤ n` and `b ∣ a`.
-* `TauCeti.dvd_finsetProd_pow_iff_of_prime`: `q ∣ ∏ i ∈ s, p i ^ m i` for left-regular primes
-  `p i` if and only if `q` is associated to `∏ i ∈ s, p i ^ k i` for some `k` with `k i ≤ m i` on
-  `s`.
-* `TauCeti.exists_associated_finsetProd_pow_of_dvd_pow`: if `f` is left-regular and associated to
-  `∏ i ∈ s, p i`, any divisor `a` of `f ^ n` is associated to `∏ i ∈ s, p i ^ k i` with `k i ≤ n`.
+* {forward}`Prime.dvd_of_dvd_finsetProd_mul`: a prime $`p` cancels a finite product from
+  $`p \mid \left(\prod_{j \in s} f(j)\right) \cdot y` if it divides none of the factors $`f(j)`.
+* {forward}`Finset.prod_pow_dvd_of_pairwise_not_dvd`: for left-regular primes, none dividing
+  another, the product of powers $`\prod_{i \in s} f(i)^{e(i)}` divides $`n` once each $`f i^e i`
+  does.
+* {forward}`TauCeti.dvd_prime_pow_mul_iff`: $`q \mid p^n \cdot a` if and only if $`q` is associated
+  to $`p^i \cdot b` for some $`i \le n` and $`b \mid a`.
+* {forward}`TauCeti.dvd_finsetProd_pow_iff_of_prime`: $`q \mid \prod_{i \in s} p(i)^{m(i)}` for
+  left-regular primes $`p(i)` if and only if $`q` is associated to $`\prod_{i \in s} p(i)^{k(i)}`
+  for some $`k` with $`k i \le m i` on $`s`.
+* {forward}`TauCeti.exists_associated_finsetProd_pow_of_dvd_pow`: if $`f` is left-regular and
+  associated to $`\prod_{i \in s} p(i)`, any divisor $`a` of $`f^n` is associated to
+  $`\prod_{i \in s} p(i)^{k(i)}` with $`k i \le n`.
 -/
 
 public section
@@ -51,8 +56,9 @@ namespace Finset
 
 variable {ι M : Type*} [CommMonoid M]
 
-/-- If each member `f i` for `i ∈ s` cancels the product of the other factors `∏ j ∈ s.erase i, f j`
-in divisibility, then `∏ i ∈ s, f i` divides any `n` divisible by every `f i` for `i ∈ s`. -/
+/-- If each member $`f(i)` for $`i \in s` cancels the product of the other factors
+$`\prod_{j \in s \setminus \{i\}} f(j)` in divisibility, then {lean}`∏ i ∈ s, f i` divides any
+{lean}`n` divisible by every $`f(i)` for $`i \in s`. -/
 theorem prod_dvd_of_dvd_cancel_of_forall_dvd [DecidableEq ι] {s : Finset ι} {f : ι → M} {n : M}
     (hcancel : ∀ i ∈ s, ∀ y, f i ∣ (∏ j ∈ s.erase i, f j) * y → f i ∣ y)
     (hdvd : ∀ i ∈ s, f i ∣ n) : ∏ i ∈ s, f i ∣ n := by
@@ -75,8 +81,8 @@ theorem prod_dvd_of_dvd_cancel_of_forall_dvd [DecidableEq ι] {s : Finset ι} {f
 
 end Finset
 
-/-- If a prime `p` divides none of the factors indexed by `s`, then
-`p ∣ (∏ j ∈ s, f j) * y` implies `p ∣ y`. -/
+/-- If a prime {lean}`p` divides none of the factors indexed by {lean}`s`, then
+{lean}`p ∣ (∏ j ∈ s, f j) * y` implies $`p \mid y`. -/
 theorem Prime.dvd_of_dvd_finsetProd_mul {ι M : Type*} [CommMonoidWithZero M]
     {p : M} (hp : Prime p) {s : Finset ι} {f : ι → M} (hndvd : ∀ j ∈ s, ¬ p ∣ f j)
     {y : M} (h : p ∣ (∏ j ∈ s, f j) * y) : p ∣ y :=
@@ -84,8 +90,8 @@ theorem Prime.dvd_of_dvd_finsetProd_mul {ι M : Type*} [CommMonoidWithZero M]
 
 namespace Finset
 
-/-- The product of a finite family of primes, each of which divides `n` and none of which divides
-another, divides `n`. -/
+/-- The product of a finite family of primes, each of which divides {lean}`n` and none of which
+divides another, divides {lean}`n`. -/
 theorem prod_primes_dvd_of_pairwise_not_dvd {ι M : Type*} [CommMonoidWithZero M]
     {s : Finset ι} {f : ι → M} {n : M}
     (hprime : ∀ i ∈ s, Prime (f i)) (hndvd : (s : Set ι).Pairwise fun i j ↦ ¬ f i ∣ f j)
@@ -98,7 +104,7 @@ theorem prod_primes_dvd_of_pairwise_not_dvd {ι M : Type*} [CommMonoidWithZero M
 variable {ι M : Type*} [CommMonoidWithZero M]
 
 /-- For a finite family of left-regular primes, none of which divides another, if each power
-`f i ^ e i` divides `n`, then so does their product. -/
+$`f i^e i` divides {lean}`n`, then so does their product. -/
 theorem prod_pow_dvd_of_pairwise_not_dvd {s : Finset ι} {f : ι → M} {e : ι → ℕ} {n : M}
     (hprime : ∀ i ∈ s, Prime (f i)) (hreg : ∀ i ∈ s, IsLeftRegular (f i))
     (hndvd : (s : Set ι).Pairwise fun i j ↦ ¬ f i ∣ f j)
@@ -126,8 +132,9 @@ namespace TauCeti
 
 variable {M : Type*} [CommMonoidWithZero M]
 
-/-- For a left-regular prime `p` in a commutative monoid with zero, an element divides `p ^ n * a`
-if and only if it is associated to `p ^ i * b` for some `i ≤ n` and `b ∣ a`. -/
+/-- For a left-regular prime {lean}`p` in a commutative monoid with zero, an element divides
+$`p^n \cdot a` if and only if it is associated to $`p^i \cdot b` for some $`i \le n` and
+$`b \mid a`. -/
 theorem dvd_prime_pow_mul_iff {p a q : M} (hp : Prime p) (hreg : IsLeftRegular p) (n : ℕ) :
     q ∣ p ^ n * a ↔ ∃ i ≤ n, ∃ b, b ∣ a ∧ Associated q (p ^ i * b) := by
   refine ⟨fun h ↦ ?_,
@@ -148,9 +155,9 @@ theorem dvd_prime_pow_mul_iff {p a q : M} (hp : Prime p) (hreg : IsLeftRegular p
       obtain ⟨i, hi, b, hb, hq⟩ := ih hq'
       exact ⟨i, hi.trans (Nat.le_succ n), b, hb, hq⟩
 
-/-- In a commutative monoid with zero, an element divides a finite product of powers of
-left-regular primes `∏ i ∈ s, p i ^ m i` if and only if it is associated to `∏ i ∈ s, p i ^ k i`
-for some exponents `k i ≤ m i`. The primes `p i` need not be distinct. -/
+/-- In a commutative monoid with zero, an element divides a finite product of powers of left-regular
+primes {lean}`∏ i ∈ s, p i ^ m i` if and only if it is associated to $`\prod_{i \in s} p(i)^{k(i)}`
+for some exponents $`k i \le m i`. The primes $`p(i)` need not be distinct. -/
 theorem dvd_finsetProd_pow_iff_of_prime {ι : Type*} {s : Finset ι} {p : ι → M}
     (hp : ∀ i ∈ s, Prime (p i)) (hreg : ∀ i ∈ s, IsLeftRegular (p i)) (m : ι → ℕ) {q : M} :
     q ∣ ∏ i ∈ s, p i ^ m i ↔
@@ -181,9 +188,9 @@ theorem dvd_finsetProd_pow_iff_of_prime {ι : Type*} {s : Finset ι} {p : ι →
       rw [hprod]
       exact hqb.trans (hbk.mul_left _)
 
-/-- In a commutative monoid with zero, if `f` is left-regular and associated to a finite product
-`∏ i ∈ s, p i` of primes, then any divisor `a` of `f ^ n` is associated to `∏ i ∈ s, p i ^ k i`
-for some exponents `k i ≤ n`. -/
+/-- In a commutative monoid with zero, if {lean}`f` is left-regular and associated to a finite
+product {lean}`∏ i ∈ s, p i` of primes, then any divisor {lean}`a` of $`f^n` is associated to
+$`\prod_{i \in s} p(i)^{k(i)}` for some exponents $`k i \le n`. -/
 theorem exists_associated_finsetProd_pow_of_dvd_pow {ι : Type*} {s : Finset ι} {p : ι → M}
     {f a : M} {n : ℕ} (hp : ∀ i ∈ s, Prime (p i)) (hf : Associated f (∏ i ∈ s, p i))
     (hreg : IsLeftRegular f) (h : a ∣ f ^ n) :

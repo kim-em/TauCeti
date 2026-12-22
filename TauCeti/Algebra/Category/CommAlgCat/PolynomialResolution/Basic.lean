@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Algebra.Category.CommAlgCat.PolynomialPresentation
 
+set_option doc.verso true
+
 /-!
 # Stages and operators of the polynomial resolution
 
-The augmented polynomial stages are `B`, `R[B]`, `R[R[B]]`, and so on. Their faces
+The augmented polynomial stages are $`B`, $`R[B]`, $`R[R[B]]`, and so on. Their faces
 and degeneracies are iterates of the counit and comultiplication of
-`CommAlgCat.polynomialComonad`, not a separate choice of polynomial presentations.
-Stage zero is the original algebra, so the first face is the augmentation `R[B] → B`.
+{name}`CommAlgCat.polynomialComonad`, not a separate choice of polynomial presentations.
+Stage zero is the original algebra, so the first face is the augmentation $`R[B] \to B`.
 
 These are the basic operators for assembling an augmented simplicial algebra;
 no simplicial identities, resolution or acyclicity assertion is made here.
@@ -45,7 +47,7 @@ theorem stage_succ (B : CommAlgCat.{u} R) (n : ℕ) :
     stage R B (n + 1) = CommAlgCat.of R (MvPolynomial (stage R B n) R) := rfl
 
 /-- Counit faces, indexed from the outermost polynomial algebra.
-For `n = 0` this is the augmentation `R[B] → B`. -/
+For $`n = 0` this is the augmentation $`R[B] \to B`. -/
 def face (B : CommAlgCat.{u} R) :
     (n : ℕ) → Fin (n + 1) → (stage R B (n + 1) ⟶ stage R B n)
   | 0, _ => (CommAlgCat.polynomialComonad R).ε.app B

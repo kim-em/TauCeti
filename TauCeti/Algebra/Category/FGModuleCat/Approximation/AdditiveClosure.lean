@@ -10,20 +10,23 @@ public import TauCeti.Algebra.Category.ModuleCat.Algebra
 public import TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Approximation
 import TauCeti.RingTheory.Artinian.FiniteLength
 
+set_option doc.verso true
+
 /-!
 # Functorial finiteness of additive closures of finite modules
 
-For a finite algebra over a commutative Noetherian ring, `add M` is functorially finite in
-the category of finitely generated modules. Finite generators of the Hom modules supply the
-approximations, so the coefficient ring need not be a field and the Hom modules need not be free.
+For a finite algebra over a commutative Noetherian ring, $`\operatorname{add}(M)` is functorially
+finite in the category of finitely generated modules. Finite generators of the Hom modules supply
+the approximations, so the coefficient ring need not be a field and the Hom modules need not be
+free.
 
 If the algebra is left Artinian, in particular for an Artin algebra, these approximations admit
 minimal reductions on direct summands. Thus every finitely generated module has minimal right
-and left `add M`-approximations.
+and left $`\operatorname{add}(M)`-approximations.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Section 1.
 -/
 
@@ -51,7 +54,7 @@ theorem isFunctoriallyFinite_additiveClosure (M : FGModuleCat.{w} A) :
 variable [IsArtinianRing A]
 
 /-- Over a left Artinian finite algebra, every finite module has a minimal right
-approximation by `add M`. -/
+approximation by $`\operatorname{add}(M)`. -/
 theorem exists_isRightApproximation_isRightMinimal_additiveClosure (M N : FGModuleCat.{w} A) :
     ∃ (X : FGModuleCat.{w} A) (f : X ⟶ N),
       (additiveClosure M).IsRightApproximation f ∧ IsRightMinimal f := by
@@ -62,7 +65,7 @@ theorem exists_isRightApproximation_isRightMinimal_additiveClosure (M N : FGModu
   exact ⟨Y, r.i ≫ f, ha, hm⟩
 
 /-- Over a left Artinian finite algebra, every finite module has a minimal left
-approximation by `add M`. -/
+approximation by $`\operatorname{add}(M)`. -/
 theorem exists_isLeftApproximation_isLeftMinimal_additiveClosure (M N : FGModuleCat.{w} A) :
     ∃ (X : FGModuleCat.{w} A) (f : N ⟶ X),
       (additiveClosure M).IsLeftApproximation f ∧ IsLeftMinimal f := by

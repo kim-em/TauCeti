@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.AlgCat.Limits
 import TauCeti.Algebra.Category.AlgCat.Basic
 public import TauCeti.Algebra.Category.SemimoduleCat.Sections
 
+set_option doc.verso true
+
 /-!
 # Algebra sections and their underlying linear sections
 

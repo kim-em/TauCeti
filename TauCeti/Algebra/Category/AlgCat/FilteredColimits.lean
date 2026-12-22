@@ -9,18 +9,22 @@ public import Mathlib.Algebra.Category.AlgCat.FilteredColimits
 public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered colimits of algebras: modules and tensor products
 
-The forgetful functor from algebras over a commutative ring `R` to `R`-modules preserves small
+The forgetful functor from algebras over a commutative ring $`R` to $`R`-modules preserves small
 filtered colimits. Both categories compute such colimits on underlying types, and the forgetful
-functor from `R`-modules to types reflects them, so this follows from the corresponding fact for
+functor from $`R`-modules to types reflects them, so this follows from the corresponding fact for
 the forgetful functor from algebras to types. It lets module-theoretic properties of a filtered
 colimit of algebras, such as flatness, be read off from the colimit of the underlying modules.
 
 Every element of the tensor product of two filtered colimits of algebras comes from the tensor
-product of two stages at a common index (`isColimit_exists_tensor_rep`).
+product of two stages at a common index
+({forward (full := AlgCat.isColimit_exists_tensor_rep)}`isColimit_exists_tensor_rep`).
 -/
 
 public section

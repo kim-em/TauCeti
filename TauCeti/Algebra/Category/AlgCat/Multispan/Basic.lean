@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import Mathlib.Algebra.Algebra.Prod
 public import TauCeti.Algebra.Category.SemimoduleCat.Multispan.Basic
 
+set_option doc.verso true
+
 /-!
 # Algebra-valued matching families
 
@@ -19,8 +21,8 @@ Restriction from sections is an algebra homomorphism. Joint injectivity of each
 span gives an algebra equivalence, so reconstruction preserves multiplication
 as well as the underlying linear operations.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`bf3986029ff4d3eb4025d4067489511b0724374e`, under the Apache 2.0 license.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[bf3986029ff4d3eb4025d4067489511b0724374e](https://github.com/yuma-mizuno-lean/Mei/commit/bf3986029ff4d3eb4025d4067489511b0724374e), under the Apache 2.0 license.
 -/
 
 public section

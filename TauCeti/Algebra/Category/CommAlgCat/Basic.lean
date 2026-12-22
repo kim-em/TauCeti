@@ -7,27 +7,35 @@ module
 
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about commutative algebras
 
-A morphism `f : R ⟶ S` of commutative `k`-algebras makes `S` an `R`-algebra through
-`f.hom.toRingHom.toAlgebra`. This file records the scalar tower `R → S → T` carried by these
-algebra structures for morphisms `f : R ⟶ S`, `g : S ⟶ T` and `fg : R ⟶ T` with `f ≫ g = fg`.
-The scalar tower `k → R → S` of a single morphism is Mathlib's `IsScalarTower.of_algHom f.hom`.
+A morphism $`f : R \longrightarrow S` of commutative $`k`-algebras makes $`S` an $`R`-algebra
+through
+{lean}`fun (k : Type) [CommRing k] (R S : CommAlgCat k) (f : R ⟶ S) => f.hom.toRingHom.toAlgebra`.
+This file records the scalar tower $`R \to S \to T` carried by these algebra structures for
+morphisms $`f : R \longrightarrow S`, $`g : S \longrightarrow T` and $`fg : R \longrightarrow T`
+with $`f \gg g = fg`. The scalar tower $`k \to R \to S` of a single morphism is Mathlib's
+{lean}`fun (k : Type) [CommRing k] (R S : CommAlgCat k) (f : R ⟶ S) => IsScalarTower.of_algHom f.hom`.
 
-It also records that the forgetful functor from commutative `k`-algebras in any universe to
-commutative rings reflects isomorphisms. Mathlib's `CommAlgCat.reflectsIsomorphisms_forget` covers
-only algebras in the universe of `k`.
+It also records that the forgetful functor from commutative $`k`-algebras in any universe to
+commutative rings reflects isomorphisms. Mathlib's {name}`CommAlgCat.reflectsIsomorphisms_forget`
+covers only algebras in the universe of $`k`.
 
 ## Main statements
 
-* `CommAlgCat.isScalarTower_toAlgebra_of_comp`: the scalar tower `R → S → T`.
-* `CommAlgCat.reflectsIsomorphisms_forget₂CommRingCat`: the forgetful functor to commutative rings
-  reflects isomorphisms.
-* `CommAlgCat.ofHom_isoEquivAlgEquiv` recovers the morphism of an isomorphism of algebras.
-* `CommAlgCat.Hom.toRingHom_comp`: the ring map of a composite is the composite of the ring maps.
-* `CommAlgCat.forgetSMul`: scaling by `l ∈ k`, a natural endomorphism of `forget (CommAlgCat k)`.
+* {forward}`CommAlgCat.isScalarTower_toAlgebra_of_comp`: the scalar tower $`R \to S \to T`.
+* {forward}`CommAlgCat.reflectsIsomorphisms_forget₂CommRingCat`: the forgetful functor to
+  commutative rings reflects isomorphisms.
+* {forward}`CommAlgCat.ofHom_isoEquivAlgEquiv` recovers the morphism of an isomorphism of algebras.
+* {forward}`CommAlgCat.Hom.toRingHom_comp`: the ring map of a composite is the composite of the ring
+  maps.
+* {forward}`CommAlgCat.forgetSMul`: scaling by $`l \in k`, a natural endomorphism of
+  {lean}`fun (k : Type) [CommRing k] => CategoryTheory.forget (CommAlgCat k)`.
 -/
 
 public section
@@ -40,8 +48,9 @@ namespace CommAlgCat
 
 variable {k : Type u} [CommRing k] {R S T : CommAlgCat.{v} k}
 
-/-- The scalar tower `R → S → T` of the algebra structures given by morphisms `f : R ⟶ S`,
-`g : S ⟶ T` and `fg : R ⟶ T` with `f ≫ g = fg`. -/
+/-- The scalar tower $`R \to S \to T` of the algebra structures given by morphisms
+$`f : R \longrightarrow S`, $`g : S \longrightarrow T` and $`fg : R \longrightarrow T` with
+$`f \gg g = fg`. -/
 lemma isScalarTower_toAlgebra_of_comp (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T) (h : f ≫ g = fg) :
     letI := f.hom.toRingHom.toAlgebra
     letI := g.hom.toRingHom.toAlgebra
@@ -79,12 +88,13 @@ lemma Hom.toRingHom_comp (f : R ⟶ S) (g : S ⟶ T) :
     (f ≫ g).hom.toRingHom = g.hom.toRingHom.comp f.hom.toRingHom := by
   simp only [hom_comp, AlgHom.toRingHom_eq_coe, AlgHom.comp_toRingHom]
 
-/-- Scaling by `l`, a natural endomorphism of the forgetful functor `forget (CommAlgCat k)`. -/
+/-- Scaling by {lean}`l`, a natural endomorphism of the forgetful functor
+{lean}`forget (CommAlgCat k)`. -/
 noncomputable def forgetSMul (l : k) : forget (CommAlgCat.{v} k) ⟶ forget (CommAlgCat.{v} k) :=
   Functor.whiskerRight (l • 𝟙 (forget₂ (CommAlgCat.{v} k) (AlgCat.{v} k) ⋙
     forget₂ (AlgCat.{v} k) (ModuleCat.{v} k))) (forget (ModuleCat.{v} k))
 
-/-- The component of `forgetSMul l` at `A` multiplies by `l`. -/
+/-- The component of {lean}`forgetSMul l` at {lean}`A` multiplies by {lean}`l`. -/
 @[simp]
 theorem forgetSMul_app (l : k) (A : CommAlgCat.{v} k) :
     (forgetSMul l).app A = TypeCat.ofHom (fun a : A ↦ l • a) := by

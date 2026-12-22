@@ -10,36 +10,43 @@ public import TauCeti.Algebra.Category.FGModuleCat.AlmostSplit.Sequence
 public import TauCeti.CategoryTheory.AlmostSplit.Irreducible.Criterion
 import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.Algebra.Category.FGModuleCat.KrullSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Source and sink maps over an Artin algebra
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`. Every finitely generated
-indecomposable `A`-module `M` has a **sink map**, a right minimal right almost split morphism
-`Y ⟶ M` in `mod A`, and a **source map**, a left minimal left almost split morphism `M ⟶ Y'`. At a
-projective `M` the sink map is the inclusion of the radical, and otherwise it is the final map of
-the almost-split sequence ending at `M` (`FGModuleCat.exists_isAlmostSplit`); dually for source
-maps. This discharges the existence hypotheses of `FGModuleCat.exists_isRightAlmostSplit_biproduct`
-and `FGModuleCat.exists_isLeftAlmostSplit_biproduct`.
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`. Every finitely generated
+indecomposable $`A`-module $`M` has a *sink map*, a right minimal right almost split morphism
+$`Y \longrightarrow M` in $`\operatorname{mod}(A)`, and a *source map*, a left minimal left almost
+split morphism $`M \longrightarrow Y'`. At a projective $`M` the sink map is the inclusion of the
+radical, and otherwise it is the final map of the almost-split sequence ending at $`M`
+({name}`FGModuleCat.exists_isAlmostSplit`); dually for source maps. This discharges the existence
+hypotheses of {name}`FGModuleCat.exists_isRightAlmostSplit_biproduct` and
+{name}`FGModuleCat.exists_isLeftAlmostSplit_biproduct`.
 
-Through the categorical criterion of `TauCeti.CategoryTheory.AlmostSplit.Irreducible.Criterion`,
-a morphism `h : X ⟶ M` from a nonzero module is then irreducible exactly when
-`(h, h') : X ⊞ X' ⟶ M` is a sink map for some `h'`, and dually for morphisms out of `M`.
+Through the categorical criterion of
+{module}`TauCeti.CategoryTheory.AlmostSplit.Irreducible.Criterion`, a morphism
+$`h : X \longrightarrow M` from a nonzero module is then irreducible exactly when
+$`(h, h') : X \boxplus X' \longrightarrow M` is a sink map for some $`h'`, and dually for morphisms
+out of $`M`.
 
 ## Main results
 
-* `FGModuleCat.exists_isRightAlmostSplit_biproduct_of_finite` and
-  `FGModuleCat.exists_isLeftAlmostSplit_biproduct_of_finite`: sink and source maps out of and into
-  finite biproducts of indecomposable modules, with irreducible components.
-* `FGModuleCat.exists_right_minimal_isRightAlmostSplit` and
-  `FGModuleCat.exists_left_minimal_isLeftAlmostSplit`: the existence of sink and source maps.
-* `FGModuleCat.isIrreducibleMorphism_iff_exists_isRightAlmostSplit_biprod_desc` and
-  `FGModuleCat.isIrreducibleMorphism_iff_exists_isLeftAlmostSplit_biprod_lift`: the
+* {forward}`FGModuleCat.exists_isRightAlmostSplit_biproduct_of_finite` and
+  {forward}`FGModuleCat.exists_isLeftAlmostSplit_biproduct_of_finite`: sink and source maps out of
+  and into finite biproducts of indecomposable modules, with irreducible components.
+* {forward}`FGModuleCat.exists_right_minimal_isRightAlmostSplit` and
+  {forward}`FGModuleCat.exists_left_minimal_isLeftAlmostSplit`: the existence of sink and source
+  maps.
+* {forward}`FGModuleCat.isIrreducibleMorphism_iff_exists_isRightAlmostSplit_biprod_desc` and
+  {forward}`FGModuleCat.isIrreducibleMorphism_iff_exists_isLeftAlmostSplit_biprod_lift`: the
   irreducibility criterion.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Sections V.1 and V.5.
 -/
 
@@ -56,9 +63,9 @@ variable (R : Type u) {A : Type v} [CommRing R] [IsArtinianRing R] [Ring A] [Alg
 
 include R
 
-/-- **Sink maps with irreducible components.** Over an Artin algebra, every finitely generated
-indecomposable module `M` has a right minimal right almost split morphism out of a finite biproduct
-of finitely generated indecomposable modules, each of whose components is irreducible. -/
+/-- *Sink maps with irreducible components.* Over an Artin algebra, every finitely generated
+indecomposable module {lean}`M` has a right minimal right almost split morphism out of a finite
+biproduct of finitely generated indecomposable modules, each of whose components is irreducible. -/
 theorem exists_isRightAlmostSplit_biproduct_of_finite {M : FGModuleCat.{w} A}
     (hM : Indecomposable M) :
     ∃ (n : ℕ) (F : Fin n → FGModuleCat.{w} A) (p : ⨁ F ⟶ M),
@@ -72,9 +79,9 @@ theorem exists_isRightAlmostSplit_biproduct_of_finite {M : FGModuleCat.{w} A}
       exact ⟨Y, p, hS.isRightAlmostSplit_g⟩
   exact ⟨n, F, p, fun j ↦ (indecomposable_obj_iff (F j)).mp (hF j), hp⟩
 
-/-- **Source maps with irreducible components.** Over an Artin algebra, every finitely generated
-indecomposable module `M` has a left minimal left almost split morphism into a finite biproduct of
-finitely generated indecomposable modules, each of whose components is irreducible. -/
+/-- *Source maps with irreducible components.* Over an Artin algebra, every finitely generated
+indecomposable module {lean}`M` has a left minimal left almost split morphism into a finite
+biproduct of finitely generated indecomposable modules, each of whose components is irreducible. -/
 theorem exists_isLeftAlmostSplit_biproduct_of_finite {M : FGModuleCat.{w} A}
     (hM : Indecomposable M) :
     ∃ (n : ℕ) (F : Fin n → FGModuleCat.{w} A) (i : M ⟶ ⨁ F),
@@ -88,23 +95,25 @@ theorem exists_isLeftAlmostSplit_biproduct_of_finite {M : FGModuleCat.{w} A}
       exact ⟨Y, i, hS.isLeftAlmostSplit_f⟩
   exact ⟨n, F, i, fun j ↦ (indecomposable_obj_iff (F j)).mp (hF j), hi⟩
 
-/-- **Existence of sink maps.** Over an Artin algebra, every finitely generated indecomposable
-module is the target of a right minimal right almost split morphism in `FGModuleCat`. -/
+/-- *Existence of sink maps.* Over an Artin algebra, every finitely generated indecomposable
+module is the target of a right minimal right almost split morphism in {name}`FGModuleCat`. -/
 theorem exists_right_minimal_isRightAlmostSplit {M : FGModuleCat.{w} A} (hM : Indecomposable M) :
     ∃ (Y : FGModuleCat.{w} A) (g : Y ⟶ M), IsRightAlmostSplit g ∧ IsRightMinimal g := by
   obtain ⟨_, _, g, -, hg, hmin, -⟩ := exists_isRightAlmostSplit_biproduct_of_finite R hM
   exact ⟨_, g, hg, hmin⟩
 
-/-- **Existence of source maps.** Over an Artin algebra, every finitely generated indecomposable
-module is the source of a left minimal left almost split morphism in `FGModuleCat`. -/
+/-- *Existence of source maps.* Over an Artin algebra, every finitely generated indecomposable
+module is the source of a left minimal left almost split morphism in {name}`FGModuleCat`. -/
 theorem exists_left_minimal_isLeftAlmostSplit {M : FGModuleCat.{w} A} (hM : Indecomposable M) :
     ∃ (Y : FGModuleCat.{w} A) (f : M ⟶ Y), IsLeftAlmostSplit f ∧ IsLeftMinimal f := by
   obtain ⟨_, _, f, -, hf, hmin, -⟩ := exists_isLeftAlmostSplit_biproduct_of_finite R hM
   exact ⟨_, f, hf, hmin⟩
 
-/-- **Irreducible morphisms into an indecomposable module.** Over an Artin algebra, a morphism
-`h : X ⟶ M` from a nonzero finitely generated module to an indecomposable one is irreducible
-exactly when `(h, h') : X ⊞ X' ⟶ M` is right minimal right almost split for some `h'`. -/
+/-- *Irreducible morphisms into an indecomposable module.* Over an Artin algebra, a morphism
+$`h : X \longrightarrow M` from a nonzero finitely generated module to an indecomposable one is
+irreducible exactly when $`(h, h') : X \boxplus X' \longrightarrow M` is right minimal right almost
+split for some $`h'`.
+-/
 theorem isIrreducibleMorphism_iff_exists_isRightAlmostSplit_biprod_desc
     {X M : FGModuleCat.{w} A} (hM : Indecomposable M) (hX : ¬ IsZero X) (h : X ⟶ M) :
     IsIrreducibleMorphism h ↔ ∃ (X' : FGModuleCat.{w} A) (h' : X' ⟶ M),
@@ -113,9 +122,10 @@ theorem isIrreducibleMorphism_iff_exists_isRightAlmostSplit_biprod_desc
   obtain ⟨Y, g, hg, hmin⟩ := exists_right_minimal_isRightAlmostSplit R hM
   exact hg.isIrreducibleMorphism_iff_exists_biprod_desc hmin hX h
 
-/-- **Irreducible morphisms out of an indecomposable module.** Over an Artin algebra, a morphism
-`h : M ⟶ X` from an indecomposable finitely generated module to a nonzero one is irreducible
-exactly when `(h, h') : M ⟶ X ⊞ X'` is left minimal left almost split for some `h'`. -/
+/-- *Irreducible morphisms out of an indecomposable module.* Over an Artin algebra, a morphism
+$`h : M \longrightarrow X` from an indecomposable finitely generated module to a nonzero one is
+irreducible exactly when $`(h, h') : M \longrightarrow X \boxplus X'` is left minimal left almost
+split for some $`h'`. -/
 theorem isIrreducibleMorphism_iff_exists_isLeftAlmostSplit_biprod_lift
     {M X : FGModuleCat.{w} A} (hM : Indecomposable M) (hX : ¬ IsZero X) (h : M ⟶ X) :
     IsIrreducibleMorphism h ↔ ∃ (X' : FGModuleCat.{w} A) (h' : M ⟶ X'),

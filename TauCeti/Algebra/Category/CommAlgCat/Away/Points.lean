@@ -9,24 +9,33 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic open subfunctors of points of commutative algebras
 
-For a functor `g : C ⥤ CommAlgCat.{u} A`, an `A`-algebra `T`, and `a : T`, this file defines the
-basic open subfunctor `TauCeti.CommAlgCat.basicOpen g a` of
-`g ⋙ uliftCoyoneda.obj (op (CommAlgCat.of A T))` consisting of `A`-algebra homomorphisms
-`T →ₐ[A] g.obj c` sending `a` to a unit, proves multiplicativity
-(`TauCeti.CommAlgCat.basicOpen_mul`), and constructs the natural isomorphism
-`TauCeti.CommAlgCat.basicOpenIsoAway` with points of any localization `IsLocalization.Away a L`.
+For a functor $`g` : {forward_lean (ns := TauCeti.CommAlgCat)}`C ⥤ CommAlgCat.{u} A`, an
+$`A`-algebra $`T`, and $`a : T`, this file defines the basic open subfunctor
+{forward}`TauCeti.CommAlgCat.basicOpen` of $`g` at $`a`, the subfunctor of the composite of $`g`
+with the functor {name}`CategoryTheory.uliftCoyoneda` of $`T` consisting of $`A`-algebra
+homomorphisms from $`T` to $`g(c)` sending $`a` to a unit, proves multiplicativity
+({forward}`TauCeti.CommAlgCat.basicOpen_mul`), and constructs the natural isomorphism
+{forward}`TauCeti.CommAlgCat.basicOpenIsoAway` with points of any localization
+{name}`IsLocalization.Away` of $`a` and $`L`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Duality/GoodPairs.lean` (`New.Variety.testUnitLocus`,
-`New.Variety.testUnitLocus_mul`, `New.Variety.testUnitLocus.nonempty_iso_away`), generalized from
-`TestOver A` to an arbitrary functor `g : C ⥤ CommAlgCat A` and universe lift `w`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/Duality/GoodPairs.lean][GoodPairs] (New.Variety.testUnitLocus,
+the source's multiplicativity lemma for it, the source's isomorphism of it with the localization),
+generalized from the source's test category over $`A` to an arbitrary functor $`g` from $`C` to
+{name}`CommAlgCat` $`A` and universe lift $`w`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[GoodPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Duality/GoodPairs.lean
 -/
 
 public section
@@ -40,8 +49,8 @@ namespace TauCeti.CommAlgCat
 variable {C : Type u'} [Category.{v'} C] {A T : Type u} [CommRing A] [CommRing T] [Algebra A T]
   (g : C ⥤ CommAlgCat.{u} A)
 
-/-- For `a : T`, the basic open subfunctor of `A`-algebra points `ψ : T →ₐ[A] g.obj c` at which
-`ψ a` is a unit. -/
+/-- For $`a : T`, the basic open subfunctor of {lean}`A`-algebra points $`\psi` from $`T` to $`g(c)`
+at which $`\psi a` is a unit. -/
 def basicOpen (a : T) :
     Subfunctor (g ⋙ uliftCoyoneda.{w}.obj (Opposite.op (CommAlgCat.of A T))) where
   obj _ := {ψ | IsUnit (ψ.down.hom a)}
@@ -60,8 +69,9 @@ theorem basicOpen_mul (a b : T) :
   exact (mem_basicOpen_iff g (a * b) ψ).trans
     ((congrArg IsUnit (map_mul ψ.down.hom a b)).to_iff.trans IsUnit.mul_iff)
 
-/-- If `L` is a localization of `T` away from `a`, the functor of `A`-algebra points of `L` along
-`g` is naturally isomorphic to `(basicOpen g a).toFunctor`. -/
+/-- If {lean}`L` is a localization of {lean}`T` away from {lean}`a`, the functor of
+{lean}`A`-algebra points of {lean}`L` along {lean}`g` is naturally isomorphic to
+{lean}`(basicOpen g a).toFunctor`. -/
 noncomputable def basicOpenIsoAway (a : T) (L : Type u) [CommRing L] [Algebra A L] [Algebra T L]
     [IsScalarTower A T L] [IsLocalization.Away a L] :
     (g ⋙ uliftCoyoneda.{w}.obj (Opposite.op (CommAlgCat.of A L))) ≅
@@ -77,7 +87,8 @@ noncomputable def basicOpenIsoAway (a : T) (L : Type u) [CommRing L] [Algebra A 
         AlgHom.ext fun t ↦ IsLocalization.lift_eq (M := Submonoid.powers a) _ t })
     fun _ ↦ rfl
 
-/-- Evaluating `(basicOpenIsoAway g a L).hom` on `φ` precomposes `φ` with `T →ₐ[A] L`. -/
+/-- Evaluating {lean}`(basicOpenIsoAway g a L).hom` on {lean}`φ` precomposes {lean}`φ` with
+{lean}`T →ₐ[A] L`. -/
 @[simp]
 theorem basicOpenIsoAway_hom_app_apply_val (a : T) (L : Type u) [CommRing L] [Algebra A L]
     [Algebra T L] [IsScalarTower A T L] [IsLocalization.Away a L] (c : C)
@@ -91,7 +102,8 @@ theorem basicOpenIsoAway_hom_app_apply_val (a : T) (L : Type u) [CommRing L] [Al
       ⟨CommAlgCat.ofHom (IsScalarTower.toAlgHom A T L) ≫ φ.down⟩ :=
   (rfl)
 
-/-- Evaluating `(basicOpenIsoAway g a L).inv` on `ψ` lifts `ψ` along `T →ₐ[A] L`. -/
+/-- Evaluating {lean}`(basicOpenIsoAway g a L).inv` on {lean}`ψ` lifts {lean}`ψ` along
+{lean}`T →ₐ[A] L`. -/
 @[simp]
 theorem basicOpenIsoAway_inv_app_apply_down (a : T) (L : Type u) [CommRing L] [Algebra A L]
     [Algebra T L] [IsScalarTower A T L] [IsLocalization.Away a L] (c : C)

@@ -9,60 +9,69 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import TauCeti.Algebra.Polynomial.Laurent.Coeff
 public import TauCeti.Data.Finsupp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristics of unbounded bigraded formal power series
 
 An unbounded bigraded Poincaré series with finite internal slices in each Maslov (cohomological)
-degree is represented by an element `P : PowerSeries (LaurentPolynomial R)`, whose `n`-th
-power-series coefficient is the Laurent polynomial of internal degrees in Maslov degree `n`.
+degree is represented by an element
+$`P \in \operatorname{PowerSeries}(\operatorname{LaurentPolynomial}(R))`, whose $`n`-th power-series
+coefficient is the Laurent polynomial of internal degrees in Maslov degree $`n`.
 
-Unlike `TauCeti.Bigraded.Series`, such a series need not have an Alexander-graded Euler
-characteristic: a fixed internal degree can receive nonzero contributions from infinitely many
-Maslov degrees (for instance `∑ n ≥ 0, tⁿ`), and negative internal degrees do not fit in an
-ordinary formal power series. To avoid junk values on non-summable slices, this file packages
-the exact slicewise finiteness and nonnegativity of internal support in
-`TauCeti.Bigraded.HasEulerPowerSeries` and defines `TauCeti.Bigraded.eulerPowerSeries` only from
-such a witness. Every series vanishing strictly below the diagonal (`a < n`) satisfies this
-condition automatically, because internal degree `a` receives contributions only from `n ≤ a`.
+Unlike {name (scope := "TauCeti.Algebra.Bigraded.Basic")}`TauCeti.Bigraded.Series`, such a series
+need not have an Alexander-graded Euler characteristic: a fixed internal degree can receive nonzero
+contributions from infinitely many Maslov degrees (for instance $`\sum_{n \ge 0} t^n`), and negative
+internal degrees do not fit in an ordinary formal power series. To avoid junk values on non-summable
+slices, this file packages the exact slicewise finiteness and nonnegativity of internal support in
+{forward}`TauCeti.Bigraded.HasEulerPowerSeries` and defines
+{forward}`TauCeti.Bigraded.eulerPowerSeries` only from such a witness. Every series vanishing
+strictly below the diagonal ($`a < n`) satisfies this condition automatically, because internal
+degree $`a` receives contributions only from $`n \le a`.
 
-By contrast, the Maslov-graded Euler series `TauCeti.Bigraded.maslovEulerPowerSeries` needs no
-cohomological vanishing hypothesis: it specializes the internal Laurent variable to `1` in each
-Maslov degree and rescales the formal variable by `-1`, forming a ring homomorphism
-`PowerSeries (LaurentPolynomial R) →+* PowerSeries R`.
+By contrast, the Maslov-graded Euler series {forward}`TauCeti.Bigraded.maslovEulerPowerSeries` needs
+no cohomological vanishing hypothesis: it specializes the internal Laurent variable to $`1` in each
+Maslov degree and rescales the formal variable by $`-1`, forming a ring homomorphism from
+$`\operatorname{PowerSeries}(\operatorname{LaurentPolynomial}(R))` to
+$`\operatorname{PowerSeries}(R)`.
 
 Over a commutative ring with an ordered cancellative addition, for a series with nonnegative
 coefficients and no support strictly below the diagonal, the Alexander-graded and Maslov-graded
-Euler formal power series agree if and only if the series is supported on the diagonal `a = n`
-(`TauCeti.Bigraded.eulerPowerSeries_eq_maslovEulerPowerSeries_iff`). This extends
-`TauCeti.Bigraded.euler_eq_maslovEuler_iff_isDiagonal` to unbounded cohomological support.
+Euler formal power series agree if and only if the series is supported on the diagonal $`a = n`
+({forward}`TauCeti.Bigraded.eulerPowerSeries_eq_maslovEulerPowerSeries_iff`). This extends
+{name (scope := "TauCeti.Algebra.Bigraded.Basic")}`TauCeti.Bigraded.euler_eq_maslovEuler_iff_isDiagonal`
+to unbounded cohomological support.
 
 ## Main definitions
 
-* `TauCeti.Bigraded.HasEulerPowerSeries`: vanishing in negative internal degrees together with
-  finite Maslov support in each nonnegative internal degree.
-* `TauCeti.Bigraded.eulerPowerSeries`: the Alexander-graded Euler formal power series of a series
-  satisfying `HasEulerPowerSeries`.
-* `TauCeti.Bigraded.maslovEulerPowerSeries`: the Maslov-graded Euler formal power series, as a
-  ring homomorphism `PowerSeries (LaurentPolynomial R) →+* PowerSeries R`.
+* {forward}`TauCeti.Bigraded.HasEulerPowerSeries`: vanishing in negative internal degrees together
+  with finite Maslov support in each nonnegative internal degree.
+* {forward}`TauCeti.Bigraded.eulerPowerSeries`: the Alexander-graded Euler formal power series of a
+  series satisfying {forward (full := TauCeti.Bigraded.HasEulerPowerSeries)}`HasEulerPowerSeries`.
+* {forward}`TauCeti.Bigraded.maslovEulerPowerSeries`: the Maslov-graded Euler formal power series,
+  as a ring homomorphism from $`\operatorname{PowerSeries}(\operatorname{LaurentPolynomial}(R))` to
+  $`\operatorname{PowerSeries}(R)`.
 
 ## Main results
 
-* `TauCeti.Bigraded.HasEulerPowerSeries.of_lowerTriangular` and
-  `TauCeti.Bigraded.coeff_eulerPowerSeries_of_lowerTriangular`: lower-triangular bigraded formal
-  power series have well-defined Alexander-graded Euler series truncated at `a + 1` in degree `a`.
-* `TauCeti.Bigraded.eulerPowerSeries_of_diagonal`: a diagonally supported series has
-  Alexander-graded Euler series `∑ n, (-1)ⁿ [qⁿ][tⁿ] P qⁿ`.
-* `TauCeti.Bigraded.eulerPowerSeries_eq_maslovEulerPowerSeries_iff`: on nonnegative
+* {forward}`TauCeti.Bigraded.HasEulerPowerSeries.of_lowerTriangular` and
+  {forward}`TauCeti.Bigraded.coeff_eulerPowerSeries_of_lowerTriangular`: lower-triangular bigraded
+  formal power series have well-defined Alexander-graded Euler series truncated at $`a + 1` in
+  degree $`a`.
+* {forward}`TauCeti.Bigraded.eulerPowerSeries_of_diagonal`: a diagonally supported series has
+  Alexander-graded Euler series $`\sum_n (-1)^n [q^n][t^n] P \, q^n`.
+* {forward}`TauCeti.Bigraded.eulerPowerSeries_eq_maslovEulerPowerSeries_iff`: on nonnegative
   lower-triangular bigraded formal power series, the two Euler series agree if and only if all
   off-diagonal coefficients vanish.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   Sections 1.2 and 2.11, for diagonal bigraded Ext and formal Poincaré/Hilbert series identities.
 * L. Positselski, *The correspondence between Hilbert series of quadratically dual algebras does
-  not imply their having the Koszul property*, Funct. Anal. Appl. **29** (1995), 213--217.
+  not imply their having the Koszul property*, Funct. Anal. Appl. *29* (1995), 213--217.
 -/
 
 public section
@@ -75,8 +84,8 @@ section HasEulerPowerSeries
 
 variable {R : Type*} [Semiring R]
 
-/-- Slicewise finiteness hypothesis under which `P : PowerSeries (LaurentPolynomial R)` has a
-well-defined Alexander-graded Euler formal power series in `PowerSeries R`: negative internal
+/-- Slicewise finiteness hypothesis under which {lean}`P : PowerSeries (LaurentPolynomial R)` has a
+well-defined Alexander-graded Euler formal power series in {lean}`PowerSeries R`: negative internal
 degrees vanish, and each nonnegative internal degree is supported in finitely many Maslov
 degrees. -/
 structure HasEulerPowerSeries (P : PowerSeries (LaurentPolynomial R)) : Prop where
@@ -85,8 +94,8 @@ structure HasEulerPowerSeries (P : PowerSeries (LaurentPolynomial R)) : Prop whe
   /-- Each nonnegative internal degree is nonzero in only finitely many Maslov degrees. -/
   finite_support (a : ℕ) : {n : ℕ | (PowerSeries.coeff n P).coeff (a : ℤ) ≠ 0}.Finite
 
-/-- In each nonnegative internal degree `a`, the Maslov coefficients of a series satisfying
-`HasEulerPowerSeries` vanish from some Maslov bound `N` onward. -/
+/-- In each nonnegative internal degree {lean}`a`, the Maslov coefficients of a series satisfying
+{name}`HasEulerPowerSeries` vanish from some Maslov bound $`N` onward. -/
 theorem HasEulerPowerSeries.exists_bound {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P) (a : ℕ) :
     ∃ N : ℕ, ∀ n ≥ N, (PowerSeries.coeff n P).coeff (a : ℤ) = 0 := by
@@ -115,7 +124,7 @@ theorem HasEulerPowerSeries.one :
     by_contra hn0
     simp [Finset.mem_singleton.not.mp hn0] at hn
 
-/-- `HasEulerPowerSeries` is closed under addition. -/
+/-- {name}`HasEulerPowerSeries` is closed under addition. -/
 theorem HasEulerPowerSeries.add {P Q : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P) (hQ : HasEulerPowerSeries Q) :
     HasEulerPowerSeries (P + Q) where
@@ -128,7 +137,7 @@ theorem HasEulerPowerSeries.add {P Q : PowerSeries (LaurentPolynomial R)}
       simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hmem
       exact hn (by simp [hmem.1, hmem.2])
 
-/-- `HasEulerPowerSeries` is closed under multiplication by a constant. -/
+/-- {name}`HasEulerPowerSeries` is closed under multiplication by a constant. -/
 theorem HasEulerPowerSeries.C_mul {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P) (c : R) :
     HasEulerPowerSeries (PowerSeries.C (C c) * P) where
@@ -138,9 +147,9 @@ theorem HasEulerPowerSeries.C_mul {P : PowerSeries (LaurentPolynomial R)}
     simp only [Set.mem_ofPred_eq, PowerSeries.coeff_C_mul, coeff_C_mul] at hn ⊢
     exact right_ne_zero_of_mul hn
 
-/-- Any bigraded formal power series vanishing strictly below the diagonal (`a < n`) has an
-Alexander-graded Euler formal power series: negative internal degrees satisfy `a < 0 ≤ n`, and
-internal degree `a ≥ 0` vanishes for all `n > a`. -/
+/-- Any bigraded formal power series vanishing strictly below the diagonal ($`a < n`) has an
+Alexander-graded Euler formal power series: negative internal degrees satisfy $`a < 0 \le n`, and
+internal degree $`a \ge 0` vanishes for all $`n > a`. -/
 theorem HasEulerPowerSeries.of_lowerTriangular {P : PowerSeries (LaurentPolynomial R)}
     (hl : ∀ (n : ℕ) (a : ℤ), a < n → (PowerSeries.coeff n P).coeff a = 0) :
     HasEulerPowerSeries P where
@@ -157,17 +166,17 @@ section EulerPowerSeries
 
 variable {R : Type*} [Ring R]
 
-/-- The **Alexander-graded Euler formal power series** of `P : PowerSeries (LaurentPolynomial R)`
-from a slicewise finiteness witness `hP`: its `a`-th power-series coefficient is the finite
-alternating sum `∑ n, (-1)ⁿ [qᵃ][tⁿ] P`. -/
+/-- The *Alexander-graded Euler formal power series* of
+{lean}`P : PowerSeries (LaurentPolynomial R)` from a slicewise finiteness witness {lean}`hP`: its
+$`a`-th power-series coefficient is the finite alternating sum $`\sum_n (-1)^n [q^a][t^n] P`. -/
 noncomputable def eulerPowerSeries {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P) : PowerSeries R :=
   PowerSeries.mk fun a ↦
     (hP.finite_support a).toFinset.sum fun n ↦
       (-1 : R) ^ n * (PowerSeries.coeff n P).coeff (a : ℤ)
 
-/-- The `a`-th coefficient of `eulerPowerSeries` is the alternating sum over the finite Maslov
-support in internal degree `a`. -/
+/-- The {lean}`a`-th coefficient of {name}`eulerPowerSeries` is the alternating sum over the finite
+Maslov support in internal degree {lean}`a`. -/
 @[simp]
 theorem coeff_eulerPowerSeries {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P) (a : ℕ) :
@@ -184,8 +193,9 @@ theorem eulerPowerSeries_congr {P Q : PowerSeries (LaurentPolynomial R)}
   subst h
   rfl
 
-/-- In internal degree `a`, the coefficient of `eulerPowerSeries` may be computed by truncating at
-any Maslov bound `N` above which `(PowerSeries.coeff n P).coeff a` vanishes. -/
+/-- In internal degree {lean}`a`, the coefficient of {name}`eulerPowerSeries` may be computed by
+truncating at any Maslov bound {lean}`N` above which
+$`\operatorname{coeff}_a(\operatorname{coeff}_n(P))` vanishes. -/
 theorem coeff_eulerPowerSeries_eq_sum {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P) (a N : ℕ)
     (hN : ∀ n ≥ N, (PowerSeries.coeff n P).coeff (a : ℤ) = 0) :
@@ -200,8 +210,9 @@ theorem coeff_eulerPowerSeries_eq_sum {P : PowerSeries (LaurentPolynomial R)}
   · simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_not] at hn
     simp [hn]
 
-/-- For a lower-triangular bigraded formal power series (`a < n → [qᵃ][tⁿ] P = 0`), the `a`-th
-coefficient of `eulerPowerSeries` is the finite alternating sum over `n ≤ a`. -/
+/-- For a lower-triangular bigraded formal power series ($`a < n \to [q^a][t^n] P = 0`), the
+{lean}`a`-th coefficient of {name}`eulerPowerSeries` is the finite alternating sum over $`n \le a`.
+-/
 theorem coeff_eulerPowerSeries_of_lowerTriangular {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P)
     (hl : ∀ (n : ℕ) (a : ℤ), a < n → (PowerSeries.coeff n P).coeff a = 0) (a : ℕ) :
@@ -209,7 +220,7 @@ theorem coeff_eulerPowerSeries_of_lowerTriangular {P : PowerSeries (LaurentPolyn
       ∑ n ∈ Finset.range (a + 1), (-1 : R) ^ n * (PowerSeries.coeff n P).coeff (a : ℤ) :=
   coeff_eulerPowerSeries_eq_sum hP a (a + 1) fun n hn ↦ hl n a (by omega)
 
-/-- The Alexander-graded Euler power series of `0` is `0`, for any finiteness witness. -/
+/-- The Alexander-graded Euler power series of $`0` is $`0`, for any finiteness witness. -/
 @[simp]
 theorem eulerPowerSeries_zero
     (h0 : HasEulerPowerSeries (0 : PowerSeries (LaurentPolynomial R))) :
@@ -218,7 +229,7 @@ theorem eulerPowerSeries_zero
   rw [coeff_eulerPowerSeries_eq_sum _ a 0 (by simp)]
   simp
 
-/-- The Alexander-graded Euler power series of `1` is `1`, for any finiteness witness. -/
+/-- The Alexander-graded Euler power series of $`1` is $`1`, for any finiteness witness. -/
 @[simp]
 theorem eulerPowerSeries_one
     (h1 : HasEulerPowerSeries (1 : PowerSeries (LaurentPolynomial R))) :
@@ -231,7 +242,7 @@ theorem eulerPowerSeries_one
   · simp [PowerSeries.coeff_one]
   · simp [PowerSeries.coeff_one, ha]
 
-/-- `eulerPowerSeries` is additive with respect to any finiteness witnesses. -/
+/-- {name}`eulerPowerSeries` is additive with respect to any finiteness witnesses. -/
 theorem eulerPowerSeries_add {P Q : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P) (hQ : HasEulerPowerSeries Q)
     (hPQ : HasEulerPowerSeries (P + Q)) :
@@ -250,8 +261,8 @@ theorem eulerPowerSeries_add {P Q : PowerSeries (LaurentPolynomial R)}
   refine Finset.sum_congr rfl fun n _ ↦ ?_
   simp [mul_add]
 
-/-- Multiplying by a constant `c` multiplies the Alexander-graded Euler power series by `c`, for any
-finiteness witnesses. -/
+/-- Multiplying by a constant {lean}`c` multiplies the Alexander-graded Euler power series by
+{lean}`c`, for any finiteness witnesses. -/
 theorem eulerPowerSeries_C_mul {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P) (c : R)
     (hcP : HasEulerPowerSeries (PowerSeries.C (C c) * P)) :
@@ -264,8 +275,8 @@ theorem eulerPowerSeries_C_mul {P : PowerSeries (LaurentPolynomial R)}
   rw [PowerSeries.coeff_C_mul, coeff_C_mul, ← mul_assoc, ← mul_assoc,
     ((Commute.neg_one_left c).pow_left n).eq]
 
-/-- On a diagonally supported bigraded formal power series, `eulerPowerSeries` has `a`-th
-coefficient `(-1)ᵃ [qᵃ][tᵃ] P`. -/
+/-- On a diagonally supported bigraded formal power series, {name}`eulerPowerSeries` has
+{lean}`a`-th coefficient $`(-1)^a [q^a][t^a] P`. -/
 theorem coeff_eulerPowerSeries_of_diagonal {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P)
     (hdiag : ∀ (n : ℕ) (a : ℤ), (n : ℤ) ≠ a → (PowerSeries.coeff n P).coeff a = 0) (a : ℕ) :
@@ -282,29 +293,30 @@ section MaslovEulerPowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- The **Maslov-graded Euler formal power series** of `P : PowerSeries (LaurentPolynomial R)`, as
-a ring homomorphism: it evaluates the internal Laurent variable at `1` in each Maslov degree and
-rescales the formal cohomological variable by `-1`. -/
+/-- The *Maslov-graded Euler formal power series* of
+$`P \in \operatorname{PowerSeries}(\operatorname{LaurentPolynomial}(R))`, as a ring homomorphism: it
+evaluates the internal Laurent variable at $`1` in each Maslov degree and rescales the formal
+cohomological variable by $`-1`. -/
 noncomputable def maslovEulerPowerSeries : PowerSeries (LaurentPolynomial R) →+* PowerSeries R :=
   (PowerSeries.rescale (-1 : R)).comp (PowerSeries.map (laurentEval (1 : Rˣ)).toRingHom)
 
-/-- Applying `maslovEulerPowerSeries` maps each Maslov coefficient by `laurentEval 1` and rescales
-by `-1`. -/
+/-- Applying {name}`maslovEulerPowerSeries` maps each Maslov coefficient by
+$`\operatorname{laurentEval}(1)` and rescales by $`-1`. -/
 theorem maslovEulerPowerSeries_apply (P : PowerSeries (LaurentPolynomial R)) :
     maslovEulerPowerSeries P =
       PowerSeries.rescale (-1 : R) (PowerSeries.map (laurentEval (1 : Rˣ)).toRingHom P) :=
   (rfl)
 
-/-- The `n`-th coefficient of `maslovEulerPowerSeries P` is `(-1)ⁿ` times the sum of all internal
-coefficients in Maslov degree `n`. -/
+/-- The {lean}`n`-th coefficient of {lean}`maslovEulerPowerSeries P` is $`(-1)^n` times the sum of
+all internal coefficients in Maslov degree {lean}`n`. -/
 @[simp]
 theorem coeff_maslovEulerPowerSeries (P : PowerSeries (LaurentPolynomial R)) (n : ℕ) :
     PowerSeries.coeff n (maslovEulerPowerSeries P) =
       (-1 : R) ^ n * laurentEval (1 : Rˣ) (PowerSeries.coeff n P) := by
   simp [maslovEulerPowerSeries]
 
-/-- On a diagonally supported bigraded formal power series, `maslovEulerPowerSeries` has `n`-th
-coefficient `(-1)ⁿ [qⁿ][tⁿ] P`. -/
+/-- On a diagonally supported bigraded formal power series, {name}`maslovEulerPowerSeries` has
+{lean}`n`-th coefficient $`(-1)^n [q^n][t^n] P`. -/
 theorem coeff_maslovEulerPowerSeries_of_diagonal {P : PowerSeries (LaurentPolynomial R)}
     (hdiag : ∀ (n : ℕ) (a : ℤ), (n : ℤ) ≠ a → (PowerSeries.coeff n P).coeff a = 0) (n : ℕ) :
     PowerSeries.coeff n (maslovEulerPowerSeries P) =
@@ -313,7 +325,7 @@ theorem coeff_maslovEulerPowerSeries_of_diagonal {P : PowerSeries (LaurentPolyno
     Finsupp.sum_eq_single (n : ℤ) (fun b _ hb ↦ hdiag n b (Ne.symm hb)) (fun _ ↦ rfl)]
 
 /-- The Alexander-graded Euler power series of a diagonally supported series is the series of its
-diagonal coefficients `[qⁿ][tⁿ] P`, evaluated at `-q`. -/
+diagonal coefficients $`[q^n][t^n] P`, evaluated at $`-q`. -/
 theorem eulerPowerSeries_of_diagonal {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P)
     (hdiag : ∀ (n : ℕ) (a : ℤ), (n : ℤ) ≠ a → (PowerSeries.coeff n P).coeff a = 0) :
@@ -328,10 +340,11 @@ section DiagonalCriterion
 
 variable {R : Type*} [CommRing R] [PartialOrder R] [IsOrderedCancelAddMonoid R]
 
-/-- **The Alexander-graded and Maslov-graded Euler formal power series agree exactly on diagonal
-series**, for any series with nonnegative coefficients and no support strictly below the diagonal.
-Unlike `TauCeti.Bigraded.euler_eq_maslovEuler_iff_isDiagonal`, no cohomological vanishing bound is
-required. -/
+/-- *The Alexander-graded and Maslov-graded Euler formal power series agree exactly on diagonal
+series*, for any series with nonnegative coefficients and no support strictly below the diagonal.
+Unlike
+{name (scope := "TauCeti.Algebra.Bigraded.Basic")}`TauCeti.Bigraded.euler_eq_maslovEuler_iff_isDiagonal`,
+no cohomological vanishing bound is required. -/
 theorem eulerPowerSeries_eq_maslovEulerPowerSeries_iff {P : PowerSeries (LaurentPolynomial R)}
     (hP : HasEulerPowerSeries P)
     (hnonneg : ∀ (n : ℕ) (a : ℤ), 0 ≤ (PowerSeries.coeff n P).coeff a)

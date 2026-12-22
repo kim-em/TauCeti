@@ -13,40 +13,43 @@ import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted variance decomposition
 
-For weights `w i` summing to `1` and the weighted mean `m = ∑ i, w i * b i`, the weighted mean
-square deviation of the points `b i` from any `a` is the squared deviation of `a` from `m` plus
-the weighted mean square deviation from `m`:
+For weights $`w(i)` summing to $`1` and the weighted mean $`m = \sum_i w(i) b(i)`, the weighted mean
+square deviation of the points $`b(i)` from any $`a` is the squared deviation of $`a` from $`m` plus
+the weighted mean square deviation from $`m`:
 
-`∑ i, w i * (a - b i) ^ 2 = (a - m) ^ 2 + ∑ i, w i * (m - b i) ^ 2`.
+$`\sum_i w(i) (a - b(i))^2 = (a - m)^2 + \sum_i w(i) (m - b(i))^2`.
 
-With nonnegative real weights, the first term is the only one that depends on `a`, so the weighted
-mean is the unique minimizer of `a ↦ ∑ i, w i * (a - b i) ^ 2`; over a strictly ordered ring,
-with distinct points `b i`, the weighted variance vanishes exactly when the weights are carried by
+With nonnegative real weights, the first term is the only one that depends on $`a`, so the weighted
+mean is the unique minimizer of $`a \mapsto \sum_i w(i) (a - b(i))^2`; over a strictly ordered ring,
+with distinct points $`b(i)`, the weighted variance vanishes exactly when the weights are carried by
 a single point. Applied pointwise to quantile
 functions, the identity describes quadratic Wasserstein barycenters on the real line.
 
 The same weights also express the defect of a quadratic form from the weighted average of its
-diagonal through second differences: for any family `B i j` in a module over the ring `R` of
+diagonal through second differences: for any family $`B(i, j)` in a module over the ring $`R` of
 weights,
 
-`∑ i, ∑ j, (w i * w j) • (B i i - B i j - B j i + B j j)`
-`  = (2 : R) • (∑ i, w i • B i i - ∑ i, ∑ j, (w i * w j) • B i j)`.
+$`\sum_i \sum_j (w(i) w(j)) \cdot (B(i, i) - B(i, j) - B(j, i) + B(j, j))`
+$`= 2 \cdot \left(\sum_i w(i) \cdot B(i, i) - \sum_i \sum_j (w(i) w(j)) \cdot B(i, j)\right)`.
 
-For `B i j = b i * b j` in `R` it says that `∑ i, ∑ j, w i * w j * (b i - b j) ^ 2` is twice the
-weighted variance `∑ i, w i * b i ^ 2 - m ^ 2`.
+For $`B(i, j) = b(i) \cdot b(j)` in $`R` it says that $`\sum_i \sum_j w(i) w(j) (b(i) - b(j))^2` is
+twice the weighted variance $`\sum_i w(i) b(i)^2 - m^2`.
 
 ## Main results
 
-* `Finset.sum_mul_sub_sq_eq`: the weighted variance decomposition.
-* `Finset.eq_one_and_sum_mul_eq_of_sum_eq_one`: weights summing to one and carried by one point
-  give that point weight one, and their weighted sum evaluates at that point.
-* `Finset.sum_mul_sub_sq_eq_zero_iff`: with nonnegative weights and distinct points, the weighted
-  variance vanishes exactly when the weights are carried by a single point.
-* `Finset.sum_sum_mul_smul_sub_sub_add_eq`: the second-difference form of the defect of a
+* {forward}`Finset.sum_mul_sub_sq_eq`: the weighted variance decomposition.
+* {forward}`Finset.eq_one_and_sum_mul_eq_of_sum_eq_one`: weights summing to one and carried by one
+  point give that point weight one, and their weighted sum evaluates at that point.
+* {forward}`Finset.sum_mul_sub_sq_eq_zero_iff`: with nonnegative weights and distinct points, the
+  weighted variance vanishes exactly when the weights are carried by a single point.
+* {forward}`Finset.sum_sum_mul_smul_sub_sub_add_eq`: the second-difference form of the defect of a
   quadratic form from the average of its diagonal.
 -/
 
@@ -54,10 +57,10 @@ public section
 
 namespace Finset
 
-/-- **The weighted variance decomposition.** If the weights `w i` sum to `1` over `s`, then for
-every `a` the weighted sum `∑ i ∈ s, w i * (a - b i) ^ 2` equals
-`(a - m) ^ 2 + ∑ i ∈ s, w i * (m - b i) ^ 2`, where `m = ∑ i ∈ s, w i * b i` is the weighted mean
-of the `b i`. -/
+/-- *The weighted variance decomposition.* If the weights $`w(i)` sum to $`1` over {lean}`s`, then
+for every {lean}`a` the weighted sum {lean}`∑ i ∈ s, w i * (a - b i) ^ 2` equals
+$`(a - m)^2 + \sum_{i \in s} w(i) (m - b(i))^2`, where $`m = \sum_{i \in s} w(i) b(i)` is the
+weighted mean of the $`b(i)`. -/
 theorem sum_mul_sub_sq_eq {ι R : Type*} [CommRing R] (s : Finset ι) {w : ι → R}
     (hw : ∑ i ∈ s, w i = 1) (a : R) (b : ι → R) :
     ∑ i ∈ s, w i * (a - b i) ^ 2 =
@@ -70,8 +73,8 @@ theorem sum_mul_sub_sq_eq {ι R : Type*} [CommRing R] (s : Finset ι) {w : ι �
   rw [hexpand, hexpand, hw]
   ring
 
-/-- If weights sum to `1` over `s` and vanish away from `i ∈ s`, then `w i = 1` and the weighted
-sum of any family `b` is `b i`. -/
+/-- If weights sum to $`1` over {lean}`s` and vanish away from $`i \in s`, then {lean}`w i = 1` and
+the weighted sum of any family {lean}`b` is {lean}`b i`. -/
 theorem eq_one_and_sum_mul_eq_of_sum_eq_one {ι R : Type*} [NonAssocSemiring R]
     (s : Finset ι) {w : ι → R} (hw : ∑ j ∈ s, w j = 1) {i : ι} (hi : i ∈ s)
     (hother : ∀ j ∈ s, j ≠ i → w j = 0) (b : ι → R) :
@@ -81,10 +84,10 @@ theorem eq_one_and_sum_mul_eq_of_sum_eq_one {ι R : Type*} [NonAssocSemiring R]
   refine ⟨hwi, ?_⟩
   rw [sum_eq_single_of_mem i hi fun j hj hji ↦ by rw [hother j hj hji, zero_mul], hwi, one_mul]
 
-/-- **Zero weighted variance.** For nonnegative weights `w i` summing to `1` over `s` in a
-strictly ordered ring and points `b i` that are distinct on `s`, the weighted variance
-`∑ i ∈ s, w i * (m - b i) ^ 2` about the weighted mean `m = ∑ i ∈ s, w i * b i` vanishes exactly
-when the weights are carried by a single point of `s`. -/
+/-- *Zero weighted variance.* For nonnegative weights $`w(i)` summing to $`1` over {lean}`s` in a
+strictly ordered ring and points $`b(i)` that are distinct on {lean}`s`, the weighted variance
+$`\sum_{i \in s} w(i) (m - b(i))^2` about the weighted mean $`m = \sum_{i \in s} w(i) b(i)` vanishes
+exactly when the weights are carried by a single point of {lean}`s`. -/
 theorem sum_mul_sub_sq_eq_zero_iff {ι R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {s : Finset ι} {w b : ι → R} (hw0 : ∀ i ∈ s, 0 ≤ w i)
     (hw : ∑ i ∈ s, w i = 1) (hb : Set.InjOn b s) :
@@ -107,11 +110,11 @@ theorem sum_mul_sub_sq_eq_zero_iff {ι R : Type*} [CommRing R] [LinearOrder R]
     · rw [hsum, hwi, one_mul, sub_self, zero_pow two_ne_zero]
     · rw [hother j hj hji, zero_mul]
 
-/-- **Second differences of a weighted quadratic form.** If the weights `w i` sum to `1` over `s`,
-then for every family `B i j` in an `R`-module the weighted sum of the second differences
-`B i i - B i j - B j i + B j j` is twice the defect
-`∑ i, w i • B i i - ∑ i, ∑ j, (w i * w j) • B i j` of the quadratic form from the weighted average
-of its diagonal. -/
+/-- *Second differences of a weighted quadratic form.* If the weights $`w(i)` sum to $`1` over
+{lean}`s`, then for every family $`B(i, j)` in an {lean}`R`-module the weighted sum of the second
+differences $`B(i, i) - B(i, j) - B(j, i) + B(j, j)` is twice the defect
+$`\sum_i w(i) \cdot B(i, i) - \sum_i \sum_j (w(i) w(j)) \cdot B(i, j)` of the quadratic form from
+the weighted average of its diagonal. -/
 theorem sum_sum_mul_smul_sub_sub_add_eq {ι R M : Type*} [CommSemiring R] [AddCommGroup M]
     [Module R M] (s : Finset ι) {w : ι → R} (hw : ∑ i ∈ s, w i = 1) (B : ι → ι → M) :
     ∑ i ∈ s, ∑ j ∈ s, (w i * w j) • (B i i - B i j - B j i + B j j) =

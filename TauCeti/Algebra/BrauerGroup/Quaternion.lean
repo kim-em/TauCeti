@@ -27,37 +27,45 @@ public import TauCeti.Algebra.Quaternion.BrauerClass
 -- the worked examples closing the file, so downstream importers do not pay for them.
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Algebra.BrauerGroup.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer class of the real quaternions has order two
 
 This file applies the general Brauer-group API to the real quaternions. Quaternion conjugation
-identifies `ℍ[ℝ]` with its opposite algebra, so its Brauer class is self-inverse; and `ℍ[ℝ]` is a
-central division algebra of dimension `4`, so that class is not the identity
-(`TauCeti.BrauerGroup.mk_eq_one_iff_finrank_eq_one`). Together these say the class has order exactly
-`2`, and in particular `BrauerGroup ℝ` is not trivial. Complexification kills the class, in the two
-ways `TauCeti/Algebra/BrauerGroup/BaseChange.lean` offers, so the kernel of base change to `ℂ` is
-strictly larger than the trivial subgroup.
+identifies $`\mathbb{H}[\mathbb{R}]` with its opposite algebra, so its Brauer class is self-inverse;
+and $`\mathbb{H}[\mathbb{R}]` is a central division algebra of dimension $`4`, so that class is not
+the identity ({name}`TauCeti.BrauerGroup.mk_eq_one_iff_finrank_eq_one`). Together these say the
+class has order exactly $`2`, and in particular {lean}`BrauerGroup ℝ` is not trivial.
+Complexification kills the class, in the two ways {module}`TauCeti.Algebra.BrauerGroup.BaseChange`
+offers, so the kernel of base change to $`\mathbb{C}` is strictly larger than the trivial subgroup.
 
-That `[ℍ[ℝ]]` **generates** `BrauerGroup ℝ`, that is, that `BrauerGroup ℝ ≃ ℤ/2`, needs the
-classification of the finite-dimensional real division algebras with centre `ℝ` -- only `ℝ` and
-`ℍ[ℝ]` occur -- and is proved, over every real closed field, in
-`TauCeti/Algebra/BrauerGroup/RealClosed.lean` (`TauCeti.BrauerGroup.mulEquivZModTwo`).
+That $`[\mathbb{H}[\mathbb{R}]]` *generates* {lean}`BrauerGroup ℝ`, that is, that
+$`\operatorname{BrauerGroup}(\mathbb{R}) \simeq \mathbb{Z}/2`, needs the classification of the
+finite-dimensional real division algebras with centre $`\mathbb{R}` -- only $`\mathbb{R}` and
+$`\mathbb{H}[\mathbb{R}]` occur -- and is proved, over every real closed field, in
+{module -checked}`TauCeti.Algebra.BrauerGroup.RealClosed`
+({name (scope := "TauCeti.Algebra.BrauerGroup.RealClosed")}`TauCeti.BrauerGroup.mulEquivZModTwo`).
 
 ## Main results
 
-* `TauCeti.Quaternion.mk_ne_one`: the Brauer class of `ℍ[ℝ]` is not the identity.
-* `TauCeti.Quaternion.orderOf_mk_eq_two`: **that class has order exactly `2`**, so `BrauerGroup ℝ`
-  contains a copy of `ℤ/2`; `TauCeti.Quaternion.nontrivial_brauerGroup` is the qualitative form.
-* `TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_real`: the quaternion symbol `[(-1, -1)]`
-  over `ℝ` is the Brauer class of `ℍ[ℝ]`.
+* {forward}`TauCeti.Quaternion.mk_ne_one`: the Brauer class of $`\mathbb{H}[\mathbb{R}]` is not the
+  identity.
+* {forward}`TauCeti.Quaternion.orderOf_mk_eq_two`: *that class has order exactly $`2`*, so
+  {lean}`BrauerGroup ℝ` contains a copy of $`\mathbb{Z}/2`;
+  {forward}`TauCeti.Quaternion.nontrivial_brauerGroup` is the qualitative form.
+* {forward}`TauCeti.BrauerGroup.quaternionClass_neg_one_neg_one_real`: the quaternion symbol
+  $`[(-1, -1)]` over $`\mathbb{R}` is the Brauer class of $`\mathbb{H}[\mathbb{R}]`.
 
 ## References
 
-The algebra-level counterpart, the isomorphism `ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℝ] M₄(ℝ)`, is
-`TauCeti.Quaternion.tensorSelfAlgEquivMatrix` in `TauCeti/Algebra/CentralSimple/Quaternion.lean`.
-See P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology*, CUP (2006), §1.1 and
-§2.4.
+The algebra-level counterpart, the isomorphism
+$`\mathbb{H}[\mathbb{R}] \otimes_{\mathbb{R}} \mathbb{H}[\mathbb{R}] \simeq_{\mathbb{R}\text{-alg}} M_4(\mathbb{R})`,
+is {name}`TauCeti.Quaternion.tensorSelfAlgEquivMatrix` in
+{module}`TauCeti.Algebra.CentralSimple.Quaternion`. See P. Gille, T. Szamuely, _Central Simple
+Algebras and Galois Cohomology_, CUP (2006), §1.1 and §2.4.
 -/
 
 public section
@@ -68,38 +76,39 @@ namespace TauCeti
 
 namespace Quaternion
 
-/-- **The Brauer class of the real quaternions is not the identity.** `ℍ[ℝ]` is a central division
-algebra over `ℝ` of dimension `4`, and a central division algebra has the identity class only when
-it is one-dimensional, that is, only when it is the base field. -/
+/-- *The Brauer class of the real quaternions is not the identity.* $`\mathbb{H}[\mathbb{R}]` is a
+central division algebra over $`\mathbb{R}` of dimension $`4`, and a central division algebra has
+the identity class only when it is one-dimensional, that is, only when it is the base field. -/
 theorem mk_ne_one : BrauerGroup.mk (CSA.of ℝ ℍ[ℝ]) ≠ 1 := fun h ↦ by
   have h4 := (BrauerGroup.mk_eq_one_iff_finrank_eq_one ℝ ℍ[ℝ]).1 h
   rw [_root_.Quaternion.finrank_eq_four] at h4
   norm_num at h4
 
-/-- **The Brauer class of the real quaternions has order exactly `2`.**
+/-- *The Brauer class of the real quaternions has order exactly $`2`.*
 
-Quaternion conjugation is an `ℝ`-algebra isomorphism `ℍ[ℝ] ≃ₐ[ℝ] ℍ[ℝ]ᵐᵒᵖ` (Mathlib's
-`Quaternion.starAe`), so the class is its own inverse and its order divides `2`; concretely that
-self-inverseness is the isomorphism `ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℝ] M₄(ℝ)` of
-`TauCeti.Quaternion.tensorSelfAlgEquivMatrix`. It is not order `1` because the class is not the
-identity (`TauCeti.Quaternion.mk_ne_one`). -/
+Quaternion conjugation is an $`\mathbb{R}`-algebra isomorphism {lean}`ℍ[ℝ] ≃ₐ[ℝ] ℍ[ℝ]ᵐᵒᵖ` (Mathlib's
+{name}`Quaternion.starAe`), so the class is its own inverse and its order divides $`2`; concretely
+that self-inverseness is the isomorphism
+$`\mathbb{H}[\mathbb{R}] \otimes_{\mathbb{R}} \mathbb{H}[\mathbb{R}] \simeq_{\mathbb{R}\text{-alg}} M_4(\mathbb{R})`
+of {name}`TauCeti.Quaternion.tensorSelfAlgEquivMatrix`. It is not order $`1` because the class is
+not the identity ({name}`TauCeti.Quaternion.mk_ne_one`). -/
 theorem orderOf_mk_eq_two : orderOf (BrauerGroup.mk (CSA.of ℝ ℍ[ℝ])) = 2 :=
   BrauerGroup.orderOf_mk_eq_two_of_algEquiv_op _root_.Quaternion.starAe mk_ne_one
 
-/-- **The Brauer group of the reals is not trivial**, witnessed by the class of `ℍ[ℝ]`. Contrast
-`TauCeti.subsingleton_brauerGroup_of_isAlgClosed` and
-`TauCeti.subsingleton_brauerGroup_of_finite`: over `ℝ` there is a central division algebra other
-than the base field, so the Brauer group has something in it.
+/-- *The Brauer group of the reals is not trivial*, witnessed by the class of
+$`\mathbb{H}[\mathbb{R}]`. Contrast {name}`TauCeti.subsingleton_brauerGroup_of_isAlgClosed` and
+{name}`TauCeti.subsingleton_brauerGroup_of_finite`: over $`\mathbb{R}` there is a central division
+algebra other than the base field, so the Brauer group has something in it.
 
-The universes are pinned because `BrauerGroup.{u, v}` carries its group structure, hence its
-identity element, only for `v = u`. -/
+The universes are pinned because {forward_lean}`BrauerGroup.{u, v}` carries its group structure,
+hence its identity element, only for $`v = u`. -/
 theorem nontrivial_brauerGroup : Nontrivial (BrauerGroup.{0, 0} ℝ) :=
   ⟨⟨BrauerGroup.mk (CSA.of ℝ ℍ[ℝ]), 1, mk_ne_one⟩⟩
 
 end Quaternion
 
-/-- Over `ℝ`, the quaternion symbol `[(-1, -1)]` is the Brauer class of Hamilton's quaternions
-`ℍ[ℝ]`. -/
+/-- Over $`\mathbb{R}`, the quaternion symbol $`[(-1, -1)]` is the Brauer class of Hamilton's
+quaternions $`\mathbb{H}[\mathbb{R}]`. -/
 theorem BrauerGroup.quaternionClass_neg_one_neg_one_real :
     BrauerGroup.quaternionClass (-1 : ℝˣ) (-1) = BrauerGroup.mk (CSA.of ℝ ℍ[ℝ]) :=
   (BrauerGroup.mk_eq_quaternionClass_neg_one_neg_one_of_algEquiv AlgEquiv.refl).symm
@@ -113,17 +122,17 @@ example : BrauerGroup.quaternionClass (-1 : ℝˣ) (-1) ≠ 1 := by
   rw [BrauerGroup.quaternionClass_neg_one_neg_one_real]
   exact Quaternion.mk_ne_one
 
-/-- **The Brauer class of the real quaternions is its own inverse.** Quaternion conjugation is an
+/-- *The Brauer class of the real quaternions is its own inverse.* Quaternion conjugation is an
 `ℝ`-algebra isomorphism `ℍ[ℝ] ≃ₐ[ℝ] ℍ[ℝ]ᵐᵒᵖ` (Mathlib's `Quaternion.starAe`), so this is
 `TauCeti.BrauerGroup.inv_mk_eq_mk_of_algEquiv_op`; concretely it is the isomorphism
 `ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] ≃ₐ[ℝ] M₄(ℝ)` of `TauCeti.Quaternion.tensorSelfAlgEquivMatrix`. -/
 example : (BrauerGroup.mk (CSA.of ℝ ℍ[ℝ]))⁻¹ = BrauerGroup.mk (CSA.of ℝ ℍ[ℝ]) :=
   BrauerGroup.inv_mk_eq_mk_of_algEquiv_op _root_.Quaternion.starAe
 
-/-- **Complexification kills the Brauer class of the real quaternions**, because `ℂ` is
+/-- *Complexification kills the Brauer class of the real quaternions*, because `ℂ` is
 algebraically closed and so has trivial Brauer group.
 
-By `TauCeti.Quaternion.mk_ne_one` this is a *nontrivial* class being killed, so the kernel of
+By `TauCeti.Quaternion.mk_ne_one` this is a _nontrivial_ class being killed, so the kernel of
 `TauCeti.BrauerGroup.baseChange ℝ ℂ` is strictly larger than the trivial subgroup: `ℍ[ℝ]` is not
 already split over `ℝ`. -/
 example : BrauerGroup.baseChange ℝ ℂ (BrauerGroup.mk (CSA.of ℝ ℍ[ℝ])) = 1 := by

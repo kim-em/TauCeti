@@ -16,23 +16,31 @@ import Mathlib.Algebra.Order.Pi
 import Mathlib.Algebra.Order.Sub.Prod
 import TauCeti.Algebra.BigOperators.Pi
 import TauCeti.Data.Finsupp.Choose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multi-index binomial coefficient
 
-For multi-indices `α β : ι → ℕ` over a finite type, `TauCeti.multiIndexChoose α β` is the
-binomial coefficient `(α choose β) = ∏ᵢ (αᵢ choose βᵢ)`. It vanishes exactly when `¬β ≤ α`
-(`TauCeti.multiIndexChoose_eq_zero_iff`, `TauCeti.multiIndexChoose_pos_iff`) and satisfies
-Pascal's rule in each coordinate (`TauCeti.multiIndexChoose_add_single`); both are transported
-from the finitely supported form `Finsupp.prod_choose_eq_zero_iff` and
-`Finsupp.prod_choose_add_single` through `Finsupp.equivFunOnFinite`, along the comparison
-`TauCeti.multiIndexChoose_eq_finsupp_prod`. Summed against an arbitrary
-family, Pascal's rule reads
-`Σ_{β ≤ α + eᵢ} (α + eᵢ choose β) T β = Σ_{β ≤ α} (α choose β) (T (β + eᵢ) + T β)`
-(`TauCeti.sum_Iic_add_single_multiIndexChoose`), the inductive step of multi-index Leibniz rules.
+For multi-indices $`\alpha \beta : \iota \to \mathbb{N}` over a finite type,
+{forward}`TauCeti.multiIndexChoose` sends them to the binomial coefficient
+$`\binom{\alpha}{\beta} = \prod_i \binom{\alpha_i}{\beta_i}`. It vanishes exactly when
+$`\neg\beta \le \alpha` ({forward}`TauCeti.multiIndexChoose_eq_zero_iff`,
+{forward}`TauCeti.multiIndexChoose_pos_iff`) and satisfies Pascal's rule in each coordinate
+({forward}`TauCeti.multiIndexChoose_add_single`); both are transported from the finitely supported
+form {name}`Finsupp.prod_choose_eq_zero_iff` and {name}`Finsupp.prod_choose_add_single` through
+{name}`Finsupp.equivFunOnFinite`, along the comparison
+{forward}`TauCeti.multiIndexChoose_eq_finsupp_prod`. Summed against an arbitrary family, Pascal's
+rule reads
+$`\sum_{\beta \le \alpha + e_i} \binom{\alpha + e_i}{\beta} T(\beta) = \sum_{\beta \le \alpha} \binom{\alpha}{\beta} \left(T(\beta + e_i) + T(\beta)\right)`
+({forward}`TauCeti.sum_Iic_add_single_multiIndexChoose`), the inductive step of multi-index Leibniz
+rules.
 
-The multi-indices of order `|α| = Σᵢ αᵢ ≤ r` form the finite set `TauCeti.multiIndicesLE ι r`
-(`TauCeti.mem_multiIndicesLE`); for `r = 0` it is `{0}` (`TauCeti.multiIndicesLE_zero`).
+The multi-indices of order $`|\alpha| = \Sigma_i \alpha_i \le r` form the finite set
+{forward}`TauCeti.multiIndicesLE` (taking $`\iota` and $`r` explicitly;
+{forward}`TauCeti.mem_multiIndicesLE`); for $`r = 0` it is $`\{0\}`
+({forward}`TauCeti.multiIndicesLE_zero`).
 -/
 
 public section
@@ -43,7 +51,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The multi-index binomial coefficient `(α choose β) = ∏ᵢ (αᵢ choose βᵢ)`. -/
+/-- The multi-index binomial coefficient
+$`\binom{\alpha}{\beta} = \prod_i \binom{\alpha_i}{\beta_i}`. -/
 def multiIndexChoose (α β : ι → ℕ) : ℕ := ∏ i, (α i).choose (β i)
 
 /-- The multi-index binomial coefficient is the product of the coordinate binomial coefficients. -/
@@ -51,44 +60,46 @@ theorem multiIndexChoose_def (α β : ι → ℕ) :
     multiIndexChoose α β = ∏ i, (α i).choose (β i) := by
   rw [multiIndexChoose]
 
-/-- Choosing the zero multi-index gives `1`. -/
+/-- Choosing the zero multi-index gives $`1`. -/
 @[simp]
 theorem multiIndexChoose_zero_right (α : ι → ℕ) : multiIndexChoose α 0 = 1 := by
   simp [multiIndexChoose]
 
-/-- Choosing all of a multi-index gives `1`. -/
+/-- Choosing all of a multi-index gives $`1`. -/
 @[simp]
 theorem multiIndexChoose_self (α : ι → ℕ) : multiIndexChoose α α = 1 := by
   simp [multiIndexChoose]
 
 /-- The multi-index binomial coefficient is the finitely supported product
-`β.prod fun j k ↦ (α j).choose k` of `TauCeti/Data/Finsupp/Choose.lean`, with `α` and `β`
-transported along `Finsupp.equivFunOnFinite`. This bridges the function and the finitely
-supported encodings of multi-indices. -/
+{lean}`(Finsupp.equivFunOnFinite.symm β).prod fun j k ↦ (Finsupp.equivFunOnFinite.symm α j).choose k`
+of {module}`TauCeti.Data.Finsupp.Choose`, with {lean}`α` and {lean}`β` transported along
+{name}`Finsupp.equivFunOnFinite`. This bridges the function and the finitely supported encodings of
+multi-indices. -/
 theorem multiIndexChoose_eq_finsupp_prod (α β : ι → ℕ) :
     multiIndexChoose α β = (Finsupp.equivFunOnFinite.symm β).prod
       fun j k ↦ (Finsupp.equivFunOnFinite.symm α j).choose k := by
   rw [multiIndexChoose_def, Finsupp.prod_fintype _ _ fun _ ↦ Nat.choose_zero_right _]
   simp
 
-/-- The multi-index binomial coefficient vanishes exactly when `¬β ≤ α`. -/
+/-- The multi-index binomial coefficient vanishes exactly when $`\neg\beta \le \alpha`. -/
 theorem multiIndexChoose_eq_zero_iff {α β : ι → ℕ} : multiIndexChoose α β = 0 ↔ ¬β ≤ α := by
   rw [multiIndexChoose_eq_finsupp_prod, Finsupp.prod_choose_eq_zero_iff]
   simp [Finsupp.le_def, Pi.le_def]
 
-/-- The multi-index binomial coefficient is positive exactly when `β ≤ α`. -/
+/-- The multi-index binomial coefficient is positive exactly when $`\beta \le \alpha`. -/
 theorem multiIndexChoose_pos_iff {α β : ι → ℕ} : 0 < multiIndexChoose α β ↔ β ≤ α := by
   rw [Nat.pos_iff_ne_zero, Ne, multiIndexChoose_eq_zero_iff, not_not]
 
-/-- The multi-index binomial coefficient vanishes unless `β ≤ α`. -/
+/-- The multi-index binomial coefficient vanishes unless $`\beta \le \alpha`. -/
 theorem multiIndexChoose_eq_zero_of_not_le {α β : ι → ℕ} (h : ¬β ≤ α) :
     multiIndexChoose α β = 0 :=
   multiIndexChoose_eq_zero_iff.2 h
 
 variable [DecidableEq ι]
 
-/-- Pascal's rule in the `i`th coordinate:
-`(α + eᵢ choose β) = [βᵢ > 0] (α choose β − eᵢ) + (α choose β)`. -/
+/-- Pascal's rule in the {lean}`i`th coordinate:
+$`\binom{\alpha + e_i}{\beta} = [\beta_i > 0] \binom{\alpha}{\beta - e_i} + \binom{\alpha}{\beta}`.
+-/
 theorem multiIndexChoose_add_single (α β : ι → ℕ) (i : ι) :
     multiIndexChoose (α + Pi.single i 1) β =
       (if 0 < β i then multiIndexChoose α (β - Pi.single i 1) else 0) + multiIndexChoose α β := by
@@ -104,19 +115,20 @@ theorem multiIndexChoose_add_single (α β : ι → ℕ) (i : ι) :
     multiIndexChoose_eq_finsupp_prod, h₁, h₂, Finsupp.prod_choose_add_single, add_comm]
   simp [Nat.pos_iff_ne_zero, ite_not]
 
-/-- Pascal's rule in the `i`th coordinate: if `βᵢ > 0`, then
-`(α + eᵢ choose β) = (α choose β − eᵢ) + (α choose β)`. -/
+/-- Pascal's rule in the {lean}`i`th coordinate: if $`\beta_i > 0`, then
+$`\binom{\alpha + e_i}{\beta} = \binom{\alpha}{\beta - e_i} + \binom{\alpha}{\beta}`. -/
 theorem multiIndexChoose_add_single_of_pos (α β : ι → ℕ) (i : ι) (hβ : 0 < β i) :
     multiIndexChoose (α + Pi.single i 1) β =
       multiIndexChoose α (β - Pi.single i 1) + multiIndexChoose α β := by
   rw [multiIndexChoose_add_single, ite_eq_left hβ]
 
-/-- Pascal's rule in the `i`th coordinate when `βᵢ = 0`: `(α + eᵢ choose β) = (α choose β)`. -/
+/-- Pascal's rule in the {lean}`i`th coordinate when $`\beta_i = 0`:
+$`\binom{\alpha + e_i}{\beta} = \binom{\alpha}{\beta}`. -/
 theorem multiIndexChoose_add_single_of_eq_zero (α β : ι → ℕ) (i : ι) (hβ : β i = 0) :
     multiIndexChoose (α + Pi.single i 1) β = multiIndexChoose α β := by
   rw [multiIndexChoose_add_single, ite_eq_right hβ.not_gt, zero_add]
 
-/-- Reindexing the second Pascal summand by `β ↦ β + eᵢ`. -/
+/-- Reindexing the second Pascal summand by $`\beta \mapsto \beta + e_i`. -/
 private theorem sum_Iic_add_single_pascal {E : Type*} [AddCommMonoid E] (α : ι → ℕ) (i : ι)
     (f : (ι → ℕ) → E) :
     ∑ β ∈ Iic (α + Pi.single i 1),
@@ -136,7 +148,8 @@ private theorem sum_Iic_add_single_pascal {E : Type*} [AddCommMonoid E] (α : ι
     · simp
 
 /-- Pascal's rule summed over multi-indices:
-`Σ_{β ≤ α + eᵢ} (α + eᵢ choose β) T β = Σ_{β ≤ α} (α choose β) (T (β + eᵢ) + T β)`. -/
+$`\sum_{\beta \le \alpha + e_i} \binom{\alpha + e_i}{\beta} T(\beta) = \sum_{\beta \le \alpha} \binom{\alpha}{\beta} \left(T(\beta + e_i) + T(\beta)\right)`.
+-/
 theorem sum_Iic_add_single_multiIndexChoose {E : Type*} [AddCommMonoid E] (α : ι → ℕ) (i : ι)
     (T : (ι → ℕ) → E) :
     ∑ β ∈ Iic (α + Pi.single i 1), multiIndexChoose (α + Pi.single i 1) β • T β =
@@ -148,26 +161,27 @@ theorem sum_Iic_add_single_multiIndexChoose {E : Type*} [AddCommMonoid E] (α : 
     fun β _ hβ ↦ ?_).symm
   rw [multiIndexChoose_eq_zero_of_not_le (mt mem_Iic.2 hβ), zero_smul]
 
-/-! ### Multi-indices of bounded order -/
+/-! ## Multi-indices of bounded order -/
 
 variable (ι) in
-/-- The multi-indices `α : ι → ℕ` of order `|α| = Σᵢ αᵢ ≤ r`. -/
+/-- The multi-indices $`\alpha : \iota \to \mathbb{N}` of order
+$`|\alpha| = \Sigma_i \alpha_i \le r`. -/
 def multiIndicesLE (r : ℕ) : Finset (ι → ℕ) :=
   (Iic fun _ ↦ r).filter fun α ↦ ∑ i, α i ≤ r
 
-/-- A multi-index lies in `multiIndicesLE ι r` exactly when its order is at most `r`. -/
+/-- A multi-index lies in {lean}`multiIndicesLE ι r` exactly when its order is at most {lean}`r`. -/
 @[simp] theorem mem_multiIndicesLE {r : ℕ} {α : ι → ℕ} :
     α ∈ multiIndicesLE ι r ↔ ∑ i, α i ≤ r := by
   rw [multiIndicesLE, mem_filter, mem_Iic, and_iff_right_iff_imp]
   intro hα i
   exact (Finset.single_le_sum (fun l _ ↦ Nat.zero_le (α l)) (mem_univ i)).trans hα
 
-/-- The zero multi-index lies in `multiIndicesLE ι r` for every `r`. -/
+/-- The zero multi-index lies in {lean}`multiIndicesLE ι r` for every {lean}`r`. -/
 theorem zero_mem_multiIndicesLE (r : ℕ) : (0 : ι → ℕ) ∈ multiIndicesLE ι r := by
   simp
 
 variable (ι) in
-/-- The only multi-index of order `0` is `0`. -/
+/-- The only multi-index of order $`0` is $`0`. -/
 @[simp] theorem multiIndicesLE_zero : multiIndicesLE ι 0 = {0} := by
   ext α
   simp only [mem_multiIndicesLE, Nat.le_zero, sum_eq_zero_iff, mem_univ, true_implies,

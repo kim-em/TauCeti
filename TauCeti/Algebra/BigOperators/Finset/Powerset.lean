@@ -17,66 +17,74 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting products and sums over the subsets of a finite set
 
-A product (or sum) over all subsets of a finite set `s` with at least two elements splits into four
-parts: the empty set, the singletons, the subsets with at least two elements other than `s`, and
-`s` itself. This is the bookkeeping behind expansions of the form
-`∏_{i ∈ s} (1 + x_i) = ∑_{S ⊆ s} ∏_{i ∈ S} x_i`, where the four parts are the constant term, the
-linear terms, the mixed terms, and the top-degree term.
+A product (or sum) over all subsets of a finite set $`s` with at least two elements splits into four
+parts: the empty set, the singletons, the subsets with at least two elements other than $`s`, and
+$`s` itself. This is the bookkeeping behind expansions of the form
+$`\prod_{i \in s} (1 + x_i) = \sum_{S \subseteq s} \prod_{i \in S} x_i`, where the four parts are
+the constant term, the linear terms, the mixed terms, and the top-degree term.
 
-A product over the `n + 1`-element subsets of `insert a s`, with `a ∉ s`, splits into the
-product over the `n + 1`-element subsets of `s` and the product over the sets `insert a t` with `t`
-an `n`-element subset of `s`. This is the inductive step for elementary symmetric sums.
+A product over the $`n + 1`-element subsets of $`\operatorname{insert}(a, s)`, with $`a \notin s`,
+splits into the product over the $`n + 1`-element subsets of $`s` and the product over the sets
+$`\operatorname{insert}(a, t)` with $`t` an $`n`-element subset of $`s`. This is the inductive step
+for elementary symmetric sums.
 
-For a family commuting pairwise only on `s`, a sum of noncommutative products over the
-`n`-element subsets of `u ⊆ s` can be rewritten with the family extended by zero outside `s`,
-which commutes pairwise everywhere.
+For a family commuting pairwise only on $`s`, a sum of noncommutative products over the $`n`-element
+subsets of $`u \subseteq s` can be rewritten with the family extended by zero outside $`s`, which
+commutes pairwise everywhere.
 
-Over a commutative ring without zero divisors in which `2 ≠ 0`, the sign characters
-`S ↦ (-1)^|S ∩ Q|` on the subsets of a finite set `J` are linearly independent.
+Over a commutative ring without zero divisors in which $`2 \ne 0`, the sign characters
+$`S \mapsto (-1)^{|S \cap Q|}` on the subsets of a finite set $`J` are linearly independent.
 
 ## Main results
 
-* `Finset.prod_powerset_eq_singleton_mul_prod_pair`,
-  `Finset.sum_powerset_eq_singleton_add_sum_pair`: a product or sum supported on singletons
+* {forward}`Finset.prod_powerset_eq_singleton_mul_prod_pair`,
+  {forward}`Finset.sum_powerset_eq_singleton_add_sum_pair`: a product or sum supported on singletons
   and pairs containing a fixed element.
 
-* `TauCeti.eq_zero_of_sum_powerset_neg_one_pow_card_inter`: the sign characters
-  `S ↦ (-1)^|S ∩ Q|` separate the subsets of a finite set when `2 ≠ 0`.
-* `TauCeti.prod_powerset_eq_mul_prod_singleton_mul_prod_filter_mul`,
-  `TauCeti.sum_powerset_eq_add_sum_singleton_add_sum_filter_add`: the four-part splitting.
-* `Finset.prod_powersetCard_one`, `Finset.sum_powersetCard_one`: a product or sum over the
-  one-element subsets of `s` is the product or sum over the singletons of elements of `s`.
-* `Finset.prod_powersetCard_succ_insert`, `Finset.sum_powersetCard_succ_insert`: splitting over
-  the `n + 1`-element subsets of `insert a s`.
-* `Finset.sum_powerset_insert_neg_one_pow_smul`: a signed sum over the subsets of `insert a s` as a
-  signed sum of the differences `f (insert a t) - f t` over the subsets of `s`; with ring
-  multiplication in place of integer scalars, `Finset.sum_powerset_insert_neg_one_pow_mul`.
-* `Finset.prod_powersetCard_prod`, `Finset.sum_powersetCard_sum`: double counting, each element
-  lying in `(#s - 1).choose (n - 1)` of the `n`-element subsets.
-* `Finset.sum_noncommProd_powersetCard_eq_indicator`: sums of noncommutative products over
-  `n`-element subsets, rewritten with the family extended by zero.
-* `Finset.sum_noncommProd_powersetCard_succ_insert`: the recursion for the sum of the products
-  over the `n + 1`-element subsets when an index is added to `s`, and
-  `Finset.sum_noncommProd_powersetCard_succ_insert_of_pairwise_commute`, the same recursion as
-  sums over `powersetCard` for a family commuting pairwise everywhere.
-* `Finset.sum_powerset_filter_card`: a sum over the subsets of `s` with cardinality in a given set,
-  of a function of the cardinality, grouped by cardinality.
-* `Finset.sum_powerset_card`: the sum of the cardinalities of all subsets of `s` equals
-  `#s * 2 ^ (#s - 1)`.
-* `Finset.prod_powerset_eq_mul_prod_insert_max`, `Finset.sum_powerset_eq_add_sum_insert_max`:
-  splitting a product or sum over `u.powerset` in a linear order into `∅` and nonempty subsets
-  grouped by their maximum element.
-* `Finset.exists_sum_eq_zero_and_forall_sum_sdiff_ne_zero`: removing a vanishing subsum can
+* {forward}`TauCeti.eq_zero_of_sum_powerset_neg_one_pow_card_inter`: the sign characters
+  $`S \mapsto (-1)^{|S \cap Q|}` separate the subsets of a finite set when $`2 \ne 0`.
+* {forward}`TauCeti.prod_powerset_eq_mul_prod_singleton_mul_prod_filter_mul`,
+  {forward}`TauCeti.sum_powerset_eq_add_sum_singleton_add_sum_filter_add`: the four-part splitting.
+* {forward}`Finset.prod_powersetCard_one`, {forward}`Finset.sum_powersetCard_one`: a product or sum
+  over the one-element subsets of $`s` is the product or sum over the singletons of elements of
+  $`s`.
+* {forward}`Finset.prod_powersetCard_succ_insert`, {forward}`Finset.sum_powersetCard_succ_insert`:
+  splitting over the $`n + 1`-element subsets of $`\operatorname{insert}(a, s)`.
+* {forward}`Finset.sum_powerset_insert_neg_one_pow_smul`: a signed sum over the subsets of
+  $`\operatorname{insert}(a, s)` as a signed sum of the differences
+  $`f(\operatorname{insert}(a, t)) - f(t)` over the subsets of $`s`; with ring multiplication in
+  place of integer scalars, {forward}`Finset.sum_powerset_insert_neg_one_pow_mul`.
+* {forward}`Finset.prod_powersetCard_prod`, {forward}`Finset.sum_powersetCard_sum`: double counting,
+  each element lying in $`\binom{\#s - 1}{n - 1}` of the $`n`-element subsets.
+* {forward}`Finset.sum_noncommProd_powersetCard_eq_indicator`: sums of noncommutative products over
+  $`n`-element subsets, rewritten with the family extended by zero.
+* {forward}`Finset.sum_noncommProd_powersetCard_succ_insert`: the recursion for the sum of the
+  products over the $`n + 1`-element subsets when an index is added to $`s`, and
+  {forward}`Finset.sum_noncommProd_powersetCard_succ_insert_of_pairwise_commute`, the same recursion
+  as sums over {forward_lean (ns := Finset.sum_powerset_eq_singleton_add_sum_pair)}`powersetCard`
+  for a family commuting pairwise everywhere.
+* {forward}`Finset.sum_powerset_filter_card`: a sum over the subsets of $`s` with cardinality in a
+  given set, of a function of the cardinality, grouped by cardinality.
+* {forward}`Finset.sum_powerset_card`: the sum of the cardinalities of all subsets of $`s` equals
+  $`\#s \cdot 2^{\#s - 1}`.
+* {forward}`Finset.prod_powerset_eq_mul_prod_insert_max`,
+  {forward}`Finset.sum_powerset_eq_add_sum_insert_max`: splitting a product or sum over
+  {name}`Finset.powerset` of $`u` in a linear order into $`\emptyset` and nonempty subsets grouped
+  by their maximum element.
+* {forward}`Finset.exists_sum_eq_zero_and_forall_sum_sdiff_ne_zero`: removing a vanishing subsum can
   leave a subsum with the same total and with no nonempty vanishing subsum.
-* `Finset.exists_minimal_nonempty_subsum_eq`: a sum over a nonempty finset has an
+* {forward}`Finset.exists_minimal_nonempty_subsum_eq`: a sum over a nonempty finset has an
   inclusion-minimal nonempty subsum with the same total, including when the total is zero.
-* `TauCeti.exists_minimal_subprod_eq_one`, `TauCeti.exists_minimal_vanishing_subsum`: a trivial
-  product with a nontrivial factor has a minimal trivial subproduct with at least two factors, and
-  likewise for sums.
+* {forward}`TauCeti.exists_minimal_subprod_eq_one`,
+  {forward}`TauCeti.exists_minimal_vanishing_subsum`: a trivial product with a nontrivial factor has
+  a minimal trivial subproduct with at least two factors, and likewise for sums.
 -/
 
 public section
@@ -87,17 +95,19 @@ namespace Finset
 
 variable {α β : Type*} [CommMonoid β]
 
-/-- A product over subsets of `s` that is one on sets not containing `i` and on sets of more
-than two elements is the singleton factor times the pair factors containing `i`.
+/-- A product over subsets of {lean}`s` that is one on sets not containing {lean}`i` and on sets of
+more than two elements is the singleton factor times the pair factors containing {lean}`i`.
 
-Adapted from `sum_finset_eq_singleton_add_sum_pair` in B. Braams's `lean-MSSS`,
-`MSSS/Lattice/MarkovField.lean` (<https://github.com/bjbraams/lean-MSSS>). -/
-@[to_additive /-- A sum over subsets of `s` that vanishes
-on sets not containing `i` and on sets of more than two elements is the singleton term plus
-the pair terms containing `i`.
+Adapted from the source's singleton-plus-pairs splitting lemma in B. Braams's
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS), MSSS/Lattice/MarkovField.lean
+({url}`https://github.com/bjbraams/lean-MSSS`). -/
+@[to_additive /-- A sum over subsets of {lean}`s` that vanishes
+on sets not containing {lean}`i` and on sets of more than two elements is the singleton term plus
+the pair terms containing {lean}`i`.
 
-Adapted from `sum_finset_eq_singleton_add_sum_pair` in B. Braams's `lean-MSSS`,
-`MSSS/Lattice/MarkovField.lean` (<https://github.com/bjbraams/lean-MSSS>). -/]
+Adapted from the source's singleton-plus-pairs splitting lemma in B. Braams's
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS), MSSS/Lattice/MarkovField.lean
+({url}`https://github.com/bjbraams/lean-MSSS`). -/]
 theorem prod_powerset_eq_singleton_mul_prod_pair [DecidableEq α]
     (s : Finset α) (f : Finset α → β) {i : α} (hi : i ∈ s)
     (hz : ∀ T ⊆ s, i ∉ T ∨ 2 < T.card → f T = 1) :
@@ -136,20 +146,20 @@ theorem prod_powerset_eq_singleton_mul_prod_pair [DecidableEq α]
     refine ht (mem_insert_of_mem (mem_image.2 ⟨j, mem_erase.2 ⟨hji, hjs⟩, ?_⟩))
     rw [← hj, insert_erase hiT]
 
-/-- A product over the one-element subsets of `s` is the product over the singletons `{i}` of
-the elements `i ∈ s`. -/
-@[to_additive sum_powersetCard_one /-- A sum over the one-element subsets of `s` is the sum over
-the singletons `{i}` of the elements `i ∈ s`. -/]
+/-- A product over the one-element subsets of {lean}`s` is the product over the singletons $`\{i\}`
+of the elements $`i \in s`. -/
+@[to_additive sum_powersetCard_one /-- A sum over the one-element subsets of {lean}`s` is the sum
+over the singletons $`\{i\}` of the elements $`i \in s`. -/]
 theorem prod_powersetCard_one (s : Finset α) (f : Finset α → β) :
     ∏ t ∈ s.powersetCard 1, f t = ∏ i ∈ s, f {i} := by
   simp [powersetCard_one]
 
-/-- A product over the `n + 1`-element subsets of `insert a s`, with `a ∉ s`, is the product over
-the `n + 1`-element subsets of `s` times the product over the sets `insert a t` with `t` an
-`n`-element subset of `s`. -/
-@[to_additive /-- A sum over the `n + 1`-element subsets of `insert a s`, with `a ∉ s`, is the sum
-over the `n + 1`-element subsets of `s` plus the sum over the sets `insert a t` with `t` an
-`n`-element subset of `s`. -/]
+/-- A product over the $`n + 1`-element subsets of {lean}`insert a s`, with $`a \notin s`, is the
+product over the $`n + 1`-element subsets of {lean}`s` times the product over the sets
+$`\operatorname{insert}(a, t)` with $`t` an {lean}`n`-element subset of {lean}`s`. -/
+@[to_additive /-- A sum over the $`n + 1`-element subsets of {lean}`insert a s`, with $`a \notin s`,
+is the sum over the $`n + 1`-element subsets of {lean}`s` plus the sum over the sets
+$`\operatorname{insert}(a, t)` with $`t` an {lean}`n`-element subset of {lean}`s`. -/]
 theorem prod_powersetCard_succ_insert [DecidableEq α] {s : Finset α} {a : α} (ha : a ∉ s)
     (n : ℕ) (f : Finset α → β) :
     ∏ t ∈ (insert a s).powersetCard (n + 1), f t =
@@ -159,15 +169,17 @@ theorem prod_powersetCard_succ_insert [DecidableEq α] {s : Finset α} {a : α} 
       notMem_mono (mem_powersetCard.1 ht).1 ha
   · aesop (add simp [disjoint_left, insert_subset_iff, mem_powersetCard])
 
-/-- **A signed sum over the subsets of `insert a s` is a signed sum of differences.** For `a ∉ s`,
-the sets `t ∌ a` and `insert a t` pair up: `∑_{t ⊆ insert a s} (-1)^{|insert a s| - |t|} f t`
-is `∑_{t ⊆ s} (-1)^{|s| - |t|} (f (insert a t) - f t)`.
-The signs act by integer scalar multiplication on an additive commutative group. This is one
-step of the Möbius transform on the Boolean lattice.
+/-- *A signed sum over the subsets of {lean}`insert a s` is a signed sum of differences.* For
+$`a \notin s`, the sets $`t \not\ni a` and $`\operatorname{insert}(a, t)` pair up:
+$`\sum_{t \subseteq \operatorname{insert}(a, s)} (-1)^{|\operatorname{insert}(a, s)| - |t|} f(t)` is
+$`\sum_{t \subseteq s} (-1)^{|s| - |t|} (f(\operatorname{insert}(a, t)) - f(t))`. The signs act by
+integer scalar multiplication on an additive commutative group. This is one step of the Möbius
+transform on the Boolean lattice.
 
-Adapted from the local `hsplit` proof in `canonicalPotential_eq_zero_of_not_isClique` in
-`MSSS/Lattice/MarkovField.lean` of B. Braams's `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), generalized to additive commutative groups. -/
+Adapted from the local hsplit proof in the source's lemma that the canonical potential vanishes off
+cliques in MSSS/Lattice/MarkovField.lean of B. Braams's
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS) ({url}`https://github.com/bjbraams/lean-MSSS`),
+generalized to additive commutative groups. -/
 theorem sum_powerset_insert_neg_one_pow_smul {M : Type*} [AddCommGroup M] [DecidableEq α]
     {s : Finset α} {a : α} (ha : a ∉ s) (f : Finset α → M) :
     ∑ t ∈ (insert a s).powerset, (-1 : ℤ) ^ (#(insert a s) - #t) • f t =
@@ -180,9 +192,10 @@ theorem sum_powerset_insert_neg_one_pow_smul {M : Type*} [AddCommGroup M] [Decid
   rw [card_insert_of_notMem ha, card_insert_of_notMem hat, Nat.add_sub_add_right, hexp]
   simp only [pow_succ, mul_neg_one, neg_zsmul, zsmul_sub, neg_add_eq_sub]
 
-/-- `Finset.sum_powerset_insert_neg_one_pow_smul` with the signs multiplying ring elements:
-for `a ∉ s`, `∑_{t ⊆ insert a s} (-1)^{|insert a s| - |t|} f t` is
-`∑_{t ⊆ s} (-1)^{|s| - |t|} (f (insert a t) - f t)`. -/
+/-- {name}`Finset.sum_powerset_insert_neg_one_pow_smul` with the signs multiplying ring elements:
+for $`a \notin s`,
+$`\sum_{t \subseteq \operatorname{insert}(a, s)} (-1)^{|\operatorname{insert}(a, s)| - |t|} f(t)` is
+$`\sum_{t \subseteq s} (-1)^{|s| - |t|} (f(\operatorname{insert}(a, t)) - f(t))`. -/
 theorem sum_powerset_insert_neg_one_pow_mul {R : Type*} [Ring R] [DecidableEq α]
     {s : Finset α} {a : α} (ha : a ∉ s) (f : Finset α → R) :
     ∑ t ∈ (insert a s).powerset, (-1 : R) ^ (#(insert a s) - #t) * f t =
@@ -190,12 +203,14 @@ theorem sum_powerset_insert_neg_one_pow_mul {R : Type*} [Ring R] [DecidableEq α
   simpa only [zsmul_eq_mul, Int.cast_pow, Int.cast_neg, Int.cast_one] using
     sum_powerset_insert_neg_one_pow_smul ha f
 
-/-- **Double counting over the `n`-element subsets**: for `0 < n`, each element of `s` lies in
-`(#s - 1).choose (n - 1)` of the `n`-element subsets of `s`, so the product over these subsets of
-the products over their elements is `(∏ i ∈ s, f i) ^ (#s - 1).choose (n - 1)`. -/
-@[to_additive /-- **Double counting over the `n`-element subsets**: for `0 < n`, each element of
-`s` lies in `(#s - 1).choose (n - 1)` of the `n`-element subsets of `s`, so the sum over these
-subsets of the sums over their elements is `(#s - 1).choose (n - 1) • ∑ i ∈ s, f i`. -/]
+/-- *Double counting over the {lean}`n`-element subsets*: for $`0 < n`, each element of {lean}`s`
+lies in {lean}`(#s - 1).choose (n - 1)` of the {lean}`n`-element subsets of {lean}`s`, so the
+product over these subsets of the products over their elements is
+{lean}`(∏ i ∈ s, f i) ^ (#s - 1).choose (n - 1)`. -/
+@[to_additive /-- *Double counting over the {lean}`n`-element subsets*: for $`0 < n`, each element
+of {lean}`s` lies in {lean}`(#s - 1).choose (n - 1)` of the {lean}`n`-element subsets of {lean}`s`,
+so the sum over these subsets of the sums over their elements is
+{lean}`(#s - 1).choose (n - 1) • ∑ i ∈ s, f i`. -/]
 theorem prod_powersetCard_prod {n : ℕ} (hn : 0 < n) (s : Finset α) (f : α → β) :
     ∏ t ∈ s.powersetCard n, ∏ i ∈ t, f i = (∏ i ∈ s, f i) ^ (#s - 1).choose (n - 1) := by
   classical
@@ -207,8 +222,9 @@ theorem prod_powersetCard_prod {n : ℕ} (hn : 0 < n) (s : Finset α) (f : α �
     simp only [mem_filter, mem_powersetCard, singleton_subset_iff]
     exact ⟨fun h ↦ ⟨h, h.1.1 h.2⟩, fun h ↦ h.1⟩
 
-/-- For `u ⊆ s` and a family commuting pairwise on `s`, the sum of the products over the
-`n`-element subsets of `u` is the corresponding sum for the family extended by zero outside `s`. -/
+/-- For $`u \subseteq s` and a family commuting pairwise on {lean}`s`, the sum of the products over
+the {lean}`n`-element subsets of {lean}`u` is the corresponding sum for the family extended by zero
+outside {lean}`s`. -/
 theorem sum_noncommProd_powersetCard_eq_indicator {ι R : Type*} [Semiring R] {s u : Finset ι}
     (hu : u ⊆ s) (x : ι → R) (hc : (s : Set ι).Pairwise (Commute on x)) (n : ℕ) :
     ∑ t : u.powersetCard n,
@@ -219,9 +235,9 @@ theorem sum_noncommProd_powersetCard_eq_indicator {ι R : Type*} [Semiring R] {s
   exact sum_congr rfl fun (t : u.powersetCard n) _ ↦ noncommProd_congr rfl (fun i hi ↦
     (Set.indicator_of_mem (mem_coe.2 ((mem_powersetCard.1 t.property).1.trans hu hi)) x).symm) _
 
-/-- With `a ∉ s`, the sum of the products over the `n + 1`-element subsets of `insert a s` of a
-family commuting pairwise everywhere is the corresponding sum over `s` plus `x a` times the sum of
-the products over the `n`-element subsets of `s`. -/
+/-- With $`a \notin s`, the sum of the products over the $`n + 1`-element subsets of
+{lean}`insert a s` of a family commuting pairwise everywhere is the corresponding sum over {lean}`s`
+plus {lean}`x a` times the sum of the products over the {lean}`n`-element subsets of {lean}`s`. -/
 theorem sum_noncommProd_powersetCard_succ_insert_of_pairwise_commute {ι R : Type*} [Semiring R]
     [DecidableEq ι] {s : Finset ι} {a : ι} (ha : a ∉ s) (x : ι → R) (hc : Pairwise (Commute on x))
     (n : ℕ) :
@@ -232,9 +248,10 @@ theorem sum_noncommProd_powersetCard_succ_insert_of_pairwise_commute {ι R : Typ
   exact congrArg _ (sum_congr rfl fun t ht ↦
     noncommProd_insert_of_notMem _ _ _ _ fun h ↦ ha ((mem_powersetCard.1 ht).1 h))
 
-/-- With `a ∉ s`, the sum of the products over the `n + 1`-element subsets of `insert a s` of a
-family commuting pairwise on `insert a s` is the corresponding sum over `s` plus `x a` times the
-sum of the products over the `n`-element subsets of `s`. -/
+/-- With $`a \notin s`, the sum of the products over the $`n + 1`-element subsets of
+{lean}`insert a s` of a family commuting pairwise on {lean}`insert a s` is the corresponding sum
+over {lean}`s` plus {lean}`x a` times the sum of the products over the {lean}`n`-element subsets of
+{lean}`s`. -/
 theorem sum_noncommProd_powersetCard_succ_insert {ι R : Type*} [Semiring R] [DecidableEq ι]
     {s : Finset ι} {a : ι} (ha : a ∉ s) (x : ι → R)
     (hc : ((insert a s : Finset ι) : Set ι).Pairwise (Commute on x)) (n : ℕ) :
@@ -252,7 +269,7 @@ theorem sum_noncommProd_powersetCard_succ_insert {ι R : Type*} [Semiring R] [De
   exact sum_noncommProd_powersetCard_succ_insert_of_pairwise_commute ha _
     hc.pairwise_commute_indicator n
 
-/-- A sum over the subsets of `s` whose cardinality satisfies `p`, of a function of the
+/-- A sum over the subsets of {lean}`s` whose cardinality satisfies {lean}`p`, of a function of the
 cardinality, grouped by cardinality. -/
 theorem sum_powerset_filter_card {ι M : Type*} [AddCommMonoid M] (s : Finset ι) (p : ℕ → Prop)
     [DecidablePred p] (g : ℕ → M) :
@@ -260,15 +277,16 @@ theorem sum_powerset_filter_card {ι M : Type*} [AddCommMonoid M] (s : Finset ι
   rw [sum_filter, sum_powerset_apply_card fun m ↦ if p m then g m else 0, sum_filter]
   simp_rw [smul_ite, nsmul_zero]
 
-/-- The sum of the cardinalities of all subsets of a finite set `s` equals `#s * 2 ^ (#s - 1)`. -/
+/-- The sum of the cardinalities of all subsets of a finite set {lean}`s` equals
+{lean}`#s * 2 ^ (#s - 1)`. -/
 theorem sum_powerset_card {ι : Type*} (s : Finset ι) :
     ∑ t ∈ s.powerset, #t = #s * 2 ^ (#s - 1) := by
   rw [sum_powerset_apply_card (fun n ↦ n)]
   simp_rw [smul_eq_mul, mul_comm ((#s).choose _)]
   exact Nat.sum_range_mul_choose #s
 
-/-- Splitting a product over `u.powerset` in a linear order into `s = ∅` and nonempty subsets
-grouped by their maximum element `j ∈ u`. -/
+/-- Splitting a product over {lean}`u.powerset` in a linear order into $`s = \emptyset` and nonempty
+subsets grouped by their maximum element $`j \in u`. -/
 @[to_additive
   /-- Splitting a sum over `u.powerset` in a linear order into `s = ∅` and nonempty subsets
   grouped by their maximum element `j ∈ u`. -/]
@@ -351,12 +369,12 @@ namespace TauCeti
 open Finset
 open scoped Finset
 
-/-- **A product over the subsets of a finite set `s` with at least two elements splits into four
-parts**: the empty set, the singletons, the subsets with at least two elements other than `s`, and
-`s` itself. -/
-@[to_additive /-- **A sum over the subsets of a finite set `s` with at least two elements splits
-into four parts**: the empty set, the singletons, the subsets with at least two elements other than
-`s`, and `s` itself. -/]
+/-- *A product over the subsets of a finite set {lean}`s` with at least two elements splits into
+four parts*: the empty set, the singletons, the subsets with at least two elements other than
+{lean}`s`, and {lean}`s` itself. -/
+@[to_additive /-- *A sum over the subsets of a finite set {lean}`s` with at least two elements
+splits into four parts*: the empty set, the singletons, the subsets with at least two elements other
+than {lean}`s`, and {lean}`s` itself. -/]
 theorem prod_powerset_eq_mul_prod_singleton_mul_prod_filter_mul {α M : Type*} [DecidableEq α]
     [CommMonoid M] {s : Finset α} (hs : 1 < s.card) (f : Finset α → M) :
     ∏ S ∈ s.powerset, f S = f ∅ * (∏ a ∈ s, f {a}) *
@@ -380,15 +398,15 @@ theorem prod_powerset_eq_mul_prod_singleton_mul_prod_filter_mul {α M : Type*} [
   rw [hsing, hbig, prod_image fun _ _ _ _ h ↦ singleton_inj.1 h]
   ac_rfl
 
-/-- A product `∏ i ∈ s, fᵢ = 1` with a factor `fᵢ ≠ 1` has a minimal trivial subproduct with at
-least two factors: an index set `I ⊆ s` with `∏ i ∈ I, fᵢ = 1` such that no nonempty proper subset
-of `I` has trivial product. -/
-@[to_additive exists_minimal_vanishing_subsum /-- A sum `∑ i ∈ s, fᵢ = 0` with a nonzero term has a
-minimal vanishing subsum with at least two terms: an index set `I ⊆ s` with `∑ i ∈ I, fᵢ = 0` such
-that no nonempty proper subset of `I` has vanishing sum. Applied to a linear relation
-`∑ cᵢxᵢ = 0` among the unknowns of a unit equation, it yields a nondegenerate homogeneous solution
-on a subset `I` of at least two of the unknowns; dividing by one of its terms then gives a
-nondegenerate solution of an equation in `|I| - 1` unknowns. -/]
+/-- A product {forward_lean}`∏ i ∈ s, fᵢ = 1` with a factor $`f_i \ne 1` has a minimal trivial
+subproduct with at least two factors: an index set $`I \subseteq s` with
+{forward_lean}`∏ i ∈ I, fᵢ = 1` such that no nonempty proper subset of $`I` has trivial product. -/
+@[to_additive exists_minimal_vanishing_subsum /-- A sum {forward_lean}`∑ i ∈ s, fᵢ = 0` with a
+nonzero term has a minimal vanishing subsum with at least two terms: an index set $`I \subseteq s`
+with {forward_lean}`∑ i ∈ I, fᵢ = 0` such that no nonempty proper subset of $`I` has vanishing sum.
+Applied to a linear relation $`\sum c_i x_i = 0` among the unknowns of a unit equation, it yields a
+nondegenerate homogeneous solution on a subset $`I` of at least two of the unknowns; dividing by one
+of its terms then gives a nondegenerate solution of an equation in $`|I| - 1` unknowns. -/]
 theorem exists_minimal_subprod_eq_one {ι M : Type*} [CommMonoid M] {s : Finset ι} {f : ι → M}
     (h : ∏ i ∈ s, f i = 1) (hf : ∃ i ∈ s, f i ≠ 1) :
     ∃ I ⊆ s, 2 ≤ #I ∧ ∏ i ∈ I, f i = 1 ∧ ∀ J ⊂ I, J.Nonempty → ∏ i ∈ J, f i ≠ 1 := by
@@ -407,8 +425,9 @@ section SignCharacters
 
 variable {K κ : Type*} [CommRing K] [NoZeroDivisors K] [DecidableEq κ]
 
-/-- The sign characters `S ↦ (-1)^|S ∩ Q|`, `Q ⊆ J`, separate the subsets of `J` when `2 ≠ 0`:
-if `Σ_{S ⊆ J} c_S (-1)^|S ∩ Q| = 0` for every `Q ⊆ J`, then every `c_S`, `S ⊆ J`, vanishes. -/
+/-- The sign characters $`S \mapsto (-1)^{|S \cap Q|}`, $`Q \subseteq J`, separate the subsets of
+{lean}`J` when $`2 \ne 0`: if $`\sum_{S \subseteq J} c_S (-1)^{|S \cap Q|} = 0` for every
+$`Q \subseteq J`, then every $`c_S`, $`S \subseteq J`, vanishes. -/
 theorem eq_zero_of_sum_powerset_neg_one_pow_card_inter (h2 : (2 : K) ≠ 0) (J : Finset κ)
     (c : Finset κ → K)
     (h : ∀ Q ⊆ J, ∑ S ∈ J.powerset, c S * (-1) ^ #(S ∩ Q) = 0) : ∀ S ⊆ J, c S = 0 := by

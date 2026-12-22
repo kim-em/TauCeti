@@ -13,24 +13,27 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The forgetful functor from commutative algebras preserves connected colimits
 
-The forgetful functor `CommAlgCat k ⥤ CommRingCat` is, up to natural isomorphism, the forgetful
-functor of the equivalent category of commutative rings under `k`. That functor preserves
-connected colimits, so the forgetful functor from commutative algebras preserves them too; in
-particular it preserves pushouts. It does not preserve binary coproducts: the coproduct of `A`
-and `B` in `CommAlgCat k` is `A ⊗[k] B`, not `A ⊗[ℤ] B`.
+The forgetful functor from {name}`CommAlgCat` $`k` to {name}`CommRingCat` is, up to natural
+isomorphism, the forgetful functor of the equivalent category of commutative rings under $`k`. That
+functor preserves connected colimits, so the forgetful functor from commutative algebras preserves
+them too; in particular it preserves pushouts. It does not preserve binary coproducts: the coproduct
+of $`A` and $`B` in {name}`CommAlgCat` $`k` is $`A \otimes_{k} B`, not $`A \otimes_{\mathbb{Z}} B`.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.underForgetIsoForget₂`: the forgetful functor to rings factors through
-  rings under `k`.
-* `TauCeti.CommAlgCat.preservesColimitsOfShape_forget₂_of_isConnected`: the forgetful functor to
-  commutative rings preserves connected colimits.
-* `TauCeti.CommAlgCat.isPushout_of_isPullback`: a pullback square in the affine site
-  `(CommAlgCat k)ᵒᵖ` is a pushout square of the underlying ring maps.
+* {forward}`TauCeti.CommAlgCat.underForgetIsoForget₂`: the forgetful functor to rings factors
+  through rings under $`k`.
+* {forward}`TauCeti.CommAlgCat.preservesColimitsOfShape_forget₂_of_isConnected`: the forgetful
+  functor to commutative rings preserves connected colimits.
+* {forward}`TauCeti.CommAlgCat.isPushout_of_isPullback`: a pullback square in the affine site
+  opposite of {name}`CommAlgCat` $`k` is a pushout square of the underlying ring maps.
 -/
 
 public section
@@ -43,8 +46,8 @@ namespace TauCeti.CommAlgCat
 
 variable (k : Type u) [CommRing k]
 
-/-- The forgetful functor from commutative `k`-algebras to commutative rings is the forgetful
-functor of rings under `k`, composed with the equivalence `commAlgCatEquivUnder`. -/
+/-- The forgetful functor from commutative {lean}`k`-algebras to commutative rings is the forgetful
+functor of rings under {lean}`k`, composed with the equivalence {name}`commAlgCatEquivUnder`. -/
 noncomputable def underForgetIsoForget₂ :
     (commAlgCatEquivUnder (CommRingCat.of k)).functor ⋙ Under.forget _ ≅
       forget₂ (_root_.CommAlgCat.{u} k) CommRingCat.{u} :=
@@ -55,16 +58,16 @@ noncomputable def underForgetIsoForget₂ :
     ext a
     exact AlgHom.toUnder_right f.hom a
 
-/-- The forgetful functor from commutative `k`-algebras to commutative rings preserves connected
-colimits, in particular pushouts. -/
+/-- The forgetful functor from commutative {lean}`k`-algebras to commutative rings preserves
+connected colimits, in particular pushouts. -/
 instance preservesColimitsOfShape_forget₂_of_isConnected {J : Type*} [Category* J]
     [IsConnected J] :
     PreservesColimitsOfShape J (forget₂ (_root_.CommAlgCat.{u} k) CommRingCat.{u}) :=
   preservesColimitsOfShape_of_natIso (underForgetIsoForget₂ k)
 
 variable {k} in
-/-- **Pullbacks in the affine site are pushouts of rings.** A pullback square in
-`(CommAlgCat k)ᵒᵖ` is, on underlying commutative rings, a pushout square. -/
+/-- *Pullbacks in the affine site are pushouts of rings.* A pullback square in
+{lean}`(CommAlgCat k)ᵒᵖ` is, on underlying commutative rings, a pushout square. -/
 theorem isPushout_of_isPullback {P X Y S : (_root_.CommAlgCat.{u} k)ᵒᵖ} {fst : P ⟶ X}
     {snd : P ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S} (h : IsPullback fst snd f g) :
     IsPushout (CommRingCat.ofHom (f.unop.hom : S.unop →+* X.unop))

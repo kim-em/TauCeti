@@ -9,20 +9,23 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Module.NatInt
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differences over the increasing pairs of `Fin n`
+# Differences over the increasing pairs of {forward_lean}`Fin n`
 
-Summing the differences `f j - f i` over the pairs `i < j` of `Fin n` counts each value `f i` with
-the coefficient `i - (n - 1 - i) = 2 i + 1 - n`: it is subtracted once for each of the `n - 1 - i`
-indices above `i` and added once for each of the `i` indices below. For an increasing tuple of
-natural numbers this is the sum of the positive differences, and in the root system of `GL_n`
-it is the pairing `⟨2ρ, μ⟩` of a coweight `μ` with twice the half-sum `ρ` of the positive roots,
-written in the increasing convention.
+Summing the differences $`f(j) - f(i)` over the pairs $`i < j` of {forward_lean}`Fin n` counts each
+value $`f(i)` with the coefficient $`i - (n - 1 - i) = 2i + 1 - n`: it is subtracted once for each
+of the $`n - 1 - i` indices above $`i` and added once for each of the $`i` indices below. For an
+increasing tuple of natural numbers this is the sum of the positive differences, and in the root
+system of $`\operatorname{GL}_n` it is the pairing $`\langle2\rho, \mu\rangle` of a coweight $`\mu`
+with twice the half-sum $`\rho` of the positive roots, written in the increasing convention.
 
-For a monotone tuple `u` the maximum of `u i` and `u j` is the value at the larger index, so
-summing `max (u i) (u j)` over all pairs counts each value `u i` with the coefficient `2 i + 1`
-(`Fin.sum_sum_max_of_monotone`).
+For a monotone tuple $`u` the maximum of $`u(i)` and $`u(j)` is the value at the larger index, so
+summing $`\max(u(i), u(j))` over all pairs counts each value $`u(i)` with the coefficient $`2i + 1`
+({forward}`Fin.sum_sum_max_of_monotone`).
 -/
 
 public section
@@ -31,8 +34,8 @@ open Finset
 
 namespace Fin
 
-/-- Over the pairs `i < j` of `Fin n`, the differences `f j - f i` sum to
-`∑ᵢ (2 i + 1 - n) • f i`. -/
+/-- Over the pairs $`i < j` of {lean}`Fin n`, the differences $`f(j) - f(i)` sum to
+$`\sum_i (2i + 1 - n) \bullet f(i)`. -/
 theorem sum_sum_ite_lt_sub {G : Type*} [AddCommGroup G] {n : ℕ} (f : Fin n → G) :
     ∑ i, ∑ j, (if i < j then f j - f i else 0) = ∑ i : Fin n, (2 * (i : ℤ) + 1 - n) • f i := by
   -- The value `f j` is added for each of the `j` indices below it.
@@ -60,9 +63,9 @@ theorem sum_sum_ite_lt_sub {G : Type*} [AddCommGroup G] {n : ℕ} (f : Fin n →
   push_cast
   ring
 
-/-- For a monotone tuple `u` on `Fin n`, the maxima `max (u i) (u j)` over all pairs `(i, j)` sum to
-`∑ᵢ (2 i + 1) • u i`: the value `u i` is the maximum for the `2 i + 1` pairs whose larger index
-is `i`. -/
+/-- For a monotone tuple {lean}`u` on {lean}`Fin n`, the maxima $`\max(u(i), u(j))` over all pairs
+$`(i, j)` sum to $`\sum_i (2i + 1) \bullet u(i)`: the value $`u(i)` is the maximum for the $`2i + 1`
+pairs whose larger index is $`i`. -/
 theorem sum_sum_max_of_monotone {M : Type*} [AddCommMonoid M] [LinearOrder M] {n : ℕ}
     {u : Fin n → M} (hu : Monotone u) :
     ∑ i, ∑ j, max (u i) (u j) = ∑ i : Fin n, (2 * (i : ℕ) + 1) • u i := by

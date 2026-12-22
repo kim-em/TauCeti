@@ -11,56 +11,61 @@ public import Mathlib.Algebra.Module.Defs
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sums and products over the antidiagonals of `ℕ × ℕ`
+# Sums and products over the antidiagonals of $`\mathbb{N} \times \mathbb{N}`
 
-Identities for sums and products over `Finset.antidiagonal k`, the pairs `(i, j)` with `i + j = k`.
+Identities for sums and products over {name}`Finset.antidiagonal` of $`k`, the pairs $`(i, j)` with
+$`i + j = k`.
 
-A product over the triples `(a, b, c)` with `a + b + c = n` can be computed by first splitting `n`
-as `(a + b) + c` and then `a + b`, or by first splitting `n` as `a + (b + c)` and then `b + c`.
-This associativity of the antidiagonal convolution is what makes a comultiplication
-`xₙ ↦ ∑_{i + j = n} xᵢ ⊗ xⱼ` coassociative.
+A product over the triples $`(a, b, c)` with $`a + b + c = n` can be computed by first splitting
+$`n` as $`(a + b) + c` and then $`a + b`, or by first splitting $`n` as $`a + (b + c)` and then
+$`b + c`. This associativity of the antidiagonal convolution is what makes a comultiplication
+$`x_n \mapsto \sum_{i + j = n} x_i \otimes x_j` coassociative.
 
-A sum over `i + j = n k` whose terms vanish unless `n` divides `i` (and hence `j`) is a sum over
-`i + j = k`, by the substitution `(i, j) ↦ (n i, n j)`. A sum over `i + j = n` whose terms vanish
-unless `j` is even is a sum over `k ≤ n / 2`, by the substitution `k ↦ (n - 2k, 2k)`.
+A sum over $`i + j = n k` whose terms vanish unless $`n` divides $`i` (and hence $`j`) is a sum over
+$`i + j = k`, by the substitution $`(i, j) \mapsto (n i, n j)`. A sum over $`i + j = n` whose terms
+vanish unless $`j` is even is a sum over $`k \le n / 2`, by the substitution
+$`k \mapsto (n - 2k, 2k)`.
 
-A sum over `i + j = k + 1`, weighted by `k + 1 = i + j`, splits into the parts weighted by `i` and
-by `j`, each reindexed over `i + j = k`. It is the step that turns a recursion
-`(k + 1) T (k + 1) = D (T k)` for the degree-`k` terms of a formal product, in which the
-derivation `D` acts on one factor at a time, into a recursion for the degree-`k` terms of a
-double product, as in generating-function arguments.
+A sum over $`i + j = k + 1`, weighted by $`k + 1 = i + j`, splits into the parts weighted by $`i`
+and by $`j`, each reindexed over $`i + j = k`. It is the step that turns a recursion
+$`(k + 1) T(k + 1) = D(T(k))` for the degree-$`k` terms of a formal product, in which the derivation
+$`D` acts on one factor at a time, into a recursion for the degree-$`k` terms of a double product,
+as in generating-function arguments.
 
-The sum over all antidiagonals `i + j = k` with `k < N` is the sum over the triangle `i < N`,
-`j < N - i`, so that the inner sum can be evaluated for each fixed `i`. A sum over a rectangle
-`i < N`, `j < K` is the sum over the antidiagonals below any `L ≤ min N K` plus the terms with
-`i + j ≥ L`; when the antidiagonal sums are `e` at `0` and `0` beyond, as in the order-by-order
-equations of a formal inverse, the first part is `e`.
+The sum over all antidiagonals $`i + j = k` with $`k < N` is the sum over the triangle $`i < N`,
+$`j < N - i`, so that the inner sum can be evaluated for each fixed $`i`. A sum over a rectangle
+$`i < N`, $`j < K` is the sum over the antidiagonals below any $`L \le \min N K` plus the terms with
+$`i + j \ge L`; when the antidiagonal sums are $`e` at $`0` and $`0` beyond, as in the
+order-by-order equations of a formal inverse, the first part is $`e`.
 
 ## Main results
 
-* `Finset.Nat.prod_antidiagonal_prod_antidiagonal_fst`: associativity of the antidiagonal
+* {forward}`Finset.Nat.prod_antidiagonal_prod_antidiagonal_fst`: associativity of the antidiagonal
   convolution.
-* `Finset.Nat.prod_antidiagonal_prod_antidiagonal_cycle` and
-  `Finset.Nat.prod_antidiagonal_prod_antidiagonal_swap`: permuting the indices of a product over
-  `a + b + c = n`.
-* `Finset.Nat.prod_antidiagonal_prod_antidiagonal_fst_swap`: commutativity of the last two indices
-  of a product over the triples `(a + b) + c = n`.
-* `Finset.Nat.sum_antidiagonal_mul`: a sum over `i + j = n k` supported on `n ∣ i` as a sum over
-  `i + j = k`.
-* `Finset.Nat.sum_antidiagonal_eq_sum_range_two_mul`: a sum over `i + j = n` supported on even `j`
-  as a sum over `k ≤ n / 2`.
-* `Finset.Nat.natCast_add_one_smul_sum_antidiagonal_succ`: the weighted split of a sum over
-  `i + j = k + 1`.
-* `Finset.Nat.sum_range_sum_antidiagonal`: the sum over the antidiagonals below `N` as a sum over a
-  triangle.
-* `Finset.Nat.sum_range_sum_range_sub_eq`: the sum over a triangle when the antidiagonal sums
-  vanish beyond the first.
-* `Finset.Nat.sum_range_sum_range_eq_add`: the split of a sum over a rectangle into the
-  antidiagonals below `L` and the remaining terms.
-* `Finset.Nat.sum_range_sum_range_sub_sum_range_sub_eq`: the terms of a rectangle that the
-  antidiagonals below `K + 1` miss, for families whose second index enters the degree shifted by
+* {forward}`Finset.Nat.prod_antidiagonal_prod_antidiagonal_cycle` and
+  {forward}`Finset.Nat.prod_antidiagonal_prod_antidiagonal_swap`: permuting the indices of a product
+  over $`a + b + c = n`.
+* {forward}`Finset.Nat.prod_antidiagonal_prod_antidiagonal_fst_swap`: commutativity of the last two
+  indices of a product over the triples $`(a + b) + c = n`.
+* {forward}`Finset.Nat.sum_antidiagonal_mul`: a sum over $`i + j = n k` supported on $`n \mid i` as
+  a sum over $`i + j = k`.
+* {forward}`Finset.Nat.sum_antidiagonal_eq_sum_range_two_mul`: a sum over $`i + j = n` supported on
+  even $`j` as a sum over $`k \le n / 2`.
+* {forward}`Finset.Nat.natCast_add_one_smul_sum_antidiagonal_succ`: the weighted split of a sum over
+  $`i + j = k + 1`.
+* {forward}`Finset.Nat.sum_range_sum_antidiagonal`: the sum over the antidiagonals below $`N` as a
+  sum over a triangle.
+* {forward}`Finset.Nat.sum_range_sum_range_sub_eq`: the sum over a triangle when the antidiagonal
+  sums vanish beyond the first.
+* {forward}`Finset.Nat.sum_range_sum_range_eq_add`: the split of a sum over a rectangle into the
+  antidiagonals below $`L` and the remaining terms.
+* {forward}`Finset.Nat.sum_range_sum_range_sub_sum_range_sub_eq`: the terms of a rectangle that the
+  antidiagonals below $`K + 1` miss, for families whose second index enters the degree shifted by
   one.
 -/
 
@@ -68,10 +73,10 @@ public section
 
 namespace Finset.Nat
 
-/-- **Associativity of the antidiagonal convolution**: the product over `a + b + c = n` taken as
-`(a + b) + c` agrees with the product taken as `a + (b + c)`. -/
-@[to_additive /-- **Associativity of the antidiagonal convolution**: the sum over `a + b + c = n`
-taken as `(a + b) + c` agrees with the sum taken as `a + (b + c)`. -/]
+/-- *Associativity of the antidiagonal convolution*: the product over $`a + b + c = n` taken as
+$`(a + b) + c` agrees with the product taken as $`a + (b + c)`. -/
+@[to_additive /-- *Associativity of the antidiagonal convolution*: the sum over $`a + b + c = n`
+taken as $`(a + b) + c` agrees with the sum taken as $`a + (b + c)`. -/]
 theorem prod_antidiagonal_prod_antidiagonal_fst {M : Type*} [CommMonoid M] (n : ℕ)
     (f : ℕ → ℕ → ℕ → M) :
     ∏ p ∈ antidiagonal n, ∏ q ∈ antidiagonal p.1, f q.1 q.2 p.2 =
@@ -83,28 +88,28 @@ theorem prod_antidiagonal_prod_antidiagonal_fst {M : Type*} [CommMonoid M] (n : 
 
 variable {M : Type*}
 
-/-- Cyclically permuting the indices of a product over `a + b + c = n`, split as
-`a + (b + c)`. -/
-@[to_additive /-- Cyclically permuting the indices of a sum over `a + b + c = n`, split as
-`a + (b + c)`. -/]
+/-- Cyclically permuting the indices of a product over $`a + b + c = n`, split as
+$`a + (b + c)`. -/
+@[to_additive /-- Cyclically permuting the indices of a sum over $`a + b + c = n`, split as
+$`a + (b + c)`. -/]
 theorem prod_antidiagonal_prod_antidiagonal_cycle [CommMonoid M] (n : ℕ) (f : ℕ → ℕ → ℕ → M) :
     ∏ p ∈ antidiagonal n, ∏ q ∈ antidiagonal p.2, f q.1 q.2 p.1 =
       ∏ p ∈ antidiagonal n, ∏ q ∈ antidiagonal p.2, f p.1 q.1 q.2 := by
   rw [← prod_antidiagonal_prod_antidiagonal_fst, ← prod_antidiagonal_swap]
   rfl
 
-/-- Swapping the last two indices of a product over `a + b + c = n`, split as `a + (b + c)`. -/
-@[to_additive /-- Swapping the last two indices of a sum over `a + b + c = n`, split as
-`a + (b + c)`. -/]
+/-- Swapping the last two indices of a product over $`a + b + c = n`, split as $`a + (b + c)`. -/
+@[to_additive /-- Swapping the last two indices of a sum over $`a + b + c = n`, split as
+$`a + (b + c)`. -/]
 theorem prod_antidiagonal_prod_antidiagonal_swap [CommMonoid M] (n : ℕ) (f : ℕ → ℕ → ℕ → M) :
     ∏ p ∈ antidiagonal n, ∏ q ∈ antidiagonal p.2, f p.1 q.2 q.1 =
       ∏ p ∈ antidiagonal n, ∏ q ∈ antidiagonal p.2, f p.1 q.1 q.2 :=
   prod_congr rfl fun p _ ↦ prod_antidiagonal_swap (f := fun q ↦ f p.1 q.1 q.2)
 
-/-- A product over the triples `a + b + c = n`, bracketed as `(a + b) + c`, is unchanged by
-swapping the roles of `b` and `c`. -/
-@[to_additive /-- A sum over the triples `a + b + c = n`, bracketed as `(a + b) + c`, is unchanged
-by swapping the roles of `b` and `c`. -/]
+/-- A product over the triples $`a + b + c = n`, bracketed as $`(a + b) + c`, is unchanged by
+swapping the roles of $`b` and $`c`. -/
+@[to_additive /-- A sum over the triples $`a + b + c = n`, bracketed as $`(a + b) + c`, is unchanged
+by swapping the roles of $`b` and $`c`. -/]
 theorem prod_antidiagonal_prod_antidiagonal_fst_swap [CommMonoid M] (n : ℕ) (f : ℕ → ℕ → ℕ → M) :
     ∏ p ∈ antidiagonal n, ∏ q ∈ antidiagonal p.1, f q.1 q.2 p.2 =
       ∏ p ∈ antidiagonal n, ∏ q ∈ antidiagonal p.1, f q.1 p.2 q.2 := by
@@ -112,8 +117,8 @@ theorem prod_antidiagonal_prod_antidiagonal_fst_swap [CommMonoid M] (n : ℕ) (f
     prod_antidiagonal_prod_antidiagonal_fst n fun a b c ↦ f a c b]
   exact (prod_antidiagonal_prod_antidiagonal_swap n f).symm
 
-/-- **A sum over `i + j = n k` whose terms vanish unless `n ∣ i`** is the sum over `i + j = k` of
-the terms at `(n i, n j)`. -/
+/-- *A sum over $`i + j = n k` whose terms vanish unless $`n \mid i`* is the sum over $`i + j = k`
+of the terms at $`(n i, n j)`. -/
 theorem sum_antidiagonal_mul [AddCommMonoid M] {n : ℕ} (hn : n ≠ 0) (k : ℕ) {f : ℕ × ℕ → M}
     (hf : ∀ p ∈ antidiagonal (n * k), ¬n ∣ p.1 → f p = 0) :
     ∑ p ∈ antidiagonal (n * k), f p = ∑ p ∈ antidiagonal k, f (n * p.1, n * p.2) := by
@@ -131,8 +136,8 @@ theorem sum_antidiagonal_mul [AddCommMonoid M] {n : ℕ} (hn : n ≠ 0) (k : ℕ
       rw [mem_antidiagonal, Nat.add_sub_cancel' hck]
     · rw [Nat.mul_sub, ← hc, ← hp, Nat.add_sub_cancel_left]
 
-/-- **A sum over `i + j = n` whose terms vanish unless `j` is even** is the sum over `k ≤ n / 2` of
-the terms at `(n - 2k, 2k)`. -/
+/-- *A sum over $`i + j = n` whose terms vanish unless $`j` is even* is the sum over $`k \le n / 2`
+of the terms at $`(n - 2k, 2k)`. -/
 theorem sum_antidiagonal_eq_sum_range_two_mul [AddCommMonoid M] (n : ℕ) {f : ℕ × ℕ → M}
     (hf : ∀ p ∈ antidiagonal n, ¬2 ∣ p.2 → f p = 0) :
     ∑ p ∈ antidiagonal n, f p = ∑ k ∈ range (n / 2 + 1), f (n - 2 * k, 2 * k) := by
@@ -140,9 +145,9 @@ theorem sum_antidiagonal_eq_sum_range_two_mul [AddCommMonoid M] (n : ℕ) {f : �
   exact sum_range_succ_eq_sum_two_mul fun k hk ↦
     hf _ (mem_antidiagonal.2 (Nat.sub_add_cancel hk)) (by simp)
 
-/-- Weighting the terms `f (i, j)` with `i + j = k + 1` by `k + 1 = i + j` splits their sum into
-the parts weighted by `i` and by `j`, reindexed over `i + j = k`:
-`(k + 1) ∑_{i + j = k + 1} f (i, j) = ∑_{i + j = k} ((i + 1) f (i + 1, j) + (j + 1) f (i, j + 1))`.
+/-- Weighting the terms $`f(i, j)` with $`i + j = k + 1` by $`k + 1 = i + j` splits their sum into
+the parts weighted by $`i` and by $`j`, reindexed over $`i + j = k`:
+$`(k + 1) \sum_{i + j = k + 1} f (i, j) = \sum_{i + j = k} ((i + 1) f (i + 1, j) + (j + 1) f (i, j + 1))`.
 -/
 theorem natCast_add_one_smul_sum_antidiagonal_succ {R : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] (f : ℕ × ℕ → M) (k : ℕ) :
@@ -158,25 +163,25 @@ theorem natCast_add_one_smul_sum_antidiagonal_succ {R : Type*} [Semiring R] [Add
   rw [h, sum_antidiagonal_succ, sum_antidiagonal_succ']
   simp
 
-/-- The sum over the antidiagonals `i + j = k` with `k < N` is the sum over the triangle
-`i < N`, `j < N - i`. -/
+/-- The sum over the antidiagonals $`i + j = k` with $`k < N` is the sum over the triangle
+$`i < N`, $`j < N - i`. -/
 theorem sum_range_sum_antidiagonal [AddCommMonoid M] (g : ℕ → ℕ → M) (N : ℕ) :
     ∑ k ∈ range N, ∑ p ∈ antidiagonal k, g p.1 p.2 =
       ∑ i ∈ range N, ∑ j ∈ range (N - i), g i j := by
   simp_rw [sum_antidiagonal_eq_sum_range_succ g]
   exact sum_range_diag_flip N g
 
-/-- If the sum over the antidiagonal `i + j = k` is `e` for `k = 0` and `0` otherwise, then the sum
-over the triangle `i < N`, `j < N - i` is `e` for every `N ≠ 0`. -/
+/-- If the sum over the antidiagonal $`i + j = k` is {lean}`e` for $`k = 0` and $`0` otherwise, then
+the sum over the triangle $`i < N`, $`j < N - i` is {lean}`e` for every $`N \ne 0`. -/
 theorem sum_range_sum_range_sub_eq [AddCommMonoid M] {g : ℕ → ℕ → M} {e : M}
     (hg : ∀ k, ∑ i ∈ range (k + 1), g i (k - i) = if k = 0 then e else 0) {N : ℕ} (hN : N ≠ 0) :
     ∑ i ∈ range N, ∑ j ∈ range (N - i), g i j = e := by
   rw [← sum_range_diag_flip, sum_congr rfl fun k _ ↦ hg k]
   simp [Nat.pos_of_ne_zero hN]
 
-/-- A sum over the rectangle `i < N`, `j < K` splits into the sum over the antidiagonals below
-`L ≤ min N K`, written as the triangle `i < L`, `j < L - i`, and the remaining terms, written as
-`j = L - i + l` for `l < K - (L - i)`. -/
+/-- A sum over the rectangle $`i < N`, $`j < K` splits into the sum over the antidiagonals below
+{lean}`L ≤ min N K`, written as the triangle $`i < L`, $`j < L - i`, and the remaining terms,
+written as $`j = L - i + l` for $`l < K - (L - i)`. -/
 theorem sum_range_sum_range_eq_add [AddCommMonoid M] (g : ℕ → ℕ → M) {N K L : ℕ} (hN : L ≤ N)
     (hK : L ≤ K) :
     ∑ i ∈ range N, ∑ j ∈ range K, g i j =
@@ -192,11 +197,12 @@ theorem sum_range_sum_range_eq_add [AddCommMonoid M] (g : ℕ → ℕ → M) {N 
   rw [sum_congr rfl fun i _ ↦ hsplit i, sum_add_distrib, hlow]
 
 
-/-- Let `f j l k` be indexed by `j < N` and by `l, k`, entering the degree `(l + 1) + k`. For each
-`j`, the antidiagonal sums `∑_{l < k} f j l (k - 1 - l)` of the degrees `k ≤ K` contain the terms
-with `l < K` and `k < K - l`; the rectangle `l < K`, `k ≤ K` contains in addition the terms with
-`l < K` and `K - l ≤ k`, written `k = K - l + i`. Subtracting the rectangle and further terms
-`E j k` from the antidiagonal sums leaves minus these additional terms and the `E j k`. -/
+/-- Let $`f(j, l, k)` be indexed by $`j < N` and by $`l, k`, entering the degree $`(l + 1) + k`. For
+each $`j`, the antidiagonal sums $`\sum_{l < k} f j l (k - 1 - l)` of the degrees $`k \le K` contain
+the terms with $`l < K` and $`k < K - l`; the rectangle $`l < K`, $`k \le K` contains in addition
+the terms with $`l < K` and $`K - l \le k`, written $`k = K - l + i`. Subtracting the rectangle and
+further terms $`E(j, k)` from the antidiagonal sums leaves minus these additional terms and the
+$`E(j, k)`. -/
 theorem sum_range_sum_range_sub_sum_range_sub_eq {M : Type*} [AddCommGroup M]
     (f : ℕ → ℕ → ℕ → M) (E : ℕ → ℕ → M) (N K : ℕ) :
     ∑ k ∈ range (K + 1), ∑ j ∈ range N,

@@ -12,43 +12,49 @@ public import Mathlib.Algebra.Category.FGModuleCat.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Module.Shrink
 public import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective objects and projective dimension of finitely generated modules
 
-A finitely generated projective module is a projective object of `FGModuleCat R`, and conversely;
-every finitely generated module is a quotient of a finite free module, so `FGModuleCat R` has
-enough projectives. An equivalence between categories of finitely generated modules carries the
-regular module to a projective module. Over a left noetherian ring, the projective dimension of a
-finitely generated module in `FGModuleCat R` is at most its projective dimension among all modules.
-Over a division ring, every finite-dimensional module is free and hence projective; consequently,
-every short exact sequence of finite-dimensional modules splits, and the canonical exact structure
-is the split one.
+A finitely generated projective module is a projective object of {name}`FGModuleCat` $`R`, and
+conversely; every finitely generated module is a quotient of a finite free module, so
+{name}`FGModuleCat` $`R` has enough projectives. An equivalence between categories of finitely
+generated modules carries the regular module to a projective module. Over a left noetherian ring,
+the projective dimension of a finitely generated module in {name}`FGModuleCat` $`R` is at most its
+projective dimension among all modules. Over a division ring, every finite-dimensional module is
+free and hence projective; consequently, every short exact sequence of finite-dimensional modules
+splits, and the canonical exact structure is the split one.
 
 ## Main results
 
-* `FGModuleCat.projective`: every finite-dimensional module over a division ring is projective.
-* `FGModuleCat.projective_of_moduleProjective`: every finitely generated projective module is a
-  projective object.
-* `FGModuleCat.projective_biprod`: finite projective modules are closed under biproducts.
-* `FGModuleCat.projective_tensorObj`: finite projective modules are closed under tensor products.
-* `FGModuleCat.projective_of_free`: every finite free module is projective.
-* `FGModuleCat.enoughProjectives`: every finitely generated module is a quotient of a finite free
-  module.
-* `FGModuleCat.projective_obj_iff`: a finitely generated module is projective in `ModuleCat R`
-  exactly when it is projective in `FGModuleCat R`.
-* `FGModuleCat.moduleProjective_of_projective`: a projective object of `FGModuleCat R` is a
-  projective `R`-module, provided `R` is small relative to the universe of the modules.
-* `FGModuleCat.moduleProjective_isProjective_obj`: the same, as an instance on the full
+* {forward}`FGModuleCat.projective`: every finite-dimensional module over a division ring is
+  projective.
+* {forward}`FGModuleCat.projective_of_moduleProjective`: every finitely generated projective module
+  is a projective object.
+* {forward}`FGModuleCat.projective_biprod`: finite projective modules are closed under biproducts.
+* {forward}`FGModuleCat.projective_tensorObj`: finite projective modules are closed under tensor
+  products.
+* {forward}`FGModuleCat.projective_of_free`: every finite free module is projective.
+* {forward}`FGModuleCat.enoughProjectives`: every finitely generated module is a quotient of a
+  finite free module.
+* {forward}`FGModuleCat.projective_obj_iff`: a finitely generated module is projective in
+  {name}`ModuleCat` $`R` exactly when it is projective in {name}`FGModuleCat` $`R`.
+* {forward}`FGModuleCat.moduleProjective_of_projective`: a projective object of
+  {name}`FGModuleCat` $`R` is a projective $`R`-module, provided $`R` is small relative to the
+  universe of the modules.
+* {forward}`FGModuleCat.moduleProjective_isProjective_obj`: the same, as an instance on the full
   subcategory of projective objects.
-* `CategoryTheory.Equivalence.moduleProjective_functor_obj_regular`: an equivalence between the
-  categories of finitely generated modules carries the regular module to a projective module.
-* `FGModuleCat.hasProjectiveDimensionLE_of_forget₂`: over a left noetherian ring, a finitely
-  generated module of projective dimension at most `n` among all modules has projective dimension
-  at most `n` in `FGModuleCat R`.
-* `FGModuleCat.nonempty_splitting_of_shortExact`: every short exact sequence of finite-dimensional
-  modules over a division ring splits.
-* `FGModuleCat.abelian_eq_split`: consequently, the canonical exact structure on
+* {forward}`CategoryTheory.Equivalence.moduleProjective_functor_obj_regular`: an equivalence between
+  the categories of finitely generated modules carries the regular module to a projective module.
+* {forward}`FGModuleCat.hasProjectiveDimensionLE_of_forget₂`: over a left noetherian ring, a
+  finitely generated module of projective dimension at most $`n` among all modules has projective
+  dimension at most $`n` in {name}`FGModuleCat` $`R`.
+* {forward}`FGModuleCat.nonempty_splitting_of_shortExact`: every short exact sequence of
+  finite-dimensional modules over a division ring splits.
+* {forward}`FGModuleCat.abelian_eq_split`: consequently, the canonical exact structure on
   finite-dimensional modules over a division ring is the split one.
 -/
 
@@ -79,7 +85,7 @@ instance projective_tensorObj {S : Type u} [CommRing S]
     Module.Projective S ((X ⊗ Y : FGModuleCat.{u} S) : Type u) :=
   Module.Projective.tensorProduct
 
-/-- A finitely generated projective module is a projective object of `FGModuleCat R`. -/
+/-- A finitely generated projective module is a projective object of {lean}`FGModuleCat R`. -/
 theorem projective_of_moduleProjective (X : FGModuleCat.{v} R)
     [Module.Projective R X] : Projective X := by
   apply (forget₂ (FGModuleCat.{v} R) (ModuleCat.{v} R)).projective_of_map_projective
@@ -93,8 +99,9 @@ theorem projective_of_free (X : FGModuleCat.{v} R) [Module.Free R X] :
   exact FGModuleCat.projective_of_moduleProjective R X
 
 variable {R} in
-/-- A projective object among the finitely generated modules is projective as an `R`-module. The
-smallness hypothesis holds automatically when the modules live in a universe containing `R`. -/
+/-- A projective object among the finitely generated modules is projective as an {lean}`R`-module.
+The smallness hypothesis holds automatically when the modules live in a universe containing
+{lean}`R`. -/
 theorem moduleProjective_of_projective [Small.{v} R]
     (X : FGModuleCat.{v} R) [Projective X] : Module.Projective R X := by
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R X
@@ -108,8 +115,8 @@ theorem moduleProjective_of_projective [Small.{v} R]
   exact congrArg (fun g : X ⟶ X ↦ g.hom.hom x) (Projective.factorThru_comp (𝟙 X) p)
 
 variable {R} in
-/-- An object of the full subcategory of projective objects of `FGModuleCat R` is a projective
-`R`-module. -/
+/-- An object of the full subcategory of projective objects of {lean}`FGModuleCat R` is a projective
+{lean}`R`-module. -/
 instance moduleProjective_isProjective_obj [Small.{v} R]
     (P : (isProjective (FGModuleCat.{v} R)).FullSubcategory) : Module.Projective R P.obj :=
   have : Projective P.obj := P.property
@@ -117,7 +124,7 @@ instance moduleProjective_isProjective_obj [Small.{v} R]
 
 variable {R} in
 /-- A finitely generated module is projective among all modules exactly when it is a projective
-object of `FGModuleCat R`. -/
+object of {lean}`FGModuleCat R`. -/
 theorem projective_obj_iff [Small.{v} R] (X : FGModuleCat.{v} R) :
     Projective X.obj ↔ Projective X :=
   (IsProjective.iff_projective X).symm.trans
@@ -133,9 +140,9 @@ theorem _root_.CategoryTheory.Equivalence.moduleProjective_functor_obj_regular
   exact FGModuleCat.moduleProjective_of_projective _
 
 variable {R} in
-/-- `FGModuleCat R` has enough projectives: every finitely generated module is a quotient of a
+/-- {lean}`FGModuleCat R` has enough projectives: every finitely generated module is a quotient of a
 finite free module. The smallness hypothesis holds automatically when the modules live in a
-universe containing `R`. -/
+universe containing {lean}`R`. -/
 instance enoughProjectives [Small.{v} R] :
     EnoughProjectives (FGModuleCat.{v} R) where
   presentation X := by
@@ -149,10 +156,10 @@ instance enoughProjectives [Small.{v} R] :
       epi := ConcreteCategory.epi_of_surjective _ (hf.comp e.surjective) }⟩
 
 variable {R} in
-/-- **Projective dimension of finitely generated modules**: over a left noetherian ring, a
-finitely generated module whose projective dimension is at most `n` among all modules also has
-projective dimension at most `n` in `FGModuleCat R`. The smallness hypothesis holds automatically
-when the modules live in a universe containing `R`. -/
+/-- *Projective dimension of finitely generated modules*: over a left noetherian ring, a finitely
+generated module whose projective dimension is at most {lean}`n` among all modules also has
+projective dimension at most {lean}`n` in {lean}`FGModuleCat R`. The smallness hypothesis holds
+automatically when the modules live in a universe containing {lean}`R`. -/
 theorem hasProjectiveDimensionLE_of_forget₂ [Small.{v} R]
     [IsNoetherianRing R] (n : ℕ) (X : FGModuleCat.{v} R)
     (hX : HasProjectiveDimensionLE ((forget₂ (FGModuleCat.{v} R) (ModuleCat.{v} R)).obj X) n) :
@@ -194,8 +201,8 @@ theorem nonempty_splitting_of_shortExact
   exact ⟨(ExactStructure.abelian (FGModuleCat.{v} k)).splittingOfProjective
     ((ExactStructure.abelian_conflation S).mpr hS) h₃⟩
 
-/-- **On finite-dimensional vector spaces over a division ring, the canonical exact structure is
-the split one**: both have the same conflations, since every short exact sequence splits. -/
+/-- *On finite-dimensional vector spaces over a division ring, the canonical exact structure is
+the split one*: both have the same conflations, since every short exact sequence splits. -/
 theorem abelian_eq_split :
     ExactStructure.abelian (FGModuleCat.{v} k) = ExactStructure.split (FGModuleCat.{v} k) :=
   (ExactStructure.eq_split_iff _).mpr fun hS ↦

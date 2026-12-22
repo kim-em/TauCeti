@@ -13,30 +13,36 @@ public import TauCeti.Algebra.Category.CommAlgCat.BaseChange
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.Algebra.Category.CommAlgCat.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of bundled commutative algebras
 
-For a submonoid `M` of a commutative ring `R`, invert the product of each finite subset of
-`M`. Inclusion of finite subsets gives a filtered diagram of principal localizations, whose
-colimit is any localization of `R` at `M`. This presentation lets properties stable under
+For a submonoid $`M` of a commutative ring $`R`, invert the product of each finite subset of
+$`M`. Inclusion of finite subsets gives a filtered diagram of principal localizations, whose
+colimit is any localization of $`R` at $`M`. This presentation lets properties stable under
 filtered colimits pass from principal localizations to arbitrary localizations. Since the
 forgetful functor to commutative rings preserves filtered colimits, the same presentation holds for
-the underlying rings (`Submonoid.localizationAwayRingCoconeIsColimit`).
+the underlying rings ({forward}`Submonoid.localizationAwayRingCoconeIsColimit`).
 
 The construction uses the universal property of localization, through Mathlib's
-`IsLocalization.liftAlgHom` and `IsLocalization.algHom_subsingleton`.
+{name}`IsLocalization.liftAlgHom` and {name}`IsLocalization.algHom_subsingleton`.
 
-In addition, every commutative `R`-algebra `A` localizes at `Algebra.algebraMapSubmonoid A M` to a
-commutative `Localization M`-algebra `Localization (Algebra.algebraMapSubmonoid A M)` via
-Mathlib's `localizationAlgebra`. On `R`-algebra homomorphisms `f : A →ₐ[R] B`,
-`IsLocalization.map` induces a `Localization M`-algebra homomorphism acting as `f` on canonical
-numerators, assembling into `CommAlgCat.localizationFunctor M : CommAlgCat R ⥤ CommAlgCat
-(Localization M)` and agreeing as an `R`-linear map with the localized module map of `f`
-(`CommAlgCat.localizationFunctor_map_toLinearMap`). On objects, `CommAlgCat.localizationFunctor M`
-is identified with `Localization (Algebra.algebraMapSubmonoid A M)`
-(`CommAlgCat.localizationFunctorEquiv`), and as a functor it is naturally isomorphic to
-`CommAlgCat.extendScalars R (Localization M)` (`CommAlgCat.localizationFunctorIsoExtendScalars`).
+In addition, every commutative $`R`-algebra $`A` localizes at {name}`Algebra.algebraMapSubmonoid` of
+$`A` and $`M` to a commutative {name}`Localization` $`M`-algebra {name}`Localization` at
+{name}`Algebra.algebraMapSubmonoid` of $`A` and $`M` via Mathlib's {name}`localizationAlgebra`. On
+$`R`-algebra homomorphisms $`f` from $`A` to $`B`, {name}`IsLocalization.map` induces a
+{name}`Localization` $`M`-algebra homomorphism acting as $`f` on canonical numerators, assembling
+into {forward}`CommAlgCat.localizationFunctor` $`M` from {name}`CommAlgCat` $`R` to
+{name}`CommAlgCat` of {name}`Localization` $`M` and agreeing as an $`R`-linear map with the
+localized module map of $`f` ({forward}`CommAlgCat.localizationFunctor_map_toLinearMap`). On
+objects, {forward}`CommAlgCat.localizationFunctor` $`M` is identified with
+$`\operatorname{Localization}(\operatorname{algebraMapSubmonoid}(A, M))`
+({forward}`CommAlgCat.localizationFunctorEquiv`), and as a functor it is naturally isomorphic to
+{name}`CommAlgCat.extendScalars` $`R` to {name}`Localization` $`M`
+({forward}`CommAlgCat.localizationFunctorIsoExtendScalars`).
 -/
 
 public section
@@ -134,26 +140,26 @@ noncomputable def localizationAwayCoconeIsColimit : IsColimit (localizationAwayC
       (A := .of R (Localization.Away (∏ x ∈ s, (x : R)))) _ _
   · exact M.isLocalization_hom_ext (A := .of R S) _ _
 
-/-- The principal localizations `R[1/∏ s]` as commutative rings, with the canonical maps to the
-localization `S` of `R` at `M`, which is the apex. -/
+/-- The principal localizations $`R[1/\prod s]` as commutative rings, with the canonical maps to the
+localization {lean}`S` of {lean}`R` at {lean}`M`, which is the apex. -/
 noncomputable abbrev localizationAwayRingCocone :
     Cocone (localizationAwayDiagram M ⋙ forget₂ (CommAlgCat.{u} R) CommRingCat.{u}) :=
   (forget₂ (CommAlgCat.{u} R) CommRingCat.{u}).mapCocone
     ((localizationAwayCocone M S).extend (eqToHom (localizationAwayCocone_pt M S)))
 
-/-- The apex of `Submonoid.localizationAwayRingCocone` is the localization `S`. -/
+/-- The apex of {name}`Submonoid.localizationAwayRingCocone` is the localization {lean}`S`. -/
 theorem localizationAwayRingCocone_pt : (localizationAwayRingCocone M S).pt = CommRingCat.of S :=
   rfl
 
-/-- A leg of `Submonoid.localizationAwayRingCocone` is the underlying ring map of the
-corresponding leg of the `R`-algebra cocone `Submonoid.localizationAwayCocone`. -/
+/-- A leg of {name}`Submonoid.localizationAwayRingCocone` is the underlying ring map of the
+corresponding leg of the {lean}`R`-algebra cocone {name}`Submonoid.localizationAwayCocone`. -/
 theorem localizationAwayRingCocone_ι_app_hom (s : Finset M) :
     ((localizationAwayRingCocone M S).ι.app s).hom =
       ((localizationAwayCocone M S).ι.app s ≫
         eqToHom (localizationAwayCocone_pt M S)).hom.toRingHom :=
   rfl
 
-/-- The legs of `Submonoid.localizationAwayRingCocone` are `R`-algebra maps. -/
+/-- The legs of {name}`Submonoid.localizationAwayRingCocone` are {lean}`R`-algebra maps. -/
 theorem localizationAwayRingCocone_ι_app_comp_algebraMap (s : Finset M) :
     ((localizationAwayRingCocone M S).ι.app s).hom.comp
         (algebraMap R ((localizationAwayDiagram M).obj s)) = algebraMap R S :=
@@ -182,8 +188,9 @@ namespace CommAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The bundled `Localization M`-algebra `Localization (Algebra.algebraMapSubmonoid A M)`
-associated with a commutative `R`-algebra `A`. -/
+/-- The bundled {lean}`Localization M`-algebra
+{lean}`Localization (Algebra.algebraMapSubmonoid A M)` associated with a commutative
+{lean}`R`-algebra {lean}`A`. -/
 noncomputable abbrev localizationObj (M : Submonoid R) (A : CommAlgCat.{v} R) :
     CommAlgCat.{v} (Localization M) :=
   CommAlgCat.of (Localization M) (Localization (Algebra.algebraMapSubmonoid A M))
@@ -195,8 +202,8 @@ private theorem algebraMapSubmonoid_le_comap (M : Submonoid R) {A B : CommAlgCat
   rintro _ ⟨m, hm, rfl⟩
   exact ⟨m, hm, by simp⟩
 
-/-- Two morphisms out of `localizationObj M A` in `CommAlgCat (Localization M)` agree once they
-agree on canonical numerators from `A`. -/
+/-- Two morphisms out of {lean}`localizationObj M A` in {lean}`CommAlgCat (Localization M)` agree
+once they agree on canonical numerators from {lean}`A`. -/
 theorem localizationObj_hom_ext {M : Submonoid R} {A : CommAlgCat.{v} R}
     {B : CommAlgCat.{v} (Localization M)} {f g : localizationObj M A ⟶ B}
     (h : ∀ a : A, f.hom (algebraMap A (Localization (Algebra.algebraMapSubmonoid A M)) a) =
@@ -206,7 +213,8 @@ theorem localizationObj_hom_ext {M : Submonoid R} {A : CommAlgCat.{v} R}
   apply AlgHom.toRingHom_injective
   exact IsLocalization.ringHom_ext (Algebra.algebraMapSubmonoid A M) (RingHom.ext h)
 
-/-- The `Localization M`-algebra homomorphism induced by `f : A ⟶ B` in `CommAlgCat R`. -/
+/-- The {lean}`Localization M`-algebra homomorphism induced by $`f : A \longrightarrow B` in
+{lean}`CommAlgCat R`. -/
 noncomputable def localizationMap (M : Submonoid R) {A B : CommAlgCat.{v} R} (f : A ⟶ B) :
     localizationObj M A ⟶ localizationObj M B :=
   CommAlgCat.ofHom
@@ -233,7 +241,8 @@ noncomputable def localizationMap (M : Submonoid R) {A B : CommAlgCat.{v} R} (f 
             (f.hom.commutes x)
         exact fun z ↦ congr($h z) }
 
-/-- `localizationMap M f` acts via `f` on canonical numerators `algebraMap A _ a`. -/
+/-- {lean}`localizationMap M f` acts via {lean}`f` on canonical numerators
+{lean}`algebraMap A (Localization (Algebra.algebraMapSubmonoid A M)) a`. -/
 @[simp]
 theorem localizationMap_hom_algebraMap (M : Submonoid R) {A B : CommAlgCat.{v} R}
     (f : A ⟶ B) (a : A) :
@@ -255,8 +264,9 @@ private theorem localizationMap_hom_mk' (M : Submonoid R) {A B : CommAlgCat.{v} 
   ext
   exact f.hom.commutes m
 
-/-- The functor `CommAlgCat R ⥤ CommAlgCat (Localization M)` sending a commutative `R`-algebra `A`
-to `Localization (Algebra.algebraMapSubmonoid A M)`. -/
+/-- The functor {lean}`CommAlgCat R ⥤ CommAlgCat (Localization M)` sending a commutative
+{lean}`R`-algebra $`A` to {name}`Localization` at {name}`Algebra.algebraMapSubmonoid` of $`A` and
+$`M`. -/
 noncomputable def localizationFunctor (M : Submonoid R) :
     CommAlgCat.{v} R ⥤ CommAlgCat.{v} (Localization M) where
   obj := localizationObj M
@@ -272,43 +282,45 @@ noncomputable def localizationFunctor (M : Submonoid R) :
       localizationMap_hom_algebraMap]
     rfl
 
-/-- Object value of `localizationFunctor M` on `A`. -/
+/-- Object value of {lean}`localizationFunctor M` on {lean}`A`. -/
 @[simp]
 theorem localizationFunctor_obj (M : Submonoid R) (A : CommAlgCat.{v} R) :
     (localizationFunctor M).obj A = localizationObj M A :=
   (rfl)
 
-/-- `R`-algebra structure on `(localizationFunctor M).obj A`. -/
+/-- {lean}`R`-algebra structure on {lean}`(localizationFunctor M).obj A`. -/
 noncomputable instance (M : Submonoid R) (A : CommAlgCat.{v} R) :
     Algebra R ((localizationFunctor M).obj A) :=
   inferInstanceAs (Algebra R (Localization (Algebra.algebraMapSubmonoid A M)))
 
-/-- `A`-algebra structure on `(localizationFunctor M).obj A`. -/
+/-- {lean}`A`-algebra structure on {lean}`(localizationFunctor M).obj A`. -/
 noncomputable instance (M : Submonoid R) (A : CommAlgCat.{v} R) :
     Algebra A ((localizationFunctor M).obj A) :=
   inferInstanceAs (Algebra A (Localization (Algebra.algebraMapSubmonoid A M)))
 
-/-- Compatibility of the `R`- and `A`-algebra structures on `(localizationFunctor M).obj A`. -/
+/-- Compatibility of the {lean}`R`- and {lean}`A`-algebra structures on
+{lean}`(localizationFunctor M).obj A`. -/
 instance (M : Submonoid R) (A : CommAlgCat.{v} R) :
     IsScalarTower R A ((localizationFunctor M).obj A) :=
   inferInstanceAs (IsScalarTower R A (Localization (Algebra.algebraMapSubmonoid A M)))
 
-/-- Compatibility of the `R`- and `Localization M`-algebra structures on
-`(localizationFunctor M).obj A`. -/
+/-- Compatibility of the {lean}`R`- and {lean}`Localization M`-algebra structures on
+{lean}`(localizationFunctor M).obj A`. -/
 instance (M : Submonoid R) (A : CommAlgCat.{v} R) :
     IsScalarTower R (Localization M) ((localizationFunctor M).obj A) :=
   inferInstanceAs
     (IsScalarTower R (Localization M) (Localization (Algebra.algebraMapSubmonoid A M)))
 
-/-- `(localizationFunctor M).obj A` is a localization of `A` at
-`Algebra.algebraMapSubmonoid A M`. -/
+/-- {lean}`(localizationFunctor M).obj A` is a localization of {lean}`A` at
+{lean}`Algebra.algebraMapSubmonoid A M`. -/
 instance (M : Submonoid R) (A : CommAlgCat.{v} R) :
     IsLocalization (Algebra.algebraMapSubmonoid A M) ((localizationFunctor M).obj A) :=
   inferInstanceAs
     (IsLocalization (Algebra.algebraMapSubmonoid A M)
       (Localization (Algebra.algebraMapSubmonoid A M)))
 
-/-- On canonical numerators `algebraMap A _ a`, `(localizationFunctor M).map f` acts through `f`. -/
+/-- On canonical numerators {lean}`algebraMap A ((localizationFunctor M).obj A) a`,
+{lean}`(localizationFunctor M).map f` acts through {lean}`f`. -/
 @[simp]
 theorem localizationFunctor_map_hom_algebraMap (M : Submonoid R) {A B : CommAlgCat.{v} R}
     (f : A ⟶ B) (a : A) :
@@ -317,7 +329,8 @@ theorem localizationFunctor_map_hom_algebraMap (M : Submonoid R) {A B : CommAlgC
       algebraMap B ((localizationFunctor M).obj B) (f.hom a) :=
   localizationMap_hom_algebraMap M f a
 
-/-- On fractions `a / m`, `(localizationFunctor M).map f` applies `f` to the numerator. -/
+/-- On fractions $`a / m`, {lean}`(localizationFunctor M).map f` applies {lean}`f` to the numerator.
+-/
 @[simp]
 theorem localizationFunctor_map_hom_mk' (M : Submonoid R) {A B : CommAlgCat.{v} R}
     (f : A ⟶ B) (a : A) (m : M) :
@@ -328,8 +341,8 @@ theorem localizationFunctor_map_hom_mk' (M : Submonoid R) {A B : CommAlgCat.{v} 
         ⟨algebraMap R B m, Algebra.mem_algebraMapSubmonoid_of_mem m⟩ :=
   localizationMap_hom_mk' M f a m
 
-/-- Viewed as an `R`-linear map, `(localizationFunctor M).map f` agrees with the localized module
-map of `f.hom.toLinearMap` at `M`. -/
+/-- Viewed as an {lean}`R`-linear map, {lean}`(localizationFunctor M).map f` agrees with the
+localized module map of {lean}`f.hom.toLinearMap` at {lean}`M`. -/
 theorem localizationFunctor_map_toLinearMap (M : Submonoid R) {A B : CommAlgCat.{v} R}
     (f : A ⟶ B) :
     ((localizationFunctor M).map f).hom.toLinearMap.restrictScalars R =
@@ -349,8 +362,8 @@ theorem localizationFunctor_map_toLinearMap (M : Submonoid R) {A B : CommAlgCat.
       (IsScalarTower.toAlgHom R B ((localizationFunctor M).obj B)).toLinearMap
       f.hom.toLinearMap a).symm
 
-/-- If some `m ∈ M` annihilates `1 : A` (equivalently `A`), then `(localizationFunctor M).obj A` is
-the zero algebra. -/
+/-- If some $`m \in M` annihilates $`1 : A` (equivalently {lean}`A`), then
+{lean}`(localizationFunctor M).obj A` is the zero algebra. -/
 theorem subsingleton_localizationFunctor_obj_of_smul_one_eq_zero {M : Submonoid R}
     {A : CommAlgCat.{v} R} {m : R} (hm : m ∈ M) (h : m • (1 : A) = 0) :
     Subsingleton ((localizationFunctor M).obj A) :=
@@ -358,7 +371,8 @@ theorem subsingleton_localizationFunctor_obj_of_smul_one_eq_zero {M : Submonoid 
     (S := (localizationFunctor M).obj A)
     ⟨m, hm, by simpa [Algebra.smul_def] using h⟩
 
-/-- When every element of `M` maps to a unit in `A`, `A ≃ₐ[R] (localizationFunctor M).obj A`. -/
+/-- When every element of {lean}`M` maps to a unit in {lean}`A`,
+{lean}`A ≃ₐ[R] (localizationFunctor M).obj A`. -/
 noncomputable def localizationFunctorObjAlgEquivOfIsUnit {M : Submonoid R} (A : CommAlgCat.{v} R)
     (hM : ∀ m ∈ M, IsUnit (algebraMap R A m)) :
     A ≃ₐ[R] (localizationFunctor M).obj A :=
@@ -366,7 +380,8 @@ noncomputable def localizationFunctorObjAlgEquivOfIsUnit {M : Submonoid R} (A : 
     (S := (localizationFunctor M).obj A)
     (by rintro _ ⟨m, hm, rfl⟩; exact hM m hm)).restrictScalars R
 
-/-- `localizationFunctorObjAlgEquivOfIsUnit` acts as `algebraMap A _`. -/
+/-- {name}`localizationFunctorObjAlgEquivOfIsUnit` acts as
+{lean}`algebraMap A ((localizationFunctor M).obj A)`. -/
 @[simp]
 theorem localizationFunctorObjAlgEquivOfIsUnit_apply {M : Submonoid R} (A : CommAlgCat.{v} R)
     (hM : ∀ m ∈ M, IsUnit (algebraMap R A m)) (a : A) :
@@ -380,8 +395,9 @@ open scoped TensorProduct
 
 universe w
 
-/-- For a commutative `R`-algebra `A`, `(localizationFunctor M).obj A` is canonically isomorphic
-as a `Localization M`-algebra to `Localization (Algebra.algebraMapSubmonoid A M)`. -/
+/-- For a commutative {lean}`R`-algebra {lean}`A`, {lean}`(localizationFunctor M).obj A` is
+canonically isomorphic as a {lean}`Localization M`-algebra to
+{lean}`Localization (Algebra.algebraMapSubmonoid A M)`. -/
 noncomputable def localizationFunctorEquiv (M : Submonoid R) (A : CommAlgCat.{v} R) :
     ((localizationFunctor.{u, v} M).obj A) ≃ₐ[Localization M]
       Localization (Algebra.algebraMapSubmonoid A M) :=
@@ -390,14 +406,15 @@ noncomputable def localizationFunctorEquiv (M : Submonoid R) (A : CommAlgCat.{v}
     IsLocalization.algEquiv (Algebra.algebraMapSubmonoid A M) _ _
   (e₁.restrictScalars R).extendScalarsOfIsLocalization (Localization M) M
 
-/-- `localizationFunctorEquiv` commutes with `algebraMap` from `A`. -/
+/-- {name}`localizationFunctorEquiv` commutes with {name}`algebraMap` from {lean}`A`. -/
 @[simp]
 theorem localizationFunctorEquiv_algebraMap (M : Submonoid R) (A : CommAlgCat.{v} R) (a : A) :
     localizationFunctorEquiv M A (algebraMap A ((localizationFunctor M).obj A) a) =
       algebraMap A (Localization (Algebra.algebraMapSubmonoid A M)) a :=
   (IsLocalization.algEquiv (Algebra.algebraMapSubmonoid A M) _ _).commutes a
 
-/-- The inverse of `localizationFunctorEquiv` commutes with `algebraMap` from `A`. -/
+/-- The inverse of {name}`localizationFunctorEquiv` commutes with {name}`algebraMap` from {lean}`A`.
+-/
 @[simp]
 theorem localizationFunctorEquiv_symm_algebraMap (M : Submonoid R) (A : CommAlgCat.{v} R) (a : A) :
     (localizationFunctorEquiv M A).symm
@@ -433,8 +450,8 @@ private theorem localizationFunctorObjIso_hom_algebraMap (M : Submonoid R)
       (1 : Localization M) ⊗ₜ[R] a :=
   localizationFunctorAlgEquiv_algebraMap M A a
 
-/-- Algebra localization at `M` is naturally isomorphic to extension of scalars along
-`R → Localization M`. -/
+/-- Algebra localization at {lean}`M` is naturally isomorphic to extension of scalars along
+{lean}`R → Localization M`. -/
 noncomputable def localizationFunctorIsoExtendScalars (M : Submonoid R) :
     localizationFunctor.{u, max u w} M ≅ extendScalars.{u, u, max u w} R (Localization M) :=
   NatIso.ofComponents (localizationFunctorObjIso M) fun {A B} f ↦ by
@@ -447,8 +464,8 @@ noncomputable def localizationFunctorIsoExtendScalars (M : Submonoid R) :
     rw [localizationFunctorObjIso_hom_algebraMap, localizationFunctorObjIso_hom_algebraMap,
       Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
 
-/-- The forward component of `localizationFunctorIsoExtendScalars` sends `algebraMap A _ a` to
-`1 ⊗ₜ a`. -/
+/-- The forward component of {name}`localizationFunctorIsoExtendScalars` sends
+{lean}`algebraMap A ((localizationFunctor M).obj A) a` to {lean}`(1 : Localization M) ⊗ₜ[R] a`. -/
 @[simp]
 theorem localizationFunctorIsoExtendScalars_hom_app_algebraMap (M : Submonoid R)
     (A : CommAlgCat.{max u w} R) (a : A) :
@@ -457,8 +474,9 @@ theorem localizationFunctorIsoExtendScalars_hom_app_algebraMap (M : Submonoid R)
       (1 : Localization M) ⊗ₜ[R] a :=
   localizationFunctorAlgEquiv_algebraMap M A a
 
-/-- The inverse component of `localizationFunctorIsoExtendScalars` sends `1 ⊗ₜ a` to
-`algebraMap A _ a`. -/
+/-- The inverse component of {name}`localizationFunctorIsoExtendScalars` sends
+{lean}`(1 : Localization M) ⊗ₜ[R] a` to
+{lean}`algebraMap A ((localizationFunctor M).obj A) a`. -/
 @[simp]
 theorem localizationFunctorIsoExtendScalars_inv_app_one_tmul (M : Submonoid R)
     (A : CommAlgCat.{max u w} R) (a : A) :

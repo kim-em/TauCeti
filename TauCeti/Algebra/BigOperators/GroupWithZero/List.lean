@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.GroupWithZero.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of sorted lists in monoids with zero
 
 The product of a weakly increasing list in a monoid with zero vanishes when an entry whose square
-is zero occurs at least twice (`List.Pairwise.prod_map_eq_zero_of_two_le_count`).
+is zero occurs at least twice ({forward}`List.Pairwise.prod_map_eq_zero_of_two_le_count`).
 -/
 
 public section

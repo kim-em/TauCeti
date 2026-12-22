@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bialgebra equivalences of monoid algebras on monomials
 
-The inverses of Mathlib's algebra and bialgebra equivalences induced by `Multiplicative`
-send a monomial at `m` to the monomial at `m.toAdd`, with the same coefficient.
+The inverses of Mathlib's algebra and bialgebra equivalences induced by {name}`Multiplicative` send
+a monomial at $`m` to the monomial at {name}`Multiplicative.toAdd` of $`m`, with the same
+coefficient.
 
-The reindexing bialgebra equivalence along an equivalence `e` of monoids sends the monomial at
-`m` to the monomial at `e m` (`MonoidAlgebra.domCongrBialgEquiv_single` and
-`AddMonoidAlgebra.domCongrBialgEquiv_single`).
+The reindexing bialgebra equivalence along an equivalence $`e` of monoids sends the monomial at
+$`m` to the monomial at $`e(m)` ({forward}`MonoidAlgebra.domCongrBialgEquiv_single` and
+{forward}`AddMonoidAlgebra.domCongrBialgEquiv_single`).
 
 The bialgebra equivalence is natural in the monoid: it intertwines reindexing along an additive
-equivalence `e` with reindexing along `AddEquiv.toMultiplicative e`
-(`AddMonoidAlgebra.toMultiplicativeBialgEquiv_comp_domCongrBialgEquiv`).
+equivalence $`e` with reindexing along {name}`AddEquiv.toMultiplicative` applied to $`e`
+({forward}`AddMonoidAlgebra.toMultiplicativeBialgEquiv_comp_domCongrBialgEquiv`).
 -/
 
 public section
@@ -28,8 +32,8 @@ namespace MonoidAlgebra
 
 variable {R A M N : Type*} [CommSemiring R] [Semiring A] [Bialgebra R A] [Monoid M] [Monoid N]
 
-/-- Reindexing along an equivalence `e` of monoids sends the monomial at `m` to the monomial
-at `e m`, with the same coefficient. -/
+/-- Reindexing along an equivalence {lean}`e` of monoids sends the monomial at {lean}`m` to the
+monomial at {lean}`e m`, with the same coefficient. -/
 @[to_additive (attr := simp) (dont_translate := R A)
 /-- Reindexing along an equivalence `e` of additive monoids sends the monomial at `m` to the
 monomial at `e m`, with the same coefficient. -/]
@@ -45,13 +49,13 @@ namespace AddMonoidAlgebra
 
 variable {R A M : Type*} [CommSemiring R] [Semiring A] [AddMonoid M]
 
-/-- The inverse algebra equivalence induced by `Multiplicative` preserves monomials. -/
+/-- The inverse algebra equivalence induced by {name}`Multiplicative` preserves monomials. -/
 @[simp]
 theorem toMultiplicativeAlgEquiv_symm_single [Algebra R A] (m : Multiplicative M) (a : A) :
     (toMultiplicativeAlgEquiv R A M).symm (MonoidAlgebra.single m a) = single m.toAdd a := by
   rw [AlgEquiv.symm_apply_eq, toMultiplicativeAlgEquiv_single, ofAdd_toAdd]
 
-/-- The inverse bialgebra equivalence induced by `Multiplicative` preserves monomials. -/
+/-- The inverse bialgebra equivalence induced by {name}`Multiplicative` preserves monomials. -/
 @[simp]
 theorem toMultiplicativeBialgEquiv_symm_single [Bialgebra R A] (m : Multiplicative M) (a : A) :
     (toMultiplicativeBialgEquiv R A M).symm (MonoidAlgebra.single m a) = single m.toAdd a := by
@@ -59,9 +63,9 @@ theorem toMultiplicativeBialgEquiv_symm_single [Bialgebra R A] (m : Multiplicati
   -- function of `toMultiplicativeAlgEquiv`.
   exact toMultiplicativeAlgEquiv_symm_single (R := R) m a
 
-/-- The bialgebra equivalence induced by `Multiplicative` intertwines reindexing along an additive
-equivalence `e` with reindexing along the multiplicative equivalence
-`AddEquiv.toMultiplicative e`. -/
+/-- The bialgebra equivalence induced by {name}`Multiplicative` intertwines reindexing along an
+additive equivalence {lean}`e` with reindexing along the multiplicative equivalence
+{lean}`AddEquiv.toMultiplicative e`. -/
 theorem toMultiplicativeBialgEquiv_comp_domCongrBialgEquiv [Bialgebra R A] {N : Type*}
     [AddMonoid N] (e : M ≃+ N) :
     (toMultiplicativeBialgEquiv R A N).toBialgHom.comp (domCongrBialgEquiv R A e).toBialgHom =

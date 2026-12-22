@@ -7,39 +7,45 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products and sums of piecewise and updated functions
 
-* `Finset.prod_update_mul_of_mem` / `Finset.sum_update_add_of_mem`: modifying a single coordinate
-  `k ∈ s` of a function by multiplying by `m` (or adding `m`) multiplies the product over `s` by
-  `m` (or increases the sum over `s` by `m`).
-* `Finset.prod_update_mul_apply_of_mem` / `Finset.sum_update_add_apply_of_mem`: replacing a single
-  coordinate `k ∈ s` of a function by `b` and multiplying by (or adding) its old value multiplies
-  the product over `s` by `b` (or adds `b` to the sum over `s`).
-* `Finset.prod_prod_ite_mul_pow`: splits a weighted double product of two singleton-supported
-  factors into one product per selected index, using `Finset.prod_comm` and `Finset.prod_ite_eq'`.
-  The indices may coincide, and an index outside the outer finset contributes `1`.
-* `Finset.sum_sum_ite_mem_and_mem`: restricts a double sum to the two finsets that guard its
-  summands.
+* {forward}`Finset.prod_update_mul_of_mem` / {forward}`Finset.sum_update_add_of_mem`: modifying a
+  single coordinate $`k \in s` of a function by multiplying by $`m` (or adding $`m`) multiplies the
+  product over $`s` by $`m` (or increases the sum over $`s` by $`m`).
+* {forward}`Finset.prod_update_mul_apply_of_mem` / {forward}`Finset.sum_update_add_apply_of_mem`:
+  replacing a single coordinate $`k \in s` of a function by $`b` and multiplying by (or adding) its
+  old value multiplies the product over $`s` by $`b` (or adds $`b` to the sum over $`s`).
+* {forward}`Finset.prod_prod_ite_mul_pow`: splits a weighted double product of two
+  singleton-supported factors into one product per selected index, using {name}`Finset.prod_comm`
+  and {name}`Finset.prod_ite_eq'`. The indices may coincide, and an index outside the outer finset
+  contributes $`1`.
+* {forward}`Finset.sum_sum_ite_mem_and_mem`: restricts a double sum to the two finsets that guard
+  its summands.
 -/
 
 public section
 
 namespace Finset
 
-/-- Multiplying coordinate `k ∈ s` by `m` multiplies the product over `s` by `m`. -/
-@[to_additive /-- Adding `m` at coordinate `k ∈ s` increases the sum over `s` by `m`. -/]
+/-- Multiplying coordinate $`k \in s` by {lean}`m` multiplies the product over {lean}`s` by
+{lean}`m`. -/
+@[to_additive /-- Adding {lean}`m` at coordinate $`k \in s` increases the sum over {lean}`s` by
+{lean}`m`. -/]
 theorem prod_update_mul_of_mem {ι M : Type*} [DecidableEq ι] [CommMonoid M]
     {s : Finset ι} {k : ι} (hk : k ∈ s) (d : ι → M) (m : M) :
     ∏ i ∈ s, Function.update d k (d k * m) i = (∏ i ∈ s, d i) * m := by
   rw [Finset.prod_update_of_mem hk, Finset.sdiff_singleton_eq_erase, mul_right_comm,
     Finset.mul_prod_erase s d hk]
 
-/-- Replacing coordinate `k ∈ s` of `f` by `b` and multiplying by the old value `f k` multiplies
-the product over `s` by `b`. -/
-@[to_additive /-- Replacing coordinate `k ∈ s` of `f` by `b` and adding the old value `f k` adds
-`b` to the sum over `s`. -/]
+/-- Replacing coordinate $`k \in s` of {lean}`f` by {lean}`b` and multiplying by the old value
+{lean}`f k` multiplies the product over {lean}`s` by {lean}`b`. -/
+@[to_additive /-- Replacing coordinate $`k \in s` of {lean}`f` by {lean}`b` and adding the old value
+{lean}`f k` adds {lean}`b` to the sum over {lean}`s`. -/]
 theorem prod_update_mul_apply_of_mem {ι M : Type*} [DecidableEq ι] [CommMonoid M]
     {s : Finset ι} {k : ι} (hk : k ∈ s) (f : ι → M) (b : M) :
     (∏ i ∈ s, Function.update f k b i) * f k = (∏ i ∈ s, f i) * b := by
@@ -47,7 +53,7 @@ theorem prod_update_mul_apply_of_mem {ι M : Type*} [DecidableEq ι] [CommMonoid
     mul_comm b, mul_right_comm]
 
 /-- The double product of two weighted singleton-supported factors splits into one
-product for each selected index that belongs to `s`, even if the indices coincide. -/
+product for each selected index that belongs to {lean}`s`, even if the indices coincide. -/
 theorem prod_prod_ite_mul_pow {M ι κ : Type*} [CommMonoid M] [DecidableEq ι]
     (s : Finset ι) (t : Finset κ) (u v : ι) (f g : κ → M) (a : ι → κ → ℕ) :
     (∏ i ∈ s, ∏ j ∈ t, ((if i = u then f j else 1) * (if i = v then g j else 1)) ^ a i j) =

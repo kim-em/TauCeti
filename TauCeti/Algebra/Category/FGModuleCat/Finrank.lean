@@ -8,24 +8,28 @@ module
 public import Mathlib.Algebra.Category.FGModuleCat.Abelian
 public import TauCeti.Algebra.Category.ModuleCat.Finrank
 public import TauCeti.CategoryTheory.GrothendieckGroup.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finrank as an additive invariant
 
 This file packages finrank on finitely generated modules as an invariant additive on short exact
-sequences. It is the reusable bridge from `FGModuleCat` to abelian Grothendieck groups.
+sequences. It is the reusable bridge from {name}`FGModuleCat` to abelian Grothendieck groups.
 
 The coefficient ring is a Noetherian ring satisfying the rank-nullity theorem
-(`HasRankNullity`). Noetherianity makes `FGModuleCat R` abelian, and rank-nullity makes finrank
-additive on short exact sequences of finitely generated modules, free or not. Both hold for
-division rings and for Noetherian commutative domains such as `ℤ`, where finrank is the rank of
-the free part of a finitely generated abelian group.
+({name}`HasRankNullity`). Noetherianity makes {name}`FGModuleCat` of $`R` abelian, and rank-nullity
+makes finrank additive on short exact sequences of finitely generated modules, free or not. Both
+hold for division rings and for Noetherian commutative domains such as $`\mathbb{Z}`, where finrank
+is the rank of the free part of a finitely generated abelian group.
 
-Additivity is read off from `CategoryTheory.ShortComplex.ShortExact.moduleCat_finrank_eq_add`,
+Additivity is read off from {name}`CategoryTheory.ShortComplex.ShortExact.moduleCat_finrank_eq_add`,
 which lives one category down, so the file first records how the forgetful functor
-`forget₂ (FGModuleCat R) (ModuleCat R)` interacts with finrank. This is the only place where the
-definitional identification of an `FGModuleCat` object with its underlying module is used;
-everything else goes through it.
+{name (full := CategoryTheory.forget₂)}`forget₂` from {name}`FGModuleCat` of $`R` to
+{name}`ModuleCat` of $`R` interacts with finrank. This is the only place where the definitional
+identification of an {name}`FGModuleCat` object with its underlying module is used; everything else
+goes through it.
 -/
 
 public section
@@ -52,9 +56,10 @@ namespace AbelianK0.AdditiveInvariant
 
 variable (R : Type u) [Ring R] [IsNoetherianRing R] [HasRankNullity.{v} R]
 
-/-- Finrank on `FGModuleCat R`, as a `ℤ`-valued invariant additive on short exact sequences.
+/-- Finrank on {lean}`FGModuleCat R`, as a $`\mathbb{Z}`-valued invariant additive on short exact
+sequences.
 
-The definition is sealed; use `finrank_obj` to evaluate it on an object. -/
+The definition is sealed; use {forward}`finrank_obj` to evaluate it on an object. -/
 noncomputable def finrank : AbelianK0.AdditiveInvariant (FGModuleCat.{v} R) ℤ where
   obj X := Module.finrank R X
   map_shortExact {S} hS := by

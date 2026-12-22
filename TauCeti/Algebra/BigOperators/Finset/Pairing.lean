@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products and sums with injectively indexed partners
@@ -22,12 +25,12 @@ then the two finsets have the same product.
 
 ## Main results
 
-* `Finset.withPartners`: the union of a source finset and its injectively indexed partners.
-* `Finset.mem_withPartners`: membership as a source or a partner.
-* `Finset.prod_withPartners_eq_one`, `Finset.sum_withPartners_eq_zero`: cancellation of pairs
-  with trivial combined contribution.
-* `Finset.prod_bij_of_rel`, `Finset.sum_bij_of_rel`: equality of products or sums over two
-  finsets matched one-to-one by a relation.
+* {forward}`Finset.withPartners`: the union of a source finset and its injectively indexed partners.
+* {forward}`Finset.mem_withPartners`: membership as a source or a partner.
+* {forward}`Finset.prod_withPartners_eq_one`, {forward}`Finset.sum_withPartners_eq_zero`:
+  cancellation of pairs with trivial combined contribution.
+* {forward}`Finset.prod_bij_of_rel`, {forward}`Finset.sum_bij_of_rel`: equality of products or sums
+  over two finsets matched one-to-one by a relation.
 -/
 
 public section
@@ -61,14 +64,14 @@ theorem prod_withPartners_eq_one [CommMonoid M] (s : Finset α)
   exact prod_eq_one fun a _ => hpair a
 
 omit [DecidableEq α] in
-/-- A relational form of `Finset.prod_bij`: two finsets have equal products when a relation
-`r` matches each element of `s` with exactly one element of `t` carrying the same factor,
-distinct elements of `s` are never matched with the same element of `t`, and every element
-of `t` is matched. -/
-@[to_additive /-- A relational form of `Finset.sum_bij`: two finsets have equal sums when a
-relation `r` matches each element of `s` with exactly one element of `t` carrying the same term,
-distinct elements of `s` are never matched with the same element of `t`, and every element
-of `t` is matched. -/]
+/-- A relational form of {name}`Finset.prod_bij`: two finsets have equal products when a relation
+{lean}`r` matches each element of {lean}`s` with exactly one element of {lean}`t` carrying the same
+factor, distinct elements of {lean}`s` are never matched with the same element of {lean}`t`, and
+every element of {lean}`t` is matched. -/
+@[to_additive /-- A relational form of {name}`Finset.sum_bij`: two finsets have equal sums when a
+relation {lean}`r` matches each element of {lean}`s` with exactly one element of {lean}`t` carrying
+the same term, distinct elements of {lean}`s` are never matched with the same element of {lean}`t`,
+and every element of {lean}`t` is matched. -/]
 theorem prod_bij_of_rel {κ : Type*} [CommMonoid M] {s : Finset α} {t : Finset κ}
     {f : α → M} {g : κ → M} (r : α → κ → Prop)
     (hex : ∀ a ∈ s, ∃ b ∈ t, r a b ∧ f a = g b)

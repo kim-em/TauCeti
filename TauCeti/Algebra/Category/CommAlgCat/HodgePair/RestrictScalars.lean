@@ -7,42 +7,64 @@ module
 
 public import TauCeti.Algebra.Category.CommAlgCat.HodgePair.Basic
 public import TauCeti.Algebra.Category.CommAlgCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars on Hodge pairs
 
-Given a homomorphism of commutative rings `f : E →+* k`, restriction of scalars turns every Hodge
-pair `(A, A^ι)` over `k` into a Hodge pair over `E`, defining a functor
-`f.hodgePairRestrictScalars : HodgePair k ⥤ HodgePair E` with identity and composition
-isomorphisms (`RingHom.hodgePairRestrictScalarsId`, `RingHom.hodgePairRestrictScalarsComp`), natural
-isomorphisms intertwining square-zero extensions (`f.hodgePairRestrictScalarsSqZeroExtIso`) and the
-exterior algebra functor (`f.hodgePairRestrictScalarsExteriorAlgIso`, forgetting to
-`f.hodgePairRestrictScalarsExteriorAddCommGrpIso`), and compatibility with `exteriorAction` and
-`scaleEnd`.
+Given a homomorphism of commutative rings $`f` from $`E` to $`k`, restriction of scalars turns every
+Hodge pair $`(A, A^{\iota})` over $`k` into a Hodge pair over $`E`, defining a functor
+{forward}`RingHom.hodgePairRestrictScalars` of $`f`, from {name}`TauCeti.CommAlgCat.HodgePair` $`k`
+to {name}`TauCeti.CommAlgCat.HodgePair` $`E` with identity and composition isomorphisms
+({forward}`RingHom.hodgePairRestrictScalarsId`, {forward}`RingHom.hodgePairRestrictScalarsComp`),
+natural isomorphisms intertwining square-zero extensions
+({forward}`RingHom.hodgePairRestrictScalarsSqZeroExtIso` of $`f`) and the exterior algebra functor
+({forward}`RingHom.hodgePairRestrictScalarsExteriorAlgIso` of $`f`, forgetting to
+{forward}`RingHom.hodgePairRestrictScalarsExteriorAddCommGrpIso` of $`f`), and compatibility with
+{name (full := TauCeti.CommAlgCat.HodgePair.exteriorAction)}`exteriorAction` and
+{name (full := TauCeti.CommAlgCat.HodgePair.scaleEnd)}`scaleEnd`.
 
 ## Main definitions and results
 
-* `RingHom.hodgePairRestrictScalars`: restriction-of-scalars functor `HodgePair k ⥤ HodgePair E`
-  along `f : E →+* k`, with `@[simp]` characterizing lemmas `hodgePairRestrictScalars_obj_baseAlg`,
-  `hodgePairRestrictScalars_obj_Index`, `hodgePairRestrictScalars_map_alg`, and
-  `hodgePairRestrictScalars_map_mod`.
-* `RingHom.hodgePairRestrictScalarsId` and `RingHom.hodgePairRestrictScalarsComp`:
-  identity and composition natural isomorphisms for `hodgePairRestrictScalars`.
-* `RingHom.hodgePairRestrictScalarsSqZeroExtIso`: natural isomorphism
-  `f.hodgePairRestrictScalars ⋙ sqZeroExt ≅ sqZeroExt ⋙ CommAlgCat.restrictScalars f`.
-* `RingHom.hodgePairRestrictScalarsExteriorAlgIso` and
-  `RingHom.hodgePairRestrictScalarsExteriorAddCommGrpIso`: natural isomorphisms intertwining
-  `exteriorAlg` (in `AlgCat`) and `exteriorAddCommGrp` (in `AddCommGrpCat`).
-* `RingHom.whiskerLeft_hodgePairRestrictScalars_exteriorAction` and
-  `RingHom.whiskerRight_scaleEnd_hodgePairRestrictScalars`: compatibility with `exteriorAction` and
-  `scaleEnd`.
+* {forward}`RingHom.hodgePairRestrictScalars`: restriction-of-scalars functor
+  from {name}`TauCeti.CommAlgCat.HodgePair` $`k` to {name}`TauCeti.CommAlgCat.HodgePair` $`E`
+  along the ring homomorphism $`f \colon E \to k`, with {attr}`@[simp]` characterizing lemmas
+  {forward (full := RingHom.hodgePairRestrictScalars_obj_baseAlg)}`hodgePairRestrictScalars_obj_baseAlg`,
+  {forward (full := RingHom.hodgePairRestrictScalars_obj_Index)}`hodgePairRestrictScalars_obj_Index`,
+  {forward (full := RingHom.hodgePairRestrictScalars_map_alg)}`hodgePairRestrictScalars_map_alg`,
+  and
+  {forward (full := RingHom.hodgePairRestrictScalars_map_mod)}`hodgePairRestrictScalars_map_mod`.
+* {forward}`RingHom.hodgePairRestrictScalarsId` and {forward}`RingHom.hodgePairRestrictScalarsComp`:
+  identity and composition natural isomorphisms for
+  {forward (full := RingHom.hodgePairRestrictScalars)}`hodgePairRestrictScalars`.
+* {forward}`RingHom.hodgePairRestrictScalarsSqZeroExtIso`: natural isomorphism
+  between {forward}`RingHom.hodgePairRestrictScalars` $`f` followed by
+  {name}`TauCeti.CommAlgCat.HodgePair.sqZeroExt`, and
+  {name (full := TauCeti.CommAlgCat.HodgePair.sqZeroExt)}`sqZeroExt` followed by
+  {name}`CommAlgCat.restrictScalars` $`f`.
+* {forward}`RingHom.hodgePairRestrictScalarsExteriorAlgIso` and
+  {forward}`RingHom.hodgePairRestrictScalarsExteriorAddCommGrpIso`: natural isomorphisms
+  intertwining {name (full := TauCeti.CommAlgCat.HodgePair.exteriorAlg)}`exteriorAlg` (in
+  {name}`AlgCat`) and
+  {name (full := TauCeti.CommAlgCat.HodgePair.exteriorAddCommGrp)}`exteriorAddCommGrp` (in
+  {name}`AddCommGrpCat`).
+* {forward}`RingHom.whiskerLeft_hodgePairRestrictScalars_exteriorAction` and
+  {forward}`RingHom.whiskerRight_scaleEnd_hodgePairRestrictScalars`: compatibility with
+  {name (full := TauCeti.CommAlgCat.HodgePair.exteriorAction)}`exteriorAction` and
+  {name (full := TauCeti.CommAlgCat.HodgePair.scaleEnd)}`scaleEnd`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/Hodge/Site.lean` (`New.Variety.HodgeTest.baseComparison`), generalized from an
-`E`-algebra `k` in universe `0` to an arbitrary ring homomorphism `f : E →+* k` in any universe.
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/Cohomology/Hodge/Site.lean][Site] (the source's base-comparison construction),
+generalized from an $`E`-algebra $`k` in universe $`0` to an arbitrary ring homomorphism
+$`f \colon E \to k` in any universe.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Site]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/Site.lean
 -/
 
 public section
@@ -53,8 +75,9 @@ universe u
 
 namespace TauCeti.CommAlgCat.HodgePair
 
-/-- Lift an isomorphism of `CommAlgCat` structures on the same carrier `R` whose maps act as the
-identity on elements to an isomorphism of Hodge pairs with `mod := id`. -/
+/-- Lift an isomorphism of {name}`CommAlgCat` structures on the same carrier {lean}`R` whose maps
+act as the identity on elements to an isomorphism of Hodge pairs with
+$`\operatorname{mod} = \operatorname{id}`. -/
 private noncomputable def isoOfBaseAlgIso {k : Type u} [CommRing k]
     {R : Type u} [CommRing R] {alg₁ alg₂ : Algebra k R}
     {ι : Type u} [Fintype ι] [LinearOrder ι]
@@ -78,7 +101,8 @@ private noncomputable def isoOfBaseAlgIso {k : Type u} [CommRing k]
   inv_hom_id := hom_ext e.inv_hom_id fun _ ↦ rfl
 
 /-- If a morphism of Hodge pairs on the same underlying ring and index set acts as the identity on
-both components, then `exteriorAddCommGrp.map` acts as the identity. -/
+both components, then {name}`CategoryTheory.Functor.map` of {name}`exteriorAddCommGrp` acts as the
+identity. -/
 private theorem exteriorAddCommGrp_map_of_eq_id {k : Type u} [CommRing k]
     {R : Type u} [CommRing R] {alg₁ alg₂ : Algebra k R}
     {ι : Type u} [Fintype ι] [LinearOrder ι]
@@ -95,7 +119,8 @@ private theorem exteriorAddCommGrp_map_of_eq_id {k : Type u} [CommRing k]
   exact RingHom.congr_fun h x
 
 /-- If a morphism of Hodge pairs on the same underlying ring and index set acts as the identity on
-both components, then `sqZeroExt.map` acts as the identity. -/
+both components, then {name}`CategoryTheory.Functor.map` of {name}`sqZeroExt` acts as the identity.
+-/
 private theorem sqZeroExt_map_hom_of_eq_id {k : Type u} [CommRing k]
     {R : Type u} [CommRing R] {alg₁ alg₂ : Algebra k R}
     {ι : Type u} [Fintype ι] [LinearOrder ι]
@@ -114,7 +139,7 @@ namespace RingHom
 
 variable {E k : Type u} [CommRing E] [CommRing k] (f : E →+* k)
 
-/-- Restriction of scalars on Hodge pairs along a ring homomorphism `f : E →+* k`. -/
+/-- Restriction of scalars on Hodge pairs along a ring homomorphism {lean}`f : E →+* k`. -/
 @[expose] noncomputable def hodgePairRestrictScalars : HodgePair.{u} k ⥤ HodgePair.{u} E where
   obj X :=
     { baseAlg := _root_.CommAlgCat.restrictScalarsObj f X.baseAlg
@@ -125,34 +150,34 @@ variable {E k : Type u} [CommRing E] [CommRing k] (f : E →+* k)
   map_id X := hom_ext ((_root_.CommAlgCat.restrictScalars f).map_id X.baseAlg) fun _ ↦ rfl
   map_comp g h := hom_ext ((_root_.CommAlgCat.restrictScalars f).map_comp g.alg h.alg) fun _ ↦ rfl
 
-/-- The underlying algebra of `f.hodgePairRestrictScalars.obj X` is
-`CommAlgCat.restrictScalarsObj f X.baseAlg`. -/
+/-- The underlying algebra of {lean}`f.hodgePairRestrictScalars.obj X` is
+{lean}`CommAlgCat.restrictScalarsObj f X.baseAlg`. -/
 @[simp]
 theorem hodgePairRestrictScalars_obj_baseAlg (X : HodgePair.{u} k) :
     (f.hodgePairRestrictScalars.obj X).baseAlg = _root_.CommAlgCat.restrictScalarsObj f X.baseAlg :=
   (rfl)
 
-/-- The index type of `f.hodgePairRestrictScalars.obj X` is `X.Index`. -/
+/-- The index type of {lean}`f.hodgePairRestrictScalars.obj X` is {lean}`X.Index`. -/
 @[simp]
 theorem hodgePairRestrictScalars_obj_Index (X : HodgePair.{u} k) :
     (f.hodgePairRestrictScalars.obj X).Index = X.Index :=
   (rfl)
 
-/-- The algebra component of `f.hodgePairRestrictScalars.map g` is
-`CommAlgCat.restrictScalarsMap f g.alg`. -/
+/-- The algebra component of {lean}`f.hodgePairRestrictScalars.map g` is
+{lean}`CommAlgCat.restrictScalarsMap f g.alg`. -/
 @[simp]
 theorem hodgePairRestrictScalars_map_alg {X Y : HodgePair.{u} k} (g : X ⟶ Y) :
     (f.hodgePairRestrictScalars.map g).alg = _root_.CommAlgCat.restrictScalarsMap f g.alg :=
   (rfl)
 
-/-- The module-index component of `f.hodgePairRestrictScalars.map g` is `g.mod`. -/
+/-- The module-index component of {lean}`f.hodgePairRestrictScalars.map g` is {lean}`g.mod`. -/
 @[simp]
 theorem hodgePairRestrictScalars_map_mod {X Y : HodgePair.{u} k} (g : X ⟶ Y) :
     (f.hodgePairRestrictScalars.map g).mod = g.mod :=
   (rfl)
 
-/-- Restricting scalars on Hodge pairs along a homomorphism `gf` equal to `g.comp f` is naturally
-isomorphic to restricting along `g` and then along `f`. -/
+/-- Restricting scalars on Hodge pairs along a homomorphism {lean}`gf` equal to {lean}`g.comp f` is
+naturally isomorphic to restricting along {lean}`g` and then along {lean}`f`. -/
 noncomputable def hodgePairRestrictScalarsComp {L : Type u} [CommRing L] (g : k →+* L)
     (gf : E →+* L) (hgf : gf = g.comp f) :
     gf.hodgePairRestrictScalars ≅
@@ -165,8 +190,8 @@ noncomputable def hodgePairRestrictScalarsComp {L : Type u} [CommRing L] (g : k 
     fun h ↦ hom_ext ((f.commAlgCatRestrictScalarsComp.{u} g gf hgf).hom.naturality h.alg)
       fun _ ↦ rfl
 
-/-- The algebra component of `(f.hodgePairRestrictScalarsComp g gf hgf).hom.app X` is
-`(f.commAlgCatRestrictScalarsComp g gf hgf).hom.app X.baseAlg`. -/
+/-- The algebra component of {lean}`(f.hodgePairRestrictScalarsComp g gf hgf).hom.app X` is
+{lean}`(f.commAlgCatRestrictScalarsComp g gf hgf).hom.app X.baseAlg`. -/
 @[simp]
 theorem hodgePairRestrictScalarsComp_hom_app_alg {L : Type u} [CommRing L] (g : k →+* L)
     (gf : E →+* L) (hgf : gf = g.comp f) (X : HodgePair.{u} L) :
@@ -174,7 +199,7 @@ theorem hodgePairRestrictScalarsComp_hom_app_alg {L : Type u} [CommRing L] (g : 
       (f.commAlgCatRestrictScalarsComp.{u} g gf hgf).hom.app X.baseAlg :=
   (rfl)
 
-/-- The module component of `(f.hodgePairRestrictScalarsComp g gf hgf).hom.app X` acts as the
+/-- The module component of {lean}`(f.hodgePairRestrictScalarsComp g gf hgf).hom.app X` acts as the
 identity. -/
 theorem hodgePairRestrictScalarsComp_hom_app_mod_apply {L : Type u} [CommRing L]
     (g : k →+* L) (gf : E →+* L) (hgf : gf = g.comp f) (X : HodgePair.{u} L)
@@ -182,8 +207,8 @@ theorem hodgePairRestrictScalarsComp_hom_app_mod_apply {L : Type u} [CommRing L]
     ((f.hodgePairRestrictScalarsComp g gf hgf).hom.app X).mod v = v :=
   (rfl)
 
-/-- The algebra component of `(f.hodgePairRestrictScalarsComp g gf hgf).inv.app X` is
-`(f.commAlgCatRestrictScalarsComp g gf hgf).inv.app X.baseAlg`. -/
+/-- The algebra component of {lean}`(f.hodgePairRestrictScalarsComp g gf hgf).inv.app X` is
+{lean}`(f.commAlgCatRestrictScalarsComp g gf hgf).inv.app X.baseAlg`. -/
 @[simp]
 theorem hodgePairRestrictScalarsComp_inv_app_alg {L : Type u} [CommRing L] (g : k →+* L)
     (gf : E →+* L) (hgf : gf = g.comp f) (X : HodgePair.{u} L) :
@@ -191,7 +216,7 @@ theorem hodgePairRestrictScalarsComp_inv_app_alg {L : Type u} [CommRing L] (g : 
       (f.commAlgCatRestrictScalarsComp.{u} g gf hgf).inv.app X.baseAlg :=
   (rfl)
 
-/-- The module component of `(f.hodgePairRestrictScalarsComp g gf hgf).inv.app X` acts as the
+/-- The module component of {lean}`(f.hodgePairRestrictScalarsComp g gf hgf).inv.app X` acts as the
 identity. -/
 theorem hodgePairRestrictScalarsComp_inv_app_mod_apply {L : Type u} [CommRing L]
     (g : k →+* L) (gf : E →+* L) (hgf : gf = g.comp f) (X : HodgePair.{u} L)
@@ -226,21 +251,22 @@ noncomputable def hodgePairRestrictScalarsSqZeroExtIso :
       exact ((_root_.CommAlgCat.restrictScalarsMap_hom_apply f (sqZeroExt.map g) z).trans
         (sqZeroExt_map_hom_apply g z)).symm)
 
-/-- The forward component of `f.hodgePairRestrictScalarsSqZeroExtIso` acts as the identity on
+/-- The forward component of {lean}`f.hodgePairRestrictScalarsSqZeroExtIso` acts as the identity on
 elements. -/
 theorem hodgePairRestrictScalarsSqZeroExtIso_hom_app_hom_apply (X : HodgePair.{u} k)
     (z : (f.hodgePairRestrictScalars ⋙ sqZeroExt).obj X) :
     (f.hodgePairRestrictScalarsSqZeroExtIso.hom.app X).hom z = z :=
   (rfl)
 
-/-- The inverse component of `f.hodgePairRestrictScalarsSqZeroExtIso` acts as the identity on
+/-- The inverse component of {lean}`f.hodgePairRestrictScalarsSqZeroExtIso` acts as the identity on
 elements. -/
 theorem hodgePairRestrictScalarsSqZeroExtIso_inv_app_hom_apply (X : HodgePair.{u} k)
     (z : (sqZeroExt ⋙ _root_.CommAlgCat.restrictScalars f).obj X) :
     (f.hodgePairRestrictScalarsSqZeroExtIso.inv.app X).hom z = z :=
   (rfl)
 
-/-- Restriction of scalars intertwines the exterior-algebra functor `exteriorAlg` in `AlgCat`. -/
+/-- Restriction of scalars intertwines the exterior-algebra functor {name}`exteriorAlg` in
+{name}`AlgCat`. -/
 noncomputable def hodgePairRestrictScalarsExteriorAlgIso :
     f.hodgePairRestrictScalars ⋙ exteriorAlg ≅ exteriorAlg ⋙ AlgCat.restrictScalars.{u} f :=
   NatIso.ofComponents
@@ -265,23 +291,23 @@ noncomputable def hodgePairRestrictScalarsExteriorAlgIso :
       rw [hodgePairRestrictScalars_map_mod]
       exact (exteriorAlg_map_hom_apply g x).symm)
 
-/-- The forward component of `f.hodgePairRestrictScalarsExteriorAlgIso` acts as the identity on
-elements. -/
+/-- The forward component of {lean}`f.hodgePairRestrictScalarsExteriorAlgIso` acts as the identity
+on elements. -/
 theorem hodgePairRestrictScalarsExteriorAlgIso_hom_app_hom_apply (X : HodgePair.{u} k)
     (x : (f.hodgePairRestrictScalars ⋙ exteriorAlg).obj X) :
     (f.hodgePairRestrictScalarsExteriorAlgIso.hom.app X).hom x = x :=
   (rfl)
 
-/-- The inverse component of `f.hodgePairRestrictScalarsExteriorAlgIso` acts as the identity on
-elements. -/
+/-- The inverse component of {lean}`f.hodgePairRestrictScalarsExteriorAlgIso` acts as the identity
+on elements. -/
 theorem hodgePairRestrictScalarsExteriorAlgIso_inv_app_hom_apply (X : HodgePair.{u} k)
     (x : (exteriorAlg ⋙ AlgCat.restrictScalars.{u} f).obj X) :
     (f.hodgePairRestrictScalarsExteriorAlgIso.inv.app X).hom x = x :=
   (rfl)
 
-/-- Restriction of scalars preserves the exterior-algebra coefficient functor in `AddCommGrpCat`,
-obtained by whiskering `f.hodgePairRestrictScalarsExteriorAlgIso` by the forgetful functor to
-`AddCommGrpCat`. -/
+/-- Restriction of scalars preserves the exterior-algebra coefficient functor in
+{name}`AddCommGrpCat`, obtained by whiskering {lean}`f.hodgePairRestrictScalarsExteriorAlgIso` by
+the forgetful functor to {name}`AddCommGrpCat`. -/
 noncomputable def hodgePairRestrictScalarsExteriorAddCommGrpIso :
     f.hodgePairRestrictScalars ⋙ exteriorAddCommGrp ≅ exteriorAddCommGrp :=
   (Functor.associator _ _ _).symm ≪≫
@@ -290,8 +316,8 @@ noncomputable def hodgePairRestrictScalarsExteriorAddCommGrpIso :
         forget₂ (ModuleCat.{u} E) AddCommGrpCat.{u}) ≪≫
     Functor.associator _ _ _
 
-/-- The forward component of `f.hodgePairRestrictScalarsExteriorAddCommGrpIso` is the underlying
-additive map of `f.hodgePairRestrictScalarsExteriorAlgIso.hom`. -/
+/-- The forward component of {lean}`f.hodgePairRestrictScalarsExteriorAddCommGrpIso` is the
+underlying additive map of {lean}`f.hodgePairRestrictScalarsExteriorAlgIso.hom`. -/
 theorem hodgePairRestrictScalarsExteriorAddCommGrpIso_hom_app (X : HodgePair.{u} k) :
     f.hodgePairRestrictScalarsExteriorAddCommGrpIso.hom.app X =
       (forget₂ (AlgCat.{u} E) (ModuleCat.{u} E) ⋙
@@ -301,8 +327,8 @@ theorem hodgePairRestrictScalarsExteriorAddCommGrpIso_hom_app (X : HodgePair.{u}
   -- `exteriorAddCommGrp.obj X`.
   (Category.id_comp _).trans (Category.comp_id _)
 
-/-- The inverse component of `f.hodgePairRestrictScalarsExteriorAddCommGrpIso` is the underlying
-additive map of `f.hodgePairRestrictScalarsExteriorAlgIso.inv`. -/
+/-- The inverse component of {lean}`f.hodgePairRestrictScalarsExteriorAddCommGrpIso` is the
+underlying additive map of {lean}`f.hodgePairRestrictScalarsExteriorAlgIso.inv`. -/
 theorem hodgePairRestrictScalarsExteriorAddCommGrpIso_inv_app (X : HodgePair.{u} k) :
     f.hodgePairRestrictScalarsExteriorAddCommGrpIso.inv.app X =
       (forget₂ (AlgCat.{u} E) (ModuleCat.{u} E) ⋙
@@ -312,8 +338,8 @@ theorem hodgePairRestrictScalarsExteriorAddCommGrpIso_inv_app (X : HodgePair.{u}
   -- `exteriorAddCommGrp.obj X`.
   (Category.comp_id _).trans (Category.id_comp _)
 
-/-- The forward component of `f.hodgePairRestrictScalarsExteriorAddCommGrpIso` acts as the identity
-on elements. -/
+/-- The forward component of {lean}`f.hodgePairRestrictScalarsExteriorAddCommGrpIso` acts as the
+identity on elements. -/
 theorem hodgePairRestrictScalarsExteriorAddCommGrpIso_hom_app_apply (X : HodgePair.{u} k)
     (x : (f.hodgePairRestrictScalars ⋙ exteriorAddCommGrp).obj X) :
     (f.hodgePairRestrictScalarsExteriorAddCommGrpIso.hom.app X) x = x := by
@@ -322,8 +348,8 @@ theorem hodgePairRestrictScalarsExteriorAddCommGrpIso_hom_app_apply (X : HodgePa
     ModuleCat.hom_ofHom]
   exact f.hodgePairRestrictScalarsExteriorAlgIso_hom_app_hom_apply X x
 
-/-- The inverse component of `f.hodgePairRestrictScalarsExteriorAddCommGrpIso` acts as the identity
-on elements. -/
+/-- The inverse component of {lean}`f.hodgePairRestrictScalarsExteriorAddCommGrpIso` acts as the
+identity on elements. -/
 theorem hodgePairRestrictScalarsExteriorAddCommGrpIso_inv_app_apply (X : HodgePair.{u} k)
     (x : exteriorAddCommGrp.obj X) :
     (f.hodgePairRestrictScalarsExteriorAddCommGrpIso.inv.app X) x = x := by
@@ -333,8 +359,9 @@ theorem hodgePairRestrictScalarsExteriorAddCommGrpIso_inv_app_apply (X : HodgePa
     ConcreteCategory.id_apply, hodgePairRestrictScalarsExteriorAddCommGrpIso_hom_app_apply] at h
   exact h
 
-/-- Whiskering `exteriorAction c` on the left by `f.hodgePairRestrictScalars` intertwines with
-`exteriorAction (f c)` via `f.hodgePairRestrictScalarsExteriorAddCommGrpIso`. -/
+/-- Whiskering {lean}`exteriorAction c` on the left by {lean}`f.hodgePairRestrictScalars`
+intertwines with {lean}`exteriorAction (f c)` via
+{lean}`f.hodgePairRestrictScalarsExteriorAddCommGrpIso`. -/
 theorem whiskerLeft_hodgePairRestrictScalars_exteriorAction (c : E) :
     f.hodgePairRestrictScalars.whiskerLeft (exteriorAction (k := E) c).asHom ≫
         f.hodgePairRestrictScalarsExteriorAddCommGrpIso.hom =
@@ -351,8 +378,8 @@ theorem whiskerLeft_hodgePairRestrictScalars_exteriorAction (c : E) :
     hodgePairRestrictScalarsExteriorAlgIso_hom_app_hom_apply] at hmap
   exact hmap.trans (Algebra.compHom_smul_def (↥(exteriorAlg.obj X)) f c x)
 
-/-- Whiskering `scaleEnd (f c)` on the right by `f.hodgePairRestrictScalars` agrees with whiskering
-`scaleEnd c` on the left by `f.hodgePairRestrictScalars`. -/
+/-- Whiskering {lean}`scaleEnd (f c)` on the right by {lean}`f.hodgePairRestrictScalars` agrees with
+whiskering {lean}`scaleEnd c` on the left by {lean}`f.hodgePairRestrictScalars`. -/
 theorem whiskerRight_scaleEnd_hodgePairRestrictScalars (c : E) :
     Functor.whiskerRight (scaleEnd (f c)) f.hodgePairRestrictScalars =
       f.hodgePairRestrictScalars.whiskerLeft (scaleEnd c) := by
@@ -367,8 +394,8 @@ theorem whiskerRight_scaleEnd_hodgePairRestrictScalars (c : E) :
       (_root_.CommAlgCat.algebraMap_restrictScalarsObj f X.baseAlg c).symm).trans ?_
     exact (scaleEnd_app_mod_apply c (f.hodgePairRestrictScalars.obj X) (Pi.single i 1)).symm
 
-/-- Coherence of `hodgePairRestrictScalarsExteriorAddCommGrpIso` with
-`hodgePairRestrictScalarsComp`. -/
+/-- Coherence of {name}`hodgePairRestrictScalarsExteriorAddCommGrpIso` with
+{name}`hodgePairRestrictScalarsComp`. -/
 theorem whiskerRight_hodgePairRestrictScalarsComp_exteriorAddCommGrp {L : Type u} [CommRing L]
     (g : k →+* L) (gf : E →+* L) (hgf : gf = g.comp f) :
     Functor.whiskerRight (f.hodgePairRestrictScalarsComp g gf hgf).inv
@@ -387,7 +414,8 @@ theorem whiskerRight_hodgePairRestrictScalarsComp_exteriorAddCommGrp {L : Type u
     (f.commAlgCatRestrictScalarsComp_inv_app_hom_apply g gf hgf X.baseAlg)
     (f.hodgePairRestrictScalarsComp_inv_app_mod_apply g gf hgf X) y
 
-/-- Coherence of `hodgePairRestrictScalarsSqZeroExtIso` with `hodgePairRestrictScalarsComp`. -/
+/-- Coherence of {name}`hodgePairRestrictScalarsSqZeroExtIso` with
+{name}`hodgePairRestrictScalarsComp`. -/
 theorem hodgePairRestrictScalarsSqZeroExtIso_inv_comp_hodgePairRestrictScalarsComp
     {L : Type u} [CommRing L] (g : k →+* L) (gf : E →+* L) (hgf : gf = g.comp f) :
     (Functor.whiskerRight g.hodgePairRestrictScalarsSqZeroExtIso.inv
@@ -408,8 +436,8 @@ theorem hodgePairRestrictScalarsSqZeroExtIso_inv_comp_hodgePairRestrictScalarsCo
     (f.commAlgCatRestrictScalarsComp_inv_app_hom_apply g gf hgf X.baseAlg)
     (f.hodgePairRestrictScalarsComp_inv_app_mod_apply g gf hgf X) z
 
-/-- Restricting scalars on Hodge pairs along an endomorphism equal to `RingHom.id k` is naturally
-isomorphic to the identity functor. -/
+/-- Restricting scalars on Hodge pairs along an endomorphism equal to {lean}`RingHom.id k` is
+naturally isomorphic to the identity functor. -/
 noncomputable def hodgePairRestrictScalarsId (f : k →+* k) (hf : f = RingHom.id k) :
     f.hodgePairRestrictScalars ≅ 𝟭 (HodgePair.{u} k) :=
   NatIso.ofComponents
@@ -420,8 +448,8 @@ noncomputable def hodgePairRestrictScalarsId (f : k →+* k) (hf : f = RingHom.i
     fun g ↦ hom_ext ((f.commAlgCatRestrictScalarsId.{u} hf).hom.naturality g.alg)
       fun _ ↦ rfl
 
-/-- The algebra component of `(f.hodgePairRestrictScalarsId hf).hom.app X` is
-`(f.commAlgCatRestrictScalarsId hf).hom.app X.baseAlg`. -/
+/-- The algebra component of {lean}`(f.hodgePairRestrictScalarsId hf).hom.app X` is
+{lean}`(f.commAlgCatRestrictScalarsId hf).hom.app X.baseAlg`. -/
 @[simp]
 theorem hodgePairRestrictScalarsId_hom_app_alg (f : k →+* k) (hf : f = RingHom.id k)
     (X : HodgePair.{u} k) :
@@ -429,14 +457,15 @@ theorem hodgePairRestrictScalarsId_hom_app_alg (f : k →+* k) (hf : f = RingHom
       (f.commAlgCatRestrictScalarsId.{u} hf).hom.app X.baseAlg :=
   (rfl)
 
-/-- The module component of `(f.hodgePairRestrictScalarsId hf).hom.app X` acts as the identity. -/
+/-- The module component of {lean}`(f.hodgePairRestrictScalarsId hf).hom.app X` acts as the
+identity. -/
 theorem hodgePairRestrictScalarsId_hom_app_mod_apply (f : k →+* k) (hf : f = RingHom.id k)
     (X : HodgePair.{u} k) (v : X.Index → X.baseAlg) :
     ((f.hodgePairRestrictScalarsId hf).hom.app X).mod v = v :=
   (rfl)
 
-/-- The algebra component of `(f.hodgePairRestrictScalarsId hf).inv.app X` is
-`(f.commAlgCatRestrictScalarsId hf).inv.app X.baseAlg`. -/
+/-- The algebra component of {lean}`(f.hodgePairRestrictScalarsId hf).inv.app X` is
+{lean}`(f.commAlgCatRestrictScalarsId hf).inv.app X.baseAlg`. -/
 @[simp]
 theorem hodgePairRestrictScalarsId_inv_app_alg (f : k →+* k) (hf : f = RingHom.id k)
     (X : HodgePair.{u} k) :
@@ -444,14 +473,15 @@ theorem hodgePairRestrictScalarsId_inv_app_alg (f : k →+* k) (hf : f = RingHom
       (f.commAlgCatRestrictScalarsId.{u} hf).inv.app X.baseAlg :=
   (rfl)
 
-/-- The module component of `(f.hodgePairRestrictScalarsId hf).inv.app X` acts as the identity. -/
+/-- The module component of {lean}`(f.hodgePairRestrictScalarsId hf).inv.app X` acts as the
+identity. -/
 theorem hodgePairRestrictScalarsId_inv_app_mod_apply (f : k →+* k) (hf : f = RingHom.id k)
     (X : HodgePair.{u} k) (v : X.Index → X.baseAlg) :
     ((f.hodgePairRestrictScalarsId hf).inv.app X).mod v = v :=
   (rfl)
 
-/-- Coherence of `hodgePairRestrictScalarsExteriorAddCommGrpIso` with
-`hodgePairRestrictScalarsId`. -/
+/-- Coherence of {name}`hodgePairRestrictScalarsExteriorAddCommGrpIso` with
+{name}`hodgePairRestrictScalarsId`. -/
 theorem whiskerRight_hodgePairRestrictScalarsId_exteriorAddCommGrp (f : k →+* k)
     (hf : f = RingHom.id k) :
     Functor.whiskerRight (f.hodgePairRestrictScalarsId hf).hom (exteriorAddCommGrp (k := k)) =
@@ -463,7 +493,8 @@ theorem whiskerRight_hodgePairRestrictScalarsId_exteriorAddCommGrp (f : k →+* 
     (f.commAlgCatRestrictScalarsId_hom_app_hom_apply hf X.baseAlg)
     (f.hodgePairRestrictScalarsId_hom_app_mod_apply hf X) y
 
-/-- Coherence of `hodgePairRestrictScalarsSqZeroExtIso` with `hodgePairRestrictScalarsId`. -/
+/-- Coherence of {name}`hodgePairRestrictScalarsSqZeroExtIso` with
+{name}`hodgePairRestrictScalarsId`. -/
 theorem hodgePairRestrictScalarsSqZeroExtIso_inv_comp_hodgePairRestrictScalarsId (f : k →+* k)
     (hf : f = RingHom.id k) :
     f.hodgePairRestrictScalarsSqZeroExtIso.inv ≫

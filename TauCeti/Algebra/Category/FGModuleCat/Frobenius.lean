@@ -10,52 +10,56 @@ public import TauCeti.Algebra.Module.Injective.FiniteDimensional
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.Frobenius
 public import Mathlib.Algebra.Category.FGModuleCat.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional modules over a self-injective algebra form a Frobenius category
 
-Let `A` be a finite-dimensional algebra over a field `k` which is self-injective on both sides:
+Let $`A` be a finite-dimensional algebra over a field $`k` which is self-injective on both sides:
 its regular left module and its regular right module are injective. This file proves that the
-canonical exact structure on the abelian category `FGModuleCat A` of finitely generated (that is,
-finite-dimensional) `A`-modules is a Frobenius exact structure. Its projective-injective objects
-are therefore exactly the projective objects, and its `ProjectiveStableCategory` is the stable
-module category of finite-dimensional `A`-modules.
+canonical exact structure on the abelian category {name}`FGModuleCat` $`A` of finitely generated
+(that is, finite-dimensional) $`A`-modules is a Frobenius exact structure. Its projective-injective
+objects are therefore exactly the projective objects, and its
+{name (scope := "TauCeti.CategoryTheory.Exact.Stable.Basic")}`TauCeti.ExactStructure.ProjectiveStableCategory`
+is the stable module category of finite-dimensional $`A`-modules.
 
 The three ingredients are:
 
-* enough projectives, which holds over every ring (`FGModuleCat.enoughProjectives`);
+* enough projectives, which holds over every ring ({name}`FGModuleCat.enoughProjectives`);
 * enough injectives: by right self-injectivity every finitely generated module embeds into a
-  finite free module (`Module.Finite.exists_injective_linearMap_pi`), and by left
+  finite free module ({name}`Module.Finite.exists_injective_linearMap_pi`), and by left
   self-injectivity finite free modules are injective;
-* projective objects are injective (`FGModuleCat.injective_of_projective_of_moduleInjective_self`,
-  from left self-injectivity), and an injective object is a retract of the finite free module it
-  embeds into, hence projective.
+* projective objects are injective
+  ({name}`FGModuleCat.injective_of_projective_of_moduleInjective_self`, from left self-injectivity),
+  and an injective object is a retract of the finite free module it embeds into, hence projective.
 
-Modules are left modules here. Right `A`-modules are the left `Aᵐᵒᵖ`-modules, so the statements
-for them are the instances of these at the algebra `Aᵐᵒᵖ`, which is again finite-dimensional and
+Modules are left modules here. Right $`A`-modules are the left $`A^{mop}`-modules, so the statements
+for them are the instances of these at the algebra $`A^{mop}`, which is again finite-dimensional and
 self-injective on both sides.
 
-The Noetherian hypothesis `IsNoetherianRing A` is what equips `FGModuleCat A` with its abelian
-structure. It is automatic for a finite-dimensional algebra (`isNoetherian_of_tower`), but it is
-not an instance, since `k` cannot be inferred from `A`.
+The Noetherian hypothesis {name}`IsNoetherianRing` $`A` is what equips {name}`FGModuleCat` $`A` with
+its abelian structure. It is automatic for a finite-dimensional algebra
+({name}`isNoetherian_of_tower`), but it is not an instance, since $`k` cannot be inferred from $`A`.
 
 ## Main results
 
-* `FGModuleCat.enoughInjectives_of_moduleInjective_self`: over a finite-dimensional algebra
-  which is self-injective on both sides, `FGModuleCat A` has enough injectives.
-* `FGModuleCat.projective_of_injective_of_moduleInjective_op`: over a finite-dimensional right
-  self-injective algebra, every injective object of `FGModuleCat A` is projective.
-* `FGModuleCat.projective_iff_injective_of_moduleInjective_self`: over a finite-dimensional
+* {forward}`FGModuleCat.enoughInjectives_of_moduleInjective_self`: over a finite-dimensional algebra
+  which is self-injective on both sides, {name}`FGModuleCat` $`A` has enough injectives.
+* {forward}`FGModuleCat.projective_of_injective_of_moduleInjective_op`: over a finite-dimensional
+  right self-injective algebra, every injective object of {name}`FGModuleCat` $`A` is projective.
+* {forward}`FGModuleCat.projective_iff_injective_of_moduleInjective_self`: over a finite-dimensional
   algebra which is self-injective on both sides, the projective and the injective objects of
-  `FGModuleCat A` coincide.
-* `FGModuleCat.abelian_isFrobenius`: the module-category Frobenius theorem; the canonical exact
-  structure on `FGModuleCat A` is Frobenius.
+  {name}`FGModuleCat` $`A` coincide.
+* {forward}`FGModuleCat.abelian_isFrobenius`: the module-category Frobenius theorem; the canonical
+  exact structure on {name}`FGModuleCat` $`A` is Frobenius.
 
 ## References
 
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2.
-* T. Y. Lam, *Lectures on Modules and Rings*, Sections 3 and 15.
+* T. Y. Lam, _Lectures on Modules and Rings_, Sections 3 and 15.
 -/
 
 public section
@@ -70,8 +74,8 @@ variable (k : Type w) [Field k] {A : Type u} [Ring A] [Algebra k A] [FiniteDimen
   [Small.{v} A]
 
 include k in
-/-- Over a finite-dimensional right self-injective algebra, every object of `FGModuleCat A` admits
-a monomorphism into a finite free module. -/
+/-- Over a finite-dimensional right self-injective algebra, every object of {lean}`FGModuleCat A`
+admits a monomorphism into a finite free module. -/
 private theorem FGModuleCat.exists_mono_free (hr : Module.Injective Aᵐᵒᵖ A)
     (X : FGModuleCat.{v} A) :
     ∃ (n : ℕ) (ι : X ⟶ FGModuleCat.of A (Shrink.{v} (Fin n → A))), Mono ι := by
@@ -81,7 +85,7 @@ private theorem FGModuleCat.exists_mono_free (hr : Module.Injective Aᵐᵒᵖ A
     ConcreteCategory.mono_of_injective _ (e.symm.injective.comp hf)⟩
 
 include k in
-/-- **Enough injectives for finite-dimensional modules over a self-injective algebra.** Over a
+/-- *Enough injectives for finite-dimensional modules over a self-injective algebra.* Over a
 finite-dimensional algebra which is self-injective on both sides, every finitely generated module
 embeds into a finite free module, which is injective. -/
 theorem _root_.FGModuleCat.enoughInjectives_of_moduleInjective_self
@@ -95,8 +99,8 @@ theorem _root_.FGModuleCat.enoughInjectives_of_moduleInjective_self
     exact ⟨⟨F, FGModuleCat.injective_of_projective_of_moduleInjective_self hl F, ι, inferInstance⟩⟩
 
 include k in
-/-- **Injective finite-dimensional modules over a right self-injective algebra are projective.**
-An injective object of `FGModuleCat A` is a retract of the finite free module it embeds into. -/
+/-- *Injective finite-dimensional modules over a right self-injective algebra are projective.* An
+injective object of {lean}`FGModuleCat A` is a retract of the finite free module it embeds into. -/
 theorem _root_.FGModuleCat.projective_of_injective_of_moduleInjective_op
     (hr : Module.Injective Aᵐᵒᵖ A) (X : FGModuleCat.{v} A) [Injective X] : Projective X := by
   obtain ⟨n, ι, _⟩ := FGModuleCat.exists_mono_free k hr X
@@ -106,9 +110,9 @@ theorem _root_.FGModuleCat.projective_of_injective_of_moduleInjective_op
   exact Retract.projective ⟨ι, Injective.factorThru (𝟙 X) ι, Injective.comp_factorThru _ _⟩
 
 include k in
-/-- **Projective and injective finite-dimensional modules coincide over a self-injective
-algebra.** Over a finite-dimensional algebra which is self-injective on both sides, an object of
-`FGModuleCat A` is projective exactly when it is injective. -/
+/-- *Projective and injective finite-dimensional modules coincide over a self-injective
+algebra.* Over a finite-dimensional algebra which is self-injective on both sides, an object of
+{lean}`FGModuleCat A` is projective exactly when it is injective. -/
 theorem _root_.FGModuleCat.projective_iff_injective_of_moduleInjective_self
     (hl : Module.Injective A A) (hr : Module.Injective Aᵐᵒᵖ A) (X : FGModuleCat.{v} A) :
     Projective X ↔ Injective X :=
@@ -116,9 +120,9 @@ theorem _root_.FGModuleCat.projective_iff_injective_of_moduleInjective_self
     fun _ ↦ FGModuleCat.projective_of_injective_of_moduleInjective_op k hr X⟩
 
 include k in
-/-- **The module-category Frobenius theorem.** For a finite-dimensional algebra `A` over a field
+/-- *The module-category Frobenius theorem.* For a finite-dimensional algebra {lean}`A` over a field
 which is self-injective on both sides, the canonical exact structure on the category of finitely
-generated (equivalently, finite-dimensional) `A`-modules is Frobenius. -/
+generated (equivalently, finite-dimensional) {lean}`A`-modules is Frobenius. -/
 theorem _root_.FGModuleCat.abelian_isFrobenius [IsNoetherianRing A]
     (hl : Module.Injective A A) (hr : Module.Injective Aᵐᵒᵖ A) :
     (ExactStructure.abelian (FGModuleCat.{v} A)).IsFrobenius := by

@@ -12,22 +12,27 @@ public import Mathlib.Data.Fintype.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Group.Pi.Lemmas
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over the parallel hyperplanes of a finite field
 
-Let `F` be a finite field with `q` elements and `a : ι → F`. The level sets of the linear form
-`u ↦ ∑ᵢ aᵢ uᵢ` on `F ^ ι` are `q` parallel hyperplanes. If `aⱼ ≠ 0`, translation of the `j`-th
-coordinate permutes them transitively, so a function invariant under that translation has the same
-sum over each of them, and its sum over all of `F ^ ι` is `q` times its sum over any one of them.
+Let $`F` be a finite field with $`q` elements and $`a : \iota \to F`. The level sets of the linear
+form $`u \mapsto \sum_i a_i u_i` on $`F^{\iota}` are $`q` parallel hyperplanes. If $`a_j \ne 0`,
+translation of the $`j`-th coordinate permutes them transitively, so a function invariant under that
+translation has the same sum over each of them, and its sum over all of $`F^{\iota}` is $`q` times
+its sum over any one of them.
 
 ## Main results
 
-* `TauCeti.card_smul_sum_filter_sum_mul_eq`: if `aⱼ ≠ 0` and `g` is invariant under translation of
-  the `j`-th coordinate, then `q • ∑_{∑ᵢ aᵢ uᵢ = b} g(u) = ∑_u g(u)`.
-* `TauCeti.sum_filter_sum_mul_eq_prod_eq_ite`: if every `aᵢ ≠ 0` and every `fᵢ` sums to `0`, then
-  over `∑ᵢ aᵢ uᵢ = b` the product `∏_{i ∈ T} fᵢ(uᵢ)` over a proper subset `T` of the coordinates
-  sums to `q ^ (r - 1)` when `T` is empty and to `0` otherwise.
+* {forward}`TauCeti.card_smul_sum_filter_sum_mul_eq`: if $`a_j \ne 0` and $`g` is invariant under
+  translation of the $`j`-th coordinate, then
+  $`q \cdot \sum_{\sum_i a_i u_i = b} g(u) = \sum_u g(u)`.
+* {forward}`TauCeti.sum_filter_sum_mul_eq_prod_eq_ite`: if every $`a_i \ne 0` and every $`f_i` sums
+  to $`0`, then over $`\sum_i a_i u_i = b` the product $`\prod_{i \in T} f_i(u_i)` over a proper
+  subset $`T` of the coordinates sums to $`q^{r - 1}` when $`T` is empty and to $`0` otherwise.
 -/
 
 public section
@@ -38,9 +43,9 @@ namespace TauCeti
 
 variable {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F] [Fintype F] [DecidableEq F]
 
-/-- If `aⱼ ≠ 0` and `g` is invariant under translation of the `j`-th coordinate, then summing `g`
-over all tuples is summing it over the `q` parallel hyperplanes `∑ᵢ aᵢ uᵢ = c`, on each of which
-it has the same sum. -/
+/-- If $`a_j \ne 0` and {lean}`g` is invariant under translation of the {lean}`j`-th coordinate,
+then summing {lean}`g` over all tuples is summing it over the $`q` parallel hyperplanes
+$`\sum_i a_i u_i = c`, on each of which it has the same sum. -/
 theorem card_smul_sum_filter_sum_mul_eq {M : Type*} [AddCommMonoid M] {a : ι → F} {j : ι}
     (hj : a j ≠ 0) {g : (ι → F) → M} (hg : ∀ u c, g (u + Pi.single j c) = g u) (b : F) :
     Fintype.card F • ∑ u : ι → F with ∑ i, a i * u i = b, g u = ∑ u, g u := by
@@ -58,9 +63,9 @@ theorem card_smul_sum_filter_sum_mul_eq {M : Type*} [AddCommMonoid M] {a : ι �
   rw [← sum_fiberwise univ (fun u : ι → F ↦ ∑ i, a i * u i) g]
   simp [key, card_univ]
 
-/-- Over a hyperplane `∑ᵢ aᵢ uᵢ = b` with nonzero `aᵢ`, a product `∏_{i ∈ T} fᵢ(uᵢ)` over a proper
-subset `T` of the coordinates, of functions with `∑_y fᵢ(y) = 0`, sums to `q ^ (r - 1)` when `T`
-is empty and to `0` otherwise. -/
+/-- Over a hyperplane $`\sum_i a_i u_i = b` with nonzero $`a_i`, a product
+$`\prod_{i \in T} f_i(u_i)` over a proper subset {lean}`T` of the coordinates, of functions with
+$`\sum_y f_i(y) = 0`, sums to $`q^{r - 1}` when {lean}`T` is empty and to $`0` otherwise. -/
 theorem sum_filter_sum_mul_eq_prod_eq_ite {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
     {a : ι → F} (ha : ∀ i, a i ≠ 0) {f : ι → F → R} (hf : ∀ i, ∑ y, f i y = 0) {T : Finset ι}
     (hT : T ≠ univ) (b : F) :

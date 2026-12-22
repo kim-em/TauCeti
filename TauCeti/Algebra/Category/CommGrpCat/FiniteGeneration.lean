@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated commutative groups
 
 This file packages finitely generated commutative groups as a full subcategory of
-`CommGrpCat`.
+{name}`CommGrpCat`.
 
 ## Main declarations
 
-* `CommGrpCat.isFG`: the object property of being finitely generated.
-* `TauCeti.FGCommGrpCat`: the category of finitely generated commutative groups.
+* {forward}`CommGrpCat.isFG`: the object property of being finitely generated.
+* {forward}`TauCeti.FGCommGrpCat`: the category of finitely generated commutative groups.
 -/
 
 public section
@@ -53,27 +56,27 @@ namespace FGCommGrpCat
 def carrier (G : FGCommGrpCat.{v}) : Type v :=
   G.obj
 
-/-- Objects of `FGCommGrpCat` coerce to their underlying type. -/
+/-- Objects of {name}`FGCommGrpCat` coerce to their underlying type. -/
 instance : CoeSort FGCommGrpCat.{v} (Type v) :=
   ⟨carrier⟩
 
 attribute [coe] carrier
 
-/-- An object of `FGCommGrpCat` inherits the commutative-group structure of its
+/-- An object of {name}`FGCommGrpCat` inherits the commutative-group structure of its
 underlying group. -/
 instance (G : FGCommGrpCat.{v}) : CommGroup G :=
   inferInstanceAs (CommGroup G.obj)
 
-/-- The underlying group of an object of `FGCommGrpCat` is finitely generated. -/
+/-- The underlying group of an object of {name}`FGCommGrpCat` is finitely generated. -/
 instance (G : FGCommGrpCat.{v}) : Group.FG G :=
   G.property
 
-/-- Construct an object of `FGCommGrpCat` from a finitely generated commutative group. -/
+/-- Construct an object of {name}`FGCommGrpCat` from a finitely generated commutative group. -/
 abbrev of (G : Type v) [CommGroup G] [Group.FG G] : FGCommGrpCat.{v} :=
   ⟨CommGrpCat.of G, (CommGrpCat.isFG_iff _).2 inferInstance⟩
 
 /-- Lift a group homomorphism between finitely generated commutative groups to
-`FGCommGrpCat`. -/
+{name}`FGCommGrpCat`. -/
 abbrev ofHom {G H : Type v} [CommGroup G] [Group.FG G] [CommGroup H] [Group.FG H]
     (φ : G →* H) : of G ⟶ of H :=
   ObjectProperty.homMk (CommGrpCat.ofHom φ)
@@ -89,7 +92,7 @@ theorem hom_hom_ofHom {G H : Type v} [CommGroup G] [Group.FG G]
     (ofHom φ).hom.hom = φ :=
   rfl
 
-/-- Two morphisms in `FGCommGrpCat` are equal when their underlying group homomorphisms
+/-- Two morphisms in {name}`FGCommGrpCat` are equal when their underlying group homomorphisms
 are equal. -/
 @[ext]
 theorem hom_ext {G H : FGCommGrpCat.{v}} {φ ψ : G ⟶ H}

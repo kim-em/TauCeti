@@ -21,70 +21,79 @@ import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products and sums in a field
 
 ## Factoring the leading power out of a product
 
-For `q ≠ 0` in a field,
-`∏ i ∈ s, (q ^ f i - 1) = q ^ (∑ i ∈ s, f i) * ∏ i ∈ s, (1 - (q ^ f i)⁻¹)`. This is how the orders
-of the finite classical groups, which are products of factors `q ^ k - 1`, become the normalized
-values `∏ (1 - q^{-k})` of local densities.
+For $`q \ne 0` in a field,
+$`\prod_{i \in s} (q^{f(i)} - 1) = q^{\sum_{i \in s} f(i)} \prod_{i \in s} (1 - (q^{f(i)})^{-1})`.
+This is how the orders of the finite classical groups, which are products of factors $`q^k - 1`,
+become the normalized values $`\prod (1 - q^{-k})` of local densities.
 
-Likewise, for `w ≠ 0` a product of powers of `w - f i` is `w` to the total exponent times the
-product of the corresponding powers of `1 - f i * w⁻¹`. For `s : Finset K` and `f = id` in a normed
-field `K`, `Finset.tendsto_prod_one_sub_mul_inv_pow` shows that this second product tends to one
-as `w` tends to infinity.
+Likewise, for $`w \ne 0` a product of powers of $`w - f(i)` is $`w` to the total exponent times the
+product of the corresponding powers of $`1 - f(i) \cdot w^{-1}`. For $`s` a {name}`Finset` of
+elements of $`K` and $`f = \operatorname{id}` in a normed field $`K`,
+{name (scope := "TauCeti.Analysis.Normed.Field.AtInfinity")}`Finset.tendsto_prod_one_sub_mul_inv_pow`
+shows that this second product tends to one as $`w` tends to infinity.
 
 ## Main results
 
-* `Multiset.prod_map_add_eq_pow_mul`: factoring `w ^ a.card` out of a multiset product of
-  `x + w` for `w ≠ 0` in a semifield.
-* `Finset.sum_range_natCast_add_inv_two`: the first `n` unit interval midpoints sum to `n ^ 2 / 2`
-  in a division semiring where `2 ≠ 0`.
-* `Finset.sum_range_natCast`, `Finset.sum_range_natCast_sq`: sums of naturals and their squares in
-  a division ring where `2 ≠ 0` (and, for the squares, also `3 ≠ 0`).
-* `Finset.prod_pow_sub_one`: factoring `q ^ (∑ i ∈ s, f i)` out of `∏ i ∈ s, (q ^ f i - 1)`.
-* `Finset.prod_sub_pow_eq_pow_sum_mul_prod_one_sub_mul_inv_pow`: factoring `w ^ (∑ i ∈ s, n i)`
-  out of `∏ i ∈ s, (w - f i) ^ n i`.
-* `Finset.sum_range_add_mul_add_div_two`: the increments of a quadratic along a uniform grid sum to
-  the increment of the quadratic from `0` to the end of the grid, in a division semiring where
-  `2 ≠ 0`.
-* `Finset.sum_sum_sum_erase_sub_inv_mul_sub_inv_eq_zero`: cyclic cancellation of off-diagonal
-  products `(x i - x j)⁻¹ * (x i - x k)⁻¹` (`k ≠ j`) over an injective family on a finite set in any
-  field.
-* `Finset.sum_sum_Ioi_sub_div_sub`: the derivative of `∑_{i < j} log (x j - x i)` in a direction
-  `d`, written as `∑_i d i ∑_{j ≠ i} 1 / (x i - x j)`.
-* `Finset.sum_sum_erase_sub_inv_sq` counts each squared inverse gap twice in the sum over
+* {forward}`Multiset.prod_map_add_eq_pow_mul`: factoring $`w^{\operatorname{card}(a)}` out of a
+  multiset product of $`x + w` for $`w \ne 0` in a semifield.
+* {forward}`Finset.sum_range_natCast_add_inv_two`: the first $`n` unit interval midpoints sum to
+  $`n^2 / 2` in a division semiring where $`2 \ne 0`.
+* {forward}`Finset.sum_range_natCast`, {forward}`Finset.sum_range_natCast_sq`: sums of naturals and
+  their squares in a division ring where $`2 \ne 0` (and, for the squares, also $`3 \ne 0`).
+* {forward}`Finset.prod_pow_sub_one`: factoring $`q^{\sum_{i \in s} f(i)}` out of
+  $`\prod_{i \in s} (q^{f(i)} - 1)`.
+* {forward}`Finset.prod_sub_pow_eq_pow_sum_mul_prod_one_sub_mul_inv_pow`: factoring
+  $`w^{\sum_{i \in s} n(i)}` out of $`\prod_{i \in s} (w - f(i))^{n(i)}`.
+* {forward}`Finset.sum_range_add_mul_add_div_two`: the increments of a quadratic along a uniform
+  grid sum to the increment of the quadratic from $`0` to the end of the grid, in a division
+  semiring where $`2 \ne 0`.
+* {forward}`Finset.sum_sum_sum_erase_sub_inv_mul_sub_inv_eq_zero`: cyclic cancellation of
+  off-diagonal products $`(x(i) - x(j))^{-1} (x(i) - x(k))^{-1}` ($`k \ne j`) over an injective
+  family on a finite set in any field.
+* {forward}`Finset.sum_sum_Ioi_sub_div_sub`: the derivative of $`\sum_{i < j} \log(x(j) - x(i))` in
+  a direction $`d`, written as $`\sum_i d i \sum_{j \ne i} 1 / (x i - x j)`.
+* {forward}`Finset.sum_sum_erase_sub_inv_sq` counts each squared inverse gap twice in the sum over
   ordered pairs of distinct indices, even when some values coincide.
-* `Finset.sum_sum_erase_div_sub_eq_zero`: the sum of `c i j / (x i - x j)` over the ordered pairs
-  of distinct indices vanishes when `c` is symmetric.
-* `Finset.sq_sum_div_sub`: the square of a sum of simple fractions `b j / (z - x j)` with distinct
-  poles, written again in simple fractions.
-* `Finset.sum_sq_div_sub_sq_sum_div`: the deficit in Bergström's inequality
-  `(∑ a i) ^ 2 / ∑ b i ≤ ∑ a i ^ 2 / b i` is the weighted sum of squared residuals
-  `∑ (a i - c * b i) ^ 2 / b i` with `c = (∑ a i) / ∑ b i`, an identity in any field whenever
-  `b i = 0 → a i = 0`; in an ordered field with `b i ≥ 0` this sum is nonnegative.
-* `Finset.sum_Ico_inv_add_one_mul_add_two`: for `k ≤ N`, the telescoping sum
-  `∑_{k ≤ n < N} ((n + 1)(n + 2))⁻¹ = (k + 1)⁻¹ - (N + 1)⁻¹` in a division ring of characteristic
+* {forward}`Finset.sum_sum_erase_div_sub_eq_zero`: the sum of $`c(i, j) / (x(i) - x(j))` over the
+  ordered pairs of distinct indices vanishes when $`c` is symmetric.
+* {forward}`Finset.sq_sum_div_sub`: the square of a sum of simple fractions $`b(j) / (z - x(j))`
+  with distinct poles, written again in simple fractions.
+* {forward}`Finset.sum_sq_div_sub_sq_sum_div`: the deficit in Bergström's inequality
+  $`(\sum a(i))^2 / \sum b(i) \le \sum a(i)^2 / b(i)` is the weighted sum of squared residuals
+  $`\sum (a(i) - c \cdot b(i))^2 / b(i)` with $`c = (\sum a(i)) / \sum b(i)`, an identity in any
+  field whenever $`b i = 0 \to a i = 0`; in an ordered field with $`b i \ge 0` this sum is
+  nonnegative.
+* {forward}`Finset.sum_Ico_inv_add_one_mul_add_two`: for $`k \le N`, the telescoping sum
+  $`\sum_{k \le n < N} ((n + 1)(n + 2))^{-1} = (k + 1)^{-1} - (N + 1)^{-1}` in a division ring of
+  characteristic zero.
+* {forward}`Finset.prod_Icc_one_sub_inv_sq`: the telescoping product
+  $`\prod_{2 \le m \le n + 1} (1 - m^{-2}) = (n + 2) / (2 (n + 1))` in a field of characteristic
   zero.
-* `Finset.prod_Icc_one_sub_inv_sq`: the telescoping product
-  `∏_{2 ≤ m ≤ n + 1} (1 - m⁻²) = (n + 2) / (2 (n + 1))` in a field of characteristic zero.
-* `Finset.prod_Ico_div_add_one`: for `a ≤ b` with `b ≠ 0`, the telescoping product
-  `∏_{a ≤ j < b} j / (j + 1) = a / b` in a field of characteristic zero.
-* `Finset.prod_Icc_one_add_div_intCast_add_mul`: in a field of characteristic zero, the product of
-  `1 + ζ / (m + β)` over `-M ≤ m ≤ M` times the `M`-th partial Euler product
-  `β ∏_{k < M} (1 - β ^ 2 / (k + 1) ^ 2)` for `β` is the one for `β + ζ`.
-* `Finset.prod_Icc_ite_one_add_div_intCast`: in any field, the product of `1 + ζ / m` over the
-  nonzero `m` with `-M ≤ m ≤ M` is `∏_{k < M} (1 - ζ ^ 2 / (k + 1) ^ 2)`.
+* {forward}`Finset.prod_Ico_div_add_one`: for $`a \le b` with $`b \ne 0`, the telescoping product
+  $`\prod_{a \le j < b} j / (j + 1) = a / b` in a field of characteristic zero.
+* {forward}`Finset.prod_Icc_one_add_div_intCast_add_mul`: in a field of characteristic zero, the
+  product of $`1 + \zeta / (m + \beta)` over $`-M \le m \le M` times the $`M`-th partial Euler
+  product $`\beta \prod_{k < M} (1 - \beta^2 / (k + 1)^2)` for $`\beta` is the one for
+  $`\beta + \zeta`.
+* {forward}`Finset.prod_Icc_ite_one_add_div_intCast`: in any field, the product of $`1 + \zeta / m`
+  over the nonzero $`m` with $`-M \le m \le M` is $`\prod_{k < M} (1 - \zeta^2 / (k + 1)^2)`.
 -/
 
 public section
 
 namespace Multiset
 
-/-- For `w ≠ 0` in a semifield, `∏_{x ∈ a} (x + w) = w^|a| ∏_{x ∈ a} (x w⁻¹ + 1)`. -/
+/-- For $`w \ne 0` in a semifield,
+$`\prod_{x \in a} (x + w) = w^{|a|} \prod_{x \in a} (x w^{-1} + 1)`. -/
 theorem prod_map_add_eq_pow_mul {K : Type*} [Semifield K] (a : Multiset K) {w : K} (hw : w ≠ 0) :
     (a.map (· + w)).prod = w ^ a.card * (a.map fun x => x * w⁻¹ + 1).prod := by
   rw [← Multiset.prod_replicate, ← Multiset.map_const', ← Multiset.prod_map_mul]
@@ -96,8 +105,8 @@ end Multiset
 
 namespace Finset
 
-/-- **Factoring the leading power out of a product of `q ^ k - 1`.** For `q ≠ 0` in a field,
-`∏ i ∈ s, (q ^ f i - 1) = q ^ (∑ i ∈ s, f i) * ∏ i ∈ s, (1 - (q ^ f i)⁻¹)`. -/
+/-- *Factoring the leading power out of a product of $`q^k - 1`.* For $`q \ne 0` in a field,
+{lean}`∏ i ∈ s, (q ^ f i - 1) = q ^ (∑ i ∈ s, f i) * ∏ i ∈ s, (1 - (q ^ f i)⁻¹)`. -/
 theorem prod_pow_sub_one {K ι : Type*} [Field K] {q : K} (hq : q ≠ 0) (s : Finset ι)
     (f : ι → ℕ) :
     ∏ i ∈ s, (q ^ f i - 1) = q ^ (∑ i ∈ s, f i) * ∏ i ∈ s, (1 - (q ^ f i)⁻¹) := by
@@ -105,8 +114,8 @@ theorem prod_pow_sub_one {K ι : Type*} [Field K] {q : K} (hq : q ≠ 0) (s : Fi
   refine prod_congr rfl fun i _ => ?_
   rw [mul_sub, mul_one, mul_inv_cancel₀ (pow_ne_zero _ hq)]
 
-/-- **Factoring the leading power out of a product of powers of `w - f i`.** For `w ≠ 0` in a field,
-`∏ i ∈ s, (w - f i) ^ n i = w ^ (∑ i ∈ s, n i) * ∏ i ∈ s, (1 - f i * w⁻¹) ^ n i`. -/
+/-- *Factoring the leading power out of a product of powers of $`w - f(i)`.* For $`w \ne 0` in a
+field, {lean}`∏ i ∈ s, (w - f i) ^ n i = w ^ (∑ i ∈ s, n i) * ∏ i ∈ s, (1 - f i * w⁻¹) ^ n i`. -/
 theorem prod_sub_pow_eq_pow_sum_mul_prod_one_sub_mul_inv_pow {ι K : Type*} [Field K] (s : Finset ι)
     (f : ι → K) (n : ι → ℕ) {w : K} (hw : w ≠ 0) :
     ∏ i ∈ s, (w - f i) ^ n i = w ^ (∑ i ∈ s, n i) * ∏ i ∈ s, (1 - f i * w⁻¹) ^ n i := by
@@ -116,18 +125,18 @@ theorem prod_sub_pow_eq_pow_sum_mul_prod_one_sub_mul_inv_pow {ι K : Type*} [Fie
   congr 1
   field_simp
 
-/-- The midpoints `k + 1/2` of the first `n` unit intervals sum to `n ^ 2 / 2`.
-Doubling each midpoint gives the corresponding odd number `2 * k + 1`. -/
+/-- The midpoints $`k + 1/2` of the first {lean}`n` unit intervals sum to $`n^2 / 2`.
+Doubling each midpoint gives the corresponding odd number $`2 \cdot k + 1`. -/
 theorem sum_range_natCast_add_inv_two {K : Type*} [DivisionSemiring K] [NeZero (2 : K)]
     (n : ℕ) : ∑ k ∈ range n, ((k : K) + 2⁻¹) = (n : K) ^ 2 / 2 := by
   rw [eq_div_iff two_ne_zero, sum_mul]
   simp only [add_mul, inv_mul_cancel₀ (NeZero.ne (2 : K))]
   simpa [sq, two_mul, mul_two] using congrArg (Nat.cast : ℕ → K) (sum_range_add_two_mul 0 n)
 
-/-- The increments `a * u + (k * a + a / 2) * a * X` of the quadratic
-`t ↦ t * u + t ^ 2 * X / 2` along the grid `k * a` sum, over `k < n`, to the increment
-`n * a * u + (n * a) ^ 2 * X / 2` of the quadratic from `0` to `n * a`, in any division semiring
-where `2 ≠ 0`. -/
+/-- The increments $`a \cdot u + (k \cdot a + a / 2) \cdot a \cdot X` of the quadratic
+$`t \mapsto t \cdot u + t^2 \cdot X / 2` along the grid $`k \cdot a` sum, over $`k < n`, to the
+increment $`n \cdot a \cdot u + (n \cdot a)^2 \cdot X / 2` of the quadratic from $`0` to
+$`n \cdot a`, in any division semiring where $`2 \ne 0`. -/
 theorem sum_range_add_mul_add_div_two {K : Type*} [DivisionSemiring K] [NeZero (2 : K)]
     (a u X : K) (n : ℕ) :
     ∑ k ∈ Finset.range n, (a * u + (k * a + a / 2) * a * X) =
@@ -150,13 +159,13 @@ theorem sum_range_add_mul_add_div_two {K : Type*} [DivisionSemiring K] [NeZero (
       exact (htwo (a ^ 2 * X)).right_comm _
     _ = _ := by rw [hn.mul_pow, mul_assoc]
 
-/-- The sum of the natural numbers below `n`, cast into a division ring where `2 ≠ 0`. -/
+/-- The sum of the natural numbers below {lean}`n`, cast into a division ring where $`2 \ne 0`. -/
 theorem sum_range_natCast {K : Type*} [DivisionRing K] [NeZero (2 : K)] (n : ℕ) :
     ∑ r ∈ range n, (r : K) = n * (n - 1) / 2 :=
   (eq_div_iff two_ne_zero).2 (sum_range_natCast_mul_two n)
 
-/-- The sum of the squares of natural numbers below `n`, in a division ring where `2 ≠ 0` and
-`3 ≠ 0`. -/
+/-- The sum of the squares of natural numbers below {lean}`n`, in a division ring where $`2 \ne 0`
+and $`3 \ne 0`. -/
 theorem sum_range_natCast_sq {K : Type*} [DivisionRing K] [NeZero (2 : K)] [NeZero (3 : K)]
     (n : ℕ) : ∑ r ∈ range n, (r : K) ^ 2 = n * (n - 1) * (2 * n - 1) / 6 := by
   have h6 : (6 : K) ≠ 0 := by
@@ -165,9 +174,10 @@ theorem sum_range_natCast_sq {K : Type*} [DivisionRing K] [NeZero (2 : K)] [NeZe
     exact mul_ne_zero two_ne_zero three_ne_zero
   exact (eq_div_iff h6).2 (sum_range_natCast_sq_mul_six n)
 
-/-- **Cyclic partial-fraction cancellation over distinct points in a field.** For an injective
-family `x` on a finite set `s`, all off-diagonal products `(x i - x j)⁻¹ * (x i - x k)⁻¹` (`k ≠ j`)
-cancel in triples `(i, j, k)`, in every characteristic. -/
+/-- *Cyclic partial-fraction cancellation over distinct points in a field.* For an injective family
+{lean}`x` on a finite set {lean}`s`, all off-diagonal products
+$`(x(i) - x(j))^{-1} (x(i) - x(k))^{-1}` ($`k \ne j`) cancel in triples $`(i, j, k)`, in every
+characteristic. -/
 theorem sum_sum_sum_erase_sub_inv_mul_sub_inv_eq_zero {ι K : Type*} [DecidableEq ι] [Field K]
     (s : Finset ι) {x : ι → K} (hx : Set.InjOn x s) :
     (∑ i ∈ s, ∑ j ∈ s, ∑ k ∈ s.erase j, (x i - x j)⁻¹ * (x i - x k)⁻¹) = 0 := by
@@ -204,9 +214,9 @@ theorem sum_sum_sum_erase_sub_inv_mul_sub_inv_eq_zero {ι K : Type*} [DecidableE
     rw [← neg_sub (x a) (x j), ← neg_sub (x a) (x k), ← neg_sub (x j) (x k)]
     field_simp [h_aj, h_ak, h_jk]; ring
 
-/-- The algebraic identity for the directional derivative of the sum of logarithmic gaps.
-For real strictly increasing `x`, the left side differentiates `∑_{i < j} log (x j - x i)`
-in direction `d`. The identity holds in any division ring, with zero gaps contributing zero. -/
+/-- The algebraic identity for the directional derivative of the sum of logarithmic gaps. For real
+strictly increasing {lean}`x`, the left side differentiates $`\sum_{i < j} \log(x(j) - x(i))` in
+direction {lean}`d`. The identity holds in any division ring, with zero gaps contributing zero. -/
 theorem sum_sum_Ioi_sub_div_sub {ι K : Type*} [Fintype ι] [LinearOrder ι]
     [LocallyFiniteOrderTop ι] [DivisionRing K] (d x : ι → K) :
     ∑ i, ∑ j ∈ Ioi i, (d j - d i) / (x j - x i) =
@@ -218,7 +228,7 @@ theorem sum_sum_Ioi_sub_div_sub {ι K : Type*} [Fintype ι] [LinearOrder ι]
     rw [← neg_sub (x i), div_neg]
 
 /-- Summing squared inverse gaps over ordered pairs counts each unordered pair twice.
-In a division ring a zero gap contributes zero, so the values of `x` need not be distinct. -/
+In a division ring a zero gap contributes zero, so the values of {lean}`x` need not be distinct. -/
 theorem sum_sum_erase_sub_inv_sq {ι K : Type*} [LinearOrder ι] [Fintype ι]
     [LocallyFiniteOrderTop ι] [DivisionRing K] (x : ι → K) :
     ∑ i, ∑ j ∈ univ.erase i, (x i - x j)⁻¹ ^ 2 = 2 * ∑ i, ∑ j ∈ Ioi i, (x i - x j)⁻¹ ^ 2 := by
@@ -228,10 +238,10 @@ theorem sum_sum_erase_sub_inv_sq {ι K : Type*} [LinearOrder ι] [Fintype ι]
   intro i j
   rw [← neg_sub (x j), inv_neg, neg_sq]
 
-/-- **Antisymmetric double sums vanish.** If `c i j = c j i` on `s`, the sum of
-`c i j / (x i - x j)` over the ordered pairs of distinct indices of `s` is zero, in every
-characteristic: the terms for `(i, j)` and `(j, i)` cancel. No injectivity of `x` is needed, since
-a term with `x i = x j` is `c i j / 0 = 0`. -/
+/-- *Antisymmetric double sums vanish.* If $`c(i, j) = c(j, i)` on {lean}`s`, the sum of
+$`c(i, j) / (x(i) - x(j))` over the ordered pairs of distinct indices of {lean}`s` is zero, in every
+characteristic: the terms for $`(i, j)` and $`(j, i)` cancel. No injectivity of {lean}`x` is needed,
+since a term with $`x(i) = x(j)` is $`c(i, j) / 0 = 0`. -/
 theorem sum_sum_erase_div_sub_eq_zero {ι K : Type*} [DecidableEq ι] [DivisionRing K] (s : Finset ι)
     (x : ι → K) {c : ι → ι → K} (hc : ∀ i ∈ s, ∀ j ∈ s, c i j = c j i) :
     ∑ i ∈ s, ∑ j ∈ s.erase i, c i j / (x i - x j) = 0 := by
@@ -245,12 +255,14 @@ theorem sum_sum_erase_div_sub_eq_zero {ι K : Type*} [DecidableEq ι] [DivisionR
   · have h : p.2 = p.1 := congrArg Prod.fst heq
     rw [h, sub_self, div_zero]
 
-/-- **The square of a sum of simple fractions.** For an injective family `x` on `s` and `z` with
-`z ≠ x j` for `j ∈ s`, `(∑ b j / (z - x j)) ^ 2` is the sum over `j ∈ s` of
-`b j ^ 2 / (z - x j) ^ 2` and of `2 ∑_{k ≠ j} b j b k / (x j - x k)` divided by `z - x j`.
+/-- *The square of a sum of simple fractions.* For an injective family {lean}`x` on {lean}`s` and
+{lean}`z` with $`z \ne x j` for $`j \in s`, $`(\sum b(j) / (z - x(j)))^2` is the sum over $`j \in s`
+of $`b j^2 / (z - x j)^2` and of $`2 \sum_{k \ne j} b j b k / (x j - x k)` divided by $`z - x(j)`.
 
-This generalizes the partial-fraction calculation in `fuchsianCoeffR_eq_normalForm` in
-`DLMF/Heun/Fuchsian.lean` of B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>). -/
+This generalizes the partial-fraction calculation in the source's lemma on the normal form of the
+Fuchsian coefficient in the file DLMF/Heun/Fuchsian.lean of B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`).
+-/
 theorem sq_sum_div_sub {ι K : Type*} [DecidableEq ι] [Field K] (s : Finset ι) {x : ι → K}
     (hx : Set.InjOn x s) (b : ι → K) {z : K} (hz : ∀ j ∈ s, z - x j ≠ 0) :
     (∑ j ∈ s, b j / (z - x j)) ^ 2 = ∑ j ∈ s, (b j ^ 2 / (z - x j) ^ 2 +
@@ -276,12 +288,13 @@ theorem sq_sum_div_sub {ι K : Type*} [DecidableEq ι] [Field K] (s : Finset ι)
   ring
 
 /-- The deficit in Bergström's inequality as a weighted sum of squared residuals: in a field, if
-`b i = 0 → a i = 0` for `i ∈ s`, then
-`∑ a i ^ 2 / b i - (∑ a i) ^ 2 / ∑ b i = ∑ (a i - c * b i) ^ 2 / b i`, where
-`c = (∑ a i) / ∑ b i`. If `∑ b i = 0` then both sides equal `∑ a i ^ 2 / b i`. When the field is
-ordered and the weights are nonnegative, the right side is nonnegative. This extends
-`Finset.sq_sum_div_le_sum_sq_div` from positive weights to weights that may vanish wherever
-the corresponding numerator is zero. -/
+$`b i = 0 \to a i = 0` for $`i \in s`, then
+$`\sum a(i)^2 / b(i) - (\sum a(i))^2 / \sum b(i) = \sum (a(i) - c \cdot b(i))^2 / b(i)`, where
+$`c = (\sum a(i)) / \sum b(i)`. If $`\sum b(i) = 0` then both sides equal $`\sum a(i)^2 / b(i)`.
+When the field is ordered and the weights are nonnegative, the right side is nonnegative. This
+extends
+{name (scope := "Mathlib.Algebra.Order.BigOperators.Ring.Finset")}`Finset.sq_sum_div_le_sum_sq_div`
+from positive weights to weights that may vanish wherever the corresponding numerator is zero. -/
 theorem sum_sq_div_sub_sq_sum_div {ι K : Type*} [Field K] (s : Finset ι) {a b : ι → K}
     (hab : ∀ i ∈ s, b i = 0 → a i = 0) :
     ∑ i ∈ s, a i ^ 2 / b i - (∑ i ∈ s, a i) ^ 2 / ∑ i ∈ s, b i =
@@ -301,8 +314,8 @@ theorem sum_sq_div_sub_sq_sum_div {ι K : Type*} [Field K] (s : Finset ι) {a b 
   · field_simp
     ring
 
-/-- **A telescoping sum.** In a division ring of characteristic zero, for natural numbers `k ≤ N`,
-`∑_{k ≤ n < N} ((n + 1)(n + 2))⁻¹ = (k + 1)⁻¹ - (N + 1)⁻¹`. -/
+/-- *A telescoping sum.* In a division ring of characteristic zero, for natural numbers $`k \le N`,
+$`\sum_{k \le n < N} ((n + 1)(n + 2))^{-1} = (k + 1)^{-1} - (N + 1)^{-1}`. -/
 theorem sum_Ico_inv_add_one_mul_add_two {K : Type*} [DivisionRing K] [CharZero K] {k N : ℕ}
     (hkN : k ≤ N) :
     ∑ n ∈ Ico k N, (((n : K) + 1) * ((n : K) + 2))⁻¹ = ((k : K) + 1)⁻¹ - ((N : K) + 1)⁻¹ := by
@@ -315,8 +328,9 @@ theorem sum_Ico_inv_add_one_mul_add_two {K : Type*} [DivisionRing K] [CharZero K
   -- The reciprocal difference is the forward difference of the negative reciprocal.
   simpa only [neg_sub_neg] using sum_Ico_sub (fun n ↦ -((n : K) + 1)⁻¹) hkN
 
-/-- **A telescoping product.** In a field of characteristic zero,
-`∏_{2 ≤ m ≤ n + 1} (1 - m⁻²) = (n + 2) / (2 (n + 1))`, since `1 - m⁻² = (m - 1)(m + 1) / m ^ 2`. -/
+/-- *A telescoping product.* In a field of characteristic zero,
+$`\prod_{2 \le m \le n + 1} (1 - m^{-2}) = (n + 2) / (2 (n + 1))`, since
+$`1 - m^{-2} = (m - 1)(m + 1) / m^2`. -/
 theorem prod_Icc_one_sub_inv_sq {K : Type*} [Field K] [CharZero K] (n : ℕ) :
     ∏ m ∈ Icc 2 (n + 1), (1 - ((m : K) ^ 2)⁻¹) = (n + 2) / (2 * (n + 1)) := by
   induction n with
@@ -329,8 +343,8 @@ theorem prod_Icc_one_sub_inv_sq {K : Type*} [Field K] [CharZero K] (n : ℕ) :
     field_simp
     ring
 
-/-- **A telescoping product.** In a field of characteristic zero, for natural numbers `a ≤ b` with
-`b ≠ 0`, `∏_{a ≤ j < b} j / (j + 1) = a / b`. -/
+/-- *A telescoping product.* In a field of characteristic zero, for natural numbers $`a \le b` with
+$`b \ne 0`, $`\prod_{a \le j < b} j / (j + 1) = a / b`. -/
 theorem prod_Ico_div_add_one {K : Type*} [Field K] [CharZero K] {a b : ℕ} (hab : a ≤ b)
     (hb : b ≠ 0) : ∏ j ∈ Ico a b, (j : K) / (j + 1) = a / b := by
   have key : (∏ j ∈ Ico a b, (j : K) / (j + 1)) * b = a := by
@@ -344,8 +358,8 @@ theorem prod_Ico_div_add_one {K : Type*} [Field K] [CharZero K] {a b : ℕ} (hab
       field_simp
   exact eq_div_of_mul_eq (Nat.cast_ne_zero.2 hb) key
 
-/-- The product of `1 + ζ / (m + β)` over `-M ≤ m ≤ M`, times the `M`-th partial Euler product
-for `β`, is the `M`-th partial Euler product for `β + ζ`. -/
+/-- The product of $`1 + \zeta / (m + \beta)` over $`-M \le m \le M`, times the {lean}`M`-th partial
+Euler product for {lean}`β`, is the {lean}`M`-th partial Euler product for $`\beta + \zeta`. -/
 theorem prod_Icc_one_add_div_intCast_add_mul {K : Type*} [Field K] [CharZero K] {β : K}
     (hβ : ∀ m : ℤ, (m : K) + β ≠ 0) (ζ : K) (M : ℕ) :
     (∏ m ∈ Icc (-(M : ℤ)) M, (1 + ζ / (m + β))) *
@@ -371,8 +385,8 @@ theorem prod_Icc_one_add_div_intCast_add_mul {K : Type*} [Field K] [CharZero K] 
         (1 - β ^ 2 / ((M : K) + 1) ^ 2)) * ih +
       ((β + ζ) * ∏ k ∈ range M, (1 - (β + ζ) ^ 2 / ((k : K) + 1) ^ 2)) * hid
 
-/-- The product of `1 + ζ / m` over the nonzero `m` with `-M ≤ m ≤ M` is the product of
-`1 - ζ ^ 2 / (k + 1) ^ 2` over `k < M`. -/
+/-- The product of $`1 + \zeta / m` over the nonzero $`m` with $`-M \le m \le M` is the product of
+$`1 - \zeta^2 / (k + 1)^2` over $`k < M`. -/
 theorem prod_Icc_ite_one_add_div_intCast {K : Type*} [Field K] (ζ : K) (M : ℕ) :
     ∏ m ∈ Icc (-(M : ℤ)) M, (if m = 0 then 1 else 1 + ζ / (m : K)) =
       ∏ k ∈ range M, (1 - ζ ^ 2 / ((k : K) + 1) ^ 2) := by

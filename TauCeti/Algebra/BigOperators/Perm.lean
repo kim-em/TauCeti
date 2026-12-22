@@ -8,25 +8,30 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Perm
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and sums over all permutations evaluated at a point
 
-For `f : α → M` with `α` finite, the product `∏ σ : Perm α, f (σ a)` over all permutations does
-not depend on the point `a` (`Equiv.Perm.prod_apply_eq_prod_apply`), and the product of these
-products over all points `a` is `(∏ a, f a) ^ |Perm α|` (`Equiv.Perm.prod_prod_apply`). The
-additive versions say that the coordinates of the symmetrization `∑ σ, f ∘ σ` are all equal, with
-sum `|Perm α| • ∑ a, f a`.
+For $`f : \alpha \to M` with $`\alpha` finite, the product
+$`\prod_{\sigma \in \operatorname{Perm}(\alpha)} f(\sigma(a))` over all permutations does not depend
+on the point $`a` ({forward}`Equiv.Perm.prod_apply_eq_prod_apply`), and the product of these
+products over all points $`a` is $`\left(\prod_a f(a)\right)^{|\operatorname{Perm}(\alpha)|}`
+({forward}`Equiv.Perm.prod_prod_apply`). The additive versions say that the coordinates of the
+symmetrization $`\sum_\sigma f \circ \sigma` are all equal, with sum
+$`|\operatorname{Perm}(\alpha)| \bullet \sum_a f(a)`.
 
 ## Main results
 
-* `Equiv.Perm.prod_apply_eq_prod_apply`, `Equiv.Perm.sum_apply_eq_sum_apply`:
-  `∏ σ, f (σ a) = ∏ σ, f (σ b)`.
-* `Equiv.Perm.prod_prod_apply`, `Equiv.Perm.sum_sum_apply`:
-  `∏ a, ∏ σ, f (σ a) = (∏ a, f a) ^ |Perm α|`.
-* `Equiv.Perm.eq_of_forall_apply_mul_eq`, `Equiv.Perm.eq_of_forall_apply_add_eq`: if
-  `f (σ a) + f a = c` and `f (τ a) + f a = d` for all `a`, then `c = d`, in a codomain with
-  unique roots (`HasUniqueRoots`) or unique division (`HasUniqueDiv`).
+* {forward}`Equiv.Perm.prod_apply_eq_prod_apply`, {forward}`Equiv.Perm.sum_apply_eq_sum_apply`:
+  $`\prod_\sigma f(\sigma(a)) = \prod_\sigma f(\sigma(b))`.
+* {forward}`Equiv.Perm.prod_prod_apply`, {forward}`Equiv.Perm.sum_sum_apply`:
+  $`\prod_a \prod_\sigma f(\sigma(a)) = \left(\prod_a f(a)\right)^{|\operatorname{Perm}(\alpha)|}`.
+* {forward}`Equiv.Perm.eq_of_forall_apply_mul_eq`, {forward}`Equiv.Perm.eq_of_forall_apply_add_eq`:
+  if $`f(\sigma(a)) + f(a) = c` and $`f(\tau(a)) + f(a) = d` for all $`a`, then $`c = d`, in a
+  codomain with unique roots ({name}`HasUniqueRoots`) or unique division ({name}`HasUniqueDiv`).
 -/
 
 public section
@@ -45,28 +50,30 @@ theorem prod_mul_eq_one_of_mul_self_eq_one (e : Perm α) (f : α → M)
   rw [Finset.prod_mul_distrib, Equiv.prod_comp e f, ← Finset.prod_mul_distrib]
   exact Finset.prod_eq_one fun i _ ↦ hf i
 
-/-- The product `∏ σ, f (σ a)` over all permutations `σ` does not depend on the point `a`. -/
-@[to_additive /-- The sum `∑ σ, f (σ a)` over all permutations `σ` does not depend on the point
-`a`. -/]
+/-- The product {lean}`∏ σ : Perm α, f (σ a)` over all permutations $`\sigma` does not depend on the
+point {lean}`a`. -/
+@[to_additive /-- The sum $`\sum_\sigma f(\sigma(a))` over all permutations $`\sigma` does not
+depend on the point {lean}`a`. -/]
 theorem prod_apply_eq_prod_apply (f : α → M) (a b : α) :
     ∏ σ : Perm α, f (σ a) = ∏ σ : Perm α, f (σ b) :=
   Fintype.prod_equiv (Equiv.mulRight (Equiv.swap a b)) _ _ fun σ ↦ by simp [mul_apply]
 
-/-- The products `∏ σ, f (σ a)` over all permutations `σ` multiply, over all points `a`, to
-`(∏ a, f a) ^ |Perm α|`. -/
-@[to_additive /-- The sums `∑ σ, f (σ a)` over all permutations `σ` add up, over all points `a`,
-to `|Perm α| • ∑ a, f a`. -/]
+/-- The products $`\prod_\sigma f(\sigma(a))` over all permutations $`\sigma` multiply, over all
+points $`a`, to $`\left(\prod_a f(a)\right)^{|\operatorname{Perm}(\alpha)|}`. -/
+@[to_additive /-- The sums $`\sum_\sigma f(\sigma(a))` over all permutations $`\sigma` add up, over
+all points $`a`, to $`|\operatorname{Perm}(\alpha)| \bullet \sum_a f(a)`. -/]
 theorem prod_prod_apply (f : α → M) :
     ∏ a, ∏ σ : Perm α, f (σ a) = (∏ a, f a) ^ Fintype.card (Perm α) := by
   rw [Finset.prod_comm]
   simp [Equiv.prod_comp]
 
 omit [Fintype α] [DecidableEq α] in
-/-- If `f (σ a) * f a = c` and `f (τ a) * f a = d` for all `a`, for two permutations `σ` and `τ`
-of a nonempty finite type `α`, then `c = d` in a monoid `M` with unique roots. -/
-@[to_additive /-- If `f (σ a) + f a = c` and `f (τ a) + f a = d` for all `a`, for two permutations
-`σ` and `τ` of a nonempty finite type `α`, then `c = d` in an additive monoid `M` with unique
-division. -/]
+/-- If $`f(\sigma(a)) \cdot f(a) = c` and $`f(\tau(a)) \cdot f(a) = d` for all $`a`, for two
+permutations {lean}`σ` and {lean}`τ` of a nonempty finite type {lean}`α`, then $`c = d` in a monoid
+{lean}`M` with unique roots. -/
+@[to_additive /-- If $`f(\sigma(a)) + f(a) = c` and $`f(\tau(a)) + f(a) = d` for all $`a`, for two
+permutations {lean}`σ` and {lean}`τ` of a nonempty finite type {lean}`α`, then $`c = d` in an
+additive monoid {lean}`M` with unique division. -/]
 theorem eq_of_forall_apply_mul_eq [Finite α] [Nonempty α] [HasUniqueRoots M] {f : α → M}
     {σ τ : Perm α} {c d : M} (hc : ∀ a, f (σ a) * f a = c) (hd : ∀ a, f (τ a) * f a = d) :
     c = d := by

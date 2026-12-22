@@ -12,12 +12,15 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Augmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating a simplicial polynomial resolution on a polynomial algebra
 
-For an augmented simplicial algebra over `B`, evaluation of the degreewise representable
-presheaves at `T → B` gives the simplicial set of algebra maps from `T` over `B`. If `T` is
+For an augmented simplicial algebra over $`B`, evaluation of the degreewise representable
+presheaves at $`T \to B` gives the simplicial set of algebra maps from $`T` over $`B`. If $`T` is
 polynomial and the underlying augmentation is a trivial Kan fibration, each polynomial
 variable lifts independently across any monomorphism of simplicial sets. The resulting
 augmentation to a singleton is a trivial Kan fibration. On free abelian groups it gives a
@@ -43,14 +46,14 @@ variable {A : Type u} [CommRing A] {ι : Type v}
 
 /-- The simplicial set of lifts of a polynomial algebra map through an augmented simplicial
 algebra. Its simplices are morphisms in the slice over the base, via
-`polynomialLifts.objEquiv`. -/
+{forward}`polynomialLifts.objEquiv`. -/
 def polynomialLifts : SSet.{max u v} :=
   Over.lift P.left P.hom ⋙ coyoneda.obj (op (Over.mk t))
 
 namespace polynomialLifts
 
-/-- In degree `n`, a simplex is an algebra map from the polynomial algebra to `P.left.obj n`
-over the base of the augmentation. -/
+/-- In degree {lean}`n`, a simplex is an algebra map from the polynomial algebra to
+{lean}`P.left.obj n` over the base of the augmentation. -/
 def objEquiv {n : SimplexCategoryᵒᵖ} :
     (P.polynomialLifts t).obj n ≃ (Over.mk t ⟶ Over.mk (P.hom.app n)) :=
   Equiv.refl _

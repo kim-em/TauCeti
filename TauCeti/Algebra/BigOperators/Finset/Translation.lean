@@ -14,6 +14,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.EquivFin
 
+set_option doc.verso true
+
 /-!
 # Counting incidences with translates
 
@@ -27,8 +29,8 @@ public section
 
 namespace Finset
 
-/-- Over all translates of a finite family in a finite right-cancellative additive type,
-each index of the family hits each point of `t` once. Repeated offsets count with multiplicity. -/
+/-- Over all translates of a finite family in a finite right-cancellative additive type, each index
+of the family hits each point of {lean}`t` once. Repeated offsets count with multiplicity. -/
 theorem sum_card_filter_add_mem_eq_mul_card {ι G : Type*} [Add G] [IsRightCancelAdd G]
     [Fintype G] [DecidableEq G] (s : Finset ι) (t : Finset G) (f : ι → G) :
     ∑ a : G, (s.filter fun i ↦ a + f i ∈ t).card = s.card * t.card := by
@@ -40,8 +42,9 @@ theorem sum_card_filter_add_mem_eq_mul_card {ι G : Type*} [Add G] [IsRightCance
       _ = _ := by simp
   simp only [card_filter, sum_comm (s := univ), h, sum_const, Nat.nsmul_eq_mul]
 
-/-- If every cyclic `l`-window contains at most `k` points of `s`, then `l · |s| ≤ n · k`.
-Every point is counted in exactly `l` windows, including windows crossing the origin. -/
+/-- If every cyclic {lean}`l`-window contains at most {lean}`k` points of {lean}`s`, then
+$`l \cdot |s| \le n \cdot k`. Every point is counted in exactly {lean}`l` windows, including windows
+crossing the origin. -/
 theorem mul_card_le_of_card_filter_cyclic_window_le {n l k : ℕ} (s : Finset (Fin n))
     (hl : l ≤ n)
     (h : ∀ a : Fin n, (univ.filter fun i : Fin l ↦ a + Fin.castLE hl i ∈ s).card ≤ k) :
@@ -56,8 +59,8 @@ theorem mul_card_le_of_card_filter_cyclic_window_le {n l k : ℕ} (s : Finset (F
     _ ≤ ∑ _ : Fin n, k := sum_le_sum fun a _ ↦ h a
     _ = n * k := by simp
 
-/-- If every cyclic `l`-window meets `s`, then `n ≤ l · |s|`.
-Every point is counted in exactly `l` windows, including windows crossing the origin. -/
+/-- If every cyclic {lean}`l`-window meets {lean}`s`, then $`n \le l \cdot |s|`.
+Every point is counted in exactly {lean}`l` windows, including windows crossing the origin. -/
 theorem le_mul_card_of_forall_exists_cyclic_window_mem {n l : ℕ} (s : Finset (Fin n))
     (hl : l ≤ n) (h : ∀ a : Fin n, ∃ i : Fin l, a + Fin.castLE hl i ∈ s) :
     n ≤ l * s.card := by

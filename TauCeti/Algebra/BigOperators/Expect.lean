@@ -8,34 +8,41 @@ module
 public import Mathlib.Algebra.BigOperators.Expect
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic identities for finite expectations
 
-Lightweight algebraic identities for `Finset.expect` (`𝔼`), with no dependence on order theory,
-the real numbers, or completeness:
+Lightweight algebraic identities for {name}`Finset.expect` ($`\mathbb{E}`), with no dependence on
+order theory, the real numbers, or completeness:
 
-* `TauCeti.expect_mul_eq_one_sub_two_mul_dens_ne`: the correlation of two sign-valued functions
-  in a field of characteristic zero is one minus twice their disagreement density.
-* `Finset.prod_expect` and `TauCeti.prod_expect`: a product of finite expectations equals the
-  expectation of the products over choice functions (the normalized forms of Mathlib's
-  `Finset.prod_sum` and `Fintype.prod_sum`).
-* `TauCeti.expect_prod_type`: the expectation over `α × β` is the iterated expectation.
-* `TauCeti.expect_eq_expect_expect_funSplitAt`: the expectation over functions `α → β` is the
-  iterated expectation over the restrictions to `{j // j ≠ i}` and the values at `i`.
-* `TauCeti.expect_apply`: pointwise evaluation commutes with `Finset.expect` for arbitrary
-  `ℚ≥0`-module-valued functions (generalizing Mathlib's `Finset.expect_apply`, which requires a
-  `CommSemiring`).
+* {forward}`TauCeti.expect_mul_eq_one_sub_two_mul_dens_ne`: the correlation of two sign-valued
+  functions in a field of characteristic zero is one minus twice their disagreement density.
+* {forward}`Finset.prod_expect` and {forward}`TauCeti.prod_expect`: a product of finite expectations
+  equals the expectation of the products over choice functions (the normalized forms of Mathlib's
+  {name}`Finset.prod_sum` and {name}`Fintype.prod_sum`).
+* {forward}`TauCeti.expect_prod_type`: the expectation over $`\alpha \times \beta` is the iterated
+  expectation.
+* {forward}`TauCeti.expect_eq_expect_expect_funSplitAt`: the expectation over functions
+  $`\alpha \to \beta` is the iterated expectation over the restrictions to
+  {forward_lean}`{j // j ≠ i}` and the values at $`i`.
+* {forward}`TauCeti.expect_apply`: pointwise evaluation commutes with {name}`Finset.expect` for
+  arbitrary $`\mathbb{Q}\ge0`-module-valued functions (generalizing Mathlib's
+  {name}`Finset.expect_apply`, which requires a {name}`CommSemiring`).
 
-Preorder bounds for `Finset.expect` live in `TauCeti.Algebra.Order.BigOperators.Expect`.
+Preorder bounds for {name}`Finset.expect` live in
+{module -checked}`TauCeti.Algebra.Order.BigOperators.Expect`.
 -/
 
 public section
 
 open scoped BigOperators
 
-/-- A product of finite expectations over `s` equals the expectation of the products over choice
-functions in `s.pi t`. This is the normalized form of Mathlib's `Finset.prod_sum`. -/
+/-- A product of finite expectations over {lean}`s` equals the expectation of the products over
+choice functions in {lean}`s.pi t`. This is the normalized form of Mathlib's
+{name}`Finset.prod_sum`. -/
 theorem Finset.prod_expect {α : Type*} {κ : α → Type*} {N : Type*}
     [DecidableEq α] [CommSemiring N] [Module ℚ≥0 N]
     (s : Finset α) (t : ∀ i, Finset (κ i)) (f : ∀ i, κ i → N) :
@@ -51,8 +58,8 @@ theorem expect_prod_type {α β N : Type*} [Fintype α] [Fintype β] [AddCommMon
     [Module ℚ≥0 N] (f : α × β → N) : 𝔼 p, f p = 𝔼 a, 𝔼 b, f (a, b) := by
   rw [← Finset.univ_product_univ, Finset.expect_product]
 
-/-- The expectation over functions `α → β` is the iterated expectation over their restrictions
-to the points other than `i` and over their values at `i`. -/
+/-- The expectation over functions $`\alpha \to \beta` is the iterated expectation over their
+restrictions to the points other than {lean}`i` and over their values at {lean}`i`. -/
 theorem expect_eq_expect_expect_funSplitAt {α β N : Type*} [Fintype α] [DecidableEq α]
     [Fintype β] [AddCommMonoid N] [Module ℚ≥0 N] (i : α) (F : (α → β) → N) :
     𝔼 x, F x = 𝔼 y : {j // j ≠ i} → β, 𝔼 b : β, F ((Equiv.funSplitAt i β).symm (b, y)) := by
@@ -60,9 +67,9 @@ theorem expect_eq_expect_expect_funSplitAt {α β N : Type*} [Fintype α] [Decid
     (fun x ↦ congrArg F ((Equiv.funSplitAt i β).symm_apply_apply x).symm), expect_prod_type,
     Finset.expect_comm]
 
-/-- Pointwise evaluation commutes with `Finset.expect` for any family of functions valued in
-`ℚ≥0`-modules. This generalizes Mathlib's `Finset.expect_apply`, which requires a `CommSemiring`
-codomain. -/
+/-- Pointwise evaluation commutes with {name}`Finset.expect` for any family of functions valued in
+$`\mathbb{Q}\ge0`-modules. This generalizes Mathlib's {name}`Finset.expect_apply`, which requires a
+{name}`CommSemiring` codomain. -/
 @[simp]
 theorem expect_apply {ι α : Type*} {π : α → Type*}
     [∀ a, AddCommMonoid (π a)] [∀ a, Module ℚ≥0 (π a)]
@@ -71,7 +78,7 @@ theorem expect_apply {ι α : Type*} {π : α → Type*}
   map_expect (LinearMap.proj (R := ℚ≥0) (φ := π) a) f s
 
 /-- A product of finite expectations over finite types equals the expectation of the products over
-choice functions. This is the normalized form of Mathlib's `Fintype.prod_sum`. -/
+choice functions. This is the normalized form of Mathlib's {name}`Fintype.prod_sum`. -/
 theorem prod_expect {α : Type*} {κ : α → Type*} {N : Type*}
     [Fintype α] [DecidableEq α] [∀ i, Fintype (κ i)] [CommSemiring N] [Module ℚ≥0 N]
     (f : ∀ i, κ i → N) :

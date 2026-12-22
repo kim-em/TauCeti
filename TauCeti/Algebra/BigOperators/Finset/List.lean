@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Finset.Preimage
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over finite sets of words
@@ -16,8 +19,8 @@ A sum over a finite set of nonempty words splits according to the first letter o
 
 ## Main results
 
-* `TauCeti.sum_eq_sum_sum_preimage_cons`: a sum over a finite set `P` of nonempty words is the
-  sum, over each letter `i`, of the sum over the words `v` with `i :: v ∈ P`.
+* {forward}`TauCeti.sum_eq_sum_sum_preimage_cons`: a sum over a finite set $`P` of nonempty words is
+  the sum, over each letter $`i`, of the sum over the words $`v` with $`i :: v \in P`.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace TauCeti
 variable {ι M : Type*}
 
 /-- A sum over a finite set of nonempty words splits according to the first letter of the words:
-the words beginning with `i` are the words `i :: v` with `v` in the preimage of the set under
-`List.cons i`. -/
+the words beginning with $`i` are the words $`i :: v` with $`v` in the preimage of the set under
+{forward_lean}`List.cons i`. -/
 theorem sum_eq_sum_sum_preimage_cons [Fintype ι] [AddCommMonoid M]
     {P : Finset (List ι)} (hnil : [] ∉ P) (g : List ι → M) :
     ∑ w ∈ P, g w = ∑ i, ∑ v ∈ P.preimage (List.cons i) List.cons_injective.injOn, g (i :: v) := by

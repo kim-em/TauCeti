@@ -10,6 +10,8 @@ public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Finite real layer cakes
 
@@ -23,7 +25,7 @@ into weighted sums of cardinalities of superlevel sets, without integration.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, proof of Proposition G.5.2.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, proof of Proposition G.5.2.
 -/
 
 public section

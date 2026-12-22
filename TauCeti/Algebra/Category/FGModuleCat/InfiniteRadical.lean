@@ -14,6 +14,8 @@ import TauCeti.CategoryTheory.Generator.Biproduct
 import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Nilpotence
 import TauCeti.CategoryTheory.Preadditive.Radical.Chain
 
+set_option doc.verso true
+
 /-!
 # The infinite radical of an Artin algebra
 
@@ -26,11 +28,11 @@ module.
 
 ## References
 
-* M. Auslander, *Representation theory of Artin algebras II*, Comm. Algebra 1 (1974),
+* M. Auslander, _Representation theory of Artin algebras II_, Comm. Algebra 1 (1974),
   269–310, Theorem 3.1.
-* O. Kerner and A. Skowroński, *On module categories with nilpotent infinite radical*,
+* O. Kerner and A. Skowroński, _On module categories with nilpotent infinite radical_,
   Compositio Math. 77 (1991), 313–333, Note added in proof (p. 332), for Bongartz's criterion.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), proof of Theorem VI.1.4, for the finiteness argument.
 -/
 

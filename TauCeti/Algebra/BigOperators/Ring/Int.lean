@@ -11,20 +11,23 @@ public import Mathlib.Data.Set.Card
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums of integers
 
-A finite sum of integer units over a finset is the number of terms equal to `1` minus the number of
-terms equal to `-1` (`Int.sum_units_eq_card_filter_sub_card_filter`), and equally the cardinality of
-the finset minus twice the number of terms equal to `-1`
-(`Int.sum_units_eq_card_sub_two_mul_card_filter`). Over a finite type, the `finsum` form expresses
-this as the difference of set cardinalities (`Int.finsum_units_eq_ncard_sub_ncard`). Every finset
-carries signs `±1` whose sum is the parity of its cardinality
-(`Finset.exists_sum_units_eq_card_mod_two`).
+A finite sum of integer units over a finset is the number of terms equal to $`1` minus the number of
+terms equal to $`-1` ({forward}`Int.sum_units_eq_card_filter_sub_card_filter`), and equally the
+cardinality of the finset minus twice the number of terms equal to $`-1`
+({forward}`Int.sum_units_eq_card_sub_two_mul_card_filter`). Over a finite type, the {name}`finsum`
+form expresses this as the difference of set cardinalities
+({forward}`Int.finsum_units_eq_ncard_sub_ncard`). Every finset carries signs $`\pm1` whose sum is
+the parity of its cardinality ({forward}`Finset.exists_sum_units_eq_card_mod_two`).
 
-The natural-number truncation `Int.toNat` of a finite sum of nonnegative integers is the sum of the
-truncations (`Int.toNat_sum_of_nonneg`).
+The natural-number truncation {name}`Int.toNat` of a finite sum of nonnegative integers is the sum
+of the truncations ({forward}`Int.toNat_sum_of_nonneg`).
 -/
 
 public section
@@ -32,7 +35,7 @@ public section
 namespace Int
 
 /-- The sum of a family of integer units over a finset is the number of indices in the finset at
-which it is `1` minus the number of indices at which it is `-1`. -/
+which it is $`1` minus the number of indices at which it is $`-1`. -/
 theorem sum_units_eq_card_filter_sub_card_filter {ι : Type*} (t : Finset ι) (s : ι → ℤˣ) :
     ∑ i ∈ t, (s i : ℤ) =
       ((t.filter fun i ↦ s i = 1).card : ℤ) - (t.filter fun i ↦ s i = -1).card := by
@@ -41,7 +44,7 @@ theorem sum_units_eq_card_filter_sub_card_filter {ι : Type*} (t : Finset ι) (s
   rcases units_eq_one_or (s i) with h | h <;> simp [h, Units.ext_iff]
 
 /-- The sum of a family of integer units over a finite type is the number of indices at which it
-is `1` minus the number of indices at which it is `-1`. -/
+is $`1` minus the number of indices at which it is $`-1`. -/
 theorem finsum_units_eq_ncard_sub_ncard {ι : Type*} [Finite ι] (s : ι → ℤˣ) :
     ∑ᶠ i, (s i : ℤ) = ({i | s i = 1}.ncard : ℤ) - {i | s i = -1}.ncard := by
   have := Fintype.ofFinite ι
@@ -50,7 +53,7 @@ theorem finsum_units_eq_ncard_sub_ncard {ι : Type*} [Finite ι] (s : ι → ℤ
     Set.ncard_coe_finset, Set.ncard_coe_finset]
 
 /-- The sum of a family of integer units over a finset is the cardinality of the finset minus twice
-the number of indices in the finset at which it is `-1`. -/
+the number of indices in the finset at which it is $`-1`. -/
 theorem sum_units_eq_card_sub_two_mul_card_filter {ι : Type*} (t : Finset ι) (s : ι → ℤˣ) :
     ∑ i ∈ t, (s i : ℤ) = (t.card : ℤ) - 2 * (t.filter fun i ↦ s i = -1).card := by
   have h (i : ι) : (s i : ℤ) = 1 - 2 * if s i = -1 then 1 else 0 := by

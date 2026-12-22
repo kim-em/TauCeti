@@ -6,39 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Bigraded.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugation symmetry of bigraded Poincaré series
 
 Knot Floer homology and grid homology satisfy the conjugation symmetry
-`HFK_m(K, a) ≅ HFK_(m - 2a)(K, -a)`: the bidegree `(Maslov, Alexander)` is acted on by the
-involution `(m, a) ↦ (m - 2a, -a)` of `ℤ × ℤ`. This file records that involution as an additive
-automorphism and its action on bigraded Poincaré series `TauCeti.Bigraded.Series`, so that the
-symmetry can be stated as an equality of series.
+$`\operatorname{HFK}_m(K, a) \cong \operatorname{HFK}_{m - 2a}(K, -a)`: the bidegree
+$`(\text{Maslov}, \text{Alexander})` is acted on by the involution $`(m, a) \mapsto (m - 2a, -a)` of
+$`\mathbb{Z} \times \mathbb{Z}`. This file records that involution as an additive automorphism and
+its action on bigraded Poincaré series {name}`TauCeti.Bigraded.Series`, so that the symmetry can be
+stated as an equality of series.
 
 The involution is additive, so its action on series is an algebra automorphism: it is compatible
-with tensor products. It sends the stabilization factor `W`, with generators in bidegrees `(0, 0)`
-and `(-1, -1)`, to `W` shifted by `(1, 1)`, and it turns the Alexander-graded Euler characteristic
-`t ↦ χ(t)` into `t ↦ χ(t⁻¹)`, because `m - 2a` and `m` have the same parity.
+with tensor products. It sends the stabilization factor $`W`, with generators in bidegrees $`(0, 0)`
+and $`(-1, -1)`, to $`W` shifted by $`(1, 1)`, and it turns the Alexander-graded Euler
+characteristic $`t \mapsto \chi(t)` into $`t \mapsto \chi(t^{-1})`, because $`m - 2a` and $`m` have
+the same parity.
 
 ## Main definitions
 
-* `TauCeti.Bigraded.conjugationEquiv`: the involution `(m, a) ↦ (m - 2a, -a)` of bidegrees.
-* `TauCeti.Bigraded.conjugate`: its action on bigraded Poincaré series.
+* {forward}`TauCeti.Bigraded.conjugationEquiv`: the involution $`(m, a) \mapsto (m - 2a, -a)` of
+  bidegrees.
+* {forward}`TauCeti.Bigraded.conjugate`: its action on bigraded Poincaré series.
 
 ## Main results
 
-* `TauCeti.Bigraded.coeff_conjugate`: the coefficient of the conjugate series in bidegree
-  `(m, a)` is the coefficient of the original series in bidegree `(m - 2a, -a)`.
-* `TauCeti.Bigraded.conjugate_W`: conjugating `W` shifts it by `(1, 1)`.
-* `TauCeti.Bigraded.euler_conjugate`: conjugation inverts the Alexander variable of the Euler
-  characteristic.
+* {forward}`TauCeti.Bigraded.coeff_conjugate`: the coefficient of the conjugate series in bidegree
+  $`(m, a)` is the coefficient of the original series in bidegree $`(m - 2a, -a)`.
+* {forward}`TauCeti.Bigraded.conjugate_W`: conjugating $`W` shifts it by $`(1, 1)`.
+* {forward}`TauCeti.Bigraded.euler_conjugate`: conjugation inverts the Alexander variable of the
+  Euler characteristic.
 
 ## References
 
-* P. Ozsváth, Z. Szabó, *Holomorphic disks and knot invariants*, Adv. Math. 186 (2004),
+* P. Ozsváth, Z. Szabó, _Holomorphic disks and knot invariants_, Adv. Math. 186 (2004),
   Proposition 3.10, for the conjugation symmetry of knot Floer homology.
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 7.1, for its grid form.
 -/
 
@@ -50,8 +56,8 @@ namespace Bigraded
 
 open AddMonoidAlgebra LaurentPolynomial
 
-/-- The conjugation symmetry of bidegrees `(Maslov, Alexander)`: `(m, a) ↦ (m - 2a, -a)`. It is an
-additive involution of `ℤ × ℤ`. -/
+/-- The conjugation symmetry of bidegrees $`(\text{Maslov}, \text{Alexander})`:
+$`(m, a) \mapsto (m - 2a, -a)`. It is an additive involution of $`\mathbb{Z} \times \mathbb{Z}`. -/
 def conjugationEquiv : ℤ × ℤ ≃+ ℤ × ℤ where
   toFun g := (g.1 - 2 * g.2, -g.2)
   invFun g := (g.1 - 2 * g.2, -g.2)
@@ -60,7 +66,7 @@ def conjugationEquiv : ℤ × ℤ ≃+ ℤ × ℤ where
   map_add' g h := Prod.ext (by simp only [Prod.fst_add, Prod.snd_add]; ring)
     (by simp only [Prod.snd_add, neg_add])
 
-/-- The conjugation symmetry sends `(m, a)` to `(m - 2a, -a)`. -/
+/-- The conjugation symmetry sends $`(m, a)` to $`(m - 2a, -a)`. -/
 @[simp]
 theorem conjugationEquiv_apply (g : ℤ × ℤ) : conjugationEquiv g = (g.1 - 2 * g.2, -g.2) :=
   (rfl)
@@ -76,13 +82,13 @@ theorem conjugationEquiv_conjugationEquiv (g : ℤ × ℤ) :
   conjugationEquiv.symm_apply_apply g
 
 /-- The conjugate of a bigraded Poincaré series: the series of the bigraded vector space whose
-piece in bidegree `(m - 2a, -a)` is the piece of the original space in bidegree `(m, a)`. It is
+piece in bidegree $`(m - 2a, -a)` is the piece of the original space in bidegree $`(m, a)`. It is
 an algebra automorphism, so it is compatible with tensor products. -/
 noncomputable def conjugate : Series ≃ₐ[ℕ] Series :=
   domCongr ℕ ℕ conjugationEquiv
 
-/-- The coefficient of the conjugate series in bidegree `(m, a)` is the coefficient of the
-original series in bidegree `(m - 2a, -a)`. -/
+/-- The coefficient of the conjugate series in bidegree $`(m, a)` is the coefficient of the
+original series in bidegree $`(m - 2a, -a)`. -/
 @[simp]
 theorem coeff_conjugate (P : Series) (g : ℤ × ℤ) :
     (conjugate P).coeff g = P.coeff (conjugationEquiv g) := by
@@ -113,8 +119,8 @@ theorem totalDim_conjugate (P : Series) : totalDim (conjugate P) = totalDim P :=
   | add P Q hP hQ => rw [map_add, map_add, map_add, hP, hQ]
   | single g r => rw [conjugate_single, totalDim_single, totalDim_single]
 
-/-- Conjugating the stabilization factor `W` shifts it by `(1, 1)`: its generators in bidegrees
-`(0, 0)` and `(-1, -1)` go to bidegrees `(0, 0)` and `(1, 1)`. -/
+/-- Conjugating the stabilization factor {name}`W` shifts it by $`(1, 1)`: its generators in
+bidegrees $`(0, 0)` and $`(-1, -1)` go to bidegrees $`(0, 0)` and $`(1, 1)`. -/
 theorem conjugate_W : conjugate W = single (1, 1) 1 * W := by
   have hW (g : ℤ × ℤ) : W.coeff g = (single (0 : ℤ × ℤ) 1 : Series).coeff g +
       (single (0 : ℤ × ℤ) 1 : Series).coeff (g + (1, 1)) := by
@@ -126,14 +132,14 @@ theorem conjugate_W : conjugate W = single (1, 1) 1 * W := by
     Prod.fst_add, Prod.snd_add, Prod.fst_zero, Prod.snd_zero]
   split_ifs <;> omega
 
-/-- Conjugating `W ^ k` shifts it by `(k, k)`. -/
+/-- Conjugating $`W^k` shifts it by $`(k, k)`. -/
 theorem conjugate_W_pow (k : ℕ) : conjugate (W ^ k) = single ((k : ℤ), (k : ℤ)) 1 * W ^ k := by
   rw [map_pow, conjugate_W, mul_pow, single_pow, one_pow]
   congr 2
   ext <;> simp
 
 /-- Conjugation inverts the Alexander variable of the Euler characteristic: a class of bidegree
-`(m, a)` contributes `(-1)^m T^a`, and its conjugate `(-1)^(m - 2a) T^(-a) = (-1)^m T^(-a)`. -/
+$`(m, a)` contributes $`(-1)^m T^a`, and its conjugate $`(-1)^{m - 2a} T^{-a} = (-1)^m T^{-a}`. -/
 @[simp]
 theorem euler_conjugate (P : Series) : euler (conjugate P) = invert (euler P) := by
   induction P using AddMonoidAlgebra.induction_linear with

@@ -7,14 +7,19 @@ module
 
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.Algebra.Colimit.DirectLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed colimits in the category of commutative algebras
 
-`TauCeti.CommAlgCat.directLimitIsColimit` equips the algebra `DirectLimit B f` with the
-categorical colimit property, using the universal maps of `DirectLimit.Algebra`.
+{forward}`TauCeti.CommAlgCat.directLimitIsColimit` equips the algebra {name}`DirectLimit` of $`B`
+and $`f` with the categorical colimit property, using the universal maps
+{name}`DirectLimit.Algebra.of` and {name}`DirectLimit.Algebra.lift`.
 The diagram, cocone, and colimit proof follow the constructions in
-`TauCeti.GrpCat.directLimitIsColimit` and `ModuleCat.directLimitIsColimit`.
+{name (scope := "TauCeti.Algebra.Category.Grp.DirectLimit")}`TauCeti.GrpCat.directLimitIsColimit`
+and {name (scope := "Mathlib.Algebra.Category.ModuleCat.Limits")}`ModuleCat.directLimitIsColimit`.
 -/
 
 public section
@@ -31,7 +36,7 @@ variable {R : Type*} {ι : Type v} [CommRing R] [Preorder ι]
   (B : ι → Type (max v w)) [∀ i, CommRing (B i)]
   [∀ i, Algebra R (B i)] (f : ∀ i j, i ≤ j → B i →ₐ[R] B j) [DirectedSystem B (f · · ·)]
 
-/-- The diagram in `CommAlgCat R` associated to a directed system of commutative algebras. -/
+/-- The diagram in {lean}`CommAlgCat R` associated to a directed system of commutative algebras. -/
 abbrev directLimitDiagram : ι ⥤ CommAlgCat R where
   obj i := .of R (B i)
   map h := ofHom (f _ _ h.le)
@@ -44,7 +49,7 @@ theorem directLimitDiagram_obj (i : ι) :
     (directLimitDiagram B f).obj i = .of R (B i) := (rfl)
 
 /-- Rewrite the underlying algebra map of a transition morphism as the given transition map
-without unfolding `directLimitDiagram`. -/
+without unfolding {name}`directLimitDiagram`. -/
 theorem directLimitDiagram_map_hom {i j : ι} (h : i ⟶ j) :
     ((directLimitDiagram B f).map h).hom = f i j h.le := (rfl)
 
@@ -62,12 +67,12 @@ theorem directLimitCocone_pt :
     (directLimitCocone B f).pt = .of R (DirectLimit B f) := (rfl)
 
 /-- Rewrite the underlying algebra map of a cocone leg as the canonical map into the direct limit
-without unfolding `directLimitCocone`. -/
+without unfolding {name}`directLimitCocone`. -/
 theorem directLimitCocone_ι_app_hom (i : ι) :
     ((directLimitCocone B f).ι.app i).hom = _root_.DirectLimit.Algebra.of B f i := (rfl)
 
 /-- The direct limit of a nonempty directed system of commutative algebras is a colimit in
-`CommAlgCat R`. -/
+{lean}`CommAlgCat R`. -/
 noncomputable def directLimitIsColimit : IsColimit (directLimitCocone B f) :=
   let desc (s : Cocone (directLimitDiagram B f)) : DirectLimit B f →ₐ[R] s.pt :=
     _root_.DirectLimit.Algebra.lift B f s.pt (fun i ↦ (s.ι.app i).hom)

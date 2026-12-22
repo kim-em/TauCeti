@@ -9,38 +9,44 @@ public import TauCeti.Algebra.BrauerGroup.BaseChange
 public import TauCeti.Algebra.BrauerGroup.Quaternion
 public import TauCeti.Algebra.Order.Ring.Ordering.RealClosure
 import Mathlib.FieldTheory.IsRealClosed.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Brauer classes vanishing at an ordering
 
-A Brauer class `β` of a field `K` *vanishes at an ordering `P`* of `K` when it becomes trivial
-over every real closure of `K` at `P` (`TauCeti.OrderingSpace.IsRealClosure`). The Brauer group of
-a real closed field has order two, so this is the vanishing of the local invariant of `β` at `P`.
-A class vanishing at every ordering is one that dies under every homomorphism from `K` to a real
-closed field in the universe of `K` (`BrauerGroup.forall_vanishesAt_iff`): a real closed field over
-`K` contains the real closure of `K` formed by its elements algebraic over `K`. For the function
-field of a real surface this is the hypothesis under which period equals index.
+A Brauer class $`\beta` of a field $`K` _vanishes at an ordering $`P`_ of $`K` when it becomes
+trivial over every real closure of $`K` at $`P` ({name}`TauCeti.OrderingSpace.IsRealClosure`). The
+Brauer group of a real closed field has order two, so this is the vanishing of the local invariant
+of $`\beta` at $`P`. A class vanishing at every ordering is one that dies under every homomorphism
+from $`K` to a real closed field in the universe of $`K`
+({forward}`BrauerGroup.forall_vanishesAt_iff`): a real closed field over $`K` contains the real
+closure of $`K` formed by its elements algebraic over $`K`. For the function field of a real surface
+this is the hypothesis under which period equals index.
 
 ## Main definitions
 
-* `BrauerGroup.VanishesAt β P`: `β` becomes trivial over every real closure of `K` at `P`.
+* {forward}`BrauerGroup.VanishesAt`: a class $`\beta` vanishes at $`P` when it becomes trivial
+  over every real closure of $`K` at $`P`.
 
 ## Main results
 
-* `BrauerGroup.vanishesAt_one`, `BrauerGroup.VanishesAt.mul`, `BrauerGroup.VanishesAt.inv` and
-  `BrauerGroup.VanishesAt.pow`: the classes vanishing at `P` are closed under the group
-  operations.
-* `BrauerGroup.forall_vanishesAt_iff`: a class vanishes at every ordering of `K` exactly when it
-  becomes trivial over every real closed field in the universe of `K` with a `K`-algebra structure.
-* `BrauerGroup.forall_vanishesAt_of_not_isSemireal`: over a nonreal field every class vanishes at
-  every ordering, as there are none.
-* `BrauerGroup.not_vanishesAt_quaternion`: the class of Hamilton's quaternions does not vanish at
-  the ordering of `ℝ`.
+* {forward}`BrauerGroup.vanishesAt_one`, {forward}`BrauerGroup.VanishesAt.mul`,
+  {forward}`BrauerGroup.VanishesAt.inv` and {forward}`BrauerGroup.VanishesAt.pow`: the classes
+  vanishing at $`P` are closed under the group operations.
+* {forward}`BrauerGroup.forall_vanishesAt_iff`: a class vanishes at every ordering of $`K` exactly
+  when it becomes trivial over every real closed field in the universe of $`K` with a $`K`-algebra
+  structure.
+* {forward}`BrauerGroup.forall_vanishesAt_of_not_isSemireal`: over a nonreal field every class
+  vanishes at every ordering, as there are none.
+* {forward}`BrauerGroup.not_vanishesAt_quaternion`: the class of Hamilton's quaternions does not
+  vanish at the ordering of $`\mathbb{R}`.
 
 ## References
 
-* O. Benoist, *The period-index problem for real surfaces*, Publ. Math. IHÉS 130 (2019), §0.2
+* O. Benoist, _The period-index problem for real surfaces_, Publ. Math. IHÉS 130 (2019), §0.2
   and §6.4.
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer (1998), §1.3.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer (1998), §1.3.
 -/
 
 public section
@@ -54,20 +60,20 @@ open TauCeti.BrauerGroup (baseChange baseChange_comp baseChange_self)
 
 variable {K : Type u} [Field K]
 
-/-- A Brauer class `β` of `K` **vanishes at the ordering `P`** when it becomes trivial over every
-real closure of `K` at `P`. -/
+/-- A Brauer class {lean}`β` of {lean}`K` *vanishes at the ordering {lean}`P`* when it becomes
+trivial over every real closure of {lean}`K` at {lean}`P`. -/
 def VanishesAt (β : BrauerGroup.{u, u} K) (P : OrderingSpace K) : Prop :=
   ∀ (R : Type u) [Field R] [Algebra K R], P.IsRealClosure R → baseChange K R β = 1
 
 variable {β γ : BrauerGroup.{u, u} K} {P : OrderingSpace K}
 
-/-- Unfolds `BrauerGroup.VanishesAt`. -/
+/-- Unfolds {name}`BrauerGroup.VanishesAt`. -/
 theorem vanishesAt_iff :
     β.VanishesAt P ↔
       ∀ (R : Type u) [Field R] [Algebra K R], P.IsRealClosure R → baseChange K R β = 1 :=
   Iff.rfl
 
-/-- A class vanishing at `P` becomes trivial over a real closure of `K` at `P`. -/
+/-- A class vanishing at {lean}`P` becomes trivial over a real closure of {lean}`K` at {lean}`P`. -/
 theorem VanishesAt.baseChange_eq_one (hβ : β.VanishesAt P) {R : Type u} [Field R] [Algebra K R]
     (h : P.IsRealClosure R) : baseChange K R β = 1 :=
   hβ R h
@@ -85,9 +91,10 @@ theorem VanishesAt.inv (hβ : β.VanishesAt P) : β⁻¹.VanishesAt P :=
 theorem VanishesAt.pow (hβ : β.VanishesAt P) (n : ℕ) : (β ^ n).VanishesAt P :=
   fun R _ _ h ↦ by rw [map_pow, hβ R h, one_pow]
 
-/-- **Vanishing at all real closures.** A Brauer class vanishes at every ordering of `K` exactly
-when it becomes trivial over every real closed field in the universe of `K` with a `K`-algebra
-structure. See also `TauCeti.OrderingSpace.isRealClosure_algebraicClosure`. -/
+/-- *Vanishing at all real closures.* A Brauer class vanishes at every ordering of {lean}`K` exactly
+when it becomes trivial over every real closed field in the universe of {lean}`K` with a
+{lean}`K`-algebra structure. See also {name}`TauCeti.OrderingSpace.isRealClosure_algebraicClosure`.
+-/
 theorem forall_vanishesAt_iff :
     (∀ P : OrderingSpace K, β.VanishesAt P) ↔
       ∀ (S : Type u) [Field S] [IsRealClosed S] [Algebra K S], baseChange K S β = 1 := by
@@ -98,15 +105,15 @@ theorem forall_vanishesAt_iff :
   · have := h.isRealClosed
     exact hβ R
 
-/-- Over a nonreal field, in which `-1` is a sum of squares, every Brauer class vanishes at every
+/-- Over a nonreal field, in which $`-1` is a sum of squares, every Brauer class vanishes at every
 ordering, since there is none. -/
 theorem forall_vanishesAt_of_not_isSemireal (hK : ¬ IsSemireal K) (β : BrauerGroup.{u, u} K)
     (P : OrderingSpace K) : β.VanishesAt P :=
   ((OrderingSpace.isEmpty_iff_not_isSemireal.mpr hK).false P).elim
 
 open scoped Quaternion in
-/-- The Brauer class of Hamilton's quaternions does not vanish at the ordering of `ℝ`: `ℝ` is a
-real closure of itself, over which the class is not trivial. -/
+/-- The Brauer class of Hamilton's quaternions does not vanish at the ordering of $`\mathbb{R}`:
+$`\mathbb{R}` is a real closure of itself, over which the class is not trivial. -/
 theorem not_vanishesAt_quaternion (P : OrderingSpace ℝ) :
     ¬ (TauCeti.BrauerGroup.mk (CSA.of ℝ ℍ[ℝ])).VanishesAt P := fun h ↦
   Quaternion.mk_ne_one <| by

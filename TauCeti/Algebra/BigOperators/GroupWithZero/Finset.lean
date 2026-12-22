@@ -7,18 +7,23 @@ module
 
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.NeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero finite products
 
 In a nontrivial commutative monoid with zero without zero divisors, a finite product of nonzero
-factors is nonzero (`Finset.prod_ne_zero_iff`). This file records that fact as a `NeZero`
-instance, the product counterpart of Mathlib's `NeZero.mul` and `NeZero.pow`, so that for example
-`ZMod (∏ i, q i)` is known to be finite as soon as every modulus `q i` is.
+factors is nonzero ({name}`Finset.prod_ne_zero_iff`). This file records that fact as a
+{name}`NeZero` instance, the product counterpart of Mathlib's {name}`NeZero.mul` and
+{name}`NeZero.pow`, so that for example $`\operatorname{ZMod}(\prod_i q(i))` is known to be finite
+as soon as every modulus $`q(i)` is.
 
 ## Main results
 
-* `NeZero.finsetProd`: `NeZero (∏ i ∈ s, f i)` whenever `NeZero (f i)` for every `i`.
+* {forward}`NeZero.finsetProd`: $`\operatorname{NeZero}(\prod_{i \in s} f(i))` whenever
+  $`\operatorname{NeZero}(f(i))` for every $`i`.
 -/
 
 public section

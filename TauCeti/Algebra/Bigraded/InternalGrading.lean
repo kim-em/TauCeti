@@ -9,29 +9,32 @@ public import TauCeti.Algebra.Bigraded.Basic
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré series of an internal bigrading
 
-A finite-dimensional vector space `M` with an internal `ℤ × ℤ`-grading has only finitely many
-nonzero homogeneous pieces, so the dimensions of its pieces form a `TauCeti.Bigraded.Series`. Its
-total dimension is the dimension of `M`.
+A finite-dimensional vector space $`M` with an internal $`\mathbb{Z} \times \mathbb{Z}`-grading has
+only finitely many nonzero homogeneous pieces, so the dimensions of its pieces form a
+{name}`TauCeti.Bigraded.Series`. Its total dimension is the dimension of $`M`.
 
 ## Main definitions
 
-* `TauCeti.InternalGrading.poincareSeries`: the Poincaré series of an internal bigrading of a
-  finite-dimensional vector space.
+* {forward}`TauCeti.InternalGrading.poincareSeries`: the Poincaré series of an internal bigrading of
+  a finite-dimensional vector space.
 
 ## Main results
 
-* `TauCeti.InternalGrading.coeff_poincareSeries`: the coefficient in bidegree `g` is the dimension
-  of the bidegree-`g` piece.
-* `TauCeti.InternalGrading.totalDim_poincareSeries`: the total dimension of the series is the
-  dimension of the space.
-* `TauCeti.InternalGrading.poincareSeries_eq_of_finrank_piece_eq`: gradings whose pieces have the
-  same dimensions have the same series.
-* `TauCeti.InternalGrading.poincareSeries_eq_of_isHomogeneous`: gradings related by a degree-zero
-  homogeneous linear equivalence have the same series.
+* {forward}`TauCeti.InternalGrading.coeff_poincareSeries`: the coefficient in bidegree $`g` is the
+  dimension of the bidegree-$`g` piece.
+* {forward}`TauCeti.InternalGrading.totalDim_poincareSeries`: the total dimension of the series is
+  the dimension of the space.
+* {forward}`TauCeti.InternalGrading.poincareSeries_eq_of_finrank_piece_eq`: gradings whose pieces
+  have the same dimensions have the same series.
+* {forward}`TauCeti.InternalGrading.poincareSeries_eq_of_isHomogeneous`: gradings related by a
+  degree-zero homogeneous linear equivalence have the same series.
 -/
 
 public section
@@ -50,7 +53,7 @@ theorem finite_support_finrank_piece {ι : Type*} [DecidableEq ι] (G : Internal
     exact hp rfl
 
 /-- The Poincaré series of an internal bigrading of a finite-dimensional vector space: its
-coefficient in bidegree `g` is the dimension of the bidegree-`g` piece. -/
+coefficient in bidegree $`g` is the dimension of the bidegree-$`g` piece. -/
 noncomputable def poincareSeries (G : InternalGrading K M (ℤ × ℤ)) : Bigraded.Series :=
   AddMonoidAlgebra.ofCoeff <| Finsupp.ofSupportFinite _ G.finite_support_finrank_piece
 

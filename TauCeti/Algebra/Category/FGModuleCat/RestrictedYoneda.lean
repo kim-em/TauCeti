@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Algebra.Category.FGModuleCat.Basic
 public import TauCeti.CategoryTheory.FinitelyPresentedFunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom functors restricted to finitely generated modules
 
-For a module `K` over a ring `R`, the functor `Hom(-, K)` restricted to the finitely generated
-modules, `(-, K)|_fg`, is a functor `FGModuleCatᵒᵖ ⥤ AddCommGrpCat`. When `K` is itself finitely
-generated it is representable, by `K` as an object of `FGModuleCat R`. Conversely, if
-`(-, K)|_fg` is finitely generated, that is, a quotient of a finite sum of representable functors,
-then, as finitely generated modules have finite biproducts, it is a quotient of a single
-representable functor `(-, Y)` with `Y` finitely generated, and every morphism from a finitely
-generated module to `K` factors through a single morphism `u : Y ⟶ K`. Applied to the inclusions
-of the cyclic submodules `R ∙ x`, this puts every `x : K` in the range of `u`, so `K` is finitely
-generated.
+For a module $`K` over a ring $`R`, the functor $`\operatorname{Hom}(-, K)` restricted to the
+finitely generated modules, $`(-, K)|_{\mathrm{fg}}`, is a functor
+$`\operatorname{FGModuleCat}^{\mathrm{op}} \to \operatorname{AddCommGrpCat}`. When $`K` is itself
+finitely generated it is representable, by $`K` as an object of {name}`FGModuleCat` over $`R`.
+Conversely, if $`(-, K)|_{\mathrm{fg}}` is finitely generated, that is, a quotient of a finite sum
+of representable functors, then, as finitely generated modules have finite biproducts, it is a
+quotient of a single representable functor $`(-, Y)` with $`Y` finitely generated, and every
+morphism from a finitely generated module to $`K` factors through a single morphism
+$`u : Y \longrightarrow K`. Applied to the inclusions of the cyclic submodules $`R \cdot x`, this
+puts every $`x : K` in the range of $`u`, so $`K` is finitely generated.
 
-So over a field `k`, the restriction of `Hom(-, K)` to finite-dimensional spaces is not a finitely
-generated functor on finite-dimensional spaces for an infinite-dimensional space `K`. Every
-morphism from a representable functor lands in the maps whose image lies in some
-finite-dimensional subspace `K' ⊆ K`. So Hom functors of objects outside an additive category need
-not be finitely generated on it, let alone finitely presented.
+So over a field $`k`, the restriction of $`\operatorname{Hom}(-, K)` to finite-dimensional spaces is
+not a finitely generated functor on finite-dimensional spaces for an infinite-dimensional space
+$`K`. Every morphism from a representable functor lands in the maps whose image lies in some
+finite-dimensional subspace $`K' \subseteq K`. So Hom functors of objects outside an additive
+category need not be finitely generated on it, let alone finitely presented.
 
 ## Main results
 
-* `ModuleCat.isFinitelyGeneratedFunctor_restrictedPreadditiveYoneda_isFG_obj_iff_finite`: the
-  functor `(-, K)|_fg` is finitely generated exactly when `K` is a finitely generated module.
+* {forward}`ModuleCat.isFinitelyGeneratedFunctor_restrictedPreadditiveYoneda_isFG_obj_iff_finite`:
+  the functor $`(-, K)|_{\mathrm{fg}}` is finitely generated exactly when $`K` is a finitely
+  generated module.
 
 ## References
 
-* M. Auslander, *Coherent functors*, Proceedings of the Conference on Categorical Algebra
+* M. Auslander, _Coherent functors_, Proceedings of the Conference on Categorical Algebra
   (La Jolla, 1965), Springer, 1966, 189-231.
 -/
 
@@ -48,9 +53,10 @@ namespace ModuleCat
 
 variable {R : Type u} [Ring R]
 
-/-- **Restricted Hom functors of modules.** For a module `K`, the restriction `(-, K)|_fg` of
-`Hom(-, K)` to the finitely generated modules is a finitely generated functor on `FGModuleCat R`
-exactly when `K` is a finitely generated module. -/
+/-- *Restricted Hom functors of modules.* For a module {lean}`K`, the restriction
+$`(-, K)|_{\mathrm{fg}}` of $`\operatorname{Hom}(-, K)` to the finitely generated modules is a
+finitely generated functor on {lean}`FGModuleCat R` exactly when {lean}`K` is a finitely generated
+module. -/
 theorem isFinitelyGeneratedFunctor_restrictedPreadditiveYoneda_isFG_obj_iff_finite
     (K : ModuleCat.{v} R) :
     IsFinitelyGeneratedFunctor ((isFG R).restrictedPreadditiveYoneda.obj K) ↔

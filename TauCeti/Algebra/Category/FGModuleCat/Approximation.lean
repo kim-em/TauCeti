@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.FGModuleCat.Minimal
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation
 
+set_option doc.verso true
+
 /-!
 # Minimal approximations of finitely generated modules
 
@@ -16,12 +18,12 @@ approximation on a direct summand, provided the subcategory is closed under retr
 The original map factors through this restriction. Over an Artin algebra every finitely
 generated module has finite length. The subcategory is still assumed closed under retracts.
 
-The Fitting reductions `FGModuleCat.exists_retract_right_minimal` and
-`FGModuleCat.exists_retract_left_minimal` supply the summands.
+The Fitting reductions {name}`FGModuleCat.exists_retract_right_minimal` and
+{name}`FGModuleCat.exists_retract_left_minimal` supply the summands.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Section 1.
 -/
 

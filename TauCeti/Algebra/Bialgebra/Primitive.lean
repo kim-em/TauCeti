@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Bialgebra.Primitive
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.Algebra.Module.Rat
 public import TauCeti.RingTheory.DividedPowers.Associative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive elements in a bialgebra
@@ -25,21 +28,21 @@ characteristic two. Thus a square-zero differential cannot be modeled by an
 ordinary primitive Hopf-algebra generator in other characteristics: its tensor
 product differential needs a sign, rather than the ordinary tensor multiplication.
 Neither an antipode nor finite dimensionality is needed for the obstruction.
-The calculation uses `TauCeti.Bialgebra.comul_pow_of_primitive`: the two mixed
-terms in the coproduct of the square are both `d ⊗ d`. A linear functional
-taking value one on `d` detects their sum without a choice of basis.
+The calculation uses {forward}`TauCeti.Bialgebra.comul_pow_of_primitive`: the two mixed
+terms in the coproduct of the square are both $`d \otimes d`. A linear functional
+taking value one on $`d` detects their sum without a choice of basis.
 
 ## Main results
 
-* `TauCeti.Bialgebra.comul_pow_of_primitive`: the comultiplication of a power of a primitive
-  element is its binomial expansion.
-* `TauCeti.Bialgebra.comul_dividedPower_of_primitive`: the comultiplication of a divided power
-  has coefficient one on every antidiagonal term.
-* `TauCeti.Bialgebra.comul_choose_of_primitive`: the comultiplication of a binomial coefficient
-  has the same coefficient-one formula.
-* `Bialgebra.IsPrimitiveElem.two_eq_zero_of_sq_eq_zero`: a nonzero square-zero primitive
+* {forward}`TauCeti.Bialgebra.comul_pow_of_primitive`: the comultiplication of a power of a
+  primitive element is its binomial expansion.
+* {forward}`TauCeti.Bialgebra.comul_dividedPower_of_primitive`: the comultiplication of a divided
+  power has coefficient one on every antidiagonal term.
+* {forward}`TauCeti.Bialgebra.comul_choose_of_primitive`: the comultiplication of a binomial
+  coefficient has the same coefficient-one formula.
+* {forward}`Bialgebra.IsPrimitiveElem.two_eq_zero_of_sq_eq_zero`: a nonzero square-zero primitive
   element forces characteristic two.
-* `Bialgebra.IsPrimitiveElem.eq_zero_of_sq_eq_zero`: outside characteristic two, every
+* {forward}`Bialgebra.IsPrimitiveElem.eq_zero_of_sq_eq_zero`: outside characteristic two, every
   square-zero primitive element is zero.
 
 ## References
@@ -107,7 +110,7 @@ variable {A : Type w} [Semiring A] [Bialgebra ℚ A]
 
 /-- The comultiplication of a divided power of a primitive element has integral structure
 constants:
-`Δ(a⁽ⁿ⁾) = ∑ i+j=n, a⁽ⁱ⁾ ⊗ a⁽ʲ⁾`.
+$`\Delta(a^{(n)}) = \sum_{i+j=n} a^{(i)} \otimes a^{(j)}`.
 
 This is the formula used for the divided-power generators of a Kostant integral form. -/
 theorem comul_dividedPower_of_primitive
@@ -148,7 +151,7 @@ variable {A : Type w} [Ring A] [Bialgebra ℚ A]
 
 /-- The comultiplication of a binomial coefficient in a primitive element has integral
 structure constants:
-`Δ((a choose n)) = ∑ i+j=n, (a choose i) ⊗ (a choose j)`.
+$`\Delta\left(\binom{a}{n}\right) = \sum_{i+j=n} \binom{a}{i} \otimes \binom{a}{j}`.
 
 This is the formula used for the Cartan generators of a Kostant integral form. -/
 theorem comul_choose_of_primitive

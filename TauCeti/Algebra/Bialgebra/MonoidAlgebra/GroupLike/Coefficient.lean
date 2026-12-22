@@ -10,41 +10,47 @@ public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import Mathlib.RingTheory.Coalgebra.GroupLike
 import Mathlib.RingTheory.Ideal.Operations
 import TauCeti.Algebra.Coalgebra.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of group-like elements of monoid algebras
 
-Over an arbitrary commutative semiring `R`, the coefficients `(x_h)` of a group-like element `x`
-of the monoid algebra `R[H]` are orthogonal idempotents summing to `1`: comparing coefficients in
-`Δ x = x ⊗ x` gives `x_g x_h = 0` for `g ≠ h` and `x_h² = x_h`, and the counit gives `∑ x_h = 1`.
-Over a base with connected spectrum this forces `x` to be a basis element, which is
-`MonoidAlgebra.isGroupLikeElem_iff_eq_single`; over a general base, `x` is a basis element only
-locally on `Spec R`. At a prime `p` exactly one coefficient `x_h` lies outside `p`, and
-multiplying by it turns `x` into `single h x_h`.
+Over an arbitrary commutative semiring $`R`, the coefficients $`(x_h)` of a group-like element $`x`
+of the monoid algebra $`R[H]` are orthogonal idempotents summing to $`1`: comparing coefficients in
+$`\Delta x = x \otimes x` gives $`x_g x_h = 0` for $`g \ne h` and $`x_h^2 = x_h`, and the counit
+gives $`\sum x_h = 1`. Over a base with connected spectrum this forces $`x` to be a basis element,
+which is
+{name (scope := "TauCeti.Algebra.Bialgebra.MonoidAlgebra.GroupLike")}`MonoidAlgebra.isGroupLikeElem_iff_eq_single`;
+over a general base, $`x` is a basis element only locally on $`\operatorname{Spec} R`. At a prime
+$`p` exactly one coefficient $`x_h` lies outside $`p`, and multiplying by it turns $`x` into
+$`\operatorname{single}(h, x_h)`.
 
-Applied to the images of the basis elements under a bialgebra morphism `F : R[G] → R[H]` with
-`G` finitely generated, this shows that `F` is induced by a monoid homomorphism `G →* H` after
-multiplying by a single element `r ∉ p`, that is, over the basic open set `D(r)` of `Spec R`.
-This is the algebraic input for the classification of homomorphisms between diagonalizable group
-schemes over a connected base.
+Applied to the images of the basis elements under a bialgebra morphism $`F : R[G] \to R[H]` with
+$`G` finitely generated, this shows that $`F` is induced by a monoid homomorphism from $`G` to $`H`
+after multiplying by a single element $`r \notin p`, that is, over the basic open set $`D(r)` of
+$`\operatorname{Spec} R`. This is the algebraic input for the classification of homomorphisms
+between diagonalizable group schemes over a connected base.
 
 ## Main declarations
 
-* `MonoidAlgebra.coeff_mul_coeff_of_isGroupLikeElem`: the coefficients of a group-like element
-  are orthogonal idempotents.
-* `MonoidAlgebra.coeff_smul_eq_single_of_isGroupLikeElem`: `x_h • x = single h x_h`.
-* `MonoidAlgebra.exists_coeff_notMem_of_isGroupLikeElem` and
-  `MonoidAlgebra.eq_of_coeff_notMem_of_isGroupLikeElem`: some coefficient lies outside every
-  proper ideal, and at most one lies outside a prime ideal.
-* `TauCeti.MonoidAlgebra.exists_smul_bialgHom_single_eq`: a bialgebra morphism `R[G] → R[H]`,
-  with `G` finitely generated, is induced by a monoid homomorphism after multiplying by some
-  `r ∉ p`.
+* {forward}`MonoidAlgebra.coeff_mul_coeff_of_isGroupLikeElem`: the coefficients of a group-like
+  element are orthogonal idempotents.
+* {forward}`MonoidAlgebra.coeff_smul_eq_single_of_isGroupLikeElem`:
+  $`x_h \cdot x = \operatorname{single}(h, x_h)`.
+* {forward}`MonoidAlgebra.exists_coeff_notMem_of_isGroupLikeElem` and
+  {forward}`MonoidAlgebra.eq_of_coeff_notMem_of_isGroupLikeElem`: some coefficient lies outside
+  every proper ideal, and at most one lies outside a prime ideal.
+* {forward}`TauCeti.MonoidAlgebra.exists_smul_bialgHom_single_eq`: a bialgebra morphism
+  $`R[G] \to R[H]`, with $`G` finitely generated, is induced by a monoid homomorphism after
+  multiplying by some $`r \notin p`.
 
 ## References
 
-* M. Demazure, A. Grothendieck et al., *Schémas en groupes* (SGA 3), Exp. VIII, 1.5 and its
+* M. Demazure, A. Grothendieck et al., _Schémas en groupes_ (SGA 3), Exp. VIII, 1.5 and its
   proof: homomorphisms between diagonalizable groups are locally constant functions to
-  `Hom(N, M)`.
+  $`\operatorname{Hom}(N, M)`.
 -/
 
 public section
@@ -56,7 +62,7 @@ namespace MonoidAlgebra
 variable {R : Type u} [CommSemiring R] {H : Type v} {x : MonoidAlgebra R H}
 
 /-- The coefficients of a group-like element of a monoid algebra are orthogonal idempotents:
-`x_g x_h` is `x_g` if `g = h` and `0` otherwise. -/
+$`x_g x_h` is $`x_g` if $`g = h` and $`0` otherwise. -/
 @[to_additive (dont_translate := R)
 /-- The coefficients of a group-like element of an additive monoid algebra are orthogonal
 idempotents: `x_g x_h` is `x_g` if `g = h` and `0` otherwise. -/]
@@ -68,8 +74,8 @@ theorem coeff_mul_coeff_of_isGroupLikeElem [DecidableEq H] (hx : IsGroupLikeElem
   rw [tensorEquiv_comul_apply] at hcomul
   simpa using hcomul.symm
 
-/-- Multiplying a group-like element `x` by its coefficient `x_g` leaves only the basis element
-indexed by `g`: `x_g • x = single g x_g`. -/
+/-- Multiplying a group-like element {lean}`x` by its coefficient $`x_g` leaves only the basis
+element indexed by {lean}`g`: $`x_g \cdot x = \operatorname{single}(g, x_g)`. -/
 theorem coeff_smul_eq_single_of_isGroupLikeElem (hx : IsGroupLikeElem R x) (g : H) :
     x.coeff g • x = single g (x.coeff g) := by
   classical
@@ -80,7 +86,7 @@ theorem coeff_smul_eq_single_of_isGroupLikeElem (hx : IsGroupLikeElem R x) (g : 
   exact if_congr eq_comm rfl rfl
 
 /-- A group-like element has a coefficient outside every proper ideal, since its coefficients sum
-to its counit `1`. -/
+to its counit $`1`. -/
 theorem exists_coeff_notMem_of_isGroupLikeElem (hx : IsGroupLikeElem R x) {p : Ideal R}
     (hp : p ≠ ⊤) : ∃ g, x.coeff g ∉ p := by
   by_contra! h
@@ -89,7 +95,7 @@ theorem exists_coeff_notMem_of_isGroupLikeElem (hx : IsGroupLikeElem R x) {p : I
   exact Submodule.sum_mem _ fun g _ ↦ by simpa using h g
 
 /-- A group-like element has at most one coefficient outside a given prime ideal, since distinct
-coefficients have product `0`. -/
+coefficients have product $`0`. -/
 theorem eq_of_coeff_notMem_of_isGroupLikeElem (hx : IsGroupLikeElem R x) {p : Ideal R}
     (hp : p.IsPrime) {g h : H} (hg : x.coeff g ∉ p) (hh : x.coeff h ∉ p) : g = h := by
   classical
@@ -106,11 +112,13 @@ open _root_.MonoidAlgebra
 
 variable {R : Type u} [CommSemiring R] {G : Type v} {H : Type w} [Monoid G] [Monoid H]
 
-/-- **Bialgebra morphisms between monoid algebras are locally induced by homomorphisms.** Let
-`F : R[G] → R[H]` be a morphism of bialgebras with `G` finitely generated, and `p` a prime ideal
-of `R`. Then there are `r ∉ p` and a monoid homomorphism `φ : G →* H` with
-`r • F (single g 1) = single (φ g) r` for every `g`; so after inverting `r`, `F` is the map
-induced by `φ`. Here `φ g` is the unique index of a coefficient of `F (single g 1)` outside `p`.
+/-- *Bialgebra morphisms between monoid algebras are locally induced by homomorphisms.* Let
+$`F : R[G] \to R[H]` be a morphism of bialgebras with {lean}`G` finitely generated, and {lean}`p` a
+prime ideal of {lean}`R`. Then there are $`r \notin p` and a monoid homomorphism $`\varphi` :
+{lean}`G →* H` with $`r \cdot F(\operatorname{single}(g, 1)) = \operatorname{single}(\varphi(g), r)`
+for every $`g`; so after inverting $`r`, {lean}`F` is the map induced by $`\varphi`. Here
+$`\varphi g` is the unique index of a coefficient of $`F(\operatorname{single}(g, 1))` outside
+{lean}`p`.
 -/
 theorem exists_smul_bialgHom_single_eq [Monoid.FG G]
     (F : MonoidAlgebra R G →ₐc[R] MonoidAlgebra R H) {p : Ideal R} (hp : p.IsPrime) :

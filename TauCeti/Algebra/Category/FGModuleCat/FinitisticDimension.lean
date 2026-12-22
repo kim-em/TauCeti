@@ -13,21 +13,24 @@ import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.Algebra.Subalgebra.Center.Basic
 import TauCeti.RingTheory.Artinian.Subalgebra
 
+set_option doc.verso true
+
 /-!
 # Finitistic dimension of finitely generated modules over an Artin algebra
 
-Let `R` be a commutative Artinian ring and `A` an Artin `R`-algebra. By Matlis duality,
-`(FGModuleCat.{v} A)ᵒᵖ ≌ FGModuleCat.{v} Aᵐᵒᵖ`
-(`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`). Combining invariance of small
+Let $`R` be a commutative Artinian ring and $`A` an Artin $`R`-algebra. By Matlis duality, an
+equivalence of categories
+$`(\operatorname{FGModuleCat}_{v}(A))^{\mathrm{op}} \simeq \operatorname{FGModuleCat}_{v}(A^{\mathrm{mop}})`
+({name}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`). Combining invariance of small
 finitistic dimension under abelian equivalences
-(`CategoryTheory.Equivalence.finitisticDimension_eq`) with
-`CategoryTheory.Abelian.finitisticDimension_op`, the supremum of the injective dimensions of
-finitely generated left `A`-modules of finite injective dimension equals the small finitistic
-dimension of `FGModuleCat.{v} Aᵐᵒᵖ`.
+({name}`CategoryTheory.Equivalence.finitisticDimension_eq`) with
+{name}`CategoryTheory.Abelian.finitisticDimension_op`, the supremum of the injective dimensions of
+finitely generated left $`A`-modules of finite injective dimension equals the small finitistic
+dimension of $`\operatorname{FGModuleCat}_{v}(A^{\mathrm{mop}})`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Section II.3.
 -/
 
@@ -39,10 +42,10 @@ universe u v t
 
 namespace TauCeti
 
-/-- Over an Artin `R`-algebra `A`, the supremum of injective dimensions of finitely generated left
-`A`-modules of finite injective dimension equals the small finitistic dimension of
-`FGModuleCat Aᵐᵒᵖ`, deduced from Matlis duality with respect to an injective hull `E` of
-`R ⧸ J(R)`. -/
+/-- Over an Artin {lean}`R`-algebra {lean}`A`, the supremum of injective dimensions of finitely
+generated left {lean}`A`-modules of finite injective dimension equals the small finitistic dimension
+of {lean}`FGModuleCat Aᵐᵒᵖ`, deduced from Matlis duality with respect to an injective hull {lean}`E`
+of $`R / J(R)`. -/
 theorem IsInjectiveEnvelope.iSup_injectiveDimension_eq_finitisticDimension_mulOpposite
     {R : Type u} [CommRing R] [IsArtinianRing R]
     {E : Type v} [AddCommGroup E] [Module R E] [Small.{v} R]
@@ -57,9 +60,9 @@ theorem IsInjectiveEnvelope.iSup_injectiveDimension_eq_finitisticDimension_mulOp
   rw [← finitisticDimension_op]
   exact hf.fgModuleCatMatlisDuality.finitisticDimension_eq
 
-/-- Over an Artin `R`-algebra `A`, the supremum of injective dimensions of finitely generated left
-`A`-modules of finite injective dimension equals the small finitistic dimension of
-`FGModuleCat Aᵐᵒᵖ`. The modules may live in any universe in which `A` is small. -/
+/-- Over an Artin {lean}`R`-algebra {lean}`A`, the supremum of injective dimensions of finitely
+generated left {lean}`A`-modules of finite injective dimension equals the small finitistic dimension
+of {lean}`FGModuleCat Aᵐᵒᵖ`. The modules may live in any universe in which {lean}`A` is small. -/
 theorem FGModuleCat.iSup_injectiveDimension_eq_finitisticDimension_mulOpposite
     (R : Type u) [CommRing R] [IsArtinianRing R]
     (A : Type t) [Ring A] [Algebra R A] [Module.Finite R A] [Small.{v} A] :

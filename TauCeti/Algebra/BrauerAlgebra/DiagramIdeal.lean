@@ -10,61 +10,73 @@ public import Mathlib.RingTheory.Congruence.Hom
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import TauCeti.Algebra.BrauerAlgebra.Basic
 public import TauCeti.Combinatorics.Brauer.PropagatingNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagram ideals of the Brauer algebra
 
-A Brauer diagram on `k` strands with propagating number `p` has `(k - p) / 2` caps along its
-bottom row. For `j : ℕ`, the **diagram ideal** `I_j = TauCeti.BrauerAlgebra.diagramIdeal R δ k j`
-of the Brauer algebra `B_k(δ)` is the span of the diagrams with at least `j` caps, that is, with
-`propagatingNumber D + 2 * j ≤ k`. Stacking can only destroy through strands
-(`TauCeti.BrauerDiagram.propagatingNumber_composeDiagram_le_left` and its mirror image), so these
-spans absorb multiplication on both sides and are two-sided ideals. They form the decreasing
+A Brauer diagram on $`k` strands with propagating number $`p` has $`(k - p) / 2` caps along its
+bottom row. For $`j : \mathbb{N}`, the *diagram ideal* $`I_j` =
+{forward_lean}`TauCeti.BrauerAlgebra.diagramIdeal R δ k j` of the Brauer algebra $`B_k(\delta)` is
+the span of the diagrams with at least $`j` caps, that is, with
+$`\operatorname{propagatingNumber}(D) + 2 \cdot j \le k`. Stacking can only destroy through strands
+({name}`TauCeti.BrauerDiagram.propagatingNumber_composeDiagram_le_left` and its mirror image), so
+these spans absorb multiplication on both sides and are two-sided ideals. They form the decreasing
 filtration
 
-`B_k(δ) = I_0 ⊇ I_1 ⊇ I_2 ⊇ ⋯`, with `I_j = 0` once `2 * j > k`,
+$`B_k(\delta) = I_0 \supseteq I_1 \supseteq I_2 \supseteq \cdots`, with $`I_j = 0` once
+$`2 \cdot j > k`,
 
-by which the trace filtration of the tensor power `V^{⊗k}` and the cell structure of the Brauer
-algebra are organized.
+by which the trace filtration of the tensor power $`V^{\otimes k}` and the cell structure of the
+Brauer algebra are organized.
 
-The first step of the filtration splits off the symmetric group. A diagram lies outside `I_1`
+The first step of the filtration splits off the symmetric group. A diagram lies outside $`I_1`
 exactly when it has no caps, that is, when it is a permutation diagram, and the
 permutation diagrams multiply as the permutations do and close no loops. Reading off the
 coefficients of the permutation diagrams is therefore an algebra map
-`TauCeti.BrauerAlgebra.permProj : B_k(δ) → R[Sₖ]`. It is a retraction of the inclusion
-`TauCeti.BrauerAlgebra.ofPerm` and its kernel is `I_1`, so that
+$`\operatorname{permProj} : B_k(\delta) \to R[S_k]`. It is a retraction of the inclusion
+{name}`TauCeti.BrauerAlgebra.ofPerm` and its kernel is $`I_1`, so that
 
-`B_k(δ) / I_1 ≃ R[Sₖ]`
+$`B_k(\delta) / I_1 \simeq R[S_k]`
 
-(`TauCeti.BrauerAlgebra.quotientDiagramIdealOneAlgEquiv`). Pulling back along `permProj` makes
-every representation of `Sₖ`, in particular every Specht module, a representation of the Brauer
-algebra on which the diagrams with a cap act by zero.
+({forward}`TauCeti.BrauerAlgebra.quotientDiagramIdealOneAlgEquiv`). Pulling back along
+{forward (full := TauCeti.BrauerAlgebra.permProj)}`permProj` makes every representation of $`S_k`,
+in particular every Specht module, a representation of the Brauer algebra on which the diagrams with
+a cap act by zero.
 
 ## Main definitions
 
-* `TauCeti.BrauerAlgebra.diagramIdeal`: the two-sided ideal `I_j` spanned by the diagrams with at
-  least `j` caps.
-* `TauCeti.BrauerAlgebra.permProj`: the algebra map onto the group algebra of `Sₖ` reading off
-  the coefficients of the permutation diagrams.
-* `TauCeti.BrauerAlgebra.quotientDiagramIdealOneAlgEquiv`: the isomorphism `B_k(δ) / I_1 ≃ R[Sₖ]`.
+* {forward}`TauCeti.BrauerAlgebra.diagramIdeal`: the two-sided ideal $`I_j` spanned by the diagrams
+  with at least $`j` caps.
+* {forward}`TauCeti.BrauerAlgebra.permProj`: the algebra map onto the group algebra of $`S_k`
+  reading off the coefficients of the permutation diagrams.
+* {forward}`TauCeti.BrauerAlgebra.quotientDiagramIdealOneAlgEquiv`: the isomorphism
+  $`B_k(\delta) / I_1 \simeq R[S_k]`.
 
 ## Main results
 
-* `TauCeti.BrauerAlgebra.mem_diagramIdeal_iff` and
-  `TauCeti.BrauerAlgebra.mem_diagramIdeal_iff_mem_span`: `I_j` consists of the elements supported
-  on the diagrams with at least `j` caps, which is the span of those diagrams.
-* `TauCeti.BrauerAlgebra.diagramIdeal_zero`, `TauCeti.BrauerAlgebra.diagramIdeal_antitone` and
-  `TauCeti.BrauerAlgebra.diagramIdeal_eq_bot`: `I_0` is everything, the ideals decrease, and
-  `I_j = 0` when `k < 2 * j`.
-* `TauCeti.BrauerAlgebra.of_capCup_mem_diagramIdeal_one`: the cap-cup generators lie in `I_1`.
-* `TauCeti.BrauerAlgebra.permProj_ofPerm`: `permProj` is a retraction of `ofPerm`.
-* `TauCeti.BrauerAlgebra.ker_permProj`: the kernel of `permProj` is `I_1`.
+* {forward}`TauCeti.BrauerAlgebra.mem_diagramIdeal_iff` and
+  {forward}`TauCeti.BrauerAlgebra.mem_diagramIdeal_iff_mem_span`: $`I_j` consists of the elements
+  supported on the diagrams with at least $`j` caps, which is the span of those diagrams.
+* {forward}`TauCeti.BrauerAlgebra.diagramIdeal_zero`,
+  {forward}`TauCeti.BrauerAlgebra.diagramIdeal_antitone` and
+  {forward}`TauCeti.BrauerAlgebra.diagramIdeal_eq_bot`: $`I_0` is everything, the ideals decrease,
+  and $`I_j = 0` when $`k < 2 \cdot j`.
+* {forward}`TauCeti.BrauerAlgebra.of_capCup_mem_diagramIdeal_one`: the cap-cup generators lie in
+  $`I_1`.
+* {forward}`TauCeti.BrauerAlgebra.permProj_ofPerm`:
+  {forward (full := TauCeti.BrauerAlgebra.permProj)}`permProj` is a retraction of
+  {forward_lean (ns := TauCeti.BrauerAlgebra)}`ofPerm`.
+* {forward}`TauCeti.BrauerAlgebra.ker_permProj`: the kernel of
+  {forward (full := TauCeti.BrauerAlgebra.permProj)}`permProj` is $`I_1`.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §10.1.
 * T. Halverson and T. N. Jacobson, *Set-partition tableaux and representations of diagram
   algebras*, Algebraic Combinatorics 3 (2020), 509-538, §2.4, for the ideals of a diagram algebra
@@ -85,7 +97,7 @@ section Ideal
 
 variable {R : Type*} [CommRing R] {δ : R} {k : ℕ}
 
-/-- Stacking any diagrams above coefficients supported on the diagrams with at least `j` caps
+/-- Stacking any diagrams above coefficients supported on the diagrams with at least {lean}`j` caps
 keeps them supported there. -/
 private theorem mulCoeff_mem_supported_right {j : ℕ} (f : BrauerDiagram k →₀ R)
     {g : BrauerDiagram k →₀ R}
@@ -109,7 +121,7 @@ private theorem mulCoeff_mem_supported_right {j : ℕ} (f : BrauerDiagram k →�
   | add g₁ g₂ _ _ h₁ h₂ => simpa only [map_add] using Submodule.add_mem _ h₁ h₂
   | smul r g _ h => simpa only [map_smul] using Submodule.smul_mem _ r h
 
-/-- Stacking coefficients supported on the diagrams with at least `j` caps above any diagrams
+/-- Stacking coefficients supported on the diagrams with at least {lean}`j` caps above any diagrams
 keeps them supported there. -/
 private theorem mulCoeff_mem_supported_left {j : ℕ} {f : BrauerDiagram k →₀ R}
     (hf : f ∈ Finsupp.supported R R {D : BrauerDiagram k | D.propagatingNumber + 2 * j ≤ k})
@@ -134,9 +146,9 @@ private theorem mulCoeff_mem_supported_left {j : ℕ} {f : BrauerDiagram k →�
   | smul r f _ h => simpa only [map_smul, LinearMap.smul_apply] using Submodule.smul_mem _ r h
 
 variable (R δ k) in
-/-- **The diagram ideal** `I_j` of the Brauer algebra: the elements supported on the diagrams
-with at least `j` caps, `propagatingNumber D + 2 * j ≤ k`. It is a two-sided ideal because
-stacking cannot raise the propagating number. -/
+/-- *The diagram ideal* $`I_j` of the Brauer algebra: the elements supported on the diagrams with at
+least {lean}`j` caps, {forward_lean}`propagatingNumber D + 2 * j ≤ k`. It is a two-sided ideal
+because stacking cannot raise the propagating number. -/
 noncomputable def diagramIdeal (j : ℕ) : TwoSidedIdeal (BrauerAlgebra R δ k) :=
   .mk' {x | x.coeff ∈ Finsupp.supported R R {D : BrauerDiagram k | D.propagatingNumber + 2 * j ≤ k}}
     (by simp) (fun hx hy => by simpa using Submodule.add_mem _ hx hy)
@@ -145,12 +157,13 @@ noncomputable def diagramIdeal (j : ℕ) : TwoSidedIdeal (BrauerAlgebra R δ k) 
       exact Submodule.neg_mem _ hx)
     (fun hy => mulCoeff_mem_supported_right _ hy) (fun hx => mulCoeff_mem_supported_left hx _)
 
-/-- An element lies in `I_j` exactly when every diagram in its support has at least `j` caps. -/
+/-- An element lies in $`I_j` exactly when every diagram in its support has at least {lean}`j` caps.
+-/
 theorem mem_diagramIdeal_iff {j : ℕ} {x : BrauerAlgebra R δ k} :
     x ∈ diagramIdeal R δ k j ↔ ∀ D ∈ x.coeff.support, D.propagatingNumber + 2 * j ≤ k := by
   simp [diagramIdeal, Finsupp.mem_supported, Set.subset_def]
 
-/-- **`I_j` is the span of the diagrams with at least `j` caps.** -/
+/-- *$`I_j` is the span of the diagrams with at least {lean}`j` caps.* -/
 theorem mem_diagramIdeal_iff_mem_span {j : ℕ} {x : BrauerAlgebra R δ k} :
     x ∈ diagramIdeal R δ k j ↔
       x ∈ Submodule.span R (of '' {D : BrauerDiagram k | D.propagatingNumber + 2 * j ≤ k}) := by
@@ -158,18 +171,18 @@ theorem mem_diagramIdeal_iff_mem_span {j : ℕ} {x : BrauerAlgebra R δ k} :
   rw [mem_diagramIdeal_iff, ← hof, (basis R δ k).mem_span_image, basis_repr, Set.subset_def]
   simp only [Finset.mem_coe, Set.mem_ofPred_eq]
 
-/-- A diagram with at least `j` caps lies in `I_j`. -/
+/-- A diagram with at least {lean}`j` caps lies in $`I_j`. -/
 theorem of_mem_diagramIdeal {j : ℕ} {D : BrauerDiagram k}
     (hD : D.propagatingNumber + 2 * j ≤ k) : of D ∈ diagramIdeal R δ k j :=
   mem_diagramIdeal_iff_mem_span.mpr (Submodule.subset_span ⟨D, hD, rfl⟩)
 
-/-- Over a nontrivial ring, a diagram lies in `I_j` exactly when it has at least `j` caps. -/
+/-- Over a nontrivial ring, a diagram lies in $`I_j` exactly when it has at least {lean}`j` caps. -/
 @[simp]
 theorem of_mem_diagramIdeal_iff [Nontrivial R] {j : ℕ} {D : BrauerDiagram k} :
     of D ∈ diagramIdeal R δ k j ↔ D.propagatingNumber + 2 * j ≤ k := by
   simp [mem_diagramIdeal_iff]
 
-/-- **A cap-cup generator lies in `I_1`**: it has exactly one cap. -/
+/-- *A cap-cup generator lies in $`I_1`*: it has exactly one cap. -/
 theorem of_capCup_mem_diagramIdeal_one {a b : Fin k} (hab : a ≠ b) :
     of (capCup a b) ∈ diagramIdeal R δ k 1 :=
   of_mem_diagramIdeal <| by
@@ -179,20 +192,20 @@ theorem of_capCup_mem_diagramIdeal_one {a b : Fin k} (hab : a ≠ b) :
 
 variable (R δ k)
 
-/-- **`I_0` is the whole Brauer algebra.** -/
+/-- *$`I_0` is the whole Brauer algebra.* -/
 @[simp]
 theorem diagramIdeal_zero : diagramIdeal R δ k 0 = ⊤ :=
   eq_top_iff.mpr fun x _ => mem_diagramIdeal_iff.mpr fun D _ => by
     simpa using D.propagatingNumber_le
 
-/-- **The diagram ideals decrease**: a diagram with at least `j'` caps has at least `j` caps for
-`j ≤ j'`. -/
+/-- *The diagram ideals decrease*: a diagram with at least $`j'` caps has at least $`j` caps for
+$`j \le j'`. -/
 theorem diagramIdeal_antitone : Antitone (diagramIdeal R δ k) := fun _ _ hj _ hx =>
   mem_diagramIdeal_iff.mpr fun D hD => by
     have := mem_diagramIdeal_iff.mp hx D hD
     omega
 
-/-- **`I_j = 0` once `2 * j > k`**: a diagram on `k` strands has at most `k / 2` caps. -/
+/-- *$`I_j = 0` once $`2 \cdot j > k`*: a diagram on {lean}`k` strands has at most $`k / 2` caps. -/
 theorem diagramIdeal_eq_bot {j : ℕ} (hj : k < 2 * j) : diagramIdeal R δ k j = ⊥ :=
   eq_bot_iff.mpr fun x hx => by
     rw [TwoSidedIdeal.mem_bot]
@@ -207,14 +220,14 @@ example : diagramIdeal R δ 2 2 = ⊥ := diagramIdeal_eq_bot R δ 2 (by norm_num
 
 end Ideal
 
-/-! ### The projection onto the group algebra of `Sₖ` -/
+/-! ### The projection onto the group algebra of $`S_k` -/
 
 section Projection
 
 variable {R : Type*} [CommSemiring R] {δ : R} {k : ℕ}
 
-/-- The coefficients of the permutation diagrams in a single diagram: the group element of `σ`
-for the permutation diagram of `σ`, and `0` for a diagram with a cap. -/
+/-- The coefficients of the permutation diagrams in a single diagram: the group element of $`\sigma`
+for the permutation diagram of $`\sigma`, and $`0` for a diagram with a cap. -/
 private noncomputable def permProjAux (D : BrauerDiagram k) :
     MonoidAlgebra R (Equiv.Perm (Fin k)) :=
   .ofCoeff
@@ -250,9 +263,9 @@ private theorem permProjAux_mul (D₁ D₂ : BrauerDiagram k) :
     · rw [permProjAux_eq_zero (D := D₁) fun ρ hρ => h₁ ⟨ρ, hρ⟩, zero_mul]
 
 variable (R δ k) in
-/-- **The projection onto the group algebra of `Sₖ`**: the algebra map reading off the
-coefficients of the permutation diagrams. It kills every diagram with a cap, and it is a
-retraction of `TauCeti.BrauerAlgebra.ofPerm` (`TauCeti.BrauerAlgebra.permProj_ofPerm`). -/
+/-- *The projection onto the group algebra of $`S_k`*: the algebra map reading off the coefficients
+of the permutation diagrams. It kills every diagram with a cap, and it is a retraction of
+{name}`TauCeti.BrauerAlgebra.ofPerm` ({forward}`TauCeti.BrauerAlgebra.permProj_ofPerm`). -/
 noncomputable def permProj : BrauerAlgebra R δ k →ₐ[R] MonoidAlgebra R (Equiv.Perm (Fin k)) :=
   lift permProjAux (permProjAux_permToBrauer 1) permProjAux_mul
 
@@ -272,7 +285,8 @@ theorem permProj_of_eq_zero {D : BrauerDiagram k}
 theorem permProj_of_capCup {a b : Fin k} (hab : a ≠ b) : permProj R δ k (of (capCup a b)) = 0 :=
   permProj_of_eq_zero (capCup_ne_permToBrauer hab)
 
-/-- The coefficient of `σ` in the projection is the coefficient of the diagram of `σ`. -/
+/-- The coefficient of {lean}`σ` in the projection is the coefficient of the diagram of {lean}`σ`.
+-/
 @[simp]
 theorem coeff_permProj_apply (x : BrauerAlgebra R δ k) (σ : Equiv.Perm (Fin k)) :
     (permProj R δ k x).coeff σ = x.coeff (permToBrauer σ) := by
@@ -287,8 +301,8 @@ theorem coeff_permProj_apply (x : BrauerAlgebra R δ k) (σ : Equiv.Perm (Fin k)
       smul_apply, permProj, lift_of, coeff_permProjAux]
     simp [Finsupp.single_apply]
 
-/-- **`permProj` is a retraction of `ofPerm`**: the permutation diagrams of an element of the
-group algebra carry its coefficients. -/
+/-- *{name}`permProj` is a retraction of {name}`ofPerm`*: the permutation diagrams of an element of
+the group algebra carry its coefficients. -/
 @[simp]
 theorem permProj_ofPerm (x : MonoidAlgebra R (Equiv.Perm (Fin k))) :
     permProj R δ k (ofPerm R δ k x) = x := by
@@ -298,25 +312,25 @@ theorem permProj_ofPerm (x : MonoidAlgebra R (Equiv.Perm (Fin k))) :
   | single σ r => simp
 
 variable (R δ k) in
-/-- `permProj` composed with `ofPerm` is the identity. -/
+/-- {name}`permProj` composed with {name}`ofPerm` is the identity. -/
 theorem permProj_comp_ofPerm : (permProj R δ k).comp (ofPerm R δ k) = AlgHom.id R _ :=
   AlgHom.ext permProj_ofPerm
 
 variable (R δ k) in
-/-- The projection onto the group algebra of `Sₖ` is surjective. -/
+/-- The projection onto the group algebra of $`S_k` is surjective. -/
 theorem permProj_surjective : Function.Surjective (permProj R δ k) :=
   fun x => ⟨ofPerm R δ k x, permProj_ofPerm x⟩
 
 end Projection
 
-/-! ### The quotient by `I_1` -/
+/-! ### The quotient by $`I_1` -/
 
 section Quotient
 
 variable {R : Type*} [CommRing R] {δ : R} {k : ℕ}
 
-/-- **An element lies in `I_1` exactly when it has no permutation diagrams in its support**, that
-is, when its projection to the group algebra of `Sₖ` vanishes. -/
+/-- *An element lies in $`I_1` exactly when it has no permutation diagrams in its support*, that
+is, when its projection to the group algebra of $`S_k` vanishes. -/
 theorem mem_diagramIdeal_one_iff {x : BrauerAlgebra R δ k} :
     x ∈ diagramIdeal R δ k 1 ↔ permProj R δ k x = 0 := by
   simp only [mem_diagramIdeal_iff, mul_one, propagatingNumber_add_two_le_iff]
@@ -331,11 +345,11 @@ theorem mem_diagramIdeal_one_iff {x : BrauerAlgebra R δ k} :
         Pi.zero_apply])
 
 variable (R δ k) in
-/-- **The kernel of the projection to the group algebra of `Sₖ` is `I_1`.** -/
+/-- *The kernel of the projection to the group algebra of $`S_k` is $`I_1`.* -/
 theorem ker_permProj : TwoSidedIdeal.ker (permProj R δ k) = diagramIdeal R δ k 1 :=
   TwoSidedIdeal.ext fun _ => by rw [TwoSidedIdeal.mem_ker, mem_diagramIdeal_one_iff]
 
-/-- Congruence modulo `I_1` is contained in the kernel congruence of `permProj`. -/
+/-- Congruence modulo $`I_1` is contained in the kernel congruence of {name}`permProj`. -/
 private theorem ringCon_diagramIdeal_one_le_ker :
     (diagramIdeal R δ k 1).ringCon ≤ RingCon.ker (permProj R δ k).toRingHom :=
   RingCon.le_def.mpr fun {x y} hxy => (RingCon.ker_apply _).mpr <| by
@@ -343,9 +357,9 @@ private theorem ringCon_diagramIdeal_one_le_ker :
     exact hxy
 
 variable (R δ k) in
-/-- **The quotient of the Brauer algebra by `I_1` is the group algebra of `Sₖ`**: the projection
-`TauCeti.BrauerAlgebra.permProj` descends to an isomorphism, with inverse induced by
-`TauCeti.BrauerAlgebra.ofPerm`. -/
+/-- *The quotient of the Brauer algebra by $`I_1` is the group algebra of $`S_k`*: the projection
+{name}`TauCeti.BrauerAlgebra.permProj` descends to an isomorphism, with inverse induced by
+{name}`TauCeti.BrauerAlgebra.ofPerm`. -/
 noncomputable def quotientDiagramIdealOneAlgEquiv :
     (diagramIdeal R δ k 1).ringCon.Quotient ≃ₐ[R] MonoidAlgebra R (Equiv.Perm (Fin k)) :=
   AlgEquiv.ofAlgHom
@@ -357,15 +371,16 @@ noncomputable def quotientDiagramIdealOneAlgEquiv :
       rw [RingCon.eq, TwoSidedIdeal.rel_iff, mem_diagramIdeal_one_iff, map_sub, permProj_ofPerm,
         sub_self])
 
-/-- The isomorphism `B_k(δ) / I_1 ≃ R[Sₖ]` sends the class of an element to its projection. -/
+/-- The isomorphism $`B_k(\delta) / I_1 \simeq R[S_k]` sends the class of an element to its
+projection. -/
 @[simp]
 theorem quotientDiagramIdealOneAlgEquiv_mk (x : BrauerAlgebra R δ k) :
     quotientDiagramIdealOneAlgEquiv R δ k (x : (diagramIdeal R δ k 1).ringCon.Quotient) =
       permProj R δ k x := by
   rw [quotientDiagramIdealOneAlgEquiv, AlgEquiv.ofAlgHom_apply, RingCon.liftₐ_mk]
 
-/-- The inverse of the isomorphism `B_k(δ) / I_1 ≃ R[Sₖ]` sends an element of the group algebra
-to the class of its image under `ofPerm`. -/
+/-- The inverse of the isomorphism $`B_k(\delta) / I_1 \simeq R[S_k]` sends an element of the group
+algebra to the class of its image under {name}`ofPerm`. -/
 @[simp]
 theorem quotientDiagramIdealOneAlgEquiv_symm_apply (x : MonoidAlgebra R (Equiv.Perm (Fin k))) :
     (quotientDiagramIdealOneAlgEquiv R δ k).symm x =

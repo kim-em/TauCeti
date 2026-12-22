@@ -9,38 +9,44 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Submonoid.Defs
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Group.Submonoid.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products and sums over an involution
 
-When an involution `τ` preserves a finite set `s`, grouping `s` by its orbits `{x, τ x}` partitions
-any commutative product or sum over `s` into singletons at fixed points and two-element pairs on
-free orbits. If every fixed point contributes an element of a submonoid `S` and every two-element
-orbit has its paired product (or sum) in `S`, then the whole product (or sum) over `s` lies in `S`.
-Unlike `Finset.prod_involution`, which requires paired factors to cancel to `1`, this needs no
-inverses or quotients and applies directly to submonoids such as squares (`Submonoid.square`) and
-even elements (`AddSubmonoid.even`).
+When an involution $`\tau` preserves a finite set $`s`, grouping $`s` by its orbits
+$`\{x, \tau(x)\}` partitions any commutative product or sum over $`s` into singletons at fixed
+points and two-element pairs on free orbits. If every fixed point contributes an element of a
+submonoid $`S` and every two-element orbit has its paired product (or sum) in $`S`, then the whole
+product (or sum) over $`s` lies in $`S`. Unlike {name}`Finset.prod_involution`, which requires
+paired factors to cancel to $`1`, this needs no inverses or quotients and applies directly to
+submonoids such as squares
+({name (scope := "Mathlib.Algebra.Group.Subgroup.Even")}`Submonoid.square`) and even elements
+({name (scope := "Mathlib.Algebra.Group.Subgroup.Even")}`AddSubmonoid.even`).
 
-If instead every pair `f x * f (τ x)` equals one fixed element `c`, reindexing along `τ` gives
-`(∏ x ∈ s, f x) ^ 2 = c ^ #s`, fixed points included. Additively, `f x + f (τ x) = c` gives
-`2 • ∑ x ∈ s, f x = #s • c`; over a field with `2 ≠ 0` and `c = 1` this says that the sum is
-half the cardinality of `s`. This is the averaging step in Martin's proof of Chen's divisibility
-theorem for Markoff graphs.
+If instead every pair $`f(x) \cdot f(\tau(x))` equals one fixed element $`c`, reindexing along
+$`\tau` gives $`\left(\prod_{x \in s} f(x)\right)^2 = c^{\#s}`, fixed points included. Additively,
+$`f(x) + f(\tau(x)) = c` gives $`2 \bullet \sum_{x \in s} f(x) = \#s \bullet c`; over a field with
+$`2 \ne 0` and $`c = 1` this says that the sum is half the cardinality of $`s`. This is the
+averaging step in Martin's proof of Chen's divisibility theorem for Markoff graphs.
 
 ## Main results
 
-* `Finset.prod_mem_of_involution`, `Finset.sum_mem_of_involution`: submonoid (or additive
-  submonoid) membership of a finite product (or sum) over a `τ`-invariant `Finset`.
-* `Finset.sq_prod_eq_pow_card_of_involution`, `Finset.two_nsmul_sum_eq_card_nsmul_of_involution`:
-  the square of a product (twice a sum) over a `τ`-invariant `Finset` whose paired values are
-  constant.
-* `Finset.prod_eq_prod_of_involution`, `Finset.sum_eq_sum_of_involution`: two products (or sums)
-  over a `τ`-invariant `Finset` are equal if they agree at the fixed points and on every
-  two-element orbit.
+* {forward}`Finset.prod_mem_of_involution`, {forward}`Finset.sum_mem_of_involution`: submonoid (or
+  additive submonoid) membership of a finite product (or sum) over a $`\tau`-invariant
+  {name}`Finset`.
+* {forward}`Finset.sq_prod_eq_pow_card_of_involution`,
+  {forward}`Finset.two_nsmul_sum_eq_card_nsmul_of_involution`: the square of a product (twice a sum)
+  over a $`\tau`-invariant {name}`Finset` whose paired values are constant.
+* {forward}`Finset.prod_eq_prod_of_involution`, {forward}`Finset.sum_eq_sum_of_involution`: two
+  products (or sums) over a $`\tau`-invariant {name}`Finset` are equal if they agree at the fixed
+  points and on every two-element orbit.
 
 ## References
 
-* D. E. Martin, *A new proof of Chen's theorem for Markoff graphs*, Invent. Math. 241 (2025),
+* D. E. Martin, _A new proof of Chen's theorem for Markoff graphs_, Invent. Math. 241 (2025),
   623–626, §2, equations (2.3)–(2.5).
 -/
 
@@ -48,12 +54,14 @@ public section
 
 namespace Finset
 
-/-- **Submonoid membership of a product over an involution.** Let `τ` map `s` into itself with
-`τ (τ x) = x` on `s`. If `f x ∈ S` at every fixed point of `τ` in `s` and `f x * f (τ x) ∈ S` on
-every non-fixed element of `s`, then `∏ x ∈ s, f x ∈ S`. -/
-@[to_additive /-- **Additive-submonoid membership of a sum over an involution.** Let `τ` map `s`
-into itself with `τ (τ x) = x` on `s`. If `f x ∈ S` at every fixed point of `τ` in `s` and
-`f x + f (τ x) ∈ S` on every non-fixed element of `s`, then `∑ x ∈ s, f x ∈ S`. -/]
+/-- *Submonoid membership of a product over an involution.* Let {lean}`τ` map {lean}`s` into itself
+with {lean}`∀ x ∈ s, τ (τ x) = x` on {lean}`s`. If $`f x \in S` at every fixed point of {lean}`τ` in
+{lean}`s` and $`f(x) \cdot f(\tau(x)) \in S` on every non-fixed element of {lean}`s`, then
+{lean}`∏ x ∈ s, f x ∈ S`. -/
+@[to_additive /-- *Additive-submonoid membership of a sum over an involution.* Let {lean}`τ` map
+{lean}`s` into itself with {lean}`∀ x ∈ s, τ (τ x) = x` on {lean}`s`. If $`f x \in S` at every fixed
+point of {lean}`τ` in {lean}`s` and $`f(x) + f(\tau(x)) \in S` on every non-fixed element of
+{lean}`s`, then {lean}`∑ x ∈ s, f x ∈ S`. -/]
 theorem prod_mem_of_involution {ι M B : Type*} [CommMonoid M] [SetLike B M] [SubmonoidClass B M]
     (s : Finset ι) {S : B} {f : ι → M} (τ : ι → ι)
     (hmem : ∀ x ∈ s, τ x ∈ s) (hτ : ∀ x ∈ s, τ (τ x) = x)
@@ -79,12 +87,12 @@ theorem prod_mem_of_involution {ι M B : Type*} [CommMonoid M] [SetLike B M] [Su
   · rw [prod_pair h.symm]
     exact horb x hx h
 
-/-- **Products over an involution with constant pairs.** Let `τ` map `s` into itself with
-`τ (τ x) = x` on `s`. If `f x * f (τ x) = c` for every `x ∈ s`, then
-`(∏ x ∈ s, f x) ^ 2 = c ^ #s`. Fixed points of `τ` are allowed: there the hypothesis reads
-`f x * f x = c`. -/
+/-- *Products over an involution with constant pairs.* Let {lean}`τ` map {lean}`s` into itself with
+{lean}`∀ x ∈ s, τ (τ x) = x` on {lean}`s`. If $`f(x) \cdot f(\tau(x)) = c` for every $`x \in s`,
+then {lean}`(∏ x ∈ s, f x) ^ 2 = c ^ #s`. Fixed points of {lean}`τ` are allowed: there the
+hypothesis reads $`f(x) \cdot f(x) = c`. -/
 @[to_additive two_nsmul_sum_eq_card_nsmul_of_involution
-/-- **Sums over an involution with constant pairs.** Let `τ` map `s` into itself with
+/-- *Sums over an involution with constant pairs.* Let `τ` map `s` into itself with
 `τ (τ x) = x` on `s`. If `f x + f (τ x) = c` for every `x ∈ s`, then
 `2 • ∑ x ∈ s, f x = #s • c`. Fixed points of `τ` are allowed: there the hypothesis reads
 `f x + f x = c`. -/]
@@ -98,14 +106,14 @@ theorem sq_prod_eq_pow_card_of_involution {ι M : Type*} [CommMonoid M] (s : Fin
   nth_rw 2 [← hcomp]
   rw [← prod_mul_distrib, prod_congr rfl hf, prod_const]
 
-/-- **Comparing two products over an involution.** Let `τ` map `s` into itself with
-`τ (τ x) = x` on `s`. If `f x = g x` at every fixed point of `τ` in `s` and
-`f x * f (τ x) = g x * g (τ x)` on every non-fixed element of `s`, then
-`∏ x ∈ s, f x = ∏ x ∈ s, g x`. -/
-@[to_additive /-- **Comparing two sums over an involution.** Let `τ` map `s` into itself with
-`τ (τ x) = x` on `s`. If `f x = g x` at every fixed point of `τ` in `s` and
-`f x + f (τ x) = g x + g (τ x)` on every non-fixed element of `s`, then
-`∑ x ∈ s, f x = ∑ x ∈ s, g x`. -/]
+/-- *Comparing two products over an involution.* Let {lean}`τ` map {lean}`s` into itself with
+{lean}`∀ x ∈ s, τ (τ x) = x` on {lean}`s`. If $`f(x) = g(x)` at every fixed point of {lean}`τ` in
+{lean}`s` and $`f(x) \cdot f(\tau(x)) = g(x) \cdot g(\tau(x))` on every non-fixed element of
+{lean}`s`, then {lean}`∏ x ∈ s, f x = ∏ x ∈ s, g x`. -/
+@[to_additive /-- *Comparing two sums over an involution.* Let {lean}`τ` map {lean}`s` into itself
+with {lean}`∀ x ∈ s, τ (τ x) = x` on {lean}`s`. If $`f(x) = g(x)` at every fixed point of {lean}`τ`
+in {lean}`s` and $`f(x) + f(\tau(x)) = g(x) + g(\tau(x))` on every non-fixed element of {lean}`s`,
+then {lean}`∑ x ∈ s, f x = ∑ x ∈ s, g x`. -/]
 theorem prod_eq_prod_of_involution {ι M : Type*} [CommMonoid M] (s : Finset ι) {f g : ι → M}
     (τ : ι → ι) (hmem : ∀ x ∈ s, τ x ∈ s) (hτ : ∀ x ∈ s, τ (τ x) = x)
     (hfix : ∀ x ∈ s, τ x = x → f x = g x)

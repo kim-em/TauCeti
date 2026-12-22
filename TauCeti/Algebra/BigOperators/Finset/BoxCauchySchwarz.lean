@@ -10,39 +10,45 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangle sums are controlled by the box norm
 
-For a function `g` of two variables and finite sets `s' ⊆ s` and `t' ⊆ t`, two applications of
-the Cauchy–Schwarz inequality bound the fourth power of the rectangle sum
-`∑ x ∈ s', ∑ y ∈ t', g x y` by `(#s * #t) ^ 2` times
-`∑ y ∈ t, ∑ y' ∈ t, (∑ x ∈ s, g x y * g x y') ^ 2`. The last sum is the unnormalized fourth power
-of the box norm of `g` on `s ×ˢ t`, a weighted count of the rectangles `{x, x'} × {y, y'}`. The
-bound is uniform in the test sets `s'` and `t'`, so a small box norm forces a small discrepancy
-on every rectangle. This is the step by which few four-cycles force quasirandomness.
+For a function $`g` of two variables and finite sets $`s' \subseteq s` and $`t' \subseteq t`, two
+applications of the Cauchy–Schwarz inequality bound the fourth power of the rectangle sum
+$`\sum_{x \in s'} \sum_{y \in t'} g(x, y)` by $`(\#s \cdot \#t)^2` times
+$`\sum_{y \in t} \sum_{y' \in t} \left(\sum_{x \in s} g(x, y) \cdot g(x, y')\right)^2`. The last sum
+is the unnormalized fourth power of the box norm of $`g` on {forward_lean}`s ×ˢ t`, a weighted count
+of the rectangles $`\{x, x'\} \times \{y, y'\}`. The bound is uniform in the test sets $`s'` and
+$`t'`, so a small box norm forces a small discrepancy on every rectangle. This is the step by which
+few four-cycles force quasirandomness.
 
-The same argument one dimension up, with three applications of the Cauchy–Schwarz inequality,
-bounds the eighth power of `∑ x ∈ s, ∑ y ∈ t, ∑ z ∈ r, G x y z * u x y * v x z * w y z`, for
-weights `u`, `v` and `w` of absolute value at most one, by `(#s * #t * #r) ^ 6` times the
-octahedral sum
-`∑ y ∈ t, ∑ y' ∈ t, ∑ z ∈ r, ∑ z' ∈ r, (∑ x ∈ s, G x y z * G x y z' * G x y' z * G x y' z') ^ 2`,
-the unnormalized eighth power of the octahedral norm of `G`. The weights may be the indicators
-of three arbitrary relations, so a small octahedral norm forces a small discrepancy on every set
-of triples cut out by three pair relations.
+The same argument one dimension up, with three applications of the Cauchy–Schwarz inequality, bounds
+the eighth power of
+$`\sum_{x \in s} \sum_{y \in t} \sum_{z \in r} G(x, y, z) \cdot u(x, y) \cdot v(x, z) \cdot w(y, z)`,
+for weights $`u`, $`v` and $`w` of absolute value at most one, by $`(\#s \cdot \#t \cdot \#r)^6`
+times the octahedral sum
+$`\sum_{y \in t} \sum_{y' \in t} \sum_{z \in r} \sum_{z' \in r} \left(\sum_{x \in s} G(x, y, z) \cdot G(x, y, z') \cdot G(x, y', z) \cdot G(x, y', z')\right)^2`,
+the unnormalized eighth power of the octahedral norm of $`G`. The weights may be the indicators of
+three arbitrary relations, so a small octahedral norm forces a small discrepancy on every set of
+triples cut out by three pair relations.
 
 ## Main results
 
-* `Finset.sum_sum_pow_four_le`: the fourth power of a rectangle sum is at most
-  `(#s * #t) ^ 2` times the box sum.
-* `Finset.sq_sum_sum_mul_le`: Cauchy–Schwarz on a double sum with weights of square at most one.
-* `Finset.sum_sum_sum_mul_pow_eight_le`: the eighth power of a weighted box sum of three
-  variables is at most `(#s * #t * #r) ^ 6` times the octahedral sum.
+* {forward}`Finset.sum_sum_pow_four_le`: the fourth power of a rectangle sum is at most
+  $`(\#s \cdot \#t)^2` times the box sum.
+* {forward}`Finset.sq_sum_sum_mul_le`: Cauchy–Schwarz on a double sum with weights of square at most
+  one.
+* {forward}`Finset.sum_sum_sum_mul_pow_eight_le`: the eighth power of a weighted box sum of three
+  variables is at most $`(\#s \cdot \#t \cdot \#r)^6` times the octahedral sum.
 
 ## References
 
-* F. R. K. Chung, R. L. Graham and R. M. Wilson, *Quasi-random graphs*, Combinatorica 9 (1989).
-* W. T. Gowers, *Quasirandomness, counting and regularity for 3-uniform hypergraphs*,
+* F. R. K. Chung, R. L. Graham and R. M. Wilson, _Quasi-random graphs_, Combinatorica 9 (1989).
+* W. T. Gowers, _Quasirandomness, counting and regularity for 3-uniform hypergraphs_,
   Combin. Probab. Comput. 15 (2006), the octahedral norm.
 -/
 
@@ -52,9 +58,9 @@ namespace Finset
 
 variable {α β γ R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Rectangle sums are controlled by the box norm.** For `s' ⊆ s` and `t' ⊆ t`, the fourth
-power of `∑ x ∈ s', ∑ y ∈ t', g x y` is at most `(#s * #t) ^ 2` times the box sum
-`∑ y ∈ t, ∑ y' ∈ t, (∑ x ∈ s, g x y * g x y') ^ 2`. -/
+/-- *Rectangle sums are controlled by the box norm.* For $`s' \subseteq s` and $`t' \subseteq t`,
+the fourth power of {lean}`∑ x ∈ s', ∑ y ∈ t', g x y` is at most {lean}`(#s * #t) ^ 2` times the box
+sum {lean}`∑ y ∈ t, ∑ y' ∈ t, (∑ x ∈ s, g x y * g x y') ^ 2`. -/
 theorem sum_sum_pow_four_le {s s' : Finset α} {t t' : Finset β} (hs : s' ⊆ s) (ht : t' ⊆ t)
     (g : α → β → R) :
     (∑ x ∈ s', ∑ y ∈ t', g x y) ^ 4 ≤
@@ -89,9 +95,9 @@ theorem sum_sum_pow_four_le {s s' : Finset α} {t t' : Finset β} (hs : s' ⊆ s
     _ ≤ #s ^ 2 * (#t ^ 2 * ∑ y ∈ t, ∑ y' ∈ t, (∑ x ∈ s, g x y * g x y') ^ 2) := by gcongr
     _ = _ := by ring
 
-/-- **Cauchy–Schwarz with bounded weights.** For weights `a` of square at most one on `s ×ˢ t`,
-the square of `∑ x ∈ s, ∑ y ∈ t, a x y * g x y` is at most `#s * #t` times the sum of the
-squares of `g`. -/
+/-- *Cauchy–Schwarz with bounded weights.* For weights {lean}`a` of square at most one on
+{lean}`s ×ˢ t`, the square of {lean}`∑ x ∈ s, ∑ y ∈ t, a x y * g x y` is at most {lean}`#s * #t`
+times the sum of the squares of {lean}`g`. -/
 theorem sq_sum_sum_mul_le {s : Finset α} {t : Finset β} (a g : α → β → R)
     (ha : ∀ x ∈ s, ∀ y ∈ t, a x y ^ 2 ≤ 1) :
     (∑ x ∈ s, ∑ y ∈ t, a x y * g x y) ^ 2 ≤ #s * #t * ∑ x ∈ s, ∑ y ∈ t, g x y ^ 2 := by
@@ -108,8 +114,8 @@ private theorem sq_mul_le_one {a b : R} (ha : |a| ≤ 1) (hb : |b| ≤ 1) : (a *
   calc |a| * |b| ≤ 1 * 1 := mul_le_mul ha hb (abs_nonneg _) zero_le_one
     _ = 1 := one_mul 1
 
-/-- First step of `Finset.sum_sum_sum_mul_pow_eight_le`: Cauchy–Schwarz in `(x, y)` removes
-the weight `u`. -/
+/-- First step of {forward}`Finset.sum_sum_sum_mul_pow_eight_le`: Cauchy–Schwarz in $`(x, y)`
+removes the weight {lean}`u`. -/
 private theorem sq_sum_sum_sum_mul_le {s : Finset α} {t : Finset β} {r : Finset γ}
     (G : α → β → γ → R) {u : α → β → R} (v : α → γ → R) (w : β → γ → R)
     (hu : ∀ x ∈ s, ∀ y ∈ t, |u x y| ≤ 1) :
@@ -122,8 +128,8 @@ private theorem sq_sum_sum_sum_mul_le {s : Finset α} {t : Finset β} {r : Finse
         ring
     _ ≤ _ := sq_sum_sum_mul_le _ _ fun x hx y hy ↦ sq_le_one_iff_abs_le_one _ |>.2 (hu x hx y hy)
 
-/-- Second step of `Finset.sum_sum_sum_mul_pow_eight_le`: Cauchy–Schwarz in `(x, (z, z'))`
-removes the weight `v`. -/
+/-- Second step of {forward}`Finset.sum_sum_sum_mul_pow_eight_le`: Cauchy–Schwarz in $`(x, (z, z'))`
+removes the weight {lean}`v`. -/
 private theorem sq_sum_sum_sq_le {s : Finset α} {t : Finset β} {r : Finset γ}
     (G : α → β → γ → R) {v : α → γ → R} (w : β → γ → R) (hv : ∀ x ∈ s, ∀ z ∈ r, |v x z| ≤ 1) :
     (∑ x ∈ s, ∑ y ∈ t, (∑ z ∈ r, G x y z * v x z * w y z) ^ 2) ^ 2 ≤
@@ -142,8 +148,8 @@ private theorem sq_sum_sum_sq_le {s : Finset α} {t : Finset β} {r : Finset γ}
     _ ≤ _ := sq_sum_sum_mul_le _ _ fun x hx p hp ↦
         sq_mul_le_one (hv x hx _ (mem_product.1 hp).1) (hv x hx _ (mem_product.1 hp).2)
 
-/-- Third step of `Finset.sum_sum_sum_mul_pow_eight_le`: Cauchy–Schwarz in
-`((y, y'), (z, z'))` removes the weight `w`. -/
+/-- Third step of {forward}`Finset.sum_sum_sum_mul_pow_eight_le`: Cauchy–Schwarz in
+$`((y, y'), (z, z'))` removes the weight {lean}`w`. -/
 private theorem sq_sum_sum_sq_le_octahedral {s : Finset α} {t : Finset β} {r : Finset γ}
     (G : α → β → γ → R) {w : β → γ → R} (hw : ∀ y ∈ t, ∀ z ∈ r, |w y z| ≤ 1) :
     (∑ x ∈ s, ∑ p ∈ r ×ˢ r, (∑ y ∈ t, w y p.1 * w y p.2 * (G x y p.1 * G x y p.2)) ^ 2) ^ 2 ≤
@@ -175,11 +181,11 @@ private theorem sq_sum_sum_sq_le_octahedral {s : Finset α} {t : Finset β} {r :
         rw [sum_product]
         exact congrArg _ (sum_congr rfl fun y _ ↦ sum_congr rfl fun y' _ ↦ sum_product ..)
 
-/-- **Box sums are controlled by the octahedral norm.** For weights `u`, `v` and `w` of absolute
-value at most one on the three coordinate pairs, the eighth power of the weighted box sum
-`∑ x ∈ s, ∑ y ∈ t, ∑ z ∈ r, G x y z * u x y * v x z * w y z` is at most `(#s * #t * #r) ^ 6`
-times the octahedral sum of `G`, a weighted count of the octahedra
-`{x, x'} × {y, y'} × {z, z'}`. -/
+/-- *Box sums are controlled by the octahedral norm.* For weights {lean}`u`, {lean}`v` and {lean}`w`
+of absolute value at most one on the three coordinate pairs, the eighth power of the weighted box
+sum {lean}`∑ x ∈ s, ∑ y ∈ t, ∑ z ∈ r, G x y z * u x y * v x z * w y z` is at most
+{lean}`(#s * #t * #r) ^ 6` times the octahedral sum of {lean}`G`, a weighted count of the octahedra
+$`\{x, x'\} \times \{y, y'\} \times \{z, z'\}`. -/
 theorem sum_sum_sum_mul_pow_eight_le {s : Finset α} {t : Finset β} {r : Finset γ}
     (G : α → β → γ → R) {u : α → β → R} {v : α → γ → R} {w : β → γ → R}
     (hu : ∀ x ∈ s, ∀ y ∈ t, |u x y| ≤ 1) (hv : ∀ x ∈ s, ∀ z ∈ r, |v x z| ≤ 1)

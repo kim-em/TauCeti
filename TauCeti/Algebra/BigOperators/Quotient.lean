@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of functions supported on class representatives
 
-Let `s` be a setoid on `α` and `w` a function on its classes. The function on `α` equal to
-`w q` at the chosen representative `q.out` of each class `q` and to `0` elsewhere has, over any
-set contained in the class `c` and containing `c.out`, the sum `w c`. This is the standard way
-to realise prescribed class sums by a function on `α`.
+Let $`s` be a setoid on $`\alpha` and $`w` a function on its classes. The function on $`\alpha`
+equal to $`w(q)` at the chosen representative {name}`Quotient.out` of each class $`q` and to $`0`
+elsewhere has, over any set contained in the class $`c` and containing {name}`Quotient.out` of $`c`,
+the sum $`w(c)`. This is the standard way to realise prescribed class sums by a function on
+$`\alpha`.
 
 ## Main results
 
-* `TauCeti.finsum_mem_ite_eq_out_eq`: the sum over such a set is `w c`.
+* {forward}`TauCeti.finsum_mem_ite_eq_out_eq`: the sum over such a set is $`w(c)`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The function equal to `w q` at the representative `q.out` of each class `q` of a setoid and to
-`0` elsewhere sums to `w c` over any set contained in the class `c` and containing `c.out`. -/
+/-- The function equal to $`w(q)` at the representative {name}`Quotient.out` of each class $`q` of
+a setoid and to $`0` elsewhere sums to {lean}`w c` over any set contained in the class {lean}`c`
+and containing {lean}`c.out`. -/
 theorem finsum_mem_ite_eq_out_eq {α M : Type*} [AddCommMonoid M] {s : Setoid α}
     [DecidableEq α] (w : Quotient s → M) {c : Quotient s} {S : Set α}
     (hS : ∀ j ∈ S, Quotient.mk s j = c) (hc : c.out ∈ S) :

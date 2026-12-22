@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.AlgCat.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Basic
 
+set_option doc.verso true
+
 /-!
 # Forgetting algebra structure
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Lift
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bigraded Poincaré series
@@ -17,13 +20,16 @@ with its total dimension and its Alexander- and Maslov-graded Euler characterist
 
 ## Main definitions
 
-* `TauCeti.Bigraded.Series`: the Poincaré series of a finite-dimensional bigraded vector space.
-* `TauCeti.Bigraded.IsDiagonal`: a series whose nonzero coefficients lie in bidegrees `(d, d)`.
-* `TauCeti.Bigraded.totalDim`: the total dimension, as a ring homomorphism.
-* `TauCeti.Bigraded.euler`: the Alexander-graded Euler characteristic.
-* `TauCeti.Bigraded.maslovEuler`: the Maslov-graded Euler characteristic, which agrees with
-  `TauCeti.Bigraded.euler` on a series without coefficients on one side of the diagonal exactly
-  when the series is diagonal (`TauCeti.Bigraded.euler_eq_maslovEuler_iff_isDiagonal`).
+* {forward}`TauCeti.Bigraded.Series`: the Poincaré series of a finite-dimensional bigraded vector
+  space.
+* {forward}`TauCeti.Bigraded.IsDiagonal`: a series whose nonzero coefficients lie in bidegrees
+  $`(d, d)`.
+* {forward}`TauCeti.Bigraded.totalDim`: the total dimension, as a ring homomorphism.
+* {forward}`TauCeti.Bigraded.euler`: the Alexander-graded Euler characteristic.
+* {forward}`TauCeti.Bigraded.maslovEuler`: the Maslov-graded Euler characteristic, which agrees with
+  {forward}`TauCeti.Bigraded.euler` on a series without coefficients on one side of the diagonal
+  exactly when the series is diagonal
+  ({forward}`TauCeti.Bigraded.euler_eq_maslovEuler_iff_isDiagonal`).
 -/
 
 public section
@@ -35,15 +41,15 @@ namespace Bigraded
 open AddMonoidAlgebra
 
 /-- The Poincaré series of a finite-dimensional bigraded vector space: the dimension of the
-summand in each bidegree `(Maslov, Alexander)`, all but finitely many of them zero.
+summand in each bidegree $`(\text{Maslov}, \text{Alexander})`, all but finitely many of them zero.
 
 Over a field, a bigraded vector space with only finitely many nonzero finite-dimensional summands
 is determined up to bigraded isomorphism by this function, and the product is the Poincaré series
 of the tensor product. -/
 abbrev Series : Type := AddMonoidAlgebra ℕ (ℤ × ℤ)
 
-/-- A bigraded Poincaré series is **diagonal** when every coefficient outside a bidegree
-`(d, d)` vanishes. -/
+/-- A bigraded Poincaré series is *diagonal* when every coefficient outside a bidegree
+$`(d, d)` vanishes. -/
 def IsDiagonal (P : Series) : Prop :=
   ∀ m a : ℤ, m ≠ a → P.coeff (m, a) = 0
 
@@ -95,7 +101,7 @@ section Euler
 open LaurentPolynomial
 
 /-- The Alexander-graded Euler characteristic of a bigraded vector space, as a monoid
-homomorphism on bidegrees: bidegree `(m, a)` contributes `(-1)^m T^a`. -/
+homomorphism on bidegrees: bidegree $`(m, a)` contributes $`(-1)^m T^a`. -/
 noncomputable def eulerMonoidHom : Multiplicative (ℤ × ℤ) →* ℤ[T;T⁻¹] where
   toFun g := single g.toAdd.2 (g.toAdd.1.negOnePow : ℤ)
   map_one' := rfl
@@ -104,8 +110,8 @@ noncomputable def eulerMonoidHom : Multiplicative (ℤ × ℤ) →* ℤ[T;T⁻¹
       single_mul_single]
 
 /-- The Alexander-graded Euler characteristic of a finite-dimensional bigraded vector space: the
-Laurent polynomial whose `T^a` coefficient is the alternating sum, over the Maslov grading, of
-the dimensions in Alexander grading `a`.
+Laurent polynomial whose $`T^a` coefficient is the alternating sum, over the Maslov grading, of
+the dimensions in Alexander grading $`a`.
 
 This is a ring homomorphism, so it turns the tensor product into a product of Laurent
 polynomials. -/
@@ -118,8 +124,8 @@ theorem euler_single (m a : ℤ) (r : ℕ) :
     euler (single (m, a) r) = (r : ℤ[T;T⁻¹]) * single a (m.negOnePow : ℤ) :=
   liftNCRingHom_single _ _ _ _ _
 
-/-- The coefficient of `T^a` in the Alexander-graded Euler characteristic is the alternating sum
-of the dimensions in Alexander grading `a`. -/
+/-- The coefficient of $`T^a` in the Alexander-graded Euler characteristic is the alternating sum
+of the dimensions in Alexander grading {lean}`a`. -/
 theorem coeff_euler (P : Series) (a : ℤ) :
     (euler P).coeff a =
       P.coeff.sum fun g c ↦ if g.2 = a then (g.1.negOnePow : ℤ) * c else 0 := by
@@ -134,8 +140,8 @@ theorem coeff_euler (P : Series) (a : ℤ) :
       AddMonoidAlgebra.natCast_def, single_mul_single, zero_add, coeff_single, Finsupp.single_apply]
     split_ifs <;> simp_all [mul_comm]
 
-/-- The coefficient of `T^a` in the Alexander-graded Euler characteristic, as an alternating
-`finsum` over the Maslov degrees `m` of the coefficients in bidegree `(m, a)`. -/
+/-- The coefficient of $`T^a` in the Alexander-graded Euler characteristic, as an alternating
+{name}`finsum` over the Maslov degrees $`m` of the coefficients in bidegree $`(m, a)`. -/
 theorem coeff_euler_eq_finsum (P : Series) (a : ℤ) :
     (euler P).coeff a = ∑ᶠ m : ℤ, (m.negOnePow : ℤ) * P.coeff (m, a) := by
   classical
@@ -149,7 +155,7 @@ theorem coeff_euler_eq_finsum (P : Series) (a : ℤ) :
   exact Finset.sum_congr rfl fun g hg ↦ by rw [← (Finset.mem_filter.1 hg).2]
 
 /-- The Maslov-graded Euler characteristic, as a monoid homomorphism on bidegrees: bidegree
-`(m, a)` contributes `(-1)^m T^m`. -/
+$`(m, a)` contributes $`(-1)^m T^m`. -/
 noncomputable def maslovEulerMonoidHom : Multiplicative (ℤ × ℤ) →* ℤ[T;T⁻¹] where
   toFun g := single g.toAdd.1 (g.toAdd.1.negOnePow : ℤ)
   map_one' := rfl
@@ -157,11 +163,11 @@ noncomputable def maslovEulerMonoidHom : Multiplicative (ℤ × ℤ) →* ℤ[T;
     simp only [toAdd_mul, Prod.fst_add, Int.negOnePow_add, Units.val_mul, single_mul_single]
 
 /-- The Maslov-graded Euler characteristic of a finite-dimensional bigraded vector space: the
-Laurent polynomial whose `T^m` coefficient is `(-1)^m` times the total dimension in Maslov
-grading `m`. Equivalently, it is the Poincaré polynomial of the Maslov grading alone, evaluated at
-`-T`.
+Laurent polynomial whose $`T^m` coefficient is $`(-1)^m` times the total dimension in Maslov
+grading $`m`. Equivalently, it is the Poincaré polynomial of the Maslov grading alone, evaluated at
+$`-T`.
 
-It agrees with the Alexander-graded `TauCeti.Bigraded.euler` on diagonal series. -/
+It agrees with the Alexander-graded {name}`TauCeti.Bigraded.euler` on diagonal series. -/
 noncomputable def maslovEuler : Series →+* ℤ[T;T⁻¹] :=
   liftNCRingHom (Nat.castRingHom _) maslovEulerMonoidHom fun _ _ => Commute.all _ _
 
@@ -171,8 +177,8 @@ theorem maslovEuler_single (m a : ℤ) (r : ℕ) :
     maslovEuler (single (m, a) r) = (r : ℤ[T;T⁻¹]) * single m (m.negOnePow : ℤ) :=
   liftNCRingHom_single _ _ _ _ _
 
-/-- The coefficient of `T^m` in the Maslov-graded Euler characteristic is `(-1)^m` times the
-total dimension in Maslov grading `m`. -/
+/-- The coefficient of $`T^m` in the Maslov-graded Euler characteristic is $`(-1)^m` times the
+total dimension in Maslov grading {lean}`m`. -/
 theorem coeff_maslovEuler (P : Series) (m : ℤ) :
     (maslovEuler P).coeff m =
       P.coeff.sum fun g c ↦ if g.1 = m then (g.1.negOnePow : ℤ) * c else 0 := by
@@ -188,11 +194,11 @@ theorem coeff_maslovEuler (P : Series) (m : ℤ) :
       Finsupp.single_apply]
     split_ifs <;> simp_all [mul_comm]
 
-/-- **The two Euler characteristics agree exactly on diagonal series**, for a series with no
-coefficients strictly on one side of the diagonal: none strictly below it (bidegrees `(m, a)` with
-`a < m`), or none strictly above it (bidegrees with `m < a`). Some such triangularity hypothesis is
-needed: the series with coefficient one in bidegrees `(0, 2)` and `(2, 0)` has equal Euler
-characteristics `1 + T^2` but is not diagonal. -/
+/-- *The two Euler characteristics agree exactly on diagonal series*, for a series with no
+coefficients strictly on one side of the diagonal: none strictly below it (bidegrees $`(m, a)` with
+$`a < m`), or none strictly above it (bidegrees with $`m < a`). Some such triangularity hypothesis
+is needed: the series with coefficient one in bidegrees $`(0, 2)` and $`(2, 0)` has equal Euler
+characteristics $`1 + T^2` but is not diagonal. -/
 theorem euler_eq_maslovEuler_iff_isDiagonal (P : Series)
     (hP : (∀ m a : ℤ, a < m → P.coeff (m, a) = 0) ∨ ∀ m a : ℤ, m < a → P.coeff (m, a) = 0) :
     euler P = maslovEuler P ↔ IsDiagonal P := by

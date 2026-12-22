@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Category.CommAlgCat.PolynomialPresentation
 public import TauCeti.CategoryTheory.Monad.SimplicialResolution.Basic
 
+set_option doc.verso true
+
 /-!
 # The standard simplicial polynomial algebra
 
 Iterating the free-polynomial comonad gives a simplicial commutative algebra,
 functorial in the algebra being resolved. Its terms are polynomial rings on
-specified sets: degree zero is `R[B]`, and each subsequent degree is the
+specified sets: degree zero is $`R[B]`, and each subsequent degree is the
 polynomial ring on the preceding term. Faces evaluate a layer of variables;
 degeneracies insert a layer of variables.
 
@@ -24,8 +26,8 @@ acyclicity and comparison theorems for polynomial resolutions.
 
 * The Stacks Project, Definition 92.3.1 (Tag 08PM).
 
-The construction uses `CommAlgCat.polynomialComonad` and
-`CategoryTheory.Comonad.simplicialResolution`.
+The construction uses {name}`CommAlgCat.polynomialComonad` and
+{name}`CategoryTheory.Comonad.simplicialResolution`.
 -/
 
 public noncomputable section
@@ -95,7 +97,7 @@ with the original algebra serving as the zeroth iterate. -/
   dsimp only [Comonad.resolutionStage, Functor.id_obj]
   exact congrArg Hom.hom (polynomialComonad_map_ε_app R B)
 
-/-- The first degeneracy inserts a variable layer, sending `X b` to `X (X b)`. -/
+/-- The first degeneracy inserts a variable layer, sending $`X(b)` to $`X(X(b))`. -/
 @[simp] lemma polynomialSimplicialResolution_σ_zero_hom (B : CommAlgCat.{max u v} R) :
     (((polynomialSimplicialResolution R).obj B).σ (0 : Fin 1)).hom =
       MvPolynomial.rename (MvPolynomial.X : B → MvPolynomial B R) := by

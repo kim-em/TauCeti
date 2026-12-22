@@ -9,20 +9,23 @@ public import TauCeti.Algebra.Bialgebra.Hom.Representable
 public import TauCeti.Algebra.AlgebraicGroup.ConstantGroup.Basic
 import TauCeti.RingTheory.WeilRestriction.Finite
 
+set_option doc.verso true
+
 /-!
 # Homomorphisms from finite constant monoid schemes to finite monoid schemes
 
-For a finite affine monoid scheme `Spec H` and a split finite monoid
-scheme `Spec G` (for example, a finite constant monoid scheme), the scheme of homomorphisms
-`Spec G → Spec H` is finite. The ambient scheme of maps is finite by the split-algebra
-Weil restriction theorem, and the homomorphism equations define a closed subscheme.
+For a finite affine monoid scheme $`\operatorname{Spec} H` and a split finite monoid scheme
+$`\operatorname{Spec} G` (for example, a finite constant monoid scheme), the scheme of homomorphisms
+$`\operatorname{Spec} G \to \operatorname{Spec} H` is finite. The ambient scheme of maps is finite
+by the split-algebra Weil restriction theorem, and the homomorphism equations define a closed
+subscheme.
 
 This is a finiteness statement, not a flatness statement. It is used to prove finiteness
 of the closed locus of Katz–Mazur generators.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §§1.6 and 1.10.
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §§1.6 and 1.10.
 -/
 
 public section

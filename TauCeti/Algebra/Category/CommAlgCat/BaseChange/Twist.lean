@@ -6,41 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.CommAlgCat.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear twists of base change for commutative algebras
 
-Let `τ : R →+* R'` and `σ : S →+* S'` be commutative ring homomorphisms compatible with algebra
-structures `R → S` and `R' → S'`. Given functors `Θ : C ⥤ CommAlgCat R` and
-`Θ' : C ⥤ CommAlgCat R'` together with a natural transformation `s` between their underlying
-commutative-ring functors lying over `τ`, `Algebra.TensorProduct.mapRingHom` induces a natural
-transformation `CommAlgCat.extendScalarsTwist` between the underlying ring functors of
-`Θ ⋙ extendScalars R S` and `Θ' ⋙ extendScalars R' S'`, sending `a ⊗ₜ x` to `σ a ⊗ₜ s.app c x`.
+Let $`\tau` from $`R` to $`R'` and $`\sigma` from $`S` to $`S'` be commutative ring homomorphisms
+compatible with algebra structures $`R \to S` and $`R' \to S'`. Given functors $`\Theta` from $`C`
+to the category of commutative $`R`-algebras and $`\Theta'` from $`C` to the category of commutative
+$`R'`-algebras together with a natural transformation $`s` between their underlying commutative-ring
+functors lying over $`\tau`, {name}`Algebra.TensorProduct.mapRingHom` induces a natural
+transformation {forward}`CommAlgCat.extendScalarsTwist` between the underlying ring functors of
+$`\Theta \ggg \operatorname{extendScalars}(R, S)` and
+$`\Theta' \ggg \operatorname{extendScalars}(R', S')`, sending $`a \otimes x`
+to $`\sigma(a) \otimes s_c(x)`.
 
 ## Main definitions
 
-* `CommAlgCat.extendScalarsTwist`: the twisted natural transformation on underlying rings of
-  `Θ ⋙ extendScalars R S` and `Θ' ⋙ extendScalars R' S'`.
-* `CommAlgCat.extendScalarsTwistIso`: the natural isomorphism when `τ`, `σ`, and `s` are
-  isomorphisms.
+* {forward}`CommAlgCat.extendScalarsTwist`: the twisted natural transformation on underlying rings
+  of $`\Theta \ggg \operatorname{extendScalars}(R, S)` and
+  $`\Theta' \ggg \operatorname{extendScalars}(R', S')`.
+* {forward}`CommAlgCat.extendScalarsTwistIso`: the natural isomorphism when $`\tau`, $`\sigma`, and
+  $`s` are isomorphisms.
 
 ## Main results
 
-* `CommAlgCat.extendScalarsTwist_app_tmul`: action of `extendScalarsTwist` on pure tensors.
-* `CommAlgCat.extendScalarsTwist_id`, `CommAlgCat.extendScalarsTwist_comp`: identity and
-  composition laws.
-* `CommAlgCat.extendScalarsTwistIso_hom`, `CommAlgCat.extendScalarsTwistIso_inv`:
-  identification of the forward and inverse directions of `extendScalarsTwistIso` with
-  `extendScalarsTwist`.
-* `CommAlgCat.extendScalarsTwistIso_hom_app_tmul`, `CommAlgCat.extendScalarsTwistIso_inv_app_tmul`:
-  action of the forward and inverse directions of `extendScalarsTwistIso` on pure tensors.
+* {forward}`CommAlgCat.extendScalarsTwist_app_tmul`: action of
+  {forward (full := CommAlgCat.extendScalarsTwist)}`extendScalarsTwist` on pure tensors.
+* {forward}`CommAlgCat.extendScalarsTwist_id`, {forward}`CommAlgCat.extendScalarsTwist_comp`:
+  identity and composition laws.
+* {forward}`CommAlgCat.extendScalarsTwistIso_hom`, {forward}`CommAlgCat.extendScalarsTwistIso_inv`:
+  identification of the forward and inverse directions of
+  {forward (full := CommAlgCat.extendScalarsTwistIso)}`extendScalarsTwistIso` with
+  {forward (full := CommAlgCat.extendScalarsTwist)}`extendScalarsTwist`.
+* {forward}`CommAlgCat.extendScalarsTwistIso_hom_app_tmul`,
+  {forward}`CommAlgCat.extendScalarsTwistIso_inv_app_tmul`: action of the forward and inverse
+  directions of {forward (full := CommAlgCat.extendScalarsTwistIso)}`extendScalarsTwistIso` on pure
+  tensors.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `cf8d57980d503952316f62ee86a46790e7d60e8c`,
+Adapted and generalized from grh-lean
+(https://github.com/lsernau/grh-lean at commit cf8d57980d503952316f62ee86a46790e7d60e8c,
 Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/CrystallineFrobenius.lean` (`New.Variety.exists_tensor_twist`).
+src/Lib/PadicComparison/CrystallineFrobenius.lean (the source's tensor-twist existence lemma).
 -/
 
 public section
@@ -57,10 +68,11 @@ variable {R : Type u} {R' : Type u'} {S S' : Type v}
 variable [CommRing R] [CommRing R'] [CommRing S] [CommRing S'] [Algebra R S] [Algebra R' S']
 variable {Θ : C ⥤ CommAlgCat.{w} R} {Θ' : C ⥤ CommAlgCat.{w} R'}
 
-/-- Given `τ : R →+* R'`, `σ : S →+* S'` over `τ`, and a natural transformation `s` between the
-underlying ring functors of `Θ : C ⥤ CommAlgCat R` and `Θ' : C ⥤ CommAlgCat R'` lying over `τ`,
-the induced natural transformation on the underlying rings of `Θ ⋙ extendScalars R S` and
-`Θ' ⋙ extendScalars R' S'`, sending `a ⊗ₜ x` to `σ a ⊗ₜ s.app c x`. -/
+/-- Given {lean}`τ : R →+* R'`, {lean}`σ : S →+* S'` over {lean}`τ`, and a natural transformation
+{lean}`s` between the underlying ring functors of {lean}`Θ : C ⥤ CommAlgCat R` and
+{lean}`Θ' : C ⥤ CommAlgCat R'` lying over {lean}`τ`, the induced natural transformation on the
+underlying rings of {lean}`Θ ⋙ extendScalars R S` and {lean}`Θ' ⋙ extendScalars R' S'`, sending
+$`a \otimes x` to $`\sigma(a) \otimes s_c(x)`. -/
 noncomputable def extendScalarsTwist {τ : R →+* R'} (σ : S →+* S')
     (hσ : σ.comp (algebraMap R S) = (algebraMap R' S').comp τ)
     (s : Θ ⋙ forget₂ (CommAlgCat.{w} R) CommRingCat.{w} ⟶
@@ -82,7 +94,7 @@ noncomputable def extendScalarsTwist {τ : R →+* R'} (σ : S →+* S')
         CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom, RingHom.coe_coe] at hnat
       simp [Algebra.TensorProduct.mapRingHom_tmul, hnat]
 
-/-- `extendScalarsTwist` sends a pure tensor `a ⊗ₜ x` to `σ a ⊗ₜ s.app c x`. -/
+/-- {name}`extendScalarsTwist` sends a pure tensor $`a \otimes x` to $`\sigma(a) \otimes s_c(x)`. -/
 @[simp]
 theorem extendScalarsTwist_app_tmul {τ : R →+* R'} (σ : S →+* S')
     (hσ : σ.comp (algebraMap R S) = (algebraMap R' S').comp τ)
@@ -97,7 +109,7 @@ theorem extendScalarsTwist_app_tmul {τ : R →+* R'} (σ : S →+* S')
   Algebra.TensorProduct.mapRingHom_tmul (T := Θ.obj c) (T' := Θ'.obj c) τ σ (s.app c).hom hσ
     (hs c) a x
 
-/-- `extendScalarsTwist` of the identity maps is the identity natural transformation. -/
+/-- {name}`extendScalarsTwist` of the identity maps is the identity natural transformation. -/
 @[simp]
 theorem extendScalarsTwist_id (Θ : C ⥤ CommAlgCat.{w} R) :
     extendScalarsTwist (Θ := Θ) (Θ' := Θ) (τ := RingHom.id R) (RingHom.id S) rfl (𝟙 _)
@@ -108,7 +120,7 @@ theorem extendScalarsTwist_id (Θ : C ⥤ CommAlgCat.{w} R) :
   · ext a; simp
   · ext x; simp
 
-/-- Composition law for `extendScalarsTwist`. -/
+/-- Composition law for {name}`extendScalarsTwist`. -/
 theorem extendScalarsTwist_comp {R'' : Type u''} {S'' : Type v}
     [CommRing R''] [CommRing S''] [Algebra R'' S''] {Θ'' : C ⥤ CommAlgCat.{w} R''}
     {τ₁ : R →+* R'} {τ₂ : R' →+* R''} (σ₁ : S →+* S') (σ₂ : S' →+* S'')
@@ -135,8 +147,8 @@ theorem extendScalarsTwist_comp {R'' : Type u''} {S'' : Type v}
   · ext a; simp
   · ext x; simp
 
-/-- When `τ`, `σ`, and `e` are isomorphisms compatible with the algebra structures,
-`extendScalarsTwist` is a natural isomorphism. -/
+/-- When {lean}`τ`, {lean}`σ`, and {lean}`e` are isomorphisms compatible with the algebra
+structures, {name}`extendScalarsTwist` is a natural isomorphism. -/
 noncomputable def extendScalarsTwistIso {τ : R ≃+* R'} (σ : S ≃+* S')
     (hσ : σ.toRingHom.comp (algebraMap R S) = (algebraMap R' S').comp τ.toRingHom)
     (e : Θ ⋙ forget₂ (CommAlgCat.{w} R) CommRingCat.{w} ≅
@@ -171,7 +183,7 @@ noncomputable def extendScalarsTwistIso {τ : R ≃+* R'} (σ : S ≃+* S')
     ext r
     simp
 
-/-- The forward direction of `extendScalarsTwistIso` is `extendScalarsTwist`. -/
+/-- The forward direction of {name}`extendScalarsTwistIso` is {name}`extendScalarsTwist`. -/
 theorem extendScalarsTwistIso_hom {τ : R ≃+* R'} (σ : S ≃+* S')
     (hσ : σ.toRingHom.comp (algebraMap R S) = (algebraMap R' S').comp τ.toRingHom)
     (e : Θ ⋙ forget₂ (CommAlgCat.{w} R) CommRingCat.{w} ≅
@@ -181,8 +193,8 @@ theorem extendScalarsTwistIso_hom {τ : R ≃+* R'} (σ : S ≃+* S')
     (extendScalarsTwistIso σ hσ e he).hom = extendScalarsTwist σ.toRingHom hσ e.hom he :=
   (rfl)
 
-/-- The inverse direction of `extendScalarsTwistIso` is `extendScalarsTwist` for the inverse
-maps. -/
+/-- The inverse direction of {name}`extendScalarsTwistIso` is {name}`extendScalarsTwist` for the
+inverse maps. -/
 theorem extendScalarsTwistIso_inv {τ : R ≃+* R'} (σ : S ≃+* S')
     (hσ : σ.toRingHom.comp (algebraMap R S) = (algebraMap R' S').comp τ.toRingHom)
     (e : Θ ⋙ forget₂ (CommAlgCat.{w} R) CommRingCat.{w} ≅
@@ -206,7 +218,9 @@ theorem extendScalarsTwistIso_inv {τ : R ≃+* R'} (σ : S ≃+* S')
             congrArg (e.inv.app c) (RingHom.congr_fun (he c) (τ.symm r)).symm) :=
   (rfl)
 
-/-- The forward direction of `extendScalarsTwistIso` sends `a ⊗ₜ x` to `σ a ⊗ₜ e.hom.app c x`. -/
+/-- The forward direction of {name}`extendScalarsTwistIso` sends $`a \otimes x` to
+$`\sigma(a) \otimes e_c(x)`.
+-/
 @[simp]
 theorem extendScalarsTwistIso_hom_app_tmul {τ : R ≃+* R'} (σ : S ≃+* S')
     (hσ : σ.toRingHom.comp (algebraMap R S) = (algebraMap R' S').comp τ.toRingHom)
@@ -220,8 +234,8 @@ theorem extendScalarsTwistIso_hom_app_tmul {τ : R ≃+* R'} (σ : S ≃+* S')
       TensorProduct.tmul (N := Θ'.obj c) R' (σ a) ((e.hom.app c).hom x) :=
   extendScalarsTwist_app_tmul σ.toRingHom hσ e.hom he c a x
 
-/-- The inverse direction of `extendScalarsTwistIso` sends `a ⊗ₜ x` to
-`σ.symm a ⊗ₜ e.inv.app c x`. -/
+/-- The inverse direction of {name}`extendScalarsTwistIso` sends $`a \otimes x` to
+$`\sigma^{-1}(a) \otimes e^{-1}_c(x)`. -/
 @[simp]
 theorem extendScalarsTwistIso_inv_app_tmul {τ : R ≃+* R'} (σ : S ≃+* S')
     (hσ : σ.toRingHom.comp (algebraMap R S) = (algebraMap R' S').comp τ.toRingHom)

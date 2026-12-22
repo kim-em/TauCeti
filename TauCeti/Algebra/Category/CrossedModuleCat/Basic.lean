@@ -7,32 +7,40 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Basic
 public import TauCeti.Algebra.Group.CrossedModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of crossed modules
 
-`TauCeti.CrossedModuleCat` bundles crossed modules of groups `∂ : T → H`, with the morphisms of
-crossed modules `TauCeti.CrossedModule.Hom` as morphisms. The kernel and the cokernel of the
-boundary are functors to commutative groups and to groups, built from the induced homomorphisms
-`TauCeti.CrossedModule.Hom.kerMap` and `TauCeti.CrossedModule.Hom.cokerMap`.
+{forward}`TauCeti.CrossedModuleCat` bundles crossed modules of groups $`\partial : T \to H`, with
+the morphisms of crossed modules {name}`TauCeti.CrossedModule.Hom` as morphisms. The kernel and the
+cokernel of the boundary are functors to commutative groups and to groups, built from the induced
+homomorphisms {name}`TauCeti.CrossedModule.Hom.kerMap` and
+{name}`TauCeti.CrossedModule.Hom.cokerMap`.
 
 ## Main definitions and results
 
-* `TauCeti.CrossedModuleCat`: the bundled category, with object constructor `of`.
-* `TauCeti.CrossedModuleCat.Hom.hom` and `TauCeti.CrossedModuleCat.ofHom`: conversions between
-  categorical morphisms and morphisms of crossed modules.
-* `TauCeti.CrossedModuleCat.hom_id`, `TauCeti.CrossedModuleCat.hom_comp`: identities and
-  composites of the underlying morphisms of crossed modules.
-* `TauCeti.CrossedModuleCat.ofHom_id`, `TauCeti.CrossedModuleCat.ofHom_comp`: identities and
-  composites of morphisms of crossed modules give categorical identities and composites.
-* `TauCeti.CrossedModuleCat.ker`: the kernel of the boundary, as a functor to `CommGrpCat`.
-* `TauCeti.CrossedModuleCat.coker`: the cokernel of the boundary, as a functor to `GrpCat`.
+* {forward}`TauCeti.CrossedModuleCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.CrossedModuleCat.of)}`of`.
+* {forward}`TauCeti.CrossedModuleCat.Hom.hom` and {forward}`TauCeti.CrossedModuleCat.ofHom`:
+  conversions between categorical morphisms and morphisms of crossed modules.
+* {forward}`TauCeti.CrossedModuleCat.hom_id`, {forward}`TauCeti.CrossedModuleCat.hom_comp`:
+  identities and composites of the underlying morphisms of crossed modules.
+* {forward}`TauCeti.CrossedModuleCat.ofHom_id`, {forward}`TauCeti.CrossedModuleCat.ofHom_comp`:
+  identities and composites of morphisms of crossed modules give categorical identities and
+  composites.
+* {forward}`TauCeti.CrossedModuleCat.ker`: the kernel of the boundary, as a functor to
+  {name}`CommGrpCat`.
+* {forward}`TauCeti.CrossedModuleCat.coker`: the cokernel of the boundary, as a functor to
+  {name}`GrpCat`.
 
 ## References
 
-* M. Kisin, *Mod p points on Shimura varieties of abelian type*, J. Amer. Math. Soc. 30 (2017),
+* M. Kisin, _Mod p points on Shimura varieties of abelian type_, J. Amer. Math. Soc. 30 (2017),
   §3.2.1.
-* J.-P. Labesse, *Cohomologie, stabilisation et changement de base*, Astérisque 257 (1999), §1.1.
+* J.-P. Labesse, _Cohomologie, stabilisation et changement de base_, Astérisque 257 (1999), §1.1.
 -/
 
 public section
@@ -43,7 +51,9 @@ universe u
 
 namespace TauCeti
 
-/-- Crossed modules of groups `∂ : T → H` with `T` and `H` in universe `u`. -/
+/-- Crossed modules of groups $`\partial : T \to H` with
+{forward (full := TauCeti.CrossedModuleCat.T)}`T` and
+{forward (full := TauCeti.CrossedModuleCat.H)}`H` in universe $`u`. -/
 structure CrossedModuleCat : Type (u + 1) where
   /-- The source of the boundary. -/
   T : Type u

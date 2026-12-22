@@ -7,26 +7,29 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power sums of a translated family
 
-Let `a` be a family of elements of a commutative ring, indexed by a finset `s`. If the power sums
-`∑ c ∈ s, a c ^ t` vanish for `t < n`, then the binomial expansion of `(a c - b) ^ n` shows that
-the `n`-th power sum does not change under a translation by `b`.
+Let $`a` be a family of elements of a commutative ring, indexed by a finset $`s`. If the power sums
+$`\sum_{c \in s} a(c)^t` vanish for $`t < n`, then the binomial expansion of $`(a c - b)^n` shows
+that the $`n`-th power sum does not change under a translation by $`b`.
 
 ## Main statements
 
-* `Finset.sum_sub_pow_eq_sum_pow_of_sum_pow_eq_zero`: if `∑ c ∈ s, a c ^ t = 0` for `t < n`, then
-  `∑ c ∈ s, (a c - b) ^ n = ∑ c ∈ s, a c ^ n`.
+* {forward}`Finset.sum_sub_pow_eq_sum_pow_of_sum_pow_eq_zero`: if $`\sum_{c \in s} a(c)^t = 0` for
+  $`t < n`, then $`\sum_{c \in s} (a(c) - b)^n = \sum_{c \in s} a(c)^n`.
 -/
 
 public section
 
 namespace Finset
 
-/-- If the power sums `∑ c ∈ s, a c ^ t` vanish for `t < n`, then
-`∑ c ∈ s, (a c - b) ^ n = ∑ c ∈ s, a c ^ n` for every `b`. -/
+/-- If the power sums $`\sum_{c \in s} a(c)^t` vanish for $`t < n`, then
+{lean}`∑ c ∈ s, (a c - b) ^ n = ∑ c ∈ s, a c ^ n` for every {lean}`b`. -/
 theorem sum_sub_pow_eq_sum_pow_of_sum_pow_eq_zero {R ι : Type*} [CommRing R] (s : Finset ι)
     {a : ι → R} {n : ℕ} (h : ∀ t < n, ∑ c ∈ s, a c ^ t = 0) (b : R) :
     ∑ c ∈ s, (a c - b) ^ n = ∑ c ∈ s, a c ^ n := by

@@ -7,22 +7,27 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing products along equivalences and injections
 
-`Fintype.prod_equiv` reindexes a product over a finite type along an equivalence. This file
-iterates it: an iterated product `∏ x, ∏ y, f x y`, whose inner index type may depend on the outer
-index, is unchanged when the outer index is reindexed along `e` and each inner index type `Y x`
-along an equivalence with `Y' (e x)` (`Fintype.prod_equiv₂`); likewise for a four-fold product
-whose three inner index types depend on the outermost index (`Fintype.prod_equiv₄`). Additively,
-`Fintype.sum_equiv₂` and `Fintype.sum_equiv₄`.
+{name}`Fintype.prod_equiv` reindexes a product over a finite type along an equivalence. This file
+iterates it: an iterated product $`\prod_x \prod_y f(x, y)`, whose inner index type may depend on
+the outer index, is unchanged when the outer index is reindexed along $`e` and each inner index type
+$`Y(x)` along an equivalence with $`Y'(e(x))` ({forward}`Fintype.prod_equiv₂`); likewise for a
+four-fold product whose three inner index types depend on the outermost index
+({forward}`Fintype.prod_equiv₄`). Additively, {forward}`Fintype.sum_equiv₂` and
+{forward}`Fintype.sum_equiv₄`.
 
-An injective map `e : ι → κ` of finite types is an equivalence of `ι` with its range, so a product
-over `κ` splits into the product of the values at the points `e i` and the product over the
-indices outside the range of `e` (`Function.Injective.prod_comp_mul_prod_subtype_notMem_range`,
-additively `Function.Injective.sum_comp_add_sum_subtype_notMem_range`). This is how a product of
-factors indexed by `κ` separates the factors selected by an embedding from the remaining ones.
+An injective map $`e : \iota \to \kappa` of finite types is an equivalence of $`\iota` with its
+range, so a product over $`\kappa` splits into the product of the values at the points $`e(i)` and
+the product over the indices outside the range of $`e`
+({forward}`Function.Injective.prod_comp_mul_prod_subtype_notMem_range`, additively
+{forward}`Function.Injective.sum_comp_add_sum_subtype_notMem_range`). This is how a product of
+factors indexed by $`\kappa` separates the factors selected by an embedding from the remaining ones.
 -/
 
 public section
@@ -56,14 +61,14 @@ theorem prod_equiv₄ {α α' : Type*} [Fintype α] [Fintype α'] {X Y Z : α �
 
 end Fintype
 
-/-- A product over a finite type `κ` splits along an injective map `e : ι → κ`: it is the product
-of the values at the points `e i` times the product over the indices outside the range of `e`.
-This is `Fintype.prod_subtype_mul_prod_subtype` for the range of `e`, with the product over the
-range reindexed by `ι`. -/
-@[to_additive /-- A sum over a finite type `κ` splits along an injective map `e : ι → κ`: it is
-the sum of the values at the points `e i` plus the sum over the indices outside the range of `e`.
-This is `Fintype.sum_subtype_add_sum_subtype` for the range of `e`, with the sum over the range
-reindexed by `ι`. -/]
+/-- A product over a finite type {lean}`κ` splits along an injective map $`e : \iota \to \kappa`: it
+is the product of the values at the points $`e(i)` times the product over the indices outside the
+range of {lean}`e`. This is {name}`Fintype.prod_subtype_mul_prod_subtype` for the range of
+{lean}`e`, with the product over the range reindexed by {lean}`ι`. -/
+@[to_additive /-- A sum over a finite type {lean}`κ` splits along an injective map
+$`e : \iota \to \kappa`: it is the sum of the values at the points $`e(i)` plus the sum over the
+indices outside the range of {lean}`e`. This is {name}`Fintype.sum_subtype_add_sum_subtype` for the
+range of {lean}`e`, with the sum over the range reindexed by {lean}`ι`. -/]
 theorem Function.Injective.prod_comp_mul_prod_subtype_notMem_range {ι κ M : Type*} [Fintype ι]
     [Fintype κ] [CommMonoid M] {e : ι → κ} (he : Function.Injective e)
     [Fintype {j // j ∉ Set.range e}] (f : κ → M) :

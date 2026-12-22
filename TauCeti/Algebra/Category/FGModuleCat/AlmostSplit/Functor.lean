@@ -11,18 +11,20 @@ import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.Algebra.Category.FGModuleCat.AlmostSplit.SourceSink
 import TauCeti.Algebra.Category.FGModuleCat.KrullSchmidt
 
+set_option doc.verso true
+
 /-!
 # Simple functors on finitely generated modules over an Artin algebra
 
-Every simple additive contravariant functor on `mod A` is finitely presented, by the existence of
-sink maps. The same holds for simple additive covariant functors, by the existence of source maps.
-In both cases the functors take values in abelian groups.
+Every simple additive contravariant functor on $`\operatorname{mod}(A)` is finitely presented, by
+the existence of sink maps. The same holds for simple additive covariant functors, by the existence
+of source maps. In both cases the functors take values in abelian groups.
 
 ## References
 
-* H. Enomoto, *Classifications of exact structures and Cohen-Macaulay-finite algebras*,
-  Adv. Math. **335** (2018), 838–877, Proposition A.2.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* H. Enomoto, _Classifications of exact structures and Cohen-Macaulay-finite algebras_,
+  Adv. Math. *335* (2018), 838–877, Proposition A.2.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Corollary V.1.17, for source and sink maps.
 -/
 
@@ -48,8 +50,8 @@ theorem isFinitelyPresentedFunctor_of_simple (F : ModCat.{w} (FGModuleCat.{w} A)
   obtain ⟨Y, g, hg, -⟩ := exists_right_minimal_isRightAlmostSplit R hZ
   exact ⟨Y, g, hg⟩
 
-/-- Over an Artin algebra, every simple additive covariant functor on finitely generated modules
-is finitely presented. In `ModCat`, covariant functors are modules over the opposite category. -/
+/-- Over an Artin algebra, every simple additive covariant functor on finitely generated modules is
+finitely presented. In {name}`ModCat`, covariant functors are modules over the opposite category. -/
 theorem isFinitelyPresentedFunctor_covariant_of_simple
     (F : ModCat.{w} (FGModuleCat.{w} A)ᵒᵖ) [Simple F] :
     IsFinitelyPresentedFunctor F.obj := by

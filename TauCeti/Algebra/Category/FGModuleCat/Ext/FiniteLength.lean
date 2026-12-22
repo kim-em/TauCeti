@@ -16,13 +16,15 @@ import TauCeti.Algebra.Module.LinearMap.FiniteLength
 import TauCeti.RingTheory.Artinian.FiniteLength
 import TauCeti.CategoryTheory.Exact.YonedaExt.Projective
 
-/-!
-# Finite length of `Ext¹` of finitely generated modules
+set_option doc.verso true
 
-In the abelian exact structure on `FGModuleCat A` for a left Noetherian `R`-algebra `A`,
-a projective presentation computes Yoneda `Ext¹(Z, W)` as a quotient of `Hom(K, W)`,
-where `K` is finitely generated. Thus finite length of `W` over `R` suffices for finite
-length of `Ext¹(Z, W)` over `R`.
+/-!
+# Finite length of $`\operatorname{Ext}^1` of finitely generated modules
+
+In the abelian exact structure on {name}`FGModuleCat` of $`A` for a left Noetherian $`R`-algebra
+$`A`, a projective presentation computes Yoneda $`\operatorname{Ext}^1(Z, W)` as a quotient of
+$`\operatorname{Hom}(K, W)`, where $`K` is finitely generated. Thus finite length of $`W` over $`R`
+suffices for finite length of $`\operatorname{Ext}^1(Z, W)` over $`R`.
 -/
 
 public section
@@ -36,8 +38,8 @@ universe u v w
 
 variable {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
 
-/-- Over an algebra `A` that is left Noetherian, Yoneda `Ext¹(Z, W)` in `FGModuleCat A` has
-finite length over the base ring if `W` does. -/
+/-- Over an algebra {lean}`A` that is left Noetherian, Yoneda $`\operatorname{Ext}^1(Z, W)` in
+{lean}`FGModuleCat A` has finite length over the base ring if {lean}`W` does. -/
 theorem isFiniteLength_ext1_of_isFiniteLength [IsNoetherianRing A] [Small.{w} A]
     (Z W : FGModuleCat.{w} A) (hW : IsFiniteLength R W.obj) :
     IsFiniteLength R ((ExactStructure.abelian (FGModuleCat.{w} A)).Ext1 Z W) :=
@@ -46,8 +48,9 @@ theorem isFiniteLength_ext1_of_isFiniteLength [IsNoetherianRing A] [Small.{w} A]
       (isFiniteLength_linearMap K.obj W.obj hW)
 
 variable (R) in
-/-- Yoneda `Ext¹` in the category of finitely generated modules over an Artin algebra has finite
-length over the base ring: every finitely generated module has finite length over `R`. -/
+/-- Yoneda $`\operatorname{Ext}^1` in the category of finitely generated modules over an Artin
+algebra has finite length over the base ring: every finitely generated module has finite length over
+{lean}`R`. -/
 theorem isFiniteLength_ext1 [IsArtinianRing R] [Module.Finite R A] [Small.{w} A]
     (M N : FGModuleCat.{w} A) :
     letI : IsArtinianRing A := IsArtinianRing.of_finite R A

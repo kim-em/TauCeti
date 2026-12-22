@@ -12,48 +12,59 @@ public import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and sums over increasing pairs and triples in lexicographic products
 
-In a lexicographic product `α ×ₗ β`, each element `a : α` becomes a cluster `{a} × β` ordered
-internally by `β`, with distinct clusters ordered according to `α`. A strictly increasing pair
-`x < y` therefore lies either inside one cluster (`(ofLex x).1 = (ofLex y).1` and
-`(ofLex x).2 < (ofLex y).2`) or across two ordered clusters (`(ofLex x).1 < (ofLex y).1`, with
-arbitrary second coordinates). Likewise, a strictly increasing triple `x < y < z` falls into one
-of four disjoint incidence patterns according to whether `(ofLex x).1 ≤ (ofLex y).1 ≤ (ofLex z).1`
-has two strict steps, one equality on the left, one equality on the right, or two equalities.
+In a lexicographic product {forward_lean}`α ×ₗ β`, each element $`a : \alpha` becomes a cluster
+$`\{a\} \times \beta` ordered internally by $`\beta`, with distinct clusters ordered according to
+$`\alpha`. A strictly increasing pair $`x < y` therefore lies either inside one cluster
+({forward_lean}`(ofLex (x : α ×ₗ β)).1 = (ofLex (y : α ×ₗ β)).1` and
+$`\operatorname{ofLex}(x)_2 < \operatorname{ofLex}(y)_2`) or across two ordered clusters
+($`\operatorname{ofLex}(x)_1 < \operatorname{ofLex}(y)_1`, with arbitrary second coordinates).
+Likewise, a strictly increasing triple $`x < y < z` falls into one of four disjoint incidence
+patterns according to whether
+$`\operatorname{ofLex}(x)_1 \le \operatorname{ofLex}(y)_1 \le \operatorname{ofLex}(z)_1` has two
+strict steps, one equality on the left, one equality on the right, or two equalities.
 
-This file decomposes products, sums, and cardinalities over strictly increasing pairs and triples
-of `(s ×ˢ t).map toLex.toEmbedding` (and over `Finset.univ` when `α` and `β` are finite types) into
-those cluster-incidence pieces, requiring only preorders on `α` and `β`. When within-cluster pairs
-or repeated-cluster triples carry trivial factors and inter-cluster factors depend only on the `α`
-coordinates, the pair product raises the base product to `#t ^ 2` (or multiplies the base sum by
-`#t ^ 2`) and the triple product raises the base product to `#t ^ 3` (or multiplies the base sum by
-`#t ^ 3`).
+This file decomposes products, sums, and cardinalities over strictly increasing pairs and triples of
+{forward_lean}`((s : Finset α) ×ˢ (t : Finset β)).map toLex.toEmbedding` (and over
+{name}`Finset.univ` when $`\alpha` and $`\beta` are finite types) into those cluster-incidence
+pieces, requiring only preorders on $`\alpha` and $`\beta`. When within-cluster pairs or
+repeated-cluster triples carry trivial factors and inter-cluster factors depend only on the
+$`\alpha` coordinates, the pair product raises the base product to $`(\#t)^2` (or multiplies the
+base sum by $`(\#t)^2`) and the triple product raises the base product to $`(\#t)^3` (or multiplies
+the base sum by $`(\#t)^3`).
 
 ## Main results
 
-* `Finset.prod_filter_lt_map_toLex`, `Finset.sum_filter_lt_map_toLex`: upper-ray product and sum
-  above a point in `(s ×ˢ t).map toLex.toEmbedding`.
-* `Finset.prod_product_filter_lt_map_toLex`, `Finset.sum_product_filter_lt_map_toLex`:
-  decomposition of products and sums over strictly increasing pairs in
-  `(s ×ˢ t).map toLex.toEmbedding`, with cardinality formula
-  `Finset.card_product_filter_lt_map_toLex` and quadratic collapse
-  `Finset.prod_product_filter_lt_map_toLex_eq_pow_card_sq`.
-* `Finset.prod_product_filter_lt_lt_map_toLex`, `Finset.sum_product_filter_lt_lt_map_toLex`:
-  four-way decomposition of products and sums over strictly increasing triples in
-  `(s ×ˢ t).map toLex.toEmbedding`, with cardinality formula
-  `Finset.card_product_filter_lt_lt_map_toLex` and cubic collapse
-  `Finset.prod_product_filter_lt_lt_map_toLex_eq_pow_card_cube`.
-* `Fintype.prod_product_filter_lt_prodLex`, `Fintype.prod_product_filter_lt_lt_prodLex`,
-  `Fintype.sum_product_filter_lt_prodLex_eq_card_sq_mul`, and
-  `Fintype.sum_product_filter_lt_lt_prodLex_eq_card_cube_mul`: specializations to `Finset.univ` on
-  finite types.
+* {forward}`Finset.prod_filter_lt_map_toLex`, {forward}`Finset.sum_filter_lt_map_toLex`: upper-ray
+  product and sum above a point in
+  {forward_lean}`((s : Finset α) ×ˢ (t : Finset β)).map toLex.toEmbedding`.
+* {forward}`Finset.prod_product_filter_lt_map_toLex`,
+  {forward}`Finset.sum_product_filter_lt_map_toLex`: decomposition of products and sums over
+  strictly increasing pairs in
+  {forward_lean}`((s : Finset α) ×ˢ (t : Finset β)).map toLex.toEmbedding`, with cardinality formula
+  {forward}`Finset.card_product_filter_lt_map_toLex` and quadratic collapse
+  {forward}`Finset.prod_product_filter_lt_map_toLex_eq_pow_card_sq`.
+* {forward}`Finset.prod_product_filter_lt_lt_map_toLex`,
+  {forward}`Finset.sum_product_filter_lt_lt_map_toLex`: four-way decomposition of products and sums
+  over strictly increasing triples in
+  {forward_lean}`((s : Finset α) ×ˢ (t : Finset β)).map toLex.toEmbedding`, with cardinality formula
+  {forward}`Finset.card_product_filter_lt_lt_map_toLex` and cubic collapse
+  {forward}`Finset.prod_product_filter_lt_lt_map_toLex_eq_pow_card_cube`.
+* {forward}`Fintype.prod_product_filter_lt_prodLex`,
+  {forward}`Fintype.prod_product_filter_lt_lt_prodLex`,
+  {forward}`Fintype.sum_product_filter_lt_prodLex_eq_card_sq_mul`, and
+  {forward}`Fintype.sum_product_filter_lt_lt_prodLex_eq_card_cube_mul`: specializations to
+  {name}`Finset.univ` on finite types.
 
 ## References
 
-* J. Beasley, *The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4*,
+* J. Beasley, _The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k≥4_,
   version 7, doi:10.5281/zenodo.23245792, Lemma 6 (cubic triangle-defect counting under balanced
   lexicographic replication).
 -/
@@ -73,12 +84,13 @@ section DecidableLT
 
 variable [DecidableLT β]
 
-/-- The product over the elements of `(s ×ˢ t).map toLex.toEmbedding` strictly above `x` splits
-into the elements strictly above `(ofLex x).2` in the cluster of `(ofLex x).1` (when
-`(ofLex x).1 ∈ s`) and the full clusters strictly above `(ofLex x).1`. -/
-@[to_additive /-- The sum over the elements of `(s ×ˢ t).map toLex.toEmbedding` strictly above `x`
-splits into the elements strictly above `(ofLex x).2` in the cluster of `(ofLex x).1` (when
-`(ofLex x).1 ∈ s`) and the full clusters strictly above `(ofLex x).1`. -/]
+/-- The product over the elements of {lean}`(s ×ˢ t).map toLex.toEmbedding` strictly above {lean}`x`
+splits into the elements strictly above {lean}`(ofLex x).2` in the cluster of {lean}`(ofLex x).1`
+(when {lean}`(ofLex x).1 ∈ s`) and the full clusters strictly above {lean}`(ofLex x).1`. -/
+@[to_additive /-- The sum over the elements of {lean}`(s ×ˢ t).map toLex.toEmbedding` strictly above
+{lean}`x` splits into the elements strictly above {lean}`(ofLex x).2` in the cluster of
+{lean}`(ofLex x).1` (when {lean}`(ofLex x).1 ∈ s`) and the full clusters strictly above
+{lean}`(ofLex x).1`. -/]
 theorem prod_filter_lt_map_toLex [DecidableEq α] (s : Finset α) (t : Finset β) (x : α ×ₗ β)
     (f : (α ×ₗ β) → M) :
     (∏ y ∈ (s ×ˢ t).map toLex.toEmbedding with x < y, f y) =
@@ -100,12 +112,12 @@ theorem prod_filter_lt_map_toLex [DecidableEq α] (s : Finset α) (t : Finset β
   · rw [ite_eq_right hx, one_mul]
     exact prod_congr rfl fun a ha ↦ hcluster fun h ↦ hx (h ▸ ha)
 
-/-- When `a₁ ∈ s`, the product over `y ∈ (s ×ˢ t).map toLex.toEmbedding` strictly above
-`toLex (a₁, b₁)` splits into the upper ray in `{a₁} × t` and the full clusters above `a₁`, with no
-decidable-equality assumption on `α`. -/
-@[to_additive /-- When `a₁ ∈ s`, the sum over `y ∈ (s ×ˢ t).map toLex.toEmbedding` strictly above
-`toLex (a₁, b₁)` splits into the upper ray in `{a₁} × t` and the full clusters above `a₁`, with no
-decidable-equality assumption on `α`. -/]
+/-- When $`a_1 \in s`, the product over $`y \in` {lean}`(s ×ˢ t).map toLex.toEmbedding` strictly
+above {lean}`toLex (a₁, b₁)` splits into the upper ray in $`\{a_1\} \times t` and the full clusters
+above {lean}`a₁`, with no decidable-equality assumption on {lean}`α`. -/
+@[to_additive /-- When $`a_1 \in s`, the sum over $`y \in` {lean}`(s ×ˢ t).map toLex.toEmbedding`
+strictly above {lean}`toLex (a₁, b₁)` splits into the upper ray in $`\{a_1\} \times t` and the full
+clusters above {lean}`a₁`, with no decidable-equality assumption on {lean}`α`. -/]
 theorem prod_filter_lt_map_toLex_of_mem (s : Finset α) {a₁ : α} (ha₁ : a₁ ∈ s) (t : Finset β)
     (b₁ : β) (f : (α ×ₗ β) → M) :
     (∏ y ∈ (s ×ˢ t).map toLex.toEmbedding with toLex (a₁, b₁) < y, f y) =
@@ -124,12 +136,12 @@ private theorem prod_prod_filter_lt_map_toLex_of_mem {γ : Type*} (s : Finset α
   rw [← prod_mul_distrib]
   exact prod_congr rfl fun c hc ↦ s.prod_filter_lt_map_toLex_of_mem (ha c hc) t (b c) (f c)
 
-/-- A product over strictly increasing pairs in `(s ×ˢ t).map toLex.toEmbedding` splits into the
-within-cluster strictly increasing pairs and the inter-cluster pairs across strictly increasing
-elements of `s`. -/
-@[to_additive /-- A sum over strictly increasing pairs in `(s ×ˢ t).map toLex.toEmbedding` splits
-into the within-cluster strictly increasing pairs and the inter-cluster pairs across strictly
-increasing elements of `s`. -/]
+/-- A product over strictly increasing pairs in {lean}`(s ×ˢ t).map toLex.toEmbedding` splits into
+the within-cluster strictly increasing pairs and the inter-cluster pairs across strictly increasing
+elements of {lean}`s`. -/
+@[to_additive /-- A sum over strictly increasing pairs in {lean}`(s ×ˢ t).map toLex.toEmbedding`
+splits into the within-cluster strictly increasing pairs and the inter-cluster pairs across strictly
+increasing elements of {lean}`s`. -/]
 theorem prod_product_filter_lt_map_toLex (s : Finset α) (t : Finset β)
     (f : (α ×ₗ β) → (α ×ₗ β) → M) :
     (∏ p ∈ ((s ×ˢ t).map toLex.toEmbedding) ×ˢ ((s ×ˢ t).map toLex.toEmbedding)
@@ -147,20 +159,22 @@ theorem prod_product_filter_lt_map_toLex (s : Finset α) (t : Finset β)
     (prod_congr rfl fun _ _ ↦ (prod_filter_product t t (· < ·) _).symm) ?_
   exact (prod_congr rfl fun _ _ ↦ prod_comm).trans (prod_filter_product s s (· < ·) _).symm
 
-/-- The number of strictly increasing pairs in `(s ×ˢ t).map toLex.toEmbedding` is the number of
-within-cluster increasing pairs `#s * #{q ∈ t ×ˢ t | q.1 < q.2}` plus the number of inter-cluster
-pairs `#{e ∈ s ×ˢ s | e.1 < e.2} * #t ^ 2`. -/
+/-- The number of strictly increasing pairs in {lean}`(s ×ˢ t).map toLex.toEmbedding` is the number
+of within-cluster increasing pairs {lean}`#s * #{q ∈ t ×ˢ t | q.1 < q.2}` plus the number of
+inter-cluster pairs {lean}`#{e ∈ s ×ˢ s | e.1 < e.2} * #t ^ 2`. -/
 theorem card_product_filter_lt_map_toLex (s : Finset α) (t : Finset β) :
     #{p ∈ ((s ×ˢ t).map toLex.toEmbedding) ×ˢ ((s ×ˢ t).map toLex.toEmbedding) | p.1 < p.2} =
       #s * #{q ∈ t ×ˢ t | q.1 < q.2} + #{e ∈ s ×ˢ s | e.1 < e.2} * #t ^ 2 := by
   simpa [sq, mul_assoc] using sum_product_filter_lt_map_toLex s t (fun _ _ ↦ (1 : ℕ))
 
-/-- A product over strictly increasing triples `p.1 < p.2.1 < p.2.2` in
-`(s ×ˢ t).map toLex.toEmbedding` decomposes into four cluster-incidence factors: three distinct
-clusters, two elements in the lower cluster and one in the upper, one element in the lower cluster
-and two in the upper, and all three elements in one cluster. -/
-@[to_additive /-- A sum over strictly increasing triples `p.1 < p.2.1 < p.2.2` in
-`(s ×ˢ t).map toLex.toEmbedding` decomposes into four cluster-incidence terms: three distinct
+/-- A product over strictly increasing triples
+{lean}`fun p : (α ×ₗ β) × (α ×ₗ β) × (α ×ₗ β) => p.1 < p.2.1 ∧ p.2.1 < p.2.2` in
+{lean}`(s ×ˢ t).map toLex.toEmbedding` decomposes into four cluster-incidence factors: three
+distinct clusters, two elements in the lower cluster and one in the upper, one element in the lower
+cluster and two in the upper, and all three elements in one cluster. -/
+@[to_additive /-- A sum over strictly increasing triples
+{lean}`fun p : (α ×ₗ β) × (α ×ₗ β) × (α ×ₗ β) => p.1 < p.2.1 ∧ p.2.1 < p.2.2` in
+{lean}`(s ×ˢ t).map toLex.toEmbedding` decomposes into four cluster-incidence terms: three distinct
 clusters, two elements in the lower cluster and one in the upper, one element in the lower cluster
 and two in the upper, and all three elements in one cluster. -/]
 theorem prod_product_filter_lt_lt_map_toLex (s : Finset α) (t : Finset β)
@@ -216,10 +230,10 @@ theorem prod_product_filter_lt_lt_map_toLex (s : Finset α) (t : Finset β)
         f (toLex (a₁, b₁)) (toLex (a₂, b₂)) (toLex (a₃, b₃))]
   ac_rfl
 
-/-- The number of strictly increasing triples in `(s ×ˢ t).map toLex.toEmbedding` decomposes into
-`#t ^ 3` lifts of each strictly increasing triple of `s`, `2 * #{q ∈ t ×ˢ t | q.1 < q.2} * #t`
-lifts of each strictly increasing pair of `s`, and `#s` copies of the strictly increasing triples of
-`t`. -/
+/-- The number of strictly increasing triples in {lean}`(s ×ˢ t).map toLex.toEmbedding` decomposes
+into {lean}`#t ^ 3` lifts of each strictly increasing triple of {lean}`s`,
+{lean}`2 * #{q ∈ t ×ˢ t | q.1 < q.2} * #t` lifts of each strictly increasing pair of {lean}`s`, and
+{lean}`#s` copies of the strictly increasing triples of {lean}`t`. -/
 theorem card_product_filter_lt_lt_map_toLex (s : Finset α) (t : Finset β) :
     #{p ∈ ((s ×ˢ t).map toLex.toEmbedding) ×ˢ ((s ×ˢ t).map toLex.toEmbedding) ×ˢ
         ((s ×ˢ t).map toLex.toEmbedding) | p.1 < p.2.1 ∧ p.2.1 < p.2.2} =
@@ -233,9 +247,9 @@ theorem card_product_filter_lt_lt_map_toLex (s : Finset α) (t : Finset β) :
 
 end DecidableLT
 
-/-- When within-cluster strictly increasing pairs have trivial value `1` and inter-cluster pairs
+/-- When within-cluster strictly increasing pairs have trivial value $`1` and inter-cluster pairs
 depend only on their first coordinates, the product over strictly increasing pairs in
-`(s ×ˢ t).map toLex.toEmbedding` raises the base pair product to `#t ^ 2`. -/
+{lean}`(s ×ˢ t).map toLex.toEmbedding` raises the base pair product to {lean}`#t ^ 2`. -/
 @[to_additive sum_product_filter_lt_map_toLex_eq_card_sq_nsmul
 /-- When within-cluster strictly increasing pairs vanish and inter-cluster pairs depend only on
 their first coordinates, the sum over strictly increasing pairs in `(s ×ˢ t).map toLex.toEmbedding`
@@ -270,9 +284,9 @@ theorem prod_product_filter_lt_map_toLex_eq_pow_card_sq (s : Finset α) (t : Fin
     simp [sq, pow_mul]
   rw [h1, one_mul, h2]
 
-/-- When triples with two equal adjacent first coordinates have trivial value `1` and three-cluster
+/-- When triples with two equal adjacent first coordinates have trivial value $`1` and three-cluster
 triples depend only on their first coordinates, the product over strictly increasing triples in
-`(s ×ˢ t).map toLex.toEmbedding` raises the base triple product to `#t ^ 3`. -/
+{lean}`(s ×ˢ t).map toLex.toEmbedding` raises the base triple product to {lean}`#t ^ 3`. -/
 @[to_additive sum_product_filter_lt_lt_map_toLex_eq_card_cube_nsmul
 /-- When triples with two equal adjacent first coordinates vanish and three-cluster triples depend
 only on their first coordinates, the sum over strictly increasing triples in
@@ -340,8 +354,8 @@ section Semiring
 variable {α β R : Type*} [Preorder α] [Preorder β]
   [DecidableLT α] [DecidableLT (α ×ₗ β)] [Semiring R]
 
-/-- Semiring form of `Finset.sum_product_filter_lt_map_toLex_eq_card_sq_nsmul`: replicating across
-`t` multiplies an increasing-pair sum by `(#t : R) ^ 2`. -/
+/-- Semiring form of {name}`Finset.sum_product_filter_lt_map_toLex_eq_card_sq_nsmul`: replicating
+across {lean}`t` multiplies an increasing-pair sum by {lean}`(#t : R) ^ 2`. -/
 theorem sum_product_filter_lt_map_toLex_eq_card_sq_mul (s : Finset α) (t : Finset β)
     (f : (α ×ₗ β) → (α ×ₗ β) → R) (g : α → α → R)
     (hdiag : ∀ a ∈ s, ∀ b₁ ∈ t, ∀ b₂ ∈ t, b₁ < b₂ → f (toLex (a, b₁)) (toLex (a, b₂)) = 0)
@@ -353,8 +367,8 @@ theorem sum_product_filter_lt_map_toLex_eq_card_sq_mul (s : Finset α) (t : Fins
   simpa [nsmul_eq_mul, Nat.cast_pow] using
     sum_product_filter_lt_map_toLex_eq_card_sq_nsmul s t f g hdiag hinter
 
-/-- Semiring form of `Finset.sum_product_filter_lt_lt_map_toLex_eq_card_cube_nsmul`: replicating
-across `t` multiplies an increasing-triple sum by `(#t : R) ^ 3`. -/
+/-- Semiring form of {name}`Finset.sum_product_filter_lt_lt_map_toLex_eq_card_cube_nsmul`:
+replicating across {lean}`t` multiplies an increasing-triple sum by {lean}`(#t : R) ^ 3`. -/
 theorem sum_product_filter_lt_lt_map_toLex_eq_card_cube_mul (s : Finset α) (t : Finset β)
     (f : (α ×ₗ β) → (α ×ₗ β) → (α ×ₗ β) → R) (g : α → α → α → R)
     (hdeg : ∀ x ∈ (s ×ˢ t).map toLex.toEmbedding, ∀ y ∈ (s ×ˢ t).map toLex.toEmbedding,
@@ -387,8 +401,8 @@ section DecidableLT
 
 variable [DecidableLT β]
 
-/-- A product over strictly increasing pairs of a finite lexicographic product `α ×ₗ β` splits into
-within-cluster strictly increasing pairs and inter-cluster pairs. -/
+/-- A product over strictly increasing pairs of a finite lexicographic product {lean}`α ×ₗ β` splits
+into within-cluster strictly increasing pairs and inter-cluster pairs. -/
 @[to_additive sum_product_filter_lt_prodLex
 /-- A sum over strictly increasing pairs of a finite lexicographic product `α ×ₗ β` splits into
 within-cluster strictly increasing pairs and inter-cluster pairs. -/]
@@ -400,7 +414,7 @@ theorem prod_product_filter_lt_prodLex (f : (α ×ₗ β) → (α ×ₗ β) → 
   simpa [univ_product_univ, map_univ_equiv] using
     Finset.prod_product_filter_lt_map_toLex (univ : Finset α) (univ : Finset β) f
 
-/-- The number of strictly increasing pairs in a finite lexicographic product `α ×ₗ β`. -/
+/-- The number of strictly increasing pairs in a finite lexicographic product {lean}`α ×ₗ β`. -/
 theorem card_product_filter_lt_prodLex :
     #{p : (α ×ₗ β) × (α ×ₗ β) | p.1 < p.2} =
       Fintype.card α * #{q : β × β | q.1 < q.2} +
@@ -409,7 +423,7 @@ theorem card_product_filter_lt_prodLex :
     Finset.card_product_filter_lt_map_toLex (univ : Finset α) (univ : Finset β)
 
 /-- Four-way cluster decomposition of a product over strictly increasing triples of a finite
-lexicographic product `α ×ₗ β`. -/
+lexicographic product {lean}`α ×ₗ β`. -/
 @[to_additive sum_product_filter_lt_lt_prodLex
 /-- Four-way cluster decomposition of a sum over strictly increasing triples of a finite
 lexicographic product `α ×ₗ β`. -/]
@@ -427,7 +441,7 @@ theorem prod_product_filter_lt_lt_prodLex (f : (α ×ₗ β) → (α ×ₗ β) �
   simpa [univ_product_univ, map_univ_equiv] using
     Finset.prod_product_filter_lt_lt_map_toLex (univ : Finset α) (univ : Finset β) f
 
-/-- The number of strictly increasing triples in a finite lexicographic product `α ×ₗ β`. -/
+/-- The number of strictly increasing triples in a finite lexicographic product {lean}`α ×ₗ β`. -/
 theorem card_product_filter_lt_lt_prodLex :
     #{p : (α ×ₗ β) × (α ×ₗ β) × (α ×ₗ β) | p.1 < p.2.1 ∧ p.2.1 < p.2.2} =
       #{u : α × α × α | u.1 < u.2.1 ∧ u.2.1 < u.2.2} * Fintype.card β ^ 3 +
@@ -438,9 +452,9 @@ theorem card_product_filter_lt_lt_prodLex :
 
 end DecidableLT
 
-/-- When within-cluster strictly increasing pairs have trivial value `1` and inter-cluster pairs
-depend only on their first coordinates, the product over strictly increasing pairs of `α ×ₗ β`
-raises the base pair product to `Fintype.card β ^ 2`. -/
+/-- When within-cluster strictly increasing pairs have trivial value $`1` and inter-cluster pairs
+depend only on their first coordinates, the product over strictly increasing pairs of {lean}`α ×ₗ β`
+raises the base pair product to {lean}`Fintype.card β ^ 2`. -/
 @[to_additive sum_product_filter_lt_prodLex_eq_card_sq_nsmul
 /-- When within-cluster strictly increasing pairs vanish and inter-cluster pairs depend only on
 their first coordinates, the sum over strictly increasing pairs of `α ×ₗ β` multiplies the base
@@ -455,9 +469,9 @@ theorem prod_product_filter_lt_prodLex_eq_pow_card_sq (f : (α ×ₗ β) → (α
     Finset.prod_product_filter_lt_map_toLex_eq_pow_card_sq (univ : Finset α) (univ : Finset β) f g
       (fun a _ b₁ _ b₂ _ ↦ hdiag a b₁ b₂) (fun a₁ _ a₂ _ h b₁ _ b₂ _ ↦ hinter a₁ a₂ h b₁ b₂)
 
-/-- When triples with two equal adjacent first coordinates have trivial value `1` and three-cluster
+/-- When triples with two equal adjacent first coordinates have trivial value $`1` and three-cluster
 triples depend only on their first coordinates, the product over strictly increasing triples of
-`α ×ₗ β` raises the base triple product to `Fintype.card β ^ 3`. -/
+{lean}`α ×ₗ β` raises the base triple product to {lean}`Fintype.card β ^ 3`. -/
 @[to_additive sum_product_filter_lt_lt_prodLex_eq_card_cube_nsmul
 /-- When triples with two equal adjacent first coordinates vanish and three-cluster triples depend
 only on their first coordinates, the sum over strictly increasing triples of `α ×ₗ β` multiplies
@@ -483,8 +497,8 @@ section Semiring
 variable {α β R : Type*} [Fintype α] [Fintype β] [Preorder α] [Preorder β]
   [DecidableLT α] [DecidableLT (α ×ₗ β)] [Semiring R]
 
-/-- Semiring form of `Fintype.sum_product_filter_lt_prodLex_eq_card_sq_nsmul`: replicating across
-`β` multiplies an increasing-pair sum by `(Fintype.card β : R) ^ 2`. -/
+/-- Semiring form of {name}`Fintype.sum_product_filter_lt_prodLex_eq_card_sq_nsmul`: replicating
+across {lean}`β` multiplies an increasing-pair sum by {lean}`(Fintype.card β : R) ^ 2`. -/
 theorem sum_product_filter_lt_prodLex_eq_card_sq_mul (f : (α ×ₗ β) → (α ×ₗ β) → R)
     (g : α → α → R)
     (hdiag : ∀ a b₁ b₂, b₁ < b₂ → f (toLex (a, b₁)) (toLex (a, b₂)) = 0)
@@ -494,8 +508,9 @@ theorem sum_product_filter_lt_prodLex_eq_card_sq_mul (f : (α ×ₗ β) → (α 
   simpa [nsmul_eq_mul, Nat.cast_pow] using
     sum_product_filter_lt_prodLex_eq_card_sq_nsmul f g hdiag hinter
 
-/-- Semiring form of `Fintype.sum_product_filter_lt_lt_prodLex_eq_card_cube_nsmul`: replicating
-across `β` multiplies an increasing-triple sum by `(Fintype.card β : R) ^ 3`. -/
+/-- Semiring form of {name}`Fintype.sum_product_filter_lt_lt_prodLex_eq_card_cube_nsmul`:
+replicating across {lean}`β` multiplies an increasing-triple sum by
+{lean}`(Fintype.card β : R) ^ 3`. -/
 theorem sum_product_filter_lt_lt_prodLex_eq_card_cube_mul (f : (α ×ₗ β) → (α ×ₗ β) → (α ×ₗ β) → R)
     (g : α → α → α → R)
     (hdeg : ∀ x y z, x < y → y < z → ((ofLex x).1 = (ofLex y).1 ∨ (ofLex y).1 = (ofLex z).1) →

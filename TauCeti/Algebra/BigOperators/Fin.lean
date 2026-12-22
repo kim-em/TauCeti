@@ -21,131 +21,144 @@ import TauCeti.Data.Fin.PartialProd
 import TauCeti.Data.Fin.PrefixCount
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Data.Fin.SuccAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sums and products over `Fin n`
+# Sums and products over {forward_lean}`Fin n`
 
 A finite power sum splits into its constant term and its tail multiplied by the variable
-(`Fin.sum_univ_mul_pow_succ`).
+({forward}`Fin.sum_univ_mul_pow_succ`).
 
-Successive differences along a finite sequence sum to the difference of its endpoints,
-including the empty edge sequence. Reversing every difference reverses the endpoint difference.
-Sums over consecutive natural intervals along nondecreasing boundaries concatenate into
-the sum over the interval between the first and last boundaries (`Fin.sum_univ_sum_Ico`).
-Around a cycle, where the successor of the last index is the first one, the increments
-`f (finRotate n i) - f i` sum to zero (`Fin.sum_univ_finRotate_sub`, multiplicatively
-`Fin.prod_univ_finRotate_div`).
-Read backwards, a sum over `Fin (n + 1)` is the sum over `Finset.range (n + 1)` of the values at
-`n - i` (`Fin.sum_univ_eq_sum_range_sub`, multiplicatively `Fin.prod_univ_eq_prod_range_sub`).
-The alternating sum over the faces of a simplex of the products of values on its front and back
-faces splits as in the Leibniz rule for cup products (`Fin.sum_neg_one_pow_zsmul_mul_succAbove`).
-Summing a tuple on `Fin (k + 1)` with one index left out, over all choices of the omitted
-index, counts every entry `k` times (`Fin.sum_sum_succAbove`, multiplicatively
-`Fin.prod_prod_succAbove`).
-A product over the increasing pairs `i < j` of `Fin n` of a function of the underlying natural
-numbers is a product over `i ∈ range n` and `j ∈ Ico (i + 1) n`
-(`Fin.prod_prod_Ioi_eq_prod_range_prod_Ico`, additively `Fin.sum_sum_Ioi_eq_sum_range_sum_Ico`).
-The sum `∑ₗ D l ∏_{l' ≠ l} A l'`, which replaces one entry of a product at a time, splits off its
-first index (`Fin.sum_mul_prod_erase_succ`).
-A product over `Fin (n + 2)` splits off its first two, its last two, or its first and last indices
-(`Fin.prod_univ_succ_succ`, `Fin.prod_univ_castSucc_castSucc`, `Fin.prod_univ_castSucc_succ`).
-The equivalence omitting the last index also reindexes sums by the preceding indices, and a
-filtered product over `Fin (n + 1)` splits off its first index; when two such products agree and
-so do their first factors, the products over the remaining indices agree. In particular a
-product over the indices below `k.succ` splits off its first index (`Fin.prod_Iio_succ`).
-A product over the indices `l` with `p l` and `l < j + 1` splits off its factor at `j` when `p j`
-holds (`Fin.prod_filter_and_val_lt_add_one`, additively `Fin.sum_filter_and_val_lt_add_one`).
-A partial product `∏_{l < j} f l` over `Fin n` gains the factor `f j` at the next step
-(`Fin.prod_filter_val_lt_succ`, additively `Fin.sum_filter_val_lt_succ`).
-A product over `Fin i` through `Fin.castLE` is the product over the indices below `i : Fin n`
-(`Fin.prod_castLE_eq_prod_Iio`, additively `Fin.sum_castLE_eq_sum_Iio`).
+Successive differences along a finite sequence sum to the difference of its endpoints, including the
+empty edge sequence. Reversing every difference reverses the endpoint difference. Sums over
+consecutive natural intervals along nondecreasing boundaries concatenate into the sum over the
+interval between the first and last boundaries ({forward}`Fin.sum_univ_sum_Ico`). Around a cycle,
+where the successor of the last index is the first one, the increments
+$`f(\operatorname{finRotate}(n, i)) - f(i)` sum to zero ({forward}`Fin.sum_univ_finRotate_sub`,
+multiplicatively {forward}`Fin.prod_univ_finRotate_div`). Read backwards, a sum over
+{forward_lean}`Fin (n + 1)` is the sum over {forward_lean}`Finset.range (n + 1)` of the values at
+$`n - i` ({forward}`Fin.sum_univ_eq_sum_range_sub`, multiplicatively
+{forward}`Fin.prod_univ_eq_prod_range_sub`). The alternating sum over the faces of a simplex of the
+products of values on its front and back faces splits as in the Leibniz rule for cup products
+({forward}`Fin.sum_neg_one_pow_zsmul_mul_succAbove`). Summing a tuple on {forward_lean}`Fin (k + 1)`
+with one index left out, over all choices of the omitted index, counts every entry $`k` times
+({forward}`Fin.sum_sum_succAbove`, multiplicatively {forward}`Fin.prod_prod_succAbove`). A product
+over the increasing pairs $`i < j` of {forward_lean}`Fin n` of a function of the underlying natural
+numbers is a product over {forward_lean (ns := List)}`i ∈ range n` and
+{forward_lean (ns := Finset)}`j ∈ Ico (i + 1) n`
+({forward}`Fin.prod_prod_Ioi_eq_prod_range_prod_Ico`, additively
+{forward}`Fin.sum_sum_Ioi_eq_sum_range_sum_Ico`). The sum $`\sum_l D(l) \prod_{l' \ne l} A(l')`,
+which replaces one entry of a product at a time, splits off its first index
+({forward}`Fin.sum_mul_prod_erase_succ`). A product over {forward_lean}`Fin (n + 2)` splits off its
+first two, its last two, or its first and last indices ({forward}`Fin.prod_univ_succ_succ`,
+{forward}`Fin.prod_univ_castSucc_castSucc`, {forward}`Fin.prod_univ_castSucc_succ`). The equivalence
+omitting the last index also reindexes sums by the preceding indices, and a filtered product over
+{forward_lean}`Fin (n + 1)` splits off its first index; when two such products agree and so do their
+first factors, the products over the remaining indices agree. In particular a product over the
+indices below {forward_lean}`(k : Fin n).succ` splits off its first index
+({forward}`Fin.prod_Iio_succ`). A product over the indices $`l` with $`p(l)` and $`l < j + 1` splits
+off its factor at $`j` when $`p(j)` holds ({forward}`Fin.prod_filter_and_val_lt_add_one`, additively
+{forward}`Fin.sum_filter_and_val_lt_add_one`). A partial product $`\prod_{l < j} f l` over
+{forward_lean}`Fin n` gains the factor $`f(j)` at the next step
+({forward}`Fin.prod_filter_val_lt_succ`, additively {forward}`Fin.sum_filter_val_lt_succ`). A
+product over {forward_lean}`Fin i` through {name}`Fin.castLE` is the product over the indices below
+{forward_lean}`(i : Fin n)` ({forward}`Fin.prod_castLE_eq_prod_Iio`, additively
+{forward}`Fin.sum_castLE_eq_sum_Iio`).
 
-A product (or sum) over all subsets `s : Finset (Fin n)` splits into `∅` and nonempty subsets
-grouped by their maximum element `j : Fin n` (`Fin.prod_univ_finset_eq_mul_prod_insert_max`,
-`Fin.sum_univ_finset_eq_add_sum_insert_max`). Inserting a maximum cut `j : Fin n` above
-`t : Finset (Fin j.val)` preserves the first `t.card + 1` cut-set block sizes and appends a last
-block of size `n - j.val`, splitting the product (or sum) of any function of block sizes
-(`Fin.prod_card_filter_castSucc_lt_insert_max`, `Fin.sum_card_filter_castSucc_lt_insert_max`).
+A product (or sum) over all subsets {forward_lean}`(s : Finset (Fin n))` splits into $`\emptyset`
+and nonempty subsets grouped by their maximum element {forward_lean}`(j : Fin n)`
+({forward}`Fin.prod_univ_finset_eq_mul_prod_insert_max`,
+{forward}`Fin.sum_univ_finset_eq_add_sum_insert_max`). Inserting a maximum cut
+{forward_lean}`(j : Fin n)` above $`t` in {forward_lean}`Finset (Fin (j : Fin n).val)` preserves the
+first $`|t| + 1` cut-set block sizes and appends a last block of size
+{forward_lean}`n - (j : Fin n).val`, splitting the product (or sum) of any function of block sizes
+({forward}`Fin.prod_card_filter_castSucc_lt_insert_max`,
+{forward}`Fin.sum_card_filter_castSucc_lt_insert_max`).
 
-Along a divisibility chain `d₀ ∣ d₁ ∣ ⋯`, the product of the first `k` entries divides the
-product of the entries at any `k` distinct positions. This is what makes the leading `k × k`
-minors of a diagonal matrix with chained entries the smallest ones in divisibility.
+Along a divisibility chain $`d_0 \mid d_1 \mid \cdots`, the product of the first $`k` entries
+divides the product of the entries at any $`k` distinct positions. This is what makes the leading
+$`k \times k` minors of a diagonal matrix with chained entries the smallest ones in divisibility.
 
-A tuple is determined by its leading partial sums `∑_{j < k} a j`, and in a canonically ordered
+A tuple is determined by its leading partial sums $`\sum_{j < k} a j`, and in a canonically ordered
 monoid each of them is at most the total. These are the facts about the dominance order of
 exponent vectors (compare leading partial sums) that triangular expansions in Hecke rings use.
 
-A product over the pairs `Fin 2 → α` is the double product over their two entries, and a
-product over the triples `Fin 3 → α` is the triple product over their three entries. More
-generally, a product over the tuples on `Fin (n + 1)` splits off their first entry
-(`Fintype.prod_piFinSucc`). A product
-(or sum) over `Fin R × Fin S` with reversed second coordinate `S - 1 - j` reindexes as a double
-product (or sum) over `Finset.range R` and `Finset.range S` (`Fintype.prod_fin_prod_rev`,
-`Fintype.sum_fin_prod_rev`). A double sum over pairs of paths `Fin (i + 1) → X` and
-`Fin (j + 1) → X` meeting at an endpoint is a sum over the paths of length `i + j`
-(`Fin.sum_sum_ite_apply_last_eq_apply_zero`). A sum over the pairs `(a, b)` with `P a` and a fixed
-second entry `b` is the sum over the `a` with `P a`. Appending zero columns to the rows of a
-nonempty family leaves the sum of the products of its columns unchanged
-(`Fin.sum_prod_append_zero`).
+A product over the pairs {forward_lean}`Fin 2 → α` is the double product over their two entries, and
+a product over the triples {forward_lean}`Fin 3 → α` is the triple product over their three entries.
+More generally, a product over the tuples on {forward_lean}`Fin (n + 1)` splits off their first
+entry ({forward}`Fintype.prod_piFinSucc`). A product (or sum) over {forward_lean}`Fin R × Fin S`
+with reversed second coordinate $`S - 1 - j` reindexes as a double product (or sum) over
+{forward_lean}`Finset.range R` and {forward_lean}`Finset.range S`
+({forward}`Fintype.prod_fin_prod_rev`, {forward}`Fintype.sum_fin_prod_rev`). A double sum over pairs
+of paths {forward_lean}`Fin (i + 1) → X` and {forward_lean}`Fin (j + 1) → X` meeting at an endpoint
+is a sum over the paths of length $`i + j` ({forward}`Fin.sum_sum_ite_apply_last_eq_apply_zero`). A
+sum over the pairs $`(a, b)` with $`P(a)` and a fixed second entry $`b` is the sum over the $`a`
+with $`P(a)`. Appending zero columns to the rows of a nonempty family leaves the sum of the products
+of its columns unchanged ({forward}`Fin.sum_prod_append_zero`).
 
-Deleting the entry at position `p` of a tuple leaves its partial products up to `p` unchanged
-(`Fin.partialProd_removeNth_of_le`); in a group, the later partial products of the shortened tuple
-are those of the original one with the factor at `p` cancelled
-(`Fin.partialProd_removeNth_of_ge`).
+Deleting the entry at position $`p` of a tuple leaves its partial products up to $`p` unchanged
+({forward}`Fin.partialProd_removeNth_of_le`); in a group, the later partial products of the
+shortened tuple are those of the original one with the factor at $`p` cancelled
+({forward}`Fin.partialProd_removeNth_of_ge`).
 
-A strictly increasing list `a` on `Fin (n + 1)` in an additive group with a preorder (no
-compatibility between the two is needed) telescopes (`StrictMono.eq_add_sum_ite_sub`): `a k` is
-`a 0` plus the gaps below `a k`, and a finset sum of values in the list is the cardinality times
-`a 0` plus, for each gap, the number of elements above its lower threshold times the gap
-(`StrictMono.sum_eq_card_nsmul_add_sum_card_filter_nsmul_sub`).
+A strictly increasing list $`a` on {forward_lean}`Fin (n + 1)` in an additive group with a preorder
+(no compatibility between the two is needed) telescopes ({forward}`StrictMono.eq_add_sum_ite_sub`):
+$`a(k)` is $`a(0)` plus the gaps below $`a(k)`, and a finset sum of values in the list is the
+cardinality times $`a(0)` plus, for each gap, the number of elements above its lower threshold times
+the gap ({forward}`StrictMono.sum_eq_card_nsmul_add_sum_card_filter_nsmul_sub`).
 
-Mathlib's `finSigmaFinEquiv` places the pair `⟨i, k⟩`, `k < m i`, at `∑_{i' < i} m i' + k`
-(`val_finSigmaFinEquiv_eq_sum_filter`), so pairs with an earlier first entry come earlier
-(`finSigmaFinEquiv_lt_of_fst_lt`). Read as the positions of `r` consecutive blocks of lengths
-`m i`, the cyclic successor `finRotate` moves inside a block to the next position of that block
-(`Fin.finRotate_finSigmaFinEquiv_of_lt`), and from the last position of a block to the first
-position of the cyclically next block, when that block is nonempty
-(`Fin.finRotate_finSigmaFinEquiv_of_eq`). The list of values of a function on `Fin (∑ i, m i)`
-is the concatenation of the lists of its values on the blocks (`List.ofFn_sum`), as `List.ofFn_mul`
-says for blocks of equal length.
-For a multi-index `α : Fin n → ℕ`, the blocks of lengths `αᵢ` give the word
-`TauCeti.multiIndexWord α` listing each index `i` exactly `αᵢ` times, in increasing order
-(`TauCeti.card_filter_multiIndexWord_eq`); a product over its letters is the monomial
-`∏ᵢ gᵢ ^ αᵢ` (`TauCeti.prod_multiIndexWord`), and a sum over its letters is `∑ᵢ αᵢ • gᵢ`
-(`TauCeti.sum_multiIndexWord`).
+Mathlib's {name}`finSigmaFinEquiv` places the pair $`\langle i, k\rangle`, $`k < m(i)`, at
+$`\sum_{i' < i} m i' + k` ({forward}`val_finSigmaFinEquiv_eq_sum_filter`), so pairs with an earlier
+first entry come earlier ({forward}`finSigmaFinEquiv_lt_of_fst_lt`). Read as the positions of $`r`
+consecutive blocks of lengths $`m(i)`, the cyclic successor {name}`finRotate` moves inside a block
+to the next position of that block ({forward}`Fin.finRotate_finSigmaFinEquiv_of_lt`), and from the
+last position of a block to the first position of the cyclically next block, when that block is
+nonempty ({forward}`Fin.finRotate_finSigmaFinEquiv_of_eq`). The list of values of a function on
+{forward_lean}`Fin (∑ i, (m : Fin r → ℕ) i)` is the concatenation of the lists of its values on the
+blocks ({forward}`List.ofFn_sum`), as {name}`List.ofFn_mul` says for blocks of equal length. For a
+multi-index {forward_lean}`(α : Fin n → ℕ)`, the blocks of lengths $`\alpha_i` give the word
+{forward_lean}`TauCeti.multiIndexWord α` listing each index $`i` exactly $`\alpha_i` times, in
+increasing order ({forward}`TauCeti.card_filter_multiIndexWord_eq`); a product over its letters is
+the monomial $`\prod_i g_i^{\alpha_i}` ({forward}`TauCeti.prod_multiIndexWord`), and a sum over its
+letters is $`\sum_i \alpha_i \bullet g_i` ({forward}`TauCeti.sum_multiIndexWord`).
 
-The tuples `ω : ∀ i : Fin (n + 1), α i` with `P ω` are counted by their first entry
-(`Fin.card_filter_eq_sum_card_filter_cons`).
+The tuples $`\omega \in \prod_{i \in \operatorname{Fin}(n + 1)} \alpha(i)` with $`P \omega` are
+counted by their first entry ({forward}`Fin.card_filter_eq_sum_card_filter_cons`).
 -/
 
 public section
 
 namespace Fin
 
-/-- A sum over a closed initial interval in `Fin n` is a sum over a natural range. -/
+/-- A sum over a closed initial interval in {lean}`Fin n` is a sum over a natural range. -/
 theorem sum_Iic_eq_sum_range {M : Type*} [AddCommMonoid M] {n : ℕ}
     (f : ℕ → M) (k : Fin n) :
     ∑ j ∈ Finset.Iic k, f j = ∑ j ∈ Finset.range (k + 1), f j := by
   rw [Nat.range_succ_eq_Iic, ← Fin.map_valEmbedding_Iic, Finset.sum_map]
   rfl
 
-/-- Split a finite power sum into its constant term and its tail multiplied by `x`. -/
+/-- Split a finite power sum into its constant term and its tail multiplied by {lean}`x`. -/
 theorem sum_univ_mul_pow_succ {R : Type*} [Semiring R] {n : ℕ}
     (a : Fin (n + 1) → R) (x : R) :
     ∑ i, a i * x ^ (i : ℕ) = a 0 + (∑ i : Fin n, a i.succ * x ^ (i : ℕ)) * x := by
   rw [sum_univ_succ, Finset.sum_mul]
   simp only [Fin.val_zero, pow_zero, mul_one, Fin.val_succ, pow_succ, mul_assoc]
 
-/-- In the product over unordered pairs of indices, every entry occurs `n - 1` times. -/
+/-- In the product over unordered pairs of indices, every entry occurs $`n - 1` times. -/
 theorem prod_prod_Ioi_mul {M : Type*} [CommMonoid M] {n : ℕ} (a : Fin n → M) :
     (∏ i, ∏ j ∈ Finset.Ioi i, a i * a j) = (∏ i, a i) ^ (n - 1) := by
   rw [Finset.prod_prod_Ioi_mul_eq_prod_prod_off_diag (fun _ j ↦ a j)]
   simp [Finset.card_compl, ← Finset.prod_pow]
 
-/-- A product over the increasing pairs `i < j` of `Fin n` of a function of the underlying natural
-numbers, as a product over `i ∈ range n` and `j ∈ Ico (i + 1) n`. -/
-@[to_additive /-- A sum over the increasing pairs `i < j` of `Fin n` of a function of the
-underlying natural numbers, as a sum over `i ∈ range n` and `j ∈ Ico (i + 1) n`. -/]
+/-- A product over the increasing pairs $`i < j` of {lean}`Fin n` of a function of the underlying
+natural numbers, as a product over {forward_lean (ns := List)}`i ∈ range n` and
+{forward_lean (ns := Finset)}`j ∈ Ico (i + 1) n`.
+-/
+@[to_additive /-- A sum over the increasing pairs $`i < j` of {lean}`Fin n` of a function of the
+underlying natural numbers, as a sum over {forward_lean (ns := List)}`i ∈ range n` and
+{forward_lean (ns := Finset)}`j ∈ Ico (i + 1) n`. -/]
 theorem prod_prod_Ioi_eq_prod_range_prod_Ico {M : Type*} [CommMonoid M] (n : ℕ)
     (f : ℕ → ℕ → M) :
     ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, f i j =
@@ -155,35 +168,35 @@ theorem prod_prod_Ioi_eq_prod_range_prod_Ico {M : Type*} [CommMonoid M] (n : ℕ
   rw [Finset.Ico_add_one_left_eq_Ioo, ← Fin.map_valEmbedding_Ioi, Finset.prod_map]
   simp only [Fin.valEmbedding_apply]
 
-/-- Reindex the product omitting an index by the order-preserving map `Fin.succAbove`. -/
+/-- Reindex the product omitting an index by the order-preserving map {name}`Fin.succAbove`. -/
 @[to_additive /-- Reindex the sum omitting an index by the order-preserving map
-`Fin.succAbove`. -/]
+{name}`Fin.succAbove`. -/]
 theorem prod_univ_succAbove_eq_erase {M : Type*} [CommMonoid M] {n : ℕ}
     (f : Fin (n + 1) → M) (j : Fin (n + 1)) :
     (∏ i : Fin n, f (j.succAbove i)) = ∏ i ∈ Finset.univ.erase j, f i := by
   classical
   simp only [univ_succAbove n j, Finset.erase_cons, Finset.prod_map, coe_succAboveEmb]
 
-/-- A product over `Fin (n + 2)` splits off its first two indices. -/
-@[to_additive /-- A sum over `Fin (n + 2)` splits off its first two indices. -/]
+/-- A product over {lean}`Fin (n + 2)` splits off its first two indices. -/
+@[to_additive /-- A sum over {lean}`Fin (n + 2)` splits off its first two indices. -/]
 theorem prod_univ_succ_succ {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin (n + 2) → M) :
     ∏ i, f i = f 0 * f 1 * ∏ i : Fin n, f i.succ.succ := by
   rw [prod_univ_succ, prod_univ_succ, succ_zero_eq_one, mul_assoc]
 
-/-- A product over `Fin (n + 2)` splits off its last two indices. -/
-@[to_additive /-- A sum over `Fin (n + 2)` splits off its last two indices. -/]
+/-- A product over {lean}`Fin (n + 2)` splits off its last two indices. -/
+@[to_additive /-- A sum over {lean}`Fin (n + 2)` splits off its last two indices. -/]
 theorem prod_univ_castSucc_castSucc {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin (n + 2) → M) :
     ∏ i, f i = (∏ i : Fin n, f i.castSucc.castSucc) * f (last n).castSucc * f (last (n + 1)) := by
   rw [prod_univ_castSucc, prod_univ_castSucc]
 
-/-- A product over `Fin (n + 2)` splits off its first and last indices. -/
-@[to_additive /-- A sum over `Fin (n + 2)` splits off its first and last indices. -/]
+/-- A product over {lean}`Fin (n + 2)` splits off its first and last indices. -/
+@[to_additive /-- A sum over {lean}`Fin (n + 2)` splits off its first and last indices. -/]
 theorem prod_univ_castSucc_succ {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin (n + 2) → M) :
     ∏ i, f i = f 0 * (∏ i : Fin n, f i.castSucc.succ) * f (last (n + 1)) := by
   rw [prod_univ_succ, prod_univ_castSucc, succ_last, mul_assoc]
 
-/-- Splitting off the first index in `∑ₗ D l ∏_{l' ≠ l} A l'`, the sum over `l` of the product of
-`A` with its entry at `l` replaced by `D l`. -/
+/-- Splitting off the first index in $`\sum_l D(l) \prod_{l' \ne l} A(l')`, the sum over $`l` of the
+product of {lean}`A` with its entry at $`l` replaced by $`D(l)`. -/
 theorem sum_mul_prod_erase_succ {R : Type*} [CommSemiring R] {n : ℕ} (A D : Fin (n + 1) → R) :
     ∑ l, D l * ∏ l' ∈ Finset.univ.erase l, A l' =
       A 0 * ∑ m : Fin n, D m.succ * ∏ m' ∈ Finset.univ.erase m, A m'.succ +
@@ -240,16 +253,17 @@ theorem sum_univ_castSucc_sub_succ {G : Type*} [AddCommGroup G] {n : ℕ}
     ∑ i : Fin n, (f i.castSucc - f i.succ) = f 0 - f (last n) := by
   simpa only [neg_sub_neg] using sum_univ_succ_sub_castSucc (fun i ↦ -f i)
 
-/-- The ratios `f (finRotate n i) / f i` around a cycle multiply to one. -/
-@[to_additive /-- The increments `f (finRotate n i) - f i` around a cycle sum to zero. -/]
+/-- The ratios $`f(\operatorname{finRotate}(n, i)) / f(i)` around a cycle multiply to one. -/
+@[to_additive /-- The increments $`f(\operatorname{finRotate}(n, i)) - f(i)` around a cycle sum to
+zero. -/]
 theorem prod_univ_finRotate_div {G : Type*} [CommGroup G] {n : ℕ} (f : Fin n → G) :
     ∏ i, f (finRotate n i) / f i = 1 := by
   rw [Finset.prod_div_distrib, Equiv.prod_comp, div_self']
 
-/-- A product over `Fin (n + 1)` read backwards, as a product over `Finset.range (n + 1)` of the
-values at `n - i`. -/
-@[to_additive /-- A sum over `Fin (n + 1)` read backwards, as a sum over `Finset.range (n + 1)` of
-the values at `n - i`. -/]
+/-- A product over {lean}`Fin (n + 1)` read backwards, as a product over
+{lean}`Finset.range (n + 1)` of the values at $`n - i`. -/
+@[to_additive /-- A sum over {lean}`Fin (n + 1)` read backwards, as a sum over
+{lean}`Finset.range (n + 1)` of the values at $`n - i`. -/]
 theorem prod_univ_eq_prod_range_sub {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) :
     ∏ i, f i = ∏ i ∈ Finset.range (n + 1), f ⟨n - i, Nat.lt_succ_of_le (Nat.sub_le n i)⟩ := by
   rw [← prod_univ_eq_prod_range (fun i ↦ f ⟨n - i, Nat.lt_succ_of_le (Nat.sub_le n i)⟩),
@@ -269,14 +283,16 @@ theorem sum_univ_sub_eq_boundary_add_sum_jump {G : Type*} [AddCommGroup G] {n : 
   simp only [succ_castSucc, succ_last, castSucc_zero]
   rw [add_comm (f 0 0), add_sub_add_comm, add_comm]
 
-/-- The **Leibniz rule for front and back faces**. Let `α` and `β` assign values in a ring to the
-maps of vertices `Fin (p + 1) → Fin (p + q + 2)` and `Fin (q + 1) → Fin (p + q + 2)`. The
-alternating sum over the faces `j` of the products of `α` on the front `p`-face and `β` on the back
-`q`-face of `j` is the alternating sum of the faces of `α` on the front `(p + 1)`-face times `β` on
-the back `q`-face, plus `(-1) ^ p` times `α` on the front `p`-face times the alternating sum of the
-faces of `β` on the back `(q + 1)`-face. The faces `j ≤ p` give the first sum, the faces `j ≥ p + 1`
-the second, and the last face in the first sum cancels the first face in the second. This is the
-combinatorial core of the Leibniz rule for cup products of simplicial cochains. -/
+/-- The *Leibniz rule for front and back faces*. Let {lean}`α` and {lean}`β` assign values in a ring
+to the maps of vertices {lean}`Fin (p + 1) → Fin (p + q + 2)` and
+{lean}`Fin (q + 1) → Fin (p + q + 2)`. The alternating sum over the faces $`j` of the products of
+{lean}`α` on the front {lean}`p`-face and {lean}`β` on the back {lean}`q`-face of $`j` is the
+alternating sum of the faces of {lean}`α` on the front $`(p + 1)`-face times {lean}`β` on the back
+{lean}`q`-face, plus $`(-1)^p` times {lean}`α` on the front {lean}`p`-face times the alternating sum
+of the faces of {lean}`β` on the back $`(q + 1)`-face. The faces $`j \le p` give the first sum, the
+faces $`j \ge p + 1` the second, and the last face in the first sum cancels the first face in the
+second. This is the combinatorial core of the Leibniz rule for cup products of simplicial cochains.
+-/
 theorem sum_neg_one_pow_zsmul_mul_succAbove {A : Type*} [Ring A] {p q : ℕ}
     (α : (Fin (p + 1) → Fin (p + q + 2)) → A) (β : (Fin (q + 1) → Fin (p + q + 2)) → A) :
     ∑ j : Fin (p + q + 2), (-1 : ℤ) ^ (j : ℕ) •
@@ -314,10 +330,10 @@ theorem sum_neg_one_pow_zsmul_mul_succAbove {A : Type*} [Ring A] {p q : ℕ}
     · exact hα fun i ↦ by grind [val_succAbove]
     · exact hβ fun i ↦ by grind [val_succAbove]
 
-/-- Multiplying the products of a tuple on `Fin (k + 1)` with one index left out, over all `k + 1`
-choices of the omitted index, takes every entry `k` times. -/
-@[to_additive /-- Summing a tuple on `Fin (k + 1)` with one index left out, over all `k + 1`
-choices of the omitted index, counts every entry `k` times. -/]
+/-- Multiplying the products of a tuple on {lean}`Fin (k + 1)` with one index left out, over all
+$`k + 1` choices of the omitted index, takes every entry {lean}`k` times. -/
+@[to_additive /-- Summing a tuple on {lean}`Fin (k + 1)` with one index left out, over all $`k + 1`
+choices of the omitted index, counts every entry {lean}`k` times. -/]
 theorem prod_prod_succAbove {M : Type*} [CommMonoid M] {k : ℕ} (f : Fin (k + 1) → M) :
     ∏ j : Fin (k + 1), ∏ i : Fin k, f (j.succAbove i) = (∏ i, f i) ^ k := by
   classical
@@ -336,9 +352,9 @@ theorem prod_prod_succAbove {M : Type*} [CommMonoid M] {k : ℕ} (f : Fin (k + 1
 -- commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`,
 -- `LeanModularForms/HeckeRIngs/GLn/DiagonalCosets.lean`, where it is a step in the uniqueness of
 -- the Smith normal form; generalized here from `ℤ` to any commutative monoid.
-/-- **The leading entries of a divisibility chain divide any equally many entries.** Along a
-chain `d₀ ∣ d₁ ∣ ⋯`, the product of the first `k` entries divides the product of the entries
-at any `k` distinct positions. -/
+/-- *The leading entries of a divisibility chain divide any equally many entries.* Along a chain
+$`d_0 \mid d_1 \mid \cdots`, the product of the first {lean}`k` entries divides the product of the
+entries at any {lean}`k` distinct positions. -/
 theorem prod_castLE_dvd_prod_of_injective {M : Type*} [CommMonoid M] {n : ℕ} {d : Fin n → M}
     (hd : ∀ ⦃i j : Fin n⦄, i ≤ j → d i ∣ d j) {k : ℕ} (hk : k ≤ n) {f : Fin k → Fin n}
     (hf : Function.Injective f) :
@@ -360,9 +376,9 @@ theorem prod_castLE_dvd_prod_of_injective {M : Type*} [CommMonoid M] {n : ℕ} {
     exact mul_dvd_mul (ih (by omega) (hf.comp succAbove_right_injective))
       (hd (le_def.mpr hge))
 
-/-- **A tuple is determined by its leading partial sums.** If the sums of the first `k` entries
-of `a` and `b` agree for every `k ≤ n`, then `a = b`: entry `i` is what the sum of the first
-`i + 1` entries adds to the sum of the first `i`. -/
+/-- *A tuple is determined by its leading partial sums.* If the sums of the first $`k` entries of
+{lean}`a` and {lean}`b` agree for every $`k \le n`, then $`a = b`: entry $`i` is what the sum of the
+first $`i + 1` entries adds to the sum of the first $`i`. -/
 theorem eq_of_forall_sum_castLE_eq {M : Type*} [AddCommMonoid M] [IsLeftCancelAdd M] {n : ℕ}
     {a b : Fin n → M}
     (h : ∀ (k : ℕ) (hk : k ≤ n), ∑ j : Fin k, a (castLE hk j) = ∑ j : Fin k, b (castLE hk j)) :
@@ -373,10 +389,10 @@ theorem eq_of_forall_sum_castLE_eq {M : Type*} [AddCommMonoid M] [IsLeftCancelAd
   rw [h i i.isLt.le] at h₁
   exact (congrArg a (Fin.ext rfl)).trans ((add_left_cancel h₁).trans (congrArg b (Fin.ext rfl)))
 
-/-- A product over `Fin i` through `Fin.castLE` is the product over the indices of `Fin n` below
-`i`. -/
-@[to_additive /-- A sum over `Fin i` through `Fin.castLE` is the sum over the indices of `Fin n`
-below `i`. -/]
+/-- A product over {lean}`Fin i` through {name}`Fin.castLE` is the product over the indices of
+{lean}`Fin n` below {lean}`i`. -/
+@[to_additive /-- A sum over {lean}`Fin i` through {name}`Fin.castLE` is the sum over the indices of
+{lean}`Fin n` below {lean}`i`. -/]
 theorem prod_castLE_eq_prod_Iio {M : Type*} [CommMonoid M] {n : ℕ} (i : Fin n) (f : Fin n → M) :
     ∏ j : Fin i, f (castLE i.isLt.le j) = ∏ j ∈ Finset.Iio i, f j := by
   refine (Finset.prod_map Finset.univ (castLEEmb i.isLt.le) f).symm.trans
@@ -392,8 +408,8 @@ theorem sum_castLE_le_sum {M : Type*} [AddCommMonoid M] [Preorder M] [Canonicall
   calc ∑ j : Fin k, f (castLE hk j) = ∑ i ∈ Finset.univ.map (castLEEmb hk), f i := by simp
     _ ≤ ∑ i, f i := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
 
-/-- Filtering a product over `Fin n` to indices `< k` equals the product over `Fin k` via
-`Fin.castLE`. -/
+/-- Filtering a product over {lean}`Fin n` to indices $`< k` equals the product over {lean}`Fin k`
+via {name}`Fin.castLE`. -/
 theorem prod_ite_lt_eq_prod_castLE {M : Type*} [CommMonoid M] {n k : ℕ} (hk : k ≤ n)
     (f : Fin n → M) :
     ∏ i : Fin n, (if (i : ℕ) < k then f i else 1) = ∏ j : Fin k, f (castLE hk j) := by
@@ -403,17 +419,17 @@ theorem prod_ite_lt_eq_prod_castLE {M : Type*} [CommMonoid M] {n k : ℕ} (hk : 
     (fun i hi ↦ ⟨⟨i.val, (Finset.mem_filter.mp hi).right⟩, Finset.mem_univ _, Fin.ext rfl⟩)
     (fun _ _ ↦ rfl)).symm
 
-/-- A product over the indices of `Fin (n + 1)` satisfying a predicate splits off the first
+/-- A product over the indices of {lean}`Fin (n + 1)` satisfying a predicate splits off the first
 index. -/
-@[to_additive /-- A sum over the indices of `Fin (n + 1)` satisfying a predicate splits off the
-first index. -/]
+@[to_additive /-- A sum over the indices of {lean}`Fin (n + 1)` satisfying a predicate splits off
+the first index. -/]
 theorem prod_filter_univ_succ {M : Type*} [CommMonoid M] {n : ℕ} (P : Fin (n + 1) → Prop)
     [DecidablePred P] (f : Fin (n + 1) → M) :
     ∏ i with P i, f i = (if P 0 then f 0 else 1) * ∏ i : Fin n with P i.succ, f i.succ := by
   rw [Finset.prod_filter, prod_univ_succ, Finset.prod_filter]
 
-/-- The number of entries of `Fin.append x y` satisfying `p` is the sum of the
-corresponding counts for `x` and `y`. -/
+/-- The number of entries of {lean}`Fin.append x y` satisfying {lean}`p` is the sum of the
+corresponding counts for {lean}`x` and {lean}`y`. -/
 theorem card_filter_append {α : Type*} {m n : ℕ} (x : Fin m → α) (y : Fin n → α)
     (p : α → Prop) [DecidablePred p] :
     (Finset.univ.filter fun i : Fin (m + n) ↦ p (Fin.append x y i)).card =
@@ -421,24 +437,25 @@ theorem card_filter_append {α : Type*} {m n : ℕ} (x : Fin m → α) (y : Fin 
         (Finset.univ.filter fun i : Fin n ↦ p (y i)).card := by
   simp only [Finset.card_filter, Fin.sum_univ_add, Fin.append_left, Fin.append_right]
 
-/-- Appending `k` zero columns to the rows `v p` of a nonempty family leaves the sum of the
-products of the columns unchanged: each new column contributes the product `0`. -/
+/-- Appending {lean}`k` zero columns to the rows $`v(p)` of a nonempty family leaves the sum of the
+products of the columns unchanged: each new column contributes the product $`0`. -/
 theorem sum_prod_append_zero {ι R : Type*} [Fintype ι] [Nonempty ι] [CommSemiring R] {r k : ℕ}
     (v : ι → Fin r → R) :
     ∑ i : Fin (r + k), ∏ p, Fin.append (v p) (0 : Fin k → R) i = ∑ i, ∏ p, v p i := by
   simp [Fin.sum_univ_add, Finset.prod_const, Fintype.card_ne_zero]
 
-/-- A product over the indices of `Fin (n + 1)` below `k.succ` splits off its first index. -/
-@[to_additive /-- A sum over the indices of `Fin (n + 1)` below `k.succ` splits off the first
-index. -/]
+/-- A product over the indices of {lean}`Fin (n + 1)` below {lean}`k.succ` splits off its first
+index. -/
+@[to_additive /-- A sum over the indices of {lean}`Fin (n + 1)` below {lean}`k.succ` splits off the
+first index. -/]
 theorem prod_Iio_succ {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) (k : Fin n) :
     ∏ i ∈ Finset.Iio k.succ, f i = f 0 * ∏ i ∈ Finset.Iio k, f i.succ := by
   simp [← Finset.filter_gt_eq_Iio, prod_filter_univ_succ]
 
-/-- A product over the indices `l : Fin n` with `p l` and `l < j + 1` splits off the factor at `j`
-when `p j` holds. -/
-@[to_additive sum_filter_and_val_lt_add_one /-- A sum over the indices `l : Fin n` with `p l`
-and `l < j + 1` splits off the summand at `j` when `p j` holds. -/]
+/-- A product over the indices $`l` in {lean}`Fin n` with $`p(l)` and $`l < j + 1` splits off the
+factor at {lean}`j` when {lean}`p j` holds. -/
+@[to_additive sum_filter_and_val_lt_add_one /-- A sum over the indices $`l` in {lean}`Fin n` with
+$`p(l)` and $`l < j + 1` splits off the summand at {lean}`j` when {lean}`p j` holds. -/]
 theorem prod_filter_and_val_lt_add_one {M : Type*} [CommMonoid M] {n : ℕ} {p : Fin n → Prop}
     [DecidablePred p] (f : Fin n → M) {j : Fin n} (hj : p j) :
     ∏ l ∈ Finset.univ.filter (fun l : Fin n ↦ p l ∧ (l : ℕ) < j + 1), f l =
@@ -455,10 +472,10 @@ theorem prod_filter_and_val_lt_add_one {M : Type*} [CommMonoid M] {n : ℕ} {p :
       constructor <;> rintro ⟨h, h'⟩ <;> exact ⟨h, by omega⟩
   rw [this, Finset.prod_insert (by simp), mul_comm]
 
-/-- A partial product `f 0 * ⋯ * f (j - 1)` over `Fin n` gains the factor `f j` at the next
-step. -/
-@[to_additive /-- A partial sum `f 0 + ⋯ + f (j - 1)` over `Fin n` gains the term `f j` at the
-next step. -/]
+/-- A partial product $`f(0) \cdot \cdots \cdot f(j - 1)` over {lean}`Fin n` gains the factor
+$`f(j)` at the next step. -/
+@[to_additive /-- A partial sum $`f 0 + \cdots + f (j - 1)` over {lean}`Fin n` gains the term
+$`f(j)` at the next step. -/]
 theorem prod_filter_val_lt_succ {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin n → M) {j : ℕ}
     (hj : j < n) :
     ∏ l : Fin n with l.val < j + 1, f l = (∏ l : Fin n with l.val < j, f l) * f ⟨j, hj⟩ := by
@@ -469,7 +486,7 @@ theorem prod_filter_val_lt_succ {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin n 
     omega
   rw [hfilter, Finset.prod_insert (by simp), mul_comm]
 
-/-- If two filtered products over `Fin (n + 1)` agree, and their first factors are nonzero and
+/-- If two filtered products over {lean}`Fin (n + 1)` agree, and their first factors are nonzero and
 equal whenever the first index is selected, then the filtered products over the remaining indices
 agree. -/
 theorem prod_filter_succ_eq_of_prod_filter_eq {M : Type*} [CommMonoidWithZero M]
@@ -483,9 +500,9 @@ theorem prod_filter_succ_eq_of_prod_filter_eq {M : Type*} [CommMonoidWithZero M]
     exact mul_left_cancel₀ (h0 hP ▸ hf hP) h
   · simpa only [hP, ↓reduceIte, one_mul] using h
 
-/-- **Concatenating paths.** The pairs of paths `x` of length `i` and `y` of length `j` in `X`
-with the end point of `x` the starting point of `y` are the paths `w` of length `i + j`, split at
-the vertex `wᵢ`. -/
+/-- *Concatenating paths.* The pairs of paths $`x` of length {lean}`i` and $`y` of length {lean}`j`
+in {lean}`X` with the end point of $`x` the starting point of $`y` are the paths $`w` of length
+$`i + j`, split at the vertex $`w_i`. -/
 theorem sum_sum_ite_apply_last_eq_apply_zero {X N : Type*} [Fintype X] [DecidableEq X]
     [AddCommMonoid N] {i j n : ℕ} (h : i + j = n)
     (g : (Fin (i + 1) → X) → (Fin (j + 1) → X) → N) :
@@ -518,9 +535,9 @@ theorem sum_sum_ite_apply_last_eq_apply_zero {X N : Type*} [Fintype X] [Decidabl
       · simp only [show ¬ (i + t ≤ i) by omega, dite_false]
         exact congrArg p.2 (Fin.ext (by simp))
 
-/-- If the total product is `1`, the partial products satisfy the same successor
+/-- If the total product is $`1`, the partial products satisfy the same successor
 recurrence when the index wraps back to zero. -/
-@[to_additive /-- If the total sum is `0`, the partial sums satisfy the same successor
+@[to_additive /-- If the total sum is $`0`, the partial sums satisfy the same successor
 recurrence when the index wraps back to zero. -/]
 theorem partialProd_castSucc_finRotate_eq_mul_of_prod_eq_one {M : Type*} [CommMonoid M] {n : ℕ}
     (f : Fin n → M) (h : ∏ i, f i = 1) (i : Fin n) :
@@ -537,9 +554,10 @@ theorem partialProd_castSucc_finRotate_eq_mul_of_prod_eq_one {M : Type*} [CommMo
         simp only [val_castSucc, val_succ, coe_finRotate_of_ne_last hi]
       rw [hsucc, partialProd_succ]
 
-/-- Deleting the entry at position `p` does not change the partial products up to `p`. -/
-@[to_additive /-- Deleting the entry at position `p` does not change the partial sums up to
-`p`. -/]
+/-- Deleting the entry at position {lean}`p` does not change the partial products up to {lean}`p`.
+-/
+@[to_additive /-- Deleting the entry at position {lean}`p` does not change the partial sums up to
+{lean}`p`. -/]
 theorem partialProd_removeNth_of_le {M : Type*} [Monoid M] {n : ℕ} (f : Fin (n + 1) → M)
     {p l : Fin (n + 1)} (h : l ≤ p) :
     partialProd (p.removeNth f) l = partialProd f l.castSucc := by
@@ -550,10 +568,10 @@ theorem partialProd_removeNth_of_le {M : Type*} [Monoid M] {n : ℕ} (f : Fin (n
     rw [partialProd_succ, ih hl.le, removeNth_apply, succAbove_of_castSucc_lt _ _ hl,
       ← succ_castSucc, partialProd_succ]
 
-/-- After the deleted position `p`, a partial product of the shortened tuple is the corresponding
-partial product of the original tuple with the factor `f p` cancelled. -/
-@[to_additive /-- After the deleted position `p`, a partial sum of the shortened tuple is the
-corresponding partial sum of the original tuple with the term `f p` cancelled. -/]
+/-- After the deleted position {lean}`p`, a partial product of the shortened tuple is the
+corresponding partial product of the original tuple with the factor {lean}`f p` cancelled. -/
+@[to_additive /-- After the deleted position {lean}`p`, a partial sum of the shortened tuple is the
+corresponding partial sum of the original tuple with the term {lean}`f p` cancelled. -/]
 theorem partialProd_removeNth_of_ge {G : Type*} [Group G] {n : ℕ} (f : Fin (n + 1) → G)
     {p l : Fin (n + 1)} (h : p ≤ l) :
     partialProd (p.removeNth f) l =
@@ -573,8 +591,8 @@ end Fin
 
 namespace Fintype
 
-/-- A sum over the pairs `(a, b)` with `P a` and second entry `b` is the sum of the values at
-`(a, b)` over the `a` with `P a`. -/
+/-- A sum over the pairs $`(a, b)` with $`P(a)` and second entry {lean}`b` is the sum of the values
+at $`(a, b)` over the $`a` with $`P(a)`. -/
 theorem sum_filter_and_snd_eq {α β M : Type*} [Fintype α] [Fintype β] [DecidableEq β]
     [AddCommMonoid M] (h : α × β → M) (P : α → Prop) [DecidablePred P] (b : β) :
     ∑ x ∈ Finset.univ.filter (fun x : α × β ↦ P x.1 ∧ x.2 = b), h x =
@@ -583,26 +601,27 @@ theorem sum_filter_and_snd_eq {α β M : Type*} [Fintype α] [Fintype β] [Decid
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   by_cases hP : P a <;> simp [hP]
 
-/-- **A product over the pairs `Fin 2 → α`** is the double product over their two entries. -/
-@[to_additive /-- **A sum over the pairs `Fin 2 → α`** is the double sum over their two
+/-- *A product over the pairs {lean}`Fin 2 → α`* is the double product over their two entries. -/
+@[to_additive /-- *A sum over the pairs {lean}`Fin 2 → α`* is the double sum over their two
 entries. -/]
 theorem prod_finTwoArrow {α M : Type*} [Fintype α] [CommMonoid M] (f : (Fin 2 → α) → M) :
     ∏ w, f w = ∏ p, ∏ q, f ![p, q] := by
   rw [← (finTwoArrowEquiv α).symm.prod_comp, prod_prod_type]
   rfl
 
-/-- **A product over the triples `Fin 3 → α`** is the triple product over their three entries. -/
-@[to_additive /-- **A sum over the triples `Fin 3 → α`** is the triple sum over their three
+/-- *A product over the triples {lean}`Fin 3 → α`* is the triple product over their three entries.
+-/
+@[to_additive /-- *A sum over the triples {lean}`Fin 3 → α`* is the triple sum over their three
 entries. -/]
 theorem prod_finThreeArrow {α M : Type*} [Fintype α] [CommMonoid M] (f : (Fin 3 → α) → M) :
     ∏ w, f w = ∏ p, ∏ q, ∏ r, f ![p, q, r] := by
   rw [← (Fin.consEquiv fun _ ↦ α).prod_comp, prod_prod_type]
   exact Finset.prod_congr rfl fun p _ ↦ prod_finTwoArrow fun v ↦ f (Fin.cons p v)
 
-/-- **A product over the tuples on `Fin (n + 1)`** is the product, over their first entry `a`, of
-the product over the tuples `v` on the remaining indices, at `Fin.cons a v`. -/
-@[to_additive /-- **A sum over the tuples on `Fin (n + 1)`** is the sum, over their first entry
-`a`, of the sum over the tuples `v` on the remaining indices, at `Fin.cons a v`. -/]
+/-- *A product over the tuples on {lean}`Fin (n + 1)`* is the product, over their first entry $`a`,
+of the product over the tuples $`v` on the remaining indices, at {forward_lean}`Fin.cons a v`. -/
+@[to_additive /-- *A sum over the tuples on {lean}`Fin (n + 1)`* is the sum, over their first entry
+$`a`, of the sum over the tuples $`v` on the remaining indices, at {forward_lean}`Fin.cons a v`. -/]
 theorem prod_piFinSucc {n : ℕ} {α : Fin (n + 1) → Type*} [∀ i, Fintype (α i)] {M : Type*}
     [CommMonoid M] (f : (∀ i, α i) → M) :
     ∏ w, f w = ∏ a : α 0, ∏ v : ∀ i : Fin n, α i.succ, f (Fin.cons a v) := by
@@ -610,17 +629,18 @@ theorem prod_piFinSucc {n : ℕ} {α : Fin (n + 1) → Type*} [∀ i, Fintype (�
   simp [Fin.consEquiv_apply]
 
 open Finset in
-/-- Count the tuples `ω : ∀ i : Fin (n + 1), α i` with `P ω` by their first entry. -/
+/-- Count the tuples $`\omega \in \prod_{i \in \operatorname{Fin}(n + 1)} \alpha(i)` with
+$`P \omega` by their first entry. -/
 theorem _root_.Fin.card_filter_eq_sum_card_filter_cons {n : ℕ} {α : Fin (n + 1) → Type*}
     [∀ i, Fintype (α i)] (P : (∀ i, α i) → Prop) [DecidablePred P] :
     #{ω | P ω} = ∑ a, #{ω' : ∀ i : Fin n, α i.succ | P (Fin.cons a ω')} := by
   simp only [card_filter]
   exact sum_piFinSucc _
 
-/-- Reindexing a product over `Fin R × Fin S` with reversed second coordinate `S - 1 - j` as a
-double product over `Finset.range R` and `Finset.range S`. -/
-@[to_additive sum_fin_prod_rev /-- Reindexing a sum over `Fin R × Fin S` with reversed second
-coordinate `S - 1 - j` as a double sum over `Finset.range R` and `Finset.range S`. -/]
+/-- Reindexing a product over {lean}`Fin R × Fin S` with reversed second coordinate $`S - 1 - j` as
+a double product over {lean}`Finset.range R` and {lean}`Finset.range S`. -/
+@[to_additive sum_fin_prod_rev /-- Reindexing a sum over {lean}`Fin R × Fin S` with reversed second
+coordinate $`S - 1 - j` as a double sum over {lean}`Finset.range R` and {lean}`Finset.range S`. -/]
 theorem prod_fin_prod_rev {M : Type*} [CommMonoid M] (R S : ℕ) (f : ℕ → ℕ → M) :
     ∏ i : Fin R × Fin S, f i.1.val (S - 1 - i.2.val) =
       ∏ r ∈ Finset.range R, ∏ s ∈ Finset.range S, f r s := by
@@ -630,7 +650,8 @@ theorem prod_fin_prod_rev {M : Type*} [CommMonoid M] (R S : ℕ) (f : ℕ → �
 
 end Fintype
 
-/-- The position of the pair `⟨i, k⟩` in the lexicographic order is `∑_{i' < i} m i' + k`. -/
+/-- The position of the pair $`\langle i, k\rangle` in the lexicographic order is
+$`\sum_{i' < i} m i' + k`. -/
 theorem val_finSigmaFinEquiv_eq_sum_filter {r : ℕ} {m : Fin r → ℕ}
     (x : (i : Fin r) × Fin (m i)) :
     (finSigmaFinEquiv x : ℕ) = ∑ i ∈ Finset.univ.filter (· < x.1), m i + x.2 := by
@@ -663,8 +684,8 @@ open TauCeti
 
 variable {r : ℕ} {m : Fin r → ℕ}
 
-/-- The position of `⟨i, j⟩` in the concatenation is the total length of the blocks before `i`,
-plus `j`. -/
+/-- The position of $`\langle i, j\rangle` in the concatenation is the total length of the blocks
+before {lean}`i`, plus {lean}`j`. -/
 private theorem coe_finSigmaFinEquiv (i : Fin r) (j : Fin (m i)) :
     (finSigmaFinEquiv ⟨i, j⟩ : ℕ) = prefixSum i m + j := by
   rw [finSigmaFinEquiv_apply, prefixSum_eq_sum_castLE i.isLt.le]
@@ -679,8 +700,8 @@ theorem finRotate_finSigmaFinEquiv_of_lt (i : Fin r) (j : Fin (m i)) (h : (j : �
   simp only at hlt ⊢
   split_ifs <;> omega
 
-/-- The cyclic successor of the last position of a block is the first position `j'` of the
-cyclically next block; the existence of `j'` says that this block is nonempty. -/
+/-- The cyclic successor of the last position of a block is the first position {lean}`j'` of the
+cyclically next block; the existence of {lean}`j'` says that this block is nonempty. -/
 theorem finRotate_finSigmaFinEquiv_of_eq (i : Fin r) (j : Fin (m i)) (h : (j : ℕ) + 1 = m i)
     (j' : Fin (m (finRotate r i))) (hj' : (j' : ℕ) = 0) :
     finRotate _ (finSigmaFinEquiv ⟨i, j⟩) = finSigmaFinEquiv ⟨finRotate r i, j'⟩ := by
@@ -701,7 +722,7 @@ end Fin
 
 namespace List
 
-/-- The list of values of a function on the concatenation of blocks of lengths `m i` is the
+/-- The list of values of a function on the concatenation of blocks of lengths $`m(i)` is the
 concatenation of the lists of its values on the blocks. -/
 theorem ofFn_sum {α : Type*} {r : ℕ} {m : Fin r → ℕ} (f : Fin (∑ i, m i) → α) :
     ofFn f = (ofFn fun i => ofFn fun j => f (finSigmaFinEquiv ⟨i, j⟩)).flatten := by
@@ -733,20 +754,20 @@ theorem sum_finSuccAboveEquiv_last {M : Type*} [AddCommMonoid M] (n : ℕ)
   simpa only [finSuccAboveEquiv_last_apply] using
     Equiv.sum_comp (finSuccAboveEquiv (Fin.last n)) z
 
-/-- The word in the indices `Fin n` listing each index `i` exactly `αᵢ` times, in increasing
-order. Evaluating an iterated derivative on the directions of this word computes the monomial
-`∂^α` in directional derivatives. -/
+/-- The word in the indices {lean}`Fin n` listing each index $`i` exactly $`\alpha_i` times, in
+increasing order. Evaluating an iterated derivative on the directions of this word computes the
+monomial $`\partial^\alpha` in directional derivatives. -/
 def multiIndexWord {n : ℕ} (α : Fin n → ℕ) (j : Fin (∑ i, α i)) : Fin n :=
   (finSigmaFinEquiv.symm j).1
 
-/-- The letter of `TauCeti.multiIndexWord α` at a position in the block of `i` is `i`. -/
+/-- The letter of {lean}`TauCeti.multiIndexWord α` at a position in the block of $`i` is $`i`. -/
 @[simp]
 theorem multiIndexWord_finSigmaFinEquiv {n : ℕ} (α : Fin n → ℕ) (p : (i : Fin n) × Fin (α i)) :
     multiIndexWord α (finSigmaFinEquiv p) = p.1 := by
   simp [multiIndexWord]
 
 open Finset in
-/-- Each index `i` occurs exactly `αᵢ` times in `TauCeti.multiIndexWord α`. -/
+/-- Each index {lean}`i` occurs exactly $`\alpha_i` times in {lean}`TauCeti.multiIndexWord α`. -/
 @[simp]
 theorem card_filter_multiIndexWord_eq {n : ℕ} (α : Fin n → ℕ) (i : Fin n) :
     #{j | multiIndexWord α j = i} = α i := by
@@ -755,9 +776,10 @@ theorem card_filter_multiIndexWord_eq {n : ℕ} (α : Fin n → ℕ) (i : Fin n)
     Fintype.sum_sigma]
   simp [apply_ite]
 
-/-- A product over the letters of `TauCeti.multiIndexWord α` is the monomial `∏ᵢ gᵢ ^ αᵢ`. -/
-@[to_additive (attr := simp) /-- A sum over the letters of `TauCeti.multiIndexWord α` is
-`∑ᵢ αᵢ • gᵢ`. -/]
+/-- A product over the letters of {lean}`TauCeti.multiIndexWord α` is the monomial
+$`\prod_i g_i^{\alpha_i}`. -/
+@[to_additive (attr := simp) /-- A sum over the letters of {lean}`TauCeti.multiIndexWord α` is
+$`\sum_i \alpha_i \bullet g_i`. -/]
 theorem prod_multiIndexWord {n : ℕ} {M : Type*} [CommMonoid M] (α : Fin n → ℕ) (g : Fin n → M) :
     ∏ j, g (multiIndexWord α j) = ∏ i, g i ^ α i := by
   rw [← Fintype.prod_equiv finSigmaFinEquiv (fun p ↦ g p.1) _ fun p ↦ by simp]
@@ -767,8 +789,8 @@ end TauCeti
 
 namespace StrictMono
 
-/-- Telescoping a strictly increasing list `a` in an additive group with a preorder expresses
-`a k` as `a 0` plus the successive gaps below `a k`. -/
+/-- Telescoping a strictly increasing list {lean}`a` in an additive group with a preorder expresses
+{lean}`a k` as {lean}`a 0` plus the successive gaps below {lean}`a k`. -/
 theorem eq_add_sum_ite_sub {R : Type*} [AddCommGroup R] [Preorder R] [DecidableLT R] {n : ℕ}
     {a : Fin (n + 1) → R} (ha : StrictMono a)
     (k : Fin (n + 1)) : a k = a 0 +
@@ -783,9 +805,10 @@ theorem eq_add_sum_ite_sub {R : Type*} [AddCommGroup R] [Preorder R] [DecidableL
     rw [heq, Fin.sum_Iic_sub]
     rw [add_sub_cancel]
 
-/-- When a finite strictly increasing list in an additive group with a preorder contains the
-values of `c` on a finset `b`, the sum of `c` over `b` is its cardinality times `a 0` plus, for
-each successive gap, the number of elements above its lower threshold times the gap. -/
+/-- When a finite strictly increasing list in an additive group with a preorder contains the values
+of {lean}`c` on a finset {lean}`b`, the sum of {lean}`c` over {lean}`b` is its cardinality times
+{lean}`a 0` plus, for each successive gap, the number of elements above its lower threshold times
+the gap. -/
 theorem sum_eq_card_nsmul_add_sum_card_filter_nsmul_sub {R : Type*} [AddCommGroup R] [Preorder R]
     [DecidableLT R]
     {n : ℕ} {a : Fin (n + 1) → R}
@@ -813,8 +836,8 @@ end StrictMono
 
 namespace Fin
 
-/-- Splitting a product over all subsets `s : Finset (Fin n)` into `s = ∅` and nonempty subsets
-grouped by their maximum element `j : Fin n`. -/
+/-- Splitting a product over all subsets {forward_lean}`(s : Finset (Fin n))` into $`s = \emptyset`
+and nonempty subsets grouped by their maximum element {forward_lean}`(j : Fin n)`. -/
 @[to_additive
   /-- Splitting a sum over all subsets `s : Finset (Fin n)` into `s = ∅` and nonempty subsets
   grouped by their maximum element `j : Fin n`. -/]
@@ -844,9 +867,10 @@ theorem prod_univ_finset_eq_mul_prod_insert_max {M : Type*} [CommMonoid M] {n : 
     have hcast : Fin.castLE j.isLt.le ⟨x.val, hlt⟩ = x := Fin.ext (Fin.val_castLE _ _)
     exact ⟨⟨x.val, hlt⟩, hcast.symm ▸ hxs, hcast⟩
 
-/-- With `s := insert j (t.map (Fin.castLEEmb j.isLt.le))`, the product of `f` evaluated on the
-cut-set block sizes of `s` in `Fin (n + 1)` equals the product of `f` on the cut-set block sizes
-of `t` in `Fin (j.val + 1)` multiplied by `f (n - j.val)`. -/
+/-- With $`s` defined as {lean}`insert j (t.map (Fin.castLEEmb j.isLt.le))`, the product of
+{lean}`f` evaluated on the cut-set block sizes of $`s` in {lean}`Fin (n + 1)` equals the product of
+{lean}`f` on the cut-set block sizes of {lean}`t` in {lean}`Fin (j.val + 1)` multiplied by
+{lean}`f (n - j.val)`. -/
 @[to_additive
   /-- With `s := insert j (t.map (Fin.castLEEmb j.isLt.le))`, the sum of `f` evaluated on the
   cut-set block sizes of `s` in `Fin (n + 1)` equals the sum of `f` on the cut-set block sizes

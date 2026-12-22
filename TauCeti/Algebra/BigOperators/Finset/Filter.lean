@@ -9,60 +9,71 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered products
 
-Weakening the condition `P` of a filtered product over `s` to `P i ∨ i = c`, for a point `c`
-with `¬P c`, multiplies the product by the factor at `c` exactly when `c ∈ s`. This is the
+Weakening the condition $`P` of a filtered product over $`s` to $`P i \lor i = c`, for a point $`c`
+with $`\neg P c`, multiplies the product by the factor at $`c` exactly when $`c \in s`. This is the
 bookkeeping that adds a closed endpoint to a sum over the points of a finite set in an open
 interval.
 
-For a family `u` in a commutative monoid with levels `k : ι → ℕ`, if the products
-`∏_{i ∈ s} u i ^ (k i - j)` equal one for all `j`, then so do the products of the `u i` of each
-level `m ≥ 1`.
+For a family $`u` in a commutative monoid with levels $`k : \iota \to \mathbb{N}`, if the products
+$`\prod_{i \in s} u i^{k i - j}` equal one for all $`j`, then so do the products of the $`u(i)` of
+each level $`m \ge 1`.
 
 ## Main results
 
-* `Finset.prod_filter_or_eq_of_not`, `Finset.sum_filter_or_eq_of_not`: adjoining one point to
-  the condition of a filtered product or sum.
-* `Finset.prod_filter_eq_one_of_ne`, `Finset.sum_filter_eq_zero_of_ne`: a filtered product or sum
-  is trivial when every nontrivial factor fails the condition.
-* `Finset.prod_subtype_eq_prod_of_mem`, `Finset.sum_subtype_eq_sum_of_mem`: reindexing a product or
-  sum over `Subtype p` to a finite superset `s` when the factors on `s` outside `p` are trivial.
-* `Finset.prod_filter_eq_one_of_forall_prod_pow_tsub_eq_one`: the level products of a family are
-  trivial when all its truncated power products are.
-* `Finset.prod_filter_product`, `Finset.sum_filter_product`: rewriting a filtered product or sum
-  over `s ×ˢ t` as an iterated product or sum over `s` and the filtered fiber in `t`.
-* `Finset.prod_filter_product_product_and`, `Finset.sum_filter_product_product_and`: peeling the
-  last coordinate off a filtered product or sum over `s ×ˢ t ×ˢ u` with a conjunctive predicate.
-* `Finset.prod_prod_filter_eq_prod_pow_card`, `Finset.sum_sum_filter_eq_sum_card_nsmul`: a product
-  or sum over `k` of filtered products or sums over `i` counts, for each `i`, the `k` selecting it.
-* `Finset.prod_ite_one_eq_pow`, `Finset.sum_ite_zero_eq_nsmul`: multiplying (or summing) a constant
-  gated by `p` over `s` raises it to (or scales it by) `#{i ∈ s | p i}`.
-* `Finset.prod_ite_eq_pow_card_mul`, `Finset.sum_ite_eq_card_nsmul_add`: a two-valued product or
-  sum counts a baseline at every index and a correction at the indices satisfying the predicate.
-* `Finset.prod_subtype_le_eq_mul_lt`, `Finset.sum_subtype_le_eq_add_lt`: for an injective ranking,
-  the product or sum over `{j // o j ≤ o k}` splits off the `k`-th factor from `{j // o j < o k}`.
+* {forward}`Finset.prod_filter_or_eq_of_not`, {forward}`Finset.sum_filter_or_eq_of_not`: adjoining
+  one point to the condition of a filtered product or sum.
+* {forward}`Finset.prod_filter_eq_one_of_ne`, {forward}`Finset.sum_filter_eq_zero_of_ne`: a filtered
+  product or sum is trivial when every nontrivial factor fails the condition.
+* {forward}`Finset.prod_subtype_eq_prod_of_mem`, {forward}`Finset.sum_subtype_eq_sum_of_mem`:
+  reindexing a product or sum over {forward_lean}`Subtype p` to a finite superset $`s` when the
+  factors on $`s` outside $`p` are trivial.
+* {forward}`Finset.prod_filter_eq_one_of_forall_prod_pow_tsub_eq_one`: the level products of a
+  family are trivial when all its truncated power products are.
+* {forward}`Finset.prod_filter_product`, {forward}`Finset.sum_filter_product`: rewriting a filtered
+  product or sum over {forward_lean}`s ×ˢ t` as an iterated product or sum over $`s` and the
+  filtered fiber in $`t`.
+* {forward}`Finset.prod_filter_product_product_and`,
+  {forward}`Finset.sum_filter_product_product_and`: peeling the last coordinate off a filtered
+  product or sum over {forward_lean}`s ×ˢ t ×ˢ u` with a conjunctive predicate.
+* {forward}`Finset.prod_prod_filter_eq_prod_pow_card`,
+  {forward}`Finset.sum_sum_filter_eq_sum_card_nsmul`: a product or sum over $`k` of filtered
+  products or sums over $`i` counts, for each $`i`, the $`k` selecting it.
+* {forward}`Finset.prod_ite_one_eq_pow`, {forward}`Finset.sum_ite_zero_eq_nsmul`: multiplying (or
+  summing) a constant gated by $`p` over $`s` raises it to (or scales it by)
+  $`\#\{i \in s \mid p(i)\}`.
+* {forward}`Finset.prod_ite_eq_pow_card_mul`, {forward}`Finset.sum_ite_eq_card_nsmul_add`: a
+  two-valued product or sum counts a baseline at every index and a correction at the indices
+  satisfying the predicate.
+* {forward}`Finset.prod_subtype_le_eq_mul_lt`, {forward}`Finset.sum_subtype_le_eq_add_lt`: for an
+  injective ranking, the product or sum over
+  {forward_lean (ns := Finset)}`{j // (o : ι → ℕ) j ≤ o k}` splits off the $`k`-th factor from
+  {forward_lean (ns := Finset)}`{j // (o : ι → ℕ) j < o k}`.
 -/
 
 public section
 
 namespace Finset
 
-/-- Multiplying `if p i then a else 1` over `s` raises `a` to the number of elements of `s`
-satisfying `p`. -/
-@[to_additive /-- Summing `if p i then a else 0` over `s` scales `a` by the
-number of elements of `s` satisfying `p`. -/]
+/-- Multiplying {lean}`fun i => if p i then a else 1` over {lean}`s` raises {lean}`a` to the number
+of elements of {lean}`s` satisfying {lean}`p`. -/
+@[to_additive /-- Summing $`\text{if } p(i) \text{ then } a \text{ else } 0` over {lean}`s` scales
+{lean}`a` by the number of elements of {lean}`s` satisfying {lean}`p`. -/]
 theorem prod_ite_one_eq_pow {ι M : Type*} [CommMonoid M] (s : Finset ι) (p : ι → Prop)
     [DecidablePred p] (a : M) :
     (∏ i ∈ s, if p i then a else 1) = a ^ #{i ∈ s | p i} := by
   rw [← prod_filter, prod_const]
 
-/-- In a two-valued product, count `v` at every index and multiply by `u / v` at the indices
-satisfying `p`. -/
-@[to_additive sum_ite_eq_card_nsmul_add /-- In a two-valued sum, count `v` at every index and add
-`u - v` at the indices satisfying `p`. -/]
+/-- In a two-valued product, count {lean}`v` at every index and multiply by $`u / v` at the indices
+satisfying {lean}`p`. -/
+@[to_additive sum_ite_eq_card_nsmul_add /-- In a two-valued sum, count {lean}`v` at every index and
+add $`u - v` at the indices satisfying {lean}`p`. -/]
 theorem prod_ite_eq_pow_card_mul {ι M : Type*} [CommGroup M] (s : Finset ι) (p : ι → Prop)
     [DecidablePred p] (u v : M) :
     (∏ i ∈ s, if p i then u else v) = v ^ s.card * (u / v) ^ (s.filter p).card := by
@@ -70,32 +81,32 @@ theorem prod_ite_eq_pow_card_mul {ι M : Type*} [CommGroup M] (s : Finset ι) (p
   refine prod_congr rfl fun i _ ↦ ?_
   split_ifs <;> simp
 
-/-- Adjoining a point `c` with `¬P c` to the condition `P` of a filtered product over `s`
-multiplies it by the factor at `c` exactly when `c ∈ s`. -/
-@[to_additive /-- Adjoining a point `c` with `¬P c` to the condition `P` of a filtered sum over
-`s` adds the term at `c` exactly when `c ∈ s`. -/]
+/-- Adjoining a point {lean}`c` with $`\neg P c` to the condition {lean}`P` of a filtered product
+over {lean}`s` multiplies it by the factor at {lean}`c` exactly when $`c \in s`. -/
+@[to_additive /-- Adjoining a point {lean}`c` with $`\neg P c` to the condition {lean}`P` of a
+filtered sum over {lean}`s` adds the term at {lean}`c` exactly when $`c \in s`. -/]
 theorem prod_filter_or_eq_of_not {ι M : Type*} [DecidableEq ι] [CommMonoid M]
     (s : Finset ι) (f : ι → M) (P : ι → Prop) [DecidablePred P] {c : ι} (hc : ¬P c) :
     ∏ i ∈ s with P i ∨ i = c, f i = (∏ i ∈ s with P i, f i) * if c ∈ s then f c else 1 := by
   rw [filter_or, prod_union (by grind [disjoint_filter]), filter_eq']
   split_ifs <;> simp
 
-/-- If no index of `s` with a nontrivial factor satisfies `p`, the product of `f` over the indices
-of `s` satisfying `p` is `1`. -/
-@[to_additive /-- If no index of `s` with a nonzero term satisfies `p`, the sum of `f` over the
-indices of `s` satisfying `p` is `0`. -/]
+/-- If no index of {lean}`s` with a nontrivial factor satisfies {lean}`p`, the product of {lean}`f`
+over the indices of {lean}`s` satisfying {lean}`p` is $`1`. -/
+@[to_additive /-- If no index of {lean}`s` with a nonzero term satisfies {lean}`p`, the sum of
+{lean}`f` over the indices of {lean}`s` satisfying {lean}`p` is $`0`. -/]
 theorem _root_.Finset.prod_filter_eq_one_of_ne {ι M : Type*} [CommMonoid M] {s : Finset ι}
     {f : ι → M} {p : ι → Prop} [DecidablePred p] (h : ∀ i ∈ s, f i ≠ 1 → ¬p i) :
     ∏ i ∈ s with p i, f i = 1 :=
   prod_eq_one fun i hi =>
     by_contra fun hfi => h i (mem_filter.mp hi).1 hfi (mem_filter.mp hi).2
 
-/-- If `s` contains every element satisfying `p` and `f` equals `1` on `s` outside `p`, then the
-product of `f` over `Subtype p` equals its product over `s`. Unlike `Finset.prod_congr_set`, the
-ambient type `ι` need not be finite. -/
-@[to_additive /-- If `s` contains every element satisfying `p` and `f` vanishes on `s` outside `p`,
-then the sum of `f` over `Subtype p` equals its sum over `s`. Unlike `Finset.sum_congr_set`, the
-ambient type `ι` need not be finite. -/]
+/-- If {lean}`s` contains every element satisfying {lean}`p` and {lean}`f` equals $`1` on {lean}`s`
+outside {lean}`p`, then the product of {lean}`f` over {lean}`Subtype p` equals its product over
+{lean}`s`. Unlike {name}`Finset.prod_congr_set`, the ambient type {lean}`ι` need not be finite. -/
+@[to_additive /-- If {lean}`s` contains every element satisfying {lean}`p` and {lean}`f` vanishes on
+{lean}`s` outside {lean}`p`, then the sum of {lean}`f` over {lean}`Subtype p` equals its sum over
+{lean}`s`. Unlike {name}`Finset.sum_congr_set`, the ambient type {lean}`ι` need not be finite. -/]
 theorem prod_subtype_eq_prod_of_mem {ι M : Type*} [CommMonoid M]
     {p : ι → Prop} [Fintype (Subtype p)] (s : Finset ι)
     (hs : ∀ x, p x → x ∈ s) (f : ι → M) (hf : ∀ x ∈ s, ¬p x → f x = 1) :
@@ -104,8 +115,8 @@ theorem prod_subtype_eq_prod_of_mem {ι M : Type*} [CommMonoid M]
   rw [← prod_subtype (s.filter p) (by grind)]
   exact prod_filter_of_ne fun x hx hfx => by_contra (hfx <| hf x hx ·)
 
-/-- If `∏_{i ∈ s} u i ^ (k i - j) = 1` for every `j`, then the product of the `u i` with `k i = m`
-is `1` for every `m ≥ 1`. -/
+/-- If $`\prod_{i \in s} u i^{k i - j} = 1` for every $`j`, then the product of the $`u(i)` with
+$`k(i) = m` is $`1` for every $`m \ge 1`. -/
 theorem prod_filter_eq_one_of_forall_prod_pow_tsub_eq_one {ι M : Type*}
     [CommMonoid M] (s : Finset ι) (k : ι → ℕ) (u : ι → M)
     (h : ∀ j, ∏ i ∈ s, u i ^ (k i - j) = 1) {m : ℕ} (hm : 0 < m) :
@@ -134,21 +145,23 @@ theorem prod_filter_eq_one_of_forall_prod_pow_tsub_eq_one {ι M : Type*}
         split_ifs <;> first | omega | simp
     _ = 1 := hgt _
 
-/-- A product over a filtered Cartesian product `s ×ˢ t` equals the iterated product over `a ∈ s`
-and the filtered fiber `b ∈ t` satisfying `p a b`. -/
-@[to_additive /-- A sum over a filtered Cartesian product `s ×ˢ t` equals the iterated sum over
-`a ∈ s` and the filtered fiber `b ∈ t` satisfying `p a b`. -/]
+/-- A product over a filtered Cartesian product {lean}`s ×ˢ t` equals the iterated product over
+$`a \in s` and the filtered fiber $`b \in t` satisfying $`p(a, b)`. -/
+@[to_additive /-- A sum over a filtered Cartesian product {lean}`s ×ˢ t` equals the iterated sum
+over $`a \in s` and the filtered fiber $`b \in t` satisfying $`p(a, b)`. -/]
 theorem prod_filter_product {α β M : Type*} [CommMonoid M] (s : Finset α) (t : Finset β)
     (p : α → β → Prop) [DecidableRel p] (f : α → β → M) :
     (∏ e ∈ s ×ˢ t with p e.1 e.2, f e.1 e.2) = ∏ a ∈ s, ∏ b ∈ t with p a b, f a b := by
   simp_rw [prod_filter, prod_product]
 
-/-- A product over `s ×ˢ t ×ˢ u` filtered by `p x.1 x.2.1 ∧ q x.1 x.2.1 x.2.2` equals the product
-over pairs `e ∈ s ×ˢ t` satisfying `p e.1 e.2` of the inner product over `c ∈ u` satisfying
-`q e.1 e.2 c`. -/
-@[to_additive /-- A sum over `s ×ˢ t ×ˢ u` filtered by `p x.1 x.2.1 ∧ q x.1 x.2.1 x.2.2` equals the
-sum over pairs `e ∈ s ×ˢ t` satisfying `p e.1 e.2` of the inner sum over `c ∈ u` satisfying
-`q e.1 e.2 c`. -/]
+/-- A product over {lean}`s ×ˢ t ×ˢ u` filtered by
+{lean}`fun x : α × β × γ => p x.1 x.2.1 ∧ q x.1 x.2.1 x.2.2` equals the product over pairs
+{forward_lean}`e ∈ s ×ˢ t` satisfying {lean}`fun e : α × β => p e.1 e.2` of the inner product over
+$`c \in u` satisfying {lean}`fun (e : α × β) (c : γ) => q e.1 e.2 c`. -/
+@[to_additive /-- A sum over {lean}`s ×ˢ t ×ˢ u` filtered by
+{lean}`fun x : α × β × γ => p x.1 x.2.1 ∧ q x.1 x.2.1 x.2.2` equals the sum over pairs
+{forward_lean}`e ∈ s ×ˢ t` satisfying {lean}`fun e : α × β => p e.1 e.2` of the inner sum over
+$`c \in u` satisfying {lean}`fun (e : α × β) (c : γ) => q e.1 e.2 c`. -/]
 theorem prod_filter_product_product_and {α β γ M : Type*} [CommMonoid M]
     (s : Finset α) (t : Finset β) (u : Finset γ)
     (p : α → β → Prop) [DecidableRel p] (q : α → β → γ → Prop) [∀ a b, DecidablePred (q a b)]
@@ -159,11 +172,13 @@ theorem prod_filter_product_product_and {α β γ M : Type*} [CommMonoid M]
   refine prod_congr rfl fun a _ ↦ prod_congr rfl fun b _ ↦ ?_
   by_cases hp : p a b <;> simp [hp]
 
-/-- A product over `k ∈ s` of the products of `f` over the indices `i ∈ t` selected by `p i k` is
-the product over `i ∈ t` of `f i` raised to the number of `k ∈ s` selecting `i`. -/
-@[to_additive sum_sum_filter_eq_sum_card_nsmul /-- A sum over `k ∈ s` of the sums of `f` over the
-indices `i ∈ t` selected by `p i k` is the sum over `i ∈ t` of `f i`, counted as many times as there
-are `k ∈ s` selecting `i`. -/]
+/-- A product over $`k \in s` of the products of {lean}`f` over the indices $`i \in t` selected by
+$`p(i, k)` is the product over $`i \in t` of $`f(i)` raised to the number of $`k \in s` selecting
+$`i`.
+-/
+@[to_additive sum_sum_filter_eq_sum_card_nsmul /-- A sum over $`k \in s` of the sums of {lean}`f`
+over the indices $`i \in t` selected by $`p(i, k)` is the sum over $`i \in t` of $`f(i)`, counted as
+many times as there are $`k \in s` selecting $`i`. -/]
 theorem prod_prod_filter_eq_prod_pow_card {ι κ M : Type*} [CommMonoid M] (s : Finset κ)
     (t : Finset ι) (f : ι → M) (p : ι → κ → Prop) [∀ i, DecidablePred (p i)] :
     ∏ k ∈ s, ∏ i ∈ t with p i k, f i = ∏ i ∈ t, f i ^ #{k ∈ s | p i k} := by
@@ -172,12 +187,12 @@ theorem prod_prod_filter_eq_prod_pow_card {ι κ M : Type*} [CommMonoid M] (s : 
     prod_prod_bipartiteAbove_eq_prod_prod_bipartiteBelow (s := s) (t := t)
       (r := fun k i ↦ p i k) fun _ i ↦ f i
 
-/-- For an injective ranking `o : ι → α` into a linear order, the product over the closed initial
-segment `{j // o j ≤ o k}` equals `f k` times the product over the strict initial segment
-`{j // o j < o k}`. -/
-@[to_additive /-- For an injective ranking `o : ι → α` into a linear order, the sum over the closed
-initial segment `{j // o j ≤ o k}` equals `f k` plus the sum over the strict initial segment
-`{j // o j < o k}`. -/]
+/-- For an injective ranking $`o : \iota \to \alpha` into a linear order, the product over the
+closed initial segment {lean}`{j // o j ≤ o k}` equals {lean}`f k` times the product over the strict
+initial segment {lean}`{j // o j < o k}`. -/
+@[to_additive /-- For an injective ranking $`o : \iota \to \alpha` into a linear order, the sum over
+the closed initial segment {lean}`{j // o j ≤ o k}` equals {lean}`f k` plus the sum over the strict
+initial segment {lean}`{j // o j < o k}`. -/]
 theorem prod_subtype_le_eq_mul_lt {ι α M : Type*} [Fintype ι] [LinearOrder α] [CommMonoid M]
     {o : ι → α} (ho : Function.Injective o) (f : ι → M) (k : ι) :
     (∏ j : {j // o j ≤ o k}, f j) = f k * ∏ j : {j // o j < o k}, f j := by

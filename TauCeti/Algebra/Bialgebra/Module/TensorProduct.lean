@@ -8,29 +8,42 @@ module
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.TensorProduct.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproduct actions on tensor products of modules
 
-For a bialgebra `H` over a commutative semiring `R`, its coproduct acts on the tensor product
-of two `H`-modules. `BialgebraModule.Tensor` is a type synonym of the native `R`-tensor
-product, with this coproduct action. A synonym is necessary because the native tensor
-product's left-factor scalar action would otherwise compete with the coproduct action.
-The original factor `R`-module structures are retained; `tensorEquiv` identifies the base action
-with the native tensor action.
+For a bialgebra $`H` over a commutative semiring $`R`, its coproduct acts on the tensor product of
+two $`H`-modules. {forward (full := TauCeti.BialgebraModule.Tensor)}`BialgebraModule.Tensor` is a
+type synonym of the native $`R`-tensor product, with this coproduct action. A synonym is necessary
+because the native tensor product's left-factor scalar action would otherwise compete with the
+coproduct action. The original factor $`R`-module structures are retained;
+{forward (full := TauCeti.BialgebraModule.tensorEquiv)}`tensorEquiv` identifies the base action with
+the native tensor action.
 
-`tensorEquiv` identifies the underlying `R`-module with the native tensor product; `tmul`
-constructs pure tensors. `tensorMap` tensors native `H`-linear intertwiners.
+{forward (full := TauCeti.BialgebraModule.tensorEquiv)}`tensorEquiv` identifies the underlying
+$`R`-module with the native tensor product; {forward (full := TauCeti.BialgebraModule.tmul)}`tmul`
+constructs pure tensors. {forward (full := TauCeti.BialgebraModule.tensorMap)}`tensorMap` tensors
+native $`H`-linear intertwiners.
 
-The coproduct action restricts `tensorPairAction` along `Bialgebra.comulAlgHom`.
+The coproduct action restricts
+{forward_lean (ns := TauCeti.BialgebraModule.Tensor)}`tensorPairAction` along
+{name}`Bialgebra.comulAlgHom`.
 
-`BialgebraModule.Trivial` is the base semiring with `H` acting through its counit, and
-`counitMap` is the counit as an `H`-linear map from the regular module onto it. The
-associativity equivalence `assoc` (with its naturality `tensorMap_tensorMap_assoc` and pentagon
-coherence `assoc_pentagon`) and the unit equivalences `lid` and `rid` are the native
-tensor-product equivalences, which are `H`-linear by coassociativity and the two counit laws.
-Together with the trivial module these are the data of the monoidal structure on modules over a
-bialgebra; see C. Kassel, *Quantum Groups*, Chapter III.
+{forward (full := TauCeti.BialgebraModule.Trivial)}`BialgebraModule.Trivial` is the base semiring
+with $`H` acting through its counit, and
+{forward (full := TauCeti.BialgebraModule.counitMap)}`counitMap` is the counit as an $`H`-linear map
+from the regular module onto it. The associativity equivalence
+{forward (full := TauCeti.BialgebraModule.assoc)}`assoc` (with its naturality
+{forward (full := TauCeti.BialgebraModule.tensorMap_tensorMap_assoc)}`tensorMap_tensorMap_assoc` and
+pentagon coherence {forward (full := TauCeti.BialgebraModule.assoc_pentagon)}`assoc_pentagon`) and
+the unit equivalences {forward (full := TauCeti.BialgebraModule.lid)}`lid` and
+{forward (full := TauCeti.BialgebraModule.rid)}`rid` are the native tensor-product equivalences,
+which are $`H`-linear by coassociativity and the two counit laws. Together with the trivial module
+these are the data of the monoidal structure on modules over a bialgebra; see C. Kassel, _Quantum
+Groups_, Chapter III.
 -/
 
 public section
@@ -39,12 +52,12 @@ open scoped TensorProduct
 
 namespace TauCeti.BialgebraModule
 
-/-- The tensor product over `R`, with a separate carrier for the coproduct action of `H`.
+/-- The tensor product over {lean}`R`, with a separate carrier for the coproduct action of $`H`.
 
 The synonym separates that action from the native tensor product's left-factor action.
 The module structures reuse the native tensor structures locally;
-the action itself is characterized by `tensorEquiv_smul`.
-Its base action agrees with the native tensor action under `tensorEquiv`. -/
+the action itself is characterized by {forward}`tensorEquiv_smul`.
+Its base action agrees with the native tensor action under {forward}`tensorEquiv`. -/
 def Tensor (R _H M N : Type*) [CommSemiring R]
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] := M ⊗[R] N
 
@@ -66,7 +79,7 @@ variable (M N : Type*)
   [AddCommMonoid M] [Module R M] [Module H M] [IsScalarTower R H M]
   [AddCommMonoid N] [Module R N] [Module H N] [IsScalarTower R H N]
 
-/-- The representation of `H` on the native tensor product obtained from its coproduct. -/
+/-- The representation of {lean}`H` on the native tensor product obtained from its coproduct. -/
 noncomputable def tensorAction : H →ₐ[R] Module.End R (M ⊗[R] N) :=
   (tensorPairAction R M N).comp (Bialgebra.comulAlgHom R H)
 
@@ -81,7 +94,7 @@ theorem tensorAction_apply (h : H) (x : M ⊗[R] N) :
 
 /-- The base action is restriction of the coproduct action along the algebra map.
 
-For the canonical algebra structure when `H = R`, this presentation also aligns the two
+For the canonical algebra structure when $`H = R`, this presentation also aligns the two
 scalar actions.
 The underlying equivalence below identifies it with the original native tensor action.
 The priority keeps this presentation ahead of generic natural and integer scalar actions. -/
@@ -91,7 +104,7 @@ noncomputable instance (priority := 1100) : Module R (Tensor R H M N) :=
 /-- The coproduct module is compatible with the caller's base scalar action. -/
 instance : IsScalarTower R H (Tensor R H M N) := IsScalarTower.of_compHom R H (Tensor R H M N)
 
-/-- The underlying `R`-linear identification with the native tensor product. -/
+/-- The underlying {lean}`R`-linear identification with the native tensor product. -/
 noncomputable def tensorEquiv : Tensor R H M N ≃ₗ[R] M ⊗[R] N :=
   let e : Tensor R H M N ≃+ M ⊗[R] N := AddEquiv.refl _
   e.toLinearEquiv fun r x => LinearMap.congr_fun ((tensorAction R H M N).commutes r) x
@@ -175,7 +188,8 @@ variable {R H}
     | add y z hy hz => simpa only [map_add] using hadd _ _ hy hz
   simpa using h (tensorEquiv R H M N x)
 
-/-- Two `H`-linear maps from the coproduct tensor carrier agree if they agree on pure tensors. -/
+/-- Two {lean}`H`-linear maps from the coproduct tensor carrier agree if they agree on pure tensors.
+-/
 @[ext] theorem Tensor.ext {P : Type*} [AddCommMonoid P] [Module H P]
     {f g : Tensor R H M N →ₗ[H] P}
     (h : ∀ m n, f (tmul R H m n) = g (tmul R H m n)) : f = g := by
@@ -183,15 +197,16 @@ variable {R H}
   intro x
   exact Tensor.inductionOn x h fun x y hx hy ↦ by simp only [map_add, hx, hy]
 
-/-- The coproduct action on a pure tensor, in any finite representation `∑ᵢ h₁ᵢ ⊗ h₂ᵢ` of the
-coproduct of `h`: `h • (m ⊗ n) = ∑ᵢ h₁ᵢ • m ⊗ h₂ᵢ • n`. -/
+/-- The coproduct action on a pure tensor, in any finite representation
+$`\sum_i h_{1i} \otimes h_{2i}` of the coproduct of {lean}`h`:
+$`h \cdot (m \otimes n) = \sum_i h_{1i} \cdot m \otimes h_{2i} \cdot n`. -/
 theorem smul_tmul_eq_sum {h : H} {ι : Type*} (𝓡 : Coalgebra.Repr R h ι) (m : M) (n : N) :
     h • tmul R H m n = ∑ i ∈ 𝓡.index, tmul R H (𝓡.left i • m) (𝓡.right i • n) := by
   apply (tensorEquiv R H M N).injective
   simp [tensorEquiv_smul, tensorAction_apply, ← 𝓡.eq, map_sum]
 
-/-- An element with coproduct `a ⊗ a` acts on the coproduct tensor product as the tensor product
-of its actions on the two factors. -/
+/-- An element with coproduct $`a \otimes a` acts on the coproduct tensor product as the tensor
+product of its actions on the two factors. -/
 theorem tensorEquiv_smul_of_comul_eq_tmul {a : H} (ha : Coalgebra.comul (R := R) a = a ⊗ₜ[R] a)
     (x : Tensor R H M N) :
     tensorEquiv R H M N (a • x) =
@@ -212,7 +227,7 @@ variable {M' N' M'' N'' : Type*}
   [AddCommMonoid M''] [Module R M''] [Module H M''] [IsScalarTower R H M'']
   [AddCommMonoid N''] [Module R N''] [Module H N''] [IsScalarTower R H N'']
 
-/-- The tensor product of native `H`-linear intertwiners, for the coproduct actions. -/
+/-- The tensor product of native {lean}`H`-linear intertwiners, for the coproduct actions. -/
 noncomputable def tensorMap (f : M →ₗ[H] M') (g : N →ₗ[H] N') :
     Tensor R H M N →ₗ[H] Tensor R H M' N' where
   toAddHom := ((tensorEquiv R H M' N').symm.toLinearMap.comp
@@ -243,22 +258,22 @@ noncomputable def tensorMap (f : M →ₗ[H] M') (g : N →ₗ[H] N') :
 @[simp] theorem tensorMap_zero_right (f : M →ₗ[H] M') : tensorMap R H f (0 : N →ₗ[H] N') = 0 :=
   Tensor.ext fun _ _ => by simp
 
-/-- `tensorMap` is additive in its left intertwiner argument. -/
+/-- {name}`tensorMap` is additive in its left intertwiner argument. -/
 @[simp] theorem tensorMap_add_left (f₁ f₂ : M →ₗ[H] M') (g : N →ₗ[H] N') :
     tensorMap R H (f₁ + f₂) g = tensorMap R H f₁ g + tensorMap R H f₂ g :=
   Tensor.ext fun _ _ => by simp [add_tmul]
 
-/-- `tensorMap` is additive in its right intertwiner argument. -/
+/-- {name}`tensorMap` is additive in its right intertwiner argument. -/
 @[simp] theorem tensorMap_add_right (f : M →ₗ[H] M') (g₁ g₂ : N →ₗ[H] N') :
     tensorMap R H f (g₁ + g₂) = tensorMap R H f g₁ + tensorMap R H f g₂ :=
   Tensor.ext fun _ _ => by simp [tmul_add]
 
-/-- `tensorMap` commutes with finite sums in its left intertwiner argument. -/
+/-- {name}`tensorMap` commutes with finite sums in its left intertwiner argument. -/
 theorem tensorMap_sum_left {ι : Type*} (s : Finset ι) (f : ι → (M →ₗ[H] M')) (g : N →ₗ[H] N') :
     tensorMap R H (∑ i ∈ s, f i) g = ∑ i ∈ s, tensorMap R H (f i) g :=
   Tensor.ext fun _ _ => by simp [sum_tmul]
 
-/-- `tensorMap` commutes with finite sums in its right intertwiner argument. -/
+/-- {name}`tensorMap` commutes with finite sums in its right intertwiner argument. -/
 theorem tensorMap_sum_right {ι : Type*} (s : Finset ι) (f : M →ₗ[H] M') (g : ι → (N →ₗ[H] N')) :
     tensorMap R H f (∑ i ∈ s, g i) = ∑ i ∈ s, tensorMap R H f (g i) :=
   Tensor.ext fun _ _ => by simp [tmul_sum]
@@ -391,7 +406,7 @@ private theorem tensorPairAction_right (m : M) (n : N) (p : P) (t : H ⊗[R] H) 
       simp only [map_add, LinearMap.add_apply, TensorProduct.tmul_add, hs, hs']
     | tmul c d => simp
 
-/-- The underlying `R`-linear associativity equivalence of coproduct tensor products. -/
+/-- The underlying {lean}`R`-linear associativity equivalence of coproduct tensor products. -/
 private noncomputable def assocAux :
     Tensor R H (Tensor R H M N) P ≃ₗ[R] Tensor R H M (Tensor R H N P) :=
   (tensorEquiv R H (Tensor R H M N) P).trans <|
@@ -423,7 +438,7 @@ private theorem assocAux_smul (h : H) (x : Tensor R H (Tensor R H M N) P) :
       rw [← hr] at hl
       exact hl
 
-/-- The associativity equivalence of coproduct tensor products. It is `H`-linear because the
+/-- The associativity equivalence of coproduct tensor products. It is {lean}`H`-linear because the
 coproduct is coassociative. -/
 noncomputable def assoc :
     Tensor R H (Tensor R H M N) P ≃ₗ[H] Tensor R H M (Tensor R H N P) where
@@ -468,7 +483,7 @@ theorem tensorMap_tensorMap_comp_assoc (f : M →ₗ[H] M') (g : N →ₗ[H] N')
   | htmul m n => simp
   | hadd _ _ hx hy => simp only [add_tmul, map_add, hx, hy]
 
-/-- Pointwise naturality of the associativity equivalence with respect to `tensorMap`. -/
+/-- Pointwise naturality of the associativity equivalence with respect to {name}`tensorMap`. -/
 theorem tensorMap_tensorMap_assoc (f : M →ₗ[H] M') (g : N →ₗ[H] N') (h : P →ₗ[H] P')
     (x : Tensor R H (Tensor R H M N) P) :
     tensorMap R H f (tensorMap R H g h) (assoc R H M N P x) =
@@ -484,7 +499,8 @@ theorem tensorMap_tensorMap_comp_assoc_symm (f : M →ₗ[H] M') (g : N →ₗ[H
   | htmul n p => simp
   | hadd _ _ hx hy => simp only [tmul_add, map_add, hx, hy]
 
-/-- Pointwise naturality of the inverse associativity equivalence with respect to `tensorMap`. -/
+/-- Pointwise naturality of the inverse associativity equivalence with respect to {name}`tensorMap`.
+-/
 theorem tensorMap_tensorMap_assoc_symm (f : M →ₗ[H] M') (g : N →ₗ[H] N') (h : P →ₗ[H] P')
     (x : Tensor R H M (Tensor R H N P)) :
     tensorMap R H (tensorMap R H f g) h ((assoc R H M N P).symm x) =
@@ -497,8 +513,9 @@ section Pentagon
 
 variable (M N P) (Q : Type*) [AddCommMonoid Q] [Module R Q] [Module H Q] [IsScalarTower R H Q]
 
-/-- Mac Lane's pentagon identity for the coproduct tensor associativity equivalence: the two
-ways of reassociating `((M ⊗ N) ⊗ P) ⊗ Q` into `M ⊗ (N ⊗ (P ⊗ Q))` agree. -/
+/-- Mac Lane's pentagon identity for the coproduct tensor associativity equivalence: the two ways of
+reassociating $`((M \otimes N) \otimes P) \otimes Q` into $`M \otimes (N \otimes (P \otimes Q))`
+agree. -/
 theorem assoc_pentagon :
     (assoc R H (Tensor R H M N) P Q).trans (assoc R H M N (Tensor R H P Q)) =
       ((tensorCongr R H (assoc R H M N P) (LinearEquiv.refl H Q)).trans
@@ -514,7 +531,7 @@ theorem assoc_pentagon :
 
 variable {M N P Q}
 
-/-- Pointwise form of Mac Lane's pentagon identity for `BialgebraModule.assoc`. -/
+/-- Pointwise form of Mac Lane's pentagon identity for {name}`BialgebraModule.assoc`. -/
 theorem assoc_pentagon_apply (x : Tensor R H (Tensor R H (Tensor R H M N) P) Q) :
     assoc R H M N (Tensor R H P Q) (assoc R H (Tensor R H M N) P Q x) =
       tensorMap R H LinearMap.id (assoc R H N P Q).toLinearMap
@@ -528,11 +545,11 @@ end Coherence
 
 section Trivial
 
-/-- The base semiring `R`, with a separate carrier for the action of `H` through its counit.
+/-- The base semiring {lean}`R`, with a separate carrier for the action of $`H` through its counit.
 
-This trivial module is the unit for the coproduct tensor product. As for `Tensor`, the base
-action is restriction of the `H`-action along the algebra map, and `trivialEquiv` identifies
-it with the native action of `R` on itself. -/
+This trivial module is the unit for the coproduct tensor product. As for {name}`Tensor`, the base
+action is restriction of the $`H`-action along the algebra map, and {forward}`trivialEquiv`
+identifies it with the native action of {lean}`R` on itself. -/
 def Trivial (R _H : Type*) := R
 
 noncomputable instance (R H : Type*) [CommSemiring R] : AddCommMonoid (Trivial R H) :=
@@ -543,7 +560,7 @@ noncomputable instance (R H : Type*) [CommRing R] : AddCommGroup (Trivial R H) :
 
 variable (R H : Type*) [CommSemiring R] [Semiring H] [Bialgebra R H]
 
-/-- The action of `H` on the trivial module, through the counit. -/
+/-- The action of {lean}`H` on the trivial module, through the counit. -/
 @[no_expose] noncomputable instance : Module H (Trivial R H) :=
   (Module.compHom R (Bialgebra.counitAlgHom R H).toRingHom : Module H R)
 
@@ -555,7 +572,7 @@ noncomputable instance (priority := 1100) : Module R (Trivial R H) :=
 /-- The counit module is compatible with its base scalar action. -/
 instance : IsScalarTower R H (Trivial R H) := IsScalarTower.of_compHom R H (Trivial R H)
 
-/-- The underlying `R`-linear identification of the trivial module with `R`. -/
+/-- The underlying {lean}`R`-linear identification of the trivial module with {lean}`R`. -/
 noncomputable def trivialEquiv : Trivial R H ≃ₗ[R] R :=
   let e : Trivial R H ≃+ R := AddEquiv.refl _
   e.toLinearEquiv fun r x => by
@@ -564,7 +581,7 @@ noncomputable def trivialEquiv : Trivial R H ≃ₗ[R] R :=
     change Coalgebra.counit (R := R) (algebraMap R H r) * e x = r • e x
     rw [Bialgebra.counit_algebraMap, smul_eq_mul]
 
-/-- An element of `H` acts on the trivial module by multiplication by its counit. -/
+/-- An element of {lean}`H` acts on the trivial module by multiplication by its counit. -/
 @[simp]
 theorem trivialEquiv_smul (h : H) (x : Trivial R H) :
     trivialEquiv R H (h • x) = Coalgebra.counit (R := R) h * trivialEquiv R H x := by rfl
@@ -574,7 +591,8 @@ instance : Module.Finite R (Trivial R H) :=
   Module.Finite.of_surjective (trivialEquiv R H).symm.toLinearMap
     (trivialEquiv R H).symm.surjective
 
-/-- The counit, as an `H`-linear map from the regular module `H` to the trivial module. -/
+/-- The counit, as an {lean}`H`-linear map from the regular module {lean}`H` to the trivial module.
+-/
 noncomputable def counitMap : H →ₗ[H] Trivial R H where
   toFun h := (trivialEquiv R H).symm (Coalgebra.counit h)
   map_add' _ _ := by rw [map_add, map_add]
@@ -582,7 +600,7 @@ noncomputable def counitMap : H →ₗ[H] Trivial R H where
     rw [trivialEquiv_smul, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
       smul_eq_mul, RingHom.id_apply, Bialgebra.counit_mul]
 
-/-- Underneath, `counitMap` is the counit. -/
+/-- Underneath, {name}`counitMap` is the counit. -/
 @[simp]
 theorem trivialEquiv_counitMap (h : H) :
     trivialEquiv R H (counitMap R H h) = Coalgebra.counit (R := R) h :=
@@ -602,7 +620,7 @@ private theorem lid_tensorPairAction (r : Trivial R H) (m : M) (t : H ⊗[R] H) 
   | add t u ht hu => simp only [map_add, LinearMap.add_apply, ht, hu, add_smul, smul_add]
   | tmul a b => simp [mul_smul, smul_comm (Coalgebra.counit (R := R) a)]
 
-/-- The underlying `R`-linear left unit equivalence of the coproduct tensor product. -/
+/-- The underlying {lean}`R`-linear left unit equivalence of the coproduct tensor product. -/
 private noncomputable def lidAux : Tensor R H (Trivial R H) M ≃ₗ[R] M :=
   (tensorEquiv R H (Trivial R H) M).trans <|
     (TensorProduct.congr (trivialEquiv R H) (LinearEquiv.refl R M)).trans (TensorProduct.lid R M)
@@ -616,7 +634,7 @@ private theorem lidAux_smul (h : H) (x : Tensor R H (Trivial R H) M) :
     simp only [Coalgebra.rTensor_counit_comul, TensorProduct.lid_tmul, one_smul] at this
     simpa [lidAux, tensorAction_apply, smul_comm h] using this
 
-/-- The left unit equivalence of the coproduct tensor product. It is `H`-linear by the
+/-- The left unit equivalence of the coproduct tensor product. It is {lean}`H`-linear by the
 left counit law. -/
 noncomputable def lid : Tensor R H (Trivial R H) M ≃ₗ[H] M where
   __ := lidAux R H M
@@ -641,7 +659,7 @@ private theorem rid_tensorPairAction (m : M) (r : Trivial R H) (t : H ⊗[R] H) 
   | add t u ht hu => simp only [map_add, LinearMap.add_apply, ht, hu, add_smul, smul_add]
   | tmul a b => simp [mul_smul, smul_comm (Coalgebra.counit (R := R) b)]
 
-/-- The underlying `R`-linear right unit equivalence of the coproduct tensor product. -/
+/-- The underlying {lean}`R`-linear right unit equivalence of the coproduct tensor product. -/
 private noncomputable def ridAux : Tensor R H M (Trivial R H) ≃ₗ[R] M :=
   (tensorEquiv R H M (Trivial R H)).trans <|
     (TensorProduct.congr (LinearEquiv.refl R M) (trivialEquiv R H)).trans (TensorProduct.rid R M)
@@ -655,7 +673,7 @@ private theorem ridAux_smul (h : H) (x : Tensor R H M (Trivial R H)) :
     simp only [Coalgebra.lTensor_counit_comul, TensorProduct.rid_tmul, one_smul] at this
     simpa [ridAux, tensorAction_apply, smul_comm h] using this
 
-/-- The right unit equivalence of the coproduct tensor product. It is `H`-linear by the
+/-- The right unit equivalence of the coproduct tensor product. It is {lean}`H`-linear by the
 right counit law. -/
 noncomputable def rid : Tensor R H M (Trivial R H) ≃ₗ[H] M where
   __ := ridAux R H M

@@ -11,53 +11,62 @@ public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Algebra.Module.Basic
 import Mathlib.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Varying and permuting the factors of a list product in a ring
 
-In an `R`-algebra `A`, the product of a list is affine in each factor. In particular, shifting one
-factor `a` by the scalar `algebraMap R A c` changes the product by `c` times the product of the
-list with that factor deleted. This is the step that centres one letter of a word at a time.
+In an $`R`-algebra $`A`, the product of a list is affine in each factor. In particular, shifting one
+factor $`a` by the scalar $`\operatorname{algebraMap}_{R,A}(c)` changes the product by $`c` times
+the product of the list with that factor deleted. This is the step that centres one letter of a word
+at a time.
 
-A map `δ` of a possibly noncommutative, nonassociative semiring with cancellative addition
-obeying the Leibniz rule `δ (a * b) = δ a * b + a * δ b` sends an ordered product
-`f 0 * ⋯ * f (n - 1)`, bracketed to the right, to the sum, over the positions `k`, of the same
-product with the factor `f k` replaced by `δ (f k)`. The rule covers both a derivation of a
-commutative ring and the inner derivation `⁅a, -⁆` of an associative ring, which is how the
-commutator with a Lie generator acts on a word in a universal enveloping algebra.
+A map $`\delta` of a possibly noncommutative, nonassociative semiring with cancellative addition
+obeying the Leibniz rule $`\delta(a \cdot b) = \delta(a) \cdot b + a \cdot \delta(b)` sends an
+ordered product $`f(0) \cdot \cdots \cdot f(n - 1)`, bracketed to the right, to the sum, over the
+positions $`k`, of the same product with the factor $`f(k)` replaced by $`\delta(f(k))`. The rule
+covers both a derivation of a commutative ring and the inner derivation $`[a, -]` of an associative
+ring, which is how the commutator with a Lie generator acts on a word in a universal enveloping
+algebra.
 
-Expanding the `n`-th power of a finite sum in a noncommutative semiring gives one ordered
-product for every word of length `n` in the summands.
+Expanding the $`n`-th power of a finite sum in a noncommutative semiring gives one ordered
+product for every word of length $`n` in the summands.
 
-A ring homomorphism sending each scalar `c i • 1` to `d i • 1` carries the ordered product
-`(M₀ - c₀ • 1) ⋯ (M_{m-1} - c_{m-1} • 1)` to the ordered product of the images, as for a change
-of coefficients of matrices.
+A ring homomorphism sending each scalar $`c i \cdot 1` to $`d i \cdot 1` carries the ordered product
+$`(M_0 - c_0 \cdot 1) \cdots (M_{m-1} - c_{m-1} \cdot 1)` to the ordered product of the images, as
+for a change of coefficients of matrices.
 
-If the factors of an ordered product `x 0 * ⋯ * x (n - 1)` pairwise anticommute, permuting them
-multiplies the product by the sign of the permutation. The factors need not square to zero, so this
-covers graded-commutative rings such as Milnor K-theory, where a product with a repeated factor can
-be nonzero. A factor that anticommutes with all the others and does square to zero, such as a
-generator of an exterior algebra, kills every product in which it occurs twice.
+If the factors of an ordered product $`x(0) \cdot \cdots \cdot x(n - 1)` pairwise anticommute,
+permuting them multiplies the product by the sign of the permutation. The factors need not square to
+zero, so this covers graded-commutative rings such as Milnor K-theory, where a product with a
+repeated factor can be nonzero. A factor that anticommutes with all the others and does square to
+zero, such as a generator of an exterior algebra, kills every product in which it occurs twice.
 
 ## Main results
 
-* `List.prod_append_sub_algebraMap_cons`:
-  `(l₁ ++ (a - algebraMap R A c) :: l₂).prod = (l₁ ++ a :: l₂).prod - c • (l₁ ++ l₂).prod`.
-* `TauCeti.map_prod_ofFn_of_leibniz`: the Leibniz rule for an ordered product of `n` factors.
-* `TauCeti.map_list_prod_ofFn_sub_smul_one`: a ring homomorphism sending each `c i • 1` to
-  `d i • 1` maps `∏ (M i - c i • 1)` to `∏ (φ (M i) - d i • 1)`, in order.
-* `List.prod_ofFn_comp_swap_castSucc_succ`: interchanging two neighbouring anticommuting factors
-  negates the product.
-* `List.prod_ofFn_comp_perm`: for pairwise anticommuting factors,
-  `(ofFn (x ∘ σ)).prod = sign σ • (ofFn x).prod`.
-* `List.mul_prod_ofFn_comp_succAbove`: for pairwise anticommuting factors, moving `x j` from the
-  front of the product of the others to its position `j` costs the sign `(-1) ^ j`.
-* `List.prod_mul_eq_neg_one_pow_length_smul_mul`: moving a factor `y` that anticommutes with every
-  member of `l` past the product of `l` costs the sign `(-1) ^ l.length`.
-* `List.prod_mul_eq_zero_of_mem`, `List.prod_mul_prod_eq_zero_of_mem`: a square-zero factor `y`
-  anticommuting with the others and occurring twice kills the product.
-* `TauCeti.sum_pow_eq_sum_prod_ofFn`: in a noncommutative semiring, `(∑ i, f i) ^ n` is the sum
-  over all words `w : Fin n → ι` of the ordered products `f (w 0) * ⋯ * f (w (n - 1))`.
+* {forward}`List.prod_append_sub_algebraMap_cons`:
+  $`\operatorname{prod}(l_1 \mathbin{++} (a - \operatorname{algebraMap}_{R,A}(c)) :: l_2) = \operatorname{prod}(l_1 \mathbin{++} a :: l_2) - c \cdot \operatorname{prod}(l_1 \mathbin{++} l_2)`.
+* {forward}`TauCeti.map_prod_ofFn_of_leibniz`: the Leibniz rule for an ordered product of $`n`
+  factors.
+* {forward}`TauCeti.map_list_prod_ofFn_sub_smul_one`: a ring homomorphism sending each
+  $`c i \cdot 1` to $`d i \cdot 1` maps $`\prod (M(i) - c(i) \cdot 1)` to
+  $`\prod (\varphi(M(i)) - d(i) \cdot 1)`, in order.
+* {forward}`List.prod_ofFn_comp_swap_castSucc_succ`: interchanging two neighbouring anticommuting
+  factors negates the product.
+* {forward}`List.prod_ofFn_comp_perm`: for pairwise anticommuting factors,
+  $`\operatorname{prod}(\operatorname{ofFn}(x \circ \sigma)) = \operatorname{sign}(\sigma) \cdot \operatorname{prod}(\operatorname{ofFn}(x))`.
+* {forward}`List.mul_prod_ofFn_comp_succAbove`: for pairwise anticommuting factors, moving $`x(j)`
+  from the front of the product of the others to its position $`j` costs the sign $`(-1)^j`.
+* {forward}`List.prod_mul_eq_neg_one_pow_length_smul_mul`: moving a factor $`y` that anticommutes
+  with every member of $`l` past the product of $`l` costs the sign
+  $`(-1)^{\operatorname{length}(l)}`.
+* {forward}`List.prod_mul_eq_zero_of_mem`, {forward}`List.prod_mul_prod_eq_zero_of_mem`: a
+  square-zero factor $`y` anticommuting with the others and occurring twice kills the product.
+* {forward}`TauCeti.sum_pow_eq_sum_prod_ofFn`: in a noncommutative semiring,
+  $`\left(\sum_i f(i)\right)^n` is the sum over all words $`w : \operatorname{Fin}(n) \to \iota` of
+  the ordered products $`f(w(0)) \cdot \cdots \cdot f(w(n - 1))`.
 -/
 
 public section
@@ -68,8 +77,8 @@ section Algebra
 
 variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A]
 
-/-- Shifting the factor `a` of the product of `l₁ ++ a :: l₂` by the scalar `algebraMap R A c`
-subtracts `c` times the product of `l₁ ++ l₂`. -/
+/-- Shifting the factor {lean}`a` of the product of $`l_1 ++ a :: l_2` by the scalar
+{lean}`algebraMap R A c` subtracts {lean}`c` times the product of $`l_1 ++ l_2`. -/
 theorem prod_append_sub_algebraMap_cons (l₁ l₂ : List A) (a : A) (c : R) :
     (l₁ ++ (a - algebraMap R A c) :: l₂).prod = (l₁ ++ a :: l₂).prod - c • (l₁ ++ l₂).prod := by
   simp only [prod_append, prod_cons, sub_mul, mul_sub, Algebra.smul_def, Algebra.left_comm _ c]
@@ -104,10 +113,11 @@ theorem prod_ofFn_comp_swap_castSucc_succ {n : ℕ} (x : Fin (n + 1) → A) (i :
         Equiv.swap_apply_of_ne_of_ne (Fin.succ_ne_zero _).symm (Fin.succ_ne_zero _).symm,
         (Fin.succ_injective _).swap_apply]
 
-/-- **Permuting anticommuting factors.** If the members of a tuple `x` in a ring pairwise
-anticommute, then permuting the factors of the ordered product `x 0 * ⋯ * x (n - 1)` multiplies it
-by the sign of the permutation. Equal members are not required to square to zero: the hypothesis
-`x i * x j = -(x j * x i)` is only imposed for distinct indices `i ≠ j`. -/
+/-- *Permuting anticommuting factors.* If the members of a tuple {lean}`x` in a ring pairwise
+anticommute, then permuting the factors of the ordered product $`x(0) \cdot \cdots \cdot x(n - 1)`
+multiplies it by the sign of the permutation. Equal members are not required to square to zero: the
+hypothesis $`x(i) \cdot x(j) = -(x(j) \cdot x(i))` is only imposed for distinct indices $`i \ne j`.
+-/
 theorem prod_ofFn_comp_perm {n : ℕ} {x : Fin n → A}
     (hx : ∀ i j, i ≠ j → x i * x j = -(x j * x i)) (σ : Equiv.Perm (Fin n)) :
     (ofFn (x ∘ σ)).prod = Equiv.Perm.sign σ • (ofFn x).prod := by
@@ -127,9 +137,9 @@ theorem prod_ofFn_comp_perm {n : ℕ} {x : Fin n → A}
       rw [Equiv.Perm.coe_mul, ← Function.comp_assoc, hτ hxσ, hσ hx, Equiv.Perm.sign_mul,
         mul_comm, mul_smul]
 
-/-- **Moving a factor into place.** If the members of a tuple `x 0, …, x m` in a ring pairwise
-anticommute, then moving `x j` from the front of the ordered product of the others to its position
-`j` gives the sign `(-1) ^ j`. -/
+/-- *Moving a factor into place.* If the members of a tuple $`x 0, \ldots, x m` in a ring pairwise
+anticommute, then moving {lean}`x j` from the front of the ordered product of the others to its
+position {lean}`j` gives the sign $`(-1)^j`. -/
 theorem mul_prod_ofFn_comp_succAbove {m : ℕ} {x : Fin (m + 1) → A}
     (hx : ∀ i j, i ≠ j → x i * x j = -(x j * x i)) (j : Fin (m + 1)) :
     x j * (ofFn (x ∘ j.succAbove)).prod = (-1 : ℤ) ^ (j : ℕ) • (ofFn x).prod := by
@@ -137,9 +147,9 @@ theorem mul_prod_ofFn_comp_succAbove {m : ℕ} {x : Fin (m + 1) → A}
   rw [Equiv.Perm.sign_symm, Fin.sign_cycleRange, ofFn_succ, prod_cons] at h
   simpa [Fin.cycleRange_symm_succ, Function.comp_def, Units.smul_def] using h
 
-/-- **Moving a factor past a product.** If `y` anticommutes with every member of a list `l` in a
-ring, then moving `y` from the right of the product of `l` to its left gives the sign
-`(-1) ^ l.length`. -/
+/-- *Moving a factor past a product.* If {lean}`y` anticommutes with every member of a list
+{lean}`l` in a ring, then moving {lean}`y` from the right of the product of {lean}`l` to its left
+gives the sign {lean}`(-1) ^ l.length`. -/
 theorem prod_mul_eq_neg_one_pow_length_smul_mul {l : List A} {y : A}
     (hl : ∀ a ∈ l, a * y = -(y * a)) : l.prod * y = (-1 : ℤ) ^ l.length • (y * l.prod) := by
   induction l with
@@ -149,8 +159,9 @@ theorem prod_mul_eq_neg_one_pow_length_smul_mul {l : List A} {y : A}
       ← mul_assoc, hl a mem_cons_self, length_cons, pow_succ, mul_comm, mul_smul]
     simp [mul_assoc]
 
-/-- **A repeated square-zero factor kills a product.** If `y * y = 0` and `y` anticommutes with
-every member of a list `l` containing it, then the product of `l` followed by `y` vanishes. -/
+/-- *A repeated square-zero factor kills a product.* If $`y \cdot y = 0` and {lean}`y` anticommutes
+with every member of a list {lean}`l` containing it, then the product of {lean}`l` followed by
+{lean}`y` vanishes. -/
 theorem prod_mul_eq_zero_of_mem {l : List A} {y : A} (hy : y * y = 0)
     (hl : ∀ a ∈ l, a * y = -(y * a)) (hyl : y ∈ l) : l.prod * y = 0 := by
   induction l with
@@ -162,9 +173,9 @@ theorem prod_mul_eq_zero_of_mem {l : List A} {y : A} (hy : y * y = 0)
         mul_smul_comm, ← mul_assoc, hy, zero_mul, smul_zero]
     · rw [ih (fun b hb ↦ hl b (mem_cons_of_mem a hb)) hyl, mul_zero]
 
-/-- **A square-zero factor common to two products kills their product.** If `y * y = 0`, `y`
-anticommutes with every member of `l₁` and `l₂`, and `y` occurs in both lists, then
-`l₁.prod * l₂.prod = 0`. -/
+/-- *A square-zero factor common to two products kills their product.* If $`y \cdot y = 0`,
+{lean}`y` anticommutes with every member of {lean}`l₁` and {lean}`l₂`, and {lean}`y` occurs in both
+lists, then {lean}`l₁.prod * l₂.prod = 0`. -/
 theorem prod_mul_prod_eq_zero_of_mem {l₁ l₂ : List A} {y : A} (hy : y * y = 0)
     (hl : ∀ a ∈ l₁ ++ l₂, a * y = -(y * a)) (h₁ : y ∈ l₁) (h₂ : y ∈ l₂) :
     l₁.prod * l₂.prod = 0 := by
@@ -182,11 +193,12 @@ namespace TauCeti
 
 variable {A : Type*} [NonAssocSemiring A] [IsLeftCancelAdd A]
 
-/-- **The Leibniz rule for an ordered product.** On a semiring `A` with cancellative addition, a
-map `δ` with `δ (a * b) = δ a * b + a * δ b` sends the product `f 0 * (f 1 * ⋯ * f (n - 1))`,
-bracketed to the right as `List.prod` does, to the sum over `k` of the same product with its
-`k`-th factor replaced by `δ (f k)`. For `n = 0` this says `δ 1 = 0`. The semiring need be neither
-commutative nor associative, and `δ` need not be additive. -/
+/-- *The Leibniz rule for an ordered product.* On a semiring {lean}`A` with cancellative addition, a
+map {lean}`δ` with $`\delta(a \cdot b) = \delta(a) \cdot b + a \cdot \delta(b)` sends the product
+$`f(0) \cdot (f(1) \cdot \cdots \cdot f(n - 1))`, bracketed to the right as {name}`List.prod` does,
+to the sum over $`k` of the same product with its $`k`-th factor replaced by $`\delta(f(k))`. For
+$`n = 0` this says {lean}`δ 1 = 0`. The semiring need be neither commutative nor associative, and
+{lean}`δ` need not be additive. -/
 theorem map_prod_ofFn_of_leibniz (δ : A → A) (hδ : ∀ a b, δ (a * b) = δ a * b + a * δ b)
     {n : ℕ} (f : Fin n → A) :
     δ (List.ofFn f).prod = ∑ k, (List.ofFn (Function.update f k (δ (f k)))).prod := by
@@ -203,18 +215,19 @@ theorem map_prod_ofFn_of_leibniz (δ : A → A) (hδ : ∀ a b, δ (a * b) = δ 
       funext i
       simp only [Function.update_apply, Fin.succ_inj]
 
-/-- A ring homomorphism `φ` sending each `c i • 1` to `d i • 1` sends the ordered product
-`(M₀ - c₀ • 1) * ⋯ * (M_{m-1} - c_{m-1} • 1)` to
-`(φ M₀ - d₀ • 1) * ⋯ * (φ M_{m-1} - d_{m-1} • 1)`. -/
+/-- A ring homomorphism {lean}`φ` sending each $`c i \cdot 1` to $`d i \cdot 1` sends the ordered
+product $`(M_0 - c_0 \cdot 1) \cdot \cdots \cdot (M_{m-1} - c_{m-1} \cdot 1)` to
+$`(\varphi(M_0) - d_0 \cdot 1) \cdot \cdots \cdot (\varphi(M_{m-1}) - d_{m-1} \cdot 1)`. -/
 theorem map_list_prod_ofFn_sub_smul_one {R S B C Φ : Type*} [Ring R] [Ring S] [SMul B R]
     [SMul C S] [FunLike Φ R S] [RingHomClass Φ R S] (φ : Φ) {m : ℕ} (M : Fin m → R)
     {c : Fin m → B} {d : Fin m → C} (hφ : ∀ i, φ (c i • 1) = d i • 1) :
     φ (List.ofFn fun i ↦ M i - c i • 1).prod = (List.ofFn fun i ↦ φ (M i) - d i • 1).prod := by
   simp only [map_list_prod, List.map_ofFn, Function.comp_def, map_sub, hφ]
 
-/-- **Noncommutative multinomial expansion.** In a possibly noncommutative semiring, the `n`-th
-power of a finite sum `∑ i, f i` is the sum, over all words `w : Fin n → ι`, of the ordered
-products `f (w 0) * ⋯ * f (w (n - 1))`. -/
+/-- *Noncommutative multinomial expansion.* In a possibly noncommutative semiring, the {lean}`n`-th
+power of a finite sum {lean}`∑ i, f i` is the sum, over all words
+$`w : \operatorname{Fin}(n) \to \iota`, of the ordered products
+$`f(w(0)) \cdot \cdots \cdot f(w(n - 1))`. -/
 theorem sum_pow_eq_sum_prod_ofFn {ι R : Type*} [Fintype ι] [Semiring R] (f : ι → R) (n : ℕ) :
     (∑ i, f i) ^ n = ∑ w : Fin n → ι, (List.ofFn fun j ↦ f (w j)).prod := by
   induction n with

@@ -11,30 +11,33 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Layer-cake counting for families of natural numbers
 
-For a family `k` of natural numbers indexed by a finite set `s`, slice the values at every level
-`j` and count the indices above it, `Nⱼ = #{i ∈ s | j < kᵢ}`. Each index is counted once at every
-level below its value, so `∑ⱼ Nⱼ = ∑ᵢ kᵢ`, and each pair of indices is counted together at every
-level below both values, so `∑ⱼ Nⱼ² = ∑_{i, i'} min kᵢ k_{i'}`.
+For a family $`k` of natural numbers indexed by a finite set $`s`, slice the values at every level
+$`j` and count the indices above it, $`N_j = \#\{i \in s \mid j < k_i\}`. Each index is counted once
+at every level below its value, so $`\sum_j N_j = \sum_i k_i`, and each pair of indices is counted
+together at every level below both values, so $`\sum_j N_j^2 = \sum_{i, i'} \min(k_i, k_{i'})`.
 
-Combining the two gives the exponent identity behind the Conway–Sloane form of the local density
-of a diagonal Jordan form `diag(uᵢ pᵏⁱ)` at an odd prime: the exponent
-`∑ⱼ binom(Nⱼ + 1, 2)` of the density, doubled, plus the exponent `∑_{i, i'} (k_{i'} - kᵢ)⁺` of the
-cross terms of the `p`-mass, is `(n + 1) ∑ kᵢ`.
+Combining the two gives the exponent identity behind the Conway–Sloane form of the local density of
+a diagonal Jordan form $`\operatorname{diag}(u_i(p^{ki}))` at an odd prime: the exponent
+$`\sum_j \binom{N_j + 1}{2}` of the density, doubled, plus the exponent
+$`\sum_{i, i'} (k_{i'} - k_i)^+` of the cross terms of the $`p`-mass, is $`(n + 1) \sum k_i`.
 
 ## Main results
 
-* `Finset.sum_range_card_filter_lt`: `∑_{j < K} #{i ∈ s | j < kᵢ} = ∑_{i ∈ s} kᵢ` when every `kᵢ`
-  is at most `K`.
-* `Finset.sum_sum_min_eq_sum_card_filter_mul_card_filter` counts pairs from two families at
+* {forward}`Finset.sum_range_card_filter_lt`:
+  $`\sum_{j < K} \#\{i \in s \mid j < k_i\} = \sum_{i \in s} k_i` when every $`k_i` is at most $`K`.
+* {forward}`Finset.sum_sum_min_eq_sum_card_filter_mul_card_filter` counts pairs from two families at
   each level up to any bound on their pairwise minima.
-* `Finset.sum_sum_min_eq_sum_sq_card_filter` specializes this count to a single family,
-  giving `∑_{i, i' ∈ s} min kᵢ k_{i'} = ∑_{j < K} #{i ∈ s | j < kᵢ}²`.
-* `Finset.two_mul_sum_range_choose_add_sum_sum_tsub`:
-  `2 ∑_{j < max k} binom(Nⱼ + 1, 2) + ∑_{i, i'} (k_{i'} - kᵢ) = (#s + 1) ∑ kᵢ`.
+* {forward}`Finset.sum_sum_min_eq_sum_sq_card_filter` specializes this count to a single family,
+  giving $`\sum_{i, i' \in s} \min(k_i, k_{i'}) = \sum_{j < K} \#\{i \in s \mid j < k_i\}^2`.
+* {forward}`Finset.two_mul_sum_range_choose_add_sum_sum_tsub`:
+  $`2 \sum_{j < \max k} \binom{N_j + 1}{2} + \sum_{i, i'} (k_{i'} - k_i) = (\#s + 1) \sum k_i`.
 -/
 
 public section
@@ -43,8 +46,8 @@ namespace Finset
 
 variable {ι κ : Type*} (s : Finset ι) (k : ι → ℕ)
 
-/-- **Layer-cake counting.** If every `kᵢ` with `i ∈ s` is at most `K`, then counting at each level
-`j < K` the indices with `j < kᵢ` gives `∑_{i ∈ s} kᵢ`. -/
+/-- *Layer-cake counting.* If every $`k_i` with $`i \in s` is at most {lean}`K`, then counting at
+each level $`j < K` the indices with $`j < k_i` gives $`\sum_{i \in s} k_i`. -/
 theorem sum_range_card_filter_lt {K : ℕ} (hK : ∀ i ∈ s, k i ≤ K) :
     ∑ j ∈ range K, #{i ∈ s | j < k i} = ∑ i ∈ s, k i := by
   simp_rw [card_filter]
@@ -53,9 +56,9 @@ theorem sum_range_card_filter_lt {K : ℕ} (hK : ∀ i ∈ s, k i ≤ K) :
   rw [← card_filter, show {j ∈ range K | j < k i} = range (k i) by
     ext j; simp only [mem_filter, mem_range]; have := hK i hi; omega, card_range]
 
-/-- **Layer-cake counting for two families.** The sum of pairwise minima of two families of
+/-- *Layer-cake counting for two families.* The sum of pairwise minima of two families of
 natural numbers is the sum over levels of the products of their counts above that level.
-Only the pairwise minima need to be bounded by `K`. -/
+Only the pairwise minima need to be bounded by {lean}`K`. -/
 theorem sum_sum_min_eq_sum_card_filter_mul_card_filter (t : Finset κ) (l : κ → ℕ) {K : ℕ}
     (hK : ∀ i ∈ s, ∀ j ∈ t, min (k i) (l j) ≤ K) :
     (∑ i ∈ s, ∑ j ∈ t, min (k i) (l j)) =
@@ -66,18 +69,18 @@ theorem sum_sum_min_eq_sum_card_filter_mul_card_filter (t : Finset κ) (l : κ �
   refine sum_congr rfl fun a _ => ?_
   simp only [lt_min_iff, filter_product (fun i => a < k i) (fun j => a < l j), card_product]
 
-/-- **Layer-cake counting for pairs.** If every `kᵢ` with `i ∈ s` is at most `K`, the sum of
-pairwise minima equals the sum over levels `j < K` of the squared counts above `j`. -/
+/-- *Layer-cake counting for pairs.* If every $`k_i` with $`i \in s` is at most {lean}`K`, the sum
+of pairwise minima equals the sum over levels $`j < K` of the squared counts above $`j`. -/
 theorem sum_sum_min_eq_sum_sq_card_filter (K : ℕ) (hK : ∀ i ∈ s, k i ≤ K) :
     (∑ i ∈ s, ∑ j ∈ s, min (k i) (k j)) = ∑ a ∈ range K, #{i ∈ s | a < k i} ^ 2 := by
   simpa only [sq] using sum_sum_min_eq_sum_card_filter_mul_card_filter s k s k (K := K)
     fun i hi _ _ => (min_le_left _ _).trans (hK i hi)
 
-/-- **The Conway–Sloane exponent identity.** Twice `∑_{j < max k} binom(Nⱼ + 1, 2)`, where
-`Nⱼ = #{i ∈ s | j < kᵢ}`, plus `∑_{i, i' ∈ s} (k_{i'} - kᵢ)` (truncated subtraction) is
-`(#s + 1) ∑_{i ∈ s} kᵢ`. The first sum is the exponent of `p` in the local density of the
-diagonal Jordan form `diag(uᵢ pᵏⁱ)` at an odd prime, the second is the exponent of `√p` in the
-cross terms of its Conway–Sloane `p`-mass. -/
+/-- *The Conway–Sloane exponent identity.* Twice $`\sum_{j < \max k} \binom{N_j + 1}{2}`, where
+$`N_j = \#\{i \in s \mid j < k_i\}`, plus $`\sum_{i, i' \in s} (k_{i'} - k_i)` (truncated
+subtraction) is $`(\#s + 1) \sum_{i \in s} k_i`. The first sum is the exponent of $`p` in the local
+density of the diagonal Jordan form $`\operatorname{diag}(u_i(p^{ki}))` at an odd prime, the second
+is the exponent of $`\sqrt{p}` in the cross terms of its Conway–Sloane $`p`-mass. -/
 theorem two_mul_sum_range_choose_add_sum_sum_tsub :
     2 * ∑ j ∈ range (s.sup k), (#{i ∈ s | j < k i} + 1).choose 2 +
         ∑ i ∈ s, ∑ i' ∈ s, (k i' - k i) =

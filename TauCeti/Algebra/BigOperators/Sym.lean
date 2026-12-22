@@ -10,23 +10,26 @@ public import Mathlib.Data.Finset.Sym
 import Mathlib.Algebra.BigOperators.Sym
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over unordered pairs by their increasing representatives
 
-Over a linear order, a finset `F` of unordered pairs from `s` with no diagonal pair `s(a, a)` has
-one element for each increasing pair `a < b` of `s` with `s(a, b) ∈ F`. Summing a function over
-`F` is therefore a double sum over `s` restricted to `a < b`
-(`Finset.sum_eq_sum_sum_ite_lt_of_subset_sym2`); this is Mathlib's
-`Finset.sum_sym2_filter_not_isDiag` restricted to `F`, written as a double sum so that it can be
-compared term by term with other double sums over `a < b`. Over a finite type the cardinality form
-is `Finset.card_eq_sum_sum_ite_lt_of_forall_mk_notMem`.
+Over a linear order, a finset $`F` of unordered pairs from $`s` with no diagonal pair $`s(a, a)` has
+one element for each increasing pair $`a < b` of $`s` with $`s(a, b) \in F`. Summing a function over
+$`F` is therefore a double sum over $`s` restricted to $`a < b`
+({forward}`Finset.sum_eq_sum_sum_ite_lt_of_subset_sym2`); this is Mathlib's
+{name}`Finset.sum_sym2_filter_not_isDiag` restricted to $`F`, written as a double sum so that it can
+be compared term by term with other double sums over $`a < b`. Over a finite type the cardinality
+form is {forward}`Finset.card_eq_sum_sum_ite_lt_of_forall_mk_notMem`.
 
-Without an order, every unordered pair `s(a, b)` with `a ≠ b` comes from exactly the two ordered
-pairs `(a, b)` and `(b, a)`, so a double sum over ordered pairs of distinct points is twice the sum
-over the non-diagonal unordered pairs (`Finset.sum_sum_ite_eq_two_nsmul_sum_sym2`). Pair
-interactions written over unordered pairs, such as the Hamiltonian of a lattice spin system, are
-compared with their ordered-pair form through it.
+Without an order, every unordered pair $`s(a, b)` with $`a \ne b` comes from exactly the two ordered
+pairs $`(a, b)` and $`(b, a)`, so a double sum over ordered pairs of distinct points is twice the
+sum over the non-diagonal unordered pairs ({forward}`Finset.sum_sum_ite_eq_two_nsmul_sum_sym2`).
+Pair interactions written over unordered pairs, such as the Hamiltonian of a lattice spin system,
+are compared with their ordered-pair form through it.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace Finset
 
 variable {α : Type*} [LinearOrder α]
 
-/-- A sum over a finset `F ⊆ s.sym2` of unordered pairs without diagonal pairs is a double sum over
-the increasing pairs `a < b` of `s`. -/
+/-- A sum over a finset {lean}`F ⊆ s.sym2` of unordered pairs without diagonal pairs is a double sum
+over the increasing pairs $`a < b` of {lean}`s`. -/
 theorem sum_eq_sum_sum_ite_lt_of_subset_sym2 {M : Type*} [AddCommMonoid M] {s : Finset α}
     {F : Finset (Sym2 α)} (hFs : F ⊆ s.sym2) (hF : ∀ a ∈ s, s(a, a) ∉ F) (f : Sym2 α → M) :
     ∑ e ∈ F, f e = ∑ a ∈ s, ∑ b ∈ s, if a < b ∧ s(a, b) ∈ F then f s(a, b) else 0 := by
@@ -62,7 +65,7 @@ theorem sum_eq_sum_sum_ite_lt_of_subset_sym2 {M : Type*} [AddCommMonoid M] {s : 
         simp only [ite_and]
 
 /-- Over a finite linear order, a finset of unordered pairs without diagonal pairs is counted over
-the increasing pairs `a < b`. -/
+the increasing pairs $`a < b`. -/
 theorem card_eq_sum_sum_ite_lt_of_forall_mk_notMem [Fintype α] (F : Finset (Sym2 α))
     (hF : ∀ a, s(a, a) ∉ F) :
     #F = ∑ a : α, ∑ b : α, if a < b ∧ s(a, b) ∈ F then 1 else 0 := by
@@ -76,9 +79,9 @@ namespace Finset
 
 variable {α : Type*} [DecidableEq α]
 
-/-- A double sum over ordered pairs `(a, b)` of distinct points of `s` is twice the sum over the
-unordered pairs of `s` that are not on the diagonal: `s(a, b)` with `a ≠ b` comes from exactly the
-ordered pairs `(a, b)` and `(b, a)`. -/
+/-- A double sum over ordered pairs $`(a, b)` of distinct points of {lean}`s` is twice the sum over
+the unordered pairs of {lean}`s` that are not on the diagonal: $`s(a, b)` with $`a \ne b` comes from
+exactly the ordered pairs $`(a, b)` and $`(b, a)`. -/
 theorem sum_sum_ite_eq_two_nsmul_sum_sym2 {M : Type*} [AddCommMonoid M] (s : Finset α)
     (f : Sym2 α → M) :
     ∑ a ∈ s, ∑ b ∈ s, (if a = b then 0 else f s(a, b)) =

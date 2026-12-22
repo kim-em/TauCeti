@@ -16,46 +16,50 @@ public import TauCeti.RingTheory.MatlisDuality.ArtinAlgebra
 
 import TauCeti.Algebra.Category.FGModuleCat.Generator.Basic
 import TauCeti.Algebra.Category.FGModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Matlis duality between left and right modules over an Artin algebra
 
-Let `R` be a commutative Artinian ring with an injective hull `E` of `R ⧸ J(R)`, and let `A` be an
-Artin `R`-algebra. Over `A` the finitely generated modules are the modules of finite length over
-`R`, so the Matlis duality `ModuleCat.matlisDualityOn` of
-`TauCeti/Algebra/Category/ModuleCat/MatlisDuality/FiniteLength.lean` restricts to an
-anti-equivalence between the finitely generated left `A`-modules and the finitely generated right
-`A`-modules, the modules over `Aᵐᵒᵖ`.
+Let $`R` be a commutative Artinian ring with an injective hull $`E` of $`R / J(R)`, and let $`A` be
+an Artin $`R`-algebra. Over $`A` the finitely generated modules are the modules of finite length
+over $`R`, so the Matlis duality {name}`ModuleCat.matlisDualityOn` of
+{module}`TauCeti.Algebra.Category.ModuleCat.MatlisDuality.FiniteLength` restricts to an
+anti-equivalence between the finitely generated left $`A`-modules and the finitely generated right
+$`A`-modules, the modules over $`A^{mop}`.
 
-The dual of the regular right module is the left module `D A = Hom_R(A, E)`
-(`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegular`), defined as the image of `Aᵐᵒᵖ` under
-the duality. Facts about projective right modules then dualize to facts about `D A`: it is an
-injective object of `mod A`, and every injective object of `mod A` is a direct summand of a finite
-direct sum of copies of `D A`.
+The dual of the regular right module is the left module $`D A = \operatorname{Hom}_R(A, E)`
+({forward}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegular`), defined as the image of
+$`A^{mop}` under the duality. Facts about projective right modules then dualize to facts about
+$`D(A)`: it is an injective object of $`\operatorname{mod}(A)`, and every injective object of
+$`\operatorname{mod}(A)` is a direct summand of a finite direct sum of copies of $`D(A)`.
 
 ## Main definitions
 
-* `TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`: the anti-equivalence
-  `(mod A)ᵒᵖ ≌ mod Aᵐᵒᵖ`, whose unit and counit are evaluation.
-* `TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegular`: the Matlis dual `D A` of the right
-  regular module, a finitely generated left `A`-module.
-* `TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegularEquiv`: the underlying module of `D A`
-  is the Matlis dual `Hom_R(A, E)` of the right regular module.
-* `TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegularIso`: the Matlis
-  dual of `D A` is the right regular module, by evaluation.
+* {forward}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`: the anti-equivalence
+  $`(\operatorname{mod}(A))^{op} \simeq \operatorname{mod}(A^{mop})`, whose unit and counit are
+  evaluation.
+* {forward}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegular`: the Matlis dual $`D(A)` of
+  the right regular module, a finitely generated left $`A`-module.
+* {forward}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegularEquiv`: the underlying module of
+  $`D(A)` is the Matlis dual $`\operatorname{Hom}_R(A, E)` of the right regular module.
+* {forward}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegularIso`:
+  the Matlis dual of $`D(A)` is the right regular module, by evaluation.
 
 ## Main results
 
-* `TauCeti.IsInjectiveEnvelope.injective_fgModuleCatMatlisDualRegular`: `D A` is injective in
-  `mod A`.
-* `TauCeti.IsInjectiveEnvelope.isCoseparator_fgModuleCatMatlisDualRegular`: `D A` is a
-  coseparator of `mod A`.
-* `TauCeti.IsInjectiveEnvelope.additiveClosure_fgModuleCatMatlisDualRegular_of_injective`: every
-  injective object of `mod A` lies in `add (D A)`.
+* {forward}`TauCeti.IsInjectiveEnvelope.injective_fgModuleCatMatlisDualRegular`: $`D(A)` is
+  injective in $`\operatorname{mod}(A)`.
+* {forward}`TauCeti.IsInjectiveEnvelope.isCoseparator_fgModuleCatMatlisDualRegular`: $`D(A)` is a
+  coseparator of $`\operatorname{mod}(A)`.
+* {forward}`TauCeti.IsInjectiveEnvelope.additiveClosure_fgModuleCatMatlisDualRegular_of_injective`:
+  every injective object of $`\operatorname{mod}(A)` lies in $`\operatorname{add}(D(A))`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Section II.3.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Section II.3.
 -/
 
 public section
@@ -79,9 +83,9 @@ section Duality
 
 variable {A : Type t} [Ring A] [Algebra R A] [Module.Finite R A]
 
-/-- **Matlis duality for Artin algebras.** For an injective hull `E` of `R ⧸ J(R)`, the dual
-`D_R = Hom_R(-, E)` is an anti-equivalence between the finitely generated left and the finitely
-generated right modules over an Artin `R`-algebra `A`. -/
+/-- *Matlis duality for Artin algebras.* For an injective hull {lean}`E` of $`R / J(R)`, the dual
+$`D_R = \operatorname{Hom}_R(-, E)` is an anti-equivalence between the finitely generated left and
+the finitely generated right modules over an Artin {lean}`R`-algebra {lean}`A`. -/
 @[expose]
 def IsInjectiveEnvelope.fgModuleCatMatlisDuality (hf : IsInjectiveEnvelope f) :
     (FGModuleCat.{v} A)ᵒᵖ ≌ FGModuleCat.{v} Aᵐᵒᵖ :=
@@ -120,7 +124,7 @@ theorem IsInjectiveEnvelope.fgModuleCatMatlisDuality_inverse_map_unop_hom
     (hf.fgModuleCatMatlisDuality.inverse.map g).unop.hom = matlisDualOpMap R E g.hom :=
   rfl
 
-/-- The unit of the Matlis duality is evaluation `M → D_R (D_R M)`. -/
+/-- The unit of the Matlis duality is evaluation $`M \to D_R(D_R(M))`. -/
 @[simp]
 theorem IsInjectiveEnvelope.fgModuleCatMatlisDuality_unitIso_inv_app (hf : IsInjectiveEnvelope f)
     (M : (FGModuleCat.{v} A)ᵒᵖ) :
@@ -130,7 +134,7 @@ theorem IsInjectiveEnvelope.fgModuleCatMatlisDuality_unitIso_inv_app (hf : IsInj
         (isFiniteLength_of_finite_trans R A M.unop.obj)).hom :=
   rfl
 
-/-- The inverse of the counit of the Matlis duality is evaluation `N → D_R (D_R N)`. -/
+/-- The inverse of the counit of the Matlis duality is evaluation $`N \to D_R(D_R(N))`. -/
 @[simp]
 theorem IsInjectiveEnvelope.fgModuleCatMatlisDuality_counitIso_inv_app (hf : IsInjectiveEnvelope f)
     (N : FGModuleCat.{v} Aᵐᵒᵖ) :
@@ -152,11 +156,12 @@ section Regular
 
 variable {A : Type v} [Ring A] [Algebra R A] [Module.Finite R A]
 
-/-- The Matlis dual `D A = Hom_R(A, E)` of the right regular module, as a finitely generated left
-`A`-module: the image of the regular right module `Aᵐᵒᵖ` under the Matlis duality
-`(mod A)ᵒᵖ ≌ mod Aᵐᵒᵖ`. Defining it through the duality, rather than as the module
-`Hom_R(A, E)`, makes the statements about `D A` the duals of the statements about the regular
-module. -/
+/-- The Matlis dual $`D A = \operatorname{Hom}_R(A, E)` of the right regular module, as a finitely
+generated left {lean}`A`-module: the image of the regular right module $`A^{mop}` under the Matlis
+duality $`(\operatorname{mod}(A))^{op} \simeq \operatorname{mod}(A^{mop})` (an equivalence of
+categories). Defining it through the duality, rather than as the module
+$`\operatorname{Hom}_R(A, E)`, makes the statements about $`D(A)` the duals of the statements about
+the regular module. -/
 def IsInjectiveEnvelope.fgModuleCatMatlisDualRegular (hf : IsInjectiveEnvelope f) :
     FGModuleCat.{v} A :=
   ((hf.fgModuleCatMatlisDuality (A := A)).inverse.obj (FGModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ)).unop
@@ -166,16 +171,16 @@ theorem IsInjectiveEnvelope.fgModuleCatMatlisDualRegular_def (hf : IsInjectiveEn
       ((hf.fgModuleCatMatlisDuality (A := A)).inverse.obj (FGModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ)).unop :=
   (rfl)
 
-/-- The underlying module of `D A` is the Matlis dual of the regular right module. -/
+/-- The underlying module of $`D(A)` is the Matlis dual of the regular right module. -/
 @[simp]
 theorem IsInjectiveEnvelope.fgModuleCatMatlisDualRegular_obj (hf : IsInjectiveEnvelope f) :
     (hf.fgModuleCatMatlisDualRegular (A := A)).obj =
       matlisDualOpObj R E (ModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ) := by
   rw [fgModuleCatMatlisDualRegular_def, fgModuleCatMatlisDuality_inverse_obj_unop_obj]
 
-/-- The underlying module of `D A` is the Matlis dual `Hom_R(A, E)` of the right regular module
-`Aᵐᵒᵖ`. The two sides differ only in the `R`-action on `Aᵐᵒᵖ`: through the algebra map in `D A`, and
-the usual one in `MatlisDual R E Aᵐᵒᵖ`. -/
+/-- The underlying module of $`D(A)` is the Matlis dual $`\operatorname{Hom}_R(A, E)` of the right
+regular module $`A^{mop}`. The two sides differ only in the {lean}`R`-action on $`A^{mop}`: through
+the algebra map in $`D(A)`, and the usual one in {lean}`MatlisDual R E Aᵐᵒᵖ`. -/
 def IsInjectiveEnvelope.fgModuleCatMatlisDualRegularEquiv (hf : IsInjectiveEnvelope f) :
     (hf.fgModuleCatMatlisDualRegular (A := A)).obj ≃ₗ[A] MatlisDual R E Aᵐᵒᵖ :=
   (eqToIso hf.fgModuleCatMatlisDualRegular_obj).toLinearEquiv.trans <|
@@ -185,8 +190,10 @@ def IsInjectiveEnvelope.fgModuleCatMatlisDualRegularEquiv (hf : IsInjectiveEnvel
       (@MatlisDual.congrOp R _ E _ _ A _ _ Aᵐᵒᵖ _ _ _ _ (ModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ) _
         (moduleOfAlgebra R _) _ (isScalarTower_moduleOfAlgebra R _) (LinearEquiv.refl _ _))
 
-/-- `fgModuleCatMatlisDualRegularEquiv` is `ModuleCat.matlisDualOpObjEquiv` for the regular right
-module, read through `fgModuleCatMatlisDualRegular_obj`. -/
+/-- {name}`IsInjectiveEnvelope.fgModuleCatMatlisDualRegularEquiv`
+is {name}`ModuleCat.matlisDualOpObjEquiv` for the regular right module, read through
+{name (full := TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDualRegular_obj)}`fgModuleCatMatlisDualRegular_obj`.
+-/
 theorem IsInjectiveEnvelope.fgModuleCatMatlisDualRegularEquiv_apply (hf : IsInjectiveEnvelope f)
     (φ : (hf.fgModuleCatMatlisDualRegular (A := A)).obj) (a : Aᵐᵒᵖ) :
     equivLinearMap R E Aᵐᵒᵖ (hf.fgModuleCatMatlisDualRegularEquiv φ) a =
@@ -196,7 +203,7 @@ theorem IsInjectiveEnvelope.fgModuleCatMatlisDualRegularEquiv_apply (hf : IsInje
         (matlisDualOpObjEquiv R E _ ((eqToHom hf.fgModuleCatMatlisDualRegular_obj).hom φ)) a := by
   simp [fgModuleCatMatlisDualRegularEquiv]
 
-/-- The Matlis dual of `D A` is the regular right module, by evaluation. -/
+/-- The Matlis dual of $`D(A)` is the regular right module, by evaluation. -/
 def IsInjectiveEnvelope.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegularIso
     (hf : IsInjectiveEnvelope f) :
     (hf.fgModuleCatMatlisDuality (A := A)).functor.obj (op hf.fgModuleCatMatlisDualRegular) ≅
@@ -205,7 +212,7 @@ def IsInjectiveEnvelope.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegularIso
       (eqToIso (congrArg op hf.fgModuleCatMatlisDualRegular_def)) ≪≫
     (hf.fgModuleCatMatlisDuality (A := A)).counitIso.app (FGModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ)
 
-/-- `D (D A) ≅ Aᵐᵒᵖ` is the counit of the Matlis duality at the regular right module. -/
+/-- $`D(D(A)) \cong A^{mop}` is the counit of the Matlis duality at the regular right module. -/
 theorem IsInjectiveEnvelope.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegularIso_def
     (hf : IsInjectiveEnvelope f) :
     hf.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegularIso (A := A) =
@@ -214,9 +221,10 @@ theorem IsInjectiveEnvelope.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegular
         (hf.fgModuleCatMatlisDuality (A := A)).counitIso.app (FGModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ) :=
   (rfl)
 
-/-- The inverse of `D (D A) ≅ Aᵐᵒᵖ` sends `a` to evaluation at `a`. A pre-simp lemma
-(`simp↓`): it applies before `fgModuleCatMatlisDuality_functor_obj_obj` rewrites the type of the
-morphism. -/
+/-- The inverse of $`D(D(A)) \cong A^{mop}` sends {lean}`a` to evaluation at {lean}`a`. A pre-simp
+lemma ({attr}`simp↓`): it applies before
+{name (full := TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality_functor_obj_obj)}`fgModuleCatMatlisDuality_functor_obj_obj`
+rewrites the type of the morphism. -/
 @[simp↓]
 theorem IsInjectiveEnvelope.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegularIso_inv_apply
     (hf : IsInjectiveEnvelope f) (a : Aᵐᵒᵖ) (φ : (hf.fgModuleCatMatlisDualRegular (A := A)).obj) :
@@ -234,7 +242,8 @@ theorem IsInjectiveEnvelope.fgModuleCatMatlisDualObjFgModuleCatMatlisDualRegular
   exact ModuleCat.matlisDualEvalIsoOp_hom_apply (A := A) hf.length_quotient_linearMap_eq_one
     (ModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ) _ a φ
 
-/-- `D A` is an injective object of `mod A`, as the dual of the projective right module `Aᵐᵒᵖ`. -/
+/-- $`D(A)` is an injective object of $`\operatorname{mod}(A)`, as the dual of the projective right
+module $`A^{mop}`. -/
 instance IsInjectiveEnvelope.injective_fgModuleCatMatlisDualRegular (hf : IsInjectiveEnvelope f) :
     Injective (hf.fgModuleCatMatlisDualRegular (A := A)) := by
   have : Projective (FGModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ) := FGModuleCat.projective_of_free Aᵐᵒᵖ _
@@ -243,15 +252,16 @@ instance IsInjectiveEnvelope.injective_fgModuleCatMatlisDualRegular (hf : IsInje
     (hf.fgModuleCatMatlisDuality.symm.map_projective_iff _).2 inferInstance
   exact inferInstanceAs (Injective (unop _))
 
-/-- `D A` is a coseparator of `mod A`, as the dual of the separator `Aᵐᵒᵖ` of `mod Aᵐᵒᵖ`. -/
+/-- $`D(A)` is a coseparator of $`\operatorname{mod}(A)`, as the dual of the separator $`A^{mop}` of
+$`\operatorname{mod}(A^{mop})`. -/
 theorem IsInjectiveEnvelope.isCoseparator_fgModuleCatMatlisDualRegular
     (hf : IsInjectiveEnvelope f) : IsCoseparator (hf.fgModuleCatMatlisDualRegular (A := A)) := by
   rw [hf.fgModuleCatMatlisDualRegular_def, isCoseparator_unop_iff]
   exact (FGModuleCat.isSeparator Aᵐᵒᵖ).of_equivalence hf.fgModuleCatMatlisDuality.symm
 
-/-- **Finitely generated injective modules are summands of finite sums of `D A`**: an injective
-object of `mod A` lies in `add (D A)`. This is the case of the coseparator `D A` in
-`CategoryTheory.IsCoseparator.additiveClosure_of_injective`. -/
+/-- *Finitely generated injective modules are summands of finite sums of $`D(A)`*: an injective
+object of $`\operatorname{mod}(A)` lies in $`\operatorname{add}(D(A))`. This is the case of the
+coseparator $`D(A)` in {name}`CategoryTheory.IsCoseparator.additiveClosure_of_injective`. -/
 theorem IsInjectiveEnvelope.additiveClosure_fgModuleCatMatlisDualRegular_of_injective
     (hf : IsInjectiveEnvelope f) (I : FGModuleCat.{v} A) [Injective I] :
     additiveClosure (hf.fgModuleCatMatlisDualRegular (A := A)) I :=

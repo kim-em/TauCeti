@@ -9,15 +9,18 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regrouping a double sum by the values of a binary map
 
-A double sum `∑ m ∈ s, ∑ n ∈ t, c (f m n) • w m n`, whose scalar depends on `(m, n)` only
-through `f m n`, can be regrouped by the values of `f`: for any finset `u` containing them, it is
-the sum over `k ∈ u` of `c k` times the sum of the `w m n` with `f m n = k`
-(`TauCeti.sum_sum_smul_eq_sum_smul_sum_sum_ite`). For `f m n = m + n` this groups the product of
-two trigonometric polynomials by frequency.
+A double sum $`\sum_{m \in s} \sum_{n \in t} c(f(m, n)) \bullet w(m, n)`, whose scalar depends on
+$`(m, n)` only through $`f(m, n)`, can be regrouped by the values of $`f`: for any finset $`u`
+containing them, it is the sum over $`k \in u` of $`c(k)` times the sum of the $`w(m, n)` with
+$`f(m, n) = k` ({forward}`TauCeti.sum_sum_smul_eq_sum_smul_sum_sum_ite`). For $`f(m, n) = m + n`
+this groups the product of two trigonometric polynomials by frequency.
 -/
 
 public section
@@ -26,9 +29,9 @@ namespace TauCeti
 
 open Finset
 
-/-- **Regrouping a double sum by the values of a binary map.** If `f` maps `s × t` into `u`, then
-`∑ m ∈ s, ∑ n ∈ t, c (f m n) • w m n` is the sum over `k ∈ u` of `c k` times the sum of the
-`w m n` with `f m n = k`. -/
+/-- *Regrouping a double sum by the values of a binary map.* If {lean}`f` maps $`s \times t` into
+{lean}`u`, then {lean}`∑ m ∈ s, ∑ n ∈ t, c (f m n) • w m n` is the sum over $`k \in u` of $`c(k)`
+times the sum of the $`w(m, n)` with $`f(m, n) = k`. -/
 theorem sum_sum_smul_eq_sum_smul_sum_sum_ite {α β γ R M : Type*} [DecidableEq γ]
     [AddCommMonoid M] [DistribSMul R M] {s : Finset α} {t : Finset β} {u : Finset γ}
     {f : α → β → γ} (h : ∀ m ∈ s, ∀ n ∈ t, f m n ∈ u) (c : γ → R) (w : α → β → M) :

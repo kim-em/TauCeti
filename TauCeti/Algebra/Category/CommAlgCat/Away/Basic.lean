@@ -9,31 +9,37 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.RingTheory.Localization.Away.Basic
 import TauCeti.RingTheory.Localization.Away.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal localizations of bundled commutative algebras
 
-For a commutative `R`-algebra `A` and `f : A`, this file packages the localization
-`A ⟶ A[1/f]` as a morphism of `CommAlgCat R` together with the maps out of it.
+For a commutative $`R`-algebra $`A` and $`f : A`, this file packages the localization
+$`A \longrightarrow A[1/f]` as a morphism of {name}`CommAlgCat` $`R` together with the maps out of
+it.
 
 ## Main declarations
 
-* `CommAlgCat.principalLocalizationMap`: the localization arrow `A ⟶ A[1/f]`, an epimorphism.
-* `CommAlgCat.awayLift`: the map out of `A[1/f]` induced by an algebra map sending `f` to a unit;
-  `CommAlgCat.existsUnique_principalLocalizationMap_comp_eq_iff` characterizes such maps.
-* `CommAlgCat.awayMap`: the map `A[1/f] ⟶ B[1/φ f]` induced by `φ : A ⟶ B`, wrapping
-  `IsLocalization.Away.mapₐ`; `CommAlgCat.isPushout_awayMap` shows that the resulting square is
-  a pushout.
-* `CommAlgCat.awayToAwayRight`, `CommAlgCat.awayToAwayLeft`: the maps `A[1/f] ⟶ A[1/(f g)]` and
-  `A[1/g] ⟶ A[1/(f g)]`, forming a pushout square
-  (`CommAlgCat.isPushout_awayToAwayRight_awayToAwayLeft`).
-  They are Mathlib's `IsLocalization.Away.awayToAwayRight` and `IsLocalization.Away.awayToAwayLeft`
-  (`CommAlgCat.awayToAwayRight_toRingHom`, `CommAlgCat.awayToAwayLeft_toRingHom`).
-* `TauCeti.CommAlgCat.existsUnique_comp_principalLocalizationMap_eq`: algebra maps into the
-  localizations `A[1/fᵢ]` at a family generating the unit ideal that agree on the overlaps glue to
-  a unique algebra map into `A`.
-* `CommAlgCat.exists_principalLocalizationMap_comp_comp_eq`: an iterated principal localization
-  is dominated by a single principal localization.
+* {forward}`CommAlgCat.principalLocalizationMap`: the localization arrow
+  $`A \longrightarrow A[1/f]`, an epimorphism.
+* {forward}`CommAlgCat.awayLift`: the map out of $`A[1/f]` induced by an algebra map sending $`f` to
+  a unit; {forward}`CommAlgCat.existsUnique_principalLocalizationMap_comp_eq_iff` characterizes such
+  maps.
+* {forward}`CommAlgCat.awayMap`: the map $`A[1/f] \longrightarrow B[1/\varphi f]` induced by
+  $`\varphi : A \longrightarrow B`, wrapping {name}`IsLocalization.Away.mapₐ`;
+  {forward}`CommAlgCat.isPushout_awayMap` shows that the resulting square is a pushout.
+* {forward}`CommAlgCat.awayToAwayRight`, {forward}`CommAlgCat.awayToAwayLeft`: the maps
+  $`A[1/f] \longrightarrow A[1/(f g)]` and $`A[1/g] \longrightarrow A[1/(f g)]`, forming a pushout
+  square ({forward}`CommAlgCat.isPushout_awayToAwayRight_awayToAwayLeft`). They are Mathlib's
+  {name}`IsLocalization.Away.awayToAwayRight` and {name}`IsLocalization.Away.awayToAwayLeft`
+  ({forward}`CommAlgCat.awayToAwayRight_toRingHom`, {forward}`CommAlgCat.awayToAwayLeft_toRingHom`).
+* {forward}`TauCeti.CommAlgCat.existsUnique_comp_principalLocalizationMap_eq`: algebra maps into the
+  localizations $`A[1/f_i]` at a family generating the unit ideal that agree on the overlaps glue to
+  a unique algebra map into $`A`.
+* {forward}`CommAlgCat.exists_principalLocalizationMap_comp_comp_eq`: an iterated principal
+  localization is dominated by a single principal localization.
 -/
 
 public section
@@ -46,7 +52,8 @@ namespace CommAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The algebra map `A ⟶ A[1/f]` to the principal localization of `A` at `f`. -/
+/-- The algebra map $`A \longrightarrow A[1/f]` to the principal localization of {lean}`A` at
+{lean}`f`. -/
 noncomputable def principalLocalizationMap (A : CommAlgCat.{u} R) (f : A) :
     A ⟶ of R (Localization.Away f) :=
   ofHom (IsScalarTower.toAlgHom R A (Localization.Away f))
@@ -68,7 +75,7 @@ theorem principalLocalizationMap_hom_toRingHom (A : CommAlgCat.{u} R) (f : A) :
       algebraMap A (Localization.Away f) :=
   RingHom.ext (principalLocalizationMap_hom_apply A f)
 
-/-- Two maps out of a principal localization agree if they agree on `A`. -/
+/-- Two maps out of a principal localization agree if they agree on {lean}`A`. -/
 theorem away_hom_ext {A B : CommAlgCat.{u} R} {f : A} {g₁ g₂ : of R (Localization.Away f) ⟶ B}
     (h : principalLocalizationMap A f ≫ g₁ = principalLocalizationMap A f ≫ g₂) : g₁ = g₂ := by
   ext x
@@ -77,7 +84,7 @@ theorem away_hom_ext {A B : CommAlgCat.{u} R} {f : A} {g₁ g₂ : of R (Localiz
 instance (A : CommAlgCat.{u} R) (f : A) : Epi (principalLocalizationMap A f) :=
   ⟨fun _ _ h ↦ away_hom_ext h⟩
 
-/-- A map out of `A[1/f]`, precomposed with the localization map, sends `f` to a unit. -/
+/-- A map out of $`A[1/f]`, precomposed with the localization map, sends {lean}`f` to a unit. -/
 theorem isUnit_principalLocalizationMap_comp_apply {A B : CommAlgCat.{u} R} (f : A)
     (u : of R (Localization.Away f) ⟶ B) : IsUnit ((principalLocalizationMap A f ≫ u) f) :=
   (IsLocalization.Away.algebraMap_isUnit f).map u.hom
@@ -89,26 +96,26 @@ theorem map_principalLocalizationMap_hom {A : CommAlgCat.{u} R} (f : A) (J : Ide
     J.map (principalLocalizationMap A f).hom = J.map (algebraMap A (Localization.Away f)) :=
   congrArg (Ideal.map · J) (RingHom.ext (principalLocalizationMap_hom_apply A f))
 
-/-- The map out of `A[1/f]` induced by an algebra map sending `f` to a unit. -/
+/-- The map out of $`A[1/f]` induced by an algebra map sending {lean}`f` to a unit. -/
 noncomputable def awayLift {A B : CommAlgCat.{u} R} (f : A) (g : A ⟶ B) (hg : IsUnit (g f)) :
     of R (Localization.Away f) ⟶ B :=
   ofHom (IsLocalization.Away.liftAlgHom (A := R) (S := Localization.Away f) f (f := g.hom) hg)
 
-/-- `awayLift f g hg` extends `g` along the localization map. -/
+/-- {lean}`awayLift f g hg` extends {lean}`g` along the localization map. -/
 @[reassoc (attr := simp)]
 theorem principalLocalizationMap_awayLift {A B : CommAlgCat.{u} R} (f : A) (g : A ⟶ B)
     (hg : IsUnit (g f)) : principalLocalizationMap A f ≫ awayLift f g hg = g := by
   ext a
   exact IsLocalization.Away.lift_eq f hg a
 
-/-- `awayLift f g hg` acts as `g` on elements of `A`. -/
+/-- {lean}`awayLift f g hg` acts as {lean}`g` on elements of {lean}`A`. -/
 @[simp]
 theorem awayLift_algebraMap {A B : CommAlgCat.{u} R} (f : A) (g : A ⟶ B) (hg : IsUnit (g f))
     (a : A) : awayLift f g hg (algebraMap A (Localization.Away f) a) = g a :=
   IsLocalization.Away.lift_eq f hg a
 
-/-- An algebra map factors through the localization map `A ⟶ A[1/f]`, necessarily uniquely, iff
-it sends `f` to a unit. -/
+/-- An algebra map factors through the localization map $`A \longrightarrow A[1/f]`, necessarily
+uniquely, iff it sends {lean}`f` to a unit. -/
 theorem existsUnique_principalLocalizationMap_comp_eq_iff {A B : CommAlgCat.{u} R} (f : A)
     (g : A ⟶ B) : (∃! u : of R (Localization.Away f) ⟶ B, principalLocalizationMap A f ≫ u = g) ↔
       IsUnit (g f) := by
@@ -116,12 +123,14 @@ theorem existsUnique_principalLocalizationMap_comp_eq_iff {A B : CommAlgCat.{u} 
     fun hg ↦ ⟨awayLift f g hg, principalLocalizationMap_awayLift f g hg, fun u hu ↦ ?_⟩⟩
   exact away_hom_ext (by rw [hu, principalLocalizationMap_awayLift])
 
-/-- The map `A[1/f] ⟶ B[1/φ f]` induced by an algebra map `φ : A ⟶ B`. -/
+/-- The map $`A[1/f] \longrightarrow B[1/\varphi f]` induced by an algebra map
+$`\varphi : A \longrightarrow B`. -/
 noncomputable def awayMap {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (f : A) :
     of R (Localization.Away f) ⟶ of R (Localization.Away (φ f)) :=
   ofHom (IsLocalization.Away.mapₐ (Localization.Away f) (Localization.Away (φ f)) φ.hom f)
 
-/-- The ring homomorphism underlying `awayMap φ f` is the localization of `φ` at `f`. -/
+/-- The ring homomorphism underlying {lean}`awayMap φ f` is the localization of {lean}`φ` at
+{lean}`f`. -/
 @[simp]
 theorem awayMap_hom_toRingHom {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (f : A) :
     ((awayMap φ f).hom : Localization.Away f →+* Localization.Away (φ f)) =
@@ -129,7 +138,7 @@ theorem awayMap_hom_toRingHom {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (f : A) :
   RingHom.ext (IsLocalization.Away.mapₐ_apply (Localization.Away f)
     (Localization.Away (φ f)) φ.hom f)
 
-/-- `awayMap φ f` acts as `φ` on elements of `A`. -/
+/-- {lean}`awayMap φ f` acts as {lean}`φ` on elements of {lean}`A`. -/
 @[simp]
 theorem awayMap_algebraMap {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (f a : A) :
     awayMap φ f (algebraMap A (Localization.Away f) a) =
@@ -138,8 +147,8 @@ theorem awayMap_algebraMap {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (f a : A) :
   unfold IsLocalization.Away.map
   exact IsLocalization.map_eq _ a
 
-/-- The square from the localization of `A` at `f` to the localization of `B` at `φ f`
-commutes: `awayMap φ f` extends `φ` along the localization maps. -/
+/-- The square from the localization of {lean}`A` at {lean}`f` to the localization of {lean}`B` at
+{lean}`φ f` commutes: {lean}`awayMap φ f` extends {lean}`φ` along the localization maps. -/
 @[reassoc (attr := simp)]
 theorem principalLocalizationMap_comp_awayMap {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (f : A) :
     principalLocalizationMap A f ≫ awayMap φ f = φ ≫ principalLocalizationMap B (φ f) := by
@@ -166,8 +175,8 @@ theorem awayMap_comp {A B C : CommAlgCat.{u} R} (φ : A ⟶ B) (ψ : B ⟶ C) (f
     rw [awayMap_algebraMap, awayMap_algebraMap, awayMap_algebraMap]
     rfl)
 
-/-- The square formed by `φ : A ⟶ B` and the localizations of `A` at `f` and of `B` at `φ f` is
-a pushout of commutative `R`-algebras. -/
+/-- The square formed by $`\varphi : A \longrightarrow B` and the localizations of {lean}`A` at
+{lean}`f` and of {lean}`B` at {lean}`φ f` is a pushout of commutative {lean}`R`-algebras. -/
 theorem isPushout_awayMap {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (f : A) :
     IsPushout (principalLocalizationMap A f) φ (awayMap φ f)
       (principalLocalizationMap B (φ f)) := by
@@ -180,45 +189,46 @@ theorem isPushout_awayMap {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (f : A) :
     (fun s ↦ away_hom_ext ?_) (fun s ↦ by simp) (fun s m _ hm ↦ away_hom_ext (by simp [hm])))
   simp [s.condition]
 
-/-- The map `A[1/f] ⟶ A[1/(f g)]`. -/
+/-- The map $`A[1/f] \longrightarrow A[1/(f g)]`. -/
 noncomputable def awayToAwayRight {A : CommAlgCat.{u} R} (f g : A) :
     of R (Localization.Away f) ⟶ of R (Localization.Away (f * g)) :=
   awayLift f (principalLocalizationMap A (f * g))
     (IsLocalization.Away.isUnit_of_dvd (f * g) (dvd_mul_right f g))
 
-/-- `awayToAwayRight f g` is compatible with the localization maps. -/
+/-- {lean}`awayToAwayRight f g` is compatible with the localization maps. -/
 @[reassoc (attr := simp)]
 theorem principalLocalizationMap_awayToAwayRight {A : CommAlgCat.{u} R} (f g : A) :
     principalLocalizationMap A f ≫ awayToAwayRight f g = principalLocalizationMap A (f * g) :=
   principalLocalizationMap_awayLift _ _ _
 
-/-- `awayToAwayRight f g` sends the image of `a` to the image of `a`. -/
+/-- {lean}`awayToAwayRight f g` sends the image of {lean}`a` to the image of {lean}`a`. -/
 @[simp]
 theorem awayToAwayRight_algebraMap {A : CommAlgCat.{u} R} (f g a : A) :
     awayToAwayRight f g (algebraMap A (Localization.Away f) a) =
       algebraMap A (Localization.Away (f * g)) a :=
   awayLift_algebraMap _ _ _ a
 
-/-- The map `A[1/f] ⟶ A[1/(g f)]`. -/
+/-- The map $`A[1/f] \longrightarrow A[1/(g f)]`. -/
 noncomputable def awayToAwayLeft {A : CommAlgCat.{u} R} (f g : A) :
     of R (Localization.Away f) ⟶ of R (Localization.Away (g * f)) :=
   awayLift f (principalLocalizationMap A (g * f))
     (IsLocalization.Away.isUnit_of_dvd (g * f) (dvd_mul_left f g))
 
-/-- `awayToAwayLeft f g` is compatible with the localization maps. -/
+/-- {lean}`awayToAwayLeft f g` is compatible with the localization maps. -/
 @[reassoc (attr := simp)]
 theorem principalLocalizationMap_awayToAwayLeft {A : CommAlgCat.{u} R} (f g : A) :
     principalLocalizationMap A f ≫ awayToAwayLeft f g = principalLocalizationMap A (g * f) :=
   principalLocalizationMap_awayLift _ _ _
 
-/-- `awayToAwayLeft f g` sends the image of `a` to the image of `a`. -/
+/-- {lean}`awayToAwayLeft f g` sends the image of {lean}`a` to the image of {lean}`a`. -/
 @[simp]
 theorem awayToAwayLeft_algebraMap {A : CommAlgCat.{u} R} (f g a : A) :
     awayToAwayLeft f g (algebraMap A (Localization.Away f) a) =
       algebraMap A (Localization.Away (g * f)) a :=
   awayLift_algebraMap _ _ _ a
 
-/-- The overlap map `A[1/f] ⟶ A[1/(f g)]` is `IsLocalization.Away.awayToAwayRight`. -/
+/-- The overlap map $`A[1/f] \longrightarrow A[1/(f g)]` is
+{name}`IsLocalization.Away.awayToAwayRight`. -/
 theorem awayToAwayRight_toRingHom {A : CommAlgCat.{u} R} (f g : A) :
     (awayToAwayRight f g).hom.toRingHom =
       IsLocalization.Away.awayToAwayRight f g (P := Localization.Away (f * g)) :=
@@ -226,7 +236,8 @@ theorem awayToAwayRight_toRingHom {A : CommAlgCat.{u} R} (f g : A) :
     rw [RingHom.comp_apply, RingHom.comp_apply, IsLocalization.Away.awayToAwayRight_eq]
     exact awayToAwayRight_algebraMap f g a
 
-/-- The overlap map `A[1/g] ⟶ A[1/(f g)]` is `IsLocalization.Away.awayToAwayLeft`. -/
+/-- The overlap map $`A[1/g] \longrightarrow A[1/(f g)]` is
+{name}`IsLocalization.Away.awayToAwayLeft`. -/
 theorem awayToAwayLeft_toRingHom {A : CommAlgCat.{u} R} (f g : A) :
     (awayToAwayLeft g f).hom.toRingHom =
       IsLocalization.Away.awayToAwayLeft g f (P := Localization.Away (f * g)) :=
@@ -234,8 +245,8 @@ theorem awayToAwayLeft_toRingHom {A : CommAlgCat.{u} R} (f g : A) :
     rw [RingHom.comp_apply, RingHom.comp_apply, IsLocalization.Away.awayToAwayLeft_eq]
     exact awayToAwayLeft_algebraMap g f a
 
-/-- The square formed by the localizations of `A` at `f`, at `g` and at `f g` is a pushout of
-commutative `R`-algebras. -/
+/-- The square formed by the localizations of {lean}`A` at {lean}`f`, at {lean}`g` and at
+{lean}`f * g` is a pushout of commutative {lean}`R`-algebras. -/
 theorem isPushout_awayToAwayRight_awayToAwayLeft (A : CommAlgCat.{u} R) (f g : A) :
     IsPushout (principalLocalizationMap A f) (principalLocalizationMap A g)
       (awayToAwayRight f g) (awayToAwayLeft g f) := by
@@ -255,8 +266,8 @@ theorem isPushout_awayToAwayRight_awayToAwayLeft (A : CommAlgCat.{u} R) (f g : A
     (fun s ↦ away_hom_ext (by simp [s.condition])) (fun s m hm _ ↦ away_hom_ext ?_))
   rw [principalLocalizationMap_awayLift, ← hm, principalLocalizationMap_awayToAwayRight_assoc]
 
-/-- Localizing `A[1/f]` at a fraction `x` with `x fᵏ = a` factors through the localization of `A`
-at any common multiple `h` of `f` and `a`. -/
+/-- Localizing $`A[1/f]` at a fraction {lean}`x` with $`x f^k = a` factors through the localization
+of {lean}`A` at any common multiple {lean}`h` of {lean}`f` and {lean}`a`. -/
 theorem exists_principalLocalizationMap_comp_comp_eq {A : CommAlgCat.{u} R} {f h a : A}
     {x : Localization.Away f} {k : ℕ}
     (hx : x * algebraMap A (Localization.Away f) (f ^ k) = algebraMap A _ a)
@@ -283,9 +294,9 @@ open _root_.CommAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- **Gluing of algebra maps.** If `(fᵢ)` generates the unit ideal of `A`, algebra maps
-`gᵢ : B ⟶ A[1/fᵢ]` that agree in every `A[1/(fᵢ fⱼ)]` factor through a unique algebra map
-`B ⟶ A`. -/
+/-- *Gluing of algebra maps.* If $`(f_i)` generates the unit ideal of {lean}`A`, algebra maps
+$`g_i : B \longrightarrow A[1/f_i]` that agree in every $`A[1/(f_i f_j)]` factor through a unique
+algebra map $`B \longrightarrow A`. -/
 theorem existsUnique_comp_principalLocalizationMap_eq {A B : CommAlgCat.{u} R} {ι : Type*}
     {f : ι → A} (hf : Ideal.span (Set.range f) = ⊤) (g : ∀ i, B ⟶ of R (Localization.Away (f i)))
     (hg : ∀ i j, g i ≫ awayToAwayRight (f i) (f j) = g j ≫ awayToAwayLeft (f j) (f i)) :

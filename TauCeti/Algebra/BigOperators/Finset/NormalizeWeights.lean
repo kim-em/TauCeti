@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Field
 
+set_option doc.verso true
+
 /-!
 # Weight normalization over a division semiring
 

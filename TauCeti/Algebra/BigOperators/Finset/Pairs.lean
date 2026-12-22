@@ -17,86 +17,101 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import TauCeti.Logic.Equiv.Basic
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums and products over pairs
 
-A sum of `F : l × l → M` over all ordered pairs, for `l` a finite linear order, can be folded onto
-the increasing pairs by adding each term to its transpose. When `F` vanishes on the diagonal the
-diagonal contributes nothing and the fold is exact, which is
-`TauCeti.sum_univ_prod_eq_sum_lt_add_swap`.
+A sum of $`F : l \times l \to M` over all ordered pairs, for $`l` a finite linear order, can be
+folded onto the increasing pairs by adding each term to its transpose. When $`F` vanishes on the
+diagonal the diagonal contributes nothing and the fold is exact, which is
+{forward}`TauCeti.sum_univ_prod_eq_sum_lt_add_swap`.
 
 This is the shape a sum indexed by unordered pairs takes once the linear order is used to name each
 pair by its increasing representative. It is what lets an antisymmetric summand, for which the two
 terms of a transposed pair combine, be summed over pairs rather than over ordered pairs.
 
 For a symmetric summand the increasing representative carries no information beyond the unordered
-pair, so a product `∏_{i<j} f i j` over the increasing pairs is unchanged when the indices are
-permuted, which is `TauCeti.prod_prod_Ioi_comp_perm`. This is the symmetric counterpart of
-Mathlib's `Equiv.Perm.prod_Ioi_comp_eq_sign_mul_prod`, where an antisymmetric summand picks up the
-sign of the permutation.
+pair, so a product $`\prod_{i<j} f i j` over the increasing pairs is unchanged when the indices are
+permuted, which is {forward}`TauCeti.prod_prod_Ioi_comp_perm`. This is the symmetric counterpart of
+Mathlib's
+{name (scope := "Mathlib.GroupTheory.Perm.Fin")}`Equiv.Perm.prod_Ioi_comp_eq_sign_mul_prod`, where
+an antisymmetric summand picks up the sign of the permutation.
 
-The strictly increasing pairs `FinStrictUpper n` of `Fin n` are the strictly upper positions
-`StrictUpper` of the matrix indexed by `ℕ` with column below `n`
-(`TauCeti.finStrictUpperEquivSubtype`). Listing these positions column by column enumerates them
-by `ℕ`, and the positions of `Fin n` form the initial segment of length `n.choose 2`.
+The strictly increasing pairs {forward_lean (ns := TauCeti.FinStrictUpper)}`FinStrictUpper n` of
+{forward_lean}`Fin n` are the strictly upper positions
+{forward (full := TauCeti.StrictUpper)}`StrictUpper` of the matrix indexed by $`\mathbb{N}` with
+column below $`n` ({forward}`TauCeti.finStrictUpperEquivSubtype`). Listing these positions column by
+column enumerates them by $`\mathbb{N}`, and the positions of {forward_lean}`Fin n` form the initial
+segment of length {forward_lean}`Nat.choose n 2`.
 
 ## Main results
 
-* `TauCeti.sum_fin_product_eq_sum_antidiagonal`: a sum over the pairs of `Fin n × Fin n` with
-  coordinate sum `d < n`, as a sum over the antidiagonal `antidiagonal d` in `ℕ × ℕ`.
-* `TauCeti.sum_finStrictUpper_eq_sum_range_sum_Ico`: a sum over the strictly increasing pairs of
-  `Fin n` as the iterated sum over `i < n` and `i < j < n`.
-* `TauCeti.sum_symmetric_pairs`: a symmetric double sum is its diagonal plus twice the sum
+* {forward}`TauCeti.sum_fin_product_eq_sum_antidiagonal`: a sum over the pairs of
+  {forward_lean}`Fin n × Fin n` with coordinate sum $`d < n`, as a sum over the antidiagonal
+  $`\operatorname{antidiagonal}(d)` in $`\mathbb{N} \times \mathbb{N}`.
+* {forward}`TauCeti.sum_finStrictUpper_eq_sum_range_sum_Ico`: a sum over the strictly increasing
+  pairs of {forward_lean}`Fin n` as the iterated sum over $`i < n` and $`i < j < n`.
+* {forward}`TauCeti.sum_symmetric_pairs`: a symmetric double sum is its diagonal plus twice the sum
   over strictly increasing pairs.
-* `TauCeti.sum_univ_prod_eq_sum_lt_add_swap`: a sum over all ordered pairs of a function vanishing
-  on the diagonal, as a sum over the increasing pairs of the term plus its transpose.
-* `TauCeti.sum_offDiag_eq_sum_lt_add_swap`: the same fold for a sum over the off-diagonal pairs
-  of a finite set, with arbitrary values on the diagonal.
-* `TauCeti.sum_sum_filter_ne_max_eq`: the sum of `g (max a₁ a₂)` over the ordered pairs of
-  distinct elements of `s` is `2 • ∑ a ∈ s, #{b ∈ s | b < a} • g a`.
-* `TauCeti.sum_mul_sum_erase_eq_sum_sum_Ioi`: an off-diagonal pairing against an antisymmetric
-  kernel, folded onto the strictly increasing pairs `i < j`.
-* `TauCeti.prod_prod_Ioi_comp_perm`: a product of a symmetric function over the increasing pairs is
-  invariant under permuting the indices.
-* `Finset.prod_prod_Ici_eq_prod_prod_Ioi_mul_prod_diag`: a product over weakly increasing
+* {forward}`TauCeti.sum_univ_prod_eq_sum_lt_add_swap`: a sum over all ordered pairs of a function
+  vanishing on the diagonal, as a sum over the increasing pairs of the term plus its transpose.
+* {forward}`TauCeti.sum_offDiag_eq_sum_lt_add_swap`: the same fold for a sum over the off-diagonal
+  pairs of a finite set, with arbitrary values on the diagonal.
+* {forward}`TauCeti.sum_sum_filter_ne_max_eq`: the sum of $`g(\max(a_1, a_2))` over the ordered
+  pairs of distinct elements of $`s` is
+  $`2 \cdot \sum_{a \in s} \#\{b \in s \mid b < a\} \cdot g(a)`.
+* {forward}`TauCeti.sum_mul_sum_erase_eq_sum_sum_Ioi`: an off-diagonal pairing against an
+  antisymmetric kernel, folded onto the strictly increasing pairs $`i < j`.
+* {forward}`TauCeti.prod_prod_Ioi_comp_perm`: a product of a symmetric function over the increasing
+  pairs is invariant under permuting the indices.
+* {forward}`Finset.prod_prod_Ici_eq_prod_prod_Ioi_mul_prod_diag`: a product over weakly increasing
   pairs separates into the strictly increasing pairs and the diagonal.
-* `Finset.prod_product_mul_pow` and `Finset.sum_product_nsmul_add`: over `s ×ˢ s`, a product of
-  powers `(f ab.1 * f ab.2) ^ d ab` collects each factor `f a` with exponent equal to the sum of
-  row and column weights `d (a, b) + d (b, a)`.
-* `Finset.prod_prod_Iio_eq_prod_prod_Ioi`: transposes a double product from strictly decreasing to
-  strictly increasing index pairs (`Finset.sum_sum_Iio_eq_sum_sum_Ioi` additively).
-* `Finset.prod_erase_univ_eq_prod_Ioi_mul_prod_Iio`: splits the product over `univ.erase i` into
-  the indices above `i` and below `i` (`Finset.sum_erase_univ_eq_sum_Ioi_add_sum_Iio` additively).
-* `Finset.sum_sum_erase_univ_eq_two_nsmul_sum_sum_Ioi`: a symmetric double sum over the
+* {forward}`Finset.prod_product_mul_pow` and {forward}`Finset.sum_product_nsmul_add`: over
+  {forward_lean}`s ×ˢ s`, a product of powers $`(f(a) \cdot f(b))^{d(a, b)}` collects each factor
+  $`f(a)` with exponent equal to the sum of row and column weights $`d(a, b) + d(b, a)`.
+* {forward}`Finset.prod_prod_Iio_eq_prod_prod_Ioi`: transposes a double product from strictly
+  decreasing to strictly increasing index pairs ({forward}`Finset.sum_sum_Iio_eq_sum_sum_Ioi`
+  additively).
+* {forward}`Finset.prod_erase_univ_eq_prod_Ioi_mul_prod_Iio`: splits the product over
+  $`\operatorname{univ} \setminus \{i\}` into the indices above $`i` and below $`i`
+  ({forward}`Finset.sum_erase_univ_eq_sum_Ioi_add_sum_Iio` additively).
+* {forward}`Finset.sum_sum_erase_univ_eq_two_nsmul_sum_sum_Ioi`: a symmetric double sum over the
   off-diagonal pairs is twice its sum over the strictly increasing pairs.
-* `Finset.sum_mul_sum_Ioi_sub_sum_Iio`: folds a weighted antisymmetric difference of upper and
-  lower sums onto strictly increasing index pairs.
-* `Finset.prod_prod_filter_lt_insert_of_forall_lt`: inserting a new largest element into `s` adds
-  to the product over the increasing pairs only the factors pairing it with the old elements.
-* `Finset.sum_mul_sum_eq_sum_add_sum_filter_lt`: expands a product of two sums over the same
-  finite set into the diagonal terms and the strictly increasing pairs.
-* `TauCeti.prod_prod_Ioi_eq_of_two`: separates the first pair and its cross terms from a product
-  over the increasing pairs of a finite ordinal.
-* `TauCeti.prod_prod_Ioi_three` and `TauCeti.prod_prod_Ioi_four`: the products over the increasing
-  pairs of `Fin 3` and of `Fin 4`, written out.
-* `TauCeti.prod_prod_Ioi_snoc` and `TauCeti.sum_sum_Ioi_snoc`: split the pair product (sum) of a
-  tuple with a final entry.
-* `TauCeti.prod_prod_Ioi_append`: the pair product of appended tuples splits into the pair
+* {forward}`Finset.sum_mul_sum_Ioi_sub_sum_Iio`: folds a weighted antisymmetric difference of upper
+  and lower sums onto strictly increasing index pairs.
+* {forward}`Finset.prod_prod_filter_lt_insert_of_forall_lt`: inserting a new largest element into
+  $`s` adds to the product over the increasing pairs only the factors pairing it with the old
+  elements.
+* {forward}`Finset.sum_mul_sum_eq_sum_add_sum_filter_lt`: expands a product of two sums over the
+  same finite set into the diagonal terms and the strictly increasing pairs.
+* {forward}`TauCeti.prod_prod_Ioi_eq_of_two`: separates the first pair and its cross terms from a
+  product over the increasing pairs of a finite ordinal.
+* {forward}`TauCeti.prod_prod_Ioi_three` and {forward}`TauCeti.prod_prod_Ioi_four`: the products
+  over the increasing pairs of {lean}`Fin 3` and of {lean}`Fin 4`, written out.
+* {forward}`TauCeti.prod_prod_Ioi_snoc` and {forward}`TauCeti.sum_sum_Ioi_snoc`: split the pair
+  product (sum) of a tuple with a final entry.
+* {forward}`TauCeti.prod_prod_Ioi_append`: the pair product of appended tuples splits into the pair
   products of each tuple and their cross terms.
-* `TauCeti.prod_prod_Ioi_append_of_mul`: the cross term for a bimultiplicative pairing
+* {forward}`TauCeti.prod_prod_Ioi_append_of_mul`: the cross term for a bimultiplicative pairing
   is the pairing of the products.
-* `TauCeti.sum_sum_Ioi_append_of_mul`: the same for a pairing turning products into sums.
-* `TauCeti.prod_prod_Ioi_scale`: scaling all entries of a pair product for a symmetric
+* {forward}`TauCeti.sum_sum_Ioi_append_of_mul`: the same for a pairing turning products into sums.
+* {forward}`TauCeti.prod_prod_Ioi_scale`: scaling all entries of a pair product for a symmetric
   bimultiplicative pairing.
-* `TauCeti.finStrictUpperSuccEquiv`: splits the strictly upper positions into the first row
+* {forward}`TauCeti.finStrictUpperSuccEquiv`: splits the strictly upper positions into the first row
   and the trailing strictly upper positions.
-* `TauCeti.strictUpperEquivNat`: the column-order enumeration `StrictUpper ≃ ℕ`, sending `(i, j)`
-  to `j.choose 2 + i`; its restriction `TauCeti.finStrictUpperEquiv` to `FinStrictUpper n` has
-  range `Fin (n.choose 2)`, so `FinStrictUpper n` has `n.choose 2` elements
-  (`TauCeti.card_finStrictUpper`).
-* `TauCeti.sum_finStrictUpper_eq_sum_range`: a sum over `FinStrictUpper n` as a sum over the first
-  `n.choose 2` positions of the column enumeration.
+* {forward}`TauCeti.strictUpperEquivNat`: the column-order enumeration
+  {forward_lean (ns := TauCeti.FinStrictUpper)}`StrictUpper ≃ ℕ`, sending $`(i, j)` to
+  {forward_lean}`Nat.choose j 2 + i`; its restriction {forward}`TauCeti.finStrictUpperEquiv` to
+  {forward_lean (ns := TauCeti.FinStrictUpper)}`FinStrictUpper n` has range
+  {forward_lean}`Fin (Nat.choose n 2)`, so
+  {forward_lean (ns := TauCeti.FinStrictUpper)}`FinStrictUpper n` has {forward_lean}`Nat.choose n 2`
+  elements ({forward}`TauCeti.card_finStrictUpper`).
+* {forward}`TauCeti.sum_finStrictUpper_eq_sum_range`: a sum over
+  {forward_lean (ns := TauCeti.FinStrictUpper)}`FinStrictUpper n` as a sum over the first
+  {forward_lean}`Nat.choose n 2` positions of the column enumeration.
 -/
 
 public section
@@ -112,12 +127,12 @@ theorem prod_prod_Ici_eq_prod_prod_Ioi_mul_prod_diag
   simp_rw [← prod_Ioi_mul_eq_prod_Ici]
   exact prod_mul_distrib
 
-/-- Over `s ×ˢ s`, a product of natural powers `(f ab.1 * f ab.2) ^ d ab` collects each factor
-`f a` with exponent equal to the sum of row and column weights `d (a, b) + d (b, a)` over
-`b ∈ s`. -/
-@[to_additive sum_product_nsmul_add /-- Over `s ×ˢ s`, a sum of natural multiples
-`d ab • (f ab.1 + f ab.2)` collects each term `f a` with multiplicity equal to the sum of row and
-column weights `d (a, b) + d (b, a)` over `b ∈ s`. -/]
+/-- Over {lean}`s ×ˢ s`, a product of natural powers $`(f(a) \cdot f(b))^{d(a, b)}` collects each
+factor $`f(a)` with exponent equal to the sum of row and column weights $`d(a, b) + d(b, a)` over
+$`b \in s`. -/
+@[to_additive sum_product_nsmul_add /-- Over {lean}`s ×ˢ s`, a sum of natural multiples
+$`d(a, b) \cdot (f(a) + f(b))` collects each term $`f(a)` with multiplicity equal to the sum of row
+and column weights $`d(a, b) + d(b, a)` over $`b \in s`. -/]
 theorem prod_product_mul_pow {ι M : Type*} [CommMonoid M] (s : Finset ι) (f : ι → M)
     (d : ι × ι → ℕ) :
     ∏ ab ∈ s ×ˢ s, (f ab.1 * f ab.2) ^ d ab =
@@ -136,10 +151,10 @@ theorem prod_prod_Iio_eq_prod_prod_Ioi {ι M : Type*} [Fintype ι] [Preorder ι]
   exact prod_nbij' (fun p ↦ ⟨p.2, p.1⟩) (fun p ↦ ⟨p.2, p.1⟩)
     (by simp) (by simp) (by simp) (by simp) (by simp)
 
-/-- Splitting the product over all indices other than `i` into the indices above `i` and below
-`i`. -/
-@[to_additive /-- Splitting the sum over all indices other than `i` into the indices above `i` and
-below `i`. -/]
+/-- Splitting the product over all indices other than {lean}`i` into the indices above {lean}`i` and
+below {lean}`i`. -/
+@[to_additive /-- Splitting the sum over all indices other than {lean}`i` into the indices above
+{lean}`i` and below {lean}`i`. -/]
 theorem prod_erase_univ_eq_prod_Ioi_mul_prod_Iio {ι M : Type*} [Fintype ι] [LinearOrder ι]
     [LocallyFiniteOrderBot ι] [LocallyFiniteOrderTop ι] [CommMonoid M] (i : ι) (f : ι → M) :
     (∏ j ∈ univ.erase i, f j) = (∏ j ∈ Ioi i, f j) * ∏ j ∈ Iio i, f j := by
@@ -154,8 +169,8 @@ theorem sum_sum_erase_univ_eq_two_nsmul_sum_sum_Ioi {ι M : Type*} [Fintype ι] 
   simp_rw [sum_erase_univ_eq_sum_Ioi_add_sum_Iio, sum_add_distrib, sum_sum_Iio_eq_sum_sum_Ioi]
   rw [sum_congr rfl fun i _ => sum_congr rfl fun j _ => hf j i, two_nsmul]
 
-/-- Expanding `(∑ᵢ rᵢ) (∑ᵢ rᵢ²)` into its diagonal `∑ᵢ rᵢ³` and the strictly increasing pairs,
-each pair `i < j` contributing `(rᵢ + rⱼ) rᵢ rⱼ`. -/
+/-- Expanding $`(\sum_i r_i) (\sum_i r_i^2)` into its diagonal $`\sum_i r_i^3` and the strictly
+increasing pairs, each pair $`i < j` contributing $`(r_i + r_j) r_i r_j`. -/
 theorem sum_mul_sum_sq_eq_sum_pow_three_add_sum_sum_Ioi {ι R : Type*} [Fintype ι]
     [LinearOrder ι] [LocallyFiniteOrderBot ι] [LocallyFiniteOrderTop ι] [CommSemiring R]
     (r : ι → R) :
@@ -171,8 +186,9 @@ theorem sum_mul_sum_sq_eq_sum_pow_three_add_sum_sum_Ioi {ι R : Type*} [Fintype 
     rw [← sum_add_distrib]
     exact sum_congr rfl fun j _ ↦ by ring)
 
-/-- Pairing a weight `w` against the antisymmetric difference `(∑_{j > i} g i j) - ∑_{j < i} g j i`
-folds onto strictly increasing index pairs as `∑_{i < j} (w i - w j) * g i j`. -/
+/-- Pairing a weight {lean}`w` against the antisymmetric difference
+$`(\sum_{j > i} g i j) - \sum_{j < i} g j i` folds onto strictly increasing index pairs as
+$`\sum_{i < j} (w(i) - w(j)) \cdot g(i, j)`. -/
 theorem sum_mul_sum_Ioi_sub_sum_Iio {ι R : Type*} [Fintype ι] [Preorder ι]
     [LocallyFiniteOrderBot ι] [LocallyFiniteOrderTop ι] [NonUnitalNonAssocRing R]
     (w : ι → R) (g : ι → ι → R) :
@@ -187,11 +203,11 @@ namespace TauCeti
 
 open Finset
 
-/-- Strictly increasing pairs of indices in `Fin n`. -/
+/-- Strictly increasing pairs of indices in {lean}`Fin n`. -/
 abbrev FinStrictUpper (n : ℕ) := {p : Fin n × Fin n // p.1 < p.2}
 
-/-- A sum over the strictly increasing pairs `i < j` of `Fin n` is the iterated sum over `i < n`
-and `i < j < n`. -/
+/-- A sum over the strictly increasing pairs $`i < j` of {lean}`Fin n` is the iterated sum over
+$`i < n` and $`i < j < n`. -/
 theorem sum_finStrictUpper_eq_sum_range_sum_Ico {M : Type*} [AddCommMonoid M] (n : ℕ)
     (f : ℕ → ℕ → M) :
     ∑ p : FinStrictUpper n, f p.val.1 p.val.2 = ∑ i ∈ range n, ∑ j ∈ Ico (i + 1) n, f i j := by
@@ -208,7 +224,7 @@ theorem sum_finStrictUpper_eq_sum_range_sum_Ico {M : Type*} [AddCommMonoid M] (n
   simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
   omega
 
-/-- The strictly upper positions in size `n + 1` consist of the first row off the diagonal
+/-- The strictly upper positions in size $`n + 1` consist of the first row off the diagonal
 and the strictly upper positions in the trailing block. -/
 noncomputable def finStrictUpperSuccEquiv (n : ℕ) :
     Fin n ⊕ FinStrictUpper n ≃ FinStrictUpper (n + 1) :=
@@ -258,7 +274,7 @@ theorem sum_fin_product_eq_sum_antidiagonal {M : Type*} [AddCommMonoid M] {n d :
     (fun l hl ↦ (⟨l.1, by grind [mem_antidiagonal]⟩, ⟨l.2, by grind [mem_antidiagonal]⟩))
     (by simp) (by simp +contextual) (by simp) (by simp) fun l hl ↦ hfg l (mem_filter.mp hl).2
 
-/-- Peel the first two indices off a product over the increasing pairs of `Fin (m + 2)`. -/
+/-- Peel the first two indices off a product over the increasing pairs of {lean}`Fin (m + 2)`. -/
 theorem prod_prod_Ioi_eq_of_two {M : Type*} [CommMonoid M] {m : ℕ}
     (f : Fin (m + 2) → Fin (m + 2) → M) :
     ∏ i, ∏ j ∈ Ioi i, f i j =
@@ -267,12 +283,12 @@ theorem prod_prod_Ioi_eq_of_two {M : Type*} [CommMonoid M] {m : ℕ}
   simp only [Fin.prod_univ_succ, Fin.prod_Ioi_zero, Fin.prod_Ioi_succ, Fin.succ_zero_eq_one]
   ac_rfl
 
-/-- The product over the three increasing pairs of `Fin 3`. -/
+/-- The product over the three increasing pairs of {lean}`Fin 3`. -/
 theorem prod_prod_Ioi_three {M : Type*} [CommMonoid M] (f : Fin 3 → Fin 3 → M) :
     ∏ i, ∏ j ∈ Ioi i, f i j = f 0 1 * f 0 2 * f 1 2 := by
   simp [Fin.prod_univ_succ, Fin.prod_Ioi_succ, mul_assoc]
 
-/-- The product over the six increasing pairs of `Fin 4`. -/
+/-- The product over the six increasing pairs of {lean}`Fin 4`. -/
 theorem prod_prod_Ioi_four {M : Type*} [CommMonoid M] (f : Fin 4 → Fin 4 → M) :
     ∏ i, ∏ j ∈ Ioi i, f i j = f 0 1 * f 0 2 * f 0 3 * f 1 2 * f 1 3 * f 2 3 := by
   simp [Fin.prod_univ_succ, Fin.prod_Ioi_succ, mul_assoc]
@@ -459,9 +475,9 @@ theorem sum_offDiag_eq_sum_lt_add_swap {ι M : Type*} [LinearOrder ι] [AddCommM
   exact sum_nbij' Prod.swap Prod.swap (by simp +contextual) (by simp +contextual) (by simp)
     (by simp) (by simp)
 
-/-- The sum of `g (max a₁ a₂)` over the ordered pairs of distinct elements of a finite set `s` in a
-linear order is twice the sum over `a ∈ s` of `g a`, taken once for each element of `s` below
-`a`. -/
+/-- The sum of $`g(\max(a_1, a_2))` over the ordered pairs of distinct elements of a finite set
+{lean}`s` in a linear order is twice the sum over $`a \in s` of $`g(a)`, taken once for each element
+of {lean}`s` below $`a`. -/
 theorem sum_sum_filter_ne_max_eq {ι M : Type*} [LinearOrder ι] [AddCommMonoid M]
     (s : Finset ι) (g : ι → M) :
     ∑ a₁ ∈ s, ∑ a₂ ∈ s with a₂ ≠ a₁, g (max a₁ a₂) = 2 • ∑ a ∈ s, #{b ∈ s | b < a} • g a := by
@@ -484,8 +500,8 @@ theorem sum_sum_filter_ne_max_eq {ι M : Type*} [LinearOrder ι] [AddCommMonoid 
         dsimp only
         rw [← sum_filter, sum_const]
 
-/-- **A sum over all ordered pairs, folded onto the increasing ones.** A function vanishing on the
-diagonal sums over `l × l` to the sum over the increasing pairs of its value together with its
+/-- *A sum over all ordered pairs, folded onto the increasing ones.* A function vanishing on the
+diagonal sums over $`l \times l` to the sum over the increasing pairs of its value together with its
 value at the transposed pair. -/
 theorem sum_univ_prod_eq_sum_lt_add_swap {l : Type*} [Fintype l] [LinearOrder l] {M : Type*}
     [AddCommMonoid M] (F : l × l → M) (hdiag : ∀ a, F (a, a) = 0) :
@@ -522,11 +538,12 @@ theorem sum_symmetric_pairs {α G : Type*} [Fintype α] [LinearOrder α] [AddCom
   have hp' : p.1 < p.2 := by simpa using hp
   simp [F, hp'.ne, hp'.ne', hs]
 
-/-- **A product over the increasing pairs of a symmetric function is permutation invariant:**
-for symmetric `f`, `∏_{i<j} f (σ i) (σ j) = ∏_{i<j} f i j` for every permutation `σ`. -/
-@[to_additive /-- **A sum over the increasing pairs of a symmetric function is permutation
-invariant:** for symmetric `f`, `∑_{i<j} f (σ i) (σ j) = ∑_{i<j} f i j` for every permutation
-`σ`. -/]
+/-- *A product over the increasing pairs of a symmetric function is permutation invariant:* for
+symmetric {lean}`f`, $`\prod_{i<j} f(\sigma(i), \sigma(j)) = \prod_{i<j} f(i, j)` for every
+permutation {lean}`σ`. -/
+@[to_additive /-- *A sum over the increasing pairs of a symmetric function is permutation
+invariant:* for symmetric {lean}`f`, $`\sum_{i<j} f(\sigma(i), \sigma(j)) = \sum_{i<j} f(i, j)` for
+every permutation {lean}`σ`. -/]
 theorem prod_prod_Ioi_comp_perm {ι M : Type*} [LinearOrder ι] [Fintype ι]
     [LocallyFiniteOrderTop ι] [CommMonoid M] (f : ι → ι → M) (σ : Equiv.Perm ι)
     (hf : ∀ i j, f i j = f j i) :
@@ -549,10 +566,11 @@ theorem prod_prod_Ioi_comp_perm {ι M : Type*} [LinearOrder ι] [Fintype ι]
     · simp [hab]
     · simp [hab, hf]
 
-/-- **An off-diagonal pairing against an antisymmetric kernel, folded onto increasing pairs.**
-Summing `u i * ∑ j ∈ univ.erase i, k i j` folds onto strictly increasing pairs `i < j` as
-`∑ i, ∑ j ∈ Ioi i, (u i - u j) * k i j`. Only off-diagonal antisymmetry (`i < j → k j i = -k i j`)
-is required, since the diagonal is excluded from `univ.erase i`. -/
+/-- *An off-diagonal pairing against an antisymmetric kernel, folded onto increasing pairs.* Summing
+$`u(i) \cdot \sum_{j \in \operatorname{univ} \setminus \{i\}} k(i, j)` folds onto strictly
+increasing pairs $`i < j` as {lean}`∑ i, ∑ j ∈ Ioi i, (u i - u j) * k i j`. Only off-diagonal
+antisymmetry ($`i < j \to k j i = -k i j`) is required, since the diagonal is excluded from
+$`\operatorname{univ} \setminus \{i\}`. -/
 theorem sum_mul_sum_erase_eq_sum_sum_Ioi {ι R : Type*} [Fintype ι] [LinearOrder ι]
     [LocallyFiniteOrderTop ι] [NonUnitalNonAssocRing R]
     (u : ι → R) (k : ι → ι → R) (hk : ∀ ⦃i j : ι⦄, i < j → k j i = -k i j) :
@@ -570,11 +588,12 @@ theorem sum_mul_sum_erase_eq_sum_sum_Ioi {ι R : Type*} [Fintype ι] [LinearOrde
 
 section StrictUpper
 
-/-- The strictly upper-triangular positions `(i, j)`, `i < j`, of a matrix indexed by `ℕ`. -/
+/-- The strictly upper-triangular positions $`(i, j)`, $`i < j`, of a matrix indexed by
+$`\mathbb{N}`. -/
 abbrev StrictUpper := {ij : ℕ × ℕ // ij.1 < ij.2}
 
-/-- A strictly increasing pair of indices in `Fin n`, as a strictly upper position of the matrix
-indexed by `ℕ`. -/
+/-- A strictly increasing pair of indices in {lean}`Fin n`, as a strictly upper position of the
+matrix indexed by $`\mathbb{N}`. -/
 def FinStrictUpper.toStrictUpper {n : ℕ} (u : FinStrictUpper n) : StrictUpper :=
   ⟨(u.val.1.val, u.val.2.val), by exact_mod_cast u.property⟩
 
@@ -584,21 +603,21 @@ theorem FinStrictUpper.val_toStrictUpper {n : ℕ} (u : FinStrictUpper n) :
     u.toStrictUpper.val = (u.val.1.val, u.val.2.val) :=
   (rfl)
 
-/-- The finite strictly upper position with row `i` and column `j` is the position `(i, j)` of the
-infinite array. -/
+/-- The finite strictly upper position with row {lean}`i` and column {lean}`j` is the position
+$`(i, j)` of the infinite array. -/
 @[simp]
 theorem FinStrictUpper.toStrictUpper_mk {n : ℕ} (i j : Fin n) (h : i < j) :
     FinStrictUpper.toStrictUpper ⟨(i, j), h⟩ = ⟨(i.val, j.val), Fin.lt_def.1 h⟩ :=
   (rfl)
 
-/-- The column label of a finite strictly upper position of `Fin n` is below `n`. -/
+/-- The column label of a finite strictly upper position of {lean}`Fin n` is below {lean}`n`. -/
 theorem FinStrictUpper.toStrictUpper_val_snd_lt {n : ℕ} (u : FinStrictUpper n) :
     u.toStrictUpper.val.2 < n := by
   rw [FinStrictUpper.val_toStrictUpper]
   exact u.val.2.isLt
 
-/-- The strictly upper positions of `Fin n` are the strictly upper positions of the infinite array
-whose column label is below `n`. -/
+/-- The strictly upper positions of {lean}`Fin n` are the strictly upper positions of the infinite
+array whose column label is below {lean}`n`. -/
 def finStrictUpperEquivSubtype (n : ℕ) :
     FinStrictUpper n ≃ {ij : StrictUpper // ij.val.2 < n} where
   toFun u := ⟨u.toStrictUpper, u.toStrictUpper_val_snd_lt⟩
@@ -614,22 +633,24 @@ theorem coe_finStrictUpperEquivSubtype_apply {n : ℕ} (u : FinStrictUpper n) :
     (finStrictUpperEquivSubtype n u : StrictUpper) = u.toStrictUpper :=
   (rfl)
 
-/-- The finite position of a strictly upper position with column below `n` has the same position
-in the infinite array. -/
+/-- The finite position of a strictly upper position with column below {lean}`n` has the same
+position in the infinite array. -/
 @[simp]
 theorem FinStrictUpper.toStrictUpper_finStrictUpperEquivSubtype_symm_apply {n : ℕ}
     (ij : {ij : StrictUpper // ij.val.2 < n}) :
     ((finStrictUpperEquivSubtype n).symm ij).toStrictUpper = ij.val :=
   (rfl)
 
-/-- Distinct strictly upper positions of `Fin n` are distinct positions of the infinite array. -/
+/-- Distinct strictly upper positions of {lean}`Fin n` are distinct positions of the infinite array.
+-/
 theorem FinStrictUpper.toStrictUpper_injective {n : ℕ} :
     Function.Injective (FinStrictUpper.toStrictUpper (n := n)) := fun _ _ h ↦
   (finStrictUpperEquivSubtype n).injective (Subtype.ext h)
 
-/-- The column-order index `j.choose 2 + i` of a strictly upper position `(i, j)` is below
-`n.choose 2` exactly when its column `j` is below `n`. This is the simp normal form of corner
-membership for the enumeration `strictUpperEquivNat`, after `strictUpperEquivNat_apply`. -/
+/-- The column-order index {forward_lean}`Nat.choose j 2 + i` of a strictly upper position $`(i, j)`
+is below {lean}`n.choose 2` exactly when its column $`j` is below {lean}`n`. This is the simp normal
+form of corner membership for the enumeration {forward}`strictUpperEquivNat`, after
+{forward}`strictUpperEquivNat_apply`. -/
 @[simp]
 theorem choose_two_add_lt_choose_two_iff (ij : StrictUpper) (n : ℕ) :
     ij.val.2.choose 2 + ij.val.1 < n.choose 2 ↔ ij.val.2 < n := by
@@ -677,25 +698,25 @@ theorem strictUpperEquivNat_apply (ij : StrictUpper) :
     strictUpperEquivNat ij = ij.val.2.choose 2 + ij.val.1 :=
   (rfl)
 
-/-- The column enumeration starts at the position `(0, 1)`. -/
+/-- The column enumeration starts at the position $`(0, 1)`. -/
 @[simp]
 theorem strictUpperEquivNat_symm_zero : strictUpperEquivNat.symm 0 = ⟨(0, 1), by decide⟩ :=
   strictUpperEquivNat.symm_apply_eq.2 (by simp)
 
-/-- The position with index `k` in the column enumeration has column below `n` exactly when `k` is
-below `n.choose 2`. -/
+/-- The position with index {lean}`k` in the column enumeration has column below {lean}`n` exactly
+when {lean}`k` is below {lean}`n.choose 2`. -/
 @[simp]
 theorem strictUpperEquivNat_symm_apply_val_snd_lt_iff (k n : ℕ) :
     (strictUpperEquivNat.symm k).val.2 < n ↔ k < n.choose 2 := by
   rw [← choose_two_add_lt_choose_two_iff, ← strictUpperEquivNat_apply, Equiv.apply_symm_apply]
 
-/-- The column-order enumeration restricted to the strictly upper positions of `Fin n`. -/
+/-- The column-order enumeration restricted to the strictly upper positions of {lean}`Fin n`. -/
 noncomputable def finStrictUpperEquiv (n : ℕ) : FinStrictUpper n ≃ Fin (n.choose 2) :=
   ((finStrictUpperEquivSubtype n).trans (strictUpperEquivNat.subtypeEquiv fun ij ↦ by
     simp only [strictUpperEquivNat_apply, choose_two_add_lt_choose_two_iff])).trans
       Fin.equivSubtype.symm
 
-/-- There are `n.choose 2` strictly increasing pairs in `Fin n`. -/
+/-- There are {lean}`n.choose 2` strictly increasing pairs in {lean}`Fin n`. -/
 @[simp]
 theorem card_finStrictUpper (n : ℕ) : Fintype.card (FinStrictUpper n) = n.choose 2 :=
   (Fintype.card_congr (finStrictUpperEquiv n)).trans (Fintype.card_fin _)
@@ -716,8 +737,8 @@ theorem FinStrictUpper.toStrictUpper_finStrictUpperEquiv_symm_apply (n : ℕ)
   apply strictUpperEquivNat.injective
   rw [← finStrictUpperEquiv_apply_val, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- A sum over the strictly upper positions of `Fin n` is the sum over the corresponding prefix of
-the column-order enumeration. -/
+/-- A sum over the strictly upper positions of {lean}`Fin n` is the sum over the corresponding
+prefix of the column-order enumeration. -/
 theorem sum_finStrictUpper_eq_sum_range {E : Type*} [AddCommMonoid E]
     (n : ℕ) (f : StrictUpper → E) :
     ∑ ij : FinStrictUpper n, f ij.toStrictUpper =
@@ -766,8 +787,8 @@ end TauCeti
 
 namespace Finset
 
-/-- Expanding a product of two sums over the same finite set `s` in a linear order into the
-diagonal terms and the strictly increasing pairs `i < j`. -/
+/-- Expanding a product of two sums over the same finite set {lean}`s` in a linear order into the
+diagonal terms and the strictly increasing pairs $`i < j`. -/
 theorem sum_mul_sum_eq_sum_add_sum_filter_lt {ι R : Type*} [LinearOrder ι]
     [NonUnitalNonAssocSemiring R] (s : Finset ι) (f g : ι → R) :
     (∑ i ∈ s, f i) * (∑ j ∈ s, g j) =
@@ -777,10 +798,10 @@ theorem sum_mul_sum_eq_sum_add_sum_filter_lt {ι R : Type*} [LinearOrder ι]
   congr 1
   simp [Finset.sum_filter, Finset.sum_product]
 
-/-- Inserting an element `k` above every element of `s` adds to a product over the strictly
-increasing pairs of `s` only the factors `f i k`, for `i ∈ s`. -/
-@[to_additive /-- Inserting an element `k` above every element of `s` adds to a sum over the
-strictly increasing pairs of `s` only the terms `f i k`, for `i ∈ s`. -/]
+/-- Inserting an element {lean}`k` above every element of {lean}`s` adds to a product over the
+strictly increasing pairs of {lean}`s` only the factors $`f(i, k)`, for $`i \in s`. -/
+@[to_additive /-- Inserting an element {lean}`k` above every element of {lean}`s` adds to a sum over
+the strictly increasing pairs of {lean}`s` only the terms $`f(i, k)`, for $`i \in s`. -/]
 theorem prod_prod_filter_lt_insert_of_forall_lt {ι M : Type*} [LinearOrder ι] [CommMonoid M]
     {s : Finset ι} {k : ι} (hk : ∀ i ∈ s, i < k) (f : ι → ι → M) :
     ∏ i ∈ insert k s, ∏ j ∈ insert k s with i < j, f i j =

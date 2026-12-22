@@ -31,8 +31,9 @@ such that
   $`\Delta(\operatorname{basis}(\gamma))` is $`c(\alpha, \beta, \gamma)`.
 
 We work with Mathlib's $`\mathbb{Z}`-bialgebra structure on $`H` over a {forward_lean}`Semiring H`,
-so that the $`\mathbb{Z}`-module structure is the one coming from `Algebra ℤ H`, and record the
-grading by a degree function on the basis with finite homogeneous layers.
+so that the $`\mathbb{Z}`-module structure is the one coming from the underlying
+$`\mathbb{Z}`-algebra structure {name}`Bialgebra.toAlgebra`, and record the grading by a degree
+function on the basis with finite homogeneous layers.
 
 This file sets up the structure, the orthonormal form
 {forward (full := TauCeti.PSHAlgebra.inner)}`PSHAlgebra.inner` on $`H` and its counterpart

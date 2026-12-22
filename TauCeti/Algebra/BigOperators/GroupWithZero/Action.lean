@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Data.Finset.NoncommProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar multiplication in finite sums and noncommutative products
 
-Mathlib's `Finset.smul_prod` says that scaling every factor of a product over `s` by `b` scales
-the product by `b ^ s.card`. This file proves the same for the product `Finset.noncommProd` of a
-family that commutes pairwise on `s`, in a possibly noncommutative monoid.
+Mathlib's {name (scope := "Mathlib.Algebra.BigOperators.GroupWithZero.Action")}`Finset.smul_prod`
+says that scaling every factor of a product over $`s` by $`b` scales the product by
+$`b^{\operatorname{card}(s)}`. This file proves the same for the product {name}`Finset.noncommProd`
+of a family that commutes pairwise on $`s`, in a possibly noncommutative monoid.
 
 ## Main results
 
-* `Finset.sum_smul_congr_of_ne_zero`: weighted sums need agreement only at nonzero weights;
+* {forward}`Finset.sum_smul_congr_of_ne_zero`: weighted sums need agreement only at nonzero weights;
   zero-weight terms may differ because a zero scalar acts by zero.
-* `Finset.smul_noncommProd`: `b ^ s.card • s.noncommProd f _ = s.noncommProd (b • f ·) _`.
+* {forward}`Finset.smul_noncommProd`:
+  $`b^{\operatorname{card}(s)} \cdot \operatorname{noncommProd}(s, f) = \operatorname{noncommProd}(s, i \mapsto b \cdot f(i))`.
 -/
 
 public section
@@ -42,8 +47,8 @@ theorem sum_smul_congr_of_ne_zero {ι R A : Type*} [Zero R] [AddCommMonoid A]
 
 variable {ι M N : Type*}
 
-/-- Scaling every factor of a noncommutative product over `s` by `b` scales the product by
-`b ^ s.card`. -/
+/-- Scaling every factor of a noncommutative product over {lean}`s` by {lean}`b` scales the product
+by {lean}`b ^ s.card`. -/
 theorem smul_noncommProd [Monoid M] [Monoid N] [MulAction M N] [IsScalarTower M N N]
     [SMulCommClass M N N] (s : Finset ι) (b : M) (f : ι → N)
     (comm : (s : Set ι).Pairwise (Commute on f)) :

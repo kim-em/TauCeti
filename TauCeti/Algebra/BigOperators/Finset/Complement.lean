@@ -13,17 +13,20 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Fintype.Prod
 
+set_option doc.verso true
+
 /-!
 # Complementary subset convolution in characteristic two
 
-On a nonempty finite type, summing `f s * f tᶜ` over strict inclusions `s ⊂ t` cancels
-every term except `f ∅ * f ∅`: the involution sends `(s, t)` to `(tᶜ, sᶜ)`. This is the subset
-cancellation used in the determinant proof of the parity of spanning paths in a tournament.
-The proof uses `Finset.sum_eq_sum_of_involution` to separate the unique contributing fixed point.
+On a nonempty finite type, summing $`f(s) \cdot f(t^c)` over strict inclusions $`s \subset t`
+cancels every term except $`f \emptyset \cdot f \emptyset`: the involution sends $`(s, t)` to
+$`(t^c, s^c)`. This is the subset cancellation used in the determinant proof of the parity of
+spanning paths in a tournament. The proof uses {name}`Finset.sum_eq_sum_of_involution` to separate
+the unique contributing fixed point.
 
 ## References
 
-* J. W. Moon, *Topics on Tournaments*, 1968, proof of Theorem 14, pp. 28–31.
+* J. W. Moon, _Topics on Tournaments_, 1968, proof of Theorem 14, pp. 28–31.
 -/
 
 public section
@@ -31,7 +34,8 @@ public section
 namespace Finset
 
 /-- Over a commutative semiring of characteristic two, the sum over strict inclusions of
-`f s * f tᶜ` is `f ∅ * f ∅`, provided the ambient finite type is nonempty. -/
+$`f(s) \cdot f(t^c)` is $`f \emptyset \cdot f \emptyset`, provided the ambient finite type is
+nonempty. -/
 theorem sum_sum_ssubset_mul_compl {V R : Type*} [Fintype V] [DecidableEq V]
     [Nonempty V] [CommSemiring R] [CharP R 2] (f : Finset V → R) :
     (∑ s : Finset V, ∑ t : Finset V with s ⊂ t, f s * f tᶜ) = f ∅ * f ∅ := by

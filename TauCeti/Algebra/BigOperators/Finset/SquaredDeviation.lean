@@ -9,20 +9,22 @@ public import TauCeti.Algebra.BigOperators.Finset.WeightedVariance
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Squared deviations from a finite mean
 
-The sum of squared deviations splits into the sum at the mean and the squared excess, over any
-field of characteristic zero. Over `ℝ` the mean therefore minimizes the sum of squared deviations,
-and on a nonempty set only the mean does.
+The sum of squared deviations splits into the sum at the mean and the squared excess, over any field
+of characteristic zero. Over $`\mathbb{R}` the mean therefore minimizes the sum of squared
+deviations, and on a nonempty set only the mean does.
 -/
 
 public section
 
 namespace Finset
 
-/-- The sum of squared deviations from `c` equals the sum at the mean plus the excess, over any
-field of characteristic zero. This also holds for the empty set, where the mean is defined as
+/-- The sum of squared deviations from {lean}`c` equals the sum at the mean plus the excess, over
+any field of characteristic zero. This also holds for the empty set, where the mean is defined as
 zero. -/
 theorem sum_sq_sub_mean {ι R : Type*} [Field R] [CharZero R] (s : Finset ι) (t : ι → R) (c : R) :
     (∑ i ∈ s, (t i - c) ^ 2) =

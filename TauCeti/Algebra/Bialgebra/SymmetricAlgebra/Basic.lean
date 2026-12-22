@@ -7,24 +7,28 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Convolution
 public import Mathlib.RingTheory.Bialgebra.SymmetricAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution on the symmetric bialgebra
 
-Mathlib equips `SymmetricAlgebra R M` with the cocommutative bialgebra structure in which each
-generator `ι x` is primitive, `Δ(ι x) = ι x ⊗ 1 + 1 ⊗ ι x`. Consequently the convolution product
-of two `R`-algebra maps out of `SymmetricAlgebra R M` adds their values on generators.
+Mathlib equips {name}`SymmetricAlgebra` $`R` $`M` with the cocommutative bialgebra structure in
+which each generator $`\iota x` is primitive,
+$`\Delta(\iota x) = \iota x \otimes 1 + 1 \otimes \iota x`. Consequently the convolution product of
+two $`R`-algebra maps out of {name}`SymmetricAlgebra` $`R` $`M` adds their values on generators.
 
 ## Main declarations
 
-* `SymmetricAlgebra.convMul_apply_ι`: convolution of algebra maps evaluates on generators by
-  adding their values.
+* {forward}`SymmetricAlgebra.convMul_apply_ι`: convolution of algebra maps evaluates on generators
+  by adding their values.
 
 ## References
 
 The bialgebra structure on the symmetric algebra is Robert Hawkins' Mathlib work in
-`Mathlib.RingTheory.Bialgebra.SymmetricAlgebra`; the convolution product on algebra maps out of a
-bialgebra is `Mathlib.RingTheory.Bialgebra.Convolution`.
+{module}`Mathlib.RingTheory.Bialgebra.SymmetricAlgebra`; the convolution product on algebra maps out
+of a bialgebra is {module}`Mathlib.RingTheory.Bialgebra.Convolution`.
 -/
 
 public section
@@ -32,7 +36,7 @@ public section
 namespace SymmetricAlgebra
 
 /-- The convolution product of two points of a symmetric algebra is, on each generator, the sum
-of their values: `(F * G)(ι x) = F(ι x) + G(ι x)`. -/
+of their values: $`(F \cdot G)(\iota(x)) = F(\iota(x)) + G(\iota(x))`. -/
 @[simp]
 theorem convMul_apply_ι {R M A : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [CommSemiring A] [Algebra R A] (F G : WithConv (SymmetricAlgebra R M →ₐ[R] A)) (x : M) :

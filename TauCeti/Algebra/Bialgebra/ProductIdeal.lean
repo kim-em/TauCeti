@@ -7,41 +7,44 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Convolution
 public import TauCeti.Algebra.TensorProduct.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of two ideals of a bialgebra
 
-Let `H` be a bialgebra over `R`. For ideals `I` and `J` of `H`, the *product ideal* is the preimage
-of `I ⊗ H + H ⊗ J` under the comultiplication.
+Let $`H` be a bialgebra over $`R`. For ideals $`I` and $`J` of $`H`, the _product ideal_ is the
+preimage of $`I \otimes H + H \otimes J` under the comultiplication.
 
-The geometric meaning is available when `R` and `H` are commutative rings. Then `H` is the
-coordinate ring of an affine monoid scheme `G` over `R`, the ideals `I` and `J` cut out closed
-subschemes `X` and `Y` of `G`, and the product ideal consists of the functions on `G` whose
-pullback along the multiplication `G × G ⟶ G` vanishes on `X × Y`, so it cuts out the schematic
-closure of the product `X · Y`.
+The geometric meaning is available when $`R` and $`H` are commutative rings. Then $`H` is the
+coordinate ring of an affine monoid scheme $`G` over $`R`, the ideals $`I` and $`J` cut out closed
+subschemes $`X` and $`Y` of $`G`, and the product ideal consists of the functions on $`G` whose
+pullback along the multiplication $`G \times G \longrightarrow G` vanishes on $`X \times Y`, so it
+cuts out the schematic closure of the product $`X \cdot Y`.
 
-In general, the convolution product of a point vanishing on `I` and a point vanishing on `J`, both
-with values in a commutative `R`-algebra, vanishes on the product ideal. Applying the counit to one
-tensor factor shows that the product ideal is contained in `I` as soon as `J` lies in the
+In general, the convolution product of a point vanishing on $`I` and a point vanishing on $`J`, both
+with values in a commutative $`R`-algebra, vanishes on the product ideal. Applying the counit to one
+tensor factor shows that the product ideal is contained in $`I` as soon as $`J` lies in the
 augmentation ideal, and symmetrically.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.productIdeal`: the product ideal, with its unfolding
-  `TauCeti.Bialgebra.productIdeal_def` and its order universal property
-  `TauCeti.Bialgebra.le_productIdeal_iff`.
-* `WithConv.productIdeal_le_ker_convMul`: products of points of the two ideals are
+* {forward}`TauCeti.Bialgebra.productIdeal`: the product ideal, with its unfolding
+  {forward}`TauCeti.Bialgebra.productIdeal_def` and its order universal property
+  {forward}`TauCeti.Bialgebra.le_productIdeal_iff`.
+* {forward}`WithConv.productIdeal_le_ker_convMul`: products of points of the two ideals are
   points of the product ideal.
-* `Ideal.productIdeal_le_left`, `Ideal.productIdeal_le_right`: the product ideal lies in a factor
-  when the other factor lies in the augmentation ideal.
-* `Ideal.productIdeal_eq_ker`: the product ideal of two two-sided ideals is the kernel of the
-  composite of the comultiplication with the tensor product of the two quotient maps.
-* `Ideal.isPrime_productIdeal`: the product ideal is prime when the tensor product of the two
-  quotients is a domain.
+* {forward}`Ideal.productIdeal_le_left`, {forward}`Ideal.productIdeal_le_right`: the product ideal
+  lies in a factor when the other factor lies in the augmentation ideal.
+* {forward}`Ideal.productIdeal_eq_ker`: the product ideal of two two-sided ideals is the kernel of
+  the composite of the comultiplication with the tensor product of the two quotient maps.
+* {forward}`Ideal.isPrime_productIdeal`: the product ideal is prime when the tensor product of the
+  two quotients is a domain.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, Section I.2.2.
+* A. Borel, _Linear Algebraic Groups_, Section I.2.2.
 -/
 
 public section
@@ -54,14 +57,15 @@ namespace TauCeti.Bialgebra
 
 variable (R : Type u) {H : Type v} [CommSemiring R] [Semiring H] [Bialgebra R H]
 
-/-- The product of two ideals `I` and `J` of a bialgebra `H`: the preimage of `I ⊗ H + H ⊗ J`
-under the comultiplication. When `R` and `H` are commutative rings, it cuts out the closure of the
-product of the closed subschemes defined by `I` and `J`. -/
+/-- The product of two ideals {lean}`I` and {lean}`J` of a bialgebra {lean}`H`: the preimage of
+$`I \otimes H + H \otimes J` under the comultiplication. When {lean}`R` and {lean}`H` are
+commutative rings, it cuts out the closure of the product of the closed subschemes defined by
+{lean}`I` and {lean}`J`. -/
 def productIdeal (I J : Ideal H) : Ideal H :=
   (Ideal.leftTensorIdeal R H I ⊔ Ideal.rightTensorIdeal R H J).comap (Bialgebra.comulAlgHom R H)
 
-/-- The product ideal of `I` and `J` is the preimage of `I ⊗ H + H ⊗ J` under the
-comultiplication. -/
+/-- The product ideal of {lean}`I` and {lean}`J` is the preimage of $`I \otimes H + H \otimes J`
+under the comultiplication. -/
 theorem productIdeal_def (I J : Ideal H) :
     productIdeal R I J =
       (Ideal.leftTensorIdeal R H I ⊔ Ideal.rightTensorIdeal R H J).comap
@@ -71,14 +75,15 @@ theorem productIdeal_def (I J : Ideal H) :
 variable {R}
 
 /-- An element lies in the product ideal exactly when its comultiplication lies in
-`I ⊗ H + H ⊗ J`. -/
+$`I \otimes H + H \otimes J`. -/
 theorem mem_productIdeal {I J : Ideal H} {x : H} :
     x ∈ productIdeal R I J ↔
       Coalgebra.comul (R := R) x ∈ Ideal.leftTensorIdeal R H I ⊔ Ideal.rightTensorIdeal R H J :=
   Iff.rfl
 
-/-- The order universal property of the product ideal: an ideal lies in the product ideal of `I`
-and `J` exactly when the comultiplication sends it into `I ⊗ H + H ⊗ J`. -/
+/-- The order universal property of the product ideal: an ideal lies in the product ideal of
+{lean}`I` and {lean}`J` exactly when the comultiplication sends it into
+$`I \otimes H + H \otimes J`. -/
 theorem le_productIdeal_iff {K I J : Ideal H} :
     K ≤ productIdeal R I J ↔
       K.map (Bialgebra.comulAlgHom R H) ≤
@@ -97,8 +102,8 @@ namespace WithConv
 
 open TauCeti.Bialgebra
 
-/-- The convolution product of a point vanishing on `I` and a point vanishing on `J` vanishes on
-the product ideal of `I` and `J`. -/
+/-- The convolution product of a point vanishing on {lean}`I` and a point vanishing on {lean}`J`
+vanishes on the product ideal of {lean}`I` and {lean}`J`. -/
 theorem productIdeal_le_ker_convMul {R : Type u} {H : Type v} [CommSemiring R] [Semiring H]
     [Bialgebra R H] {A : Type w} [CommSemiring A] [Algebra R A] {I J : Ideal H}
     (f g : WithConv (H →ₐ[R] A)) (hf : I ≤ RingHom.ker (f.ofConv : H →+* A))
@@ -124,9 +129,9 @@ section Semiring
 
 variable {R : Type u} {H : Type v} [CommSemiring R] [Semiring H] [Bialgebra R H]
 
-/-- If `J` lies in the augmentation ideal, then the product ideal of `I` and `J` lies in `I`. When
-`R` and `H` are commutative rings, this says that the closure of the product of two closed
-subschemes contains the first when the second contains the unit. -/
+/-- If {lean}`J` lies in the augmentation ideal, then the product ideal of {lean}`I` and {lean}`J`
+lies in {lean}`I`. When {lean}`R` and {lean}`H` are commutative rings, this says that the closure of
+the product of two closed subschemes contains the first when the second contains the unit. -/
 theorem productIdeal_le_left (I : Ideal H) {J : Ideal H}
     (hJ : J ≤ RingHom.ker (Bialgebra.counitAlgHom R H : H →+* R)) : productIdeal R I J ≤ I := by
   -- Apply the counit to the second tensor factor.
@@ -146,7 +151,8 @@ theorem productIdeal_le_left (I : Ideal H) {J : Ideal H}
   intro x hx
   simpa [hψ] using hle (mem_productIdeal.mp hx)
 
-/-- If `I` lies in the augmentation ideal, then the product ideal of `I` and `J` lies in `J`. -/
+/-- If {lean}`I` lies in the augmentation ideal, then the product ideal of {lean}`I` and {lean}`J`
+lies in {lean}`J`. -/
 theorem productIdeal_le_right (J : Ideal H) {I : Ideal H}
     (hI : I ≤ RingHom.ker (Bialgebra.counitAlgHom R H : H →+* R)) : productIdeal R I J ≤ J := by
   -- Apply the counit to the first tensor factor.
@@ -172,8 +178,8 @@ section Ring
 
 variable {R : Type u} {H : Type v} [CommRing R] [Ring H] [Bialgebra R H]
 
-/-- The product ideal of two two-sided ideals `I` and `J` is the kernel of the comultiplication
-followed by the tensor product of the quotient maps by `I` and `J`. -/
+/-- The product ideal of two two-sided ideals {lean}`I` and {lean}`J` is the kernel of the
+comultiplication followed by the tensor product of the quotient maps by {lean}`I` and {lean}`J`. -/
 theorem productIdeal_eq_ker (I J : Ideal H) [I.IsTwoSided] [J.IsTwoSided] :
     productIdeal R I J =
       RingHom.ker

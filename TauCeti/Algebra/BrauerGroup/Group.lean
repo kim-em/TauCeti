@@ -19,78 +19,90 @@ public import TauCeti.Algebra.BrauerGroup.Trivial
 -- `Mathlib.GroupTheory.OrderOfElement` is imported publicly: `orderOf` occurs in the statements of
 -- the order results closing the file, so importers of this module get it with them.
 public import Mathlib.GroupTheory.OrderOfElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer group of a field is a commutative group
 
-Two finite-dimensional central simple `K`-algebras are **Brauer equivalent** when they become
-isomorphic after passing to matrix algebras over them (Mathlib's `IsBrauerEquivalent`), and
-`BrauerGroup K` is the quotient of `CSA K` by that relation, as defined in Mathlib.
-`TauCeti/Algebra/BrauerGroup/Basic.lean` supplies the constructors, the two moves that leave a
-Brauer class unchanged, and the behaviour of `⊗[K]` under them, and
-`TauCeti/Algebra/BrauerGroup/Trivial.lean` supplies the class that will be the identity. This file
-assembles those pieces, equipping Mathlib's quotient `BrauerGroup K` with its commutative group
-structure induced by the tensor product.
+Two finite-dimensional central simple $`K`-algebras are *Brauer equivalent* when they become
+isomorphic after passing to matrix algebras over them (Mathlib's {name}`IsBrauerEquivalent`), and
+{name}`BrauerGroup` of $`K` is the quotient of {forward_lean (ns := TauCeti)}`CSA K` by that
+relation, as defined in Mathlib. {module}`TauCeti.Algebra.BrauerGroup.Basic` supplies the
+constructors, the two moves that leave a Brauer class unchanged, and the behaviour of
+$`\otimes_{K}` under them, and {module}`TauCeti.Algebra.BrauerGroup.Trivial` supplies the class
+that will be the identity. This file assembles those pieces, equipping Mathlib's quotient
+{name}`BrauerGroup` of $`K` with its commutative group structure induced by the tensor product.
 
 The multiplication is induced by the tensor product: it is well defined on classes because
-`TauCeti.isBrauerEquivalent_tensorProduct_congr` says `⊗[K]` respects Brauer equivalence, and
-associative, commutative and unital because
-`TauCeti.isBrauerEquivalent_tensorProduct_assoc`, `TauCeti.isBrauerEquivalent_tensorProduct_comm`
-and `TauCeti.isBrauerEquivalent_tensorProduct_base` say so already at the level of algebras -- in
+{name}`TauCeti.isBrauerEquivalent_tensorProduct_congr` says $`\otimes_{K}` respects Brauer
+equivalence, and associative, commutative and unital because
+{name}`TauCeti.isBrauerEquivalent_tensorProduct_assoc`,
+{name}`TauCeti.isBrauerEquivalent_tensorProduct_comm` and
+{name}`TauCeti.isBrauerEquivalent_tensorProduct_base` say so already at the level of algebras -- in
 each case up to an actual isomorphism, which is a Brauer equivalence. The one law that is not
 inherited from an isomorphism of algebras is the existence of inverses: the inverse of the class of
-`A` is the class of the opposite algebra `Aᵐᵒᵖ`, and the reason `A ⊗[K] Aᵐᵒᵖ` is trivial is the
-Azumaya isomorphism `A ⊗[K] Aᵐᵒᵖ ≃ₐ[K] M_{finrank K A}(K)` behind
-`TauCeti.isBrauerTrivial_tensorOp`. The new ingredient this file has to supply for that is that
-`Aᵐᵒᵖ` is a move on classes at all, `TauCeti.isBrauerEquivalent_op_congr`.
+$`A` is the class of the opposite algebra $`A^{mop}`, and the reason $`A \otimes_{K} A^{mop}` is
+trivial is the Azumaya isomorphism
+$`A \otimes_{K} A^{mop} \simeq_{K} M_{\operatorname{finrank}(K, A)}(K)` of $`K`-algebras behind
+{name}`TauCeti.isBrauerTrivial_tensorOp`. The new ingredient this file has to supply for that is
+that $`A^{mop}` is a move on classes at all, {forward}`TauCeti.isBrauerEquivalent_op_congr`.
 
 ## The universe
 
-The group structure is stated for `BrauerGroup.{u, u} K`, the classes of central simple algebras
-living in the same universe as `K`. This is not incidental: the identity of the group is the class
-of `K` itself, so the identity is available exactly when the algebras are allowed to live in the
-universe of `K`. The universe-polymorphic statements about `BrauerGroup.{u, v} K` that do not
-mention the identity -- for instance the two `Subsingleton` results of
-`TauCeti/Algebra/BrauerGroup/Trivial.lean` -- are unaffected, and `TauCeti.BrauerGroup.mk` itself is
-stated in the universe-polymorphic form.
+The group structure is stated for {name}`BrauerGroup` of $`K` with both universe parameters equal to
+$`u`, the classes of central simple algebras living in the same universe as $`K`. This is not
+incidental: the identity of the group is the class of $`K` itself, so the identity is available
+exactly when the algebras are allowed to live in the universe of $`K`. The universe-polymorphic
+statements about {name}`BrauerGroup` of $`K` with universe parameters $`u` and $`v` that do not
+mention the identity -- for instance the two {name}`Subsingleton` results of
+{module}`TauCeti.Algebra.BrauerGroup.Trivial` -- are unaffected, and
+{forward}`TauCeti.BrauerGroup.mk` itself is stated in the universe-polymorphic form.
 
 ## Main definitions and results
 
-* `TauCeti.CSA.op`: the opposite of a central simple algebra, again a central simple algebra.
-* `TauCeti.isBrauerEquivalent_op_congr`: passing to the opposite algebra respects Brauer
+* {forward}`TauCeti.CSA.op`: the opposite of a central simple algebra, again a central simple
+  algebra.
+* {forward}`TauCeti.isBrauerEquivalent_op_congr`: passing to the opposite algebra respects Brauer
   equivalence, so it descends to the classes.
-* `TauCeti.BrauerGroup.mk`: the Brauer class of a central simple algebra, with
-  `TauCeti.BrauerGroup.inductionOn` its elimination principle.
-* `TauCeti.BrauerGroup.instCommGroup`: **the Brauer group of a field is a commutative group**, with
-  multiplication induced by `⊗[K]`, identity the class of `K`, and the class of `Aᵐᵒᵖ` inverse to
-  the class of `A`.
-* `TauCeti.BrauerGroup.mk_eq_one_iff`: a class is the identity exactly when its algebras are
-  Brauer trivial; with `TauCeti.BrauerGroup.mk_eq_one_of_isSplittingField` and
-  `TauCeti.BrauerGroup.mk_end` as the two standard sources of identity classes.
-* `TauCeti.BrauerGroup.orderOf_mk_dvd_two`: an algebra Brauer equivalent to its own opposite has a
-  class of order dividing `2`, with `TauCeti.BrauerGroup.orderOf_mk_eq_two` the sharp form for a
-  class that is not the identity. The real quaternions are the worked example in
-  `TauCeti/Algebra/BrauerGroup/Quaternion.lean`.
+* {forward}`TauCeti.BrauerGroup.mk`: the Brauer class of a central simple algebra, with
+  {forward}`TauCeti.BrauerGroup.inductionOn` its elimination principle.
+* {forward}`TauCeti.BrauerGroup.instCommGroup`: *the Brauer group of a field is a commutative
+  group*, with multiplication induced by $`\otimes_{K}`, identity the class of $`K`, and the class
+  of $`A^{mop}` inverse to the class of $`A`.
+* {forward}`TauCeti.BrauerGroup.mk_eq_one_iff`: a class is the identity exactly when its algebras
+  are Brauer trivial; with {forward}`TauCeti.BrauerGroup.mk_eq_one_of_isSplittingField` and
+  {forward}`TauCeti.BrauerGroup.mk_end` as the two standard sources of identity classes.
+* {forward}`TauCeti.BrauerGroup.orderOf_mk_dvd_two`: an algebra Brauer equivalent to its own
+  opposite has a class of order dividing $`2`, with {forward}`TauCeti.BrauerGroup.orderOf_mk_eq_two`
+  the sharp form for a class that is not the identity. The real quaternions are the worked example
+  in {module -checked}`TauCeti.Algebra.BrauerGroup.Quaternion`.
 
 ## What is not proved here
 
-The converse of `TauCeti.BrauerGroup.mk_eq_one_of_isSplittingField` -- that an algebra whose class
-is the identity is split by `K` -- needs the uniqueness of the Wedderburn data, which sits above
-this file in the import order; it is `TauCeti.BrauerGroup.mk_eq_one_iff_isSplittingField`, in
-`TauCeti/Algebra/BrauerGroup/Splitting.lean`. It is also what supplies, in an example such as
-`ℍ[ℝ]`, the nonidentity hypothesis that `TauCeti.BrauerGroup.orderOf_mk_eq_two` needs to sharpen
-the divisibility `orderOf (mk (CSA.of ℝ ℍ[ℝ])) ∣ 2` to the equality `= 2`. The functoriality of
-`BrauerGroup` under base change is not taken here either, but it is on record one file up:
-`TauCeti.BrauerGroup.baseChange` in `TauCeti/Algebra/BrauerGroup/BaseChange.lean`, whose kernel is
-described there as the classes that become Brauer trivial over the extension
-(`TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff`). The converse above, one field up, is assembled in
-`TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff_isSplittingField`, which identifies that kernel with
-the classes *split* by the extension.
+The converse of {forward}`TauCeti.BrauerGroup.mk_eq_one_of_isSplittingField` -- that an algebra
+whose class is the identity is split by $`K` -- needs the uniqueness of the Wedderburn data, which
+sits above this file in the import order; it is
+{name (scope := "TauCeti.Algebra.BrauerGroup.Splitting")}`TauCeti.BrauerGroup.mk_eq_one_iff_isSplittingField`,
+in {module -checked}`TauCeti.Algebra.BrauerGroup.Splitting`. It is also what supplies, in an example
+such as $`\mathbb{H}[\mathbb{R}]`, the nonidentity hypothesis that
+{forward}`TauCeti.BrauerGroup.orderOf_mk_eq_two` needs to sharpen the divisibility
+$`\operatorname{orderOf}(\operatorname{mk}(\mathbb{H}[\mathbb{R}])) \mid 2` to the equality $`= 2`.
+The functoriality of {name}`BrauerGroup` under base change is not taken here either, but it is on
+record one file up:
+{name (scope := "TauCeti.Algebra.BrauerGroup.BaseChange")}`TauCeti.BrauerGroup.baseChange` in
+{module -checked}`TauCeti.Algebra.BrauerGroup.BaseChange`, whose kernel is described there as the
+classes that become Brauer trivial over the extension
+({name (scope := "TauCeti.Algebra.BrauerGroup.BaseChange")}`TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff`).
+The converse above, one field up, is assembled in
+{name (scope := "TauCeti.Algebra.BrauerGroup.BaseChange")}`TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff_isSplittingField`,
+which identifies that kernel with the classes _split_ by the extension.
 
 ## References
 
-See P. Gille, T. Szamuely, *Central Simple Algebras and Galois Cohomology*, CUP (2006), §2.4, and
-R. S. Pierce, *Associative Algebras*, Springer GTM 88 (1982), Chapter 12.
+See P. Gille, T. Szamuely, _Central Simple Algebras and Galois Cohomology_, CUP (2006), §2.4, and
+R. S. Pierce, _Associative Algebras_, Springer GTM 88 (1982), Chapter 12.
 -/
 
 public section
@@ -103,22 +115,22 @@ variable {K : Type u} [Field K]
 
 /-! ### The opposite algebra as a move on Brauer classes -/
 
-/-- The opposite of a finite-dimensional central simple `K`-algebra, again a finite-dimensional
-central simple `K`-algebra: centrality and simplicity are both stable under `ᵐᵒᵖ` (instances in
-Mathlib's `Algebra/Central/Basic.lean` and `RingTheory/SimpleRing/Basic.lean`), and so is the
-dimension.
+/-- The opposite of a finite-dimensional central simple {lean}`K`-algebra, again a
+finite-dimensional central simple {lean}`K`-algebra: centrality and simplicity are both stable under
+$`(-)^{mop}` (instances in Mathlib's {module}`Mathlib.Algebra.Central.Basic` and
+{module}`Mathlib.RingTheory.SimpleRing.Basic`), and so is the dimension.
 
-This is the constructor for the inverse of the group law on `BrauerGroup K`
-(`TauCeti.BrauerGroup.mk_op`); the reason it *is* an inverse is
-`TauCeti.isBrauerTrivial_tensorOp`. -/
+This is the constructor for the inverse of the group law on {lean}`BrauerGroup K`
+({forward}`TauCeti.BrauerGroup.mk_op`); the reason it _is_ an inverse is
+{name}`TauCeti.isBrauerTrivial_tensorOp`. -/
 abbrev CSA.op (A : CSA.{u, v} K) : CSA.{u, v} K := CSA.of K (A : Type v)ᵐᵒᵖ
 
-/-- **Passing to the opposite algebra respects Brauer equivalence**, so it descends to a map of
+/-- *Passing to the opposite algebra respects Brauer equivalence*, so it descends to a map of
 Brauer classes.
 
 The witness is the one of the hypothesis, in the same two sizes: transposition identifies
-`Mₙ(Aᵐᵒᵖ)` with `Mₙ(A)ᵐᵒᵖ` (Mathlib's `AlgEquiv.mopMatrix`), and an isomorphism
-`Mₙ(A) ≃ₐ[K] Mₘ(B)` opposes to `Mₙ(A)ᵐᵒᵖ ≃ₐ[K] Mₘ(B)ᵐᵒᵖ`. -/
+$`M_n(A^{mop})` with $`M_n(A)^{mop}` (Mathlib's {name}`AlgEquiv.mopMatrix`), and an isomorphism
+$`M_n(A) \simeq_{K} M_m(B)` of $`K`-algebras opposes to $`M_n(A)^{mop} \simeq_{K} M_m(B)^{mop}`. -/
 theorem isBrauerEquivalent_op_congr {A B : CSA.{u, v} K} (h : IsBrauerEquivalent A B) :
     IsBrauerEquivalent (CSA.op A) (CSA.op B) := by
   obtain ⟨n, m, hn, hm, ⟨e⟩⟩ := h
@@ -128,11 +140,11 @@ namespace BrauerGroup
 
 /-! ### Brauer classes -/
 
-/-- The **Brauer class** of a finite-dimensional central simple `K`-algebra.
+/-- The *Brauer class* of a finite-dimensional central simple {lean}`K`-algebra.
 
-Mathlib's `BrauerGroup K` is the quotient of `CSA K` by `Brauer.CSA_Setoid K`, which is a `def` and
-not an instance, so the quotient notation `⟦A⟧` is unavailable; this is the name for the projection
-that the lemmas below are stated in terms of. -/
+Mathlib's {lean}`BrauerGroup K` is the quotient of {lean}`CSA K` by {lean}`Brauer.CSA_Setoid K`,
+which is a plain definition and not an instance, so the quotient notation {lean}`⟦A⟧` is
+unavailable; this is the name for the projection that the lemmas below are stated in terms of. -/
 abbrev mk (A : CSA.{u, v} K) : BrauerGroup.{u, v} K := Quotient.mk (Brauer.CSA_Setoid K) A
 
 /-- To prove a property of every Brauer class, it suffices to prove it for the class of every
@@ -142,7 +154,7 @@ protected theorem inductionOn {motive : BrauerGroup.{u, v} K → Prop} (x : Brau
     (h : ∀ A : CSA.{u, v} K, motive (mk A)) : motive x :=
   Quotient.inductionOn x h
 
-/-- **Two algebras have the same Brauer class exactly when they are Brauer equivalent.** -/
+/-- *Two algebras have the same Brauer class exactly when they are Brauer equivalent.* -/
 @[simp]
 theorem mk_eq_mk_iff {A B : CSA.{u, v} K} : mk A = mk B ↔ IsBrauerEquivalent A B :=
   ⟨fun h ↦ Quotient.exact h, fun h ↦ Quotient.sound h⟩
@@ -151,23 +163,24 @@ theorem mk_eq_mk_iff {A B : CSA.{u, v} K} : mk A = mk B ↔ IsBrauerEquivalent A
 theorem mk_eq_mk_of_algEquiv {A B : CSA.{u, v} K} (e : A ≃ₐ[K] B) : mk A = mk B :=
   mk_eq_mk_iff.2 (IsBrauerEquivalent.of_algEquiv K e)
 
-/-- **Passing to matrices does not change the Brauer class.** -/
+/-- *Passing to matrices does not change the Brauer class.* -/
 @[simp]
 theorem mk_matrix (A : CSA.{u, v} K) (n : ℕ) [NeZero n] : mk (CSA.matrix A n) = mk A :=
   mk_eq_mk_iff.2 (isBrauerEquivalent_matrix K A n)
 
 /-! ### The group structure -/
 
-/-- **The Brauer group of a field is a commutative group.**
+/-- *The Brauer group of a field is a commutative group.*
 
-Multiplication is induced by the tensor product over `K`, which respects Brauer equivalence
-(`TauCeti.isBrauerEquivalent_tensorProduct_congr`); the identity is the class of `K` itself; and the
-inverse of the class of `A` is the class of `Aᵐᵒᵖ`, which respects Brauer equivalence by
-`TauCeti.isBrauerEquivalent_op_congr` and is an inverse by `TauCeti.isBrauerTrivial_tensorOp`.
-Associativity, commutativity and the unit law hold already for the algebras, up to isomorphism.
+Multiplication is induced by the tensor product over {lean}`K`, which respects Brauer equivalence
+({name}`TauCeti.isBrauerEquivalent_tensorProduct_congr`); the identity is the class of {lean}`K`
+itself; and the inverse of the class of $`A` is the class of $`A^{mop}`, which respects Brauer
+equivalence by {name}`TauCeti.isBrauerEquivalent_op_congr` and is an inverse by
+{name}`TauCeti.isBrauerTrivial_tensorOp`. Associativity, commutativity and the unit law hold already
+for the algebras, up to isomorphism.
 
-The universe is pinned at `BrauerGroup.{u, u} K` because the identity is the class of `K`, which
-lives in `Type u`; see the module docstring. -/
+The universe is pinned at {lean}`BrauerGroup.{u, u} K` because the identity is the class of
+{lean}`K`, which lives in {lean}`Type u`; see the module docstring. -/
 instance instCommGroup : CommGroup (BrauerGroup.{u, u} K) where
   mul x y := Quotient.liftOn₂ x y (fun A B ↦ mk (CSA.tensorProduct A B))
     fun _ _ _ _ h₁ h₂ ↦ Quotient.sound (isBrauerEquivalent_tensorProduct_congr K h₁ h₂)
@@ -186,36 +199,36 @@ instance instCommGroup : CommGroup (BrauerGroup.{u, u} K) where
   inv_mul_cancel x := Quotient.inductionOn x fun A ↦ Quotient.sound <|
     (isBrauerEquivalent_tensorProduct_comm K (CSA.op A) A).trans (isBrauerTrivial_tensorOp K A)
 
-/-- **The class of a tensor product is the product of the classes**: the defining property of the
-multiplication of `BrauerGroup K`. -/
+/-- *The class of a tensor product is the product of the classes*: the defining property of the
+multiplication of {lean}`BrauerGroup K`. -/
 @[simp]
 theorem mk_tensorProduct (A B : CSA.{u, u} K) : mk (CSA.tensorProduct A B) = mk A * mk B :=
   rfl
 
-/-- **The class of `K` is the identity** of `BrauerGroup K`. -/
+/-- *The class of {lean}`K` is the identity* of {lean}`BrauerGroup K`. -/
 @[simp]
 theorem mk_base : mk (CSA.base K) = 1 :=
   rfl
 
-/-- **The class of the opposite algebra is the inverse class**: the defining property of the
-inversion of `BrauerGroup K`. -/
+/-- *The class of the opposite algebra is the inverse class*: the defining property of the
+inversion of {lean}`BrauerGroup K`. -/
 @[simp]
 theorem mk_op (A : CSA.{u, u} K) : mk (CSA.op A) = (mk A)⁻¹ :=
   rfl
 
 /-! ### Identity classes -/
 
-/-- **A class is the identity exactly when its algebras are Brauer trivial.**
+/-- *A class is the identity exactly when its algebras are Brauer trivial.*
 
-This is the definition of `TauCeti.IsBrauerTrivial` read in the group: it is the statement that the
-identity class is the class of the split algebras, and every recognition of an identity class below
-goes through it. -/
+This is the definition of {name}`TauCeti.IsBrauerTrivial` read in the group: it is the statement
+that the identity class is the class of the split algebras, and every recognition of an identity
+class below goes through it. -/
 @[simp]
 theorem mk_eq_one_iff {A : CSA.{u, u} K} : mk A = 1 ↔ IsBrauerTrivial A := by
   rw [← mk_base]
   exact mk_eq_mk_iff
 
-/-- **An algebra split by its own base field has identity Brauer class.**
+/-- *An algebra split by its own base field has identity Brauer class.*
 
 The converse is not available here: it needs the uniqueness of the division algebra in a Brauer
 class. See the module docstring. -/
@@ -224,53 +237,54 @@ theorem mk_eq_one_of_isSplittingField {A : Type u} [Ring A] [Algebra K A] [Algeb
     mk (CSA.of K A) = 1 :=
   mk_eq_one_iff.2 (isBrauerTrivial_of_isSplittingField K h)
 
-/-- **The endomorphism algebra of a nonzero finite-dimensional vector space has identity Brauer
-class.** Every full matrix algebra over `K` is such an `End_K V` up to isomorphism, and this is the
-form in which the identity class gets used downstream: `A ⊗[K] Aᵐᵒᵖ` is an `End_K A`. -/
+/-- *The endomorphism algebra of a nonzero finite-dimensional vector space has identity Brauer
+class.* Every full matrix algebra over {lean}`K` is such an $`\operatorname{End}_K V` up to
+isomorphism, and this is the form in which the identity class gets used downstream:
+$`A \otimes_{K} A^{mop}` is an $`\operatorname{End}_K A`. -/
 theorem mk_end (V : Type u) [AddCommGroup V] [Module K V] [FiniteDimensional K V] [Nontrivial V] :
     mk (CSA.of K (Module.End K V)) = 1 :=
   mk_eq_one_iff.2 (isBrauerTrivial_end K V)
 
 /-! ### Classes of order two -/
 
-/-- **An algebra Brauer equivalent to its own opposite has a self-inverse Brauer class.** -/
+/-- *An algebra Brauer equivalent to its own opposite has a self-inverse Brauer class.* -/
 theorem inv_mk_eq_mk_of_isBrauerEquivalent_op {A : CSA.{u, u} K}
     (h : IsBrauerEquivalent A (CSA.op A)) : (mk A)⁻¹ = mk A :=
   (mk_op A).symm.trans (mk_eq_mk_iff.2 h.symm)
 
-/-- **An algebra isomorphic to its own opposite has a self-inverse Brauer class.**
+/-- *An algebra isomorphic to its own opposite has a self-inverse Brauer class.*
 
-This is the Brauer-group reading of an isomorphism `A ≃ₐ[K] Aᵐᵒᵖ`: since the class of `Aᵐᵒᵖ` is the
-inverse class, such an isomorphism says the class of `A` is its own inverse, equivalently that
-`A ⊗[K] A` is Brauer trivial. -/
+This is the Brauer-group reading of an isomorphism {lean}`A ≃ₐ[K] Aᵐᵒᵖ`: since the class of
+$`A^{mop}` is the inverse class, such an isomorphism says the class of {lean}`A` is its own inverse,
+equivalently that $`A \otimes_{K} A` is Brauer trivial. -/
 theorem inv_mk_eq_mk_of_algEquiv_op {A : CSA.{u, u} K} (e : (A : Type u) ≃ₐ[K] (A : Type u)ᵐᵒᵖ) :
     (mk A)⁻¹ = mk A :=
   inv_mk_eq_mk_of_isBrauerEquivalent_op (IsBrauerEquivalent.of_algEquiv K e)
 
-/-- **An algebra Brauer equivalent to its own opposite has a class of order dividing `2`.**
+/-- *An algebra Brauer equivalent to its own opposite has a class of order dividing $`2`.*
 
-The order is exactly `2` unless the class is the identity, that is, unless `A` is Brauer trivial
-(`TauCeti.BrauerGroup.orderOf_mk_eq_two`); ruling that out is a separate matter, discussed in the
-module docstring. -/
+The order is exactly $`2` unless the class is the identity, that is, unless {lean}`A` is Brauer
+trivial ({forward}`TauCeti.BrauerGroup.orderOf_mk_eq_two`); ruling that out is a separate matter,
+discussed in the module docstring. -/
 theorem orderOf_mk_dvd_two {A : CSA.{u, u} K} (h : IsBrauerEquivalent A (CSA.op A)) :
     orderOf (mk A) ∣ 2 :=
   orderOf_dvd_of_pow_eq_one <| by
     rw [sq]
     exact inv_eq_iff_mul_eq_one.1 (inv_mk_eq_mk_of_isBrauerEquivalent_op h)
 
-/-- **An algebra isomorphic to its own opposite has a class of order dividing `2`.** -/
+/-- *An algebra isomorphic to its own opposite has a class of order dividing $`2`.* -/
 theorem orderOf_mk_dvd_two_of_algEquiv_op {A : CSA.{u, u} K}
     (e : (A : Type u) ≃ₐ[K] (A : Type u)ᵐᵒᵖ) : orderOf (mk A) ∣ 2 :=
   orderOf_mk_dvd_two (IsBrauerEquivalent.of_algEquiv K e)
 
-/-- **A self-opposite Brauer class other than the identity has order exactly `2`.** This is the
-sharp form of `TauCeti.BrauerGroup.orderOf_mk_dvd_two`. -/
+/-- *A self-opposite Brauer class other than the identity has order exactly $`2`.* This is the
+sharp form of {name}`TauCeti.BrauerGroup.orderOf_mk_dvd_two`. -/
 theorem orderOf_mk_eq_two {A : CSA.{u, u} K} (h : IsBrauerEquivalent A (CSA.op A))
     (h1 : mk A ≠ 1) : orderOf (mk A) = 2 :=
   orderOf_eq_prime (orderOf_dvd_iff_pow_eq_one.1 (orderOf_mk_dvd_two h)) h1
 
-/-- **An algebra isomorphic to its own opposite, but not split, has a class of order exactly
-`2`.** -/
+/-- *An algebra isomorphic to its own opposite, but not split, has a class of order exactly
+$`2`.* -/
 theorem orderOf_mk_eq_two_of_algEquiv_op {A : CSA.{u, u} K}
     (e : (A : Type u) ≃ₐ[K] (A : Type u)ᵐᵒᵖ) (h1 : mk A ≠ 1) : orderOf (mk A) = 2 :=
   orderOf_mk_eq_two (IsBrauerEquivalent.of_algEquiv K e) h1

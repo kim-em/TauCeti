@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted Cauchy--Schwarz for finite sums
@@ -17,27 +20,29 @@ that usually comes after Cauchy--Schwarz in bilinear-sum arguments.
 
 ## Main results
 
-* `Finset.weighted_sum_abs_le_sqrt`: the weighted first-moment bound when the weights sum to at
-  most one.
-* `Finset.sum_mul_sqrt_mul_sqrt_le`: the weighted form `∑ w √f √g ≤ √(∑ w f) √(∑ w g)` of the
-  Cauchy--Schwarz inequality for nonnegative weights and functions.
-* `Finset.sum_sqrt_le_sqrt_card_mul_sqrt_sum`: the unweighted special case
-  `∑ √g ≤ √#s √(∑ g)`.
-* `Finset.sum_abs_le_sqrt_card_mul_sqrt_sum_sq` and
-  `Finset.sum_sum_abs_le_sqrt_card_mul_sqrt_sum_sum_sq`: the absolute-sum bounds for a finite set
-  and for a product of two finite sets.
-* `Finset.sum_sum_abs_le_sqrt` and `Finset.sum_abs_le_sqrt`: uniform product and single-set
-  Cauchy--Schwarz bounds from a mean-square bound.
-* `Finset.sum_sum_mul_mul_le_of_symm`: a quadratic form with a nonnegative symmetric kernel is
-  at most the sum of the squares weighted by the row sums of the kernel.
+* {forward}`Finset.weighted_sum_abs_le_sqrt`: the weighted first-moment bound when the weights sum
+  to at most one.
+* {forward}`Finset.sum_mul_sqrt_mul_sqrt_le`: the weighted form
+  $`\sum w \sqrt{f} \sqrt{g} \le \sqrt{\sum w f} \sqrt{\sum w g}` of the Cauchy--Schwarz inequality
+  for nonnegative weights and functions.
+* {forward}`Finset.sum_sqrt_le_sqrt_card_mul_sqrt_sum`: the unweighted special case
+  $`\sum \sqrt{g} \le \sqrt{\#s} \sqrt{\sum g}`.
+* {forward}`Finset.sum_abs_le_sqrt_card_mul_sqrt_sum_sq` and
+  {forward}`Finset.sum_sum_abs_le_sqrt_card_mul_sqrt_sum_sum_sq`: the absolute-sum bounds for a
+  finite set and for a product of two finite sets.
+* {forward}`Finset.sum_sum_abs_le_sqrt` and {forward}`Finset.sum_abs_le_sqrt`: uniform product and
+  single-set Cauchy--Schwarz bounds from a mean-square bound.
+* {forward}`Finset.sum_sum_mul_mul_le_of_symm`: a quadratic form with a nonnegative symmetric kernel
+  is at most the sum of the squares weighted by the row sums of the kernel.
 -/
 
 public section
 
 namespace Finset
 
-/-- **Weighted Cauchy--Schwarz.** If nonnegative weights sum to at most one and the weighted
-sum of squares of `f` is at most `ε`, then the weighted sum of `|f|` is at most `√ε`. -/
+/-- *Weighted Cauchy--Schwarz.* If nonnegative weights sum to at most one and the weighted sum of
+squares of {lean}`f` is at most {lean}`ε`, then the weighted sum of $`|f|` is at most
+$`\sqrt{\varepsilon}`. -/
 theorem weighted_sum_abs_le_sqrt {ι : Type*} (s : Finset ι) (w f : ι → ℝ)
     (hw0 : ∀ i ∈ s, 0 ≤ w i) (hw1 : ∑ i ∈ s, w i ≤ 1)
     (hε : ∑ i ∈ s, w i * f i ^ 2 ≤ ε) :
@@ -49,8 +54,9 @@ theorem weighted_sum_abs_le_sqrt {ι : Type*} (s : Finset ι) (w f : ι → ℝ)
     fun i _ => (by rw [mul_pow, sq_abs]; ring : _ = _).le).trans ?_
   exact (mul_le_mul hw1 hε (sum_nonneg hg) zero_le_one).trans_eq (one_mul ε)
 
-/-- **Weighted Cauchy--Schwarz with square roots.** For weights `w ≥ 0` and functions `f, g ≥ 0`
-on `s`, `∑ i ∈ s, w i √(f i) √(g i) ≤ √(∑ i ∈ s, w i f i) √(∑ i ∈ s, w i g i)`. -/
+/-- *Weighted Cauchy--Schwarz with square roots.* For weights $`w \ge 0` and functions $`f, g \ge 0`
+on {lean}`s`,
+{lean}`∑ i ∈ s, w i * (√(f i) * √(g i)) ≤ √(∑ i ∈ s, w i * f i) * √(∑ i ∈ s, w i * g i)`. -/
 theorem sum_mul_sqrt_mul_sqrt_le {ι : Type*} (s : Finset ι) {w f g : ι → ℝ}
     (hw : ∀ i ∈ s, 0 ≤ w i) (hf : ∀ i ∈ s, 0 ≤ f i) (hg : ∀ i ∈ s, 0 ≤ g i) :
     ∑ i ∈ s, w i * (√(f i) * √(g i)) ≤ √(∑ i ∈ s, w i * f i) * √(∑ i ∈ s, w i * g i) := by
@@ -61,8 +67,8 @@ theorem sum_mul_sqrt_mul_sqrt_le {ι : Type*} (s : Finset ι) {w f g : ι → �
   rw [mul_pow, mul_pow, Real.sq_sqrt (hf i hi), Real.sq_sqrt (hg i hi)]
   ring
 
-/-- **Cauchy--Schwarz for square roots.** For `g ≥ 0` on `s`,
-`∑ i ∈ s, √(g i) ≤ √#s √(∑ i ∈ s, g i)`. -/
+/-- *Cauchy--Schwarz for square roots.* For $`g \ge 0` on {lean}`s`,
+{lean}`∑ i ∈ s, √(g i) ≤ √(#s : ℝ) * √(∑ i ∈ s, g i)`. -/
 theorem sum_sqrt_le_sqrt_card_mul_sqrt_sum {ι : Type*} (s : Finset ι) {g : ι → ℝ}
     (hg : ∀ i ∈ s, 0 ≤ g i) :
     ∑ i ∈ s, √(g i) ≤ √(#s) * √(∑ i ∈ s, g i) := by
@@ -84,8 +90,8 @@ theorem sum_sum_abs_le_sqrt_card_mul_sqrt_sum_sum_sq {ι κ : Type*} (s : Finset
   simpa only [card_product, Nat.cast_mul, sum_product] using
     (s ×ˢ t).sum_abs_le_sqrt_card_mul_sqrt_sum_sq (fun ij ↦ U ij.1 ij.2)
 
-/-- **Uniform product Cauchy--Schwarz.** If the average over `s` of `∑ a ∈ t, f i a ^ 2` is at most
-`ε`, then `∑ i ∈ s, ∑ a ∈ t, |f i a| ≤ √(#t * ε) * #s`. -/
+/-- *Uniform product Cauchy--Schwarz.* If the average over {lean}`s` of $`\sum_{a \in t} f(i, a)^2`
+is at most {lean}`ε`, then {lean}`∑ i ∈ s, ∑ a ∈ t, |f i a| ≤ √(#t * ε) * #s`. -/
 theorem sum_sum_abs_le_sqrt {ι α : Type*} (s : Finset ι) (t : Finset α) (f : ι → α → ℝ)
     {ε : ℝ} (hε : (∑ i ∈ s, ∑ a ∈ t, f i a ^ 2) / #s ≤ ε) :
     ∑ i ∈ s, ∑ a ∈ t, |f i a| ≤ √(#t * ε) * #s := by
@@ -98,16 +104,16 @@ theorem sum_sum_abs_le_sqrt {ι α : Type*} (s : Finset ι) (t : Finset α) (f :
   rw [mul_comm ε, Real.sqrt_mul hS.le, Real.sqrt_mul hS.le,
     mul_mul_mul_comm, Real.mul_self_sqrt hS.le, ← Real.sqrt_mul (Nat.cast_nonneg #t), mul_comm]
 
-/-- **Uniform Cauchy--Schwarz.** If the average over `s` of `f i ^ 2` is at most `ε`, then
-`∑ i ∈ s, |f i| ≤ √ε * #s`. -/
+/-- *Uniform Cauchy--Schwarz.* If the average over {lean}`s` of $`f i^2` is at most {lean}`ε`, then
+{lean}`∑ i ∈ s, |f i| ≤ √ε * #s`. -/
 theorem sum_abs_le_sqrt {ι : Type*} (s : Finset ι) (f : ι → ℝ)
     {ε : ℝ} (hε : (∑ i ∈ s, f i ^ 2) / #s ≤ ε) :
     ∑ i ∈ s, |f i| ≤ √ε * #s := by
   simpa using s.sum_sum_abs_le_sqrt {()} (fun i _ ↦ f i) (by simpa using hε)
 
-/-- **Quadratic forms with a symmetric kernel.** For a kernel `K` that is nonnegative and symmetric
-on `s`, `∑_{i, j} x i x j K i j ≤ ∑_i x i ^ 2 ∑_j K i j`, from
-`x i x j ≤ (x i ^ 2 + x j ^ 2) / 2`. -/
+/-- *Quadratic forms with a symmetric kernel.* For a kernel {lean}`K` that is nonnegative and
+symmetric on {lean}`s`, $`\sum_{i, j} x i x j K i j \le \sum_i x i^2 \sum_j K i j`, from
+$`x i x j \le (x i^2 + x j^2) / 2`. -/
 theorem sum_sum_mul_mul_le_of_symm {ι : Type*} (s : Finset ι) (x : ι → ℝ) (K : ι → ι → ℝ)
     (hK : ∀ i ∈ s, ∀ j ∈ s, 0 ≤ K i j) (hsymm : ∀ i ∈ s, ∀ j ∈ s, K i j = K j i) :
     ∑ i ∈ s, ∑ j ∈ s, x i * x j * K i j ≤ ∑ i ∈ s, x i ^ 2 * ∑ j ∈ s, K i j := by

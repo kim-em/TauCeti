@@ -11,24 +11,30 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Algebra.Module.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging over the fibres of a map
 
-For a map `q : α → β` out of a finite type, `Function.fiberAverage q g` replaces a function
-`g : α → E` by its average over the fibres of `q`: at `x` it is the average of `g` over the
-points `y` with `q y = q x`. It is a linear projection onto the functions that are constant on
-the fibres of `q`, and it preserves the sum of `g` over each fibre. On a finite space with
-counting measure it is the conditional expectation for the partition into the fibres of `q`.
+For a map $`q : \alpha \to \beta` out of a finite type, {forward}`Function.fiberAverage` applied to
+$`q` and $`g` replaces a function $`g : \alpha \to E` by its average over the fibres of $`q`: at
+$`x` it is the average of $`g` over the points $`y` with $`q(y) = q(x)`. It is a linear projection
+onto the functions that are constant on the fibres of $`q`, and it preserves the sum of $`g` over
+each fibre. On a finite space with counting measure it is the conditional expectation for the
+partition into the fibres of $`q`.
 
 ## Main declarations
 
-* `Function.fiberAverage q g`: the average of `g` over the fibre of `q` through a point.
-* `Function.fiberAverage_eq_comp`: the fibre average factors through `q`.
-* `Function.fiberAverage_add`, `Function.fiberAverage_smul`, …: the fibre average is linear.
-* `Function.fiberAverage_comp`: functions constant on the fibres of `q` are fixed, so
-  `Function.fiberAverage_fiberAverage` the fibre average is idempotent.
-* `Function.sum_filter_fiberAverage`: the fibre average has the same sum over each fibre.
+* {forward}`Function.fiberAverage` applied to $`q` and $`g`: the average of $`g` over the fibre of
+  $`q` through a point.
+* {forward}`Function.fiberAverage_eq_comp`: the fibre average factors through $`q`.
+* {forward}`Function.fiberAverage_add`, {forward}`Function.fiberAverage_smul`, …: the fibre average
+  is linear.
+* {forward}`Function.fiberAverage_comp`: functions constant on the fibres of $`q` are fixed, so
+  {forward}`Function.fiberAverage_fiberAverage` the fibre average is idempotent.
+* {forward}`Function.sum_filter_fiberAverage`: the fibre average has the same sum over each fibre.
 -/
 
 public section
@@ -38,8 +44,8 @@ namespace Function
 variable {α β E : Type*} [Fintype α] [DecidableEq β] [AddCommGroup E] [Module ℝ E]
   (q : α → β)
 
-/-- The average `#{y | q y = q x}⁻¹ • ∑_{q y = q x} g y` of `g` over the fibre of `q` through
-`x`. -/
+/-- The average $`\#\{y \mid q(y) = q(x)\}^{-1} \cdot \sum_{q(y) = q(x)} g(y)` of {lean}`g` over the
+fibre of {lean}`q` through {lean}`x`. -/
 noncomputable def fiberAverage (g : α → E) (x : α) : E :=
   ((Finset.univ.filter (fun y ↦ q y = q x)).card : ℝ)⁻¹ •
     ∑ y ∈ Finset.univ.filter (fun y ↦ q y = q x), g y
@@ -50,15 +56,15 @@ theorem fiberAverage_def (g : α → E) (x : α) :
       ∑ y ∈ Finset.univ.filter (fun y ↦ q y = q x), g y := by
   rw [fiberAverage]
 
-/-- The fibre average factors through `q`: it is the average over the fibre `q ⁻¹' {b}`,
-evaluated at `b = q x`. -/
+/-- The fibre average factors through {lean}`q`: it is the average over the fibre
+{forward_lean}`q ⁻¹' {b}`, evaluated at $`b = q(x)`. -/
 theorem fiberAverage_eq_comp (g : α → E) :
     fiberAverage q g = (fun b ↦ ((Finset.univ.filter (fun y ↦ q y = b)).card : ℝ)⁻¹ •
       ∑ y ∈ Finset.univ.filter (fun y ↦ q y = b), g y) ∘ q := by
   funext x
   rw [fiberAverage_def, Function.comp_apply]
 
-/-- The fibre average is constant on each fibre of `q`. -/
+/-- The fibre average is constant on each fibre of {lean}`q`. -/
 theorem fiberAverage_eq_of_eq (g : α → E) {x y : α} (h : q x = q y) :
     fiberAverage q g x = fiberAverage q g y := by
   simp only [fiberAverage, h]
@@ -96,7 +102,7 @@ theorem fiberAverage_smul {R : Type*} [Monoid R] [DistribMulAction R E] [SMulCom
   funext x
   simp only [fiberAverage_def, Pi.smul_apply, ← Finset.smul_sum, smul_comm _ c]
 
-/-- A function constant on the fibres of `q` is its own fibre average. -/
+/-- A function constant on the fibres of {lean}`q` is its own fibre average. -/
 @[simp]
 theorem fiberAverage_comp (f : β → E) : fiberAverage q (f ∘ q) = f ∘ q := by
   funext x
@@ -117,7 +123,7 @@ theorem fiberAverage_fiberAverage (g : α → E) :
     fiberAverage q (fiberAverage q g) = fiberAverage q g := by
   rw [fiberAverage_eq_comp q g, fiberAverage_comp]
 
-/-- Summing the fibre average over a fibre of `q` gives the sum of `g` over it. -/
+/-- Summing the fibre average over a fibre of {lean}`q` gives the sum of {lean}`g` over it. -/
 @[simp]
 theorem sum_filter_fiberAverage (g : α → E) (b : β) :
     ∑ y ∈ Finset.univ.filter (fun y ↦ q y = b), fiberAverage q g y =

@@ -8,31 +8,37 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import TauCeti.Algebra.Cluster.CoefficientSemifield.Hom
 import Mathlib.CategoryTheory.Elementwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of coefficient semifields
 
-`TauCeti.CoefficientSemifieldCat` bundles coefficient semifields in the sense of Fomin and
+{forward}`TauCeti.CoefficientSemifieldCat` bundles coefficient semifields in the sense of Fomin and
 Zelevinsky, with homomorphisms of coefficient semifields as morphisms.
 
 ## Main definitions and results
 
-* `TauCeti.CoefficientSemifieldCat`: the bundled category, with object constructor `of`.
-* `TauCeti.CoefficientSemifieldCat.Hom.hom` and `TauCeti.CoefficientSemifieldCat.ofHom`:
-  conversions between categorical morphisms and homomorphisms of coefficient semifields.
-* `TauCeti.CoefficientSemifieldCat.hom_ext`: equality of morphisms from their underlying
+* {forward}`TauCeti.CoefficientSemifieldCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.CoefficientSemifieldCat.of)}`of`.
+* {forward}`TauCeti.CoefficientSemifieldCat.Hom.hom` and
+  {forward}`TauCeti.CoefficientSemifieldCat.ofHom`: conversions between categorical morphisms and
+  homomorphisms of coefficient semifields.
+* {forward}`TauCeti.CoefficientSemifieldCat.hom_ext`: equality of morphisms from their underlying
   homomorphisms.
-* The forgetful functor to `CommGrpCat`, forgetting the auxiliary addition.
-* `RingEquiv.toCoefficientSemifieldCatIso` and
-  `CategoryTheory.Iso.coefficientSemifieldCatIsoToRingEquiv`: conversion between isomorphisms
-  of coefficient semifields, preserving multiplication and auxiliary addition, and categorical
-  isomorphisms.
+* The forgetful functor to {name}`CommGrpCat`, forgetting the auxiliary addition.
+* {forward}`RingEquiv.toCoefficientSemifieldCatIso` and
+  {forward}`CategoryTheory.Iso.coefficientSemifieldCatIsoToRingEquiv`: conversion between
+  isomorphisms of coefficient semifields, preserving multiplication and auxiliary addition, and
+  categorical isomorphisms.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras IV: Coefficients*, Compos. Math. 143 (2007),
+* S. Fomin and A. Zelevinsky, _Cluster algebras IV: Coefficients_, Compos. Math. 143 (2007),
   §2.
-* Mathlib's `Mathlib.Algebra.Category.Ring.Basic`, for the concrete-category construction.
+* Mathlib's {module -checked}`Mathlib.Algebra.Category.Ring.Basic`, for the concrete-category
+  construction.
 -/
 
 @[expose] public section
@@ -66,7 +72,7 @@ attribute [coe] CoefficientSemifieldCat.carrier
 /-- A homomorphism between bundled coefficient semifields. -/
 @[ext]
 structure Hom (P Q : CoefficientSemifieldCat.{u}) where
-  /-- The underlying homomorphism. Use `Hom.hom` to access it. -/
+  /-- The underlying homomorphism. Use {forward}`Hom.hom` to access it. -/
   hom' : CoefficientSemifieldHom P Q
 
 instance : Category CoefficientSemifieldCat.{u} where
@@ -92,7 +98,7 @@ abbrev ofHom {P Q : Type u} [CoefficientSemifield P] [CoefficientSemifield Q]
     (f : CoefficientSemifieldHom P Q) : of P ⟶ of Q :=
   ConcreteCategory.ofHom (C := CoefficientSemifieldCat) f
 
-/-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
+/-- Use the {name}`ConcreteCategory.hom` projection for {attr}`@[simps]` lemmas. -/
 def Hom.Simps.hom (P Q : CoefficientSemifieldCat.{u}) (f : Hom P Q) :
     CoefficientSemifieldHom P Q :=
   f.hom

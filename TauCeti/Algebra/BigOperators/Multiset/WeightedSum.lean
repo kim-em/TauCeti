@@ -8,28 +8,33 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multisets of pairs with a given weighted sum
 
-The degrees `fᵢ` and multiplicities `eᵢ` of the factors in a factorization of total degree `n`
-form a multiset of pairs of positive integers with `∑ fᵢ eᵢ = n`. This file lists these multisets
-for `n = 3`. They are the possible factorization types of a cubic polynomial or a binary cubic
-form, and the possible decomposition types (residue degree, ramification index) of a prime in a
-cubic extension.
+The degrees $`f_i` and multiplicities $`e_i` of the factors in a factorization of total degree $`n`
+form a multiset of pairs of positive integers with $`\sum f_i e_i = n`. This file lists these
+multisets for $`n = 3`. They are the possible factorization types of a cubic polynomial or a binary
+cubic form, and the possible decomposition types (residue degree, ramification index) of a prime in
+a cubic extension.
 
 ## Main results
 
-* `Multiset.eq_or_of_sum_map_mul_eq_three`: the five multisets of pairs of positive integers
-  with `∑ fᵢ eᵢ = 3`.
+* {forward}`Multiset.eq_or_of_sum_map_mul_eq_three`: the five multisets of pairs of positive
+  integers with $`\sum f_i e_i = 3`.
 -/
 
 public section
 
 namespace Multiset
 
-/-- A multiset of pairs of positive integers `(f, e)` with `∑ f e = 3` is one of
-`{(1, 1), (1, 1), (1, 1)}`, `{(1, 1), (2, 1)}`, `{(3, 1)}`, `{(1, 2), (1, 1)}` and `{(1, 3)}`. -/
+/-- A multiset of pairs of positive integers $`(f, e)` with $`\sum f e = 3` is one of
+{lean}`({(1, 1), (1, 1), (1, 1)} : Multiset (ℕ × ℕ))`,
+{lean}`({(1, 1), (2, 1)} : Multiset (ℕ × ℕ))`, {lean}`({(3, 1)} : Multiset (ℕ × ℕ))`,
+{lean}`({(1, 2), (1, 1)} : Multiset (ℕ × ℕ))` and {lean}`({(1, 3)} : Multiset (ℕ × ℕ))`. -/
 theorem eq_or_of_sum_map_mul_eq_three {s : Multiset (ℕ × ℕ)}
     (h₁ : ∀ x ∈ s, 0 < x.1) (h₂ : ∀ x ∈ s, 0 < x.2) (hs : (s.map fun x ↦ x.1 * x.2).sum = 3) :
     s = {(1, 1), (1, 1), (1, 1)} ∨ s = {(1, 1), (2, 1)} ∨ s = {(3, 1)} ∨

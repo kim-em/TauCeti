@@ -13,11 +13,13 @@ import TauCeti.Algebra.Category.FGModuleCat.Basic
 import TauCeti.Algebra.Category.ModuleCat.Quotient
 import TauCeti.CategoryTheory.Exact.KernelCokernelPair
 
+set_option doc.verso true
+
 /-!
 # Quotient sequences in finitely generated modules
 
 The inclusion and projection for a finitely generated submodule give a short exact
-sequence in `FGModuleCat` over any ring. The fully faithful inclusion into all modules
+sequence in {name}`FGModuleCat` over any ring. The fully faithful inclusion into all modules
 reflects kernel-cokernel pairs. For the quotient by a trace, every map from the trace
 source vanishes after composition with the projection.
 -/

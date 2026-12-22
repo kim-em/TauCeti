@@ -19,50 +19,57 @@ import TauCeti.RingTheory.Artinian.Subalgebra
 import TauCeti.RingTheory.MatlisDuality.ArtinAlgebra
 import TauCeti.RingTheory.MatlisDuality.Cogenerator
 import TauCeti.RingTheory.SimpleModule.InjectiveProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coseparators and injective modules over their endomorphism rings
 
-Over an Artin algebra `A`, with `A` small in the module universe, a coseparator `M` of `mod A` is an
-injective module over its endomorphism ring (`CategoryTheory.IsCoseparator.injective_end`),
-dually to a generator being projective over it (`TauCeti.Module.IsGenerator.projective_end`). By
-projectivization and the Hom-tensor adjunction the dual of `M` is projective as a right module over
-the endomorphism ring (a left module over its opposite), and Matlis biduality returns to `M`. This
-is the cogenerator half of the forward direction of the Morita-Tachikawa correspondence
-(`TauCeti.two_le_dominantDimension_end`).
+Over an Artin algebra $`A`, with $`A` small in the module universe, a coseparator $`M` of
+$`\operatorname{mod}(A)` is an injective module over its endomorphism ring
+({forward}`CategoryTheory.IsCoseparator.injective_end`), dually to a generator being projective over
+it ({name}`TauCeti.Module.IsGenerator.projective_end`). By projectivization and the Hom-tensor
+adjunction the dual of $`M` is projective as a right module over the endomorphism ring (a left
+module over its opposite), and Matlis biduality returns to $`M`. This is the cogenerator half of the
+forward direction of the Morita-Tachikawa correspondence
+({name (scope := "TauCeti.RingTheory.Morita.Tachikawa.Basic")}`TauCeti.two_le_dominantDimension_end`).
 
-Conversely, let `Γ` be an algebra over a commutative Artinian ring `R` and `Q` an injective
-`Γ`-module that is finitely generated over `R`. Then `Q` is a coseparator of `mod B` for its
-endomorphism ring `B = Module.End Γ Q` (`TauCeti.isCoseparator_end_of_injective`). This is dual to
-a finitely generated projective module being a generator over its endomorphism ring
-(`TauCeti.Module.isGenerator_end_of_projective`), and is the cogenerator half of the converse of
-the Morita-Tachikawa correspondence (`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`).
+Conversely, let $`\Gamma` be an algebra over a commutative Artinian ring $`R` and $`Q` an injective
+$`\Gamma`-module that is finitely generated over $`R`. Then $`Q` is a coseparator of
+$`\operatorname{mod}(B)` for its endomorphism ring $`B = \operatorname{End}_{\Gamma}(Q)`
+({forward}`TauCeti.isCoseparator_end_of_injective`). This is dual to a finitely generated projective
+module being a generator over its endomorphism ring
+({name}`TauCeti.Module.isGenerator_end_of_projective`), and is the cogenerator half of the converse
+of the Morita-Tachikawa correspondence
+({name (scope := "TauCeti.RingTheory.Morita.Tachikawa.Basic")}`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`).
 
 ## Implementation notes
 
-For the converse, Matlis duality over `R` into an injective hull `E` of `R ⧸ J(R)` has `E`
-injective with each `Hom_R(R ⧸ 𝔪, E)` of length one. Under these conditions an injective module of
-finite length over `R` detects the nonzero elements of every module over its endomorphism ring
-(`TauCeti.exists_linearMap_end_apply_ne_zero_of_injective`). The argument works with the
-elementwise description `FGModuleCat.isCoseparator_iff`, so the dual of `B` is never needed as an
-object of `mod B`.
+For the converse, Matlis duality over $`R` into an injective hull $`E` of $`R / J(R)` has $`E`
+injective with each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` of length one. Under these
+conditions an injective module of finite length over $`R` detects the nonzero elements of every
+module over its endomorphism ring ({name}`TauCeti.exists_linearMap_end_apply_ne_zero_of_injective`).
+The argument works with the elementwise description {name}`FGModuleCat.isCoseparator_iff`, so the
+dual of $`B` is never needed as an object of $`\operatorname{mod}(B)`.
 
 ## Main results
 
-* `CategoryTheory.IsCoseparator.injective_end`: over an Artin algebra, a coseparator `M` of `mod A`
-  is an injective module over its endomorphism ring.
-* `TauCeti.isCoseparator_end_of_injective`: over a commutative Artinian ring `R`, an injective
-  module finitely generated over `R` is a coseparator of `mod B` for its endomorphism ring `B`.
+* {forward}`CategoryTheory.IsCoseparator.injective_end`: over an Artin algebra, a coseparator $`M`
+  of $`\operatorname{mod}(A)` is an injective module over its endomorphism ring.
+* {forward}`TauCeti.isCoseparator_end_of_injective`: over a commutative Artinian ring $`R`, an
+  injective module finitely generated over $`R` is a coseparator of $`\operatorname{mod}(B)` for its
+  endomorphism ring $`B`.
 
-* `TauCeti.isSemisimpleRing_of_selfInjective_moduleEnd`: if `add M` contains the regular
-  left `A`-module and its simple quotients and `Module.End A M` is left self-injective,
-  then `A` is semisimple.
+* {forward}`TauCeti.isSemisimpleRing_of_selfInjective_moduleEnd`: if $`\operatorname{add}(M)`
+  contains the regular left $`A`-module and its simple quotients and $`\operatorname{End}_A(M)` is
+  left self-injective, then $`A` is semisimple.
 
 ## References
 
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20 (1968),
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20 (1968),
   398–409, Theorem 2.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), §VI.5.
 -/
 
@@ -74,9 +81,9 @@ open CategoryTheory MatlisDual
 
 universe u v w
 
-/-- **A coseparator is injective over its endomorphism ring.** Over an Artin algebra `A`, a
-coseparator `M` of `mod A` is an injective module over `Module.End A M`. The modules may live in
-any universe in which `A` is small. -/
+/-- *A coseparator is injective over its endomorphism ring.* Over an Artin algebra {lean}`A`, a
+coseparator {lean}`M` of $`\operatorname{mod}(A)` is an injective module over
+{lean}`Module.End A M`. The modules may live in any universe in which {lean}`A` is small. -/
 theorem _root_.CategoryTheory.IsCoseparator.injective_end {A : Type v} [Ring A] [Small.{w} A]
     {M : FGModuleCat.{w} A} (hM : IsCoseparator M) (R : Type u) [CommRing R] [IsArtinianRing R]
     [Algebra R A] [Module.Finite R A] :
@@ -105,11 +112,12 @@ theorem _root_.CategoryTheory.IsCoseparator.injective_end {A : Type v} [Ring A] 
   exact moduleInjective_of_projective_op_matlisDual (MatlisDual.bijective_evalₗ
     hf.length_quotient_linearMap_eq_one (isFiniteLength_of_finite_trans C A M.obj))
 
-/-- **A finitely generated injective module is a coseparator over its endomorphism ring.** Let `R`
-be a commutative Artinian ring and `Q` an injective `Γ`-module, for an `R`-algebra `Γ`, that is
-finitely generated over `R`. Then `Q` is a coseparator of `mod B` for `B = Module.End Γ Q`. The
-finiteness of `Q` over `B`, needed to state this, follows from its finiteness over `R`. The modules
-may live in any universe in which `Γ` is small. -/
+/-- *A finitely generated injective module is a coseparator over its endomorphism ring.* Let
+{lean}`R` be a commutative Artinian ring and {lean}`Q` an injective {lean}`Γ`-module, for an
+{lean}`R`-algebra {lean}`Γ`, that is finitely generated over {lean}`R`. Then {lean}`Q` is a
+coseparator of $`\operatorname{mod}(B)` for $`B = \operatorname{End}_{\Gamma}(Q)`. The finiteness of
+{lean}`Q` over $`B`, needed to state this, follows from its finiteness over {lean}`R`. The modules
+may live in any universe in which {lean}`Γ` is small. -/
 theorem isCoseparator_end_of_injective (R : Type u) [CommRing R] [IsArtinianRing R] {Γ : Type v}
     [Ring Γ] [Algebra R Γ] [Small.{w} Γ] {Q : Type w} [AddCommGroup Q] [Module Γ Q] [Module R Q]
     [IsScalarTower R Γ Q] [Module.Finite R Q] [Module.Injective Γ Q] :
@@ -123,9 +131,9 @@ theorem isCoseparator_end_of_injective (R : Type u) [CommRing R] [IsArtinianRing
     exists_linearMap_end_apply_ne_zero_of_injective hf.length_quotient_linearMap_eq_one
       (isFiniteLength_of_finite R Q) hx
 
-/-- If the additive closure of `M` contains the regular left `A`-module and its simple quotients,
-all shrunk to the universe of `M`, and `Module.End A M` is left self-injective, then `A` is
-semisimple. -/
+/-- If the additive closure of {lean}`M` contains the regular left {lean}`A`-module and its simple
+quotients, all shrunk to the universe of {lean}`M`, and {lean}`Module.End A M` is left
+self-injective, then {lean}`A` is semisimple. -/
 theorem isSemisimpleRing_of_selfInjective_moduleEnd {A : Type v} [Ring A] [Small.{w} A]
     {M : FGModuleCat.{w} A}
     (hA : additiveClosure M (FGModuleCat.of A (Shrink.{w} A)))

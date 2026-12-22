@@ -11,12 +11,14 @@ import TauCeti.Algebra.Category.FGModuleCat.Generator.Basic
 import TauCeti.Algebra.Category.FGModuleCat.Projective
 import TauCeti.Algebra.Category.ModuleCat.Algebra
 
+set_option doc.verso true
+
 /-!
 # Finiteness of the category of finitely generated modules
 
 Over a finite-dimensional algebra, the regular module is a projective separator with
 finite-dimensional morphism spaces into every finitely generated module. This gives
-the finite linear category structure on `FGModuleCat`.
+the finite linear category structure on {name}`FGModuleCat`.
 -/
 
 public section

@@ -15,42 +15,51 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Unimodular
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective space as a functor on commutative algebras
 
-For a commutative ring `R` and an index type `ι`, `TauCeti.CommAlgCat.projSpace R ι` sends a
-commutative `R`-algebra `A` to unimodular tuples `v : ι → A` (those whose entries generate `⊤`)
-modulo `Aˣ`. When `(j : R) - i` is a unit for distinct `i, j : Fin (d + 1)`,
-`TauCeti.CommAlgCat.projSpace.lineProductMap` constructs the morphism `ℙ^d × ℙ¹ ⟶ ℙ^(d + 1)`
-sending `([v], [w₀ : w₁])` to `[w₀ · ∑ i, vᵢ : (w₁ - 0 · w₀) v₀ : … : (w₁ - d · w₀) v_d]`.
-This morphism provides the geometric step in the dimension induction for point-class nonvanishing,
-reducing statements on `ℙ^(d + 1)` to `ℙ^d` and `ℙ¹`.
+For a commutative ring $`R` and an index type $`\iota`,
+{forward_lean}`TauCeti.CommAlgCat.projSpace R ι` sends a commutative $`R`-algebra
+$`A` to unimodular tuples $`v : \iota \to A` (those whose entries generate
+$`\top`) modulo $`A^x`. When $`(j : R) - i` is a unit for distinct
+$`i, j : \operatorname{Fin}(d + 1)`, {forward}`TauCeti.CommAlgCat.projSpace.lineProductMap`
+constructs the morphism $`\mathbb{P}^d \times \mathbb{P}^1 \longrightarrow \mathbb{P}^{d + 1}`
+sending $`([v], [w_0 : w_1])` to
+$`[w_0 \cdot \sum_i v_i : (w_1 - 0 \cdot w_0) v_0 : \ldots : (w_1 - d \cdot w_0) v_d]`. This
+morphism provides the geometric step in the dimension induction for point-class nonvanishing,
+reducing statements on $`\mathbb{P}^{d + 1}` to $`\mathbb{P}^d` and $`\mathbb{P}^1`.
 
 ## Main definitions and results
 
-* `TauCeti.CommAlgCat.projSpace`, `TauCeti.CommAlgCat.projSpace.mk`,
-  `TauCeti.CommAlgCat.projSpace.inductionOn`, `TauCeti.CommAlgCat.projSpace.lift`,
-  `TauCeti.CommAlgCat.projSpace.lift_mk`, `TauCeti.CommAlgCat.projSpace.map_mk`,
-  `TauCeti.CommAlgCat.projSpace.mk_eq_mk_iff_exists_units`,
-  `TauCeti.CommAlgCat.projSpace.mk_eq_mk_iff_forall_mul_eq_mul`,
-  `TauCeti.CommAlgCat.projSpace.affinePoint`, `TauCeti.CommAlgCat.projSpace.map_affinePoint`,
-  `TauCeti.CommAlgCat.projSpace.affinePoint_injective`,
-  `TauCeti.CommAlgCat.projSpace.affinePoint_inj`, and
-  `TauCeti.CommAlgCat.projSpace.exists_affinePoint_eq_mk_iff`: a point is an affine point at `i`
-  exactly when its `i`-th coordinate is a unit.
-* `TauCeti.CommAlgCat.projSpace.exists_isUnit_coord_of_mul_eq_zero`,
-  `TauCeti.CommAlgCat.projSpace.span_range_cons_mul_eq_top`,
-  `TauCeti.CommAlgCat.projSpace.isUnit_mul_sum_of_mul_eq_zero`.
-* `TauCeti.CommAlgCat.projSpace.lineProductMap`,
-  `TauCeti.CommAlgCat.projSpace.lineProductMap_app_mk`.
+* {forward}`TauCeti.CommAlgCat.projSpace`, {forward}`TauCeti.CommAlgCat.projSpace.mk`,
+  {forward}`TauCeti.CommAlgCat.projSpace.inductionOn`, {forward}`TauCeti.CommAlgCat.projSpace.lift`,
+  {forward}`TauCeti.CommAlgCat.projSpace.lift_mk`, {forward}`TauCeti.CommAlgCat.projSpace.map_mk`,
+  {forward}`TauCeti.CommAlgCat.projSpace.mk_eq_mk_iff_exists_units`,
+  {forward}`TauCeti.CommAlgCat.projSpace.mk_eq_mk_iff_forall_mul_eq_mul`,
+  {forward}`TauCeti.CommAlgCat.projSpace.affinePoint`,
+  {forward}`TauCeti.CommAlgCat.projSpace.map_affinePoint`,
+  {forward}`TauCeti.CommAlgCat.projSpace.affinePoint_injective`,
+  {forward}`TauCeti.CommAlgCat.projSpace.affinePoint_inj`, and
+  {forward}`TauCeti.CommAlgCat.projSpace.exists_affinePoint_eq_mk_iff`: a point is an affine point
+  at $`i` exactly when its $`i`-th coordinate is a unit.
+* {forward}`TauCeti.CommAlgCat.projSpace.exists_isUnit_coord_of_mul_eq_zero`,
+  {forward}`TauCeti.CommAlgCat.projSpace.span_range_cons_mul_eq_top`,
+  {forward}`TauCeti.CommAlgCat.projSpace.isUnit_mul_sum_of_mul_eq_zero`.
+* {forward}`TauCeti.CommAlgCat.projSpace.lineProductMap`,
+  {forward}`TauCeti.CommAlgCat.projSpace.lineProductMap_app_mk`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `src/Lib/Cohomology/PointClass/ProjectiveSpace.lean`
-(`New.Variety.projSpace` and `.lineProductMap`), generalized from a characteristic-zero field in
-universe `0` and `Fin (d + 1)` to arbitrary commutative rings, index types, and universes.
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC),
+[src/Lib/Cohomology/PointClass/ProjectiveSpace.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Cohomology/PointClass/ProjectiveSpace.lean)
+(the source's projective space functor and {forward}`TauCeti.CommAlgCat.projSpace.lineProductMap`),
+generalized from a characteristic-zero field in universe $`0` and {forward_lean}`Fin (d + 1)` to
+arbitrary commutative rings, index types, and universes.
 -/
 
 public section
@@ -61,8 +70,8 @@ universe w v u
 
 namespace TauCeti.CommAlgCat
 
-/-- Projective space indexed by `ι` over a commutative ring `R`: unimodular tuples `v : ι → A`
-modulo rescaling by `Aˣ`. -/
+/-- Projective space indexed by {lean}`ι` over a commutative ring {lean}`R`: unimodular tuples
+$`v : \iota \to A` modulo rescaling by $`A^x`. -/
 def projSpace (R : Type u) [CommRing R] (ι : Type v) : CommAlgCat.{w} R ⥤ Type (max v w) where
   obj A := Quotient ((MulAction.orbitRel Aˣ (ι → A)).comap
     (fun v : (unimodular.{u, v, w} R ι).toFunctor.obj A ↦ (v.val : ι → A)))
@@ -86,18 +95,20 @@ section Basic
 
 variable {R : Type u} [CommRing R] {ι : Type v} {A : CommAlgCat.{w} R}
 
-/-- The point `[v]` of `projSpace R ι` represented by a unimodular tuple `v : ι → A`. -/
+/-- The point $`[v]` of {lean}`projSpace R ι` represented by a unimodular tuple $`v : \iota \to A`.
+-/
 def mk (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) : (projSpace.{w} R ι).obj A :=
   Quotient.mk _ ⟨v, (mem_unimodular_iff R).mpr hv⟩
 
-/-- Induction principle for points of `projSpace R ι` via unimodular representatives. -/
+/-- Induction principle for points of {lean}`projSpace R ι` via unimodular representatives. -/
 @[elab_as_elim]
 theorem inductionOn {motive : (projSpace.{w} R ι).obj A → Prop}
     (x : (projSpace.{w} R ι).obj A)
     (h : ∀ (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤), motive (mk v hv)) : motive x :=
   Quotient.inductionOn x fun ⟨v, hv⟩ ↦ h v ((mem_unimodular_iff R).mp hv)
 
-/-- Descend a map on unimodular tuples that is invariant under unit rescaling to `projSpace`. -/
+/-- Descend a map on unimodular tuples that is invariant under unit rescaling to {name}`projSpace`.
+-/
 def lift {α : Sort*} (f : ∀ (v : ι → A), Ideal.span (Set.range v) = ⊤ → α)
     (hf : ∀ (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) (u : Aˣ)
       (huv : Ideal.span (Set.range (u • v)) = ⊤), f (u • v) huv = f v hv)
@@ -106,7 +117,7 @@ def lift {α : Sort*} (f : ∀ (v : ι → A), Ideal.span (Set.range v) = ⊤ �
     rintro ⟨v, hv⟩ ⟨w, hw⟩ ⟨u, rfl⟩
     exact hf w ((mem_unimodular_iff R).mp hw) u ((mem_unimodular_iff R).mp hv))
 
-/-- Evaluation of `projSpace.lift` on a point `mk v hv`. -/
+/-- Evaluation of {name}`projSpace.lift` on a point {lean}`mk v hv`. -/
 @[simp]
 theorem lift_mk {α : Sort*} (f : ∀ (v : ι → A), Ideal.span (Set.range v) = ⊤ → α)
     (hf : ∀ (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) (u : Aˣ)
@@ -115,7 +126,7 @@ theorem lift_mk {α : Sort*} (f : ∀ (v : ι → A), Ideal.span (Set.range v) =
     lift f hf (mk v hv) = f v hv := by
   rfl
 
-/-- Functoriality of `projSpace` on a point `[v]`. -/
+/-- Functoriality of {name}`projSpace` on a point $`[v]`. -/
 @[simp]
 theorem map_mk {B : CommAlgCat.{w} R} (f : A ⟶ B) (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) :
     (projSpace.{w} R ι).map f (mk v hv) =
@@ -123,13 +134,13 @@ theorem map_mk {B : CommAlgCat.{w} R} (f : A ⟶ B) (v : ι → A) (hv : Ideal.s
         rw [Set.range_comp, ← RingHom.coe_coe f.hom, ← Ideal.map_span, hv, Ideal.map_top]) := by
   rfl
 
-/-- Two points `[v]` and `[w]` agree if and only if `u • v = w` for some unit `u : Aˣ`. -/
+/-- Two points $`[v]` and $`[w]` agree if and only if $`u \cdot v = w` for some unit $`u : A^x`. -/
 theorem mk_eq_mk_iff_exists_units {v w : ι → A} {hv : Ideal.span (Set.range v) = ⊤}
     {hw : Ideal.span (Set.range w) = ⊤} :
     mk v hv = mk w hw ↔ ∃ u : Aˣ, u • v = w :=
   eq_comm.trans Quotient.eq
 
-/-- Two points `[v]` and `[w]` agree if and only if all `2 × 2` minors vanish. -/
+/-- Two points $`[v]` and $`[w]` agree if and only if all $`2 \times 2` minors vanish. -/
 theorem mk_eq_mk_iff_forall_mul_eq_mul {v w : ι → A} {hv : Ideal.span (Set.range v) = ⊤}
     {hw : Ideal.span (Set.range w) = ⊤} :
     mk v hv = mk w hw ↔ ∀ i j : ι, v i * w j = w i * v j := by
@@ -141,31 +152,34 @@ theorem mk_eq_mk_iff_forall_mul_eq_mul {v w : ι → A} {hv : Ideal.span (Set.ra
       rw [mul_comm (w i), h j i]
     exact ⟨u, funext fun i ↦ (hu i).symm⟩
 
-/-- The point of `projSpace R (Fin (d + 1))` with coordinate `1` at `i` and `v` elsewhere. -/
+/-- The point of {lean}`projSpace R (Fin (d + 1))` with coordinate $`1` at {lean}`i` and {lean}`v`
+elsewhere. -/
 abbrev affinePoint {d : ℕ} (i : Fin (d + 1)) (v : Fin d → A) :
     (projSpace.{w} R (Fin (d + 1))).obj A :=
   mk (i.insertNth 1 v) (Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span ⟨i, by simp⟩) isUnit_one)
 
-/-- A map of algebras sends the affine point `v` at `i` to the affine point `f ∘ v` at `i`.
-Not `@[simp]`: `affinePoint` is an abbreviation, so `map_mk` already rewrites the left side. -/
+/-- A map of algebras sends the affine point {lean}`v` at {lean}`i` to the affine point $`f \circ v`
+at {lean}`i`. Not {attr}`@[simp]`: {name}`affinePoint` is an abbreviation, so {name}`map_mk` already
+rewrites the left side. -/
 theorem map_affinePoint {d : ℕ} {B : CommAlgCat.{w} R} (f : A ⟶ B) (i : Fin (d + 1))
     (v : Fin d → A) :
     (projSpace.{w} R (Fin (d + 1))).map f (affinePoint i v) = affinePoint i (f.hom ∘ v) := by
   rw [map_mk, mk_eq_mk_iff_exists_units]
   exact ⟨1, funext fun j ↦ by cases j using i.succAboveCases <;> simp⟩
 
-/-- The affine points at `i` are determined by their coordinates. -/
+/-- The affine points at {lean}`i` are determined by their coordinates. -/
 theorem affinePoint_injective {d : ℕ} (i : Fin (d + 1)) :
     Function.Injective (affinePoint (R := R) (A := A) i) := fun v w h ↦ funext fun j ↦ by
   simpa using mk_eq_mk_iff_forall_mul_eq_mul.1 h (i.succAbove j) i
 
-/-- Two affine points at `i` agree exactly when their coordinates do. -/
+/-- Two affine points at {lean}`i` agree exactly when their coordinates do. -/
 @[simp]
 theorem affinePoint_inj {d : ℕ} (i : Fin (d + 1)) {v w : Fin d → A} :
     affinePoint (R := R) i v = affinePoint i w ↔ v = w :=
   (affinePoint_injective i).eq_iff
 
-/-- A point `[v]` is an affine point at `i` exactly when its `i`-th coordinate is a unit. -/
+/-- A point $`[v]` is an affine point at {lean}`i` exactly when its {lean}`i`-th coordinate is a
+unit. -/
 theorem exists_affinePoint_eq_mk_iff {d : ℕ} (i : Fin (d + 1)) {v : Fin (d + 1) → A}
     (hv : Ideal.span (Set.range v) = ⊤) :
     (∃ a, affinePoint i a = mk v hv) ↔ IsUnit (v i) := by
@@ -180,9 +194,10 @@ end Basic
 
 section LineProduct
 
-/-- Over a local ring `A` where `(j : A) - i` is a unit for distinct `i, j : Fin (d + 1)`, if
-unimodular `v, u` satisfy `(u 1 - i * u 0) * v i = 0`, then some `v j` and `u 0` are units,
-`j * u 0 = u 1`, and `v i = 0` for `i ≠ j`. -/
+/-- Over a local ring {lean}`A` where $`(j : A) - i` is a unit for distinct
+$`i, j : \operatorname{Fin}(d + 1)`, if unimodular $`v, u` satisfy
+$`(u(1) - i \cdot u(0)) \cdot v(i) = 0`, then some $`v(j)` and {lean}`u 0` are units,
+$`j \cdot u(0) = u(1)`, and $`v(i) = 0` for $`i \ne j`. -/
 theorem exists_isUnit_coord_of_mul_eq_zero {A : Type*} [CommRing A] [IsLocalRing A]
     {d : ℕ} {v : Fin (d + 1) → A} {u : Fin 2 → A}
     (hunit : ∀ i j : Fin (d + 1), i ≠ j → IsUnit ((j : A) - i))
@@ -202,8 +217,9 @@ theorem exists_isUnit_coord_of_mul_eq_zero {A : Type*} [CommRing A] [IsLocalRing
     ((hunit i j hij).mul_right_eq_zero.mp ?_)⟩
   rw [← h i, ← hu1]; ring
 
-/-- If `(j : A) - i` is a unit for distinct `i, j : Fin (d + 1)` and `v, u` are unimodular, then
-the tuple `(u 0 * ∑ i, v i, (u 1 - i * u 0) * v i)` is unimodular. -/
+/-- If $`(j : A) - i` is a unit for distinct $`i, j : \operatorname{Fin}(d + 1)` and $`v, u` are
+unimodular, then the tuple $`(u(0) \cdot \sum_i v(i), (u(1) - i \cdot u(0)) \cdot v(i))` is
+unimodular. -/
 theorem span_range_cons_mul_eq_top {A : Type*} [CommRing A]
     {d : ℕ} {v : Fin (d + 1) → A} {u : Fin 2 → A}
     (hunit : ∀ i j : Fin (d + 1), i ≠ j → IsUnit ((j : A) - i))
@@ -234,8 +250,9 @@ theorem span_range_cons_mul_eq_top {A : Type*} [CommRing A]
   rw [Fintype.sum_eq_single j h_zero] at h_first
   exact (hu0.mul hj).ne_zero h_first
 
-/-- Over any commutative ring `A` where `(j : A) - i` is a unit for distinct `i, j : Fin (d + 1)`,
-if unimodular `v, u` satisfy `(u 1 - i * u 0) * v i = 0`, then `u 0 * ∑ i, v i` is a unit. -/
+/-- Over any commutative ring {lean}`A` where $`(j : A) - i` is a unit for distinct
+$`i, j : \operatorname{Fin}(d + 1)`, if unimodular $`v, u` satisfy
+$`(u(1) - i \cdot u(0)) \cdot v(i) = 0`, then {lean}`u 0 * ∑ i, v i` is a unit. -/
 theorem isUnit_mul_sum_of_mul_eq_zero {A : Type*} [CommRing A]
     {d : ℕ} {v : Fin (d + 1) → A} {u : Fin 2 → A}
     (hunit : ∀ i j : Fin (d + 1), i ≠ j → IsUnit ((j : A) - i))
@@ -252,8 +269,9 @@ theorem isUnit_mul_sum_of_mul_eq_zero {A : Type*} [CommRing A]
     | succ i => simp only [Fin.cons_succ, h i, SetLike.mem_coe, Submodule.zero_mem]
   exact Ideal.span_singleton_eq_top.mp (eq_top_mono hle (span_range_cons_mul_eq_top hunit hv hu))
 
-/-- The morphism `ℙ^d × ℙ¹ ⟶ ℙ^(d + 1)` sending `([v], [w₀ : w₁])` to the point with coordinates
-`w₀ * ∑ i, v i` and `(w₁ - i * w₀) * v i` for `i : Fin (d + 1)`. -/
+/-- The morphism $`\mathbb{P}^d \times \mathbb{P}^1 \longrightarrow \mathbb{P}^{d + 1}` sending
+$`([v], [w_0 : w_1])` to the point with coordinates $`w_0 \cdot \sum_i v(i)` and
+$`(w_1 - i \cdot w_0) \cdot v(i)` for $`i` in {lean}`Fin (d + 1)`. -/
 def lineProductMap (R : Type u) [CommRing R] (d : ℕ)
     (hunit : ∀ i j : Fin (d + 1), i ≠ j → IsUnit ((j : R) - i)) :
     projSpace.{w} R (Fin (d + 1)) ⊗ projSpace.{w} R (Fin 2) ⟶
@@ -313,8 +331,9 @@ def lineProductMap (R : Type u) [CommRing R] (d : ℕ)
       | zero => simp only [Fin.cons_zero, map_mul, map_sum]
       | succ i => simp only [Fin.cons_succ, map_mul, map_sub, map_natCast] }
 
-/-- Evaluation of `lineProductMap` on a pair of points `([v], [w])`. Not a simp lemma: `simp`
-rewrites the domain type `(F ⊗ G).obj A` hidden in the coercion of its left-hand side. -/
+/-- Evaluation of {name}`lineProductMap` on a pair of points $`([v], [w])`. Not a simp lemma:
+{tactic}`simp` rewrites the domain type $`(F \otimes G)(A)` hidden in the coercion of its left-hand
+side. -/
 theorem lineProductMap_app_mk {R : Type u} [CommRing R] {d : ℕ}
     (hunit : ∀ i j : Fin (d + 1), i ≠ j → IsUnit ((j : R) - i))
     {A : CommAlgCat.{w} R} {v : Fin (d + 1) → A} {w : Fin 2 → A}

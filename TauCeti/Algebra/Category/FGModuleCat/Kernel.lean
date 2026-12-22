@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.FGModuleCat.Limits
 import Mathlib.Algebra.Category.ModuleCat.Kernels
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 
+set_option doc.verso true
+
 /-!
 # Kernels of maps of finitely generated modules
 

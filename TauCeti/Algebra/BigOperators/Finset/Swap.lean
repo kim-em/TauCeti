@@ -8,25 +8,29 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Logic.Equiv.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing after transposing two indices
 
-`TauCeti.sum_swap_apply_add` compares `∑ k ∈ s, F k (Equiv.swap x y k)` with `∑ k ∈ s, F k k`:
-away from `x` and `y` the two sums agree termwise, so they differ only in that the terms `F x x`
-and `F y y` are replaced by `F x y` and `F y x`. The comparison is stated by adding the two
-exchanged pairs to the two sides rather than by subtracting them, so that it holds in a monoid
-without subtraction -- in particular over `ℕ`, where a weighted sum `∑ k ∈ s, f k * g k` is a
-convenient numerical measure of an arrangement of labels.
+{forward}`TauCeti.sum_swap_apply_add` compares $`\sum_{k \in s} F(k, \operatorname{swap}_{x,y}(k))`
+with $`\sum_{k \in s} F(k, k)`: away from $`x` and $`y` the two sums agree termwise, so they differ
+only in that the terms $`F(x, x)` and $`F(y, y)` are replaced by $`F(x, y)` and $`F(y, x)`. The
+comparison is stated by adding the two exchanged pairs to the two sides rather than by subtracting
+them, so that it holds in a monoid without subtraction -- in particular over $`\mathbb{N}`, where a
+weighted sum $`\sum_{k \in s} f(k) g(k)` is a convenient numerical measure of an arrangement of
+labels.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Transposing two indices of a sum trades two diagonal terms for off-diagonal ones.** Every
-term other than those at `x` and `y` is unchanged, so adding `F x x + F y y` to the transposed sum
-gives the original sum with `F x y + F y x` added. -/
+/-- *Transposing two indices of a sum trades two diagonal terms for off-diagonal ones.* Every term
+other than those at {lean}`x` and {lean}`y` is unchanged, so adding {lean}`F x x + F y y` to the
+transposed sum gives the original sum with {lean}`F x y + F y x` added. -/
 theorem sum_swap_apply_add {ι M : Type*} [DecidableEq ι] [AddCommMonoid M] (F : ι → ι → M)
     {s : Finset ι} {x y : ι} (hx : x ∈ s) (hy : y ∈ s) :
     (∑ k ∈ s, F k (Equiv.swap x y k)) + (F x x + F y y) =

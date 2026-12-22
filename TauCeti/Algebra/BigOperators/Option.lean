@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Replacing one factor of a product indexed by `Option ι`
+# Replacing one factor of a product indexed by {forward_lean}`Option ι`
 
-The sum `∑ₒ D o ∏_{o' ≠ o} A o'` over `o : Option ι`, which replaces one entry of a product at a
-time, splits into the term at `none` and `A none` times the corresponding sum over `ι`
-(`Fintype.sum_mul_prod_erase_option`). It is the `Option` counterpart of
-`Fin.sum_mul_prod_erase_succ`, and is how the right side of a Moser product estimate for a
-multilinear map `B(a, b₁, …, bᵣ)` splits into the term for the coefficient `a` and the terms for
-the arguments `bₗ`.
+The sum $`\sum_{o} D(o) \prod_{o' \ne o} A(o')` over $`o : \operatorname{Option}(\iota)`, which
+replaces one entry of a product at a time, splits into the term at {name}`none` and
+$`A(\operatorname{none})` times the corresponding sum over $`\iota`
+({forward}`Fintype.sum_mul_prod_erase_option`). It is the {name}`Option` counterpart of
+{name (scope := "TauCeti.Algebra.BigOperators.Fin")}`Fin.sum_mul_prod_erase_succ`, and is how the
+right side of a Moser product estimate for a multilinear map $`B(a, b_1, \ldots, b_r)` splits into
+the term for the coefficient $`a` and the terms for the arguments $`b_l`.
 
 ## Main results
 
-* `Fintype.sum_mul_prod_erase_option`: splitting off the index `none`.
+* {forward}`Fintype.sum_mul_prod_erase_option`: splitting off the index {name}`none`.
 -/
 
 public section
 
 namespace Fintype
 
-/-- Splitting off the index `none` in `∑ₒ D o ∏_{o' ≠ o} A o'`, the sum over `o` of the product of
-`A` with its entry at `o` replaced by `D o`. -/
+/-- Splitting off the index {name}`none` in $`\sum_{o} D(o) \prod_{o' \ne o} A(o')`, the sum over
+$`o` of the product of {lean}`A` with its entry at $`o` replaced by $`D(o)`. -/
 theorem sum_mul_prod_erase_option {R ι : Type*} [CommSemiring R] [Fintype ι] [DecidableEq ι]
     (A D : Option ι → R) :
     ∑ o, D o * ∏ o' ∈ Finset.univ.erase o, A o' =

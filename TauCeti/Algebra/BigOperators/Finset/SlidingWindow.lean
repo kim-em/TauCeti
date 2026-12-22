@@ -11,29 +11,32 @@ public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of sliding windows of nonnegative sequences
 
-A window `∑ i < l, x (i + j)` of a nonnegative sequence with `j + l ≤ n` is at most the partial
-sum `∑ i < n, x i`. Summing the weighted windows `∑ j ≤ k, c_j x (i + j)` over `i + k ≤ n` with
-nonnegative weights counts `x n` once, with the weight `c_k`, and each `x i` with `i < n` with
-total weight at most `∑ j, c_j`. Such bounds turn the local errors of a multistep recurrence into a
-discrete Grönwall inequality.
+A window $`\sum_{i < l} x(i + j)` of a nonnegative sequence with $`j + l \le n` is at most the
+partial sum $`\sum_{i < n} x(i)`. Summing the weighted windows $`\sum_{j \le k} c_j x(i + j)` over
+$`i + k \le n` with nonnegative weights counts $`x(n)` once, with the weight $`c_k`, and each
+$`x(i)` with $`i < n` with total weight at most $`\sum_j c_j`. Such bounds turn the local errors of
+a multistep recurrence into a discrete Grönwall inequality.
 
 ## Main statements
 
-* `Finset.sum_range_add_le_sum_range`: a window ending before `n` is at most the partial sum up
-  to `n`.
-* `Finset.sum_range_sum_mul_le`: the bound for the sum of the weighted windows.
+* {forward}`Finset.sum_range_add_le_sum_range`: a window ending before $`n` is at most the partial
+  sum up to $`n`.
+* {forward}`Finset.sum_range_sum_mul_le`: the bound for the sum of the weighted windows.
 -/
 
 public section
 
 namespace Finset
 
-/-- A window sum `∑ i < l, x (i + j)` of a nonnegative sequence with `j + l ≤ n` is at most
-`∑ i < n, x i`. -/
+/-- A window sum {lean}`∑ i < l, x (i + j)` of a nonnegative sequence with $`j + l \le n` is at most
+{lean}`∑ i < n, x i`. -/
 theorem sum_range_add_le_sum_range {M : Type*} [AddCommMonoid M] [PartialOrder M]
     [IsOrderedAddMonoid M] {x : ℕ → M} (hx : ∀ i, 0 ≤ x i) {j l n : ℕ} (h : j + l ≤ n) :
     ∑ i ∈ range l, x (i + j) ≤ ∑ i ∈ range n, x i := by
@@ -44,9 +47,9 @@ theorem sum_range_add_le_sum_range {M : Type*} [AddCommMonoid M] [PartialOrder M
   exact sum_le_sum_of_subset_of_nonneg (fun i hi ↦ by simp only [mem_Ico, mem_range] at hi ⊢; omega)
     fun i _ _ ↦ hx i
 
-/-- Summing the windows `∑ j, c_j x (i + j)` over `i + k ≤ n`, with nonnegative weights `c` and a
-nonnegative sequence `x`, counts `x n` once, with the weight `c_k`, and each `x i` with `i < n`
-with total weight at most `∑ j, c_j`. -/
+/-- Summing the windows $`\sum_j c_j x(i + j)` over $`i + k \le n`, with nonnegative weights
+{lean}`c` and a nonnegative sequence {lean}`x`, counts {lean}`x n` once, with the weight $`c_k`, and
+each $`x(i)` with $`i < n` with total weight at most $`\sum_j c_j`. -/
 theorem sum_range_sum_mul_le {R : Type*} [CommSemiring R] [PartialOrder R] [IsOrderedRing R]
     {k : ℕ} {c : Fin (k + 1) → R} (hc : ∀ j, 0 ≤ c j) {x : ℕ → R} (hx : ∀ i, 0 ≤ x i) (n : ℕ) :
     ∑ i ∈ range (n + 1 - k), ∑ j : Fin (k + 1), c j * x (i + j) ≤

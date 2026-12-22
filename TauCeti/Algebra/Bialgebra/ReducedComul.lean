@@ -7,22 +7,26 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Hom
 public import Mathlib.RingTheory.Bialgebra.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced coproduct of a bialgebra
 
-For a bialgebra `B` over a commutative ring `k`, the reduced coproduct defect of `x : B` is
-`Δ x - x ⊗ 1 - 1 ⊗ x + ε(x) (1 ⊗ 1)`. It is the reduced coproduct of the augmentation-ideal
-component `x - ε(x) 1`, so it vanishes on scalars and on primitive elements, and bialgebra maps
-commute with it.
+For a bialgebra $`B` over a commutative ring $`k`, the reduced coproduct defect of $`x : B` is
+$`\Delta x - x \otimes 1 - 1 \otimes x + \varepsilon(x) (1 \otimes 1)`. It is the reduced coproduct
+of the augmentation-ideal component $`x - \varepsilon(x) 1`, so it vanishes on scalars and on
+primitive elements, and bialgebra maps commute with it.
 
 ## Main declarations
 
-* `TauCeti.Bialgebra.reducedComul`: the reduced coproduct defect, as a linear map.
-* `TauCeti.Bialgebra.reducedComul_apply`: its value as an explicit formula.
-* `TauCeti.Bialgebra.reducedComul_algebraMap`, `Bialgebra.IsPrimitiveElem.reducedComul_eq_zero`:
-  it vanishes on scalars and on primitive elements.
-* `BialgHom.map_reducedComul`: bialgebra maps commute with it.
+* {forward}`TauCeti.Bialgebra.reducedComul`: the reduced coproduct defect, as a linear map.
+* {forward}`TauCeti.Bialgebra.reducedComul_apply`: its value as an explicit formula.
+* {forward}`TauCeti.Bialgebra.reducedComul_algebraMap`,
+  {forward}`Bialgebra.IsPrimitiveElem.reducedComul_eq_zero`: it vanishes on scalars and on primitive
+  elements.
+* {forward}`BialgHom.map_reducedComul`: bialgebra maps commute with it.
 -/
 
 public section
@@ -34,7 +38,8 @@ namespace TauCeti.Bialgebra
 variable {k : Type*} [CommRing k]
 
 variable (k) in
-/-- The reduced coproduct defect `Δ x - x ⊗ 1 - 1 ⊗ x + ε(x) (1 ⊗ 1)`, which vanishes on scalars
+/-- The reduced coproduct defect
+$`\Delta x - x \otimes 1 - 1 \otimes x + \varepsilon(x) (1 \otimes 1)`, which vanishes on scalars
 and on primitive elements. -/
 noncomputable def reducedComul (B : Type*) [Ring B] [Bialgebra k B] :
     B →ₗ[k] B ⊗[k] B :=

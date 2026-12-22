@@ -11,38 +11,46 @@ public import TauCeti.AlgebraicGeometry.FunctorOfPoints.AffineSubfunctor.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 import TauCeti.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Unimodular subfunctor and coordinate appending on affine space
 
-Let `k` be a commutative ring. Transporting `TauCeti.FunctorOfPoints.affineSpaceFunctor` along
-`CategoryTheory.opOp (CommAlgCat k)` gives affine space `𝔸^ι` as a covariant functor on
-`CommAlgCat k`. This file defines its punctured (unimodular) open subfunctor `𝔸^ι \ {0}`,
-coordinate appending `𝔸^d × 𝔸^1 ⟶ 𝔸^(d + 1)`, and its compatibility with unimodular loci. These
-provide the functorial building blocks for Grothendieck-symbol and point-class constructions.
+Let $`k` be a commutative ring. Transporting {name}`TauCeti.FunctorOfPoints.affineSpaceFunctor`
+along {forward_lean (ns := TauCeti.CommAlgCat)}`CategoryTheory.opOp (CommAlgCat k)` gives affine
+space $`\mathbb{A}^\iota` as a covariant functor on
+{forward_lean (ns := TauCeti.CommAlgCat)}`CommAlgCat k`. This file defines its punctured
+(unimodular) open subfunctor $`\mathbb{A}^\iota \setminus \{0\}`, coordinate appending
+$`\mathbb{A}^d \times \mathbb{A}^1 \to \mathbb{A}^{d + 1}`, and its compatibility with unimodular
+loci. These provide the functorial building blocks for Grothendieck-symbol and point-class
+constructions.
 
 ## Main definitions
 
-* `TauCeti.CommAlgCat.unimodular`: the subfunctor of `opOp (CommAlgCat k) ⋙ affineSpaceFunctor k ι`
+* {forward}`TauCeti.CommAlgCat.unimodular`: the subfunctor of
+  {forward_lean (ns := CategoryTheory)}`opOp (CommAlgCat k) ⋙
+  TauCeti.FunctorOfPoints.affineSpaceFunctor k ι`
   consisting of tuples whose entries generate the unit ideal.
-* `TauCeti.CommAlgCat.affineSpaceSnoc`: the natural transformation `𝔸^d × 𝔸^1 ⟶ 𝔸^(d + 1)`
-  appending a last coordinate.
+* {forward}`TauCeti.CommAlgCat.affineSpaceSnoc`: the natural transformation
+  $`\mathbb{A}^d \times \mathbb{A}^1 \to \mathbb{A}^{d + 1}` appending a last coordinate.
 
 ## Main results
 
-* `TauCeti.CommAlgCat.mem_unimodular_iff`,
-  `TauCeti.CommAlgCat.unimodular_obj_eq_openSubfunctor_preimage`,
-  `TauCeti.CommAlgCat.affineSpaceSnoc_app_apply`:
-  membership, open-subfunctor identification, and evaluation lemmas for `unimodular` and
-  `affineSpaceSnoc`.
-* `TauCeti.CommAlgCat.unimodular_preimage_fst_sup_unimodular_preimage_snd_le_preimage_snoc`:
-  if either `v ∈ 𝔸^d` or `x ∈ 𝔸^1` is unimodular, then `(v, x) ∈ 𝔸^(d + 1)` is unimodular.
+* {forward}`TauCeti.CommAlgCat.mem_unimodular_iff`,
+  {forward}`TauCeti.CommAlgCat.unimodular_obj_eq_openSubfunctor_preimage`,
+  {forward}`TauCeti.CommAlgCat.affineSpaceSnoc_app_apply`:
+  membership, open-subfunctor identification, and evaluation lemmas for
+  {forward}`TauCeti.CommAlgCat.unimodular` and {forward}`TauCeti.CommAlgCat.affineSpaceSnoc`.
+* {forward}`TauCeti.CommAlgCat.unimodular_preimage_fst_sup_unimodular_preimage_snd_le_preimage_snoc`:
+  if either $`v \in \mathbb{A}^d` or $`x \in \mathbb{A}^1` is unimodular, then
+  $`(v, x) \in \mathbb{A}^{d + 1}` is unimodular.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, files
-  `src/Lib/General/Geometry/EtaleCharts.lean` (`New.Variety.unimodular`) and
-  `src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean` (`New.Variety.affineSpace.snoc`,
-  `New.Variety.unimodularSup_le_preimage_snoc`);
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, files
+  src/Lib/General/Geometry/EtaleCharts.lean (the source's unimodular locus) and
+  src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean (the source's coordinate-appending map on
+  affine space and its lemma that a unimodular factor makes the appended tuple unimodular);
   Apache 2.0, Copyright 2026 Anthropic, PBC. Adapted and generalized to arbitrary commutative base
   rings, index types, and universes.
 -/
@@ -58,15 +66,16 @@ namespace TauCeti.CommAlgCat
 
 variable (k : Type u) [CommRing k]
 
-/-- On objects, `opOp (CommAlgCat k) ⋙ affineSpaceFunctor k ι` evaluates to `ι → A`.
-Not `@[simp]`: `simp` already unfolds the composite through `Functor.comp_obj` and `opOp_obj`. -/
+/-- On objects, {lean}`opOp (CommAlgCat k) ⋙ affineSpaceFunctor k ι` evaluates to $`\iota \to A`.
+Not {attr}`@[simp]`: {tactic}`simp` already unfolds the composite through {name}`Functor.comp_obj`
+and {name}`opOp_obj`. -/
 lemma opOp_comp_affineSpaceFunctor_obj (ι : Type v) (A : CommAlgCat.{w} k) :
     (opOp (CommAlgCat.{w} k) ⋙ affineSpaceFunctor.{u, v, w} k ι).obj A = (ι → A) :=
   rfl
 
-/-- On morphisms, `opOp (CommAlgCat k) ⋙ affineSpaceFunctor k ι` acts by postcomposition with
-`φ.hom`. Not `@[simp]`: `simp` already unfolds the composite through `Functor.comp_map` and
-`opOp_map`. -/
+/-- On morphisms, {lean}`opOp (CommAlgCat k) ⋙ affineSpaceFunctor k ι` acts by postcomposition with
+{lean}`φ.hom`. Not {attr}`@[simp]`: {tactic}`simp` already unfolds the composite through
+{name}`Functor.comp_map` and {name}`opOp_map`. -/
 lemma opOp_comp_affineSpaceFunctor_map_apply {ι : Type v} {A B : CommAlgCat.{w} k}
     (φ : A ⟶ B) (g : ι → A) :
     (opOp (CommAlgCat.{w} k) ⋙ affineSpaceFunctor.{u, v, w} k ι).map φ g = φ.hom ∘ g :=
@@ -84,7 +93,8 @@ lemma mem_unimodular_iff {ι : Type v} {A : CommAlgCat.{w} k} {v : ι → A} :
     v ∈ (unimodular.{u, v, w} k ι).obj A ↔ Ideal.span (Set.range v) = ⊤ := by
   rfl
 
-/-- Functorial action of `unimodular.toFunctor` evaluates coordinatewise via `f.hom`. -/
+/-- Functorial action of {lean}`(unimodular.{u, v, w} k ι).toFunctor` evaluates coordinatewise via
+{lean}`f.hom`. -/
 @[simp]
 theorem unimodular_toFunctor_map_apply {ι : Type v} {A B : CommAlgCat.{w} k} (f : A ⟶ B)
     (v : (unimodular.{u, v, w} k ι).toFunctor.obj A) (i : ι) :
@@ -92,8 +102,9 @@ theorem unimodular_toFunctor_map_apply {ι : Type v} {A B : CommAlgCat.{w} k} (f
       f.hom ((v.val : ι → A) i) :=
   rfl
 
-/-- In a single universe `u`, the `A`-points of `unimodular` agree with the open subfunctor
-`D((Xᵢ))` of `Spec k[Xᵢ]` pulled back along `affineSpaceFunctorIsoYoneda`. -/
+/-- In a single universe $`u`, the {lean}`A`-points of {name}`unimodular` agree with the open
+subfunctor $`D((X_i))` of $`\operatorname{Spec} k[X_i]` pulled back along
+{name}`affineSpaceFunctorIsoYoneda`. -/
 theorem unimodular_obj_eq_openSubfunctor_preimage (ι : Type u) (A : CommAlgCat.{u} k) :
     (unimodular.{u, u, u} k ι).obj A =
       ((openSubfunctor (CommAlgCat.of k (MvPolynomial ι k))
@@ -107,7 +118,9 @@ theorem unimodular_obj_eq_openSubfunctor_preimage (ι : Type u) (A : CommAlgCat.
   rw [RingHom.coe_coe, hcomp]
   exact mem_unimodular_iff k
 
-/-- The natural transformation `𝔸^d × 𝔸^1 ⟶ 𝔸^(d + 1)` appending a last coordinate. -/
+/-- The natural transformation
+$`\mathbb{A}^d \times \mathbb{A}^1 \longrightarrow \mathbb{A}^{d + 1}` appending a last coordinate.
+-/
 def affineSpaceSnoc (d : ℕ) :
     (opOp (CommAlgCat.{w} k) ⋙ affineSpaceFunctor.{u, 0, w} k (Fin d)) ⊗
       (opOp (CommAlgCat.{w} k) ⋙ affineSpaceFunctor.{u, 0, w} k (Fin 1)) ⟶
@@ -118,14 +131,15 @@ def affineSpaceSnoc (d : ℕ) :
     -- `⊗` on `CommAlgCat k ⥤ Type _` is pointwise `Prod`, with `⊗ₘ` acting componentwise.
     exact (Fin.comp_snoc f.hom v (x 0)).symm
 
-/-- Action of `affineSpaceSnoc` on a pair of tuples. Not `@[simp]`: `simp` normalizes the
-domain and codomain types first. -/
+/-- Action of {name}`affineSpaceSnoc` on a pair of tuples. Not {attr}`@[simp]`: {tactic}`simp`
+normalizes the domain and codomain types first. -/
 lemma affineSpaceSnoc_app_apply (d : ℕ) (A : CommAlgCat.{w} k)
     (p : (Fin d → A) × (Fin 1 → A)) :
     (affineSpaceSnoc.{u, w} k d).app A p = Fin.snoc p.fst (p.snd 0) := by
   rfl
 
-/-- If either `v ∈ 𝔸^d` or `x ∈ 𝔸^1` is unimodular, then `(v, x) ∈ 𝔸^(d + 1)` is unimodular. -/
+/-- If either $`v \in \mathbb{A}^d` or $`x \in \mathbb{A}^1` is unimodular, then
+$`(v, x) \in \mathbb{A}^{d + 1}` is unimodular. -/
 lemma unimodular_preimage_fst_sup_unimodular_preimage_snd_le_preimage_snoc (d : ℕ) :
     (unimodular.{u, 0, w} k (Fin d)).preimage
         (CartesianMonoidalCategory.fst

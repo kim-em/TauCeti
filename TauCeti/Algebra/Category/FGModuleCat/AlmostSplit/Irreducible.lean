@@ -13,27 +13,31 @@ import TauCeti.Algebra.Category.FGModuleCat.Injective
 import TauCeti.Algebra.Category.FGModuleCat.Projective
 import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Sequence
 import TauCeti.CategoryTheory.AlmostSplit.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible morphisms of finitely generated modules, among all modules
 
-Let `A` be an Artin algebra. A morphism between finitely generated indecomposable `A`-modules can
-be tested for irreducibility in `FGModuleCat A`, where factorizations pass through finitely
-generated modules, or in `ModuleCat A`, where they pass through arbitrary modules. The two notions
-agree (`FGModuleCat.isIrreducibleMorphism_hom_iff`).
+Let $`A` be an Artin algebra. A morphism between finitely generated indecomposable $`A`-modules can
+be tested for irreducibility in {name}`FGModuleCat` over $`A`, where factorizations pass through
+finitely generated modules, or in {name}`ModuleCat` over $`A`, where they pass through arbitrary
+modules. The two notions agree ({forward}`FGModuleCat.isIrreducibleMorphism_hom_iff`).
 
 A morphism irreducible among all modules is irreducible among finitely generated ones because the
-inclusion is fully faithful. For the converse, let `f : X ⟶ Y` be irreducible in `FGModuleCat A`.
-If `Y` is not projective, it ends an almost-split sequence of `A`-modules with finitely generated
-middle term `W`, and `f` factors through `W ⟶ Y`; irreducibility in `FGModuleCat A` makes the
-first factor a split monomorphism, so `f` is the restriction of the final map to a retract of the
-middle term. If `X` is not injective, the dual argument applies. The remaining case, `X` injective
-and `Y` projective, does not occur: an irreducible morphism is a monomorphism or an epimorphism,
-and it would split.
+inclusion is fully faithful. For the converse, let $`f : X \longrightarrow Y` be irreducible in
+{name}`FGModuleCat` over $`A`. If $`Y` is not projective, it ends an almost-split sequence of
+$`A`-modules with finitely generated middle term $`W`, and $`f` factors through
+$`W \longrightarrow Y`; irreducibility in {name}`FGModuleCat` over $`A` makes the first factor a
+split monomorphism, so $`f` is the restriction of the final map to a retract of the middle term. If
+$`X` is not injective, the dual argument applies. The remaining case, $`X` injective and $`Y`
+projective, does not occur: an irreducible morphism is a monomorphism or an epimorphism, and it
+would split.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section V.5.
 -/
 
@@ -46,7 +50,7 @@ open CategoryTheory TauCeti
 universe u v w
 
 /-- A morphism of finitely generated modules that is irreducible as a morphism of modules is
-irreducible in `FGModuleCat A`. -/
+irreducible in {lean}`FGModuleCat A`. -/
 theorem isIrreducibleMorphism_of_hom {A : Type v} [Ring A] {X Y : FGModuleCat.{w} A} {f : X ⟶ Y}
     (hf : IsIrreducibleMorphism f.hom) : IsIrreducibleMorphism f :=
   -- The inclusion `ObjectProperty.ι` acts on morphisms by `hom`.
@@ -58,7 +62,7 @@ variable (R : Type u) {A : Type v} [CommRing R] [IsArtinianRing R] [Ring A] [Alg
 include R
 
 /-- Over an Artin algebra, a morphism of finitely generated indecomposable modules that is
-irreducible in `FGModuleCat A` is irreducible as a morphism of `A`-modules. -/
+irreducible in {lean}`FGModuleCat A` is irreducible as a morphism of {lean}`A`-modules. -/
 theorem isIrreducibleMorphism_hom {X Y : FGModuleCat.{w} A} (hX : Indecomposable X.obj)
     (hY : Indecomposable Y.obj) {f : X ⟶ Y} (hf : IsIrreducibleMorphism f) :
     IsIrreducibleMorphism f.hom := by
@@ -100,9 +104,9 @@ theorem isIrreducibleMorphism_hom {X Y : FGModuleCat.{w} A} (hX : Indecomposable
     have hss : IsSplitMono s := by simpa [s'] using (inferInstance : IsSplitMono (F.map s'))
     exact (hS.isIrreducibleMorphism_iff_exists_isSplitMono hX.1 (F.map f)).mpr ⟨s, hss, hs⟩
 
-/-- **Irreducibility of a morphism of finitely generated indecomposable modules over an Artin
-algebra does not depend on the ambient category**: it is irreducible in `FGModuleCat A` exactly
-when it is irreducible as a morphism of `A`-modules. -/
+/-- *Irreducibility of a morphism of finitely generated indecomposable modules over an Artin
+algebra does not depend on the ambient category*: it is irreducible in {lean}`FGModuleCat A` exactly
+when it is irreducible as a morphism of {lean}`A`-modules. -/
 theorem isIrreducibleMorphism_hom_iff {X Y : FGModuleCat.{w} A} (hX : Indecomposable X.obj)
     (hY : Indecomposable Y.obj) (f : X ⟶ Y) :
     IsIrreducibleMorphism f.hom ↔ IsIrreducibleMorphism f :=
