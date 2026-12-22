@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Quotient
 public import TauCeti.RingTheory.Ideal.ArtinRees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artin–Rees for kernels of a two-term complex modulo powers of an ideal
 
-Let `R` be a Noetherian ring, `I` an ideal, `dP : P₀ ⟶ P₁` a map to a finite `R`-module and
-`φ : (P₀ → P₁) ⟶ (C₀ → C₁)` a morphism of two-term complexes. Reduce modulo `I ^ n`, that is,
-extend scalars along `R → R ⧸ I ^ n`. If `φ` maps the kernel of `dP` onto that of `dC` after
-reduction, then every element of the reduced kernel of `dC` agrees modulo `I` with the reduction
-of an element of the kernel of `dC`, as soon as `n` exceeds a bound depending only on `dP`
-(`TauCeti.ArtinRees.exists_forall_exists_sub_oneTmul_mem`).
+Let $`R` be a Noetherian ring, $`I` an ideal, $`d_P : P_0 \longrightarrow P_1` a map to a finite
+$`R`-module and $`\varphi : (P_0 \to P_1) \longrightarrow (C_0 \to C_1)` a morphism of two-term
+complexes. Reduce modulo $`I^n`, that is, extend scalars along $`R \to R / I^n`. If $`\varphi` maps
+the kernel of $`d_P` onto that of $`d_C` after reduction, then every element of the reduced kernel
+of $`d_C` agrees modulo $`I` with the reduction of an element of the kernel of $`d_C`, as soon as
+$`n` exceeds a bound depending only on $`d_P`
+({forward}`TauCeti.ArtinRees.exists_forall_exists_sub_oneTmul_mem`).
 
-The bound is the Artin–Rees exponent of the image of `dP` in `P₁`
-(`TauCeti.ArtinRees.exists_controlled_lift`): an element `y` of `P₀` whose image under `dP` lies
-in `I ^ n • P₁` differs by an element of `I • P₀` from an element of the kernel of `dP`.
+The bound is the Artin–Rees exponent of the image of $`d_P` in $`P_1`
+({name}`TauCeti.ArtinRees.exists_controlled_lift`): an element $`y` of $`P_0` whose image under
+$`d_P` lies in $`I^n \cdot P_1` differs by an element of $`I \cdot P_0` from an element of the
+kernel of $`d_P`.
 
 This is the step of the theorem on formal functions used to lift sections from infinitesimal
 neighbourhoods, for a complex of finite projective modules computing cohomology.
@@ -36,12 +41,12 @@ namespace TauCeti.ArtinRees
 
 variable {R : Type u} [CommRing R]
 
-/-- **Artin–Rees for a two-term complex.** Let `dP : P₀ ⟶ P₁` be a map to a finite module over
-a Noetherian ring and `φ` a morphism from it to another two-term complex `dC : C₀ ⟶ C₁`. There is
-`c` such that for every `n > c` the following holds, provided `φ` induces a surjection from the
-kernel of `dP` to that of `dC` after extension of scalars to `R ⧸ I ^ n`: every element of the
-kernel of `dC` modulo `I ^ n` agrees, modulo `I`, with the reduction of an element of the kernel
-of `dC`. -/
+/-- *Artin–Rees for a two-term complex.* Let {lean}`dP : P₀ ⟶ P₁` be a map to a finite module over a
+Noetherian ring and $`\varphi` a morphism from it to another two-term complex {lean}`dC : C₀ ⟶ C₁`.
+There is $`c` such that for every $`n > c` the following holds, provided $`\varphi` induces a
+surjection from the kernel of {lean}`dP` to that of {lean}`dC` after extension of scalars to
+$`R / I^n`: every element of the kernel of {lean}`dC` modulo $`I^n` agrees, modulo {lean}`I`, with
+the reduction of an element of the kernel of {lean}`dC`. -/
 theorem exists_forall_exists_sub_oneTmul_mem [IsNoetherianRing R] (I : Ideal R)
     {P₀ P₁ C₀ C₁ : ModuleCat.{v} R} [Module.Finite R P₁] (dP : P₀ ⟶ P₁) (dC : C₀ ⟶ C₁)
     (φ₀ : P₀ ⟶ C₀) (φ₁ : P₁ ⟶ C₁) (w : φ₀ ≫ dC = dP ≫ φ₁) :

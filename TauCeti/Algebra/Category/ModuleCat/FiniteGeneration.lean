@@ -9,20 +9,23 @@ public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
 import Mathlib.Algebra.Category.Grp.Zero
 import TauCeti.CategoryTheory.Limits.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting finite generation by directed colimits
 
-A left module `M` is finitely generated exactly when the comparison from the colimit of
-the groups `Hom(M, Nᵢ)` to `Hom(M, colim Nᵢ)` is injective for every directed system.
-It suffices to test systems with zero colimit. The detecting system consists of quotients
-of `M` by spans of finite subsets. Its colimit is zero, but a quotient projection represents
-zero in the colimit of Hom groups only if a finite subset spans all of `M`.
+A left module $`M` is finitely generated exactly when the comparison from the colimit of the groups
+$`\operatorname{Hom}(M, N_i)` to $`\operatorname{Hom}(M, \operatorname{colim}(N_i))` is injective
+for every directed system. It suffices to test systems with zero colimit. The detecting system
+consists of quotients of $`M` by spans of finite subsets. Its colimit is zero, but a quotient
+projection represents zero in the colimit of Hom groups only if a finite subset spans all of $`M`.
 
-`CategoryTheory.Limits.IsColimit.exists_comp_map_eq_zero_of_finite` shows that a map from
+{forward}`CategoryTheory.Limits.IsColimit.exists_comp_map_eq_zero_of_finite` shows that a map from
 a finitely generated module that vanishes in a filtered colimit vanishes at a later stage.
 
-This is the degree-zero criterion of K. S. Brown, *Homological criteria for finiteness*
+This is the degree-zero criterion of K. S. Brown, _Homological criteria for finiteness_
 (1975), Lemma 1(a) and Theorem 2.
 -/
 
@@ -70,7 +73,8 @@ theorem mono_colimit_post_preadditiveCoyoneda_of_finite [Module.Finite R M]
   exact (congrArg (fun g : M ⟶ F.obj k ↦ colimit.ι (F ⋙ H) k g) hft).trans (map_zero _)
 
 /-- Brown's zero-colimit criterion. A module is finitely generated if and only if
-`Hom(M, −)` takes every directed system with zero colimit to a system with zero colimit. -/
+$`\operatorname{Hom}(M, -)` takes every directed system with zero colimit to a system with zero
+colimit. -/
 theorem finite_iff_isZero_colimit_preadditiveCoyoneda :
     Module.Finite R M ↔ ∀ (J : Type u) [Preorder J] [IsDirectedOrder J] [Nonempty J]
       (F : J ⥤ ModuleCat.{u} R), IsZero (colimit F) →

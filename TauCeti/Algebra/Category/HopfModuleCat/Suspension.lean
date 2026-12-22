@@ -14,61 +14,73 @@ public import TauCeti.Algebra.HopfAlgebra.Module.Integral
 public import TauCeti.CategoryTheory.Exact.Stable.Loop
 public import TauCeti.CategoryTheory.Exact.Stable.ProjectivePresentation
 public import TauCeti.CategoryTheory.Exact.Stable.Suspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suspension and loops in the stable module category of a finite Hopf algebra
 
-Let `H` be a finite-dimensional Hopf algebra over a field `k`. All left `H`-modules form a
-Frobenius category (`TauCeti.HopfModuleCat.abelian_isFrobenius`), whose stable category `H-StMod`
-is triangulated with suspension `T` computed from injective presentations and its inverse, the
-loop functor `Ω`, computed from projective presentations. Following Khovanov, this file shows
-that both are tensor products: `T(M) ≅ M ⊗ (H ⧸ ∫)` and `Ω(M) ≅ M ⊗ ker ε`, naturally in `M`,
-where `∫` is the line of left integrals of `H` and `ker ε` is its augmentation ideal.
+Let $`H` be a finite-dimensional Hopf algebra over a field $`k`. All left $`H`-modules form a
+Frobenius category ({name}`TauCeti.HopfModuleCat.abelian_isFrobenius`), whose stable category
+$`H\text{-}\operatorname{StMod}` is triangulated with suspension $`T` computed from injective
+presentations and its inverse, the loop functor $`\Omega`, computed from projective presentations.
+Following Khovanov, this file shows that both are tensor products:
+$`T(M) \cong M \otimes (H / {\textstyle\int})` and $`\Omega(M) \cong M \otimes \ker \varepsilon`,
+naturally in $`M`, where $`{\textstyle\int}` is the line of left integrals of $`H` and
+$`\ker \varepsilon` is its augmentation ideal.
 
-The argument is general. Tensoring `M` on the left with a short exact sequence
-`𝟙 ⟶ P ⟶ Q` whose middle term is projective gives a short exact sequence
-`M ≅ M ⊗ 𝟙 ⟶ M ⊗ P ⟶ M ⊗ Q` (`TauCeti.HopfModuleCat.shortExact_map_tensorLeft`), and `M ⊗ P` is
-projective, hence injective. So this is an injective presentation of `M`, natural in `M`, and the
-stable suspension is tensoring with `Q`
-(`TauCeti.HopfModuleCat.stableSuspensionIsoTensorRight`). For a nonzero left integral `Λ`, the
-map `c ↦ c • Λ` from the unit to the regular module (`TauCeti.BialgebraModule.integralMap`) is
-`H`-linear and injective, and its cokernel
-is `H ⧸ ∫` because the left integrals are the line `k ∙ Λ` (Larson–Sweedler,
-`TauCeti.finrank_leftIntegral`). The regular module is projective, so this is such a sequence.
+The argument is general. Tensoring $`M` on the left with a short exact sequence
+$`𝟙 \longrightarrow P \longrightarrow Q` whose middle term is projective gives a short exact
+sequence $`M \cong M \otimes 𝟙 \longrightarrow M \otimes P \longrightarrow M \otimes Q`
+({name}`TauCeti.HopfModuleCat.shortExact_map_tensorLeft`), and $`M \otimes P` is projective, hence
+injective. So this is an injective presentation of $`M`, natural in $`M`, and the stable suspension
+is tensoring with $`Q` ({forward}`TauCeti.HopfModuleCat.stableSuspensionIsoTensorRight`). For a
+nonzero left integral $`\Lambda`, the map $`c \mapsto c \cdot \Lambda` from the unit to the regular
+module ({name}`TauCeti.BialgebraModule.integralMap`) is $`H`-linear and injective, and its cokernel
+is $`H / {\textstyle\int}` because the left integrals are the line $`k \cdot \Lambda`
+(Larson–Sweedler, {name}`TauCeti.finrank_leftIntegral`). The regular module is projective, so this
+is such a sequence.
 
-The quotient `H ⧸ ∫` does not depend on `Λ`; only the comparison isomorphism does.
+The quotient $`H / {\textstyle\int}` does not depend on $`\Lambda`; only the comparison isomorphism
+does.
 
-Dually, tensoring `M` with a short exact sequence `K ⟶ P ⟶ 𝟙` with `P` projective gives a
-projective presentation `M ⊗ K ⟶ M ⊗ P ⟶ M`, so the loop functor is tensoring with `K`
-(`TauCeti.HopfModuleCat.stableLoopIsoTensorRight`). The counit `H ⟶ 𝟙`
-(`TauCeti.BialgebraModule.counitMap`) is split by the unit, and its kernel is the augmentation
+Dually, tensoring $`M` with a short exact sequence $`K \longrightarrow P \longrightarrow 𝟙` with
+$`P` projective gives a projective presentation
+$`M \otimes K \longrightarrow M \otimes P \longrightarrow M`, so the loop functor is tensoring with
+$`K` ({forward}`TauCeti.HopfModuleCat.stableLoopIsoTensorRight`). The counit $`H \longrightarrow 𝟙`
+({name}`TauCeti.BialgebraModule.counitMap`) is split by the unit, and its kernel is the augmentation
 ideal.
 
 ## Main declarations
 
-* `TauCeti.HopfModuleCat.tensorInjectivePresentation`: the injective presentation
-  `M ⟶ M ⊗ P ⟶ M ⊗ Q` obtained by tensoring a short exact sequence `𝟙 ⟶ P ⟶ Q`.
-* `TauCeti.HopfModuleCat.stableSuspensionIsoTensorRight`: the stable suspension is naturally
-  isomorphic to tensoring with `Q`.
-* `TauCeti.HopfModuleCat.integralQuotient`: the finite-dimensional module `H ⧸ ∫`.
-* `TauCeti.HopfModuleCat.integralShortComplex` and its exactness
-  `TauCeti.HopfModuleCat.integralShortComplex_shortExact`: the sequence `𝟙 ⟶ H ⟶ H ⧸ ∫` given
-  by a nonzero left integral.
-* `TauCeti.HopfModuleCat.stableSuspensionIsoTensorIntegralQuotient`: `T(M) ≅ M ⊗ (H ⧸ ∫)`,
-  naturally in `M`.
-* `TauCeti.HopfModuleCat.tensorProjectivePresentation` and
-  `TauCeti.HopfModuleCat.stableLoopIsoTensorRight`: the loop functor is naturally isomorphic to
-  tensoring with `K`, for a short exact sequence `K ⟶ P ⟶ 𝟙` with `P` projective.
-* `TauCeti.HopfModuleCat.augmentationShortComplex`,
-  `TauCeti.HopfModuleCat.augmentationShortComplex_shortExact` and
-  `TauCeti.HopfModuleCat.stableLoopIsoTensorAugmentation`: `Ω(M) ≅ M ⊗ ker ε`, naturally in `M`.
+* {forward}`TauCeti.HopfModuleCat.tensorInjectivePresentation`: the injective presentation
+  $`M \longrightarrow M \otimes P \longrightarrow M \otimes Q` obtained by tensoring a short exact
+  sequence $`𝟙 \longrightarrow P \longrightarrow Q`.
+* {forward}`TauCeti.HopfModuleCat.stableSuspensionIsoTensorRight`: the stable suspension is
+  naturally isomorphic to tensoring with $`Q`.
+* {forward}`TauCeti.HopfModuleCat.integralQuotient`: the finite-dimensional module
+  $`H / {\textstyle\int}`.
+* {forward}`TauCeti.HopfModuleCat.integralShortComplex` and its exactness
+  {forward}`TauCeti.HopfModuleCat.integralShortComplex_shortExact`: the sequence
+  $`𝟙 \longrightarrow H \longrightarrow H / {\textstyle\int}` given by a nonzero left integral.
+* {forward}`TauCeti.HopfModuleCat.stableSuspensionIsoTensorIntegralQuotient`:
+  $`T(M) \cong M \otimes (H / {\textstyle\int})`, naturally in $`M`.
+* {forward}`TauCeti.HopfModuleCat.tensorProjectivePresentation` and
+  {forward}`TauCeti.HopfModuleCat.stableLoopIsoTensorRight`: the loop functor is naturally
+  isomorphic to tensoring with $`K`, for a short exact sequence
+  $`K \longrightarrow P \longrightarrow 𝟙` with $`P` projective.
+* {forward}`TauCeti.HopfModuleCat.augmentationShortComplex`,
+  {forward}`TauCeti.HopfModuleCat.augmentationShortComplex_shortExact` and
+  {forward}`TauCeti.HopfModuleCat.stableLoopIsoTensorAugmentation`:
+  $`\Omega(M) \cong M \otimes \ker \varepsilon`, naturally in $`M`.
 
 ## References
 
-* M. Khovanov, *Hopfological algebra and categorification at a root of unity: the first steps*,
+* M. Khovanov, _Hopfological algebra and categorification at a root of unity: the first steps_,
   J. Knot Theory Ramifications 25 (2016), §1, p. 3.
-* Y. Qi, *Hopfological algebra*, Compos. Math. 150 (2014), §2.
-* D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional Algebras*,
+* Y. Qi, _Hopfological algebra_, Compos. Math. 150 (2014), §2.
+* D. Happel, _Triangulated Categories in the Representation Theory of Finite Dimensional Algebras_,
   Chapter I, Section 2.
 -/
 
@@ -91,9 +103,10 @@ section Presentation
 variable (S : ShortComplex (HopfModuleCat k H)) (hS : S.ShortExact) [Projective S.X₂]
   (e : 𝟙_ (HopfModuleCat k H) ≅ S.X₁)
 
-/-- Tensoring `M` on the left with a short exact sequence `𝟙 ⟶ P ⟶ Q` whose middle term is
-projective gives an injective presentation `M ⟶ M ⊗ P ⟶ M ⊗ Q` of `M` for the canonical exact
-structure. -/
+/-- Tensoring {lean}`M` on the left with a short exact sequence
+$`𝟙 \longrightarrow P \longrightarrow Q` whose middle term is projective gives an injective
+presentation $`M \longrightarrow M \otimes P \longrightarrow M \otimes Q` of {lean}`M` for the
+canonical exact structure. -/
 -- The presentation's endpoints must compute when typing maps between presentations.
 @[expose] def tensorInjectivePresentation (M : HopfModuleCat k H) :
     (ExactStructure.abelian (HopfModuleCat k H)).InjectivePresentation M where
@@ -127,8 +140,9 @@ theorem tensorInjectivePresentation_i (M : HopfModuleCat k H) :
 theorem tensorInjectivePresentation_p (M : HopfModuleCat k H) :
     (tensorInjectivePresentation S hS e M).p = M ◁ S.g := (rfl)
 
-/-- On the cokernel terms of the presentations `M ⟶ M ⊗ P ⟶ M ⊗ Q`, a morphism `f` induces
-`f ▷ Q` in the projective stable category. -/
+/-- On the cokernel terms of the presentations
+$`M \longrightarrow M \otimes P \longrightarrow M \otimes Q`, a morphism {lean}`f` induces
+$`f \triangleright Q` in the projective stable category. -/
 @[simp]
 theorem projectiveStableFunctor_map_tensorInjectivePresentation_cokernelMap
     {X Y : HopfModuleCat k H} (f : X ⟶ Y) :
@@ -146,8 +160,9 @@ theorem projectiveStableFunctor_map_tensorInjectivePresentation_cokernelMap
     rw [Category.assoc, whisker_exchange, ← rightUnitor_inv_naturality_assoc]
   · exact whisker_exchange f S.g
 
-/-- The identity comparison of the cokernel terms of the presentations `M ⟶ M ⊗ P ⟶ M ⊗ Q` with
-the tensor products `M ⊗ Q` is natural in the projective stable category. -/
+/-- The identity comparison of the cokernel terms of the presentations
+$`M \longrightarrow M \otimes P \longrightarrow M \otimes Q` with the tensor products $`M \otimes Q`
+is natural in the projective stable category. -/
 private theorem projectiveStableFunctor_map_tensorInjectivePresentation_cokernelMap_comp
     {X Y : HopfModuleCat k H} (f : X ⟶ Y) :
     (ExactStructure.abelian (HopfModuleCat k H)).projectiveStableFunctor.map
@@ -162,9 +177,9 @@ private theorem projectiveStableFunctor_map_tensorInjectivePresentation_cokernel
     ((projectiveStableFunctor_map_tensorInjectivePresentation_cokernelMap S hS e f).trans
       (Category.id_comp _).symm)
 
-/-- **Suspension as a tensor product.** If `𝟙 ⟶ P ⟶ Q` is a short exact sequence of modules over
-a finite-dimensional Hopf algebra with `P` projective, then the suspension of the stable module
-category is naturally isomorphic to tensoring on the right with `Q`. -/
+/-- *Suspension as a tensor product.* If $`𝟙 \longrightarrow P \longrightarrow Q` is a short exact
+sequence of modules over a finite-dimensional Hopf algebra with $`P` projective, then the suspension
+of the stable module category is naturally isomorphic to tensoring on the right with $`Q`. -/
 def stableSuspensionIsoTensorRight :
     (ExactStructure.abelian (HopfModuleCat k H)).projectiveStableFunctor ⋙
         (abelian_isFrobenius k H).stableSuspension ≅
@@ -174,9 +189,9 @@ def stableSuspensionIsoTensorRight :
     (fun M ↦ Iso.refl ((ExactStructure.abelian _).projectiveStableFunctor.obj (M ⊗ S.X₃)))
     (projectiveStableFunctor_map_tensorInjectivePresentation_cokernelMap_comp S hS e)
 
-/-- On an object represented by a module `M`, the component of
-`stableSuspensionIsoTensorRight` compares the chosen suspension presentation of `M` with the
-presentation `M ⟶ M ⊗ P ⟶ M ⊗ Q`. -/
+/-- On an object represented by a module {lean}`M`, the component of
+{name}`stableSuspensionIsoTensorRight` compares the chosen suspension presentation of {lean}`M` with
+the presentation $`M \longrightarrow M \otimes P \longrightarrow M \otimes Q`. -/
 @[simp]
 theorem stableSuspensionIsoTensorRight_hom_app (M : HopfModuleCat k H) :
     (stableSuspensionIsoTensorRight S hS e).hom.app M =
@@ -196,9 +211,10 @@ section LoopPresentation
 variable (S : ShortComplex (HopfModuleCat k H)) (hS : S.ShortExact) [Projective S.X₂]
   (e : S.X₃ ≅ 𝟙_ (HopfModuleCat k H))
 
-/-- Tensoring `M` on the left with a short exact sequence `K ⟶ P ⟶ 𝟙` whose middle term is
-projective gives a projective presentation `M ⊗ K ⟶ M ⊗ P ⟶ M` of `M` for the canonical exact
-structure. -/
+/-- Tensoring {lean}`M` on the left with a short exact sequence
+$`K \longrightarrow P \longrightarrow 𝟙` whose middle term is projective gives a projective
+presentation $`M \otimes K \longrightarrow M \otimes P \longrightarrow M` of {lean}`M` for the
+canonical exact structure. -/
 -- The presentation's endpoints must compute when typing maps between presentations.
 @[expose] def tensorProjectivePresentation (M : HopfModuleCat k H) :
     (ExactStructure.abelian (HopfModuleCat k H)).ProjectivePresentation M where
@@ -232,8 +248,9 @@ theorem tensorProjectivePresentation_i (M : HopfModuleCat k H) :
 theorem tensorProjectivePresentation_p (M : HopfModuleCat k H) :
     (tensorProjectivePresentation S hS e M).p = M ◁ (S.g ≫ e.hom) ≫ (ρ_ M).hom := (rfl)
 
-/-- On the kernel terms of the presentations `M ⊗ K ⟶ M ⊗ P ⟶ M`, a morphism `f` induces
-`f ▷ K` in the projective stable category. -/
+/-- On the kernel terms of the presentations
+$`M \otimes K \longrightarrow M \otimes P \longrightarrow M`, a morphism {lean}`f` induces
+$`f \triangleright K` in the projective stable category. -/
 @[simp]
 theorem projectiveStableFunctor_map_tensorProjectivePresentation_kernelMap
     {X Y : HopfModuleCat k H} (f : X ⟶ Y) :
@@ -249,9 +266,10 @@ theorem projectiveStableFunctor_map_tensorProjectivePresentation_kernelMap
     rw [← whisker_exchange_assoc, rightUnitor_naturality, Category.assoc]
   · exact (whisker_exchange f S.f).symm
 
-/-- **Loops as a tensor product.** If `K ⟶ P ⟶ 𝟙` is a short exact sequence of modules over a
-finite-dimensional Hopf algebra with `P` projective, then the loop functor of the stable module
-category is naturally isomorphic to tensoring on the right with `K`. -/
+/-- *Loops as a tensor product.* If $`K \longrightarrow P \longrightarrow 𝟙` is a short exact
+sequence of modules over a finite-dimensional Hopf algebra with $`P` projective, then the loop
+functor of the stable module category is naturally isomorphic to tensoring on the right with $`K`.
+-/
 def stableLoopIsoTensorRight :
     (ExactStructure.abelian (HopfModuleCat k H)).projectiveStableFunctor ⋙
         (abelian_isFrobenius k H).enoughProjectives.stableLoop ≅
@@ -265,8 +283,9 @@ def stableLoopIsoTensorRight :
         (congrArg (_ ≫ ·)
           (projectiveStableFunctor_map_tensorProjectivePresentation_kernelMap S hS e f))
 
-/-- The component of `stableLoopIsoTensorRight` at a module `M` is the comparison of the stable
-loop object of `M` with the kernel term of the presentation `M ⊗ K ⟶ M ⊗ P ⟶ M`. -/
+/-- The component of {name}`stableLoopIsoTensorRight` at a module {lean}`M` is the comparison of the
+stable loop object of {lean}`M` with the kernel term of the presentation
+$`M \otimes K \longrightarrow M \otimes P \longrightarrow M`. -/
 @[simp]
 theorem stableLoopIsoTensorRight_hom_app (M : HopfModuleCat k H) :
     (stableLoopIsoTensorRight S hS e).hom.app M =
@@ -278,15 +297,15 @@ end LoopPresentation
 section Integral
 
 variable (k H) in
-/-- The regular module `H`, with carrier in the universe of `k`. -/
+/-- The regular module {lean}`H`, with carrier in the universe of {lean}`k`. -/
 abbrev regular : HopfModuleCat k H :=
   (FiniteHopfModuleCat.ofShrink k H H).obj
 
 variable (k H) in
-/-- The quotient `H ⧸ ∫` of the regular module by its left integrals, a finite-dimensional module
-(an object of `FiniteHopfModuleCat k H`) with carrier in the universe of `k`. Tensoring with it
-models the suspension of the stable module category
-(`TauCeti.HopfModuleCat.stableSuspensionIsoTensorIntegralQuotient`). -/
+/-- The quotient $`H / {\textstyle\int}` of the regular module by its left integrals, a
+finite-dimensional module (an object of {lean}`FiniteHopfModuleCat k H`) with carrier in the
+universe of {lean}`k`. Tensoring with it models the suspension of the stable module category
+({forward}`TauCeti.HopfModuleCat.stableSuspensionIsoTensorIntegralQuotient`). -/
 abbrev integralQuotient : HopfModuleCat k H :=
   (FiniteHopfModuleCat.ofShrink k H (H ⧸ leftIntegralIdeal k H)).obj
 
@@ -296,8 +315,9 @@ instance projective_regular : Projective (regular k H) :=
     Module.Projective.of_equiv (FiniteHopfModuleCat.ofShrinkEquiv k H H).symm
   projective_of_module_projective (regular k H)
 
-/-- The short complex `𝟙 ⟶ H ⟶ H ⧸ ∫`, whose first map sends a scalar `c` to `c • Λ` for a left
-integral `Λ` and whose second map is the quotient map. -/
+/-- The short complex $`𝟙 \longrightarrow H \longrightarrow H / {\textstyle\int}`, whose first map
+sends a scalar $`c` to $`c \cdot \Lambda` for a left integral {lean}`Λ` and whose second map is the
+quotient map. -/
 -- The terms of the complex must compute when it is fed to `stableSuspensionIsoTensorRight`.
 @[expose] def integralShortComplex {Λ : H} (hΛ : Λ ∈ leftIntegral k H) :
     ShortComplex (HopfModuleCat k H) :=
@@ -325,13 +345,15 @@ theorem integralShortComplex_X₂ {Λ : H} (hΛ : Λ ∈ leftIntegral k H) :
 theorem integralShortComplex_X₃ {Λ : H} (hΛ : Λ ∈ leftIntegral k H) :
     (integralShortComplex hΛ).X₃ = integralQuotient k H := (rfl)
 
-/-- The first map of `𝟙 ⟶ H ⟶ H ⧸ ∫` sends a scalar `c` to `c • Λ`. -/
+/-- The first map of $`𝟙 \longrightarrow H \longrightarrow H / {\textstyle\int}` sends a scalar
+{lean}`c` to $`c \cdot \Lambda`. -/
 @[simp]
 theorem integralShortComplex_f_hom_apply {Λ : H} (hΛ : Λ ∈ leftIntegral k H) (c : Trivial k H) :
     (integralShortComplex hΛ).f.hom c =
       (FiniteHopfModuleCat.ofShrinkEquiv k H H).symm (integralMap hΛ c) := (rfl)
 
-/-- The second map of `𝟙 ⟶ H ⟶ H ⧸ ∫` is the quotient map. -/
+/-- The second map of $`𝟙 \longrightarrow H \longrightarrow H / {\textstyle\int}` is the quotient
+map. -/
 @[simp]
 theorem integralShortComplex_g_hom_apply {Λ : H} (hΛ : Λ ∈ leftIntegral k H) (x : regular k H) :
     (integralShortComplex hΛ).g.hom x =
@@ -343,8 +365,9 @@ instance projective_integralShortComplex_X₂ {Λ : H} (hΛ : Λ ∈ leftIntegra
     Projective (integralShortComplex hΛ).X₂ :=
   projective_regular
 
-/-- For a nonzero left integral `Λ`, the sequence `𝟙 ⟶ H ⟶ H ⧸ ∫` is short exact: the left
-integrals are the line spanned by `Λ` (Larson–Sweedler). -/
+/-- For a nonzero left integral {lean}`Λ`, the sequence
+$`𝟙 \longrightarrow H \longrightarrow H / {\textstyle\int}` is short exact: the left integrals are
+the line spanned by {lean}`Λ` (Larson–Sweedler). -/
 theorem integralShortComplex_shortExact {Λ : H} (hΛ : Λ ∈ leftIntegral k H) (hΛ0 : Λ ≠ 0) :
     (integralShortComplex hΛ).ShortExact := by
   have hspan := eq_span_singleton_of_mem_of_finrank_eq_one
@@ -362,9 +385,10 @@ theorem integralShortComplex_shortExact {Λ : H} (hΛ : Λ ∈ leftIntegral k H)
   exact ⟨fun ⟨c, hc⟩ ↦ ⟨(trivialEquiv k H).symm c, by simpa using hc⟩,
     fun ⟨c, hc⟩ ↦ ⟨trivialEquiv k H c, by simpa using hc⟩⟩
 
-/-- **Khovanov's model of the suspension.** For a finite-dimensional Hopf algebra and a nonzero
-left integral `Λ`, the suspension of the stable module category is naturally isomorphic to
-tensoring on the right with `H ⧸ ∫`: `T(M) ≅ M ⊗ (H ⧸ ∫)`. -/
+/-- *Khovanov's model of the suspension.* For a finite-dimensional Hopf algebra and a nonzero left
+integral {lean}`Λ`, the suspension of the stable module category is naturally isomorphic to
+tensoring on the right with $`H / {\textstyle\int}`: $`T(M) \cong M \otimes (H / {\textstyle\int})`.
+-/
 def stableSuspensionIsoTensorIntegralQuotient {Λ : H} (hΛ : Λ ∈ leftIntegral k H) (hΛ0 : Λ ≠ 0) :
     (ExactStructure.abelian (HopfModuleCat k H)).projectiveStableFunctor ⋙
         (abelian_isFrobenius k H).stableSuspension ≅
@@ -373,9 +397,10 @@ def stableSuspensionIsoTensorIntegralQuotient {Λ : H} (hΛ : Λ ∈ leftIntegra
   stableSuspensionIsoTensorRight (integralShortComplex hΛ)
     (integralShortComplex_shortExact hΛ hΛ0) (Iso.refl _)
 
-/-- On an object represented by a module `M`, the component of
-`stableSuspensionIsoTensorIntegralQuotient` compares the chosen suspension presentation of `M`
-with the presentation `M ⟶ M ⊗ H ⟶ M ⊗ (H ⧸ ∫)`. -/
+/-- On an object represented by a module {lean}`M`, the component of
+{name}`stableSuspensionIsoTensorIntegralQuotient` compares the chosen suspension presentation of
+{lean}`M` with the presentation
+$`M \longrightarrow M \otimes H \longrightarrow M \otimes (H / {\textstyle\int})`. -/
 @[simp]
 theorem stableSuspensionIsoTensorIntegralQuotient_hom_app {Λ : H} (hΛ : Λ ∈ leftIntegral k H)
     (hΛ0 : Λ ≠ 0) (M : HopfModuleCat k H) :
@@ -388,15 +413,15 @@ theorem stableSuspensionIsoTensorIntegralQuotient_hom_app {Λ : H} (hΛ : Λ ∈
   stableSuspensionIsoTensorRight_hom_app _ _ _ M
 
 variable (k H) in
-/-- The augmentation ideal `ker ε` of `H`, a finite-dimensional module with carrier in the
-universe of `k`. Tensoring with it models the loop functor of the stable module category
-(`TauCeti.HopfModuleCat.stableLoopIsoTensorAugmentation`). -/
+/-- The augmentation ideal $`\ker \varepsilon` of {lean}`H`, a finite-dimensional module with
+carrier in the universe of {lean}`k`. Tensoring with it models the loop functor of the stable module
+category ({forward}`TauCeti.HopfModuleCat.stableLoopIsoTensorAugmentation`). -/
 abbrev augmentation : HopfModuleCat k H :=
   (FiniteHopfModuleCat.ofShrink k H (HopfIdeal.augmentation k H).toIdeal).obj
 
 variable (k H) in
-/-- The short complex `ker ε ⟶ H ⟶ 𝟙`, whose first map is the inclusion of the augmentation
-ideal and whose second map is the counit. -/
+/-- The short complex $`\ker \varepsilon \longrightarrow H \longrightarrow 𝟙`, whose first map is
+the inclusion of the augmentation ideal and whose second map is the counit. -/
 -- The terms of the complex must compute when it is fed to `stableLoopIsoTensorRight`.
 @[expose] def augmentationShortComplex : ShortComplex (HopfModuleCat k H) :=
   ShortComplex.mk (X₁ := augmentation k H) (X₂ := regular k H) (X₃ := 𝟙_ (HopfModuleCat k H))
@@ -420,7 +445,8 @@ theorem augmentationShortComplex_X₂ : (augmentationShortComplex k H).X₂ = re
 theorem augmentationShortComplex_X₃ :
     (augmentationShortComplex k H).X₃ = 𝟙_ (HopfModuleCat k H) := (rfl)
 
-/-- The first map of `ker ε ⟶ H ⟶ 𝟙` is the inclusion of the augmentation ideal. -/
+/-- The first map of $`\ker \varepsilon \longrightarrow H \longrightarrow 𝟙` is the inclusion of the
+augmentation ideal. -/
 @[simp]
 theorem augmentationShortComplex_f_hom_apply (x : augmentation k H) :
     (augmentationShortComplex k H).f.hom x =
@@ -428,7 +454,7 @@ theorem augmentationShortComplex_f_hom_apply (x : augmentation k H) :
         (FiniteHopfModuleCat.ofShrinkEquiv k H (HopfIdeal.augmentation k H).toIdeal x : H) :=
   (rfl)
 
-/-- The second map of `ker ε ⟶ H ⟶ 𝟙` is the counit. -/
+/-- The second map of $`\ker \varepsilon \longrightarrow H \longrightarrow 𝟙` is the counit. -/
 @[simp]
 theorem augmentationShortComplex_g_hom_apply (x : regular k H) :
     (augmentationShortComplex k H).g.hom x =
@@ -439,7 +465,8 @@ instance projective_augmentationShortComplex_X₂ :
   projective_regular
 
 variable (k H) in
-/-- The sequence `ker ε ⟶ H ⟶ 𝟙` is short exact: the counit is split by the unit. -/
+/-- The sequence $`\ker \varepsilon \longrightarrow H \longrightarrow 𝟙` is short exact: the counit
+is split by the unit. -/
 theorem augmentationShortComplex_shortExact : (augmentationShortComplex k H).ShortExact := by
   refine shortExact_of_ladder _ ((FiniteHopfModuleCat.ofShrinkEquiv k H _).restrictScalars k)
     ((FiniteHopfModuleCat.ofShrinkEquiv k H H).restrictScalars k) (LinearEquiv.refl k (Trivial k H))
@@ -455,9 +482,10 @@ theorem augmentationShortComplex_shortExact : (augmentationShortComplex k H).Sho
   rintro ⟨y, rfl⟩
   exact (HopfIdeal.mem_augmentation k H).1 (HopfIdeal.mem_toIdeal.1 y.property)
 
-/-- **The inverse suspension as a tensor product.** For a finite-dimensional Hopf algebra, the
-loop functor of the stable module category, the inverse of its suspension, is naturally
-isomorphic to tensoring on the right with the augmentation ideal: `Ω(M) ≅ M ⊗ ker ε`. -/
+/-- *The inverse suspension as a tensor product.* For a finite-dimensional Hopf algebra, the loop
+functor of the stable module category, the inverse of its suspension, is naturally isomorphic to
+tensoring on the right with the augmentation ideal: $`\Omega(M) \cong M \otimes \ker \varepsilon`.
+-/
 def stableLoopIsoTensorAugmentation :
     (ExactStructure.abelian (HopfModuleCat k H)).projectiveStableFunctor ⋙
         (abelian_isFrobenius k H).enoughProjectives.stableLoop ≅
@@ -466,8 +494,9 @@ def stableLoopIsoTensorAugmentation :
   stableLoopIsoTensorRight (augmentationShortComplex k H)
     (augmentationShortComplex_shortExact k H) (Iso.refl _)
 
-/-- The component of `stableLoopIsoTensorAugmentation` at a module `M` is the comparison of the
-stable loop object of `M` with the kernel term of the presentation `M ⊗ ker ε ⟶ M ⊗ H ⟶ M`. -/
+/-- The component of {name}`stableLoopIsoTensorAugmentation` at a module {lean}`M` is the comparison
+of the stable loop object of {lean}`M` with the kernel term of the presentation
+$`M \otimes \ker \varepsilon \longrightarrow M \otimes H \longrightarrow M`. -/
 @[simp]
 theorem stableLoopIsoTensorAugmentation_hom_app (M : HopfModuleCat k H) :
     (stableLoopIsoTensorAugmentation (k := k) (H := H)).hom.app M =

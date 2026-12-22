@@ -6,43 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition isomorphisms of extension of scalars
 
-For morphisms of commutative rings `f₁₂ : R₁ →+* R₂` and `f₂₃ : R₂ →+* R₃`, Mathlib's
-`ModuleCat.extendScalarsComp f₁₂ f₂₃` identifies extension of scalars along `f₂₃.comp f₁₂` with
-the composite of the two extensions of scalars. Its conjugate along the extension–restriction
-adjunctions is the inverse of the composition isomorphism of restriction of scalars
-(`ModuleCat.conjugateEquiv_extendScalarsComp_hom`).
+For morphisms of commutative rings $`f_{12}` from $`R_1` to $`R_2` and $`f_{23}` from $`R_2` to
+$`R_3`, Mathlib's {name}`ModuleCat.extendScalarsComp` applied to f₁₂ and f₂₃ identifies extension of
+scalars along $`f_{23} \circ f_{12}` with the composite of the two extensions of scalars. Its
+conjugate along the extension–restriction adjunctions is the inverse of the composition isomorphism
+of restriction of scalars ({forward}`ModuleCat.conjugateEquiv_extendScalarsComp_hom`).
 
-Extension of scalars along a ring morphism `f₁₃` that is only propositionally equal to
-`f₂₃.comp f₁₂`, such as the structure map of an algebra `S` over `K` compared with the composite
-`K → R → S` of the structure map of `R` and a morphism of algebras, is handled by
-`ModuleCat.extendScalarsComp'`, the counterpart of Mathlib's `ModuleCat.restrictScalarsComp'`.
-Like `ModuleCat.extendScalarsComp`, it sends `1 ⊗ m` to `1 ⊗ (1 ⊗ m)`
-(`ModuleCat.extendScalarsComp'_hom_app_one_tmul`, `ModuleCat.extendScalarsComp'_inv_app_one_tmul`).
-Its associativity and unit coherences are those of Mathlib's `ModuleCat.extendScalars_assoc` and
-`ModuleCat.extendScalars_comp_id`. For `K`-algebras, conjugating the base change of a module
+Extension of scalars along a ring morphism $`f_{13}` that is only propositionally equal to
+$`f_{23} \circ f_{12}`, such as the structure map of an algebra $`S` over $`K` compared with the
+composite $`K \to R \to S` of the structure map of $`R` and a morphism of algebras, is handled by
+{forward}`ModuleCat.extendScalarsComp'`, the counterpart of Mathlib's
+{name}`ModuleCat.restrictScalarsComp'`. Like {name}`ModuleCat.extendScalarsComp`, it sends
+$`1 \otimes m` to $`1 \otimes (1 \otimes m)`
+({forward}`ModuleCat.extendScalarsComp'_hom_app_one_tmul`,
+{forward}`ModuleCat.extendScalarsComp'_inv_app_one_tmul`). Its associativity and unit coherences are
+those of Mathlib's {name}`ModuleCat.extendScalars_assoc` and
+{name}`ModuleCat.extendScalars_comp_id`. For $`K`-algebras, conjugating the base change of a module
 endomorphism by these isomorphisms is functorial in the morphism of algebras
-(`ModuleCat.extendScalarsComp'_conj_id`, `ModuleCat.extendScalarsComp'_conj_comp`) and natural in
-the module (`ModuleCat.extendScalarsComp'_conj_naturality`).
+({forward}`ModuleCat.extendScalarsComp'_conj_id`, {forward}`ModuleCat.extendScalarsComp'_conj_comp`)
+and natural in the module ({forward}`ModuleCat.extendScalarsComp'_conj_naturality`).
 
-For a functor `ω : C ⥤ ModuleCat K` and a commutative `K`-algebra `R`, the scalar extension
-`CategoryTheory.Functor.scalarExtension ω R` is `ω` followed by extension of scalars `R ⊗[K] -`.
-Base change along a morphism of `K`-algebras and a natural isomorphism `F ⋙ ω' ≅ ω` induce
-comparison isomorphisms of scalar extensions (`CategoryTheory.Functor.scalarExtensionCompIso`,
-`CategoryTheory.Functor.scalarExtensionIsoOfIso`). Their monoidality is in
-`TauCeti.Algebra.Category.ModuleCat.Monoidal.ExtendScalars`.
+For a functor $`\omega \colon C \to \operatorname{ModuleCat}(K)` and a commutative $`K`-algebra
+$`R`, the scalar extension {name}`CategoryTheory.Functor.scalarExtension` of ω and R is $`\omega`
+followed by extension of scalars $`R \otimes_{K} -`. Base change along a morphism of $`K`-algebras
+and a natural isomorphism $`F \ggg \omega' \cong \omega` induce comparison isomorphisms of scalar
+extensions ({forward}`CategoryTheory.Functor.scalarExtensionCompIso`,
+{forward}`CategoryTheory.Functor.scalarExtensionIsoOfIso`). Their monoidality is in
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Monoidal.ExtendScalars`.
 
 ## Main declarations
 
-* `ModuleCat.extendScalarsComp'`: extension of scalars along a ring morphism equal to a composite.
-* `ModuleCat.extendScalarsComp'_assoc` and `ModuleCat.extendScalarsComp'_hom_comp_id`: its
-  coherences, and `ModuleCat.extendScalarsComp'_assoc_inv_app` and
-  `ModuleCat.extendScalarsComp'_comp_id_inv_app`: the same coherences for the inverses, in
+* {forward}`ModuleCat.extendScalarsComp'`: extension of scalars along a ring morphism equal to a
+  composite.
+* {forward}`ModuleCat.extendScalarsComp'_assoc` and
+  {forward}`ModuleCat.extendScalarsComp'_hom_comp_id`: its coherences, and
+  {forward}`ModuleCat.extendScalarsComp'_assoc_inv_app` and
+  {forward}`ModuleCat.extendScalarsComp'_comp_id_inv_app`: the same coherences for the inverses, in
   component form along ring morphisms only propositionally equal to the composites.
-* `CategoryTheory.Functor.scalarExtension`: the scalar extension of a module-valued functor.
+* {forward}`CategoryTheory.Functor.scalarExtension`: the scalar extension of a module-valued
+  functor.
 -/
 
 public section
@@ -65,13 +74,13 @@ theorem conjugateEquiv_extendScalarsComp_hom :
         (restrictScalarsComp f₁₂ f₂₃).inv := by
   rw [extendScalarsComp, ← conjugateIsoEquiv_apply_hom, Equiv.apply_symm_apply, Iso.symm_hom]
 
-/-- Extension of scalars along a ring morphism `f₁₃` equal to a composite `f₂₃.comp f₁₂` is the
-composite of the two extensions of scalars. -/
+/-- Extension of scalars along a ring morphism {lean}`f₁₃` equal to a composite {lean}`f₂₃.comp f₁₂`
+is the composite of the two extensions of scalars. -/
 noncomputable def extendScalarsComp' :
     extendScalars.{u, u, u} f₁₃ ≅ extendScalars.{u, u, u} f₁₂ ⋙ extendScalars.{u, u, u} f₂₃ :=
   eqToIso (congrArg extendScalars h) ≪≫ extendScalarsComp f₁₂ f₂₃
 
-/-- For the composite itself, `extendScalarsComp'` is `extendScalarsComp`. -/
+/-- For the composite itself, {name}`extendScalarsComp'` is {name}`extendScalarsComp`. -/
 @[simp]
 theorem extendScalarsComp'_rfl :
     extendScalarsComp' f₁₂ f₂₃ (f₂₃.comp f₁₂) rfl = extendScalarsComp f₁₂ f₂₃ := by
@@ -89,7 +98,7 @@ theorem homEquiv_extendScalarsComp' (M : ModuleCat.{u} R₁) :
   simpa only [extendScalarsComp'_rfl, restrictScalarsComp'_inv_app] using
     ModuleCat.homEquiv_extendScalarsComp f₁₂ f₂₃ M
 
-/-- `extendScalarsComp'` sends `1 ⊗ m` to `1 ⊗ (1 ⊗ m)`. -/
+/-- {name}`extendScalarsComp'` sends $`1 \otimes m` to $`1 \otimes (1 \otimes m)`. -/
 theorem extendScalarsComp'_hom_app_one_tmul (M : ModuleCat.{u} R₁) (m : M) :
     (extendScalarsComp' f₁₂ f₂₃ f₁₃ h).hom.app M ((1 : R₃) ⊗ₜ[R₁,f₁₃] m) =
       @TensorProduct.tmul R₂ _ R₃ ((extendScalars f₁₂).obj M) _ _ (Module.compHom _ f₂₃) _ 1
@@ -98,7 +107,7 @@ theorem extendScalarsComp'_hom_app_one_tmul (M : ModuleCat.{u} R₁) (m : M) :
   rw [extendScalarsComp'_rfl]
   exact extendScalarsComp_hom_app_one_tmul f₁₂ f₂₃ M m
 
-/-- The inverse of `extendScalarsComp'` sends `1 ⊗ (1 ⊗ m)` to `1 ⊗ m`. -/
+/-- The inverse of {name}`extendScalarsComp'` sends $`1 \otimes (1 \otimes m)` to $`1 \otimes m`. -/
 theorem extendScalarsComp'_inv_app_one_tmul (M : ModuleCat.{u} R₁) (m : M) :
     (extendScalarsComp' f₁₂ f₂₃ f₁₃ h).inv.app M
         (@TensorProduct.tmul R₂ _ R₃ ((extendScalars f₁₂).obj M) _ _ (Module.compHom _ f₂₃) _ 1
@@ -107,7 +116,7 @@ theorem extendScalarsComp'_inv_app_one_tmul (M : ModuleCat.{u} R₁) (m : M) :
   rw [← extendScalarsComp'_hom_app_one_tmul f₁₂ f₂₃ f₁₃ h M m]
   exact ((extendScalarsComp' f₁₂ f₂₃ f₁₃ h).app M).hom_inv_id_apply _
 
-/-- `extendScalarsComp'` sends `s ⊗ m` to `s ⊗ (1 ⊗ m)`. -/
+/-- {name}`extendScalarsComp'` sends $`s \otimes m` to $`s \otimes (1 \otimes m)`. -/
 -- Not `simp`: `Functor.comp_obj` rewrites the carrier in the type of the left-hand side.
 theorem extendScalarsComp'_hom_app_tmul (M : ModuleCat.{u} R₁) (s : R₃) (m : M) :
     (extendScalarsComp' f₁₂ f₂₃ f₁₃ h).hom.app M (s ⊗ₜ[R₁, f₁₃] m) =
@@ -124,7 +133,7 @@ section Coherence
 
 variable {R₄ : Type u} [CommRing R₄] (f₃₄ : R₃ →+* R₄) (f₂₄ : R₂ →+* R₄) (f₁₄ : R₁ →+* R₄)
 
-/-- The isomorphisms `extendScalarsComp'` are associative. -/
+/-- The isomorphisms {name}`extendScalarsComp'` are associative. -/
 @[reassoc]
 theorem extendScalarsComp'_assoc (h₁₄ : f₁₄ = f₃₄.comp f₁₃) (h₂₄ : f₂₄ = f₃₄.comp f₂₃)
     (h₁₄' : f₁₄ = f₂₄.comp f₁₂) :
@@ -146,7 +155,7 @@ identity functor. -/
 noncomputable def extendScalarsId' : extendScalars.{u, u, u} f₂₂ ≅ 𝟭 _ :=
   eqToIso (congrArg extendScalars hf₂₂) ≪≫ extendScalarsId R₂
 
-/-- For the identity itself, `extendScalarsId'` is `extendScalarsId`. -/
+/-- For the identity itself, {name}`extendScalarsId'` is {name}`extendScalarsId`. -/
 @[simp]
 theorem extendScalarsId'_rfl : extendScalarsId' (rfl : RingHom.id R₂ = RingHom.id R₂) =
     extendScalarsId R₂ := by
@@ -168,9 +177,9 @@ section CoherenceInv
 
 variable {R₄ : Type u} [CommRing R₄]
 
-/-- The cocycle condition for the inverses of the isomorphisms `extendScalarsComp'`, along three
-composable ring morphisms `R₁ → R₂ → R₃ → R₄` and ring morphisms propositionally equal to their
-composites. -/
+/-- The cocycle condition for the inverses of the isomorphisms {name}`extendScalarsComp'`, along
+three composable ring morphisms $`R_1 \to R_2 \to R_3 \to R_4` and ring morphisms propositionally
+equal to their composites. -/
 theorem extendScalarsComp'_assoc_inv_app (f₁₂ : R₁ →+* R₂) (f₂₃ : R₂ →+* R₃) (f₃₄ : R₃ →+* R₄)
     (f₁₃ : R₁ →+* R₃) (f₂₄ : R₂ →+* R₄) (f₁₄ f₁₄' : R₁ →+* R₄) (h₁₃ : f₁₃ = f₂₃.comp f₁₂)
     (h₂₄ : f₂₄ = f₃₄.comp f₂₃) (h₁₄ : f₁₄ = f₂₄.comp f₁₂) (h₁₄' : f₁₄' = f₃₄.comp f₁₃)
@@ -193,8 +202,8 @@ theorem extendScalarsComp'_assoc_inv_app (f₁₂ : R₁ →+* R₂) (f₂₃ : 
   -- which is `rfl`.
   rfl
 
-/-- The unit condition for the inverses of the isomorphisms `extendScalarsComp'`: along a ring
-endomorphism equal to the identity, it is the unitor `extendScalarsId'`. -/
+/-- The unit condition for the inverses of the isomorphisms {name}`extendScalarsComp'`: along a ring
+endomorphism equal to the identity, it is the unitor {name}`extendScalarsId'`. -/
 theorem extendScalarsComp'_comp_id_inv_app (f₁₂ : R₁ →+* R₂) (f₂₂ : R₂ →+* R₂) (f₁₂' : R₁ →+* R₂)
     (hf₂₂ : f₂₂ = RingHom.id R₂) (h : f₁₂' = f₂₂.comp f₁₂) (N : ModuleCat.{u} R₁) :
     (extendScalarsComp' f₁₂ f₂₂ f₁₂' h).inv.app N =
@@ -217,9 +226,9 @@ variable {R S T : Type u} [CommRing R] [Algebra K R] [CommRing S] [Algebra K S] 
   [Algebra K T]
 
 open scoped TensorProduct in
-/-- Under the identifications of extension of scalars with `R ⊗[K] M` and `S ⊗[K] M`, the
-composition isomorphism for a morphism of algebras `f : R →ₐ[K] S` sends the image of
-`t : R ⊗[K] M` in `S ⊗[K] M` to `1 ⊗ t`. -/
+/-- Under the identifications of extension of scalars with $`R \otimes_{K} M` and
+$`S \otimes_{K} M`, the composition isomorphism for a morphism of algebras {lean}`f : R →ₐ[K] S`
+sends the image of $`t : R \otimes_{K} M` in $`S \otimes_{K} M` to $`1 \otimes t`. -/
 theorem extendScalarsComp'_hom_app_extendScalarsAlgebraMapIso_inv_rTensor (f : R →ₐ[K] S)
     (M : ModuleCat.{u} K) (t : R ⊗[K] M) :
     (extendScalarsComp' (algebraMap K R) (f : R →+* S) (algebraMap K S)
@@ -243,9 +252,10 @@ theorem extendScalarsComp'_hom_app_extendScalarsAlgebraMapIso_inv_rTensor (f : R
       (extendScalarsAlgebraMapIso_inv_tmul M r m).symm
 
 open scoped TensorProduct in
-/-- Under the identifications of extension of scalars with `R ⊗[K] M` and `S ⊗[K] M`, conjugating
-the extension of scalars of an endomorphism `φ` along `f : R →ₐ[K] S` by the composition
-isomorphism is compatible with `φ` along the comparison map `R ⊗[K] M → S ⊗[K] M`. -/
+/-- Under the identifications of extension of scalars with $`R \otimes_{K} M` and
+$`S \otimes_{K} M`, conjugating the extension of scalars of an endomorphism {lean}`φ` along
+{lean}`f : R →ₐ[K] S` by the composition isomorphism is compatible with {lean}`φ` along the
+comparison map $`R \otimes_{K} M \to S \otimes_{K} M`. -/
 theorem extendScalarsComp'_conj_extendScalarsAlgebraMapIso_inv_rTensor (f : R →ₐ[K] S)
     (M : ModuleCat.{u} K) (φ : (extendScalars (algebraMap K R)).obj M ⟶
       (extendScalars (algebraMap K R)).obj M) (t : R ⊗[K] M) :
@@ -270,7 +280,7 @@ theorem extendScalarsComp'_conj_extendScalarsAlgebraMapIso_inv_rTensor (f : R �
   rw [comp_apply, comp_apply, hφ]
   exact inv_hom_apply (σ.app M) _
 
-/-- Conjugating the extension of scalars of an endomorphism along `R → S` by the composition
+/-- Conjugating the extension of scalars of an endomorphism along $`R \to S` by the composition
 isomorphism is functorial in the morphism of algebras: the identity coherence. -/
 theorem extendScalarsComp'_conj_id (M : ModuleCat.{u} K)
     (φ : (ModuleCat.extendScalars (algebraMap K R)).obj M ⟶
@@ -373,25 +383,25 @@ variable {K : Type u} [CommRing K]
 variable {C : Type u₁} [Category.{v₁} C]
 variable (ω : C ⥤ ModuleCat.{u} K)
 
-/-- The scalar extension of a functor to `K`-modules along a commutative `K`-algebra `R`: the
-composite of `ω` with extension of scalars `R ⊗[K] -`. It is lax (strong) monoidal when `ω`
-is. -/
+/-- The scalar extension of a functor to {lean}`K`-modules along a commutative {lean}`K`-algebra
+{lean}`R`: the composite of {lean}`ω` with extension of scalars $`R \otimes_{K} -`. It is lax
+(strong) monoidal when {lean}`ω` is. -/
 noncomputable abbrev scalarExtension (R : Type u) [CommRing R] [Algebra K R] :
     C ⥤ ModuleCat.{u} R :=
   ω ⋙ ModuleCat.extendScalars (algebraMap K R)
 
 variable {R S : Type u} [CommRing R] [Algebra K R] [CommRing S] [Algebra K S]
 
-/-- Extending the scalars of `ω.scalarExtension R` along a morphism `f : R →ₐ[K] S` of
-`K`-algebras is `ω.scalarExtension S`. -/
+/-- Extending the scalars of {lean}`ω.scalarExtension R` along a morphism {lean}`f : R →ₐ[K] S` of
+{lean}`K`-algebras is {lean}`ω.scalarExtension S`. -/
 noncomputable def scalarExtensionCompIso (f : R →ₐ[K] S) :
     ω.scalarExtension R ⋙ ModuleCat.extendScalars (f : R →+* S) ≅ ω.scalarExtension S :=
   Functor.associator _ _ _ ≪≫ isoWhiskerLeft ω
     (ModuleCat.extendScalarsComp' (algebraMap K R) (f : R →+* S) (algebraMap K S)
       f.comp_algebraMap.symm).symm
 
-/-- `scalarExtensionCompIso` is the associator followed by the left whiskering of the inverse of
-the composition isomorphism of extension of scalars. -/
+/-- {name}`scalarExtensionCompIso` is the associator followed by the left whiskering of the inverse
+of the composition isomorphism of extension of scalars. -/
 -- Not `simp`: the component lemmas below are the simp normal form.
 theorem scalarExtensionCompIso_hom (f : R →ₐ[K] S) :
     (ω.scalarExtensionCompIso f).hom = (Functor.associator _ _ _).hom ≫ whiskerLeft ω
@@ -399,7 +409,7 @@ theorem scalarExtensionCompIso_hom (f : R →ₐ[K] S) :
         f.comp_algebraMap.symm).inv :=
   (rfl)
 
-/-- The components of the inverse of `scalarExtensionCompIso` are those of the composition
+/-- The components of the inverse of {name}`scalarExtensionCompIso` are those of the composition
 isomorphism of extension of scalars. -/
 @[simp]
 theorem scalarExtensionCompIso_inv_app (f : R →ₐ[K] S) (X : C) :
@@ -408,7 +418,7 @@ theorem scalarExtensionCompIso_inv_app (f : R →ₐ[K] S) (X : C) :
         f.comp_algebraMap.symm).hom.app (ω.obj X) := by
   simp [scalarExtensionCompIso]
 
-/-- The components of `scalarExtensionCompIso` are those of the inverse of the composition
+/-- The components of {name}`scalarExtensionCompIso` are those of the inverse of the composition
 isomorphism of extension of scalars. -/
 @[simp]
 theorem scalarExtensionCompIso_hom_app (f : R →ₐ[K] S) (X : C) :
@@ -422,28 +432,30 @@ section IsoOfIso
 variable {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D)
 variable {ω} {ω' : D ⥤ ModuleCat.{u} K} (ι : F ⋙ ω' ≅ ω)
 
-/-- The scalar extension of `ω'` precomposed with `F` is that of `ω`, through `ι`. -/
+/-- The scalar extension of {lean}`ω'` precomposed with {lean}`F` is that of {lean}`ω`, through
+{lean}`ι`. -/
 noncomputable def scalarExtensionIsoOfIso (R : Type u) [CommRing R] [Algebra K R] :
     F ⋙ ω'.scalarExtension R ≅ ω.scalarExtension R :=
   (Functor.associator _ _ _).symm ≪≫ isoWhiskerRight ι _
 
-/-- `scalarExtensionIsoOfIso` is the inverse associator followed by the extension of scalars of
-`ι`. -/
+/-- {name}`scalarExtensionIsoOfIso` is the inverse associator followed by the extension of scalars
+of {lean}`ι`. -/
 -- Not `simp`: the component lemmas below are the simp normal form.
 theorem scalarExtensionIsoOfIso_hom (R : Type u) [CommRing R] [Algebra K R] :
     (scalarExtensionIsoOfIso F ι R).hom = (Functor.associator _ _ _).inv ≫
       whiskerRight ι.hom (ModuleCat.extendScalars (algebraMap K R)) :=
   (rfl)
 
-/-- The components of `scalarExtensionIsoOfIso` are the scalar extensions of those of `ι`. -/
+/-- The components of {name}`scalarExtensionIsoOfIso` are the scalar extensions of those of
+{lean}`ι`. -/
 @[simp]
 theorem scalarExtensionIsoOfIso_hom_app (R : Type u) [CommRing R] [Algebra K R] (X : C) :
     (scalarExtensionIsoOfIso F ι R).hom.app X = (ModuleCat.extendScalars (algebraMap K R)).map
       (ι.hom.app X) := by
   simp [scalarExtensionIsoOfIso]
 
-/-- The components of the inverse of `scalarExtensionIsoOfIso` are the scalar extensions of those
-of `ι.inv`. -/
+/-- The components of the inverse of {name}`scalarExtensionIsoOfIso` are the scalar extensions of
+those of {lean}`ι.inv`. -/
 @[simp]
 theorem scalarExtensionIsoOfIso_inv_app (R : Type u) [CommRing R] [Algebra K R] (X : C) :
     (scalarExtensionIsoOfIso F ι R).inv.app X = (ModuleCat.extendScalars (algebraMap K R)).map

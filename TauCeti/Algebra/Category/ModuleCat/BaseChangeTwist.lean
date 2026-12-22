@@ -8,59 +8,72 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Pseudofunctor
 public import TauCeti.Algebra.Category.ModuleCat.Twist
 public import TauCeti.CategoryTheory.Monoidal.Action.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of coefficient base change for twisting actions
 
-Fix a commutative ring `k`, a `k`-algebra `Λ` and a morphism `f : R ⟶ S` of commutative
-`k`-algebras, and let a monoid `H` act by ring automorphisms on `R ⊗[k] Λ` and on `S ⊗[k] Λ`,
-through `aR` and `aS`. Twisting a module by `h : H` restricts its scalars along the inverse
-automorphism (`MonoidHom.restrictScalarsMonoidalLeftAction`). Assume that
+Fix a commutative ring $`k`, a $`k`-algebra $`\Lambda` and a morphism $`f : R \longrightarrow S` of
+commutative $`k`-algebras, and let a monoid $`H` act by ring automorphisms on
+$`R \otimes_{k} \Lambda` and on $`S \otimes_{k} \Lambda`, through $`a_R` and $`a_S`. Twisting a
+module by $`h : H` restricts its scalars along the inverse automorphism
+({name}`MonoidHom.restrictScalarsMonoidalLeftAction`). Assume that
 
-* `aR h` fixes the coefficients `R` and `aS h` fixes the coefficients `S`, and
-* `f ⊗ id : R ⊗[k] Λ → S ⊗[k] Λ` intertwines the actions:
-  `(f ⊗ id) (aR h x) = aS h ((f ⊗ id) x)`.
+* $`\operatorname{aR}(h)` fixes the coefficients $`R` and $`\operatorname{aS}(h)` fixes the
+  coefficients $`S`, and
+* $`f \otimes id : R \otimes_{k} \Lambda \to S \otimes_{k} \Lambda` intertwines the actions:
+  $`(f \otimes id)(\operatorname{aR}(h, x)) = \operatorname{aS}(h, (f \otimes id)(x))`.
 
-Then base change `CommAlgCat.moduleCatBaseChange Λ f`, `M ↦ S ⊗[R] M`, commutes with twisting.
-The first assumption makes the twist `T_h M` the same `R`-module as `M`, so that `S ⊗[R] T_h M`
-and `T_h (S ⊗[R] M)` have the same underlying group `S ⊗[R] M`; the second makes the identity of
-`S ⊗[R] M` linear over `S ⊗[k] Λ` between them.
+Then base change along $`f` ({name}`CommAlgCat.moduleCatBaseChange` applied to $`\Lambda` and
+$`f`), $`M \mapsto S \otimes_{R} M`, commutes with twisting. The first assumption makes the twist
+$`T_h M` the same $`R`-module as $`M`, so that
+$`S \otimes_{R} T_h M` and $`T_h (S \otimes_{R} M)` have the same underlying group
+$`S \otimes_{R} M`; the second makes the identity of $`S \otimes_{R} M` linear over
+$`S \otimes_{k} \Lambda` between them.
 
-* `CommAlgCat.moduleCatBaseChangeLeftLinear`: base change along `f` is left-linear (equivariant)
-  for the twisting actions of `H`, in the sense of Mathlib's `Functor.LeftLinear`. Its lineators
-  are the identity on tensors (`CommAlgCat.moduleCatBaseChangeLeftLinear_μₗ_hom_twistElem` and
-  `CommAlgCat.moduleCatBaseChangeLeftLinear_δₗ_hom_tmul`), and the axioms of a left-linear
+* {forward}`CommAlgCat.moduleCatBaseChangeLeftLinear`: base change along $`f` is left-linear
+  (equivariant) for the twisting actions of $`H`, in the sense of Mathlib's
+  {name (full := CategoryTheory.Functor.LeftLinear)}`Functor.LeftLinear`. Its lineators are the
+  identity on tensors ({forward}`CommAlgCat.moduleCatBaseChangeLeftLinear_μₗ_hom_twistElem` and
+  {forward}`CommAlgCat.moduleCatBaseChangeLeftLinear_δₗ_hom_tmul`), and the axioms of a left-linear
   functor are the unit and product diagrams of the commuting isomorphisms
-  `T_h ⋙ B_f ≅ B_f ⋙ T_h`, packaged by `Functor.commActionLeftIso` in
-  `TauCeti.CategoryTheory.Monoidal.Action.StrongTrans`. Morphisms out of the twist of a base
-  change are determined on tensors (`CommAlgCat.twist_moduleCatBaseChange_hom_ext`).
-* `CommAlgCat.isLeftLinear_moduleCatBaseChangeId_hom` and
-  `CommAlgCat.isLeftLinear_moduleCatBaseChangeComp_hom`: the unit comparison `R ⊗[R] M ≅ M` and
-  the composition comparison `T ⊗[R] M ≅ T ⊗[S] (S ⊗[R] M)` of the base-change pseudofunctor
-  `CommAlgCat.moduleCatBaseChangePseudofunctor` are equivariant. So the commuting isomorphisms
-  are compatible with the coherence of base change, not only with each base change separately.
-  The intertwining hypotheses along `𝟙 R` and along composites hold by
-  `CommAlgCat.semiconj_tensorProductMap_id` and `CommAlgCat.semiconj_tensorProductMap_comp`.
+  $`T_h \ggg B_f \cong B_f \ggg T_h`, packaged by
+  {name (scope := "TauCeti.CategoryTheory.Monoidal.Action.StrongTrans")}`CategoryTheory.Functor.commActionLeftIso`
+  in {module -checked}`TauCeti.CategoryTheory.Monoidal.Action.StrongTrans`. Morphisms out of the
+  twist of a base change are determined on tensors
+  ({forward}`CommAlgCat.twist_moduleCatBaseChange_hom_ext`).
+* {forward}`CommAlgCat.isLeftLinear_moduleCatBaseChangeId_hom` and
+  {forward}`CommAlgCat.isLeftLinear_moduleCatBaseChangeComp_hom`: the unit comparison
+  $`R \otimes_{R} M \cong M` and the composition comparison
+  $`T \otimes_{R} M \cong T \otimes_{S} (S \otimes_{R} M)` of the base-change pseudofunctor
+  {name}`CommAlgCat.moduleCatBaseChangePseudofunctor` are equivariant. So the commuting isomorphisms
+  are compatible with the coherence of base change, not only with each base change separately. The
+  intertwining hypotheses along $`\mathbb{1}_R` and along composites hold by
+  {forward}`CommAlgCat.semiconj_tensorProductMap_id` and
+  {forward}`CommAlgCat.semiconj_tensorProductMap_comp`.
 
-The symmetry group may itself depend on the coefficients, as for the loop groups `G(R((t)))`,
-which map to `G(S((t)))` along `f`. One then applies these results with `aS` precomposed with
-that monoid homomorphism, so that `h` acts on base changes through its image.
+The symmetry group may itself depend on the coefficients, as for the loop groups $`G(R((t)))`,
+which map to $`G(S((t)))` along $`f`. One then applies these results with $`a_S` precomposed with
+that monoid homomorphism, so that $`h` acts on base changes through its image.
 
 ## Implementation notes
 
-A twisted module has the same underlying abelian group as the module. `MonoidHom.twistElem`
+A twisted module has the same underlying abelian group as the module. {name}`MonoidHom.twistElem`
 views an element in a twist with the twisted type, so that the elementwise proofs of the coherence
 diagrams rewrite type-correct terms. The lineators follow
-`RingHom.leftLinearRestrictScalars`, whose lineators are identities as well.
+{name}`RingHom.leftLinearRestrictScalars`, whose lineators are identities as well.
 
 ## References
 
 * Edward Frenkel and Dennis Gaitsgory, *Local geometric Langlands correspondence and affine
-  Kac–Moody algebras*, in *Algebraic Geometry and Number Theory*, Progress in Mathematics 253,
+  Kac–Moody algebras*, in _Algebraic Geometry and Number Theory_, Progress in Mathematics 253,
   Birkhäuser, 2006: categories of modules over a varying commutative base, their base change and
   the loop group actions on them.
-* Edward Frenkel, [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
-  §1.3: twisting categories of modules by automorphisms.
+* Edward Frenkel, [Langlands Correspondence for Loop
+  Groups](https://math.berkeley.edu/~frenkel/loop.pdf), §1.3: twisting categories of modules by
+  automorphisms.
 -/
 
 public section
@@ -96,7 +109,8 @@ private lemma symm_tmul (h : H) (s : S) (l : Λ) :
   rw [← hs, ← hl, ← map_mul]
   simp
 
-/-- The identity of `S ⊗[R] M`, from the base change of `M` to the base change of its twist. -/
+/-- The identity of $`S \otimes_{R} M`, from the base change of {lean}`M` to the base change of its
+twist. -/
 private noncomputable def twistAddEquiv (c : Discrete H) (M : ModuleCat.{u} (R ⊗[k] Λ)) :
     letI := aR.restrictScalarsMonoidalLeftAction.{u}
     (moduleCatBaseChange Λ f).obj M ≃+ (moduleCatBaseChange Λ f).obj (c ⊙ₗ M) :=
@@ -127,8 +141,8 @@ private lemma twistAddEquiv_smul (c : Discrete H) (M : ModuleCat.{u} (R ⊗[k] �
   | add t t' ht ht' => rw [map_add, add_smul, map_add, ht, ht', add_smul]
 
 include hS hf in
-/-- The identity of `S ⊗[R] M` intertwines the twist of the base change by `c` with the base
-change of the twist by `c`. -/
+/-- The identity of $`S \otimes_{R} M` intertwines the twist of the base change by {lean}`c` with
+the base change of the twist by {lean}`c`. -/
 private noncomputable def baseChangeTwistEquiv (c : Discrete H) (M : ModuleCat.{u} (R ⊗[k] Λ)) :
     letI := aR.restrictScalarsMonoidalLeftAction.{u}
     letI := aS.restrictScalarsMonoidalLeftAction.{u}
@@ -151,7 +165,7 @@ private lemma baseChangeTwistEquiv_symm_tmul (c : Discrete H) (M : ModuleCat.{u}
   (LinearEquiv.symm_apply_eq _).2 (baseChangeTwistEquiv_twistElem hR hS hf c M s m).symm
 
 /-- A morphism out of the twist of a base change is determined by its values on the twisted
-tensors `s ⊗ m`. -/
+tensors $`s \otimes m`. -/
 lemma twist_moduleCatBaseChange_hom_ext (c : Discrete H) {M : ModuleCat.{u} (R ⊗[k] Λ)}
     {P : ModuleCat.{u} (S ⊗[k] Λ)}
     {g₁ g₂ : letI := aS.restrictScalarsMonoidalLeftAction.{u}
@@ -166,7 +180,8 @@ lemma twist_moduleCatBaseChange_hom_ext (c : Discrete H) {M : ModuleCat.{u} (R �
   | add x y hx hy => rw [MonoidHom.twistElem_add, map_add, map_add, hx, hy]
 
 include hS hf in
-/-- The comparison `c ⊙ₗ B M ≅ B (c ⊙ₗ M)` of `baseChangeTwistEquiv` in `ModuleCat`. -/
+/-- The comparison $`c \odot_{l} B(M) \cong B(c \odot_{l} M)` of {name}`baseChangeTwistEquiv` in
+{name}`ModuleCat`. -/
 private noncomputable def baseChangeTwistIso (c : Discrete H) (M : ModuleCat.{u} (R ⊗[k] Λ)) :
     letI := aR.restrictScalarsMonoidalLeftAction.{u}
     letI := aS.restrictScalarsMonoidalLeftAction.{u}
@@ -188,7 +203,7 @@ private lemma baseChangeTwistIso_inv_tmul (c : Discrete H) (M : ModuleCat.{u} (R
   baseChangeTwistEquiv_symm_tmul hR hS hf c M s m
 
 include hS hf in
-/-- Base change along `f` is equivariant for the twisting actions. -/
+/-- Base change along {lean}`f` is equivariant for the twisting actions. -/
 @[instance_reducible]
 noncomputable def moduleCatBaseChangeLeftLinear :
     letI := aR.restrictScalarsMonoidalLeftAction.{u}
@@ -231,8 +246,9 @@ noncomputable def moduleCatBaseChangeLeftLinear :
 
 open Functor.LaxLeftLinear Functor.OplaxLeftLinear
 
-/-- The lax lineators of `CommAlgCat.moduleCatBaseChangeLeftLinear` are the identity on tensors:
-`s ⊗ m` in the twist of `S ⊗[R] M` goes to `s ⊗ m` in the base change of the twist of `M`. -/
+/-- The lax lineators of {name}`CommAlgCat.moduleCatBaseChangeLeftLinear` are the identity on
+tensors: $`s \otimes m` in the twist of $`S \otimes_{R} M` goes to $`s \otimes m` in the base change
+of the twist of {lean}`M`. -/
 @[simp]
 lemma moduleCatBaseChangeLeftLinear_μₗ_hom_twistElem (c : Discrete H)
     (M : ModuleCat.{u} (R ⊗[k] Λ)) (s : S) (m : M) :
@@ -243,9 +259,9 @@ lemma moduleCatBaseChangeLeftLinear_μₗ_hom_twistElem (c : Discrete H)
       moduleCatBaseChangeTmul Λ f s (aR.twistElem c m) :=
   baseChangeTwistIso_hom_twistElem hR hS hf c M s m
 
-/-- The oplax lineators of `CommAlgCat.moduleCatBaseChangeLeftLinear` are the identity on
-tensors: `s ⊗ m` in the base change of the twist of `M` goes to `s ⊗ m` in the twist of
-`S ⊗[R] M`. -/
+/-- The oplax lineators of {name}`CommAlgCat.moduleCatBaseChangeLeftLinear` are the identity on
+tensors: $`s \otimes m` in the base change of the twist of {lean}`M` goes to $`s \otimes m` in the
+twist of $`S \otimes_{R} M`. -/
 @[simp]
 lemma moduleCatBaseChangeLeftLinear_δₗ_hom_tmul (c : Discrete H) (M : ModuleCat.{u} (R ⊗[k] Λ))
     (s : S) (m : M) :
@@ -263,14 +279,14 @@ section Comparison
 variable {aR : H →* RingAut (R ⊗[k] Λ)}
   (hR : ∀ h r, aR h (algebraMap R (R ⊗[k] Λ) r) = algebraMap R (R ⊗[k] Λ) r)
 
-/-- The identity of `R` intertwines an action on `R ⊗[k] Λ` with itself. -/
+/-- The identity of {lean}`R` intertwines an action on $`R \otimes_{k} \Lambda` with itself. -/
 lemma semiconj_tensorProductMap_id (h : H) :
     Function.Semiconj (Algebra.TensorProduct.map (𝟙 R : R ⟶ R).hom (AlgHom.id k Λ)) (aR h)
       (aR h) :=
   fun x ↦ by simp
 
-/-- The unit comparison `R ⊗[R] M ≅ M` along `𝟙 R`, `r ⊗ m ↦ r • m`, is equivariant for the
-twisting action. -/
+/-- The unit comparison $`R \otimes_{R} M \cong M` along {lean}`𝟙 R`,
+$`r \otimes m \mapsto r \cdot m`, is equivariant for the twisting action. -/
 lemma isLeftLinear_moduleCatBaseChangeId_hom :
     letI := aR.restrictScalarsMonoidalLeftAction.{u}
     letI := moduleCatBaseChangeLeftLinear hR hR (semiconj_tensorProductMap_id · ·)
@@ -293,13 +309,14 @@ variable {T : CommAlgCat.{u} k} {aS : H →* RingAut (S ⊗[k] Λ)} {aT : H →*
     aT h (Algebra.TensorProduct.map g.hom (AlgHom.id k Λ) x))
 
 include hf hg in
-/-- If `f` and `g` intertwine the actions, so does their composite `fg`. -/
+/-- If {lean}`f` and {lean}`g` intertwine the actions, so does their composite {lean}`fg`. -/
 lemma semiconj_tensorProductMap_comp {fg : R ⟶ T} (hfg : f ≫ g = fg) (h : H) :
     Function.Semiconj (Algebra.TensorProduct.map fg.hom (AlgHom.id k Λ)) (aR h) (aT h) :=
   fun x ↦ by rw [tensorProductMap_comp_apply Λ hfg, tensorProductMap_comp_apply Λ hfg, hf, hg]
 
-/-- The composition comparison `T ⊗[R] M ≅ T ⊗[S] (S ⊗[R] M)` along `f ≫ g = fg`,
-`t ⊗ m ↦ t ⊗ (1 ⊗ m)`, is equivariant for the twisting actions. -/
+/-- The composition comparison $`T \otimes_{R} M \cong T \otimes_{S} (S \otimes_{R} M)` along
+$`f \gg g = fg`, $`t \otimes m \mapsto t \otimes (1 \otimes m)`, is equivariant for the twisting
+actions. -/
 lemma isLeftLinear_moduleCatBaseChangeComp_hom (fg : R ⟶ T) (hfg : f ≫ g = fg) :
     letI := aR.restrictScalarsMonoidalLeftAction.{u}
     letI := aS.restrictScalarsMonoidalLeftAction.{u}

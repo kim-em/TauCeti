@@ -11,42 +11,49 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import TauCeti.Algebra.Category.ModuleCat.Subobject
 public import TauCeti.CategoryTheory.Subobject.Equivalence
 public import TauCeti.Order.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite generation and projectivity along an equivalence of module categories
 
-Let `e : ModuleCat A ≌ ModuleCat B` be an equivalence of categories between the module categories
-of two rings, for instance a Morita equivalence. Finite generation of a module is a property of its
-submodule lattice: `M` is finitely generated exactly when `⊤` is a compact element of
-`Submodule A M`. Since `e` induces an order isomorphism between subobject lattices, and the
-subobjects of a module are its submodules, `e` preserves and reflects finite generation.
-Projectivity is a categorical property, so it is preserved and reflected as well.
+Let $`e : \operatorname{ModuleCat}(A) \simeq \operatorname{ModuleCat}(B)` be an equivalence of
+categories between the module categories of two rings, for instance a Morita equivalence. Finite
+generation of a module is a property of its submodule lattice: $`M` is finitely generated exactly
+when $`\top` is a compact element of $`\operatorname{Submodule}(A, M)`. Since $`e` induces an order
+isomorphism between subobject lattices, and the subobjects of a module are its submodules, $`e`
+preserves and reflects finite generation. Projectivity is a categorical property, so it is preserved
+and reflected as well.
 
 The results are stated for arbitrary equivalences of module categories, with the two rings and
 the two module universes independent.
 
 ## Main definitions
 
-* `CategoryTheory.Equivalence.submoduleOrderIso`: the order isomorphism
-  `Submodule A M ≃o Submodule B (e.functor.obj M)` induced by `e`.
-* `CategoryTheory.Equivalence.submoduleOrderIsoSubobject` and
-  `CategoryTheory.Equivalence.subobjectOrderIsoSubmodule`: for an equivalence from `ModuleCat A`
-  to any category, the order isomorphisms between the submodules of a module and the subobjects
-  of its image, and between the subobjects of an object and the submodules of its preimage.
+* {forward}`CategoryTheory.Equivalence.submoduleOrderIso`: the order isomorphism
+  $`\operatorname{Submodule}(A, M) \simeq_o \operatorname{Submodule}(B, \operatorname{functor}(e)(M))`
+  induced by $`e`.
+* {forward}`CategoryTheory.Equivalence.submoduleOrderIsoSubobject` and
+  {forward}`CategoryTheory.Equivalence.subobjectOrderIsoSubmodule`: for an equivalence from
+  {name}`ModuleCat` $`A` to any category, the order isomorphisms between the submodules of a module
+  and the subobjects of its image, and between the subobjects of an object and the submodules of its
+  preimage.
 
 ## Main results
 
-* `CategoryTheory.Equivalence.submoduleOrderIso_apply`: it sends a submodule to the image of its
-  inclusion under `e.functor`.
-* `CategoryTheory.Equivalence.finite_functor_obj_iff`: `e.functor.obj M` is finitely generated
-  if and only if `M` is.
-* `CategoryTheory.Equivalence.isFG_inverseImage`: `e.functor` pulls the finitely generated
-  `B`-modules back to the finitely generated `A`-modules.
-* `CategoryTheory.Equivalence.projective_functor_obj_iff`: `e.functor.obj M` is projective if
-  and only if `M` is.
-* `CategoryTheory.Equivalence.finite_functor_obj_self` and
-  `CategoryTheory.Equivalence.projective_functor_obj_self`: an equivalence carries the regular
-  module to a finitely generated projective module.
+* {forward}`CategoryTheory.Equivalence.submoduleOrderIso_apply`: it sends a submodule to the image
+  of its inclusion under {name}`CategoryTheory.Equivalence.functor` of $`e`.
+* {forward}`CategoryTheory.Equivalence.finite_functor_obj_iff`: $`\operatorname{functor}(e)(M)` is
+  finitely generated if and only if $`M` is.
+* {forward}`CategoryTheory.Equivalence.isFG_inverseImage`:
+  {name}`CategoryTheory.Equivalence.functor` of $`e` pulls the finitely generated $`B`-modules back
+  to the finitely generated $`A`-modules.
+* {forward}`CategoryTheory.Equivalence.projective_functor_obj_iff`: the image of $`M` under
+  {name}`CategoryTheory.Equivalence.functor` of $`e` is projective if and only if $`M` is.
+* {forward}`CategoryTheory.Equivalence.finite_functor_obj_self` and
+  {forward}`CategoryTheory.Equivalence.projective_functor_obj_self`: an equivalence carries the
+  regular module to a finitely generated projective module.
 -/
 
 public section
@@ -59,16 +66,17 @@ universe v v' u u'
 
 variable {A : Type u} [Ring A] {B : Type u'} [Ring B] (e : ModuleCat.{v} A ≌ ModuleCat.{v'} B)
 
-/-- **Submodules along an equivalence of module categories.** The order isomorphism from the
-submodules of `M` to the submodules of `e.functor.obj M`, obtained by identifying submodules with
-categorical subobjects on both sides. -/
+/-- *Submodules along an equivalence of module categories.* The order isomorphism from the
+submodules of {lean}`M` to the submodules of {lean}`e.functor.obj M`, obtained by identifying
+submodules with categorical subobjects on both sides. -/
 noncomputable def submoduleOrderIso (M : ModuleCat.{v} A) :
     Submodule A M ≃o Submodule B (e.functor.obj M) :=
   (ModuleCat.subobjectModule M).symm.trans
     ((e.subobjectOrderIso M).trans (ModuleCat.subobjectModule (e.functor.obj M)))
 
-/-- The induced order isomorphism of submodule lattices sends a submodule `N` of `M` to the
-image of `e.functor.obj N` under the map induced by the inclusion `N ⟶ M`. -/
+/-- The induced order isomorphism of submodule lattices sends a submodule {lean}`N` of {lean}`M` to
+the image of {lean}`e.functor.obj (ModuleCat.of A N)` under the map induced by the inclusion
+$`N \longrightarrow M`. -/
 @[simp]
 theorem submoduleOrderIso_apply (M : ModuleCat.{v} A) (N : Submodule A M) :
     e.submoduleOrderIso M N = LinearMap.range (e.functor.map (ModuleCat.ofHom N.subtype)).hom := by
@@ -79,15 +87,15 @@ section Subobject
 
 variable {D : Type*} [Category* D] (e : ModuleCat.{v} A ≌ D)
 
-/-- **Submodules as subobjects along an equivalence.** For an equivalence `e` from the category of
-`A`-modules to any category, the order isomorphism from the submodules of `M` to the subobjects
-of `e.functor.obj M`. -/
+/-- *Submodules as subobjects along an equivalence.* For an equivalence {lean}`e` from the category
+of {lean}`A`-modules to any category, the order isomorphism from the submodules of {lean}`M` to the
+subobjects of {lean}`e.functor.obj M`. -/
 noncomputable def submoduleOrderIsoSubobject (M : ModuleCat.{v} A) :
     Submodule A M ≃o Subobject (e.functor.obj M) :=
   (ModuleCat.subobjectModule M).symm.trans (e.subobjectOrderIso M)
 
-/-- The order isomorphism sends a submodule `N` of `M` to the subobject represented by the image
-of its inclusion under `e.functor`. -/
+/-- The order isomorphism sends a submodule {lean}`N` of {lean}`M` to the subobject represented by
+the image of its inclusion under {lean}`e.functor`. -/
 @[simp]
 theorem submoduleOrderIsoSubobject_apply (M : ModuleCat.{v} A) (N : Submodule A M) :
     e.submoduleOrderIsoSubobject M N =
@@ -95,15 +103,15 @@ theorem submoduleOrderIsoSubobject_apply (M : ModuleCat.{v} A) (N : Submodule A 
   rw [submoduleOrderIsoSubobject, OrderIso.trans_apply, ModuleCat.subobjectModule_symm_apply,
     subobjectOrderIso_mk]
 
-/-- **Subobjects as submodules along an equivalence.** For an equivalence `e` from the category
-of `A`-modules to any category, the order isomorphism from the subobjects of `F` to the
-submodules of `e.inverse.obj F`. -/
+/-- *Subobjects as submodules along an equivalence.* For an equivalence {lean}`e` from the category
+of {lean}`A`-modules to any category, the order isomorphism from the subobjects of {lean}`F` to the
+submodules of {lean}`e.inverse.obj F`. -/
 noncomputable def subobjectOrderIsoSubmodule (F : D) :
     Subobject F ≃o Submodule A (e.inverse.obj F) :=
   (e.symm.subobjectOrderIso F).trans (ModuleCat.subobjectModule _)
 
-/-- The order isomorphism sends a subobject `S` of `F` to the range of the image of its arrow
-under `e.inverse`. -/
+/-- The order isomorphism sends a subobject {lean}`S` of {lean}`F` to the range of the image of its
+arrow under {lean}`e.inverse`. -/
 @[simp]
 theorem subobjectOrderIsoSubmodule_apply (F : D) (S : Subobject F) :
     e.subobjectOrderIsoSubmodule F S = LinearMap.range (e.inverse.map S.arrow).hom := by
@@ -121,8 +129,8 @@ theorem finite_functor_obj_iff (M : ModuleCat.{v} A) :
   rw [Module.finite_def, Module.finite_def, Submodule.fg_iff_compact, Submodule.fg_iff_compact,
     ← (e.submoduleOrderIso M).map_top, OrderIso.isCompactElement_iff]
 
-/-- An equivalence of module categories pulls the finitely generated `B`-modules back to the
-finitely generated `A`-modules. -/
+/-- An equivalence of module categories pulls the finitely generated {lean}`B`-modules back to the
+finitely generated {lean}`A`-modules. -/
 @[simp]
 theorem isFG_inverseImage : (ModuleCat.isFG.{v'} B).inverseImage e.functor = ModuleCat.isFG.{v} A :=
   funext fun M ↦ propext (e.finite_functor_obj_iff M)

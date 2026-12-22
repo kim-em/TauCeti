@@ -10,17 +10,19 @@ public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.ScalarChange
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
 public import TauCeti.RingTheory.MilnorSquare.RowPatch
 
+set_option doc.verso true
+
 /-!
 # The Milnor boundary for left projectives
 
-The left row patch for a transition `a` from the second endpoint to the first represents
-the boundary class `[patch(a)] - n[D]` in the split Grothendieck group of left projectives.
-The opposite-ring comparison uses transpose on `K₁`. The sign in the comparison to
-`RingHom.milnorBoundary` comes from its first-to-second parameter convention.
+The left row patch for a transition $`a` from the second endpoint to the first represents the
+boundary class $`[\operatorname{patch}(a)] - n[D]` in the split Grothendieck group of left
+projectives. The opposite-ring comparison uses transpose on $`K_1`. The sign in the comparison to
+{name}`RingHom.milnorBoundary` comes from its first-to-second parameter convention.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §§2.9–2.10.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §§2.9–2.10.
 -/
 
 public section
@@ -60,8 +62,8 @@ def milnorBoundaryLeft (h : Function.Surjective π₁ ∨ Function.Surjective π
     ((milnorBoundary π₁.op π₂.op (by simpa using h)).comp
       AlgebraicK1.transposeOp.toAdditive))
 
-/-- The left boundary of `x` is the right boundary over the opposite rings evaluated at the
-inverse transpose of `x` and transported back along `RingHom.pullbackOpOpEquiv`. -/
+/-- The left boundary of {lean}`x` is the right boundary over the opposite rings evaluated at the
+inverse transpose of {lean}`x` and transported back along {name}`RingHom.pullbackOpOpEquiv`. -/
 theorem milnorBoundaryLeft_apply (h : Function.Surjective π₁ ∨ Function.Surjective π₂)
     (x : AlgebraicK1 Q) :
     milnorBoundaryLeft π₁ π₂ h (Additive.ofMul x) =

@@ -9,27 +9,32 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars to the quotient by an ideal
 
-For an ideal `J` of a commutative ring `R` and an `R`-module `M`, extending scalars of `M` along
-the quotient map `R → R ⧸ J` gives `(R ⧸ J) ⊗[R] M ≃ M ⧸ J • M`, as `R ⧸ J`-modules.
+For an ideal $`J` of a commutative ring $`R` and an $`R`-module $`M`, extending scalars of $`M`
+along the quotient map $`R \to R / J` gives $`(R / J) \otimes_{R} M \simeq M / J \cdot M`, as
+$`R / J`-modules.
 
 ## Main declarations
 
-* `Ideal.extendScalarsMkEquivQuotSMul J M`: the `R ⧸ J`-linear isomorphism between the extension
-  of scalars of `M` along `Ideal.Quotient.mk J` and `M ⧸ J • M`.
-* `Ideal.not_isZero_extendScalars_mk_of_ne_top`: for `J ≠ ⊤`, the extension of scalars of `R`
-  along `R → R ⧸ J` is nonzero.
-* `Ideal.extendScalars_mk_map_ofHom_mulLeft_eq_zero`: for `r ∈ J`, multiplication by `r` on `R`
-  reduces to zero along `R → R ⧸ J`.
-* `Ideal.extendScalars_mk_map_eq_zero_iff`: a linear map reduces to zero along `R → R ⧸ J`
-  exactly when its range lies in `J` times its target.
-* `Ideal.oneTmul_mk_surjective`, `Ideal.oneTmul_mk_eq_zero_iff` and
-  `Ideal.oneTmul_mk_mem_map_smul_top`: the reduction map `m ↦ 1 ⊗ m`
-  (`ModuleCat.ExtendScalars.oneTmul`) along `R → R ⧸ J` is surjective, has kernel `J • M`, and
-  sends `I • M` into the multiples of the image of `I`.
+* {forward}`Ideal.extendScalarsMkEquivQuotSMul` applied to $`J` and $`M`: the $`R / J`-linear
+  isomorphism between the extension of scalars of $`M` along {name}`Ideal.Quotient.mk` applied to
+  $`J` and $`M / J \cdot M`.
+* {forward}`Ideal.not_isZero_extendScalars_mk_of_ne_top`: for $`J \ne \top`, the extension of
+  scalars of $`R` along $`R \to R / J` is nonzero.
+* {forward}`Ideal.extendScalars_mk_map_ofHom_mulLeft_eq_zero`: for $`r \in J`, multiplication by
+  $`r` on $`R` reduces to zero along $`R \to R / J`.
+* {forward}`Ideal.extendScalars_mk_map_eq_zero_iff`: a linear map reduces to zero along
+  $`R \to R / J` exactly when its range lies in $`J` times its target.
+* {forward}`Ideal.oneTmul_mk_surjective`, {forward}`Ideal.oneTmul_mk_eq_zero_iff` and
+  {forward}`Ideal.oneTmul_mk_mem_map_smul_top`: the reduction map $`m \mapsto 1 \otimes m`
+  ({name}`ModuleCat.ExtendScalars.oneTmul`) along $`R \to R / J` is surjective, has kernel
+  $`J \cdot M`, and sends $`I \cdot M` into the multiples of the image of $`I`.
 -/
 
 public section
@@ -42,8 +47,8 @@ namespace Ideal
 
 variable {R : Type u} [CommRing R] (J : Ideal R) (M : Type v) [AddCommGroup M] [Module R M]
 
-/-- The extension of scalars of an `R`-module `M` along `R → R ⧸ J` is `M ⧸ J • M`, as
-`R ⧸ J`-modules. -/
+/-- The extension of scalars of an {lean}`R`-module {lean}`M` along $`R \to R / J` is
+$`M / J \cdot M`, as $`R / J`-modules. -/
 noncomputable def extendScalarsMkEquivQuotSMul :
     (ModuleCat.extendScalars.{u, u, v} (Ideal.Quotient.mk J)).obj (ModuleCat.of R M) ≃ₗ[R ⧸ J]
       M ⧸ (J • ⊤ : Submodule R M) :=
@@ -54,8 +59,8 @@ noncomputable def extendScalarsMkEquivQuotSMul :
     (TensorProduct.quotTensorEquivQuotSMul M J).extendScalarsOfSurjective
       Ideal.Quotient.mk_surjective
 
-/-- `Ideal.extendScalarsMkEquivQuotSMul` sends `Ideal.Quotient.mk J r ⊗ₜ m` to the class of
-`r • m`. -/
+/-- {name}`Ideal.extendScalarsMkEquivQuotSMul` sends {lean}`Ideal.Quotient.mk J r ⊗ₜ[R] m` to the
+class of $`r \cdot m`. -/
 @[simp]
 theorem extendScalarsMkEquivQuotSMul_mk_tmul (r : R) (m : M) :
     extendScalarsMkEquivQuotSMul J M
@@ -68,8 +73,8 @@ theorem extendScalarsMkEquivQuotSMul_mk_tmul (r : R) (m : M) :
       (Ideal.Quotient.mk J r) m)).trans (TensorProduct.quotTensorEquivQuotSMul_mk_tmul J r m)
 
 variable {J} in
-/-- Extension of scalars along `R → R ⧸ J` kills a linear map `φ` exactly when the range of `φ`
-lies in `J` times its target. -/
+/-- Extension of scalars along $`R \to R / J` kills a linear map {lean}`φ` exactly when the range of
+{lean}`φ` lies in {lean}`J` times its target. -/
 theorem extendScalars_mk_map_eq_zero_iff {N P : ModuleCat.{v} R} (φ : N ⟶ P) :
     (ModuleCat.extendScalars (Ideal.Quotient.mk J)).map φ = 0 ↔
       LinearMap.range φ.hom ≤ J • (⊤ : Submodule R P) := by
@@ -83,7 +88,8 @@ theorem extendScalars_mk_map_eq_zero_iff {N P : ModuleCat.{v} R} (φ : N ⟶ P) 
   exact ⟨fun h ↦ by simpa using congrArg ModuleCat.Hom.hom h, fun h ↦ by simp [h]⟩
 
 variable {J} in
-/-- The extension of scalars of the regular module along `R → R ⧸ J` is nonzero when `J ≠ ⊤`. -/
+/-- The extension of scalars of the regular module along $`R \to R / J` is nonzero when
+$`J \ne \top`. -/
 theorem not_isZero_extendScalars_mk_of_ne_top (hJ : J ≠ ⊤) :
     ¬ Limits.IsZero ((ModuleCat.extendScalars (Ideal.Quotient.mk J)).obj (ModuleCat.of R R)) := by
   intro h
@@ -93,8 +99,8 @@ theorem not_isZero_extendScalars_mk_of_ne_top (hJ : J ≠ ⊤) :
   exact hJ (by simpa using Submodule.Quotient.subsingleton_iff.1 this)
 
 variable {J} in
-/-- For `r ∈ J`, extending scalars along `R → R ⧸ J` sends multiplication by `r` on `R` to the
-zero map. -/
+/-- For $`r \in J`, extending scalars along $`R \to R / J` sends multiplication by {lean}`r` on
+{lean}`R` to the zero map. -/
 @[simp]
 theorem extendScalars_mk_map_ofHom_mulLeft_eq_zero {r : R} (hr : r ∈ J) :
     (ModuleCat.extendScalars (Ideal.Quotient.mk J)).map
@@ -107,7 +113,8 @@ section OneTmul
 
 variable {M' : ModuleCat.{v} R}
 
-/-- `Ideal.extendScalarsMkEquivQuotSMul` sends the reduction `1 ⊗ m` of `m` to the class of `m`. -/
+/-- {name}`Ideal.extendScalarsMkEquivQuotSMul` sends the reduction $`1 \otimes m` of {lean}`m` to
+the class of {lean}`m`. -/
 @[simp]
 theorem extendScalarsMkEquivQuotSMul_oneTmul (m : M') :
     extendScalarsMkEquivQuotSMul J M' (ModuleCat.ExtendScalars.oneTmul (Ideal.Quotient.mk J) M' m) =
@@ -115,14 +122,16 @@ theorem extendScalarsMkEquivQuotSMul_oneTmul (m : M') :
   rw [ModuleCat.ExtendScalars.oneTmul_apply, ← (Ideal.Quotient.mk J).map_one]
   exact (extendScalarsMkEquivQuotSMul_mk_tmul J M' 1 m).trans (congrArg _ (one_smul R m))
 
-/-- Every element of the extension of scalars of `M` along `R → R ⧸ J` is a reduction `1 ⊗ m`. -/
+/-- Every element of the extension of scalars of $`M` along $`R \to R / J` is a reduction
+$`1 \otimes m`. -/
 theorem oneTmul_mk_surjective :
     Function.Surjective (ModuleCat.ExtendScalars.oneTmul (Ideal.Quotient.mk J) M') := fun z ↦ by
   obtain ⟨m, hm⟩ := Submodule.Quotient.mk_surjective _ (extendScalarsMkEquivQuotSMul J M' z)
   exact ⟨m, (extendScalarsMkEquivQuotSMul J M').injective
     ((extendScalarsMkEquivQuotSMul_oneTmul J m).trans hm)⟩
 
-/-- The reduction `1 ⊗ m` of `m` along `R → R ⧸ J` is zero exactly when `m ∈ J • M`. -/
+/-- The reduction $`1 \otimes m` of {lean}`m` along $`R \to R / J` is zero exactly when
+$`m \in J \cdot M`. -/
 @[simp]
 theorem oneTmul_mk_eq_zero_iff (m : M') :
     ModuleCat.ExtendScalars.oneTmul (Ideal.Quotient.mk J) M' m = 0 ↔
@@ -131,8 +140,8 @@ theorem oneTmul_mk_eq_zero_iff (m : M') :
     Submodule.Quotient.mk_eq_zero]
 
 variable {J} in
-/-- For `m ∈ I • M`, the reduction `1 ⊗ m` of `m` along `R → R ⧸ J` is a multiple of the image of
-`I` in `R ⧸ J`. -/
+/-- For $`m \in I \cdot M`, the reduction $`1 \otimes m` of {lean}`m` along $`R \to R / J` is a
+multiple of the image of {lean}`I` in $`R / J`. -/
 theorem oneTmul_mk_mem_map_smul_top {I : Ideal R} {m : M'} (hm : m ∈ (I • ⊤ : Submodule R M')) :
     ModuleCat.ExtendScalars.oneTmul (Ideal.Quotient.mk J) M' m ∈
       (I.map (Ideal.Quotient.mk J) • ⊤ :

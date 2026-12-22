@@ -13,85 +13,98 @@ import TauCeti.Algebra.Category.ModuleCat.ULift
 import TauCeti.CategoryTheory.AlmostSplit.Equivalence
 import TauCeti.CategoryTheory.AlmostSplit.Minimal
 import TauCeti.CategoryTheory.AlmostSplit.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of almost-split sequences over an Artin algebra
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`, and `E` an injective `R`-module
-such that each `Hom_R(R ⧸ 𝔪, E)` has length one, for instance an injective hull of `R ⧸ J(R)`. A
-finite-dimensional algebra over a field `k` is the case `R = E = k`
-(`TauCeti.length_quotient_linearMap_self_eq_one`). This file proves the existence half of the
-Auslander–Reiten theorem: every finitely generated indecomposable non-projective `A`-module `M`
-ends an almost-split sequence
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`, and $`E` an injective
+$`R`-module such that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, for instance
+an injective hull of $`R / J(R)`. A finite-dimensional algebra over a field $`k` is the case
+$`R = E = k` ({name}`TauCeti.length_quotient_linearMap_self_eq_one`). This file proves the existence
+half of the Auslander–Reiten theorem: every finitely generated indecomposable non-projective
+$`A`-module $`M` ends an almost-split sequence
 
-`0 → τ M → Y → M → 0`
+$`0 \to \tau M \to Y \to M \to 0`
 
-of `A`-modules, whose left-hand end is the translate `τ M = ModuleCat.arTranslate R E M` and whose
-middle term is finitely generated (`ModuleCat.exists_isAlmostSplit_arTranslate`). Dually, every
-finitely generated indecomposable non-injective module starts an almost-split sequence with
-finitely generated middle term and right-hand end
-(`ModuleCat.exists_isAlmostSplit_of_not_injective`), obtained from the sequence ending at its
-inverse translate.
+of $`A`-modules, whose left-hand end is the translate $`\tau M`, that is
+{name}`ModuleCat.arTranslate` $`R` $`E` $`M`, and whose middle term is finitely generated
+({forward}`ModuleCat.exists_isAlmostSplit_arTranslate`). Dually, every finitely generated
+indecomposable non-injective module starts an almost-split sequence with finitely generated middle
+term and right-hand end
+({forward}`ModuleCat.exists_isAlmostSplit_of_not_injective`), obtained from the sequence ending at
+its inverse translate.
 
-Both lifting properties hold in the category of *all* `A`-modules, not only the finitely
+Both lifting properties hold in the category of _all_ $`A`-modules, not only the finitely
 generated ones. A finitely generated module therefore ends an almost-split sequence exactly when
 it is indecomposable and non-projective, and starts one exactly when it is indecomposable and
 non-injective.
 
-By `CategoryTheory.ShortComplex.IsAlmostSplit.nonempty_iso`, the sequence ending at `M` is unique
-up to isomorphism among the almost-split sequences ending at `M` whose left-hand end has a local
-endomorphism ring, for instance a finitely generated one.
+By {name}`CategoryTheory.ShortComplex.IsAlmostSplit.nonempty_iso`, the sequence ending at $`M` is
+unique up to isomorphism among the almost-split sequences ending at $`M` whose left-hand end has a
+local endomorphism ring, for instance a finitely generated one.
 
-The sequence comes from the Auslander–Reiten formula. For any finite projective presentation `P`
-of `M`, minimal or not, the translate `τ_P M = D Tr_P M` represents `D Ext¹(M, -)` on the
-injectively stable category, with universal element the Auslander–Reiten form
-(`ModuleCat.bijective_costablePairing_auslanderReitenForm`); this needs no indecomposability of
-`M`. When `τ_P M` has a local endomorphism ring and is not injective, the one-sided local duality
-theorem (`TauCeti.ExactStructure.exists_isLeftAlmostSplit_of_bijective_costablePairing`) turns this
-representation into a conflation `τ_P M ⟶ Y ⟶ M` whose inflation is left almost split
-(`TauCeti.FiniteProjectivePresentation.exists_isLeftAlmostSplit_matlisDualTranspose`). Its
-finiteness hypothesis is that `Ext¹(M, τ_P M)` has finite length over `R`, which holds for all
-finitely generated modules (`ModuleCat.isFiniteLength_ext1`). For a minimal presentation `τ_P M`
-is the translate `τ M` (`ModuleCat.exists_isLeftAlmostSplit_arTranslate`). If moreover `M` is
-indecomposable, both ends have local endomorphism rings and the sequence is almost split.
+The sequence comes from the Auslander–Reiten formula. For any finite projective presentation $`P` of
+$`M`, minimal or not, the translate $`\tau_P M = D \operatorname{Tr}_P M` represents
+$`D \operatorname{Ext}^1(M, -)` on the injectively stable category, with universal element the
+Auslander–Reiten form ({name}`ModuleCat.bijective_costablePairing_auslanderReitenForm`); this needs
+no indecomposability of $`M`. When $`\tau_P M` has a local endomorphism ring and is not injective,
+the one-sided local duality theorem
+({name}`TauCeti.ExactStructure.exists_isLeftAlmostSplit_of_bijective_costablePairing`) turns this
+representation into a conflation $`\tau_P M \longrightarrow Y \longrightarrow M` whose inflation is
+left almost split
+({forward}`TauCeti.FiniteProjectivePresentation.exists_isLeftAlmostSplit_matlisDualTranspose`). Its
+finiteness hypothesis is that $`\operatorname{Ext}^1(M, \tau_P M)` has finite length over $`R`,
+which holds for all finitely generated modules ({name}`ModuleCat.isFiniteLength_ext1`). For a
+minimal presentation $`\tau_P M` is the translate $`\tau M`
+({forward}`ModuleCat.exists_isLeftAlmostSplit_arTranslate`). If moreover $`M` is indecomposable,
+both ends have local endomorphism rings and the sequence is almost split.
 
 ## Main results
 
-* `TauCeti.FiniteProjectivePresentation.exists_isLeftAlmostSplit_matlisDualTranspose`: a short
-  exact sequence starting at the translate `τ_P M` of any finite projective presentation `P` of
-  `M`, with left almost-split first map, when `τ_P M` is non-injective with local endomorphism
-  ring.
-* `ModuleCat.exists_isLeftAlmostSplit_arTranslate`: the same for the chosen translate `τ M`.
-* `ModuleCat.exists_isAlmostSplit_arTranslate`: the existence of almost-split sequences ending at
-  finitely generated indecomposable non-projective modules.
-* `ModuleCat.exists_isAlmostSplit_of_not_projective`: the same, without naming the translate, for
-  modules in any universe in which `A` is small.
-* `ModuleCat.exists_isAlmostSplit_of_not_injective`: the existence of almost-split sequences
-  starting at finitely generated indecomposable non-injective modules.
-* `ModuleCat.exists_isAlmostSplit_X₃_eq_iff` and `ModuleCat.exists_isAlmostSplit_X₁_eq_iff`: a
-  finitely generated module ends, respectively starts, an almost-split sequence exactly when it is
-  indecomposable and non-projective, respectively non-injective.
+* {forward}`TauCeti.FiniteProjectivePresentation.exists_isLeftAlmostSplit_matlisDualTranspose`: a
+  short exact sequence starting at the translate $`\tau_P M` of any finite projective presentation
+  $`P` of $`M`, with left almost-split first map, when $`\tau_P M` is non-injective with local
+  endomorphism ring.
+* {forward}`ModuleCat.exists_isLeftAlmostSplit_arTranslate`: the same for the chosen translate
+  $`\tau M`.
+* {forward}`ModuleCat.exists_isAlmostSplit_arTranslate`: the existence of almost-split sequences
+  ending at finitely generated indecomposable non-projective modules.
+* {forward}`ModuleCat.exists_isAlmostSplit_of_not_projective`: the same, without naming the
+  translate, for modules in any universe in which $`A` is small.
+* {forward}`ModuleCat.exists_isAlmostSplit_of_not_injective`: the existence of almost-split
+  sequences starting at finitely generated indecomposable non-injective modules.
+* {forward}`ModuleCat.exists_isAlmostSplit_X₃_eq_iff` and
+  {forward}`ModuleCat.exists_isAlmostSplit_X₁_eq_iff`: a finitely generated module ends,
+  respectively starts, an almost-split sequence exactly when it is indecomposable and
+  non-projective, respectively non-injective.
 
 ## Implementation notes
 
-The theorems that do not name `E` are stated for modules in any universe `w` with `A` small in it.
-They lift a module to the universe of the translate with `ModuleCat.uliftFunctor`, and bring the
-finitely generated terms of the sequence back with `Shrink`; the lifting functor is fully faithful,
-so it reflects almost-split sequences (`CategoryTheory.Functor.isAlmostSplit_of_map`).
+The theorems that do not name $`E` are stated for modules in any universe $`w` with $`A` small in
+it. They lift a module to the universe of the translate with {name}`ModuleCat.uliftFunctor`, and
+bring the finitely generated terms of the sequence back with {name}`Shrink`; the lifting functor is
+fully faithful, so it reflects almost-split sequences
+({name}`CategoryTheory.Functor.isAlmostSplit_of_map`).
 
-`Ext¹` is the Yoneda `Ext¹` of the abelian exact structure on `ModuleCat A`, with the `R`-linear
-structure of the scoped instances of `ModuleCat.Algebra`. The translate `ModuleCat.arTranslate`
-takes `E` in the universe of `R`, while the Auslander–Reiten formula takes the module universe to
-contain that of its coefficient module. The proof therefore applies the formula to the universe
-lift `ULift E`, whose Matlis duals agree with those of `E` by `TauCeti.MatlisDual.congrCoeffOp`.
+$`\operatorname{Ext}^1` is the Yoneda $`\operatorname{Ext}^1` of the abelian exact structure on
+{name}`ModuleCat` $`A`, with the $`R`-linear structure of the scoped instances
+{name}`ModuleCat.moduleOfAlgebraModule` and {name}`ModuleCat.isScalarTower_of_algebra_moduleCat`
+of {module}`Mathlib.Algebra.Category.ModuleCat.Algebra`. The translate
+{name}`ModuleCat.arTranslate` takes $`E` in the universe of $`R`, while the Auslander–Reiten
+formula takes the module universe to contain that of its coefficient module. The proof therefore
+applies the formula to the universe lift {forward_lean}`ULift E`, whose Matlis duals agree with
+those of $`E` by {name}`TauCeti.MatlisDual.congrCoeffOp`.
 
 ## References
 
 * M. Auslander, I. Reiten, *Representation theory of Artin algebras III: almost split
   sequences*, Comm. Algebra 3 (1975), 239–294.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Chapter IV and Section V.1, in particular Theorem V.1.15.
-* H. Krause, *A short proof for Auslander's defect formula*, Linear Algebra Appl. **365** (2003),
+* H. Krause, _A short proof for Auslander's defect formula_, Linear Algebra Appl. *365* (2003),
   267–270.
 -/
 
@@ -113,11 +126,12 @@ section Presentation
 
 variable {R} {E : Type w} [AddCommGroup E] [Module R E] [Module.Injective R E] [Small.{w} R]
 
-/-- **Left almost-split maps out of the translate of a presentation.** Over an Artin algebra, let
-`P` be a finite projective presentation of a module `M`, not necessarily minimal, whose translate
-`τ_P M = D Tr_P M` has a local endomorphism ring and is not injective. Then there is a short exact
-sequence `0 → τ_P M → Y → M → 0` of `A`-modules with `Y` finitely generated whose first map is
-left almost split. The module `M` need not be indecomposable. -/
+/-- *Left almost-split maps out of the translate of a presentation.* Over an Artin algebra, let
+{lean}`P` be a finite projective presentation of a module {lean}`M`, not necessarily minimal, whose
+translate $`\tau_P M = D \operatorname{Tr}_P M` has a local endomorphism ring and is not injective.
+Then there is a short exact sequence $`0 \to \tau_P M \to Y \to M \to 0` of {lean}`A`-modules with
+$`Y` finitely generated whose first map is left almost split. The module {lean}`M` need not be
+indecomposable. -/
 theorem _root_.TauCeti.FiniteProjectivePresentation.exists_isLeftAlmostSplit_matlisDualTranspose
     {M : ModuleCat.{max v w} A} (P : FiniteProjectivePresentation M)
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
@@ -147,12 +161,13 @@ variable (E : Type u) [AddCommGroup E] [Module R E] [Module.Injective R E]
   (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 include hE
 
-/-- **Left almost-split maps out of the translate.** Over an Artin algebra, let `M` be a finitely
-generated module whose translate `τ M` has a local endomorphism ring and is not injective. Then
-there is a short exact sequence `0 → τ M → Y → M → 0` of `A`-modules with `Y` finitely generated
-whose first map is left almost split. The module `M` need not be indecomposable. This is
-`TauCeti.FiniteProjectivePresentation.exists_isLeftAlmostSplit_matlisDualTranspose` for a minimal
-presentation. -/
+/-- *Left almost-split maps out of the translate.* Over an Artin algebra, let {lean}`M` be a
+finitely generated module whose translate $`\tau M` has a local endomorphism ring and is not
+injective. Then there is a short exact sequence $`0 \to \tau M \to Y \to M \to 0` of
+{lean}`A`-modules with $`Y` finitely generated whose first map is left almost split. The module
+{lean}`M` need not be indecomposable. This is
+{name}`TauCeti.FiniteProjectivePresentation.exists_isLeftAlmostSplit_matlisDualTranspose` for a
+minimal presentation. -/
 theorem exists_isLeftAlmostSplit_arTranslate (M : ModuleCat.{max u v w} A) [Module.Finite A M]
     [IsLocalRing (End (arTranslate R E M))] (hT : ¬ Injective (arTranslate R E M)) :
     ∃ (Y : ModuleCat.{max u v w} A) (i : arTranslate R E M ⟶ Y) (p : Y ⟶ M) (h : i ≫ p = 0),
@@ -176,10 +191,10 @@ theorem exists_isLeftAlmostSplit_arTranslate (M : ModuleCat.{max u v w} A) [Modu
     (S₁ := ShortComplex.mk i p h) (ShortComplex.isoMk e.symm (Iso.refl _) (Iso.refl _)) hS,
     hi.iso_comp e.hom⟩
 
-/-- **The Auslander–Reiten theorem, existence.** Over an Artin algebra, a finitely generated
-indecomposable non-projective module `M` ends an almost-split sequence `0 → τ M → Y → M → 0` of
-`A`-modules whose left-hand end is the translate `τ M` and whose middle term is finitely
-generated. -/
+/-- *The Auslander–Reiten theorem, existence.* Over an Artin algebra, a finitely generated
+indecomposable non-projective module {lean}`M` ends an almost-split sequence
+$`0 \to \tau M \to Y \to M \to 0` of {lean}`A`-modules whose left-hand end is the translate
+$`\tau M` and whose middle term is finitely generated. -/
 theorem exists_isAlmostSplit_arTranslate (M : ModuleCat.{max u v w} A) [Module.Finite A M]
     (hiM : Indecomposable M) (hpM : ¬ Projective M) :
     ∃ (Y : ModuleCat.{max u v w} A) (i : arTranslate R E M ⟶ Y) (p : Y ⟶ M) (h : i ≫ p = 0),
@@ -211,10 +226,10 @@ section Lift
 
 include R
 
-/-- **The Auslander–Reiten theorem, existence on the right.** Over an Artin algebra, a finitely
-generated indecomposable non-projective module `M` ends an almost-split sequence
-`0 → X → Y → M → 0` of `A`-modules with `X` and `Y` finitely generated. The modules live in any
-universe in which `A` is small. -/
+/-- *The Auslander–Reiten theorem, existence on the right.* Over an Artin algebra, a finitely
+generated indecomposable non-projective module {lean}`M` ends an almost-split sequence
+$`0 \to X \to Y \to M \to 0` of {lean}`A`-modules with $`X` and $`Y` finitely generated. The modules
+live in any universe in which {lean}`A` is small. -/
 theorem exists_isAlmostSplit_of_not_projective [Small.{w} A] (M : ModuleCat.{w} A)
     [Module.Finite A M]
     (hiM : Indecomposable M) (hpM : ¬ Projective M) :
@@ -232,8 +247,8 @@ theorem exists_isAlmostSplit_of_not_projective [Small.{w} A] (M : ModuleCat.{w} 
   obtain ⟨i', p', h', hS', -⟩ := F.exists_isAlmostSplit_of_obj_iso hS e₁ e₂ (Iso.refl (F.obj M))
   exact ⟨X₀, Y₀, i', p', h', inferInstance, inferInstance, hS'⟩
 
-/-- Over an Artin algebra, a finitely generated module ends an almost-split sequence of `A`-modules
-exactly when it is indecomposable and non-projective. -/
+/-- Over an Artin algebra, a finitely generated module ends an almost-split sequence of
+{lean}`A`-modules exactly when it is indecomposable and non-projective. -/
 theorem exists_isAlmostSplit_X₃_eq_iff [Small.{w} A] (M : ModuleCat.{w} A) [Module.Finite A M] :
     (∃ S : ShortComplex (ModuleCat.{w} A), S.X₃ = M ∧ S.IsAlmostSplit) ↔
       Indecomposable M ∧ ¬ Projective M := by
@@ -243,10 +258,10 @@ theorem exists_isAlmostSplit_X₃_eq_iff [Small.{w} A] (M : ModuleCat.{w} A) [Mo
   · obtain ⟨X, Y, i, p, h, -, -, hS⟩ := exists_isAlmostSplit_of_not_projective R M hiM hpM
     exact ⟨_, rfl, hS⟩
 
-/-- **The Auslander–Reiten theorem, existence on the left.** Over an Artin algebra, a finitely
-generated indecomposable non-injective module `N` starts an almost-split sequence
-`0 → N → Y → M → 0` of `A`-modules with `Y` and `M` finitely generated. The modules live in any
-universe in which `A` is small. -/
+/-- *The Auslander–Reiten theorem, existence on the left.* Over an Artin algebra, a finitely
+generated indecomposable non-injective module {lean}`N` starts an almost-split sequence
+$`0 \to N \to Y \to M \to 0` of {lean}`A`-modules with $`Y` and $`M` finitely generated. The modules
+live in any universe in which {lean}`A` is small. -/
 theorem exists_isAlmostSplit_of_not_injective [Small.{w} A] (N : ModuleCat.{w} A)
     [Module.Finite A N]
     (hiN : Indecomposable N) (hinj : ¬ Injective N) :
@@ -266,7 +281,7 @@ theorem exists_isAlmostSplit_of_not_injective [Small.{w} A] (N : ModuleCat.{w} A
   exact ⟨Y₀, M₀, i', p', h', inferInstance, inferInstance, hS'⟩
 
 /-- Over an Artin algebra, a finitely generated module starts an almost-split sequence of
-`A`-modules exactly when it is indecomposable and non-injective. -/
+{lean}`A`-modules exactly when it is indecomposable and non-injective. -/
 theorem exists_isAlmostSplit_X₁_eq_iff [Small.{w} A] (N : ModuleCat.{w} A) [Module.Finite A N] :
     (∃ S : ShortComplex (ModuleCat.{w} A), S.X₁ = N ∧ S.IsAlmostSplit) ↔
       Indecomposable N ∧ ¬ Injective N := by

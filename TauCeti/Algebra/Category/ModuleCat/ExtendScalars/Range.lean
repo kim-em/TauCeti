@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The range of the linearization of a semilinear map
 
-For a ring homomorphism `f : R →+* S`, an `f`-semilinear map `g : M → N` linearizes to the
-`S`-linear map `S ⊗_{R,f} M → N`, `s ⊗ m ↦ s • g m`
-(`ModuleCat.extendScalarsHomEquivSemilinearMap`). Since the elements `1 ⊗ m` span the extension
-of scalars, the range of the linearization is the `S`-span of the image of `g`. For a Frobenius
-`φ`, this identifies the cokernel of the linearized Frobenius `1 ⊗ φ : φ^* M → M` with the
-quotient of `M` by the span of `φ(M)`.
+For a ring homomorphism {lean}`∀ {R S : Type} [CommRing R] [CommRing S] (f : R →+* S), True`, an
+$`f`-semilinear map $`g : M \to N` linearizes to the $`S`-linear map $`S \otimes_{R,f} M \to N`,
+$`s \otimes m \mapsto s \cdot g m` ({name}`ModuleCat.extendScalarsHomEquivSemilinearMap`). Since the
+elements $`1 \otimes m` span the extension of scalars, the range of the linearization is the
+$`S`-span of the image of $`g`. For a Frobenius $`\varphi`, this identifies the cokernel of the
+linearized Frobenius $`1 \otimes \varphi : \varphi^* M \to M` with the quotient of $`M` by the span
+of $`\varphi(M)`.
 
 ## Main results
 
-* `ModuleCat.range_extendScalarsHomEquivSemilinearMap_symm`: the range of the linearization of
-  `g` is the span of the range of `g`.
+* {forward}`ModuleCat.range_extendScalarsHomEquivSemilinearMap_symm`: the range of the linearization
+  of $`g` is the span of the range of $`g`.
 -/
 
 public section
@@ -34,8 +38,8 @@ namespace ModuleCat
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S)
 
-/-- The range of the linearization `s ⊗ m ↦ s • g m` of an `f`-semilinear map `g` is the
-`S`-span of the range of `g`. -/
+/-- The range of the linearization $`s \otimes m \mapsto s \cdot g m` of an {lean}`f`-semilinear map
+{lean}`g` is the {lean}`S`-span of the range of {lean}`g`. -/
 theorem range_extendScalarsHomEquivSemilinearMap_symm {M : ModuleCat.{max w v} R}
     {N : ModuleCat.{max w v} S} (g : M →ₛₗ[f] N) :
     LinearMap.range ((extendScalarsHomEquivSemilinearMap f M N).symm g).hom =

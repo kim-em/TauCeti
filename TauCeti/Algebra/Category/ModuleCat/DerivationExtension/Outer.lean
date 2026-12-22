@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extension class map of continuous outer derivations
 
-Let `A` be a topological `R`-algebra and `M` a discrete `A`-module. Every continuous derivation
-`δ` of `A` gives the self-extension `0 → M → E_δ(M) → M → 0` and hence a class in `Ext¹(M, M)`,
-computed in the abelian category of discrete `A`-modules
-(`TauCeti.DerivationExtension.extClass`). This file assembles these classes into a center-linear
-map out of the continuous outer derivations,
+Let $`A` be a topological $`R`-algebra and $`M` a discrete $`A`-module. Every continuous derivation
+$`\delta` of $`A` gives the self-extension $`0 \to M \to E_{\delta}(M) \to M \to 0` and hence a
+class in $`\operatorname{Ext}^1(M, M)`, computed in the abelian category of discrete $`A`-modules
+({name}`TauCeti.DerivationExtension.extClass`). This file assembles these classes into a
+center-linear map out of the continuous outer derivations,
 
-`OutDer_cont(A) →ₗ[Z(A)] Ext¹(M, M)`, `[δ] ↦ [E_δ(M)]`.
+the $`Z(A)`-linear map $`\operatorname{OutDer}_{\mathrm{cont}}(A) \to \operatorname{Ext}^1(M, M)`,
+$`[\delta] \mapsto [E_{\delta}(M)]`.
 
-The center-linear class map on continuous derivations is `TauCeti.DerivationExtension.extClassHom`
-in `DerivationExtension.Linear`. Invariance under an inner change
-(`TauCeti.DerivationExtension.extClass_eq_of_inner`) makes it descend to the quotient
-`TauCeti.ContinuousOuterDerivation R A` by the inner derivations.
-The descended map is natural in `M`: pushforward of the class along a module map equals
-pullback of the class of the target.
+The center-linear class map on continuous derivations is
+{name}`TauCeti.DerivationExtension.extClassHom` in
+{module}`TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Linear`. Invariance under an inner
+change ({name}`TauCeti.DerivationExtension.extClass_eq_of_inner`) makes it descend to the quotient
+{name}`TauCeti.ContinuousOuterDerivation` of $`R` and $`A` by the inner derivations. The descended
+map is natural in $`M`: pushforward of the class along a module map equals pullback of the class of
+the target.
 
-These classes are the first-order deformations of `M` in the directions of the outer derivations
-of `A`. For the completed enveloping algebra at the critical level, they are the infinitesimal
+These classes are the first-order deformations of $`M` in the directions of the outer derivations
+of $`A`. For the completed enveloping algebra at the critical level, they are the infinitesimal
 deformations of modules in Frenkel's local categories.
 
 ## Main definitions
 
-* `TauCeti.DerivationExtension.outerExtClass R M`: the induced center-linear map from the continuous
-  outer derivations to `Ext¹(M, M)`.
+* {forward}`TauCeti.DerivationExtension.outerExtClass` applied to $`R` and $`M`: the induced
+  center-linear map from the continuous outer derivations to $`\operatorname{Ext}^1(M, M)`.
 
 ## Main results
 
-* `TauCeti.DerivationExtension.outerExtClass_mk`: the class map sends the outer class of `δ` to
-  the class of `E_δ(M)`.
-* `TauCeti.DerivationExtension.outerExtClass_naturality`: naturality of the class map in `M`.
+* {forward}`TauCeti.DerivationExtension.outerExtClass_mk`: the class map sends the outer class of
+  $`\delta` to the class of $`E_{\delta}(M)`.
+* {forward}`TauCeti.DerivationExtension.outerExtClass_naturality`: naturality of the class map in
+  $`M`.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge Studies in Advanced
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge Studies in Advanced
   Mathematics 103, Cambridge University Press, 2007, for first-order deformations of modules
   over the completed enveloping algebra at the critical level.
 -/
@@ -71,8 +77,9 @@ variable [IsTopologicalAddGroup A] [SeparatelyContinuousMul A] [ContinuousConstS
 
 open continuousDerivationLieAlgebra (continuous)
 
-/-- The `R`-linear structure of the category of discrete modules, fixed once for this section so
-that every `R`-module structure on `Ext` below is elaborated through the same term. -/
+/-- The {lean}`R`-linear structure of the category of discrete modules, fixed once for this section
+so that every {lean}`R`-module structure on {name}`Ext` below is elaborated through the same term.
+-/
 noncomputable local instance : Linear R (discreteModules.{max u w} A).FullSubcategory :=
   Linear.fullSubcategory _
 
@@ -127,18 +134,19 @@ private theorem outerExtClassBase_center_smul
   exact (extClassHom R M).map_smul z D
 
 variable (R) in
-/-- **The extension class map of continuous outer derivations**: the center-linear map
-`OutDer_cont(A) → Ext¹(M, M)` sending the outer class of a continuous derivation `δ` to the class
-of the self-extension `E_δ(M)` in the category of discrete modules. It is well defined because an
-inner change `δ ↦ δ + ad b` does not change the class. The center acts on Ext through its
+/-- *The extension class map of continuous outer derivations*: the center-linear map
+$`\operatorname{OutDer}_{\mathrm{cont}}(A) \to \operatorname{Ext}^1(M, M)` sending the outer class
+of a continuous derivation $`\delta` to the class of the self-extension $`E_{\delta}(M)` in the
+category of discrete modules. It is well defined because an inner change
+$`\delta \mapsto \delta + ad b` does not change the class. The center acts on Ext through its
 canonical scalar action on the category of discrete modules. -/
 noncomputable def outerExtClass (M : (discreteModules.{max u w} A).FullSubcategory) :
     ContinuousOuterDerivation R A →ₗ[Subalgebra.center R A] Ext.{max u w} M M 1 :=
   { (outerExtClassBase M).toAddMonoidHom with
     map_smul' := outerExtClassBase_center_smul M }
 
-/-- The class map sends the outer class of a continuous derivation `δ` to the class of the
-self-extension `E_δ(M)`. -/
+/-- The class map sends the outer class of a continuous derivation $`\delta` to the class of the
+self-extension $`E_{\delta}(M)`. -/
 @[simp]
 theorem outerExtClass_mk (M : (discreteModules.{max u w} A).FullSubcategory)
     (D : continuousDerivationLieAlgebra R A) :
@@ -146,9 +154,10 @@ theorem outerExtClass_mk (M : (discreteModules.{max u w} A).FullSubcategory)
   -- Bundling the center action leaves the underlying map `outerExtClassBase` unchanged.
   (outerExtClassBase_apply M D).trans (extClassHom_apply M D)
 
-/-- **Naturality of the outer class map**: for a map `f : M ⟶ N` of discrete modules and a
-continuous outer derivation `x`, pushforward along `f` of the class of `x` for `M` equals pullback
-along `f` of the class of `x` for `N`, in `Ext¹(M, N)`. -/
+/-- *Naturality of the outer class map*: for a map $`f : M \longrightarrow N` of discrete modules
+and a continuous outer derivation {lean}`x`, pushforward along {lean}`f` of the class of {lean}`x`
+for {lean}`M` equals pullback along {lean}`f` of the class of {lean}`x` for {lean}`N`, in
+$`\operatorname{Ext}^1(M, N)`. -/
 theorem outerExtClass_naturality {M N : (discreteModules.{max u w} A).FullSubcategory}
     (f : M ⟶ N) (x : ContinuousOuterDerivation R A) :
     (outerExtClass R M x).comp (Ext.mk₀ f) (add_zero 1) =

@@ -14,6 +14,8 @@ import Mathlib.RingTheory.Finiteness.Small
 import TauCeti.Algebra.Module.Injective.Envelope.ModuleCat
 import TauCeti.RingTheory.MatlisDuality.ArtinAlgebra
 
+set_option doc.verso true
+
 /-!
 # Minimal injective resolutions over Artin algebras
 
@@ -25,7 +27,7 @@ finite and quotients of finitely generated modules are finite.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge Studies in Advanced Mathematics 36, Cambridge University Press (1995), §§II.3–4.
 -/
 

@@ -8,24 +8,29 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Projective.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated projective modules over a hereditary Noetherian ring
 
-Over a left Noetherian ring `R` whose modules all have projective dimension at most one (a left
-hereditary ring), a submodule of a finitely generated projective module is again finitely
-generated and projective: it is finitely generated since `R` is Noetherian, and projective since
-its quotient has projective dimension at most one
-(`CategoryTheory.projective_of_mono_of_hasProjectiveDimensionLE_one`). Hence the full subcategory
-`TauCeti.finiteProjectiveModules R` is closed under subobjects, so under kernels, and it has
-kernels. This covers principal ideal rings without zero divisors
-(`ModuleCat.hasProjectiveDimensionLE_one_of_isPrincipalIdealRing`), such as `ℤ`, for which this is
-the category `proj ℤ` of finitely generated free abelian groups.
+Over a left Noetherian ring $`R` whose modules all have projective dimension at most one (a left
+hereditary ring), a submodule of a finitely generated projective module is again finitely generated
+and projective: it is finitely generated since $`R` is Noetherian, and projective since its quotient
+has projective dimension at most one
+({name}`CategoryTheory.projective_of_mono_of_hasProjectiveDimensionLE_one`). Hence the full
+subcategory {name}`TauCeti.finiteProjectiveModules` of $`R` is closed under subobjects, so under
+kernels, and it has kernels. This covers principal ideal rings without zero divisors
+({name}`ModuleCat.hasProjectiveDimensionLE_one_of_isPrincipalIdealRing`), such as $`\mathbb{Z}`, for
+which this is the category $`\operatorname{proj}(\mathbb{Z})` of finitely generated free abelian
+groups.
 
 ## Main declarations
 
-* `TauCeti.isClosedUnderSubobjects_finiteProjectiveModules`: the instance
-  `(finiteProjectiveModules R).IsClosedUnderSubobjects` for a left hereditary Noetherian ring `R`.
+* {forward}`TauCeti.isClosedUnderSubobjects_finiteProjectiveModules`: the instance
+  {name}`CategoryTheory.ObjectProperty.IsClosedUnderSubobjects` for
+  {name}`TauCeti.finiteProjectiveModules` of a left hereditary Noetherian ring $`R`.
 -/
 
 public section
@@ -39,8 +44,8 @@ universe u
 variable (R : Type u) [Ring R] [IsNoetherianRing R]
   [∀ M : ModuleCat.{u} R, HasProjectiveDimensionLE M 1]
 
-/-- **Over a left hereditary Noetherian ring, finitely generated projective modules are closed
-under subobjects**: a submodule of a finitely generated projective module is finitely generated,
+/-- *Over a left hereditary Noetherian ring, finitely generated projective modules are closed
+under subobjects*: a submodule of a finitely generated projective module is finitely generated,
 and projective since its quotient has projective dimension at most one. -/
 instance isClosedUnderSubobjects_finiteProjectiveModules :
     (finiteProjectiveModules R).IsClosedUnderSubobjects where

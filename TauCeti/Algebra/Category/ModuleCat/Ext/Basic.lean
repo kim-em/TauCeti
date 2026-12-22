@@ -13,44 +13,52 @@ import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.Category.ModuleCat.Generator
 import TauCeti.Algebra.Homology.Ext.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Annihilators and vanishing of `Ext` groups of modules
+# Annihilators and vanishing of $`\operatorname{Ext}` groups of modules
 
-For modules `N` and `M` over a commutative ring `R`, the `R`-module `Ext N M n` is killed both by
-the annihilator of `N` and by the annihilator of `M`, since multiplication by `r` on `Ext N M n`
-is induced by multiplication by `r` on either argument. In particular `Ext N M n` vanishes when
-these two annihilators are comaximal, for example `Ext (R ⧸ I) M n = 0` when `I M = M` for a
-finite module `M`. A map out of a finite free module with image in `I F`, for an ideal `I` killing
-`N`, is a combination of maps with coefficients in `I`, so it induces zero on `Ext N - n`; for
-`N` the residue field of a local ring this is the property of minimal free presentations used to
-compute depths.
+For modules $`N` and $`M` over a commutative ring $`R`, the $`R`-module
+$`\operatorname{Ext}(N, M, n)` is killed both by the annihilator of $`N` and by the annihilator of
+$`M`, since multiplication by $`r` on $`\operatorname{Ext}(N, M, n)` is induced by multiplication by
+$`r` on either argument. In particular $`\operatorname{Ext}(N, M, n)` vanishes when these two
+annihilators are comaximal, for example $`\operatorname{Ext} (R / I) M n = 0` when $`I M = M` for a
+finite module $`M`. A map out of a finite free module with image in $`I F`, for an ideal $`I`
+killing $`N`, is a combination of maps with coefficients in $`I`, so it induces zero on
+$`\operatorname{Ext} N - n`; for $`N` the residue field of a local ring this is the property of
+minimal free presentations used to compute depths.
 
-Over any ring `R`, a finitely generated projective module `P` is a retract of a finite power of
-any generator `G`, so `Ext M P j` vanishes as soon as `Ext M G j` does.
+Over any ring $`R`, a finitely generated projective module $`P` is a retract of a finite power of
+any generator $`G`, so $`\operatorname{Ext}(M, P, j)` vanishes as soon as
+$`\operatorname{Ext}(M, G, j)` does.
 
-A module with zero dual has vanishing `Ext` into a projective-injective module in every
-degree. This gives dimension shifting along a projective-injective embedding even in degree zero.
+A module with zero dual has vanishing $`\operatorname{Ext}` into a projective-injective module in
+every degree. This gives dimension shifting along a projective-injective embedding even in degree
+zero.
 
 ## Main results
 
-* `ModuleCat.subsingleton_ext_of_projective_of_injective`: `Ext T I i` vanishes when `T` has zero
-  dual and `I` is projective-injective.
-* `ModuleCat.subsingleton_ext_iff_of_shortExact`: dimension shifting for such `T` along a short
-  exact sequence `0 → X → I → Z → 0` with `I` projective-injective: vanishing of `Ext T Z i` is
-  equivalent to vanishing of `Ext T X (i + 1)`, for every `i` including zero.
-* `ModuleCat.subsingleton_ext_cokernel_iff`: its case of the cokernel sequence of a monomorphism
-  `f : M ⟶ I`.
-* `CategoryTheory.Abelian.Ext.smul_eq_zero_of_mem_annihilator_left` and
-  `CategoryTheory.Abelian.Ext.smul_eq_zero_of_mem_annihilator_right`: elements of the annihilator
-  of either argument act by zero on `Ext N M n`.
-* `CategoryTheory.Abelian.Ext.subsingleton_of_annihilator_sup_eq_top`: `Ext N M n` vanishes when
-  the annihilators of `N` and `M` are comaximal.
-* `CategoryTheory.Abelian.Ext.comp_mk₀_eq_zero_of_range_le_smul_top`: if `I` annihilates `N`, a map
-  `K ⟶ F` from a finite free module with image in `I • ⊤` induces zero on `Ext N - n`.
-* `TauCeti.subsingleton_ext_of_subsingleton_ext_generator`: if `Ext M G j` vanishes for a
-  generator `G`, then so does
-  `Ext M P j` for every finitely generated projective module `P`.
+* {forward}`ModuleCat.subsingleton_ext_of_projective_of_injective`: $`\operatorname{Ext}(T, I, i)`
+  vanishes when $`T` has zero dual and $`I` is projective-injective.
+* {forward}`ModuleCat.subsingleton_ext_iff_of_shortExact`: dimension shifting for such $`T` along a
+  short exact sequence $`0 \to X \to I \to Z \to 0` with $`I` projective-injective: vanishing of
+  $`\operatorname{Ext}(T, Z, i)` is equivalent to vanishing of $`\operatorname{Ext}(T, X, i + 1)`,
+  for every $`i` including zero.
+* {forward}`ModuleCat.subsingleton_ext_cokernel_iff`: its case of the cokernel sequence of a
+  monomorphism $`f : M \longrightarrow I`.
+* {forward}`CategoryTheory.Abelian.Ext.smul_eq_zero_of_mem_annihilator_left` and
+  {forward}`CategoryTheory.Abelian.Ext.smul_eq_zero_of_mem_annihilator_right`: elements of the
+  annihilator of either argument act by zero on $`\operatorname{Ext}(N, M, n)`.
+* {forward}`CategoryTheory.Abelian.Ext.subsingleton_of_annihilator_sup_eq_top`:
+  $`\operatorname{Ext}(N, M, n)` vanishes when the annihilators of $`N` and $`M` are comaximal.
+* {forward}`CategoryTheory.Abelian.Ext.comp_mk₀_eq_zero_of_range_le_smul_top`: if $`I` annihilates
+  $`N`, a map $`K \longrightarrow F` from a finite free module with image in $`I \cdot \top` induces
+  zero on $`\operatorname{Ext} N - n`.
+* {forward}`TauCeti.subsingleton_ext_of_subsingleton_ext_generator`: if
+  $`\operatorname{Ext}(M, G, j)` vanishes for a generator $`G`, then so does
+  $`\operatorname{Ext}(M, P, j)` for every finitely generated projective module $`P`.
 -/
 
 public section
@@ -80,10 +88,11 @@ theorem subsingleton_ext_of_projective_of_injective {T I : ModuleCat.{v} A}
     refine (Module.forall_dual_apply_eq_zero_iff A (f.hom x)).mp fun φ ↦ ?_
     simpa using LinearMap.congr_fun (hT.elim (φ ∘ₗ f.hom) 0) x
 
-/-- If `T` has zero regular-module dual and `0 → X → I → Z → 0` is short exact with `I`
-projective-injective, then vanishing of `Ext T Z i` is equivalent to vanishing of `Ext T X (i + 1)`
-for every `i`, including zero: all Ext groups from `T` into `I` vanish, so the connecting map
-`Extⁱ(T, Z) → Extⁱ⁺¹(T, X)` is bijective. -/
+/-- If {lean}`T` has zero regular-module dual and $`0 \to X \to I \to Z \to 0` is short exact with
+$`I` projective-injective, then vanishing of $`\operatorname{Ext}(T, Z, i)` is equivalent to
+vanishing of $`\operatorname{Ext}(T, X, i + 1)` for every {lean}`i`, including zero: all Ext groups
+from {lean}`T` into $`I` vanish, so the connecting map
+$`\operatorname{Ext}^i(T, Z) \to \operatorname{Ext}^{i+1}(T, X)` is bijective. -/
 theorem subsingleton_ext_iff_of_shortExact {S : ShortComplex (ModuleCat.{v} A)} (hS : S.ShortExact)
     [Projective S.X₂] [Injective S.X₂] {T : ModuleCat.{v} A} (hT : Subsingleton (T →ₗ[A] A))
     (i : ℕ) : Subsingleton (Ext T S.X₃ i) ↔ Subsingleton (Ext T S.X₁ (i + 1)) := by
@@ -93,10 +102,10 @@ theorem subsingleton_ext_iff_of_shortExact {S : ShortComplex (ModuleCat.{v} A)} 
   obtain ⟨y, rfl⟩ := Ext.covariant_sequence_exact₃ T hS x rfl (h₁.elim _ _)
   rw [(subsingleton_ext_of_projective_of_injective (I := S.X₂) hT i).elim y 0, Ext.zero_comp]
 
-/-- If `T` has zero regular-module dual and `f : M ⟶ I` is a monomorphism into a
-projective-injective module, then vanishing of `Ext T (cokernel f) i` is equivalent to
-vanishing of `Ext T M (i + 1)` for every `i`, including zero. This is
-`ModuleCat.subsingleton_ext_iff_of_shortExact` for the cokernel sequence of `f`. -/
+/-- If {lean}`T` has zero regular-module dual and $`f : M \longrightarrow I` is a monomorphism into
+a projective-injective module, then vanishing of {lean}`Ext T (cokernel f) i` is equivalent to
+vanishing of {lean}`Ext T M (i + 1)` for every {lean}`i`, including zero. This is
+{name}`ModuleCat.subsingleton_ext_iff_of_shortExact` for the cokernel sequence of {lean}`f`. -/
 theorem subsingleton_ext_cokernel_iff {T M I : ModuleCat.{v} A} (f : M ⟶ I)
     [Mono f] [Projective I] [Injective I] (hT : Subsingleton (T →ₗ[A] A)) (i : ℕ) :
     Subsingleton (Ext T (cokernel f) i) ↔ Subsingleton (Ext T M (i + 1)) :=
@@ -109,21 +118,21 @@ namespace CategoryTheory.Abelian
 
 variable {R : Type u} [CommRing R] [Small.{v} R] {N M : ModuleCat.{v} R}
 
-/-- An element of the annihilator of `N` acts by zero on `Ext N M n`. This restates
-`Ext.postcomp_smul_id_eq_zero_of_mem_annihilator` as a statement about the scalar action. -/
+/-- An element of the annihilator of {lean}`N` acts by zero on {lean}`Ext N M n`. This restates
+{name}`Ext.postcomp_smul_id_eq_zero_of_mem_annihilator` as a statement about the scalar action. -/
 theorem Ext.smul_eq_zero_of_mem_annihilator_left {r : R} (hr : r ∈ Module.annihilator R N)
     {n : ℕ} (x : Ext N M n) : r • x = 0 := by
   simpa [Ext.mk₀_smul] using
     congrArg (fun f ↦ f.hom x) (Ext.postcomp_smul_id_eq_zero_of_mem_annihilator (M := M) hr n)
 
-/-- An element of the annihilator of `M` acts by zero on `Ext N M n`. -/
+/-- An element of the annihilator of {lean}`M` acts by zero on {lean}`Ext N M n`. -/
 theorem Ext.smul_eq_zero_of_mem_annihilator_right {r : R} (hr : r ∈ Module.annihilator R M)
     {n : ℕ} (x : Ext N M n) : r • x = 0 := by
   have : r • 𝟙 M = 0 := by
     simp [← ModuleCat.lsmul_eq_smul_id, Module.mem_annihilator_iff_lsmul_eq_zero.mp hr]
   simp [Ext.smul_eq_comp_mk₀, this]
 
-/-- `Ext N M n` vanishes when the annihilators of `N` and `M` are comaximal. -/
+/-- {lean}`Ext N M n` vanishes when the annihilators of {lean}`N` and {lean}`M` are comaximal. -/
 theorem Ext.subsingleton_of_annihilator_sup_eq_top
     (h : Module.annihilator R N ⊔ Module.annihilator R M = ⊤) (n : ℕ) :
     Subsingleton (Ext N M n) := by
@@ -132,8 +141,9 @@ theorem Ext.subsingleton_of_annihilator_sup_eq_top
   rw [← one_smul R z, ← hab, add_smul, smul_eq_zero_of_mem_annihilator_left ha,
     smul_eq_zero_of_mem_annihilator_right hb, add_zero]
 
-/-- Let the ideal `I` annihilate `N`, and let `f : K ⟶ F` be a map out of a finite free module
-whose image lies in `I • F`. Then `f` induces the zero map `Ext N K n → Ext N F n`. -/
+/-- Let the ideal {lean}`I` annihilate {lean}`N`, and let $`f : K \longrightarrow F` be a map out of
+a finite free module whose image lies in $`I \cdot F`. Then {lean}`f` induces the zero map
+{lean}`Ext N K n → Ext N F n`. -/
 theorem Ext.comp_mk₀_eq_zero_of_range_le_smul_top {K F : ModuleCat.{v} R} [Module.Free R K]
     [Module.Finite R K] {I : Ideal R} (hI : I ≤ Module.annihilator R N) (f : K ⟶ F)
     (hf : LinearMap.range f.hom ≤ I • ⊤) {n : ℕ} (x : Ext N K n) :
@@ -169,8 +179,8 @@ open CategoryTheory.Abelian CategoryTheory.Limits
 
 variable {R : Type u} [Ring R] [Small.{v} R]
 
-/-- If `Ext^j(M, G)` vanishes for a generator `G`, so does `Ext^j(M, P)` for a finitely
-generated projective module `P`. -/
+/-- If $`\operatorname{Ext}^j(M, G)` vanishes for a generator {lean}`G`, so does
+$`\operatorname{Ext}^j(M, P)` for a finitely generated projective module {lean}`P`. -/
 theorem subsingleton_ext_of_subsingleton_ext_generator {M G P : ModuleCat.{v} R} {j : ℕ}
     [Module.IsGenerator R G] [Module.Finite R P] [Projective P] (h : Subsingleton (Ext M G j)) :
     Subsingleton (Ext M P j) := by

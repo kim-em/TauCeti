@@ -11,32 +11,37 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.RingTheory.Finiteness.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # All modules over an algebra, as a home for coproduct tensor products
 
-`HopfModuleCat k H` is the category of all left `H`-modules with carriers in the universe of the
-scalar field `k`. It is a type synonym of the native `ModuleCat.{u} H`, with the same category,
-preadditive, `k`-linear and abelian structures. The synonym keeps the tensor product over `k`
-through the coproduct of a bialgebra, installed in
-`TauCeti.Algebra.Category.HopfModuleCat.Monoidal`, separate from Mathlib's tensor product over
-`H`, which exists on `ModuleCat H` whenever `H` is commutative.
+{forward}`TauCeti.HopfModuleCat` $`k` $`H` is the category of all left $`H`-modules with carriers in
+the universe of the scalar field $`k`. It is a type synonym of the native {name}`ModuleCat` $`H` (in
+universe $`u`), with the same category, preadditive, $`k`-linear and abelian structures. The synonym
+keeps the tensor product over $`k` through the coproduct of a bialgebra, installed in
+{module -checked}`TauCeti.Algebra.Category.HopfModuleCat.Monoidal`, separate from Mathlib's tensor
+product over $`H`, which exists on {name}`ModuleCat` $`H` whenever $`H` is commutative.
 
 Its objects are not Hopf modules in the sense of Larson–Sweedler, which also carry a coaction;
 the name records that this is the category of all modules containing Tau Ceti's
-`FiniteHopfModuleCat k H` of finite-dimensional modules as a full subcategory.
+$`\operatorname{FiniteHopfModuleCat}(k, H)` of finite-dimensional modules as a full subcategory.
 
-The underlying category requires only a `k`-algebra. The scalar-field action on an object is
-restriction of scalars along `algebraMap k H`.
+The underlying category requires only a $`k`-algebra. The scalar-field action on an object is
+restriction of scalars along {name}`algebraMap` from $`k` to $`H` (written algebraMap k H).
 
 ## Main declarations
 
-* `TauCeti.HopfModuleCat k H`: all left `H`-modules in the universe of `k`.
-* `TauCeti.HopfModuleCat.instEnoughProjectives`, `TauCeti.HopfModuleCat.instEnoughInjectives`,
-  `TauCeti.HopfModuleCat.instEnoughProjectivesOfFinite`, and
-  `TauCeti.HopfModuleCat.instEnoughInjectivesOfFinite`: enough projectives and enough injectives on
-  `HopfModuleCat k H` when `H` is `u`-small or finitely generated as a `k`-module.
-* `TauCeti.HopfModuleCat.forgetToModule`: the faithful forgetful functor to `k`-modules.
+* {forward}`TauCeti.HopfModuleCat` $`k` $`H`: all left $`H`-modules in the universe of $`k`.
+* {forward}`TauCeti.HopfModuleCat.instEnoughProjectives`,
+  {forward}`TauCeti.HopfModuleCat.instEnoughInjectives`,
+  {forward}`TauCeti.HopfModuleCat.instEnoughProjectivesOfFinite`, and
+  {forward}`TauCeti.HopfModuleCat.instEnoughInjectivesOfFinite`: enough projectives and enough
+  injectives on {forward}`TauCeti.HopfModuleCat` $`k` $`H` when $`H` is $`u`-small or finitely
+  generated as a $`k`-module.
+* {forward}`TauCeti.HopfModuleCat.forgetToModule`: the faithful forgetful functor to $`k`-modules.
 -/
 
 public noncomputable section
@@ -47,10 +52,10 @@ namespace TauCeti
 
 universe u v
 
-/-- All left modules over `H`, with carriers in the universe of the scalar field `k`.
+/-- All left modules over {lean}`H`, with carriers in the universe of the scalar field $`k`.
 
-This is the native category `ModuleCat.{u} H`; the separate name keeps tensor products over the
-scalar field, through a coproduct, apart from tensor products over a commutative `H`. -/
+This is the native category {lean}`ModuleCat.{u} H`; the separate name keeps tensor products over
+the scalar field, through a coproduct, apart from tensor products over a commutative {lean}`H`. -/
 -- Expose the type synonym so that the native module-category constructors and projections apply.
 -- Implicit reducibility lets tactics typecheck those projections, without allowing instance
 -- search to inherit tensor products over `H`.
@@ -89,7 +94,7 @@ variable {k H}
 abbrev of (V : Type u) [AddCommGroup V] [Module H V] : HopfModuleCat k H :=
   ModuleCat.of H V
 
-/-- Interpret an `H`-linear map as a morphism of modules. -/
+/-- Interpret an {lean}`H`-linear map as a morphism of modules. -/
 abbrev ofHom {V W : Type u} [AddCommGroup V] [Module H V] [AddCommGroup W] [Module H W]
     (f : V →ₗ[H] W) : of (k := k) (H := H) V ⟶ of (k := k) (H := H) W :=
   ModuleCat.ofHom f
@@ -127,13 +132,13 @@ section Small
 
 variable (k : Type u) (H : Type v) [Ring H] [Small.{u} H]
 
-/-- When `H` is small in the universe of `k`, `HopfModuleCat k H` inherits enough projectives from
-`ModuleCat.{u} H`. -/
+/-- When {lean}`H` is small in the universe of {lean}`k`, {lean}`HopfModuleCat k H` inherits enough
+projectives from {lean}`ModuleCat.{u} H`. -/
 instance instEnoughProjectives : EnoughProjectives (HopfModuleCat k H) :=
   inferInstanceAs (EnoughProjectives (ModuleCat.{u} H))
 
-/-- When `H` is small in the universe of `k`, `HopfModuleCat k H` inherits enough injectives from
-`ModuleCat.{u} H`. -/
+/-- When {lean}`H` is small in the universe of {lean}`k`, {lean}`HopfModuleCat k H` inherits enough
+injectives from {lean}`ModuleCat.{u} H`. -/
 instance instEnoughInjectives : EnoughInjectives (HopfModuleCat k H) :=
   inferInstanceAs (EnoughInjectives (ModuleCat.{u} H))
 
@@ -143,14 +148,14 @@ section Finite
 
 variable (k : Type u) [Semiring k] (H : Type v) [Ring H] [Module k H] [Module.Finite k H]
 
-/-- When `H` is finitely generated as a `k`-module, `HopfModuleCat k H` has enough projectives
-without an explicit `Small` hypothesis. -/
+/-- When {lean}`H` is finitely generated as a {lean}`k`-module, {lean}`HopfModuleCat k H` has enough
+projectives without an explicit {name}`Small` hypothesis. -/
 instance instEnoughProjectivesOfFinite : EnoughProjectives (HopfModuleCat k H) := by
   have := Module.Finite.small k H
   exact inferInstance
 
-/-- When `H` is finitely generated as a `k`-module, `HopfModuleCat k H` has enough injectives
-without an explicit `Small` hypothesis. -/
+/-- When {lean}`H` is finitely generated as a {lean}`k`-module, {lean}`HopfModuleCat k H` has enough
+injectives without an explicit {name}`Small` hypothesis. -/
 instance instEnoughInjectivesOfFinite : EnoughInjectives (HopfModuleCat k H) := by
   have := Module.Finite.small k H
   exact inferInstance
@@ -177,7 +182,7 @@ native linear map. -/
 @[simp]
 theorem hom_smul {M N : HopfModuleCat k H} (c : k) (f : M ⟶ N) : (c • f).hom = c • f.hom := (rfl)
 
-/-- Forget the `H`-action by native restriction of scalars to `k`. -/
+/-- Forget the {lean}`H`-action by native restriction of scalars to {lean}`k`. -/
 abbrev forgetToModule : HopfModuleCat k H ⥤ ModuleCat.{u} k :=
   ModuleCat.restrictScalars (algebraMap k H)
 

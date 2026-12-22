@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Injective.Envelope.ModuleCat
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 
+set_option doc.verso true
+
 /-!
 # Realizing a subquotient as an essential submodule of a quotient
 

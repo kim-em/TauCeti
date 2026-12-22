@@ -11,33 +11,37 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.CategoryTheory.ObjectProperty.KilledBy
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Ideal.IdempotentFG
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules annihilated by an idempotent ideal
 
-For an idempotent ideal `I` of a ring `R`, modules annihilated by `I` form a
+For an idempotent ideal $`I` of a ring $`R`, modules annihilated by $`I` form a
 Serre class. This supplies the Serre class of almost zero modules used to construct the
-almost category. No flatness assumption on `I` or its tensor square is needed.
+almost category. No flatness assumption on $`I` or its tensor square is needed.
 
-For a commutative ring, idempotence is necessary: closure under extensions, applied to the
-kernel sequence of `R / I² → R / I`, forces `I` to annihilate `R / I²`, hence `I ⊆ I²`.
-Thus, for `R`-modules in the universe of `R`, annihilation by an ideal of a commutative ring
-is a Serre property exactly for idempotent ideals.
+For a commutative ring, idempotence is necessary: closure under extensions, applied to the kernel
+sequence of $`R / I^2 \to R / I`, forces $`I` to annihilate $`R / I^2`, hence $`I \subseteq I^2`.
+Thus, for $`R`-modules in the universe of $`R`, annihilation by an ideal of a commutative ring is a
+Serre property exactly for idempotent ideals.
 
-Over a domain the only idempotent principal ideals are `0` and `R`, so annihilation by a single
-element `a` is a Serre property exactly when `a` is zero or a unit. For `R = ℤ`: abelian groups
-killed by a fixed integer `n` form a Serre class only for `n ∈ {0, 1, -1}`. In particular, for
-`d ≥ 2` and `m ≥ 1`, the groups killed by `dᵐ` are not closed under extensions (`ℤ/d²ᵐ` is an
-extension of `ℤ/dᵐ` by itself), whereas the groups killed by some power of `d` are a Serre class.
+Over a domain the only idempotent principal ideals are $`0` and $`R`, so annihilation by a single
+element $`a` is a Serre property exactly when $`a` is zero or a unit. For $`R = \mathbb{Z}`: abelian
+groups killed by a fixed integer $`n` form a Serre class only for $`n \in \{0, 1, -1\}`. In
+particular, for $`d \ge 2` and $`m \ge 1`, the groups killed by $`d^m` are not closed under
+extensions ($`\mathbb{Z}/d^{2m}` is an extension of $`\mathbb{Z}/d^m` by itself), whereas the groups
+killed by some power of $`d` are a Serre class.
 
-A natural number `e` kills a module in the categorical sense of
-`CategoryTheory.ObjectProperty.isKilledBy`, `e • 𝟙 M = 0`, exactly when it annihilates every
-element (`ModuleCat.prop_isKilledBy_iff`).
+A natural number $`e` kills a module in the categorical sense of
+{name}`CategoryTheory.ObjectProperty.isKilledBy`, $`e \cdot 𝟙 M = 0`, exactly when it annihilates
+every element ({forward}`ModuleCat.prop_isKilledBy_iff`).
 
 ## References
 
-* O. Gabber and L. Ramero, *Almost ring theory*, §2.2, (2.2.2).
-* P. Scholze, *Perfectoid spaces*, §4, Lemma 4.2.
+* O. Gabber and L. Ramero, _Almost ring theory_, §2.2, (2.2.2).
+* P. Scholze, _Perfectoid spaces_, §4, Lemma 4.2.
 -/
 
 public section
@@ -72,8 +76,8 @@ theorem isSerreClass_isTorsionBySet {R : Type u} [Ring R] (I : Ideal R)
 
 variable {R : Type u} [CommRing R]
 
-/-- If modules in the universe of `R` killed by `I` are closed under extensions,
-then `I` is idempotent. -/
+/-- If modules in the universe of {lean}`R` killed by {lean}`I` are closed under extensions,
+then {lean}`I` is idempotent. -/
 theorem isIdempotentElem_of_isClosedUnderExtensions_isTorsionBySet (I : Ideal R)
     (h : ObjectProperty.IsClosedUnderExtensions
       (fun M : ModuleCat.{u} R ↦ Module.IsTorsionBySet R M (I : Set R))) : IsIdempotentElem I := by
@@ -99,8 +103,8 @@ theorem isIdempotentElem_of_isClosedUnderExtensions_isTorsionBySet (I : Ideal R)
     simpa [Algebra.smul_def] using
       (hmid (x := Quotient.mk (I * I) 1) (a := ⟨r, hr⟩))) : I * I = I)
 
-/-- Modules in the universe of `R` annihilated by `I` form a Serre class exactly when
-`I` is idempotent. -/
+/-- Modules in the universe of {lean}`R` annihilated by {lean}`I` form a Serre class exactly when
+{lean}`I` is idempotent. -/
 theorem isSerreClass_isTorsionBySet_iff (I : Ideal R) :
     ObjectProperty.IsSerreClass
       (fun M : ModuleCat.{u} R ↦ Module.IsTorsionBySet R M (I : Set R)) ↔
@@ -112,8 +116,8 @@ end Ideal
 
 namespace ModuleCat
 
-/-- A natural number `e` kills a module, as an object of `ModuleCat R`, exactly when it annihilates
-every element. -/
+/-- A natural number {lean}`e` kills a module, as an object of {lean}`ModuleCat R`, exactly when it
+annihilates every element. -/
 theorem prop_isKilledBy_iff {R : Type u} [Ring R] (e : ℕ) (M : ModuleCat.{v} R) :
     ObjectProperty.isKilledBy (ModuleCat.{v} R) e M ↔ ∀ x : M, e • x = 0 := by
   rw [ObjectProperty.prop_isKilledBy_iff]
@@ -125,8 +129,8 @@ end ModuleCat
 
 namespace TauCeti
 
-/-- Over a domain, modules in the universe of `R` killed by a single element `a` form a Serre
-class exactly when `a` is zero or a unit. -/
+/-- Over a domain, modules in the universe of {lean}`R` killed by a single element {lean}`a` form a
+Serre class exactly when {lean}`a` is zero or a unit. -/
 theorem isSerreClass_isTorsionBy_iff {R : Type u} [CommRing R] [IsDomain R] (a : R) :
     ObjectProperty.IsSerreClass (fun M : ModuleCat.{u} R ↦ Module.IsTorsionBy R M a) ↔
       a = 0 ∨ IsUnit a := by

@@ -8,27 +8,35 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.CategoryTheory.Pi.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over a finite product of rings
 
-Let `πᵢ : C →+* Bᵢ` be a finite family of maps of commutative rings exhibiting `C` as the product
-`∏ Bᵢ`, that is with `RingHom.pi π : C →+* ∀ i, Bᵢ` bijective. Then a `C`-module `M` is the
-product of its extensions of scalars: `m ↦ (1 ⊗ m)ᵢ` is a bijection `M → ∀ i, Bᵢ ⊗_C M`
-(`ModuleCat.bijective_pi_extendScalars_one_tmul`). It is the splitting
-`TensorProduct.equivPiOfBijective` along the isomorphism `C ≅ ∀ i, Bᵢ`, `c ↦ (c • 1)ᵢ`.
+Let $`\pi_i : C \to B_i` be a finite family of maps of commutative rings exhibiting $`C` as the
+product $`\prod B_i`, that is with the ring homomorphism {name}`RingHom.pi` of the $`\pi_i`,
+$`C \to \prod_i B_i`, bijective. Then a $`C`-module $`M` is the product of its extensions of
+scalars: $`m \mapsto (1 \otimes m)_i` is a bijection
+$`M \to \prod_i B_i \otimes_C M` ({forward}`ModuleCat.bijective_pi_extendScalars_one_tmul`). It is
+the splitting {name}`TensorProduct.equivPiOfBijective` along the isomorphism $`C \cong \prod_i B_i`,
+$`c \mapsto (c \cdot 1)_i`.
 
-Consequently the functor `M ↦ (Bᵢ ⊗_C M)ᵢ` from `C`-modules to families of `Bᵢ`-modules is an
-equivalence of categories (`ModuleCat.isEquivalence_pi'ExtendScalars`). A family `(Nᵢ)` comes
-from the `C`-module `∀ i, Nᵢ`, on which `C` acts through the `πᵢ`. This is the algebraic form of
-the statement that quasi-coherent modules on a finite disjoint union of affine schemes are
-families of quasi-coherent modules on the pieces.
+Consequently the functor $`M \mapsto (B_i \otimes_C M)_i` from $`C`-modules to families of
+$`B_i`-modules is an equivalence of categories
+({forward}`ModuleCat.isEquivalence_pi'ExtendScalars`). A family $`(N_i)` comes from the $`C`-module
+{forward_lean}`∀ i, Nᵢ`, on which $`C` acts through the $`\pi_i`. This is the algebraic form of the
+statement that quasi-coherent modules on a finite disjoint union of affine schemes are families of
+quasi-coherent modules on the pieces.
 
 ## Main declarations
 
-* `ModuleCat.bijective_pi_extendScalars_one_tmul`: `m ↦ (1 ⊗ m)ᵢ` is bijective.
-* `ModuleCat.fullyFaithfulPi'ExtendScalars`: `M ↦ (Bᵢ ⊗_C M)ᵢ` is fully faithful.
-* `ModuleCat.isEquivalence_pi'ExtendScalars`: it is an equivalence of categories.
+* {forward}`ModuleCat.bijective_pi_extendScalars_one_tmul`: $`m \mapsto (1 \otimes m)_i` is
+  bijective.
+* {forward}`ModuleCat.fullyFaithfulPi'ExtendScalars`: $`M \mapsto (B_i \otimes_C M)_i` is fully
+  faithful.
+* {forward}`ModuleCat.isEquivalence_pi'ExtendScalars`: it is an equivalence of categories.
 -/
 
 public section
@@ -43,9 +51,10 @@ namespace ModuleCat
 variable {ι : Type w} {C : Type u} [CommRing C] {B : ι → Type u} [∀ i, CommRing (B i)]
   {π : ∀ i, C →+* B i}
 
-/-- If `πᵢ : C →+* Bᵢ` is a finite family exhibiting `C` as the product of the `Bᵢ`, then every
-`C`-module `M` is the product of its extensions of scalars along the `πᵢ`: the map
-`m ↦ (1 ⊗ m)ᵢ` from `M` to `∀ i, Bᵢ ⊗_C M` is bijective. -/
+/-- If $`\pi_i : C \to B_i` is a finite family exhibiting {lean}`C` as the product of the $`B_i`,
+then every {lean}`C`-module {lean}`M` is the product of its extensions of scalars along the
+$`\pi_i`: the map $`m \mapsto (1 \otimes m)_i` from {lean}`M` to $`\prod_i B_i \otimes_C M` is
+bijective. -/
 theorem bijective_pi_extendScalars_one_tmul [Finite ι] (hπ : Function.Bijective (RingHom.pi π))
     (M : ModuleCat.{max u w} C) :
     Function.Bijective fun (m : M) (i : ι) ↦
@@ -60,9 +69,10 @@ theorem bijective_pi_extendScalars_one_tmul [Finite ι] (hπ : Function.Bijectiv
     funext fun m ↦ funext fun i ↦ TensorProduct.equivPiOfBijective_apply _ _ m i
   exact hu ▸ u.bijective
 
-/-- The bijection `m ↦ (1 ⊗ m)ᵢ` of `ModuleCat.bijective_pi_extendScalars_one_tmul`, as a linear
-equivalence from `M` to the product of the restrictions of scalars of `Bᵢ ⊗_C M`. Its components
-are the units of the adjunctions between extension and restriction of scalars. -/
+/-- The bijection $`m \mapsto (1 \otimes m)_i` of
+{name}`ModuleCat.bijective_pi_extendScalars_one_tmul`, as a linear equivalence from {lean}`M` to the
+product of the restrictions of scalars of $`B_i \otimes_C M`. Its components are the units of the
+adjunctions between extension and restriction of scalars. -/
 noncomputable def piExtendScalarsLinearEquiv [Finite ι] (hπ : Function.Bijective (RingHom.pi π))
     (M : ModuleCat.{max u w} C) :
     M ≃ₗ[C] ∀ i, (restrictScalars (π i)).obj ((extendScalars (π i)).obj M) :=
@@ -81,14 +91,15 @@ lemma piExtendScalarsLinearEquiv_apply [Finite ι] (hπ : Function.Bijective (Ri
   extendRestrictScalarsAdj_unit_app_apply (π i) M m
 
 variable (π) in
-/-- The functor sending a `C`-module `M` to the family of its extensions of scalars
-`Bᵢ ⊗_C M` along a family of ring maps `πᵢ : C →+* Bᵢ`. -/
+/-- The functor sending a {lean}`C`-module $`M` to the family of its extensions of scalars
+$`B_i \otimes_C M` along a family of ring maps $`\pi_i : C \to B_i`. -/
 noncomputable abbrev pi'ExtendScalars : ModuleCat.{max u w} C ⥤ ∀ i, ModuleCat.{max u w} (B i) :=
   Functor.pi' fun i ↦ extendScalars (π i)
 
-/-- If `πᵢ : C →+* Bᵢ` is a finite family exhibiting `C` as the product of the `Bᵢ`, then
-`M ↦ (Bᵢ ⊗_C M)ᵢ` is fully faithful: a family of `Bᵢ`-linear maps `Bᵢ ⊗_C M ⟶ Bᵢ ⊗_C M'` is
-the family of extensions of scalars of a unique `C`-linear map `M ⟶ M'`. -/
+/-- If $`\pi_i : C \to B_i` is a finite family exhibiting {lean}`C` as the product of the $`B_i`,
+then $`M \mapsto (B_i \otimes_C M)_i` is fully faithful: a family of $`B_i`-linear maps
+$`B_i \otimes_C M \longrightarrow B_i \otimes_C M'` is the family of extensions of scalars of a
+unique {lean}`C`-linear map $`M \longrightarrow M'`. -/
 noncomputable def fullyFaithfulPi'ExtendScalars [Finite ι]
     (hπ : Function.Bijective (RingHom.pi π)) : (pi'ExtendScalars π).FullyFaithful where
   preimage {M M'} g := ofHom ((piExtendScalarsLinearEquiv hπ M').symm.toLinearMap ∘ₗ
@@ -104,9 +115,9 @@ noncomputable def fullyFaithfulPi'ExtendScalars [Finite ι]
     -- Both sides are `1 ⊗ φ m`, by the definitions of the unit and of `homEquiv`.
     exact (ExtendScalars.map_tmul (π i) φ 1 m).symm
 
-/-- If `πᵢ : C →+* Bᵢ` is a finite family exhibiting `C` as the product of the `Bᵢ`, then
-extension of scalars along the `πᵢ` is an equivalence between `C`-modules and families of
-`Bᵢ`-modules. -/
+/-- If $`\pi_i : C \to B_i` is a finite family exhibiting {lean}`C` as the product of the $`B_i`,
+then extension of scalars along the $`\pi_i` is an equivalence between {lean}`C`-modules and
+families of $`B_i`-modules. -/
 theorem isEquivalence_pi'ExtendScalars [Finite ι] (hπ : Function.Bijective (RingHom.pi π)) :
     (pi'ExtendScalars π).IsEquivalence := by
   have hff := fullyFaithfulPi'ExtendScalars hπ

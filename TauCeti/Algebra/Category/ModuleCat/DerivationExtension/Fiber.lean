@@ -7,20 +7,26 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.CentralCharacter.Derivation
 public import TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivation extensions on the fiber of a parameter module
 
-Let `Z` be the center of a topological algebra `A`, and `D` a continuous `Z`-linear family of
-continuous derivations parametrized by a `Z`-module `Ω`. For a discrete module `M` with strict
-central character `χ`, the operator `D ξ a` on `M` depends only on the class of `ξ` modulo the
-closure of `(ker χ) • Ω` (see `CentralCharacter.Derivation`).
+Let $`Z` be the center of a topological algebra $`A`, and $`D` a continuous $`Z`-linear family of
+continuous derivations parametrized by a $`Z`-module $`\Omega`. For a discrete module $`M` with
+strict central character $`\chi`, the operator $`D \xi a` on $`M` depends only on the class of
+$`\xi` modulo the closure of $`(\ker \chi) \cdot \Omega` (see
+{module}`TauCeti.Algebra.Category.ModuleCat.CentralCharacter.Derivation`).
 
-`DerivationExtension.fiberExtClass` descends the center-linear class map `extClassHom` to the
-parameter fiber. Its naturality in `M` is the fiber analogue of
-`DerivationExtension.outerExtClass_naturality` in `DerivationExtension.Outer`. The classes live
-in the category of all discrete modules: the extension need not have strict character `χ`.
-No topology on `Ext` is used.
+{forward (full := TauCeti.DerivationExtension.fiberExtClass)}`DerivationExtension.fiberExtClass`
+descends the center-linear class map {forward_lean (ns := TauCeti.DerivationExtension)}`extClassHom`
+to the parameter fiber. Its naturality in $`M` is the fiber analogue of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Outer")}`TauCeti.DerivationExtension.outerExtClass_naturality`
+in {module -checked}`TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Outer`. The classes
+live in the category of all discrete modules: the extension need not have strict character
+$`\chi`. No topology on $`\operatorname{Ext}` is used.
 
 ## References
 
@@ -54,7 +60,7 @@ variable [AddCommGroup Ω] [Module (Subalgebra.center R A) Ω]
   {M N : (discreteModules.{max u w} A).FullSubcategory} (hM : centralCharacterModules χ M.obj)
   (D : Ω →L[Subalgebra.center R A] continuousDerivationLieAlgebra R A)
 
-/-- The extension class map on the parameter fiber at the central character of `M`. -/
+/-- The extension class map on the parameter fiber at the central character of {lean}`M`. -/
 noncomputable def fiberExtClass :
     (Ω ⧸ (RingHom.ker (χ : Subalgebra.center R A →+* R) •
       (⊤ : Submodule (Subalgebra.center R A) Ω)).topologicalClosure) →ₗ[Subalgebra.center R A]

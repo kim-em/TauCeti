@@ -13,6 +13,8 @@ public import TauCeti.Algebra.Module.AuslanderReiten.DualPresentation
 import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Defect.Basic
 import TauCeti.LinearAlgebra.LinearMap.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # The right transpose as a Hom cokernel
 

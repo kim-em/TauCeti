@@ -8,35 +8,40 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Defs
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.StableEquivalent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free right modules of columns
 
-For a finite type `ι`, the columns `ι → R` form a free right `R`-module `R^ι`, an object of the
-category `TauCeti.FiniteProjectiveRight R` of finitely generated projective right `R`-modules. An
-invertible matrix `u` over `R` acts on it by `v ↦ u v`, which commutes with right scalar
-multiplication, and every automorphism of `R^ι` is of this form for a unique `u`. A block diagonal
-matrix acts on `R^(ι ⊕ κ) ≅ R^ι ⊕ R^κ` as the biproduct of its blocks, and reindexing a matrix
-conjugates its action by the relabelling of coordinates. Every finitely generated projective right
-module is a direct summand of some `Rⁿ`.
+For a finite type $`\iota`, the columns $`\iota \to R` form a free right $`R`-module $`R^{\iota}`,
+an object of the category {name}`TauCeti.FiniteProjectiveRight` R of finitely generated projective
+right $`R`-modules. An invertible matrix $`u` over $`R` acts on it by $`v \mapsto u v`, which
+commutes with right scalar multiplication, and every automorphism of $`R^{\iota}` is of this form
+for a unique $`u`. A block diagonal matrix acts on
+$`R^{\iota \oplus \kappa} \cong R^{\iota} \oplus R^{\kappa}` as the biproduct of its blocks, and
+reindexing a matrix conjugates its action by the relabelling of coordinates. Every finitely
+generated projective right module is a direct summand of some $`R^n`.
 
 ## Main definitions
 
-* `TauCeti.FiniteProjectiveRight.free R ι`: the free right module `R^ι` of columns.
-* `TauCeti.FiniteProjectiveRight.freeSumIso R ι κ`: the isomorphism `R^ι ⊕ R^κ ≅ R^(ι ⊕ κ)`.
-* `TauCeti.FiniteProjectiveRight.freeCongr R e`: the isomorphism `R^ι ≅ R^κ` relabelling the
-  coordinates along `e : ι ≃ κ`.
-* `TauCeti.FiniteProjectiveRight.autFreeEquiv R ι`: invertible matrices are the automorphisms of
-  `R^ι`.
+* {forward}`TauCeti.FiniteProjectiveRight.free` R ι: the free right module $`R^{\iota}` of columns.
+* {forward}`TauCeti.FiniteProjectiveRight.freeSumIso` R ι κ: the isomorphism
+  $`R^{\iota} \oplus R^{\kappa} \cong R^{\iota \oplus \kappa}`.
+* {forward}`TauCeti.FiniteProjectiveRight.freeCongr` R e: the isomorphism
+  $`R^{\iota} \cong R^{\kappa}` relabelling the coordinates along $`e : \iota \simeq \kappa`.
+* {forward}`TauCeti.FiniteProjectiveRight.autFreeEquiv` R ι: invertible matrices are the
+  automorphisms of $`R^{\iota}`.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveRight.exists_biprod_iso_free`: every finitely generated projective
-  right module is a direct summand of some `Rⁿ`.
-* `TauCeti.FiniteProjectiveRight.autFreeEquiv_fromBlocksGL`: a block diagonal matrix acts as the
-  biproduct of its blocks.
-* `TauCeti.FiniteProjectiveRight.autFreeEquiv_reindexGL`: reindexing a matrix conjugates its
-  action by the relabelling of coordinates.
+* {forward}`TauCeti.FiniteProjectiveRight.exists_biprod_iso_free`: every finitely generated
+  projective right module is a direct summand of some $`R^n`.
+* {forward}`TauCeti.FiniteProjectiveRight.autFreeEquiv_fromBlocksGL`: a block diagonal matrix acts
+  as the biproduct of its blocks.
+* {forward}`TauCeti.FiniteProjectiveRight.autFreeEquiv_reindexGL`: reindexing a matrix conjugates
+  its action by the relabelling of coordinates.
 -/
 
 public noncomputable section
@@ -54,7 +59,8 @@ namespace FiniteProjectiveRight
 -- An abbreviation, so that the underlying module of `free R ι` is `ι → R` and its morphisms apply
 -- to columns.
 variable (R) in
-/-- The free right `R`-module `R^ι` of columns, as a finitely generated projective module. -/
+/-- The free right {lean}`R`-module $`R^{\iota}` of columns, as a finitely generated projective
+module. -/
 abbrev free (ι : Type) [Finite ι] : FiniteProjectiveRight R :=
   ⟨ModuleCat.of Rᵐᵒᵖ (ι → R), by
     have : Module.Finite Rᵐᵒᵖ R := .equiv (MulOpposite.opLinearEquiv Rᵐᵒᵖ).symm
@@ -62,7 +68,8 @@ abbrev free (ι : Type) [Finite ι] : FiniteProjectiveRight R :=
     exact finiteProjectiveModules_iff.2 ⟨inferInstance, inferInstance⟩⟩
 
 variable (R) in
-/-- The free module on `ι ⊕ κ` is the biproduct of the free modules on `ι` and on `κ`. -/
+/-- The free module on $`\iota \oplus \kappa` is the biproduct of the free modules on {lean}`ι` and
+on {lean}`κ`. -/
 def freeSumIso (ι κ : Type) [Finite ι] [Finite κ] : free R ι ⊞ free R κ ≅ free R (ι ⊕ κ) :=
   ObjectProperty.isoMk _ ((FiniteProjectiveModules.biprodLinearEquiv (free R ι) (free R κ)).trans
     (LinearEquiv.sumArrowLequivProdArrow ι κ Rᵐᵒᵖ R).symm).toModuleIso
@@ -104,7 +111,8 @@ theorem freeSumIso_inv_snd (ι κ : Type) [Finite ι] [Finite κ] :
     FiniteProjectiveModules.snd_biprodLinearEquiv_symm_apply (X := free R ι) (Y := free R κ)]
 
 variable (R) in
-/-- Relabelling the coordinates along `e : ι ≃ κ` identifies the free modules `R^ι` and `R^κ`. -/
+/-- Relabelling the coordinates along $`e : \iota \simeq \kappa` identifies the free modules
+$`R^{\iota}` and $`R^{\kappa}`. -/
 def freeCongr {ι κ : Type} [Finite ι] [Finite κ] (e : ι ≃ κ) : free R ι ≅ free R κ :=
   ObjectProperty.isoMk _ (LinearEquiv.funCongrLeft Rᵐᵒᵖ R e.symm).toModuleIso
 
@@ -118,7 +126,7 @@ theorem freeCongr_inv_hom_hom {ι κ : Type} [Finite ι] [Finite κ] (e : ι ≃
     (freeCongr R e).inv.hom.hom = LinearMap.funLeft Rᵐᵒᵖ R e :=
   (rfl)
 
-/-- Every finitely generated projective right module is a direct summand of some `Rⁿ`. -/
+/-- Every finitely generated projective right module is a direct summand of some $`R^n`. -/
 theorem exists_biprod_iso_free (X : FiniteProjectiveRight R) :
     ∃ (Y : FiniteProjectiveRight R) (n : ℕ), Nonempty (X ⊞ Y ≅ free R (Fin n)) := by
   obtain ⟨_, _⟩ := finiteProjectiveModules_iff.1 X.property
@@ -131,8 +139,8 @@ theorem exists_biprod_iso_free (X : FiniteProjectiveRight R) :
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
 variable (R ι) in
-/-- Invertible matrices are the automorphisms of the free module `R^ι` of columns: `u` acts by
-`v ↦ u v`. -/
+/-- Invertible matrices are the automorphisms of the free module $`R^{\iota}` of columns: $`u` acts
+by $`v \mapsto u v`. -/
 def autFreeEquiv : GL ι R ≃* Aut (free R ι) :=
   -- Invertible matrices are the right-linear automorphisms of `ι → R`, which are the units of the
   -- endomorphism ring of `R^ι` in `ModuleCat Rᵐᵒᵖ`, that is its automorphisms there, hence in the
@@ -160,14 +168,16 @@ theorem autFreeEquiv_asIso_inv_hom_hom (u : GL ι R) :
       mulVecBilin R Rᵐᵒᵖ ((u⁻¹ : GL ι R) : Matrix ι ι R) := by
   rw [← autFreeEquiv_asIso_hom_hom_hom, map_inv, Aut.inv_asIso, Iso.symm_hom]
 
-/-- The `j`-th column of the matrix of an automorphism `a` of `R^ι` is `a eⱼ`. -/
+/-- The {lean}`j`-th column of the matrix of an automorphism {lean}`a` of $`R^{\iota}` is $`a e_j`.
+-/
 @[simp]
 theorem coe_autFreeEquiv_symm_apply (a : Aut (free R ι)) (i j : ι) :
     ((autFreeEquiv R ι).symm a : Matrix ι ι R) i j = a.asIso.hom.hom.hom (Pi.single j 1) i := by
   simp [autFreeEquiv, LinearMap.GeneralLinearGroup.generalLinearEquiv, ModuleCat.endRingEquiv,
     Functor.FullyFaithful.autMulEquivOfFullyFaithful, Functor.FullyFaithful.isoEquiv]
 
-/-- A block diagonal matrix acts on `R^(ι ⊕ κ) ≅ R^ι ⊕ R^κ` as the biproduct of its blocks. -/
+/-- A block diagonal matrix acts on $`R^{\iota \oplus \kappa} \cong R^{\iota} \oplus R^{\kappa}` as
+the biproduct of its blocks. -/
 theorem autFreeEquiv_fromBlocksGL (u : GL ι R) (v : GL κ R) :
     (autFreeEquiv R (ι ⊕ κ) (fromBlocksGL (u, v))).asIso =
       (freeSumIso R ι κ).symm ≪≫ biprod.mapIso (autFreeEquiv R ι u).asIso

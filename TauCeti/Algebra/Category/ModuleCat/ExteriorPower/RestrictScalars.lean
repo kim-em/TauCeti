@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ExteriorPower
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+set_option doc.verso true
+
 /-!
 # Exterior powers and restriction of scalars
 
@@ -17,9 +19,9 @@ map is bijective, though not for an arbitrary ring map. This gives exterior-powe
 isomorphisms for module presheaves with isomorphic coefficient maps, and for module sheaves
 when the coefficient map is an isomorphism and the site functor is also cocontinuous.
 The construction uses Mathlib's
-`ModuleCat.exteriorPower.desc` and supplies the sectionwise maps
+{name}`ModuleCat.exteriorPower.desc` and supplies the sectionwise maps
 for exterior powers of pushforwards of module presheaves. In degree zero it is the coefficient
-map itself, read through the identifications `⋀⁰ ≅` the coefficient ring.
+map itself, read through the identifications $`\bigwedge^0 \cong` the coefficient ring.
 -/
 
 public section
@@ -141,8 +143,9 @@ section DegreeZero
 
 variable {S R : Type u} [CommRing S] [CommRing R] (f : S →+* R)
 
-/-- In degree zero the restriction-of-scalars comparison is the ring map `f`, read through the
-identifications `⋀⁰ ≅ S` and `⋀⁰ ≅ R` of `ModuleCat.exteriorPower.iso₀`. -/
+/-- In degree zero the restriction-of-scalars comparison is the ring map {lean}`f`, read through the
+identifications $`\bigwedge^0 \cong S` and $`\bigwedge^0 \cong R` of
+{name}`ModuleCat.exteriorPower.iso₀`. -/
 theorem iso₀_hom_restrictScalarsExteriorPowerComparison_app_apply (M : ModuleCat.{u} R)
     (x : ((ModuleCat.restrictScalars f).obj M).exteriorPower 0) :
     (ModuleCat.exteriorPower.iso₀ M).hom

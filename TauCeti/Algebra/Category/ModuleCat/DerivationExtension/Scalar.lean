@@ -10,19 +10,23 @@ public import TauCeti.Algebra.Lie.Derivation.Continuous
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.Algebra.Homology.ShortComplex.Pushout
 
+set_option doc.verso true
+
 /-!
 # Central scalars and derivation self-extensions
 
-For a central element `z` of an associative algebra, the map
-`E_δ(M) → E_(z • δ)(M)`, `(u, v) ↦ (z • u, v)`, pushes the derivation self-extension forward
-along central multiplication on `M`. We construct this map and identify the resulting pushout
-with `E_(z • δ)(M)` in the abelian category of discrete modules. Consequently its native
-`Ext¹` class is the pushforward of the class of `E_δ(M)` along central multiplication.
-This applies to every element of the full algebraic center, including nonunits and zero.
+For a central element $`z` of an associative algebra, the map
+$`E_{\delta}(M) \to E_{z \cdot \delta}(M)`, $`(u, v) \mapsto (z \cdot u, v)`, pushes the derivation
+self-extension forward along central multiplication on $`M`. We construct this map and identify the
+resulting pushout with $`E_{z \cdot \delta}(M)` in the abelian category of discrete modules.
+Consequently its native $`\operatorname{Ext}^1` class is the pushforward of the class of
+$`E_{\delta}(M)` along central multiplication. This applies to every element of the full algebraic
+center, including nonunits and zero.
 
-The self-extension construction follows E. Frenkel, *Langlands Correspondence for Loop Groups*
+The self-extension construction follows E. Frenkel, _Langlands Correspondence for Loop Groups_
 (2007). The extension-class comparison uses Mathlib's
-`ShortComplex.ShortExact.extClass_naturality` and its pushout universal property.
+{name (full := CategoryTheory.ShortComplex.ShortExact.extClass_naturality)}`ShortComplex.ShortExact.extClass_naturality`
+and its pushout universal property.
 -/
 
 public section
@@ -42,7 +46,7 @@ section Module
 
 variable (M : Type v) [AddCommGroup M] [Module A M]
 
-/-- The central-scalar comparison, multiplying the submodule coordinate by `z` and fixing
+/-- The central-scalar comparison, multiplying the submodule coordinate by {lean}`z` and fixing
 the quotient coordinate. -/
 def scalarMap : DerivationExtension δ M →ₗ[A] DerivationExtension (z • δ) M where
   toFun x := ⟨(z : A) • x.fst, x.snd⟩
@@ -158,7 +162,7 @@ theorem discretePushIso_inv_τ₁ : (discretePushIso z δ hδ M).inv.τ₁ = �
 theorem discretePushIso_inv_τ₃ : (discretePushIso z δ hδ M).inv.τ₃ = 𝟙 M :=
   (rfl)
 
-/-- On the original extension, the pushout comparison is `(u,v) ↦ (z • u,v)`. -/
+/-- On the original extension, the pushout comparison is $`(u,v) \mapsto (z \cdot u,v)`. -/
 @[reassoc (attr := simp)]
 theorem inl_discretePushIso_hom_τ₂ :
     pushout.inl (discreteShortComplex hδ M).f (discreteScalarMap z δ hδ M).τ₁ ≫

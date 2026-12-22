@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
+set_option doc.verso true
+
 /-!
 # Extension of scalars along a ring isomorphism
 

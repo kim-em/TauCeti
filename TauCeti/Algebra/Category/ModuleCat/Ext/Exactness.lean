@@ -10,19 +10,22 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import TauCeti.Algebra.Homology.CochainComplex.ExtExactness
 import TauCeti.Algebra.Category.ModuleCat.Ext.Basic
 
+set_option doc.verso true
+
 /-!
 # Testing exactness of finite projective cochains using regular coefficients
 
-Vanishing of `Ext^j(M, R)` implies vanishing of `Ext^j(M, P)` for every finitely generated
-projective `P` (`TauCeti.subsingleton_ext_of_subsingleton_ext_generator`). Hence a nonnegative
-cochain complex of finitely generated projectives is exact through degree `n` if `Ext^j(H^i, R)`
-vanishes whenever `j ≤ i ≤ n`.
-In the dominant-dimension argument the complex is the regular dual of a projective resolution,
-and the modules `H^i` are the regular-coefficient Ext groups on the opposite side.
+Vanishing of $`\operatorname{Ext}^j(M, R)` implies vanishing of $`\operatorname{Ext}^j(M, P)` for
+every finitely generated projective $`P`
+({name}`TauCeti.subsingleton_ext_of_subsingleton_ext_generator`). Hence a nonnegative cochain
+complex of finitely generated projectives is exact through degree $`n` if
+$`\operatorname{Ext}^j(H^i, R)` vanishes whenever $`j \le i \le n`. In the dominant-dimension
+argument the complex is the regular dual of a projective resolution, and the modules $`H^i` are the
+regular-coefficient Ext groups on the opposite side.
 
 ## References
 
-* M. Hoshino, *On dominant dimension of Noetherian rings*, Osaka J. Math. 26 (1989), 275–280,
+* M. Hoshino, _On dominant dimension of Noetherian rings_, Osaka J. Math. 26 (1989), 275–280,
   Lemma 2.1 and the final induction on p. 277.
 -/
 
@@ -34,9 +37,9 @@ universe u
 
 namespace CochainComplex
 
-/-- A nonnegative cochain complex of left modules with finitely generated projective terms
-through degree `n` is exact through degree `n` if `Ext^j(H^i, R)` vanishes whenever
-`j ≤ i ≤ n`. The condition at `j = 0` means that `H^i` has zero regular dual. -/
+/-- A nonnegative cochain complex of left modules with finitely generated projective terms through
+degree {lean}`n` is exact through degree {lean}`n` if $`\operatorname{Ext}^j(H^i, R)` vanishes
+whenever $`j \le i \le n`. The condition at $`j = 0` means that $`H^i` has zero regular dual. -/
 theorem exactAt_of_subsingleton_ext_homology_regular {R : Type u} [Ring R]
     (K : CochainComplex (ModuleCat.{u} R) ℕ) {n : ℕ}
     (hfinite : ∀ i ≤ n, Module.Finite R (K.X i)) (hproj : ∀ i ≤ n, Projective (K.X i))

@@ -10,17 +10,21 @@ public import TauCeti.Algebra.Homology.Ext.Presentation
 public import TauCeti.Algebra.Homology.DerivedCategory.Ext.WithAction
 public import TauCeti.Algebra.Category.ModuleCat.End
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.HomCokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right transpose of a projective resolution of length one
 
-For a right module `N` presented by `0 → P₁ → P₀ → N → 0`, the right transpose is naturally
-`Ext¹(N, A)` in the category of right modules. The comparison sends a functional on `P₁` to
-the pushout of the resolution along that functional. The left action of `A` on the transpose
-corresponds to pushforward along left multiplication on the right regular module.
+For a right module $`N` presented by $`0 \to P_1 \to P_0 \to N \to 0`, the right transpose is
+naturally $`\operatorname{Ext}^1(N, A)` in the category of right modules. The comparison sends a
+functional on $`P_1` to the pushout of the resolution along that functional. The left action of $`A`
+on the transpose corresponds to pushforward along left multiplication on the right regular module.
 
-The comparison combines `ModuleCat.covariantDefectEquivHomQuotient` with
-`TauCeti.homCokernelEquivExt` and commutes with morphisms of presentations.
+The comparison combines
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Defect.Basic")}`ModuleCat.covariantDefectEquivHomQuotient`
+with {name}`TauCeti.homCokernelEquivExt` and commutes with morphisms of presentations.
 
 This computes the transpose in the description of the inverse Auslander–Reiten translate over
 hereditary algebras in Grant, *The Nakayama automorphism of a self-injective preprojective
@@ -45,7 +49,8 @@ private instance : Projective Q.shortComplex.X₂ :=
   inferInstanceAs (Projective Q.P₀)
 
 /-- For a length-one projective resolution of a right module, the right transpose computes
-`Ext¹(N, A)`. The left action is described by `rightTransposeEquivExt_smul`. -/
+$`\operatorname{Ext}^1(N, A)`. The left action is described by
+{forward}`rightTransposeEquivExt_smul`. -/
 noncomputable def rightTransposeEquivExt (hp : Function.Injective Q.p) :
     Q.rightTranspose ≃ₗ[k] Ext N (ModuleCat.of Aᵐᵒᵖ (ULift.{v} A)) 1 :=
   (Q.rightTransposeHomCokernelEquiv k).trans
@@ -73,7 +78,7 @@ theorem rightTransposeEquivExt_smul (hp : Function.Injective Q.p) (a : A)
   simp only [hrep,
     Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀]
 
-/-- The projective right-transpose comparison is linear over `A` when Ext carries the
+/-- The projective right-transpose comparison is linear over {lean}`A` when Ext carries the
 left action induced by the right regular coefficient module. -/
 noncomputable def rightTransposeLinearEquivExt (hp : Function.Injective Q.p) :
     Q.rightTranspose ≃ₗ[A]
@@ -100,7 +105,7 @@ theorem rightTransposeLinearEquivExt_toExt (hp : Function.Injective Q.p)
       (Q.rightTransposeLinearEquivExt hp x) = Q.rightTransposeEquivExt ℤ hp x := by
   simp [rightTransposeLinearEquivExt]
 
-/-- The `A`-linear comparison sends a functional to the corresponding pushout class. -/
+/-- The {lean}`A`-linear comparison sends a functional to the corresponding pushout class. -/
 theorem rightTransposeLinearEquivExt_mk (hp : Function.Injective Q.p)
     (g : Q.P₁ →ₗ[Aᵐᵒᵖ] A) :
     Abelian.ExtWithAction.toExt (RingHomClass.toRingHom rightRegularEndRingEquiv.{u, v})

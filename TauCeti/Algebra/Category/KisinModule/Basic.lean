@@ -10,69 +10,79 @@ public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Range
 public import TauCeti.RingTheory.Polynomial.Distinguished
 public import TauCeti.RingTheory.WittVector.Units
 import TauCeti.LinearAlgebra.Determinant.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kisin modules of finite `E`-height
+# Kisin modules of finite $`E`-height
 
-Let `S` be a commutative ring with an endomorphism `σ`, its Frobenius, and let `E ∈ S`. A
-`σ`-semilinear endomorphism `φ` of an `S`-module `M` has **`E`-height at most `h`**
-(`LinearMap.HasHeightLE`) when `E ^ h` kills the cokernel of its linearization
-`1 ⊗ φ : S ⊗_{σ,S} M → M`, `s ⊗ m ↦ s • φ m`. The image of the linearization is the span
-`φ(M)` of the image of `φ` (`ModuleCat.range_extendScalarsHomEquivSemilinearMap_symm`), so the
-condition reads `E ^ h • M ⊆ φ(M)`.
+Let $`S` be a commutative ring with an endomorphism $`\sigma`, its Frobenius, and let $`E \in S`. A
+$`\sigma`-semilinear endomorphism $`\varphi` of an $`S`-module $`M` has *$`E`-height at most $`h`*
+({forward}`LinearMap.HasHeightLE`) when $`E^h` kills the cokernel of its linearization
+$`1 \otimes \varphi : S \otimes_{\sigma,S} M \to M`, $`s \otimes m \mapsto s \cdot \varphi m`. The
+image of the linearization is the span $`\varphi(M)` of the image of $`\varphi`
+({name}`ModuleCat.range_extendScalarsHomEquivSemilinearMap_symm`), so the condition reads
+$`E^h \cdot M \subseteq \varphi(M)`.
 
-A **Kisin module** (`TauCeti.KisinModule σ E`) is a finite free `S`-module with a
-`σ`-semilinear Frobenius of finite `E`-height. Its morphisms are the linear maps commuting with
-the Frobenii. Kisin's case is the Breuil–Kisin ring `𝔖 = W(k)⟦u⟧` with the Frobenius `u ↦ u ^ p`
-that is the Witt vector Frobenius on coefficients, and `E` an Eisenstein polynomial at `p`; the
-Kisin modules of `E`-height at most `1` (`TauCeti.KisinModule.heightLE σ E 1`) form Kisin's
-category `BT^φ_{/𝔖}`, which for `p > 2` classifies `p`-divisible groups over the ring of integers
-of a `p`-adic field.
+A *Kisin module* ({forward_lean}`TauCeti.KisinModule σ E`) is a finite free $`S`-module with
+a $`\sigma`-semilinear Frobenius of finite $`E`-height. Its morphisms are the linear maps
+commuting with the Frobenii. Kisin's case is the Breuil–Kisin ring $`\mathfrak{S} = W(k)[[u]]`
+with the Frobenius $`u \mapsto u^p` that is the Witt vector Frobenius on coefficients, and $`E` an
+Eisenstein polynomial at $`p`; the Kisin modules of $`E`-height at most $`1`
+({forward_lean}`TauCeti.KisinModule.heightLE σ E 1`) form Kisin's category
+$`\mathrm{BT}^{\varphi}_{/\mathfrak{S}}`, which for $`p > 2` classifies $`p`-divisible groups over
+the ring of integers of a $`p`-adic field.
 
-When `E` is a non-zero-divisor, the linearized Frobenius of a Kisin module is injective
-(`TauCeti.KisinModule.linearization_injective`): it is a map between free modules of the same
-finite rank whose cokernel is killed by a non-zero-divisor. A Kisin module of `E`-height `0` has
-bijective linearization (`TauCeti.KisinModule.isIso_linearization_of_hasHeightLE_zero`), for any
-`E`.
+When $`E` is a non-zero-divisor, the linearized Frobenius of a Kisin module is injective
+({forward}`TauCeti.KisinModule.linearization_injective`): it is a map between free modules of the
+same finite rank whose cokernel is killed by a non-zero-divisor. A Kisin module of $`E`-height $`0`
+has bijective linearization
+({forward}`TauCeti.KisinModule.isIso_linearization_of_hasHeightLE_zero`), for any $`E`.
 
-The rank-one module `S e` with `φ(e) = c • e` (`TauCeti.KisinModule.rankOne`) has `E`-height at most
-`h` exactly when `c` divides `E ^ h`; for `c = 1` it is the unit object `(S, σ)`. Over a power
-series ring `R⟦X⟧` and a polynomial `E` distinguished at a proper ideal `I` of `R`, the Frobenius
-`x ↦ a • σ x` for `a ∈ I` has no finite `E`-height, and `x ↦ E • σ x` has `E`-height exactly `1`
-when `E` has positive degree. Over `W(k)⟦u⟧` with `I = (p)`: the module `𝔖 e` with `φ(e) = p e`
-is not a Kisin module, because `E(u) ≡ u ^ e` modulo `p` and no power of `E(u)` is divisible by
-`p`.
+The rank-one module $`S e` with $`\varphi(e) = c \cdot e` ({forward}`TauCeti.KisinModule.rankOne`)
+has $`E`-height at most $`h` exactly when $`c` divides $`E^h`; for $`c = 1` it is the unit object
+$`(S, \sigma)`. Over a power series ring $`R[[X]]` and a polynomial $`E` distinguished at a proper
+ideal $`I` of $`R`, the Frobenius $`x \mapsto a \cdot \sigma x` for $`a \in I` has no finite
+$`E`-height, and $`x \mapsto E \cdot \sigma x` has $`E`-height exactly $`1` when $`E` has positive
+degree. Over $`W(k)[[u]]` with $`I = (p)`: the module $`\mathfrak{S} e` with $`\varphi(e) = p e` is
+not a Kisin module, because $`E(u) \equiv u^e` modulo $`p` and no power of $`E(u)` is divisible by
+$`p`.
 
 ## Main definitions
 
-* `LinearMap.HasHeightLE φ E h`: `E ^ h` kills the cokernel of the linearization of `φ`.
-* `TauCeti.KisinModule σ E`: finite free `S`-modules with a `σ`-semilinear Frobenius of finite
-  `E`-height, and their category.
-* `TauCeti.KisinModule.linearization`: the linearized Frobenius `1 ⊗ φ : S ⊗_{σ,S} M → M`.
-* `TauCeti.KisinModule.heightLE σ E h`: the full subcategory of Kisin modules of `E`-height at most
-  `h`.
-* `TauCeti.KisinModule.rankOne σ E c`: the rank-one module with `φ(e) = c • e`, and
-  `TauCeti.KisinModule.unit σ E`, the case `c = 1`.
+* {forward_lean}`LinearMap.HasHeightLE φ E h`: $`E^h` kills the cokernel of the linearization
+  of $`\varphi`.
+* {forward_lean}`TauCeti.KisinModule σ E`: finite free $`S`-modules with a $`\sigma`-semilinear
+  Frobenius of finite $`E`-height, and their category.
+* {forward}`TauCeti.KisinModule.linearization`: the linearized Frobenius
+  $`1 \otimes \varphi : S \otimes_{\sigma,S} M \to M`.
+* {forward_lean}`TauCeti.KisinModule.heightLE σ E h`: the full subcategory of Kisin modules of
+  $`E`-height at most $`h`.
+* {forward_lean}`TauCeti.KisinModule.rankOne σ E c`: the rank-one module with
+  $`\varphi(e) = c \cdot e`, and
+  {forward_lean}`TauCeti.KisinModule.unit σ E`, the case $`c = 1`.
 
 ## Main results
 
-* `TauCeti.KisinModule.range_linearization`: the image of the linearized Frobenius is the span of
-  the image of the Frobenius.
-* `TauCeti.KisinModule.linearization_injective`: for a non-zero-divisor `E`, the linearized
-  Frobenius is injective.
-* `TauCeti.KisinModule.isIso_linearization_of_hasHeightLE_zero`: in `E`-height `0`, the
+* {forward}`TauCeti.KisinModule.range_linearization`: the image of the linearized Frobenius is the
+  span of the image of the Frobenius.
+* {forward}`TauCeti.KisinModule.linearization_injective`: for a non-zero-divisor $`E`, the
+  linearized Frobenius is injective.
+* {forward}`TauCeti.KisinModule.isIso_linearization_of_hasHeightLE_zero`: in $`E`-height $`0`, the
   linearized Frobenius is an isomorphism.
-* `LinearMap.hasHeightLE_smul_toSemilinearMap_iff`: `x ↦ c • σ x` has `E`-height at most `h`
-  exactly when `c ∣ E ^ h`.
-* `LinearMap.not_hasHeightLE_C_smul_toSemilinearMap`,
-  `LinearMap.not_hasHeightLE_natCast_smul_toSemilinearMap`: over `R⟦X⟧` with `E` distinguished at
-  `I ∋ a`, and over `W(k)⟦u⟧` with `a = p`, the Frobenius `x ↦ a • σ x` has no finite `E`-height.
+* {forward}`LinearMap.hasHeightLE_smul_toSemilinearMap_iff`: $`x \mapsto c \cdot \sigma x` has
+  $`E`-height at most $`h` exactly when $`c \mid E^h`.
+* {forward}`LinearMap.not_hasHeightLE_C_smul_toSemilinearMap`,
+  {forward}`LinearMap.not_hasHeightLE_natCast_smul_toSemilinearMap`: over $`R[[X]]` with $`E`
+  distinguished at $`I \ni a`, and over $`W(k)[[u]]` with $`a = p`, the Frobenius
+  $`x \mapsto a \cdot \sigma x` has no finite $`E`-height.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, in *Algebraic geometry and number
+* M. Kisin, _Crystalline representations and F-crystals_, in *Algebraic geometry and number
   theory*, Progr. Math. 253 (2006), §2.1.3 and §2.2.1.
-* M. Kisin, *Moduli of finite flat group schemes, and modularity*, Ann. of Math. 170 (2009),
+* M. Kisin, _Moduli of finite flat group schemes, and modularity_, Ann. of Math. 170 (2009),
   §1.1.
 -/
 
@@ -85,7 +95,7 @@ open scoped ChangeOfRings
 
 universe u
 
-/-! ### The `E`-height of a semilinear endomorphism -/
+/-! ### The $`E`-height of a semilinear endomorphism -/
 
 namespace LinearMap
 
@@ -94,10 +104,10 @@ section Semiring
 variable {S M N : Type*} [Semiring S] [AddCommMonoid M] [Module S M] [AddCommMonoid N]
   [Module S N] {σ : S →+* S}
 
-/-- A `σ`-semilinear endomorphism `φ` of `M` has `E`-height at most `h` when `E ^ h` kills the
-cokernel of its linearization `S ⊗_{σ,S} M → M`, `s ⊗ m ↦ s • φ m`: the image of the
-linearization is the span of the image of `φ`, so the condition is `E ^ h • m ∈ span φ(M)` for
-every `m`. -/
+/-- A {lean}`σ`-semilinear endomorphism {lean}`φ` of {lean}`M` has {lean}`E`-height at most
+{lean}`h` when $`E^h` kills the cokernel of its linearization $`S \otimes_{\sigma,S} M \to M`,
+$`s \otimes m \mapsto s \cdot \varphi m`: the image of the linearization is the span of the image of
+{lean}`φ`, so the condition is $`E^h \cdot m \in \operatorname{span} \varphi(M)` for every $`m`. -/
 def HasHeightLE (φ : M →ₛₗ[σ] M) (E : S) (h : ℕ) : Prop :=
   ∀ m : M, E ^ h • m ∈ Submodule.span S (Set.range φ)
 
@@ -105,18 +115,20 @@ theorem hasHeightLE_iff {φ : M →ₛₗ[σ] M} {E : S} {h : ℕ} :
     φ.HasHeightLE E h ↔ ∀ m : M, E ^ h • m ∈ Submodule.span S (Set.range φ) :=
   Iff.rfl
 
-/-- `E`-height at most `h` implies `E`-height at most `h'` for `h ≤ h'`. -/
+/-- {lean}`E`-height at most {lean}`h` implies {lean}`E`-height at most {lean}`h'` for $`h \le h'`.
+-/
 theorem HasHeightLE.mono {φ : M →ₛₗ[σ] M} {E : S} {h h' : ℕ} (hφ : φ.HasHeightLE E h)
     (hh : h ≤ h') : φ.HasHeightLE E h' := fun m ↦ by
   rw [← pow_sub_mul_pow E hh, mul_smul]
   exact Submodule.smul_mem _ _ (hφ m)
 
-/-- `E`-height `0` means that the image of `φ` spans `M`: the linearization is surjective. -/
+/-- {lean}`E`-height $`0` means that the image of {lean}`φ` spans {lean}`M`: the linearization is
+surjective. -/
 theorem hasHeightLE_zero_iff {φ : M →ₛₗ[σ] M} {E : S} :
     φ.HasHeightLE E 0 ↔ Submodule.span S (Set.range φ) = ⊤ := by
   simp [hasHeightLE_iff, Submodule.eq_top_iff']
 
-/-- The `E`-height bound passes to the target of a surjective linear map intertwining two
+/-- The {lean}`E`-height bound passes to the target of a surjective linear map intertwining two
 semilinear endomorphisms. -/
 theorem HasHeightLE.of_surjective {φ : M →ₛₗ[σ] M} {ψ : N →ₛₗ[σ] N} {E : S} {h : ℕ}
     (hφ : φ.HasHeightLE E h) (f : M →ₗ[S] N) (hf : Function.Surjective f)
@@ -137,7 +149,7 @@ section RankOne
 
 variable {S : Type*} [CommSemiring S] (σ : S →+* S)
 
-/-- The image of `x ↦ c • σ x` spans the ideal `(c)`. -/
+/-- The image of $`x \mapsto c \cdot \sigma x` spans the ideal $`(c)`. -/
 theorem span_range_smul_toSemilinearMap (c : S) :
     Submodule.span S (Set.range (c • σ.toSemilinearMap)) = Submodule.span S {c} := by
   refine le_antisymm (Submodule.span_le.mpr ?_) (Submodule.span_le.mpr ?_)
@@ -146,8 +158,8 @@ theorem span_range_smul_toSemilinearMap (c : S) :
   · rintro _ rfl
     exact Submodule.subset_span ⟨1, by simp⟩
 
-/-- The Frobenius `x ↦ c • σ x` of the rank-one module `S` has `E`-height at most `h` exactly
-when `c` divides `E ^ h`. -/
+/-- The Frobenius $`x \mapsto c \cdot \sigma x` of the rank-one module {lean}`S` has
+{lean}`E`-height at most {lean}`h` exactly when {lean}`c` divides $`E^h`. -/
 theorem hasHeightLE_smul_toSemilinearMap_iff {c E : S} {h : ℕ} :
     (c • σ.toSemilinearMap).HasHeightLE E h ↔ c ∣ E ^ h := by
   simp only [hasHeightLE_iff, span_range_smul_toSemilinearMap, Submodule.mem_span_singleton,
@@ -164,18 +176,19 @@ open Polynomial
 
 variable {R : Type*} [CommRing R] {I : Ideal R} {E : R[X]}
 
-/-- Over `R⟦X⟧`, for a polynomial `E` distinguished at a proper ideal `I` and `a ∈ I`, the
-Frobenius `x ↦ a • σ x` of the rank-one module has no finite `E`-height, whatever the
-endomorphism `σ`: modulo `I` no power of `E` is divisible by `a`. -/
+/-- Over $`R[[X]]`, for a polynomial {lean}`E` distinguished at a proper ideal {lean}`I` and
+$`a \in I`, the Frobenius $`x \mapsto a \cdot \sigma x` of the rank-one module has no finite
+{lean}`E`-height, whatever the endomorphism {lean}`σ`: modulo {lean}`I` no power of {lean}`E` is
+divisible by {lean}`a`. -/
 theorem not_hasHeightLE_C_smul_toSemilinearMap (hE : E.IsDistinguishedAt I) (hI : I ≠ ⊤)
     {a : R} (ha : a ∈ I) (σ : PowerSeries R →+* PowerSeries R) (h : ℕ) :
     ¬ (PowerSeries.C a • σ.toSemilinearMap).HasHeightLE (E : PowerSeries R) h := by
   rw [hasHeightLE_smul_toSemilinearMap_iff]
   exact hE.not_C_dvd_coe_pow hI ha h
 
-/-- Over `R⟦X⟧`, for a polynomial `E` of positive degree distinguished at a proper ideal, the
-Frobenius `x ↦ E • σ x` of the rank-one module has `E`-height at most `h` exactly when `h ≠ 0`:
-its `E`-height is exactly `1`. -/
+/-- Over $`R[[X]]`, for a polynomial {lean}`E` of positive degree distinguished at a proper ideal,
+the Frobenius $`x \mapsto E \cdot \sigma x` of the rank-one module has {lean}`E`-height at most
+{lean}`h` exactly when $`h \ne 0`: its {lean}`E`-height is exactly $`1`. -/
 theorem hasHeightLE_coe_smul_toSemilinearMap_iff (hE : E.IsDistinguishedAt I) (hI : I ≠ ⊤)
     (hd : 0 < E.natDegree) (σ : PowerSeries R →+* PowerSeries R) {h : ℕ} :
     ((E : PowerSeries R) • σ.toSemilinearMap).HasHeightLE (E : PowerSeries R) h ↔ h ≠ 0 := by
@@ -184,9 +197,11 @@ theorem hasHeightLE_coe_smul_toSemilinearMap_iff (hE : E.IsDistinguishedAt I) (h
   rintro hdvd rfl
   exact hE.not_isUnit_coe hI hd (isUnit_of_dvd_one (pow_zero (E : PowerSeries R) ▸ hdvd))
 
-/-- Over the Breuil–Kisin ring `W(k)⟦u⟧`, for `E` distinguished at `(p)` (for instance a monic
-Eisenstein polynomial), the Frobenius `x ↦ p • σ x` of the rank-one module has no finite
-`E`-height: its cokernel `W(k)⟦u⟧ ⧸ (p)` is killed by no power of `E ≡ u ^ e`. -/
+/-- Over the Breuil–Kisin ring $`W(k)[[u]]`, for {lean}`E` distinguished at $`(p)` (for instance a
+monic Eisenstein polynomial), the Frobenius $`x \mapsto p \cdot \sigma x` of the rank-one module has
+no finite {lean}`E`-height: its cokernel $`W(k)[[u]] / (p)` is killed by no power of
+$`E \equiv u^e`.
+-/
 theorem not_hasHeightLE_natCast_smul_toSemilinearMap {p : ℕ} [hp : Fact p.Prime] {k : Type*}
     [CommRing k] [CharP k p] {E : (WittVector p k)[X]}
     (hE : E.IsDistinguishedAt (Ideal.span {(p : WittVector p k)}))
@@ -206,19 +221,20 @@ namespace TauCeti
 
 variable {S : Type u} [CommRing S] (σ : S →+* S) (E : S)
 
-/-- A **Kisin module** of finite `E`-height over a commutative ring `S` with Frobenius `σ`: a
-finite free `S`-module with a `σ`-semilinear Frobenius `φ` such that some power of `E` kills the
-cokernel of the linearization `1 ⊗ φ : S ⊗_{σ,S} M → M`. -/
+/-- A *Kisin module* of finite {lean}`E`-height over a commutative ring {lean}`S` with Frobenius
+{lean}`σ`: a finite free {lean}`S`-module with a {lean}`σ`-semilinear Frobenius $`\varphi` such that
+some power of {lean}`E` kills the cokernel of the linearization
+$`1 \otimes \varphi : S \otimes_{\sigma,S} M \to M`. -/
 structure KisinModule where
-  /-- The underlying `S`-module. -/
+  /-- The underlying {lean}`S`-module. -/
   toModuleCat : ModuleCat.{u} S
   /-- The underlying module is free. -/
   [free : Module.Free S toModuleCat]
   /-- The underlying module is finitely generated. -/
   [finite : Module.Finite S toModuleCat]
-  /-- The Frobenius, a `σ`-semilinear endomorphism. -/
+  /-- The Frobenius, a {lean}`σ`-semilinear endomorphism. -/
   frobenius : toModuleCat →ₛₗ[σ] toModuleCat
-  /-- The Frobenius has finite `E`-height. -/
+  /-- The Frobenius has finite {lean}`E`-height. -/
   exists_hasHeightLE : ∃ h, frobenius.HasHeightLE E h
 
 namespace KisinModule
@@ -229,7 +245,7 @@ instance : CoeSort (KisinModule σ E) (Type u) := ⟨fun M ↦ M.toModuleCat⟩
 
 attribute [instance] free finite
 
-/-- Bundle a finite free module with a semilinear Frobenius of finite `E`-height. -/
+/-- Bundle a finite free module with a semilinear Frobenius of finite {lean}`E`-height. -/
 abbrev of (M : Type u) [AddCommGroup M] [Module S M] [Module.Free S M] [Module.Finite S M]
     (φ : M →ₛₗ[σ] M) (hφ : ∃ h, φ.HasHeightLE E h) : KisinModule σ E where
   toModuleCat := ModuleCat.of S M
@@ -238,7 +254,8 @@ abbrev of (M : Type u) [AddCommGroup M] [Module S M] [Module.Free S M] [Module.F
 
 /-! ### The linearized Frobenius -/
 
-/-- The linearized Frobenius `1 ⊗ φ : S ⊗_{σ,S} M → M`, `s ⊗ m ↦ s • φ m`. -/
+/-- The linearized Frobenius $`1 \otimes \varphi : S \otimes_{\sigma,S} M \to M`,
+$`s \otimes m \mapsto s \cdot \varphi m`. -/
 def linearization (M : KisinModule σ E) :
     (ModuleCat.extendScalars σ).obj M.toModuleCat ⟶ M.toModuleCat :=
   (ModuleCat.extendScalarsHomEquivSemilinearMap σ _ _).symm M.frobenius
@@ -255,14 +272,14 @@ theorem range_linearization (M : KisinModule σ E) :
     LinearMap.range M.linearization.hom = Submodule.span S (Set.range M.frobenius) :=
   ModuleCat.range_extendScalarsHomEquivSemilinearMap_symm σ M.frobenius
 
-/-- The Frobenius has `E`-height at most `h` exactly when `E ^ h` maps `M` into the image of the
-linearized Frobenius, that is, kills its cokernel. -/
+/-- The Frobenius has {lean}`E`-height at most {lean}`h` exactly when $`E^h` maps {lean}`M` into the
+image of the linearized Frobenius, that is, kills its cokernel. -/
 theorem hasHeightLE_iff_smul_mem_range_linearization (M : KisinModule σ E) {h : ℕ} :
     M.frobenius.HasHeightLE E h ↔ ∀ m : M, E ^ h • m ∈ LinearMap.range M.linearization.hom := by
   rw [range_linearization, LinearMap.hasHeightLE_iff]
 
 /-- The linearized Frobenius of a Kisin module whose cokernel is killed by a non-zero-divisor
-`E ^ h` is injective: it is a map between free modules of the same finite rank. -/
+$`E^h` is injective: it is a map between free modules of the same finite rank. -/
 theorem linearization_injective_of_hasHeightLE (M : KisinModule σ E) {h : ℕ}
     (hE : E ^ h ∈ nonZeroDivisors S) (hM : M.frobenius.HasHeightLE E h) :
     Function.Injective M.linearization.hom := by
@@ -276,13 +293,14 @@ theorem linearization_injective_of_hasHeightLE (M : KisinModule σ E) {h : ℕ}
   intro x y hxy
   exact e.injective (hinj (by simpa using hxy))
 
-/-- When `E` is a non-zero-divisor, the linearized Frobenius of a Kisin module is injective. -/
+/-- When {lean}`E` is a non-zero-divisor, the linearized Frobenius of a Kisin module is injective.
+-/
 theorem linearization_injective (M : KisinModule σ E) (hE : E ∈ nonZeroDivisors S) :
     Function.Injective M.linearization.hom :=
   have ⟨_, hM⟩ := M.exists_hasHeightLE
   M.linearization_injective_of_hasHeightLE (pow_mem hE _) hM
 
-/-- In `E`-height `0`, the linearized Frobenius is an isomorphism, for any `E`. -/
+/-- In {lean}`E`-height $`0`, the linearized Frobenius is an isomorphism, for any {lean}`E`. -/
 theorem isIso_linearization_of_hasHeightLE_zero (M : KisinModule σ E)
     (hM : M.frobenius.HasHeightLE E 0) : IsIso M.linearization := by
   refine (ConcreteCategory.isIso_iff_bijective _).mpr
@@ -341,7 +359,7 @@ theorem hom_id (M : KisinModule σ E) : (𝟙 M : M ⟶ M).hom = LinearMap.id :=
 @[simp]
 theorem hom_comp (f : M ⟶ N) (g : N ⟶ P) : (f ≫ g).hom = g.hom.comp f.hom := (rfl)
 
-/-- The forgetful functor to `S`-modules. -/
+/-- The forgetful functor to {lean}`S`-modules. -/
 instance : HasForget₂ (KisinModule σ E) (ModuleCat.{u} S) where
   forget₂ :=
     { obj M := M.toModuleCat
@@ -379,18 +397,18 @@ theorem isIso_iff_bijective (f : M ⟶ N) : IsIso f ↔ Function.Bijective f.hom
   refine ⟨fun _ ↦ ConcreteCategory.bijective_of_isIso f, fun hf ↦ ?_⟩
   exact (isoMk (LinearEquiv.ofBijective f.hom hf) f.hom_frobenius).isIso_hom
 
-/-! ### Kisin modules of bounded `E`-height -/
+/-! ### Kisin modules of bounded $`E`-height -/
 
 variable (σ E) in
-/-- The full subcategory of Kisin modules of `E`-height at most `h`. For `h = 1` over the
-Breuil–Kisin ring this is Kisin's category `BT^φ_{/𝔖}`. -/
+/-- The full subcategory of Kisin modules of {lean}`E`-height at most {lean}`h`. For $`h = 1` over
+the Breuil–Kisin ring this is Kisin's category $`\mathrm{BT}^{\varphi}_{/\mathfrak{S}}`. -/
 def heightLE (h : ℕ) : ObjectProperty (KisinModule σ E) :=
   fun M ↦ M.frobenius.HasHeightLE E h
 
 @[simp]
 theorem heightLE_iff {h : ℕ} : heightLE σ E h M ↔ M.frobenius.HasHeightLE E h := Iff.rfl
 
-/-- The `E`-height bound passes to the target of a morphism that is surjective. -/
+/-- The {lean}`E`-height bound passes to the target of a morphism that is surjective. -/
 theorem hasHeightLE_of_surjective {h : ℕ} (f : M ⟶ N) (hf : Function.Surjective f.hom)
     (hM : M.frobenius.HasHeightLE E h) : N.frobenius.HasHeightLE E h :=
   hM.of_surjective f.hom hf f.hom_frobenius
@@ -402,8 +420,8 @@ instance (h : ℕ) : (heightLE σ E h).IsClosedUnderIsomorphisms where
 /-! ### Rank-one Kisin modules -/
 
 variable (σ E) in
-/-- The rank-one Kisin module `S e` with Frobenius `φ(e) = c • e`, that is `x ↦ c • σ x` on `S`,
-for `c` dividing a power of `E`. -/
+/-- The rank-one Kisin module $`S e` with Frobenius $`\varphi(e) = c \cdot e`, that is
+$`x \mapsto c \cdot \sigma x` on {lean}`S`, for {lean}`c` dividing a power of {lean}`E`. -/
 -- Exposed so that the carrier of the rank-one module is `S` in the statements below.
 @[expose] def rankOne (c : S) (hc : ∃ h, c ∣ E ^ h) : KisinModule σ E :=
   of S (c • σ.toSemilinearMap) <| by
@@ -413,15 +431,15 @@ for `c` dividing a power of `E`. -/
 theorem rankOne_frobenius_apply (c : S) (hc : ∃ h, c ∣ E ^ h) (x : S) :
     (rankOne σ E c hc).frobenius x = c * σ x := (rfl)
 
-/-- The rank-one Kisin module with Frobenius `x ↦ c • σ x` has `E`-height at most `h` exactly when
-`c` divides `E ^ h`. -/
+/-- The rank-one Kisin module with Frobenius $`x \mapsto c \cdot \sigma x` has {lean}`E`-height at
+most {lean}`h` exactly when {lean}`c` divides $`E^h`. -/
 @[simp]
 theorem hasHeightLE_rankOne_frobenius_iff (c : S) (hc : ∃ h, c ∣ E ^ h) {h : ℕ} :
     (rankOne σ E c hc).frobenius.HasHeightLE E h ↔ c ∣ E ^ h :=
   LinearMap.hasHeightLE_smul_toSemilinearMap_iff σ
 
 variable (σ E) in
-/-- The unit Kisin module `(S, σ)`. -/
+/-- The unit Kisin module $`(S, \sigma)`. -/
 -- Exposed so that the carrier of the unit is `S` in the statements below.
 @[expose] def unit : KisinModule σ E :=
   rankOne σ E 1 ⟨0, one_dvd _⟩
@@ -430,7 +448,8 @@ variable (σ E) in
 theorem unit_frobenius_apply (x : S) : (unit σ E).frobenius x = σ x :=
   (rankOne_frobenius_apply 1 _ x).trans (one_mul (σ x))
 
-/-- The unit Kisin module has `E`-height at most `h` for every `h`, in particular `E`-height `0`. -/
+/-- The unit Kisin module has {lean}`E`-height at most {lean}`h` for every {lean}`h`, in particular
+{lean}`E`-height $`0`. -/
 theorem hasHeightLE_unit_frobenius (h : ℕ) : (unit σ E).frobenius.HasHeightLE E h :=
   (hasHeightLE_rankOne_frobenius_iff 1 _).mpr (one_dvd _)
 

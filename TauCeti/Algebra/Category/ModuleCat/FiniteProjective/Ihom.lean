@@ -8,13 +8,15 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.LinearAlgebra.Contraction
 
+set_option doc.verso true
+
 /-!
 # Internal Hom from a finite projective module
 
-For a finite projective module `M`, the canonical contraction from `Mᵛ ⊗ N` to
-`Hom_R(M,N)` is an isomorphism, natural in both variables. This is the affine algebraic model for
-the identification of the internal Hom from a finite locally free sheaf with tensoring by its dual.
-The construction uses Mathlib's `dualTensorHomEquiv`.
+For a finite projective module $`M`, the canonical contraction from $`M^v \otimes N` to
+$`\operatorname{Hom}_R(M,N)` is an isomorphism, natural in both variables. This is the affine
+algebraic model for the identification of the internal Hom from a finite locally free sheaf with
+tensoring by its dual. The construction uses Mathlib's {name}`dualTensorHomEquiv`.
 -/
 
 public section
@@ -30,8 +32,8 @@ noncomputable section
 variable {R : Type u} [CommRing R] (M : ModuleCat.{u} R)
   [Module.Finite R M] [Module.Projective R M]
 
-/-- The dual of a finite projective module tensored with `N` is the internal Hom from `M` to
-`N`. Its forward map sends `f ⊗ n` to `m ↦ f(m) • n`. -/
+/-- The dual of a finite projective module tensored with {lean}`N` is the internal Hom from
+{lean}`M` to {lean}`N`. Its forward map sends $`f \otimes n` to $`m \mapsto f(m) \cdot n`. -/
 def dualTensorIhomIso (N : ModuleCat.{u} R) :
     ModuleCat.of R (Module.Dual R M) ⊗ N ≅ (ihom M).obj N :=
   ((dualTensorHomEquiv R M N).trans (homLinearEquiv (M := M) (N := N)).symm).toModuleIso
@@ -69,7 +71,7 @@ theorem dualTensorIhomNatIso_inv_app (N : ModuleCat.{u} R) :
     (dualTensorIhomNatIso M).inv.app N = (dualTensorIhomIso M N).inv := (rfl)
 
 /-- Under the contraction isomorphism, internal-Hom evaluation sends
-`m ⊗ (f ⊗ n)` to `f(m) • n`. -/
+$`m \otimes (f \otimes n)` to $`f(m) \cdot n`. -/
 theorem dualTensorIhomIso_ev (N : ModuleCat.{u} R)
     (m : M) (f : Module.Dual R M) (n : N) :
     (ihom.ev M).app N (m ⊗ₜ[R] (dualTensorIhomIso M N).hom (f ⊗ₜ[R] n)) = f m • n := by
@@ -79,7 +81,7 @@ theorem dualTensorIhomIso_ev (N : ModuleCat.{u} R)
   exact dualTensorIhomIso_hom_tmul M N f n m
 
 /-- The tensor–Hom comparison is contravariantly natural in a finite projective source:
-precomposing a linear map with `φ` corresponds to tensoring with the dual map of `φ`. -/
+precomposing a linear map with {lean}`φ` corresponds to tensoring with the dual map of {lean}`φ`. -/
 theorem dualTensorIhomIso_naturality_left
     (M' : ModuleCat.{u} R) [Module.Finite R M'] [Module.Projective R M']
     (φ : M ⟶ M') (N : ModuleCat.{u} R) :

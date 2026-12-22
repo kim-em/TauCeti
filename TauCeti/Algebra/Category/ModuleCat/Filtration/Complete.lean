@@ -7,30 +7,34 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete filtrations of modules by submodules
 
-A filtration `ofSubmodules F hF` of a module `M` by submodules is complete when `M` is the limit
-of its quotients `M / F i` (`CategoryTheory.FilteredObject.IsComplete`). This file gives an
-element-wise criterion: `M` is complete when only `0` lies in every `F i` and every compatible
-family of representatives `y i ∈ M` (with `y i - y j ∈ F j` along each morphism `i ⟶ j`) has a
-limit `x`, with `x - y i ∈ F i` for every `i`. For an ideal `J` and a `J`-adically complete
-module `M` (Mathlib's `IsAdicComplete`), the decreasing filtration `F^p = J^p • M` (with
-`F^p = M` for `p ≤ 0`) satisfies it.
+A filtration {name (full := CategoryTheory.FilteredObject.ofSubmodules)}`ofSubmodules` applied to
+$`F` and $`hF` of a module $`M` by submodules is complete when $`M` is the limit of its quotients
+$`M / F i` ({name}`CategoryTheory.FilteredObject.IsComplete`). This file gives an element-wise
+criterion: $`M` is complete when only $`0` lies in every $`F i` and every compatible family of
+representatives $`y i \in M` (with $`y i - y j \in F j` along each morphism $`i \longrightarrow j`)
+has a limit $`x`, with $`x - y i \in F i` for every $`i`. For an ideal $`J` and a $`J`-adically
+complete module $`M` (Mathlib's {name}`IsAdicComplete`), the decreasing filtration
+$`F^p = J^p \cdot M` (with $`F^p = M` for $`p \le 0`) satisfies it.
 
 ## Main results
 
-* `CategoryTheory.FilteredObject.isComplete_ofSubmodules`: the element-wise criterion.
-* `CategoryTheory.FilteredObject.antitone_adicFiltration_step`: the steps `J^p • M` of the
-  `J`-adic filtration form an antitone family.
-* `CategoryTheory.FilteredObject.step_adicFiltration_of_nonpos`: the steps `F^p` of the
-  `J`-adic filtration with `p ≤ 0` are the whole module.
-* `CategoryTheory.FilteredObject.isExhaustive_adicFiltration`,
-  `CategoryTheory.FilteredObject.isSeparated_adicFiltration`: the `J`-adic filtration is
-  exhaustive, and separated when `M` is `J`-adically Hausdorff.
-* `CategoryTheory.FilteredObject.isComplete_adicFiltration`: the `J`-adic filtration of a
-  `J`-adically complete module is complete.
+* {forward}`CategoryTheory.FilteredObject.isComplete_ofSubmodules`: the element-wise criterion.
+* {forward}`CategoryTheory.FilteredObject.antitone_adicFiltration_step`: the steps $`J^p \cdot M` of
+  the $`J`-adic filtration form an antitone family.
+* {forward}`CategoryTheory.FilteredObject.step_adicFiltration_of_nonpos`: the steps $`F^p` of the
+  $`J`-adic filtration with $`p \le 0` are the whole module.
+* {forward}`CategoryTheory.FilteredObject.isExhaustive_adicFiltration`,
+  {forward}`CategoryTheory.FilteredObject.isSeparated_adicFiltration`: the $`J`-adic filtration is
+  exhaustive, and separated when $`M` is $`J`-adically Hausdorff.
+* {forward}`CategoryTheory.FilteredObject.isComplete_adicFiltration`: the $`J`-adic filtration of a
+  $`J`-adically complete module is complete.
 -/
 
 public section
@@ -44,10 +48,10 @@ namespace CategoryTheory.FilteredObject
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
   {I : Type*} [Category* I] {F : I → Submodule R M} {hF : ∀ ⦃i j⦄, (i ⟶ j) → F i ≤ F j}
 
-/-- **Element-wise criterion for completeness.** The filtration `ofSubmodules F hF` is complete
-when only `0` lies in every `F i`, and every family `y : I → M` that is compatible, with
-`y i - y j ∈ F j` for every morphism `i ⟶ j`, has a limit `x`, with `x - y i ∈ F i` for every
-`i`. -/
+/-- *Element-wise criterion for completeness.* The filtration {lean}`ofSubmodules F hF` is complete
+when only $`0` lies in every $`F i`, and every family $`y : I \to M` that is compatible, with
+$`y i - y j \in F j` for every morphism $`i \longrightarrow j`, has a limit $`x`, with
+$`x - y i \in F i` for every $`i`. -/
 theorem isComplete_ofSubmodules (hsep : ∀ x, (∀ i, x ∈ F i) → x = 0)
     (hex : ∀ y : I → M, (∀ ⦃i j⦄, (i ⟶ j) → y i - y j ∈ F j) → ∃ x, ∀ i, x - y i ∈ F i) :
     (ofSubmodules F hF).IsComplete := by
@@ -93,34 +97,34 @@ namespace CategoryTheory.FilteredObject
 
 variable {R : Type u} [CommRing R] (J : Ideal R) (M : Type v) [AddCommGroup M] [Module R M]
 
-/-- The steps `J^p • M` (with `J^p = R` for `p ≤ 0`) of the `J`-adic filtration form an antitone
-family of submodules. -/
+/-- The steps $`J^p \cdot M` (with $`J^p = R` for $`p \le 0`) of the {lean}`J`-adic filtration form
+an antitone family of submodules. -/
 theorem antitone_adicFiltration_step : Antitone fun p : ℤ ↦ J ^ p.toNat • (⊤ : Submodule R M) :=
   fun _ _ hpq ↦ Submodule.smul_mono_left (Ideal.pow_le_pow_right (Int.toNat_le_toNat hpq))
 
-/-- The `J`-adic decreasing filtration `F^p = J^p • M` of a module `M`, with `F^p = M` for
-`p ≤ 0`. -/
+/-- The {lean}`J`-adic decreasing filtration $`F^p = J^p \cdot M` of a module {lean}`M`, with
+$`F^p = M` for $`p \le 0`. -/
 noncomputable abbrev adicFiltration : FilteredObject (ModuleCat.{v} R) ℤᵒᵖ :=
   ofAntitone (fun p : ℤ ↦ J ^ p.toNat • (⊤ : Submodule R M)) (antitone_adicFiltration_step J M)
 
-/-- The steps `F^p` of the `J`-adic filtration with `p ≤ 0` are the whole module. -/
+/-- The steps $`F^p` of the {lean}`J`-adic filtration with $`p \le 0` are the whole module. -/
 theorem step_adicFiltration_of_nonpos {p : ℤ} (hp : p ≤ 0) :
     (adicFiltration J M).step (op p) = ⊤ := by
   rw [step_ofSubmodules, unop_op]
   beta_reduce
   rw [Int.toNat_eq_zero.2 hp, pow_zero, Ideal.one_eq_top, Submodule.top_smul, map_top]
 
-/-- The `J`-adic filtration is exhaustive: its step `F^0` is the whole module. -/
+/-- The {lean}`J`-adic filtration is exhaustive: its step $`F^0` is the whole module. -/
 theorem isExhaustive_adicFiltration : (adicFiltration J M).IsExhaustive :=
   isExhaustive_of_step_eq_top _ (step_adicFiltration_of_nonpos J M le_rfl)
 
-/-- The `J`-adic filtration of a `J`-adically Hausdorff module is separated. -/
+/-- The {lean}`J`-adic filtration of a {lean}`J`-adically Hausdorff module is separated. -/
 theorem isSeparated_adicFiltration [IsHausdorff J M] : (adicFiltration J M).IsSeparated :=
   (isSeparated_ofSubmodules_iff_forall_mem _ _).2 fun x hx ↦
     IsHausdorff.haus (inferInstance : IsHausdorff J M) x fun n ↦ by
       simpa [SModEq.sub_mem] using hx (op (n : ℤ))
 
-/-- **The `J`-adic filtration of a `J`-adically complete module is complete.** -/
+/-- *The {lean}`J`-adic filtration of a {lean}`J`-adically complete module is complete.* -/
 theorem isComplete_adicFiltration [IsAdicComplete J M] : (adicFiltration J M).IsComplete := by
   refine isComplete_ofSubmodules
     ((isSeparated_ofSubmodules_iff_forall_mem _ _).1 (isSeparated_adicFiltration J M))

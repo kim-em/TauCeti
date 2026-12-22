@@ -8,55 +8,62 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita
 public import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restriction of scalars on `G₀(mod R)` along a finite ring homomorphism
+# Restriction of scalars on $`G_0(\operatorname{mod}(R))` along a finite ring homomorphism
 
-Let `f : R →+* S` be a ring homomorphism making `S` a finitely generated `R`-module. Restriction
-of scalars along `f` keeps the underlying abelian group of an `S`-module, so it is exact, and it
-sends a finitely generated `S`-module to a finitely generated `R`-module: a finite generating set
-of `M` over `S` multiplied by a finite generating set of `S` over `R` generates `M` over `R`. It
-therefore induces a homomorphism of exact Grothendieck groups
+Let $`f` from $`R` to $`S` be a ring homomorphism making $`S` a finitely generated $`R`-module.
+Restriction of scalars along $`f` keeps the underlying abelian group of an $`S`-module, so it is
+exact, and it sends a finitely generated $`S`-module to a finitely generated $`R`-module: a finite
+generating set of $`M` over $`S` multiplied by a finite generating set of $`S` over $`R` generates
+$`M` over $`R`. It therefore induces a homomorphism of exact Grothendieck groups
 
-```text
+```
 f^* : G₀(mod S) →+ G₀(mod R),   [M] ↦ [M with scalars restricted along f],
 ```
 
-contravariantly functorial in `f`. Along a ring isomorphism `e` it is the isomorphism
-`(ModuleCat.restrictScalarsEquivalenceOfRingEquiv e).finiteModulesK0Equiv`. The motivating instance
-is restriction of representations along a group homomorphism `H →* G` with `G` finite, where `k[G]`
-is finite over `k[H]`.
+contravariantly functorial in $`f`. Along a ring isomorphism $`e` it is the isomorphism
+{name}`CategoryTheory.Equivalence.finiteModulesK0Equiv` of
+{name}`ModuleCat.restrictScalarsEquivalenceOfRingEquiv` applied to $`e`. The motivating instance is
+restriction of representations along a group homomorphism $`H \to G` with $`G` finite, where $`k[G]`
+is finite over $`k[H]`.
 
-The finiteness hypothesis is stated as the finite generation of `S` itself over `R` through `f`.
-It is also necessary: restriction of scalars sends the finitely generated `S`-module `S` to a
-finitely generated `R`-module only when it holds.
+The finiteness hypothesis is stated as the finite generation of $`S` itself over $`R` through $`f`.
+It is also necessary: restriction of scalars sends the finitely generated $`S`-module $`S` to a
+finitely generated $`R`-module only when it holds.
 
-The API is dot notation on the ring homomorphism: use `f.finiteModulesRestrictScalars hf` and
-`f.finiteModulesK0Restrict hf`.
+The API is dot notation on the ring homomorphism: apply {name}`RingHom.finiteModulesRestrictScalars`
+and {forward}`RingHom.finiteModulesK0Restrict` to the ring homomorphism and the finiteness
+hypothesis.
 
-The functor on finitely generated modules, `RingHom.finiteModulesRestrictScalars`, is in
-`TauCeti.Algebra.Category.ModuleCat.RestrictScalars`.
+The functor on finitely generated modules, {name}`RingHom.finiteModulesRestrictScalars`, is in
+{module}`TauCeti.Algebra.Category.ModuleCat.RestrictScalars`.
 
 ## Main definitions
 
-* `RingHom.finiteModulesK0Restrict`: the induced homomorphism `G₀(mod S) →+ G₀(mod R)`.
+* {forward}`RingHom.finiteModulesK0Restrict`: the induced homomorphism
+  $`G_0(\operatorname{mod}(S)) \to G_0(\operatorname{mod}(R))` (additive).
 
 ## Main results
 
-* `RingHom.isConflationExact_finiteModulesRestrictScalars`: the restricted functor is
+* {forward}`RingHom.isConflationExact_finiteModulesRestrictScalars`: the restricted functor is
   conflation-exact.
-* `RingHom.finiteModulesK0Restrict_of`: the induced homomorphism sends the class of a module to
-  the class of its restriction of scalars.
-* `RingHom.finiteModulesK0Restrict_id'` and `RingHom.finiteModulesK0Restrict_comp'`: the induced
-  homomorphisms are functorial, with `RingHom.finiteModulesK0Restrict_id` and
-  `RingHom.finiteModulesK0Restrict_comp` their forms for the literal identity and composite.
-* `RingEquiv.finiteModulesK0Restrict_toRingHom`: along a ring isomorphism the induced
+* {forward}`RingHom.finiteModulesK0Restrict_of`: the induced homomorphism sends the class of a
+  module to the class of its restriction of scalars.
+* {forward}`RingHom.finiteModulesK0Restrict_id'` and
+  {forward}`RingHom.finiteModulesK0Restrict_comp'`: the induced homomorphisms are functorial, with
+  {forward}`RingHom.finiteModulesK0Restrict_id` and {forward}`RingHom.finiteModulesK0Restrict_comp`
+  their forms for the literal identity and composite.
+* {forward}`RingEquiv.finiteModulesK0Restrict_toRingHom`: along a ring isomorphism the induced
   homomorphism is the isomorphism of the restriction-of-scalars equivalence.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 6,
-  for the functoriality of `G₀` along finite ring homomorphisms.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 6,
+  for the functoriality of $`G_0` along finite ring homomorphisms.
 -/
 
 public section
@@ -72,8 +79,8 @@ variable {R S T : Type u} [Ring R] [Ring S] [Ring T]
 variable (f : R →+* S)
   (hf : letI := f.toModule; Module.Finite R S)
 
-/-- Restriction of scalars on finitely generated modules is conflation-exact: it sends a short
-exact sequence of finitely generated `S`-modules to a short exact sequence of `R`-modules. -/
+/-- Restriction of scalars on finitely generated modules is conflation-exact: it sends a short exact
+sequence of finitely generated {lean}`S`-modules to a short exact sequence of {lean}`R`-modules. -/
 theorem isConflationExact_finiteModulesRestrictScalars :
     (finiteModulesExactStructure S).IsConflationExact (finiteModulesExactStructure R)
       (f.finiteModulesRestrictScalars hf) where
@@ -84,10 +91,11 @@ theorem isConflationExact_finiteModulesRestrictScalars :
     exact ShortComplex.shortExact_of_iso
       (X.mapNatIso (f.finiteModulesRestrictScalarsCompιIso hf).symm) hR
 
-/-- **Restriction of scalars on `G₀(mod R)`.** A ring homomorphism `f : R →+* S` making `S` a
-finitely generated `R`-module induces `G₀(mod S) →+ G₀(mod R)`, sending the class of a
-finitely generated `S`-module to the class of the same module with scalars restricted along
-`f`. -/
+/-- *Restriction of scalars on $`G_0(\operatorname{mod}(R))`.* A ring homomorphism
+{lean}`f : R →+* S` making {lean}`S` a finitely generated {lean}`R`-module induces
+$`G_0(\operatorname{mod}(S)) \to G_0(\operatorname{mod}(R))` (additive), sending the class of a
+finitely generated {lean}`S`-module to the class of the same module with scalars restricted along
+{lean}`f`. -/
 noncomputable def finiteModulesK0Restrict :
     ExactK0.{u} (finiteModulesExactStructure S) →+ ExactK0.{u} (finiteModulesExactStructure R) :=
   ExactK0.map _ (f.isConflationExact_finiteModulesRestrictScalars hf)
@@ -100,16 +108,16 @@ theorem finiteModulesK0Restrict_of (M : FGModuleCat.{u} S) :
 
 /-! ### Functoriality in the ring homomorphism
 
-As for ring isomorphisms (`TauCeti/Algebra/Category/ModuleCat/CartanMap/RingEquiv.lean`),
-functoriality is proved from the isomorphisms `ModuleCat.restrictScalarsId'App` and
-`ModuleCat.restrictScalarsComp'App` between restricted modules: isomorphic objects have the same
-class. The primed forms take an equation of ring
-homomorphisms, so they apply to ring homomorphisms that are only propositionally an identity or a
-composite, such as the maps of monoid algebras induced by an identity or a composite of monoid
-homomorphisms. -/
+As for ring isomorphisms
+({module -checked}`TauCeti.Algebra.Category.ModuleCat.CartanMap.RingEquiv`), functoriality is proved
+from the isomorphisms {name}`ModuleCat.restrictScalarsId'App` and
+{name}`ModuleCat.restrictScalarsComp'App` between restricted modules: isomorphic objects have the
+same class. The primed forms take an equation of ring homomorphisms, so they apply to ring
+homomorphisms that are only propositionally an identity or a composite, such as the maps of monoid
+algebras induced by an identity or a composite of monoid homomorphisms. -/
 
 /-- Restriction along a ring endomorphism equal to the identity induces the identity on
-`G₀(mod R)`. -/
+$`G_0(\operatorname{mod}(R))`. -/
 theorem finiteModulesK0Restrict_id' (f : R →+* R) (h : f = RingHom.id R)
     (hf : letI := f.toModule; Module.Finite R R) :
     f.finiteModulesK0Restrict hf = AddMonoidHom.id _ :=
@@ -119,15 +127,16 @@ theorem finiteModulesK0Restrict_id' (f : R →+* R) (h : f = RingHom.id R)
       ((f.finiteModulesRestrictScalarsCompιIso hf).app M ≪≫
         ModuleCat.restrictScalarsId'App f h M.obj))
 
-/-- Restriction along the identity ring homomorphism induces the identity on `G₀(mod R)`. -/
+/-- Restriction along the identity ring homomorphism induces the identity on
+$`G_0(\operatorname{mod}(R))`. -/
 @[simp]
 theorem finiteModulesK0Restrict_id
     (hf : letI := (RingHom.id R).toModule; Module.Finite R R) :
     (RingHom.id R).finiteModulesK0Restrict hf = AddMonoidHom.id _ :=
   finiteModulesK0Restrict_id' _ rfl hf
 
-/-- Restriction along a ring homomorphism equal to a composite `g ∘ f` induces the composite of
-the restrictions along `g` and along `f`, in the reverse order. -/
+/-- Restriction along a ring homomorphism equal to a composite $`g \circ f` induces the composite of
+the restrictions along {lean}`g` and along {lean}`f`, in the reverse order. -/
 theorem finiteModulesK0Restrict_comp' (g : S →+* T) (gf : R →+* T) (h : gf = g.comp f)
     (hg : letI := g.toModule; Module.Finite S T)
     (hgf : letI := gf.toModule; Module.Finite R T) :
@@ -142,8 +151,8 @@ theorem finiteModulesK0Restrict_comp' (g : S →+* T) (gf : R →+* T) (h : gf =
           ((g.finiteModulesRestrictScalarsCompιIso hg).app M).symm ≪≫
         ((f.finiteModulesRestrictScalarsCompιIso hf).app _).symm))
 
-/-- Restriction along a composite `g ∘ f` of ring homomorphisms induces the composite of the
-restrictions along `g` and along `f`, in the reverse order. -/
+/-- Restriction along a composite $`g \circ f` of ring homomorphisms induces the composite of the
+restrictions along {lean}`g` and along {lean}`f`, in the reverse order. -/
 @[simp]
 theorem finiteModulesK0Restrict_comp (g : S →+* T)
     (hg : letI := g.toModule; Module.Finite S T)
@@ -158,8 +167,9 @@ namespace RingEquiv
 
 variable {R S : Type u} [Ring R] [Ring S] (e : R ≃+* S)
 
-/-- Along a ring isomorphism, restriction of scalars on `G₀(mod S)` is the isomorphism induced by
-the restriction-of-scalars equivalence `ModuleCat.restrictScalarsEquivalenceOfRingEquiv e`. -/
+/-- Along a ring isomorphism, restriction of scalars on $`G_0(\operatorname{mod}(S))` is the
+isomorphism induced by the restriction-of-scalars equivalence
+{lean}`ModuleCat.restrictScalarsEquivalenceOfRingEquiv e`. -/
 theorem finiteModulesK0Restrict_toRingHom
     (hf : letI := e.toRingHom.toModule; Module.Finite R S) :
     e.toRingHom.finiteModulesK0Restrict hf =

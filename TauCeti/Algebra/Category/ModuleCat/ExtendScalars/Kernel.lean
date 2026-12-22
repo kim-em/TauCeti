@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Flat.Equalizer
 import TauCeti.Algebra.Module.Projective.Complement
 import TauCeti.LinearAlgebra.TensorProduct.Range
 import TauCeti.LinearAlgebra.TensorProduct.TensorKer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels under extension of scalars
@@ -18,12 +21,13 @@ import TauCeti.LinearAlgebra.TensorProduct.TensorKer
 A linear map into a projective module with projective cokernel has a complemented kernel.
 Combined with the kernel equality for a map with flat cokernel, this shows that arbitrary
 extension of scalars preserves its kernel
-(`ModuleCat.isIso_kernelComparison_extendScalars_of_projective_quotient`).
+({forward}`ModuleCat.isIso_kernelComparison_extendScalars_of_projective_quotient`).
 
-Up to isomorphism, the comparison map of extension of scalars along `R → S` on the kernel of
-`d : M ⟶ N` is the base change map on kernels `S ⊗[R] ker d → ker (S ⊗ d)`
-(`LinearMap.tensorKer`), so it is an epimorphism exactly when that map is surjective
-(`ModuleCat.epi_kernelComparison_extendScalars_iff`).
+Up to isomorphism, the comparison map of extension of scalars along $`R \to S` on the kernel of
+$`d : M \longrightarrow N` is the base change map on kernels
+$`S \otimes_{R} \ker d \to \ker (S \otimes d)` ({name}`LinearMap.tensorKer`), so it is an
+epimorphism exactly when that map is surjective
+({forward}`ModuleCat.epi_kernelComparison_extendScalars_iff`).
 -/
 
 public section
@@ -36,12 +40,13 @@ namespace ModuleCat
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] {M N : ModuleCat.{w} R}
 
-/-- The comparison map of extension of scalars along `R → S` on the kernel of `d` is, as an arrow,
-the base change map on kernels `S ⊗[R] ker d → ker (S ⊗ d)` (`LinearMap.tensorKer`). Its source
-component is `ModuleCat.kernelIsoKer` followed by `ModuleCat.extendScalarsAlgebraMapIso`
-(`ModuleCat.kernelComparisonExtendScalarsArrowIso_hom_left`), and its target component is
+/-- The comparison map of extension of scalars along $`R \to S` on the kernel of {lean}`d` is, as an
+arrow, the base change map on kernels $`S \otimes_{R} \ker d \to \ker (S \otimes d)`
+({name}`LinearMap.tensorKer`). Its source component is {name}`ModuleCat.kernelIsoKer` followed by
+{name}`ModuleCat.extendScalarsAlgebraMapIso`
+({forward}`ModuleCat.kernelComparisonExtendScalarsArrowIso_hom_left`), and its target component is
 compatible with the inclusions of the kernels
-(`ModuleCat.kernelComparisonExtendScalarsArrowIso_hom_right_comp_subtype`). -/
+({forward}`ModuleCat.kernelComparisonExtendScalarsArrowIso_hom_right_comp_subtype`). -/
 noncomputable def kernelComparisonExtendScalarsArrowIso (d : M ⟶ N) :
     Arrow.mk (kernelComparison d (extendScalars (algebraMap R S))) ≅
       Arrow.mk (ofHom (X := S ⊗[R] LinearMap.ker d.hom)
@@ -83,9 +88,9 @@ lemma kernelComparisonExtendScalarsArrowIso_inv_left (d : M ⟶ N) :
         (extendScalars (algebraMap R S)).map (kernelIsoKer d).inv := by
   simp [kernelComparisonExtendScalarsArrowIso]
 
-/-- The target component of `ModuleCat.kernelComparisonExtendScalarsArrowIso`, followed by the
-inclusion of `ker (S ⊗ d)` into `S ⊗[R] M`, is the inclusion of the kernel of the extension of
-scalars of `d` followed by `ModuleCat.extendScalarsAlgebraMapIso`. -/
+/-- The target component of {name}`ModuleCat.kernelComparisonExtendScalarsArrowIso`, followed by the
+inclusion of $`\ker (S \otimes d)` into $`S \otimes_{R} M`, is the inclusion of the kernel of the
+extension of scalars of {lean}`d` followed by {name}`ModuleCat.extendScalarsAlgebraMapIso`. -/
 @[reassoc (attr := simp)]
 lemma kernelComparisonExtendScalarsArrowIso_hom_right_comp_subtype (d : M ⟶ N) :
     (kernelComparisonExtendScalarsArrowIso (S := S) d).hom.right ≫
@@ -96,9 +101,10 @@ lemma kernelComparisonExtendScalarsArrowIso_hom_right_comp_subtype (d : M ⟶ N)
   rw [kernelIsoKer_hom_ker_subtype]
   exact kernel.lift_ι _ _ _
 
-/-- The inverse of the target component of `ModuleCat.kernelComparisonExtendScalarsArrowIso`,
-followed by the inclusion of the kernel of the extension of scalars of `d`, is the inclusion of
-`ker (S ⊗ d)` into `S ⊗[R] M` followed by the inverse of `ModuleCat.extendScalarsAlgebraMapIso`. -/
+/-- The inverse of the target component of {name}`ModuleCat.kernelComparisonExtendScalarsArrowIso`,
+followed by the inclusion of the kernel of the extension of scalars of {lean}`d`, is the inclusion
+of $`\ker (S \otimes d)` into $`S \otimes_{R} M` followed by the inverse of
+{name}`ModuleCat.extendScalarsAlgebraMapIso`. -/
 @[reassoc (attr := simp)]
 lemma kernelComparisonExtendScalarsArrowIso_inv_right_comp_ι (d : M ⟶ N) :
     (kernelComparisonExtendScalarsArrowIso (S := S) d).inv.right ≫
@@ -108,8 +114,9 @@ lemma kernelComparisonExtendScalarsArrowIso_inv_right_comp_ι (d : M ⟶ N) :
   rw [← cancel_epi (kernelComparisonExtendScalarsArrowIso (S := S) d).hom.right]
   simp [← Arrow.comp_right_assoc]
 
-/-- Extension of scalars along `R → S` preserves the kernel of `d` up to an epimorphism exactly
-when the base change map on kernels `S ⊗[R] ker d → ker (S ⊗ d)` is surjective. -/
+/-- Extension of scalars along $`R \to S` preserves the kernel of {lean}`d` up to an epimorphism
+exactly when the base change map on kernels $`S \otimes_{R} \ker d \to \ker (S \otimes d)` is
+surjective. -/
 lemma epi_kernelComparison_extendScalars_iff (d : M ⟶ N) :
     Epi (kernelComparison d (extendScalars (algebraMap R S))) ↔
       Function.Surjective (d.hom.tensorKer S S) := by

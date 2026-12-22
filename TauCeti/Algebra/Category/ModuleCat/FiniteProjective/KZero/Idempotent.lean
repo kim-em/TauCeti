@@ -14,27 +14,48 @@ public import TauCeti.LinearAlgebra.Matrix.Idempotent.Monoid
 import TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita
 import TauCeti.RingTheory.GrothendieckRing
 import TauCeti.RingTheory.Idempotents.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The idempotent monoid and projective `K₀`
+# The idempotent monoid and projective $`K_0`
 
-Building on `TauCeti.IdempotentMonoid` in `TauCeti.LinearAlgebra.Matrix.Idempotent.Monoid`, this
-file proves `objectCodeAddEquiv : IdempotentMonoid R ≃+ ObjectCode (FiniteProjectiveRight R)` and
-identifies the group completions of `V(R)` with split projective `K₀` for right modules
-(`kZeroEquiv`, `kZeroEquiv_of_mk`, `kZeroEquiv_of_mk_one`, `exists_kZeroEquiv_sub_nsmul_eq`,
-`toKZero`, `toKZero_mk`, `toKZero_mk_one`, `map_toKZero`, `map_comp_kZeroEquiv`,
-`toKZero_mk_eq_toKZero_mk_iff`, `kZeroEquiv_sub_kZeroEquiv_eq_zero_iff`, `mem_mrange_toKZero_iff`,
-`toKZero_mk_sub_toKZero_mk_one_eq_classOf_of_linearEquiv`) and left modules via `opEquiv`
-(`splitK0Equiv`, `toSplitK0`, `splitK0Equiv_of_mk`), via `ofIdempotent` and
-`extendScalarsOfIdempotentIso`. The principal right ideal `eR` of an idempotent `e`
-(`TauCeti.KZero.principalRightIdeal`) has the class of the `1 × 1` matrix `(e)`, the image of `e`
-under `Matrix.uniqueRingEquiv.symm` (`TauCeti.IdempotentMonoid.toKZero_mk_of_unique`).
+Building on {name}`TauCeti.IdempotentMonoid` in
+{module}`TauCeti.LinearAlgebra.Matrix.Idempotent.Monoid`, this file proves
+{forward (full := TauCeti.IdempotentMonoid.objectCodeAddEquiv)}`objectCodeAddEquiv`, an additive
+isomorphism from $`\operatorname{IdempotentMonoid}(R)` to
+$`\operatorname{ObjectCode}(\operatorname{FiniteProjectiveRight}(R))` and identifies the group
+completions of $`V(R)` with split projective $`K_0` for right modules
+({forward (full := TauCeti.IdempotentMonoid.kZeroEquiv)}`kZeroEquiv`,
+{forward (full := TauCeti.IdempotentMonoid.kZeroEquiv_of_mk)}`kZeroEquiv_of_mk`,
+{forward (full := TauCeti.IdempotentMonoid.kZeroEquiv_of_mk_one)}`kZeroEquiv_of_mk_one`,
+{forward (full := TauCeti.IdempotentMonoid.exists_kZeroEquiv_sub_nsmul_eq)}`exists_kZeroEquiv_sub_nsmul_eq`,
+{forward (full := TauCeti.IdempotentMonoid.toKZero)}`toKZero`,
+{forward (full := TauCeti.IdempotentMonoid.toKZero_mk)}`toKZero_mk`,
+{forward (full := TauCeti.IdempotentMonoid.toKZero_mk_one)}`toKZero_mk_one`,
+{forward (full := TauCeti.IdempotentMonoid.map_toKZero)}`map_toKZero`,
+{forward (full := TauCeti.IdempotentMonoid.map_comp_kZeroEquiv)}`map_comp_kZeroEquiv`,
+{forward (full := TauCeti.IdempotentMonoid.toKZero_mk_eq_toKZero_mk_iff)}`toKZero_mk_eq_toKZero_mk_iff`,
+{forward (full := TauCeti.IdempotentMonoid.kZeroEquiv_sub_kZeroEquiv_eq_zero_iff)}`kZeroEquiv_sub_kZeroEquiv_eq_zero_iff`,
+{forward (full := TauCeti.IdempotentMonoid.mem_mrange_toKZero_iff)}`mem_mrange_toKZero_iff`,
+{forward (full := TauCeti.IdempotentMonoid.toKZero_mk_sub_toKZero_mk_one_eq_classOf_of_linearEquiv)}`toKZero_mk_sub_toKZero_mk_one_eq_classOf_of_linearEquiv`)
+and left modules via {forward_lean (ns := TauCeti.IdempotentMonoid)}`opEquiv`
+({forward (full := TauCeti.IdempotentMonoid.splitK0Equiv)}`splitK0Equiv`,
+{forward (full := TauCeti.IdempotentMonoid.toSplitK0)}`toSplitK0`,
+{forward (full := TauCeti.IdempotentMonoid.splitK0Equiv_of_mk)}`splitK0Equiv_of_mk`), via
+{forward (full := TauCeti.FiniteProjectiveModules.ofIdempotent)}`ofIdempotent` and
+{forward (full := TauCeti.FiniteProjectiveModules.extendScalarsOfIdempotentIso)}`extendScalarsOfIdempotentIso`.
+The principal right ideal $`eR` of an idempotent $`e` ({forward}`TauCeti.KZero.principalRightIdeal`)
+has the class of the $`1 \times 1` matrix $`(e)`, the image of $`e` under the inverse
+({name}`RingEquiv.symm`) of {name}`Matrix.uniqueRingEquiv`
+({forward}`TauCeti.IdempotentMonoid.toKZero_mk_of_unique`).
 
 ## References
 
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, §1.2.
-* C. A. Weibel, *The K-book*, Chapter II, §2, the definition of `K₀` by idempotent matrices.
-* B. Blackadar, *K-Theory for Operator Algebras*, §§1.7.2 and 4.6.
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, §1.2.
+* C. A. Weibel, _The K-book_, Chapter II, §2, the definition of $`K_0` by idempotent matrices.
+* B. Blackadar, _K-Theory for Operator Algebras_, §§1.7.2 and 4.6.
 -/
 
 public section
@@ -49,8 +70,8 @@ universe u
 
 section KZero
 
-/-- The column range `e R^ι` of an idempotent matrix `e`, packaged as an object of
-`FiniteProjectiveRight R` via reindexing to `Fin (Fintype.card ι)`. -/
+/-- The column range $`e R^{\iota}` of an idempotent matrix {lean}`e`, packaged as an object of
+{lean}`FiniteProjectiveRight R` via reindexing to {lean}`Fin (Fintype.card ι)`. -/
 @[expose] noncomputable def FiniteProjectiveModules.ofIdempotent {R : Type u} [Ring R]
     {ι : Type*} [Fintype ι] (e : Matrix ι ι R) (he : IsIdempotentElem e) :
     FiniteProjectiveRight R :=
@@ -60,8 +81,8 @@ section KZero
       (idempotentEquivalent_submatrix he
         σ.symm).isIdempotentElem_right.projective_range_mulVecBilin⟩⟩
 
-/-- Canonical `Rᵐᵒᵖ`-linear equivalence between the underlying module of
-`FiniteProjectiveModules.ofIdempotent e he` and the original column range `e R^ι`. -/
+/-- Canonical $`R^{mop}`-linear equivalence between the underlying module of
+{lean}`FiniteProjectiveModules.ofIdempotent e he` and the original column range $`e R^{\iota}`. -/
 noncomputable def FiniteProjectiveModules.ofIdempotentLinearEquiv {R : Type u} [Ring R]
     {ι : Type*} [Fintype ι] (e : Matrix ι ι R) (he : IsIdempotentElem e) :
     (ofIdempotent e he).obj ≃ₗ[Rᵐᵒᵖ] range (e.mulVecBilin R Rᵐᵒᵖ) :=
@@ -165,13 +186,14 @@ private theorem objectCodeHom_bijective : Function.Bijective (objectCodeHom R) :
     obtain ⟨n, e, he, ⟨θ⟩⟩ := Module.Finite.exists_linearEquiv_range_mulVecBilin R P.obj
     exact ⟨mk e he, objectCodeFun_mk_eq_of_linearEquiv he θ⟩⟩
 
-/-- **Idempotent presentation of the monoid of projective modules.** `[e] ↦ [e Rⁿ]` is an
-additive isomorphism `IdempotentMonoid R ≃+ ObjectCode (FiniteProjectiveRight R)`. -/
+/-- *Idempotent presentation of the monoid of projective modules.* $`[e] \mapsto [e R^n]` is an
+additive isomorphism {lean}`IdempotentMonoid R ≃+ ObjectCode.{u} (FiniteProjectiveRight R)`. -/
 def objectCodeAddEquiv : IdempotentMonoid R ≃+ ObjectCode.{u} (FiniteProjectiveRight R) :=
   AddEquiv.ofBijective (objectCodeHom R) (objectCodeHom_bijective R)
 
 variable {R} in
-/-- Evaluating `objectCodeAddEquiv` on `[e]` yields `objectCode P` for any `P ≃ₗ[Rᵐᵒᵖ] e R^ι`. -/
+/-- Evaluating {name}`objectCodeAddEquiv` on $`[e]` yields $`\operatorname{objectCode}(P)` for any
+an $`R^{\mathrm{op}}`-linear equivalence $`P \simeq e R^{\iota}`. -/
 theorem objectCodeAddEquiv_mk_eq_of_linearEquiv {ι : Type*} [Fintype ι] {e : Matrix ι ι R}
     (he : IsIdempotentElem e) {P : FiniteProjectiveRight R}
     (θ : P.obj ≃ₗ[Rᵐᵒᵖ] range (e.mulVecBilin R Rᵐᵒᵖ)) :
@@ -186,15 +208,16 @@ theorem objectCodeAddEquiv_mk {ι : Type*} [Fintype ι] (e : Matrix ι ι R)
   objectCodeAddEquiv_mk_eq_of_linearEquiv (P := FiniteProjectiveModules.ofIdempotent e he) he
     (FiniteProjectiveModules.ofIdempotentLinearEquiv e he)
 
-/-- **`K₀(R)` is the group completion of the idempotent monoid `V(R)`.** Sends `[e]` to `[eRⁿ]`
-(`TauCeti.IdempotentMonoid.kZeroEquiv_of_mk`). -/
+/-- *$`K_0(R)` is the group completion of the idempotent monoid $`V(R)`.* Sends $`[e]` to $`[eR^n]`
+({forward}`TauCeti.IdempotentMonoid.kZeroEquiv_of_mk`). -/
 def kZeroEquiv : GrothendieckAddGroup (IdempotentMonoid R) ≃+ KZero R :=
   (GrothendieckAddGroup.congr (objectCodeAddEquiv R)).trans
     (SplitK0.grothendieckAddGroupEquiv.{u} (FiniteProjectiveRight R))
 
 variable {R} {ι : Type*} [Fintype ι]
 
-/-- `TauCeti.IdempotentMonoid.kZeroEquiv` sends `[e]` to `[X]` for any `X ≃ₗ[Rᵐᵒᵖ] e Rⁿ`. -/
+/-- {name}`TauCeti.IdempotentMonoid.kZeroEquiv` sends $`[e]` to $`[X]` for any an
+$`R^{\mathrm{op}}`-linear equivalence $`X \simeq e R^n`. -/
 theorem kZeroEquiv_of_mk {e : Matrix ι ι R} (he : IsIdempotentElem e) (X : FiniteProjectiveRight R)
     (θ : X.obj ≃ₗ[Rᵐᵒᵖ] range (mulVecBilin R Rᵐᵒᵖ e)) :
     kZeroEquiv R (GrothendieckAddGroup.of (mk e he)) = SplitK0.of.{u} X := by
@@ -204,8 +227,8 @@ theorem kZeroEquiv_of_mk {e : Matrix ι ι R} (he : IsIdempotentElem e) (X : Fin
 
 -- Not `@[simp]`: the simp normal form of `GrothendieckAddGroup.of x` is
 -- `AddLocalization.addMonoidOf ⊤ x`, as for `Algebra.GrothendieckAddGroup.lift_apply_of`.
-/-- `TauCeti.IdempotentMonoid.kZeroEquiv` sends the class of the identity matrix of size `m` to
-`m[R]`, the class of the free right module `Rᵐ`. -/
+/-- {name}`TauCeti.IdempotentMonoid.kZeroEquiv` sends the class of the identity matrix of size
+{lean}`m` to $`m[R]`, the class of the free right module $`R^m`. -/
 theorem kZeroEquiv_of_mk_one (m : ℕ) :
     kZeroEquiv R (GrothendieckAddGroup.of (mk (1 : Matrix (Fin m) (Fin m) R) .one)) =
       m • SplitK0.of.{u} (finiteProjectiveModulesRegular Rᵐᵒᵖ) := by
@@ -214,8 +237,8 @@ theorem kZeroEquiv_of_mk_one (m : ℕ) :
   exact SplitK0.of_eq_nsmul_of_linearEquiv_fin (.refl _ _) (.refl _ _)
 
 -- Not `@[simp]`, for the same reason as `TauCeti.IdempotentMonoid.kZeroEquiv_of_mk_one`.
-/-- Padding an idempotent matrix `e` by an identity block of size `m` adds `m[R]` to its class:
-`[e ⊕ 1ₘ] = [e] + m[R]` in `K₀(R)`. -/
+/-- Padding an idempotent matrix {lean}`e` by an identity block of size {lean}`m` adds $`m[R]` to
+its class: $`[e \oplus 1_m] = [e] + m[R]` in $`K_0(R)`. -/
 theorem kZeroEquiv_of_mk_fromBlocks_one {e : Matrix ι ι R} (he : IsIdempotentElem e) (m : ℕ) :
     kZeroEquiv R (GrothendieckAddGroup.of (mk (fromBlocks e 0 0 (1 : Matrix (Fin m) (Fin m) R))
         (he.fromBlocks_zero₁₂_zero₂₁ .one))) =
@@ -223,9 +246,9 @@ theorem kZeroEquiv_of_mk_fromBlocks_one {e : Matrix ι ι R} (he : IsIdempotentE
         m • SplitK0.of.{u} (finiteProjectiveModulesRegular Rᵐᵒᵖ) := by
   rw [← mk_add_mk he .one, map_add, map_add, kZeroEquiv_of_mk_one]
 
-/-- **Every class in `K₀(R)` is `[eRⁿ] - m[R]`.** Every element of `K₀(R)` is the difference of
-the class of the image of an idempotent matrix `e` acting on column vectors and the class of a
-finite free right module `Rᵐ`. -/
+/-- *Every class in $`K_0(R)` is $`[eR^n] - m[R]`.* Every element of $`K_0(R)` is the difference of
+the class of the image of an idempotent matrix $`e` acting on column vectors and the class of a
+finite free right module $`R^m`. -/
 theorem exists_kZeroEquiv_sub_nsmul_eq (x : KZero R) :
     ∃ (n : ℕ) (e : Matrix (Fin n) (Fin n) R) (he : IsIdempotentElem e) (m : ℕ),
       kZeroEquiv R (GrothendieckAddGroup.of (mk e he)) -
@@ -244,10 +267,10 @@ namespace FiniteProjectiveModules
 
 variable {R S : Type u} [Ring R] [Ring S]
 
-/-- **Extension of scalars on `ofIdempotent`.** Along a ring homomorphism `f : R →+* S`,
-extending scalars of the finitely generated projective right `R`-module
-`FiniteProjectiveModules.ofIdempotent e he` yields a module canonically isomorphic to
-`FiniteProjectiveModules.ofIdempotent (e.map f) (he.matrix_map f)`. -/
+/-- *Extension of scalars on {name}`ofIdempotent`.* Along a ring homomorphism {lean}`f : R →+* S`,
+extending scalars of the finitely generated projective right {lean}`R`-module
+{lean}`FiniteProjectiveModules.ofIdempotent e he` yields a module canonically isomorphic to
+{lean}`FiniteProjectiveModules.ofIdempotent (e.map f) (he.matrix_map f)`. -/
 noncomputable def extendScalarsOfIdempotentIso (f : R →+* S) {ι : Type*} [Fintype ι]
     {e : Matrix ι ι R} (he : IsIdempotentElem e) :
     (RingHom.op f).finiteProjectiveModulesExtendScalars.obj (ofIdempotent e he) ≅
@@ -258,7 +281,8 @@ noncomputable def extendScalarsOfIdempotentIso (f : R →+* S) {ι : Type*} [Fin
         ((BalancedExtension.rangeMulVecBilinEquiv f he).trans
           (ofIdempotentLinearEquiv (e.map f) (he.matrix_map f)).symm)).toModuleIso)
 
-/-- Transport of `(extendScalarsOfIdempotentIso f he).hom` through `ofIdempotentLinearEquiv`. -/
+/-- Transport of {lean}`(extendScalarsOfIdempotentIso f he).hom` through
+{name}`ofIdempotentLinearEquiv`. -/
 @[simp]
 theorem ofIdempotentLinearEquiv_extendScalarsOfIdempotentIso_hom_apply (f : R →+* S)
     {ι : Type*} [Fintype ι] {e : Matrix ι ι R} (he : IsIdempotentElem e)
@@ -270,7 +294,7 @@ theorem ofIdempotentLinearEquiv_extendScalarsOfIdempotentIso_hom_apply (f : R �
           ((eqToHom ((RingHom.op f).finiteProjectiveModulesExtendScalars_obj_obj _)).hom x)) := by
   dsimp [extendScalarsOfIdempotentIso]; simp
 
-/-- Pure-tensor coordinate formula for `(extendScalarsOfIdempotentIso f he).hom`. -/
+/-- Pure-tensor coordinate formula for {lean}`(extendScalarsOfIdempotentIso f he).hom`. -/
 theorem coe_ofIdempotentLinearEquiv_extendScalarsOfIdempotentIso_hom_tmul (f : R →+* S)
     {ι : Type*} [Fintype ι] {e : Matrix ι ι R} (he : IsIdempotentElem e) (s : Sᵐᵒᵖ)
     (v : (ofIdempotent e he).obj) :
@@ -282,7 +306,8 @@ theorem coe_ofIdempotentLinearEquiv_extendScalarsOfIdempotentIso_hom_tmul (f : R
   rw [ofIdempotentLinearEquiv_extendScalarsOfIdempotentIso_hom_apply, ← ModuleCat.comp_apply,
     eqToHom_trans, eqToHom_refl]; simp
 
-/-- Transport of `(extendScalarsOfIdempotentIso f he).inv` into `BalancedExtension.congr`. -/
+/-- Transport of {lean}`(extendScalarsOfIdempotentIso f he).inv` into
+{name}`BalancedExtension.congr`. -/
 @[simp]
 theorem balancedExtensionCongr_extendScalarsOfIdempotentIso_inv_apply (f : R →+* S)
     {ι : Type*} [Fintype ι] {e : Matrix ι ι R} (he : IsIdempotentElem e)
@@ -299,7 +324,7 @@ theorem balancedExtensionCongr_extendScalarsOfIdempotentIso_inv_apply (f : R →
   rw [ModuleCat.comp_apply, ModuleCat.id_apply] at h
   exact h
 
-/-- Explicit column-sum formula for `(extendScalarsOfIdempotentIso f he).inv`. -/
+/-- Explicit column-sum formula for {lean}`(extendScalarsOfIdempotentIso f he).inv`. -/
 theorem extendScalarsOfIdempotentIso_inv_apply (f : R →+* S)
     {ι : Type*} [Fintype ι] {e : Matrix ι ι R} (he : IsIdempotentElem e)
     (w : (ofIdempotent (e.map f) (he.matrix_map f)).obj) :
@@ -323,14 +348,15 @@ section ObjectCode
 
 variable (R : Type u) [Ring R]
 
-/-- The canonical additive monoid homomorphism from `IdempotentMonoid R` to `KZero R`, sending
-`[e]` to the class `[e R^ι]` of its column range (`TauCeti.IdempotentMonoid.kZeroEquiv` restricted
-along `GrothendieckAddGroup.of`). -/
+/-- The canonical additive monoid homomorphism from {lean}`IdempotentMonoid R` to {lean}`KZero R`,
+sending $`[e]` to the class $`[e R^{\iota}]` of its column range
+({name}`TauCeti.IdempotentMonoid.kZeroEquiv` restricted along {name}`GrothendieckAddGroup.of`). -/
 noncomputable def toKZero : IdempotentMonoid R →+ KZero R :=
   (kZeroEquiv R).toAddMonoidHom.comp _root_.Algebra.GrothendieckAddGroup.of
 
-/-- The group-completion isomorphism `kZeroEquiv R` restricts along `GrothendieckAddGroup.of` to
-`toKZero R`. Not marked `@[simp]` because `GrothendieckAddGroup.of` is reducible. -/
+/-- The group-completion isomorphism {lean}`kZeroEquiv R` restricts along
+{name}`GrothendieckAddGroup.of` to {lean}`toKZero R`. Not marked {attr}`@[simp]` because
+{name}`GrothendieckAddGroup.of` is reducible. -/
 theorem kZeroEquiv_of (x : IdempotentMonoid R) :
     kZeroEquiv R (_root_.Algebra.GrothendieckAddGroup.of x) = toKZero R x := (rfl)
 
@@ -347,14 +373,15 @@ theorem toKZero_mk {ι : Type*} [Fintype ι] (e : Matrix ι ι R) (he : IsIdempo
   kZeroEquiv_of_mk he _ (FiniteProjectiveModules.ofIdempotentLinearEquiv e he)
 
 -- Not `@[simp]`: `TauCeti.IdempotentMonoid.toKZero_mk` rewrites the left-hand side.
-/-- `TauCeti.IdempotentMonoid.toKZero` sends the class of the `1 × 1` identity matrix to `[R]`, the
-class of the free right module of rank one. -/
+/-- {name}`TauCeti.IdempotentMonoid.toKZero` sends the class of the $`1 \times 1` identity matrix to
+$`[R]`, the class of the free right module of rank one. -/
 theorem toKZero_mk_one :
     toKZero R (mk (1 : Matrix (Fin 1) (Fin 1) R) .one) =
       SplitK0.of.{u} (finiteProjectiveModulesRegular Rᵐᵒᵖ) := by
   rw [← kZeroEquiv_of, kZeroEquiv_of_mk_one, one_nsmul]
 
-/-- `TauCeti.IdempotentMonoid.toKZero R` factors via `objectCodeAddEquiv R` and `SplitK0.ofCode`. -/
+/-- {lean}`TauCeti.IdempotentMonoid.toKZero R` factors via {lean}`objectCodeAddEquiv R` and
+{name}`SplitK0.ofCode`. -/
 theorem ofCode_comp_objectCodeAddEquiv :
     SplitK0.ofCode.{u}.comp (objectCodeAddEquiv R).toAddMonoidHom = toKZero R := by
   ext n e he; simp
@@ -365,7 +392,7 @@ section Functoriality
 
 variable {R S : Type u} [Ring R] [Ring S]
 
-/-- **Naturality of `toKZero` under scalar extension.** -/
+/-- *Naturality of {name}`toKZero` under scalar extension.* -/
 @[simp]
 theorem map_toKZero (f : R →+* S) (x : IdempotentMonoid R) :
     SplitK0.map.{u, u} (RingHom.op f).finiteProjectiveModulesExtendScalars (toKZero R x) =
@@ -382,7 +409,7 @@ theorem toKZero_comp_map (f : R →+* S) :
         (toKZero R) :=
   AddMonoidHom.ext fun x ↦ (map_toKZero f x).symm
 
-/-- **Naturality of `kZeroEquiv` under scalar extension.** -/
+/-- *Naturality of {name}`kZeroEquiv` under scalar extension.* -/
 theorem map_comp_kZeroEquiv (f : R →+* S) :
     (SplitK0.map.{u, u} (RingHom.op f).finiteProjectiveModulesExtendScalars).comp
         (kZeroEquiv R).toAddMonoidHom =
@@ -400,8 +427,8 @@ section PresentationAndCone
 
 variable {R : Type u} [Ring R]
 
-/-- Two idempotent matrices have the same class in `K₀(R)` iff their column ranges are stably
-equivalent right `R`-modules. -/
+/-- Two idempotent matrices have the same class in $`K_0(R)` iff their column ranges are stably
+equivalent right {lean}`R`-modules. -/
 theorem toKZero_mk_eq_toKZero_mk_iff_stableEquivalent {ι κ : Type*} [Fintype ι] [Fintype κ]
     {e : Matrix ι ι R} {f : Matrix κ κ R} {he : IsIdempotentElem e} {hf : IsIdempotentElem f} :
     toKZero R (mk e he) = toKZero R (mk f hf) ↔
@@ -412,8 +439,8 @@ theorem toKZero_mk_eq_toKZero_mk_iff_stableEquivalent {ι κ : Type*} [Fintype �
   exact ⟨fun h ↦ (StableEquivalent.of_equiv ψe.symm).trans (h.trans (.of_equiv ψf)),
     fun h ↦ (StableEquivalent.of_equiv ψe).trans (h.trans (.of_equiv ψf.symm))⟩
 
-/-- **Equality of idempotent classes in `K₀(R)`.** Two idempotent matrices have the same class in
-`K₀(R)` iff they become equivalent after adding a common identity block `1ₖ`. -/
+/-- *Equality of idempotent classes in $`K_0(R)`.* Two idempotent matrices have the same class in
+$`K_0(R)` iff they become equivalent after adding a common identity block $`1_k`. -/
 theorem toKZero_mk_eq_toKZero_mk_iff {ι κ : Type*} [Fintype ι] [Fintype κ]
     {e : Matrix ι ι R} {f : Matrix κ κ R} {he : IsIdempotentElem e} {hf : IsIdempotentElem f} :
     toKZero R (mk e he) = toKZero R (mk f hf) ↔
@@ -421,8 +448,8 @@ theorem toKZero_mk_eq_toKZero_mk_iff {ι κ : Type*} [Fintype ι] [Fintype κ]
         (fromBlocks f 0 0 (1 : Matrix (Fin k) (Fin k) R)) :=
   toKZero_mk_eq_toKZero_mk_iff_stableEquivalent.trans (stableEquivalent_range_mulVecBilin_iff he hf)
 
-/-- The difference of the classes of two idempotent matrices in `K₀(R)` vanishes iff they become
-equivalent after adding a common identity block `1ₖ`. -/
+/-- The difference of the classes of two idempotent matrices in $`K_0(R)` vanishes iff they become
+equivalent after adding a common identity block $`1_k`. -/
 theorem kZeroEquiv_sub_kZeroEquiv_eq_zero_iff {ι κ : Type*} [Fintype ι] [Fintype κ]
     {e : Matrix ι ι R} {f : Matrix κ κ R} {he : IsIdempotentElem e} {hf : IsIdempotentElem f} :
     kZeroEquiv R (_root_.Algebra.GrothendieckAddGroup.of (mk e he)) -
@@ -431,8 +458,9 @@ theorem kZeroEquiv_sub_kZeroEquiv_eq_zero_iff {ι κ : Type*} [Fintype ι] [Fint
         (fromBlocks f 0 0 (1 : Matrix (Fin k) (Fin k) R)) := by
   rw [sub_eq_zero, kZeroEquiv_of, kZeroEquiv_of, toKZero_mk_eq_toKZero_mk_iff]
 
-/-- **Algebraic positive cone of projective `K₀`.** The image submonoid of `IdempotentMonoid R` in
-`K₀(R)` consists precisely of the classes `[P]` of finitely generated projective right `R`-modules.
+/-- *Algebraic positive cone of projective $`K_0`.* The image submonoid of
+{lean}`IdempotentMonoid R` in $`K_0(R)` consists precisely of the classes $`[P]` of finitely
+generated projective right {lean}`R`-modules.
 -/
 theorem mem_mrange_toKZero_iff {x : KZero R} :
     x ∈ AddMonoidHom.mrange (toKZero R) ↔ ∃ P : FiniteProjectiveRight R, x = SplitK0.of.{u} P := by
@@ -443,7 +471,8 @@ theorem mem_mrange_toKZero_iff {x : KZero R} :
   · rintro ⟨P, rfl⟩; obtain ⟨a, ha⟩ := (objectCodeAddEquiv R).surjective (objectCode.{u} P)
     exact ⟨a, by simp [ha]⟩
 
-/-- Subtracting `[1ₘ]` from `[e]` in `K₀(R)` gives `classOf Rᵐᵒᵖ P m = [P] - m[R]`. -/
+/-- Subtracting $`[1_m]` from $`[e]` in $`K_0(R)` gives
+$`\operatorname{classOf}(R^{mop}, P, m) = [P] - m[R]`. -/
 theorem toKZero_mk_sub_toKZero_mk_one_eq_classOf_of_linearEquiv {ι : Type*} [Fintype ι]
     {e : Matrix ι ι R} (he : IsIdempotentElem e) {P : Type u} [AddCommGroup P] [Module Rᵐᵒᵖ P]
     [Module.Finite Rᵐᵒᵖ P] [Module.Projective Rᵐᵒᵖ P]
@@ -466,30 +495,30 @@ section PrincipalRightIdeal
 
 variable {R : Type u} [Ring R] {e : R}
 
-/-- **The principal right ideal** `eR` of an idempotent `e` of `R`, as a finitely generated
-projective right `R`-module: the submodule of `Rᵐᵒᵖ` spanned by `op e`. It is a direct summand of
-the regular module, the image of left multiplication by `e`. -/
+/-- *The principal right ideal* $`eR` of an idempotent {lean}`e` of {lean}`R`, as a finitely
+generated projective right {lean}`R`-module: the submodule of $`R^{mop}` spanned by {lean}`op e`. It
+is a direct summand of the regular module, the image of left multiplication by {lean}`e`. -/
 def KZero.principalRightIdeal (he : IsIdempotentElem e) : FiniteProjectiveRight R :=
   ⟨ModuleCat.of Rᵐᵒᵖ (Submodule.span Rᵐᵒᵖ {op e}), finiteProjectiveModules_iff.2
     ⟨inferInstance, IsIdempotentElem.projective_span_singleton (congrArg op he.eq)⟩⟩
 
-/-- The underlying module of `TauCeti.KZero.principalRightIdeal he` is the right ideal spanned by
-`e`. -/
+/-- The underlying module of {lean}`TauCeti.KZero.principalRightIdeal he` is the right ideal spanned
+by {lean}`e`. -/
 @[simp]
 theorem KZero.principalRightIdeal_obj (he : IsIdempotentElem e) :
     (KZero.principalRightIdeal he).obj = ModuleCat.of Rᵐᵒᵖ (Submodule.span Rᵐᵒᵖ {op e}) :=
   (rfl)
 
-/-- The identification of the underlying module of `TauCeti.KZero.principalRightIdeal he` with the
-right ideal spanned by `e`, as an isomorphism of right `R`-modules
-(`TauCeti.KZero.principalRightIdeal_obj`). -/
+/-- The identification of the underlying module of {lean}`TauCeti.KZero.principalRightIdeal he` with
+the right ideal spanned by {lean}`e`, as an isomorphism of right {lean}`R`-modules
+({name}`TauCeti.KZero.principalRightIdeal_obj`). -/
 def KZero.principalRightIdealObjIso (he : IsIdempotentElem e) :
     (KZero.principalRightIdeal he).obj ≅ ModuleCat.of Rᵐᵒᵖ (Submodule.span Rᵐᵒᵖ {op e}) :=
   eqToIso (KZero.principalRightIdeal_obj he)
 
-/-- **The class of a principal right ideal.** The principal right ideal `eR` of an idempotent `e`
-has the class of the `1 × 1` idempotent matrix with entry `e`, its image under
-`Matrix.uniqueRingEquiv.symm`. -/
+/-- *The class of a principal right ideal.* The principal right ideal $`eR` of an idempotent
+{lean}`e` has the class of the $`1 \times 1` idempotent matrix with entry {lean}`e`, its image under
+the inverse ({name}`RingEquiv.symm`) of {name}`Matrix.uniqueRingEquiv`. -/
 theorem IdempotentMonoid.toKZero_mk_of_unique {m : Type*} [Unique m] (he : IsIdempotentElem e) :
     IdempotentMonoid.toKZero R
       (IdempotentMonoid.mk ((Matrix.uniqueRingEquiv (m := m)).symm e)
@@ -512,10 +541,11 @@ open MulOpposite
 
 variable (A : Type u) [Ring A]
 
-/-- **`K₀` is the group completion of the idempotent monoid.** Obtained from the right-module
-comparison `TauCeti.IdempotentMonoid.kZeroEquiv` via transposition over the opposite ring
-(`TauCeti.IdempotentMonoid.opEquiv`): the class of an idempotent matrix `e` goes to the class of
-the image `Aⁿe` of its action on row vectors (`TauCeti.IdempotentMonoid.splitK0Equiv_of_mk`). -/
+/-- *$`K_0` is the group completion of the idempotent monoid.* Obtained from the right-module
+comparison {name}`TauCeti.IdempotentMonoid.kZeroEquiv` via transposition over the opposite ring
+({name}`TauCeti.IdempotentMonoid.opEquiv`): the class of an idempotent matrix $`e` goes to the class
+of the image $`A^ne` of its action on row vectors
+({forward}`TauCeti.IdempotentMonoid.splitK0Equiv_of_mk`). -/
 def splitK0Equiv :
     GrothendieckAddGroup (IdempotentMonoid A) ≃+
       SplitK0.{u} (finiteProjectiveModules A).FullSubcategory :=
@@ -526,22 +556,23 @@ def splitK0Equiv :
 
 variable {A}
 
-/-- **The class map `V(A) → K₀(A)`.** The class of an idempotent matrix `e` goes to the class of
-the image `Aⁿe` of its action on row vectors, a finitely generated projective left `A`-module; see
-`TauCeti.IdempotentMonoid.toSplitK0_mk`. -/
+/-- *The class map $`V(A) \to K_0(A)`.* The class of an idempotent matrix $`e` goes to the class of
+the image $`A^ne` of its action on row vectors, a finitely generated projective left
+{lean}`A`-module; see {forward}`TauCeti.IdempotentMonoid.toSplitK0_mk`. -/
 def toSplitK0 : IdempotentMonoid A →+ SplitK0.{u} (finiteProjectiveModules A).FullSubcategory :=
   (splitK0Equiv A).toAddMonoidHom.comp GrothendieckAddGroup.of
 
 -- Not `@[simp]`: the simp normal form of `GrothendieckAddGroup.of x` is
 -- `AddLocalization.addMonoidOf ⊤ x`, as for `Algebra.GrothendieckAddGroup.lift_apply_of`.
-/-- On `V(A)`, the isomorphism `TauCeti.IdempotentMonoid.splitK0Equiv` is the class map
-`TauCeti.IdempotentMonoid.toSplitK0`. -/
+/-- On $`V(A)`, the isomorphism {name}`TauCeti.IdempotentMonoid.splitK0Equiv` is the class map
+{name}`TauCeti.IdempotentMonoid.toSplitK0`. -/
 theorem splitK0Equiv_of (x : IdempotentMonoid A) :
     splitK0Equiv A (GrothendieckAddGroup.of x) = toSplitK0 x := by
   rw [toSplitK0, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom]
 
-/-- The isomorphism `TauCeti.IdempotentMonoid.splitK0Equiv` sends the class of an idempotent
-matrix `e` to the class of any module isomorphic to the image `Aⁿe` of its action on row vectors. -/
+/-- The isomorphism {name}`TauCeti.IdempotentMonoid.splitK0Equiv` sends the class of an idempotent
+matrix {lean}`e` to the class of any module isomorphic to the image $`A^ne` of its action on row
+vectors. -/
 theorem splitK0Equiv_of_mk {ι : Type*} [Fintype ι] {e : Matrix ι ι A} (he : IsIdempotentElem e)
     (X : (finiteProjectiveModules A).FullSubcategory) (θ : X.obj ≃ₗ[A] range e.vecMulLinear) :
     splitK0Equiv A (GrothendieckAddGroup.of (mk e he)) = SplitK0.of.{u} X := by
@@ -566,8 +597,8 @@ theorem splitK0Equiv_of_mk {ι : Type*} [Fintype ι] {e : Matrix ι ι A} (he : 
     kZeroEquiv_of_mk he.matrix_transpose_map_op Y θ', SplitK0.mapEquiv_of]
   exact SplitK0.of_congr (E.counitIso.app X)
 
-/-- The class of an idempotent matrix `e` goes to the class of any module `X` isomorphic to the
-image `Aⁿe` of its action on row vectors. -/
+/-- The class of an idempotent matrix {lean}`e` goes to the class of any module {lean}`X` isomorphic
+to the image $`A^ne` of its action on row vectors. -/
 theorem toSplitK0_mk {ι : Type*} [Fintype ι] {e : Matrix ι ι A} (he : IsIdempotentElem e)
     (X : (finiteProjectiveModules A).FullSubcategory) (θ : X.obj ≃ₗ[A] range e.vecMulLinear) :
     toSplitK0 (mk e he) = SplitK0.of.{u} X :=

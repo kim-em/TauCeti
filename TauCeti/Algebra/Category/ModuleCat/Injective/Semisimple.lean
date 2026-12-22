@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Injective
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
+set_option doc.verso true
+
 /-!
 # Modules over a semisimple ring are injective objects
 
-Every module over a semisimple ring is injective (`Module.injective_of_isSemisimpleRing`), so
-every object of `ModuleCat R` is an injective object of the category. In particular this applies
-to vector spaces over a field.
+Every module over a semisimple ring is injective ({name}`Module.injective_of_isSemisimpleRing`), so
+every object of {name}`ModuleCat` $`R` is an injective object of the category. In particular this
+applies to vector spaces over a field.
 -/
 
 public section
@@ -24,7 +26,7 @@ namespace ModuleCat
 
 open CategoryTheory
 
-/-- **Every module over a semisimple ring is an injective object** of the category of modules. -/
+/-- *Every module over a semisimple ring is an injective object* of the category of modules. -/
 instance injective_of_isSemisimpleRing (R : Type u) [Ring R] [IsSemisimpleRing R]
     (X : ModuleCat.{v} R) : Injective X :=
   haveI := Module.injective_of_isSemisimpleRing R X

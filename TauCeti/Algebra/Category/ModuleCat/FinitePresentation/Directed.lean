@@ -11,13 +11,15 @@ public import TauCeti.Algebra.Category.ModuleCat.FinitePresentation.Presentable
 import TauCeti.CategoryTheory.Limits.Preserves.Filtered
 import TauCeti.CategoryTheory.Presentable.Preadditive
 
+set_option doc.verso true
+
 /-!
 # Detecting finite presentation by directed colimits of Hom groups
 
 For a left module over a ring, finite presentation is equivalent to bijectivity of the
 canonical map from the colimit of the Hom groups to the Hom group into the colimit,
 for every directed system. This gives the degree-zero isomorphism in Brown's finiteness
-criterion (*Homological criteria for finiteness*, 1975, Theorem 2).
+criterion (_Homological criteria for finiteness_, 1975, Theorem 2).
 
 The categorical characterization of finite presentation uses Hom sets. The forgetful functor
 from abelian groups preserves and reflects filtered colimits, so the same test applies to Hom

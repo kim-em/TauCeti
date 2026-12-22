@@ -17,12 +17,13 @@ set_option doc.verso true
 
 Let $`L` be a Lie algebra over a commutative ring $`R` satisfying the rank-nullity theorem (for
 instance, a field). Lie modules finite over $`R` form the essentially small category
-{name}`TauCeti.FGLieModuleCat` $`R` $`L` with binary biproducts, so they have a split Grothendieck group
-{name}`TauCeti.SplitK0` of {name}`TauCeti.FGLieModuleCat` $`R` $`L`: the group of virtual finite modules $`[M] - [N]`, with
-$`[M \oplus N] = [M] + [N]`. Dimension is an isomorphism invariant, additive on direct sums, so it
-descends to a homomorphism
+{name}`TauCeti.FGLieModuleCat` $`R` $`L` with binary biproducts, so they have a split Grothendieck
+group {name}`TauCeti.SplitK0` of {name}`TauCeti.FGLieModuleCat` $`R` $`L`: the group of virtual
+finite modules $`[M] - [N]`, with $`[M \oplus N] = [M] + [N]`. Dimension is an isomorphism
+invariant, additive on direct sums, so it descends to a homomorphism
 
-{forward}`TauCeti.FGLieModuleCat.finrankK0` $`R`, an additive group homomorphism from {name}`TauCeti.SplitK0` of {name}`TauCeti.FGLieModuleCat` $`R` $`L` to ℤ
+{forward}`TauCeti.FGLieModuleCat.finrankK0` $`R`, an additive group homomorphism from
+{name}`TauCeti.SplitK0` of {name}`TauCeti.FGLieModuleCat` $`R` $`L` to ℤ
 
 sending $`[M] - [N]` to $`\dim M - \dim N`.
 

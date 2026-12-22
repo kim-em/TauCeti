@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Basic
 
+set_option doc.verso true
+
 /-!
 # Inner comparisons and their central ambiguity
 
-The comparison between derivation self-extensions indexed by an element `b` of the algebra
-remembers more than the inner derivation `ad b`. Replacing `b` by `b + c` for a central `c`
-composes it with the automorphism `(u, v) ↦ (u + c • v, v)`. These automorphisms form an action
-of the additive center. On a module with strict central character `χ`, they are precisely
-`1 + εχ(c)`, where `ε(u, v) = (v, 0)`. In particular they cannot generally be discarded when
-comparing representatives of outer derivations.
+The comparison between derivation self-extensions indexed by an element $`b` of the algebra
+remembers more than the inner derivation $`\operatorname{ad}(b)`. Replacing $`b` by $`b + c` for a
+central $`c` composes it with the automorphism $`(u, v) \mapsto (u + c \cdot v, v)`. These
+automorphisms form an action of the additive center. On a module with strict central character
+$`\chi`, they are precisely $`1 + \varepsilon\chi(c)`, where $`\varepsilon(u, v) = (v, 0)`. In
+particular they cannot generally be discarded when comparing representatives of outer derivations.
 
 This file also lifts the inner comparisons to isomorphisms of the actual short complexes in
 the category of discrete modules, with identity, composition and inverse laws. No topology on
-the center or continuity of the map `c ↦ ad c` is required for these comparisons: continuity
+the center or continuity of the map $`c \mapsto ad c` is required for these comparisons: continuity
 is required only of the derivations indexing the discrete self-extensions.
 
-The constructions use `DerivationExtension.innerEquiv`, `innerEquiv_trans` and
-`functorInnerIso` from `DerivationExtension.Basic`.
+The constructions use
+{name (full := TauCeti.DerivationExtension.innerEquiv)}`DerivationExtension.innerEquiv`,
+{name (full := TauCeti.DerivationExtension.innerEquiv_trans)}`innerEquiv_trans` and
+{name (full := TauCeti.DerivationExtension.functorInnerIso)}`functorInnerIso` from
+{module}`TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Basic`.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups* (2007), for inner derivations
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_ (2007), for inner derivations
   and infinitesimal comparisons of local representation categories.
 -/
 
@@ -67,7 +72,7 @@ theorem innerEquiv_eq_iff_of_faithfulSMul [FaithfulSMul A M]
   rw [innerEquiv_eq_iff M h h']
   exact ⟨fun he => eq_of_smul_eq_smul he, fun he v => he ▸ rfl⟩
 
-/-- The square-zero endomorphism `ε(u, v) = (v, 0)` of a derivation self-extension. -/
+/-- The square-zero endomorphism $`\varepsilon(u, v) = (v, 0)` of a derivation self-extension. -/
 def epsilon (δ : derivationLieAlgebra R A) : Module.End A (DerivationExtension δ M) :=
   inlHom δ M ∘ₗ sndHom δ M
 
@@ -75,13 +80,14 @@ def epsilon (δ : derivationLieAlgebra R A) : Module.End A (DerivationExtension 
 theorem epsilon_apply (x : DerivationExtension δ M) : epsilon M δ x = ⟨x.snd, 0⟩ := by
   ext <;> simp [epsilon]
 
-/-- The endomorphism denoted by `ε` has square zero. -/
+/-- The endomorphism denoted by $`\varepsilon` has square zero. -/
 @[simp]
 theorem epsilon_mul_self : epsilon M δ * epsilon M δ = 0 := by
   ext x <;> simp
 
 /-- The additive center acts on a self-extension by the automorphisms
-`(u, v) ↦ (u + c • v, v)`. The action retains central changes of inner representatives. -/
+$`(u, v) \mapsto (u + c \cdot v, v)`. The action retains central changes of inner representatives.
+-/
 def centralInnerHom (δ : derivationLieAlgebra R A) :
     Multiplicative (Subalgebra.center R A) →* (DerivationExtension δ M ≃ₗ[A]
       DerivationExtension δ M) where
@@ -103,8 +109,8 @@ theorem snd_centralInnerHom (c : Multiplicative (Subalgebra.center R A))
     (x : DerivationExtension δ M) : (centralInnerHom M δ c x).snd = x.snd := by
   simp [centralInnerHom]
 
-/-- As an endomorphism, the central comparison is `1 + cε`. The scalar acts on the
-self-extension through its given `A`-module structure. -/
+/-- As an endomorphism, the central comparison is $`1 + c\varepsilon`. The scalar acts on the
+self-extension through its given {lean}`A`-module structure. -/
 theorem centralInnerHom_toLinearMap (c : Multiplicative (Subalgebra.center R A)) :
     (centralInnerHom M δ c).toLinearMap =
       1 + Module.End.smulLeft (c.toAdd : A) c.toAdd.property ∘ₗ epsilon M δ := by
@@ -138,7 +144,7 @@ variable [Module R M] (χ : Subalgebra.center R A →ₐ[R] R)
 
 include hχ
 
-/-- On a strict-character module the central comparison is `1 + εχ(c)`. This does not
+/-- On a strict-character module the central comparison is $`1 + \varepsilon\chi(c)`. This does not
 require the self-extension itself to have the original strict character. -/
 theorem centralInnerHom_apply (c : Multiplicative (Subalgebra.center R A))
     (x : DerivationExtension δ M) :

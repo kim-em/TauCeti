@@ -8,35 +8,39 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import TauCeti.Algebra.Category.Grp.FilteredColimits
 public import TauCeti.Algebra.Category.ModuleCat.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered colimits of modules with independent universe levels
 
-The forgetful functor from `ModuleCat.{u} R` to `Type u` preserves filtered colimits with no
-constraint between the ring universe `v` and the module universe `u`
-(`ModuleCat.forget_preservesFilteredColimits`), factoring through `AddCommGrpCat.{u}`.
+The forgetful functor from {name}`ModuleCat` $`R` (with modules in universe $`u`) to
+{forward_lean}`Type u` preserves filtered colimits with no constraint between the ring universe $`v`
+and the module universe $`u` ({forward}`ModuleCat.forget_preservesFilteredColimits`), factoring
+through {forward_lean}`AddCommGrpCat.{u}`.
 
-It also records a recognition criterion with no universe constraints at all: a cocone of modules
-is colimiting as soon as its legs are jointly surjective and any two elements with the same image
-in the apex already have a common image somewhere deeper in the diagram
-(`TauCeti.ModuleCat.isColimitOfJointlySurjective`). It is the criterion for abelian groups,
-`TauCeti.AddCommGrpCat.isColimitOfJointlySurjective`, reflected along the forgetful functor to
-`AddCommGrpCat`, which reflects colimits whatever the universes of the ring and the modules. This
-covers modules of chains with local coefficients, whose universe is that of the space rather than
-that of the ring. Over a directed order, injectivity only needs checking on elements mapped to zero
-in the apex (`TauCeti.ModuleCat.isColimitOfJointlySurjectiveOfMapEqZero`). In particular a
-subdiagram that eventually exhausts a directed diagram has the same colimit
-(`TauCeti.ModuleCat.isColimitPrecomposeOfInjective`).
+It also records a recognition criterion with no universe constraints at all: a cocone of modules is
+colimiting as soon as its legs are jointly surjective and any two elements with the same image in
+the apex already have a common image somewhere deeper in the diagram
+({forward}`TauCeti.ModuleCat.isColimitOfJointlySurjective`). It is the criterion for abelian groups,
+{name}`TauCeti.AddCommGrpCat.isColimitOfJointlySurjective`, reflected along the forgetful functor to
+{name}`AddCommGrpCat`, which reflects colimits whatever the universes of the ring and the modules.
+This covers modules of chains with local coefficients, whose universe is that of the space rather
+than that of the ring. Over a directed order, injectivity only needs checking on elements mapped to
+zero in the apex ({forward}`TauCeti.ModuleCat.isColimitOfJointlySurjectiveOfMapEqZero`). In
+particular a subdiagram that eventually exhausts a directed diagram has the same colimit
+({forward}`TauCeti.ModuleCat.isColimitPrecomposeOfInjective`).
 
 Conversely, every element of a filtered colimit of modules comes from some member of the diagram
-(`TauCeti.ModuleCat.colimit_exists_rep`), again with no universe constraints, and an element
-vanishing in the colimit already vanishes further along the diagram
-(`TauCeti.ModuleCat.colimit_rep_eq_zero`), when the forgetful functor preserves the colimit.
-Finally, a family of bilinear maps `M j × N j → P j` natural in `j` induces a bilinear map of the
-filtered colimits, `TauCeti.ModuleCat.colimitMap₂`, computed on the images of two elements by
-multiplying them at any common later member of the diagram (`TauCeti.ModuleCat.colimitMap₂_ι_ι`).
-This is how products on the members of a directed system, such as cup products on the Čech
-cohomologies of the covers of a space, pass to the colimit.
+({forward}`TauCeti.ModuleCat.colimit_exists_rep`), again with no universe constraints, and an
+element vanishing in the colimit already vanishes further along the diagram
+({forward}`TauCeti.ModuleCat.colimit_rep_eq_zero`), when the forgetful functor preserves the
+colimit. Finally, a family of bilinear maps $`M j \times N j \to P j` natural in $`j` induces a
+bilinear map of the filtered colimits, {forward}`TauCeti.ModuleCat.colimitMap₂`, computed on the
+images of two elements by multiplying them at any common later member of the diagram
+({forward}`TauCeti.ModuleCat.colimitMap₂_ι_ι`). This is how products on the members of a directed
+system, such as cup products on the Čech cohomologies of the covers of a space, pass to the colimit.
 -/
 
 public noncomputable section
@@ -98,15 +102,15 @@ def isColimitOfJointlySurjectiveOfMapEqZero {ι : Type u} [Preorder ι] [IsDirec
     rwa [map_sub, sub_eq_zero, ← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply,
       ← F.map_comp, ← F.map_comp] at hm
 
-/-! ### Elements and bilinear maps of filtered colimits -/
+/-! ## Elements and bilinear maps of filtered colimits -/
 
 section Bilinear
 
 open IsFiltered
 
-/-- **Every element of a filtered colimit of modules comes from some member of the diagram.**
+/-- *Every element of a filtered colimit of modules comes from some member of the diagram.*
 There are no universe bounds on the index category, the ring or the modules; unlike
-`CategoryTheory.Limits.Concrete.colimit_exists_rep`, no instance that the forgetful functor
+{name}`CategoryTheory.Limits.Concrete.colimit_exists_rep`, no instance that the forgetful functor
 preserves the colimit is needed. -/
 theorem colimit_exists_rep [IsFiltered J] [HasColimit F] (x : ↑(colimit F)) :
     ∃ (j : J) (y : F.obj j), (colimit.ι F j).hom y = x := by
@@ -125,11 +129,12 @@ theorem colimit_exists_rep [IsFiltered J] [HasColimit F] (x : ↑(colimit F)) :
   obtain ⟨j, y, hy⟩ := (Submodule.mem_iSup_of_directed _ hdir).1 hmem
   exact ⟨j, y, hy⟩
 
-/-- **An element vanishing in a filtered colimit of modules vanishes further along the diagram.**
-Like `CategoryTheory.Limits.Concrete.colimit_rep_eq_zero`, this assumes that the forgetful functor
-preserves the colimit. The only difference is that the universe bound is dropped: for `J : Type w`
-Mathlib's lemma needs modules in `ModuleCat.{max t w} R`, while here the universes of the index
-category and of the modules are independent. -/
+/-- *An element vanishing in a filtered colimit of modules vanishes further along the diagram.* Like
+{name (scope := "Mathlib.CategoryTheory.Limits.ConcreteCategory.WithAlgebraicStructures")}`CategoryTheory.Limits.Concrete.colimit_rep_eq_zero`,
+this assumes that the forgetful functor preserves the colimit. The only difference is that the
+universe bound is dropped: for {lean}`J : Type w` Mathlib's lemma needs modules in
+$`\operatorname{ModuleCat}_{\max(t, w)}(R)`, while here the universes of the index category and of
+the modules are independent. -/
 theorem colimit_rep_eq_zero [IsFiltered J] [HasColimit F]
     [PreservesColimit F (forget (_root_.ModuleCat.{v} R))] {i : J} (x : F.obj i)
     (hx : (colimit.ι F i).hom x = 0) : ∃ (j : J) (f : i ⟶ j), (F.map f).hom x = 0 := by
@@ -145,10 +150,11 @@ section Subdiagram
 
 variable {ι : Type u} [Preorder ι] [IsDirectedOrder ι] {F G : ι ⥤ _root_.ModuleCat.{v} R}
 
-/-- **A subdiagram that eventually exhausts a directed diagram of modules has the same colimit.**
-Let `β : F ⟶ G` be a morphism of diagrams of modules over a directed order, injective at every
-member, such that every element of a member of `G` lands in the range of `β` further along the
-diagram. Then a colimit cocone of `G`, precomposed with `β`, is a colimit cocone of `F`. -/
+/-- *A subdiagram that eventually exhausts a directed diagram of modules has the same colimit.* Let
+$`\beta : F \longrightarrow G` be a morphism of diagrams of modules over a directed order, injective
+at every member, such that every element of a member of {lean}`G` lands in the range of {lean}`β`
+further along the diagram. Then a colimit cocone of {lean}`G`, precomposed with {lean}`β`, is a
+colimit cocone of {lean}`F`. -/
 def isColimitPrecomposeOfInjective (β : F ⟶ G) {t : Cocone G} (ht : IsColimit t)
     [PreservesColimit G (forget (_root_.ModuleCat.{v} R))]
     (hinj : ∀ i, Function.Injective (β.app i).hom)
@@ -192,7 +198,8 @@ variable {R : Type*} [CommRing R] {J : Type u} [Category.{w} J] [IsFilteredOrEmp
 
 omit [IsFilteredOrEmpty J] in
 include hμ in
-/-- Moving the product of two elements along `α : l ⟶ l'` is the product of the moved elements. -/
+/-- Moving the product of two elements along $`\alpha : l \longrightarrow l'` is the product of the
+moved elements. -/
 private lemma μ_map_comp_map_comp {j k l l' : J} (f : j ⟶ l) (g : k ⟶ l) (α : l ⟶ l')
     (x : M.obj j) (y : N.obj k) :
     μ l' ((M.map (f ≫ α)).hom x) ((N.map (g ≫ α)).hom y) =
@@ -212,8 +219,8 @@ private lemma colimit_ι_μ_eq [HasColimit P] {j k l l' : J} (f : j ⟶ l) (g : 
   rw [← colimit.w P α, ← colimit.w P β, ConcreteCategory.comp_apply, ConcreteCategory.comp_apply,
     ← μ_map_comp_map_comp μ hμ, ← μ_map_comp_map_comp μ hμ, hf, hg]
 
-/-- The product of an element of `M j` and an element of `N k`, computed at the chosen common
-later member `max j k` and mapped to the colimit of `P`. -/
+/-- The product of an element of {lean}`M.obj j` and an element of {lean}`N.obj k`, computed at the
+chosen common later member {lean}`max j k` and mapped to the colimit of {lean}`P`. -/
 private noncomputable def colimitPairing [HasColimit P] (j k : J) :
     M.obj j →ₗ[R] N.obj k →ₗ[R] ↑(colimit P) :=
   ((μ (max j k)).compl₁₂ (M.map (leftToMax j k)).hom (N.map (rightToMax j k)).hom).compr₂
@@ -226,7 +233,8 @@ private lemma colimitPairing_apply [HasColimit P] {j k l : J} (f : j ⟶ l) (g :
   colimit_ι_μ_eq μ hμ _ _ f g x y
 
 include hμ in
-/-- For a fixed element of `M j`, its products with the elements of the colimit of `N`. -/
+/-- For a fixed element of {lean}`M.obj j`, its products with the elements of the colimit of
+{lean}`N`. -/
 private noncomputable def colimitMap₂Aux [HasColimit N] [HasColimit P] (j : J) :
     M.obj j →ₗ[R] ↑(colimit N) →ₗ[R] ↑(colimit P) :=
   (colimit.desc N
@@ -247,11 +255,12 @@ private lemma colimitMap₂Aux_apply [HasColimit N] [HasColimit P] (j k : J) (x 
   simp [colimitMap₂Aux, ← ConcreteCategory.comp_apply]
 
 include hμ in
-/-- **Bilinear maps of filtered colimits of modules.** A family of bilinear maps
-`μ j : M j × N j → P j`, natural in `j`, induces a bilinear map `colim M × colim N → colim P` of
-the colimits over a filtered index category. It sends the images of `x : M j` and `y : N k` to the
-image of the product of `x` and `y` computed at any common later member of the diagram
-(`TauCeti.ModuleCat.colimitMap₂_ι_ι`). -/
+/-- *Bilinear maps of filtered colimits of modules.* A family of bilinear maps
+$`\mu j : M j \times N j \to P j`, natural in $`j`, induces a bilinear map
+$`\operatorname{colim}(M) \times \operatorname{colim}(N) \to \operatorname{colim}(P)` of the
+colimits over a filtered index category. It sends the images of $`x \in M(j)` and $`y \in N(k)` to
+the image of the product of $`x` and $`y` computed at any common later member of the diagram
+({forward}`TauCeti.ModuleCat.colimitMap₂_ι_ι`). -/
 noncomputable def colimitMap₂ [HasColimit M] [HasColimit N] [HasColimit P] :
     ↑(colimit M) →ₗ[R] ↑(colimit N) →ₗ[R] ↑(colimit P) :=
   (colimit.desc M
@@ -270,9 +279,9 @@ noncomputable def colimitMap₂ [HasColimit M] [HasColimit N] [HasColimit P] :
               _root_.ModuleCat.hom_comp, LinearMap.comp_apply] } }).hom
 
 include hμ in
-/-- **The bilinear map of colimits on images.** `colimitMap₂ μ hμ` sends the images of `x : M j`
-and `y : N k` to the image of `μ l x y`, after moving `x` and `y` to any common later member `l`
-of the diagram. -/
+/-- *The bilinear map of colimits on images.* {lean}`colimitMap₂ μ hμ` sends the images of
+$`x \in M(j)` and $`y \in N(k)` to the image of $`\mu l x y`, after moving {lean}`x` and {lean}`y`
+to any common later member {lean}`l` of the diagram. -/
 theorem colimitMap₂_ι_ι [HasColimit M] [HasColimit N] [HasColimit P] {j k l : J} (f : j ⟶ l)
     (g : k ⟶ l) (x : M.obj j) (y : N.obj k) :
     colimitMap₂ μ hμ ((colimit.ι M j).hom x) ((colimit.ι N k).hom y) =
@@ -281,7 +290,8 @@ theorem colimitMap₂_ι_ι [HasColimit M] [HasColimit N] [HasColimit P] {j k l 
   exact (colimitMap₂Aux_apply μ hμ j k x y).trans (colimitPairing_apply μ hμ f g x y)
 
 include hμ in
-/-- `colimitMap₂ μ hμ` sends the images of `x : M j` and `y : N j` to the image of `μ j x y`. -/
+/-- {lean}`colimitMap₂ μ hμ` sends the images of $`x \in M(j)` and {lean}`(y : N.obj j)` to the
+image of {lean}`μ j x y`. -/
 @[simp]
 theorem colimitMap₂_ι [HasColimit M] [HasColimit N] [HasColimit P] (j : J) (x : M.obj j)
     (y : N.obj j) :

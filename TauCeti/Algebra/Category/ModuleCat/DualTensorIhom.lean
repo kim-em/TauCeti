@@ -10,15 +10,18 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso true
+
 /-!
 # The dual-tensor comparison for modules
 
-The categorical map from the tensor product of the internal dual of `M` with `N` to the
-internal Hom from `M` to `N` is Mathlib's contraction `dualTensorHom`. Its action on a pure
-tensor is the familiar formula `f ⊗ n ↦ (m ↦ f m • n)`. This identification connects
+The categorical map from the tensor product of the internal dual of $`M` with $`N` to the internal
+Hom from $`M` to $`N` is Mathlib's contraction {name}`dualTensorHom`. Its action on a pure tensor is
+the familiar formula $`f \otimes n \mapsto (m \mapsto f m \cdot n)`. This identification connects
 categorical dualizability with the algebraic dual-basis criterion.
 
-The contraction and dual-basis results are from Mathlib's `LinearAlgebra.Contraction`.
+The contraction and dual-basis results are from Mathlib's
+{module}`Mathlib.LinearAlgebra.Contraction`.
 -/
 
 public section
@@ -75,8 +78,8 @@ theorem _root_.ModuleCat.dualTensorIhom_app_eq :
         (ihom M).obj N ≅ ModuleCat.of R (M →ₗ[R] N)).inv := by
   exact (dualTensorIhom_app_eq_aux M N).symm
 
-/-- At a target module `N`, the categorical dual-tensor comparison is invertible exactly when
-linear contraction `Mᵛ ⊗ N → Hom(M,N)` is bijective. -/
+/-- At a target module {lean}`N`, the categorical dual-tensor comparison is invertible exactly when
+linear contraction $`M^v \otimes N \to \operatorname{Hom}(M,N)` is bijective. -/
 theorem _root_.ModuleCat.isIso_dualTensorIhom_app_iff (N : ModuleCat.{u} R) :
     IsIso ((dualTensorIhom M).app N) ↔ Function.Bijective (dualTensorHom R M N) := by
   let d : (ihom M).obj (𝟙_ (ModuleCat.{u} R)) ≅ ModuleCat.of R (Module.Dual R M) :=

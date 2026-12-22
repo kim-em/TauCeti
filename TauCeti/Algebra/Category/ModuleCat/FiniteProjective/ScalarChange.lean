@@ -9,72 +9,84 @@ public import TauCeti.Algebra.Category.ModuleCat.BalancedExtension
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 public import TauCeti.CategoryTheory.GrothendieckGroup.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar change on finitely generated projective modules
 
-Let `f : R →+* S` be a ring homomorphism of possibly noncommutative rings. This file records how
-the two scalar-change functors act on the object property `TauCeti.finiteProjectiveModules`
-whose split Grothendieck group is the projective `K₀`.
+Let $`f` from $`R` to $`S` be a ring homomorphism of possibly noncommutative rings. This file
+records how the two scalar-change functors act on the object property
+{name}`TauCeti.finiteProjectiveModules` whose split Grothendieck group is the projective $`K_0`.
 
-* Extension of scalars `P ↦ S ⊗_R P` (`TauCeti.BalancedExtension.functor f`) sends finitely
-  generated projective `R`-modules to finitely generated projective `S`-modules, for every `f`.
-  This is what lets it induce a homomorphism `K₀(R) → K₀(S)`. When `f` is surjective, for
-  instance the reduction `R → R/I` modulo a two-sided ideal, the functor is moreover full: maps
-  between extended modules lift, because a finitely generated projective module is projective and
-  `N → S ⊗_R N`, `n ↦ 1 ⊗ n`, is onto. Fullness of reduction modulo `I` is the property of this
-  base change used for the relative group `K₀(R, I)`.
-* Restriction of scalars (`ModuleCat.restrictScalars f`) sends finitely generated projective
-  `S`-modules to finitely generated projective `R`-modules exactly when `S` itself is a finitely
-  generated projective `R`-module through `f`. Necessity is seen on the regular module `S`; for
-  instance along `ℤ → ℚ` the finitely generated projective `ℚ`-module `ℚ` restricts to a
-  `ℤ`-module that is not finitely generated. When it holds, restriction is an additive functor
-  between the two categories, which induces the transfer `K₀(S) → K₀(R)`.
+* Extension of scalars $`P \mapsto S \otimes_R P` ({name}`TauCeti.BalancedExtension.functor` along
+  $`f`) sends finitely generated projective $`R`-modules to finitely generated projective
+  $`S`-modules, for every $`f`. This is what lets it induce a homomorphism $`K_0(R) \to K_0(S)`.
+  When $`f` is surjective, for instance the reduction $`R \to R/I` modulo a two-sided ideal, the
+  functor is moreover full: maps between extended modules lift, because a finitely generated
+  projective module is projective and $`N \to S \otimes_R N`, $`n \mapsto 1 \otimes n`, is onto.
+  Fullness of reduction modulo $`I` is the property of this base change used for the relative group
+  $`K_0(R, I)`.
+* Restriction of scalars ({name}`ModuleCat.restrictScalars` along $`f`) sends finitely generated
+  projective $`S`-modules to finitely generated projective $`R`-modules exactly when $`S` itself is
+  a finitely generated projective $`R`-module through $`f`. Necessity is seen on the regular module
+  $`S`; for instance along $`\mathbb{Z} \to \mathbb{Q}` the finitely generated projective
+  $`\mathbb{Q}`-module $`\mathbb{Q}` restricts to a $`\mathbb{Z}`-module that is not finitely
+  generated. When it holds, restriction is an additive functor between the two categories, which
+  induces the transfer $`K_0(S) \to K_0(R)`.
 
-The module-level statements are the `Module.Finite` and `Module.Projective` instances on
-`TauCeti.BalancedExtension f P`, and `RingHom.finite_restrictScalars_iff_of_finite` together with
-`RingHom.projective_restrictScalars_of_projective`.
+The module-level statements are the {name}`Module.Finite` and {name}`Module.Projective` instances on
+the balanced extension {name}`TauCeti.BalancedExtension` of $`P` along $`f`, and
+{name}`RingHom.finite_restrictScalars_iff_of_finite` together with
+{name}`RingHom.projective_restrictScalars_of_projective`.
 
 ## Main definitions
 
-* `RingHom.finiteProjectiveModulesExtendScalars`: extension of scalars as an additive functor
-  between the categories of finitely generated projective modules.
-* `RingHom.finiteProjectiveModulesExtendScalarsCompιIso`: followed by the inclusion into all
-  modules, it is extension of scalars `TauCeti.BalancedExtension.functor` on all modules.
-* `RingHom.finiteProjectiveModulesExtendScalarsObjEquiv`: over commutative rings, the base change
-  `S ⊗_R P` is the extended module.
-* `RingHom.finiteProjectiveModulesExtendScalarsCompIso`: for a commuting square
-  `g₁ ∘ f₁ = g₂ ∘ f₂` of ring homomorphisms, the natural isomorphism between extending along `f₁`
-  then `g₁` and along `f₂` then `g₂`, through extension along the common composite.
-* `RingHom.finiteProjectiveModulesExtendScalarsIdIso`: extension along a ring endomorphism equal to
-  the identity is naturally isomorphic to the identity functor, through `A ⊗_A P ≃ P`.
-* `RingHom.finiteProjectiveModulesRestrictScalars`: when `S` is a finitely generated projective
-  `R`-module through `f`, restriction of scalars as an additive functor between the categories of
-  finitely generated projective modules.
-* `RingHom.finiteProjectiveModulesRestrictScalarsCompιIso`: followed by the inclusion into all
-  modules, it is restriction of scalars `ModuleCat.restrictScalars f` on all modules.
+* {forward}`RingHom.finiteProjectiveModulesExtendScalars`: extension of scalars as an additive
+  functor between the categories of finitely generated projective modules.
+* {forward}`RingHom.finiteProjectiveModulesExtendScalarsCompιIso`: followed by the inclusion into
+  all modules, it is extension of scalars {name}`TauCeti.BalancedExtension.functor` on all modules.
+* {forward}`RingHom.finiteProjectiveModulesExtendScalarsObjEquiv`: over commutative rings, the base
+  change $`S \otimes_R P` is the extended module.
+* {forward}`RingHom.finiteProjectiveModulesExtendScalarsCompIso`: for a commuting square
+  $`g_1 \circ f_1 = g_2 \circ f_2` of ring homomorphisms, the natural isomorphism between extending
+  along $`f_1` then $`g_1` and along $`f_2` then $`g_2`, through extension along the common
+  composite.
+* {forward}`RingHom.finiteProjectiveModulesExtendScalarsIdIso`: extension along a ring endomorphism
+  equal to the identity is naturally isomorphic to the identity functor, through
+  $`A \otimes_A P \simeq P`.
+* {forward}`RingHom.finiteProjectiveModulesRestrictScalars`: when $`S` is a finitely generated
+  projective $`R`-module through $`f`, restriction of scalars as an additive functor between the
+  categories of finitely generated projective modules.
+* {forward}`RingHom.finiteProjectiveModulesRestrictScalarsCompιIso`: followed by the inclusion into
+  all modules, it is restriction of scalars {name}`ModuleCat.restrictScalars` along $`f` on all
+  modules.
 
 ## Main results
 
-* `TauCeti.SplitK0.of_extendScalars_obj`: the split `K₀` class of an extended module agrees
-  with the class of any module linearly isomorphic to its balanced extension; in particular
-  `TauCeti.SplitK0.of_extendScalars_obj_finiteProjectiveModulesRegular`: `[S ⊗_R R] = [S]`.
-* `TauCeti.BalancedExtension.finiteProjectiveModules_le_inverseImage_functor`: extension of
+* {forward}`TauCeti.SplitK0.of_extendScalars_obj`: the split $`K_0` class of an extended module
+  agrees with the class of any module linearly isomorphic to its balanced extension; in particular
+  {forward}`TauCeti.SplitK0.of_extendScalars_obj_finiteProjectiveModulesRegular`:
+  $`[S \otimes_R R] = [S]`.
+* {forward}`TauCeti.BalancedExtension.finiteProjectiveModules_le_inverseImage_functor`: extension of
   scalars preserves finitely generated projective modules.
-* `RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_apply`: on every element, the
-  component of the square isomorphism is `D ⊗_B (B ⊗_A P) ≃ D ⊗_A P ≃ D ⊗_C (C ⊗_A P)`.
-* `RingHom.full_finiteProjectiveModulesExtendScalars`: extension of scalars along a surjective
-  ring homomorphism is full on finitely generated projective modules, and in particular reduction
-  modulo a two-sided ideal is full on finitely generated projective right modules (an instance);
-  `RingHom.not_full_finiteProjectiveModulesExtendScalars_int_rat`: along `ℤ → ℚ` it is not.
-* `RingHom.finiteProjectiveModules_le_inverseImage_restrictScalars_iff`: restriction of scalars
-  along `f` preserves finitely generated projective modules if and only if `S` is a finitely
-  generated projective `R`-module through `f`.
+* {forward}`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_apply`: on every
+  element, the component of the square isomorphism is
+  $`D \otimes_B (B \otimes_A P) \simeq D \otimes_A P \simeq D \otimes_C (C \otimes_A P)`.
+* {forward}`RingHom.full_finiteProjectiveModulesExtendScalars`: extension of scalars along a
+  surjective ring homomorphism is full on finitely generated projective modules, and in particular
+  reduction modulo a two-sided ideal is full on finitely generated projective right modules (an
+  instance); {forward}`RingHom.not_full_finiteProjectiveModulesExtendScalars_int_rat`: along
+  $`\mathbb{Z} \to \mathbb{Q}` it is not.
+* {forward}`RingHom.finiteProjectiveModules_le_inverseImage_restrictScalars_iff`: restriction of
+  scalars along $`f` preserves finitely generated projective modules if and only if $`S` is a
+  finitely generated projective $`R`-module through $`f`.
 
 ## References
 
-* C. A. Weibel, *The K-book*, Chapter II, §2.8 and Example 2.8.1, pp. 12–13, and, for the
-  relative group `K₀(R, I)` of the base change `R → R/I`, Definition 2.10 and Exercise 2.17.
+* C. A. Weibel, _The K-book_, Chapter II, §2.8 and Example 2.8.1, pp. 12–13, and, for the
+  relative group $`K_0(R, I)` of the base change $`R \to R/I`, Definition 2.10 and Exercise 2.17.
 -/
 
 public section
@@ -87,9 +99,9 @@ variable {R S : Type u} [Ring R] [Ring S] (f : R →+* S)
 
 namespace TauCeti.BalancedExtension
 
-/-- **Extension of scalars preserves finitely generated projective modules.** Along any ring
-homomorphism `f : R →+* S`, the extension of scalars `S ⊗_R P` of a finitely generated projective
-`R`-module `P` is a finitely generated projective `S`-module. -/
+/-- *Extension of scalars preserves finitely generated projective modules.* Along any ring
+homomorphism {lean}`f : R →+* S`, the extension of scalars $`S \otimes_R P` of a finitely generated
+projective {lean}`R`-module $`P` is a finitely generated projective {lean}`S`-module. -/
 theorem finiteProjectiveModules_le_inverseImage_functor :
     finiteProjectiveModules R ≤ (finiteProjectiveModules S).inverseImage (functor f) := by
   intro P hP
@@ -104,9 +116,9 @@ namespace RingHom
 
 open TauCeti
 
-/-- **Extension of scalars on finitely generated projective modules.** A ring homomorphism
-`f : R →+* S` induces a functor from the finitely generated projective `R`-modules to the
-finitely generated projective `S`-modules, sending `P` to `S ⊗_R P`. -/
+/-- *Extension of scalars on finitely generated projective modules.* A ring homomorphism
+{lean}`f : R →+* S` induces a functor from the finitely generated projective {lean}`R`-modules to
+the finitely generated projective {lean}`S`-modules, sending $`P` to $`S \otimes_R P`. -/
 -- Exposed, like `TauCeti.BalancedExtension.functor`, so that elements of the extended modules can
 -- be written as tensors in `S ⊗_R P`.
 @[expose]
@@ -140,9 +152,10 @@ theorem finiteProjectiveModulesExtendScalars_map_hom
           eqToHom (f.finiteProjectiveModulesExtendScalars_obj_obj Q).symm :=
   (rfl)
 
-/-- The extension of a map `g` is `TauCeti.BalancedExtension.map f g` on underlying linear maps.
-Not `@[simp]`: `simp` first rewrites `(f.finiteProjectiveModulesExtendScalars.map g).hom` by
-`RingHom.finiteProjectiveModulesExtendScalars_map_hom`. -/
+/-- The extension of a map {lean}`g` is {lean}`TauCeti.BalancedExtension.map f g.hom.hom` on
+underlying linear maps. Not {attr}`@[simp]`: {tactic}`simp` first rewrites
+{lean}`(f.finiteProjectiveModulesExtendScalars.map g).hom` by
+{name}`RingHom.finiteProjectiveModulesExtendScalars_map_hom`. -/
 theorem finiteProjectiveModulesExtendScalars_map_hom_hom
     {P Q : (finiteProjectiveModules R).FullSubcategory} (g : P ⟶ Q) :
     (f.finiteProjectiveModulesExtendScalars.map g).hom.hom = BalancedExtension.map f g.hom.hom :=
@@ -150,8 +163,8 @@ theorem finiteProjectiveModulesExtendScalars_map_hom_hom
 
 /-- Extension of scalars on finitely generated projective modules, followed by the inclusion into
 all modules, is the inclusion followed by extension of scalars
-`TauCeti.BalancedExtension.functor f` on all modules. Its components are the identifications
-`RingHom.finiteProjectiveModulesExtendScalars_obj_obj`. -/
+{lean}`TauCeti.BalancedExtension.functor f` on all modules. Its components are the identifications
+{name}`RingHom.finiteProjectiveModulesExtendScalars_obj_obj`. -/
 noncomputable def finiteProjectiveModulesExtendScalarsCompιIso :
     f.finiteProjectiveModulesExtendScalars ⋙ (finiteProjectiveModules S).ι ≅
       (finiteProjectiveModules R).ι ⋙ BalancedExtension.functor.{u, u, u} f :=
@@ -173,8 +186,8 @@ theorem finiteProjectiveModulesExtendScalarsCompιIso_inv_app
         (BalancedExtension.functor_obj f P.obj).symm).symm :=
   (rfl)
 
-/-- Extending along `f` and then along `g` on finitely generated projective modules has the same
-underlying module as extending along `f` and then along `g` on all modules. -/
+/-- Extending along {lean}`f` and then along {lean}`g` on finitely generated projective modules has
+the same underlying module as extending along {lean}`f` and then along {lean}`g` on all modules. -/
 theorem finiteProjectiveModulesExtendScalars_comp_obj_obj {T : Type u} [Ring T] (g : S →+* T)
     (P : (finiteProjectiveModules R).FullSubcategory) :
     ((f.finiteProjectiveModulesExtendScalars ⋙ g.finiteProjectiveModulesExtendScalars).obj P).obj =
@@ -189,8 +202,9 @@ section CommRing
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
-/-- Over commutative rings, the base change `S ⊗_R P` of a finitely generated projective module
-`P` along `f` is its extension of scalars, by `TauCeti.BalancedExtension.tensorProductEquiv`. -/
+/-- Over commutative rings, the base change $`S \otimes_R P` of a finitely generated projective
+module {lean}`P` along {lean}`f` is its extension of scalars, by
+{name}`TauCeti.BalancedExtension.tensorProductEquiv`. -/
 noncomputable def finiteProjectiveModulesExtendScalarsObjEquiv
     (P : (finiteProjectiveModules R).FullSubcategory) :
     letI := f.toAlgebra
@@ -206,13 +220,15 @@ section Square
 variable {A B C D : Type u} [Ring A] [Ring B] [Ring C] [Ring D] (f₁ : A →+* B) (g₁ : B →+* D)
   (f₂ : A →+* C) (g₂ : C →+* D) (h : g₁.comp f₁ = g₂.comp f₂)
 
-/-- **Extension of scalars around a commuting square.** For ring homomorphisms with
-`g₁ ∘ f₁ = g₂ ∘ f₂`, extending a finitely generated projective `A`-module along `f₁` and then
-along `g₁` is naturally isomorphic to extending it along `f₂` and then along `g₂`: both are
-extension along the common composite, through `TauCeti.BalancedExtension.cancelBaseChange`. The
-component at `P` sends `t ⊗ (s ⊗ p)` to `(t * g₁ s) ⊗ (1 ⊗ p)`, in particular `1 ⊗ (1 ⊗ p)` to
-`1 ⊗ (1 ⊗ p)` (`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_tmul`); for the
-trivial square it is the identity (`RingHom.finiteProjectiveModulesExtendScalarsCompIso_refl`). -/
+/-- *Extension of scalars around a commuting square.* For ring homomorphisms with
+$`g_1 \circ f_1 = g_2 \circ f_2`, extending a finitely generated projective {lean}`A`-module along
+{lean}`f₁` and then along {lean}`g₁` is naturally isomorphic to extending it along {lean}`f₂` and
+then along {lean}`g₂`: both are extension along the common composite, through
+{name}`TauCeti.BalancedExtension.cancelBaseChange`. The component at $`P` sends
+$`t \otimes (s \otimes p)` to $`(t \cdot g_1(s)) \otimes (1 \otimes p)`, in particular
+$`1 \otimes (1 \otimes p)` to $`1 \otimes (1 \otimes p)`
+({forward}`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_tmul`); for the trivial
+square it is the identity ({forward}`RingHom.finiteProjectiveModulesExtendScalarsCompIso_refl`). -/
 noncomputable def finiteProjectiveModulesExtendScalarsCompIso :
     f₁.finiteProjectiveModulesExtendScalars ⋙ g₁.finiteProjectiveModulesExtendScalars ≅
       f₂.finiteProjectiveModulesExtendScalars ⋙ g₂.finiteProjectiveModulesExtendScalars :=
@@ -230,11 +246,14 @@ noncomputable def finiteProjectiveModulesExtendScalarsCompIso :
       Functor.isoWhiskerLeft _ g₂.finiteProjectiveModulesExtendScalarsCompιIso.symm ≪≫
       (Functor.associator _ _ _).symm)
 
-/-- The component of `RingHom.finiteProjectiveModulesExtendScalarsCompIso` at `P` is, on underlying
-modules, `D ⊗_B (B ⊗_A P) ≃ D ⊗_A P ≃ D ⊗_C (C ⊗_A P)`, the composite of the inverse of
-`TauCeti.BalancedExtension.functorComp f₁ g₁`, of `TauCeti.BalancedExtension.functorCongr h` and of
-`TauCeti.BalancedExtension.functorComp f₂ g₂`: it sends `t ⊗ (s ⊗ p)` to `(t * g₁ s) ⊗ (1 ⊗ p)`
-(`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_tmul`). -/
+/-- The component of {name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso` at {lean}`P` is, on
+underlying modules,
+$`D \otimes_B (B \otimes_A P) \simeq D \otimes_A P \simeq D \otimes_C (C \otimes_A P)`, the
+composite of the inverse of {lean}`TauCeti.BalancedExtension.functorComp f₁ g₁`, of
+{lean}`TauCeti.BalancedExtension.functorCongr h` and of
+{lean}`TauCeti.BalancedExtension.functorComp f₂ g₂`: it sends $`t \otimes (s \otimes p)` to
+$`(t \cdot g_1(s)) \otimes (1 \otimes p)`
+({forward}`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_tmul`). -/
 theorem finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom
     (P : (finiteProjectiveModules A).FullSubcategory) :
     ((finiteProjectiveModulesExtendScalarsCompIso f₁ g₁ f₂ g₂ h).hom.app P).hom =
@@ -246,10 +265,11 @@ theorem finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom
   simp [finiteProjectiveModulesExtendScalarsCompIso,
     Functor.FullyFaithful.whiskeringRight_preimage_app, eqToHom_map]
 
-/-- The component of `RingHom.finiteProjectiveModulesExtendScalarsCompIso` at `P` on an arbitrary
-element of `D ⊗_B (B ⊗_A P)`: it is `TauCeti.BalancedExtension.cancelBaseChange` along `f₁, g₁`,
-followed by the transport `TauCeti.BalancedExtension.congrRingHom h` and by the inverse of
-`cancelBaseChange` along `f₂, g₂`. -/
+/-- The component of {name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso` at {lean}`P` on an
+arbitrary element of $`D \otimes_B (B \otimes_A P)`: it is
+{name}`TauCeti.BalancedExtension.cancelBaseChange` along $`f_1, g_1`, followed by the transport
+{name}`TauCeti.BalancedExtension.congrRingHom` applied to $`h` and by the inverse of
+{name (full := TauCeti.BalancedExtension.cancelBaseChange)}`cancelBaseChange` along $`f_2, g_2`. -/
 theorem finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_apply
     (P : (finiteProjectiveModules A).FullSubcategory)
     (x : BalancedExtension g₁ (BalancedExtension f₁ P.obj)) :
@@ -265,8 +285,9 @@ theorem finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_apply
       rw [BalancedExtension.functorComp_inv_app_apply, BalancedExtension.functorCongr_hom_app_apply,
         BalancedExtension.functorComp_hom_app_apply]
 
-/-- The component of `RingHom.finiteProjectiveModulesExtendScalarsCompIso` at `P` sends
-`t ⊗ (s ⊗ p)` to `(t * g₁ s) ⊗ (1 ⊗ p)`; in particular it sends `1 ⊗ (1 ⊗ p)` to `1 ⊗ (1 ⊗ p)`. -/
+/-- The component of {name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso` at {lean}`P` sends
+$`t \otimes (s \otimes p)` to $`(t \cdot g_1(s)) \otimes (1 \otimes p)`; in particular it sends
+$`1 \otimes (1 \otimes p)` to $`1 \otimes (1 \otimes p)`. -/
 theorem finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_tmul
     (P : (finiteProjectiveModules A).FullSubcategory) (t : D) (s : B) (p : P.obj) :
     (eqToHom (finiteProjectiveModulesExtendScalars_comp_obj_obj f₁ g₁ P).symm ≫
@@ -282,8 +303,8 @@ theorem finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_tmul
         (BalancedExtension.functorCongr_hom_app_tmul h P.obj _ p))).trans
     (BalancedExtension.functorComp_hom_app_tmul f₂ g₂ P.obj _ p)
 
-/-- The inverse of the component of `RingHom.finiteProjectiveModulesExtendScalarsCompIso` at `P`
-sends `t ⊗ (c ⊗ p)` to `(t * g₂ c) ⊗ (1 ⊗ p)`. -/
+/-- The inverse of the component of {name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso` at
+{lean}`P` sends $`t \otimes (c \otimes p)` to $`(t \cdot g_2(c)) \otimes (1 \otimes p)`. -/
 theorem finiteProjectiveModulesExtendScalarsCompIso_inv_app_hom_tmul
     (P : (finiteProjectiveModules A).FullSubcategory) (t : D) (c : C) (p : P.obj) :
     (eqToHom (finiteProjectiveModulesExtendScalars_comp_obj_obj f₂ g₂ P).symm ≫
@@ -312,7 +333,7 @@ theorem finiteProjectiveModulesExtendScalarsCompIso_inv_app_hom_tmul
   exact (ModuleCat.comp_apply _ _ _).symm.trans
     ((congrArg (fun φ ↦ ModuleCat.Hom.hom φ _) hinv).trans (ModuleCat.id_apply _ _))
 
-/-- Extension of scalars around the trivial square `g ∘ f = g ∘ f` is the identity. -/
+/-- Extension of scalars around the trivial square $`g \circ f = g \circ f` is the identity. -/
 @[simp]
 theorem finiteProjectiveModulesExtendScalarsCompIso_refl :
     finiteProjectiveModulesExtendScalarsCompIso f₁ g₁ f₁ g₁ rfl = Iso.refl _ := by
@@ -325,11 +346,12 @@ section Identity
 
 variable {A : Type u} [Ring A] (f : A →+* A) (hf : f = RingHom.id A)
 
-/-- **Extension of scalars along the identity.** Extending finitely generated projective
-`A`-modules along a ring endomorphism `f` equal to the identity is naturally isomorphic to the
-identity functor, through `A ⊗_A P ≃ P`, `a ⊗ p ↦ a • p` (`TauCeti.BalancedExtension.lid`). The
-equation `hf` admits endomorphisms that are not syntactically the identity, such as
-`RingHom.op (RingHom.id R)` on `Rᵐᵒᵖ`. -/
+/-- *Extension of scalars along the identity.* Extending finitely generated projective
+{lean}`A`-modules along a ring endomorphism {lean}`f` equal to the identity is naturally isomorphic
+to the identity functor, through $`A \otimes_A P \simeq P`, $`a \otimes p \mapsto a \cdot p`
+({name}`TauCeti.BalancedExtension.lid`). The equation {lean}`hf` admits endomorphisms that are not
+syntactically the identity, such as {name}`RingHom.op` applied to {name}`RingHom.id` of $`R` on
+$`R^{mop}`. -/
 noncomputable def finiteProjectiveModulesExtendScalarsIdIso :
     f.finiteProjectiveModulesExtendScalars ≅ 𝟭 _ :=
   NatIso.ofComponents (fun P ↦ ObjectProperty.isoMk _
@@ -344,16 +366,16 @@ noncomputable def finiteProjectiveModulesExtendScalarsIdIso :
           φ.hom.hom ∘ₗ
             ((BalancedExtension.congrRingHom hf).trans (BalancedExtension.lid A P.obj)).toLinearMap)
 
-/-- The component of `RingHom.finiteProjectiveModulesExtendScalarsIdIso` at `P` is, on underlying
-modules, `A ⊗_A P ≃ P`, `a ⊗ p ↦ a • p`. -/
+/-- The component of {name}`RingHom.finiteProjectiveModulesExtendScalarsIdIso` at {lean}`P` is, on
+underlying modules, $`A \otimes_A P \simeq P`, $`a \otimes p \mapsto a \cdot p`. -/
 theorem finiteProjectiveModulesExtendScalarsIdIso_hom_app_hom_hom
     (P : (finiteProjectiveModules A).FullSubcategory) :
     ((finiteProjectiveModulesExtendScalarsIdIso f hf).hom.app P).hom.hom =
       ((BalancedExtension.congrRingHom hf).trans (BalancedExtension.lid A P.obj)).toLinearMap :=
   (rfl)
 
-/-- The inverse component of `RingHom.finiteProjectiveModulesExtendScalarsIdIso` at `P` is, on
-underlying modules, `P ≃ A ⊗_A P`, `p ↦ 1 ⊗ p`. -/
+/-- The inverse component of {name}`RingHom.finiteProjectiveModulesExtendScalarsIdIso` at {lean}`P`
+is, on underlying modules, $`P \simeq A \otimes_A P`, $`p \mapsto 1 \otimes p`. -/
 theorem finiteProjectiveModulesExtendScalarsIdIso_inv_app_hom_hom
     (P : (finiteProjectiveModules A).FullSubcategory) :
     ((finiteProjectiveModulesExtendScalarsIdIso f hf).inv.app P).hom.hom =
@@ -363,10 +385,11 @@ theorem finiteProjectiveModulesExtendScalarsIdIso_inv_app_hom_hom
 
 end Identity
 
-/-- **Extension of scalars along a surjection is full on finitely generated projective modules.**
-If `f : R →+* S` is surjective, every `S`-linear map `S ⊗_R P → S ⊗_R Q` between extensions of
-finitely generated projective `R`-modules is `S ⊗_R g` for an `R`-linear map `g : P → Q`. Along the
-non-surjective `ℤ → ℚ` the functor is not full. -/
+/-- *Extension of scalars along a surjection is full on finitely generated projective modules.* If
+{lean}`f : R →+* S` is surjective, every {lean}`S`-linear map $`S \otimes_R P \to S \otimes_R Q`
+between extensions of finitely generated projective {lean}`R`-modules is $`S \otimes_R g` for an
+{lean}`R`-linear map $`g : P \to Q`. Along the non-surjective $`\mathbb{Z} \to \mathbb{Q}` the
+functor is not full. -/
 theorem full_finiteProjectiveModulesExtendScalars (hf : Function.Surjective f) :
     f.finiteProjectiveModulesExtendScalars.Full where
   map_surjective {P Q} φ := by
@@ -375,20 +398,22 @@ theorem full_finiteProjectiveModulesExtendScalars (hf : Function.Surjective f) :
       (P := P.obj) (N := Q.obj) φ.hom
     exact ⟨ObjectProperty.homMk g, ObjectProperty.hom_ext _ hg⟩
 
-/-- **Reduction modulo a two-sided ideal is full on finitely generated projective right modules.**
-For a two-sided ideal `I` of `R`, base change `P ↦ P ⊗_R R/I` from finitely generated projective
-right `R`-modules to finitely generated projective right `R/I`-modules, the extension of scalars
-along `(R → R/I)ᵐᵒᵖ`, is full: a right `R/I`-linear map `P/PI → Q/QI` lifts to a right `R`-linear
-map `P → Q`. -/
+/-- *Reduction modulo a two-sided ideal is full on finitely generated projective right modules.* For
+a two-sided ideal {lean}`I` of {lean}`R`, base change $`P \mapsto P \otimes_R R/I` from finitely
+generated projective right {lean}`R`-modules to finitely generated projective right $`R/I`-modules,
+the extension of scalars along $`(R \to R/I)^{mop}`, is full: a right $`R/I`-linear map
+$`P/PI \to Q/QI` lifts to a right {lean}`R`-linear map $`P \to Q`. -/
 instance full_finiteProjectiveModulesExtendScalars_op_quotientMk (I : Ideal R) [I.IsTwoSided] :
     (Ideal.Quotient.mk I).op.finiteProjectiveModulesExtendScalars.Full :=
   full_finiteProjectiveModulesExtendScalars _ fun x ↦
     ⟨.op (Ideal.Quotient.mk_surjective x.unop).choose,
       MulOpposite.unop_injective (Ideal.Quotient.mk_surjective x.unop).choose_spec⟩
 
-/-- **Fullness needs surjectivity.** Extension of scalars along the inclusion `ℤ → ℚ` is not full
-on finitely generated projective modules: multiplication by `1/2` on `ℚ ⊗_ℤ ℤ ≅ ℚ` is not
-`ℚ ⊗_ℤ g` for any `g : ℤ → ℤ`, since `ℚ ⊗_ℤ g` is multiplication by the integer `g 1`. -/
+/-- *Fullness needs surjectivity.* Extension of scalars along the inclusion
+$`\mathbb{Z} \to \mathbb{Q}` is not full on finitely generated projective modules: multiplication by
+$`1/2` on $`\mathbb{Q} \otimes_{\mathbb{Z}} \mathbb{Z} \cong \mathbb{Q}` is not
+$`\mathbb{Q} \otimes_{\mathbb{Z}} g` for any $`g : \mathbb{Z} \to \mathbb{Z}`, since
+$`\mathbb{Q} \otimes_{\mathbb{Z}} g` is multiplication by the integer $`g(1)`. -/
 theorem not_full_finiteProjectiveModulesExtendScalars_int_rat :
     ¬(Int.castRingHom ℚ).finiteProjectiveModulesExtendScalars.Full := by
   intro h
@@ -410,10 +435,10 @@ theorem not_full_finiteProjectiveModulesExtendScalars_int_rat :
     exact_mod_cast (show 2 * (g.hom.hom 1 : ℚ) = 1 by rw [h]; norm_num)
   omega
 
-/-- **Restriction of scalars on finitely generated projective modules.** Restriction of scalars
-along `f : R →+* S` sends finitely generated projective `S`-modules to finitely generated
-projective `R`-modules if and only if `S` is a finitely generated projective `R`-module through
-`f`. -/
+/-- *Restriction of scalars on finitely generated projective modules.* Restriction of scalars along
+{lean}`f : R →+* S` sends finitely generated projective {lean}`S`-modules to finitely generated
+projective {lean}`R`-modules if and only if {lean}`S` is a finitely generated projective
+{lean}`R`-module through {lean}`f`. -/
 theorem finiteProjectiveModules_le_inverseImage_restrictScalars_iff :
     finiteProjectiveModules S ≤
         (finiteProjectiveModules R).inverseImage (ModuleCat.restrictScalars f) ↔
@@ -428,10 +453,11 @@ theorem finiteProjectiveModules_le_inverseImage_restrictScalars_iff :
       ⟨(f.finite_restrictScalars_iff_of_finite hfin M).mpr hMfin,
         f.projective_restrictScalars_of_projective hproj M⟩
 
-/-- **Restriction of scalars on finitely generated projective modules.** A ring homomorphism
-`f : R →+* S` making `S` a finitely generated projective `R`-module induces a functor from the
-finitely generated projective `S`-modules to the finitely generated projective `R`-modules,
-sending a module to the same module with scalars restricted along `f`. -/
+/-- *Restriction of scalars on finitely generated projective modules.* A ring homomorphism
+{lean}`f : R →+* S` making {lean}`S` a finitely generated projective {lean}`R`-module induces a
+functor from the finitely generated projective {lean}`S`-modules to the finitely generated
+projective {lean}`R`-modules, sending a module to the same module with scalars restricted along
+{lean}`f`. -/
 noncomputable def finiteProjectiveModulesRestrictScalars
     (hfin : letI := f.toModule; Module.Finite R S)
     (hproj : letI := f.toModule; Module.Projective R S) :
@@ -469,9 +495,9 @@ theorem finiteProjectiveModulesRestrictScalars_map_hom
           eqToHom (f.finiteProjectiveModulesRestrictScalars_obj_obj hfin hproj N).symm :=
   (rfl)
 
-/-- Restriction of scalars on finitely generated projective modules, followed by the inclusion
-into all modules, is the inclusion followed by restriction of scalars on all modules. Its
-components are the identifications `RingHom.finiteProjectiveModulesRestrictScalars_obj_obj`. -/
+/-- Restriction of scalars on finitely generated projective modules, followed by the inclusion into
+all modules, is the inclusion followed by restriction of scalars on all modules. Its components are
+the identifications {name}`RingHom.finiteProjectiveModulesRestrictScalars_obj_obj`. -/
 noncomputable def finiteProjectiveModulesRestrictScalarsCompιIso :
     f.finiteProjectiveModulesRestrictScalars hfin hproj ⋙ (finiteProjectiveModules R).ι ≅
       (finiteProjectiveModules S).ι ⋙ ModuleCat.restrictScalars f :=
@@ -499,7 +525,7 @@ namespace TauCeti.SplitK0
 
 variable {f}
 
-/-- The class of `S ⊗_R P` is the class of any module isomorphic to it. -/
+/-- The class of $`S \otimes_R P` is the class of any module isomorphic to it. -/
 theorem of_extendScalars_obj {P : (finiteProjectiveModules R).FullSubcategory}
     {Q : (finiteProjectiveModules S).FullSubcategory}
     (θ : BalancedExtension f P.obj ≃ₗ[S] Q.obj) :
@@ -508,7 +534,7 @@ theorem of_extendScalars_obj {P : (finiteProjectiveModules R).FullSubcategory}
     (eqToIso (f.finiteProjectiveModulesExtendScalars_obj_obj P) ≪≫ θ.toModuleIso))
 
 variable (f) in
-/-- The class of `S ⊗_R R` is the class `[S]` of the free module of rank one. -/
+/-- The class of $`S \otimes_R R` is the class $`[S]` of the free module of rank one. -/
 @[simp]
 theorem of_extendScalars_obj_finiteProjectiveModulesRegular :
     SplitK0.of.{u} (f.finiteProjectiveModulesExtendScalars.obj (finiteProjectiveModulesRegular R)) =

@@ -20,21 +20,23 @@ set_option doc.verso true
 # Finitely generated morphism modules over a finite algebra
 
 For an algebra $`A` over a commutative ring $`R`, Mathlib's scoped
-{name}`ModuleCat.Algebra.instLinear` makes {lean}`ModuleCat A` an $`R`-linear category. When $`R` is
-Noetherian and $`A` is finitely generated as an $`R`-module (for instance an Artin algebra, or a
-finite-dimensional algebra over a field), the morphisms between two finitely generated $`A`-modules
-form a finitely generated $`R`-module (the instance {forward}`ModuleCat.finite_hom_of_finite`, and
-{forward}`FGModuleCat.finite_hom` in {lean}`FGModuleCat A`). This is the Hom-finiteness that dimension and
-length counts in the module category of such an algebra rest on.
+{name}`ModuleCat.Algebra.instLinear` makes {name}`ModuleCat` of $`A` an $`R`-linear category. When
+$`R` is Noetherian and $`A` is finitely generated as an $`R`-module (for instance an Artin algebra,
+or a finite-dimensional algebra over a field), the morphisms between two finitely generated
+$`A`-modules form a finitely generated $`R`-module (the instance
+{forward}`ModuleCat.finite_hom_of_finite`, and {forward}`FGModuleCat.finite_hom` in
+{name}`FGModuleCat` of $`A`). This is the Hom-finiteness that dimension and length counts in the
+module category of such an algebra rest on.
 
 The morphism space is identified with the $`A`-linear maps by {name}`ModuleCat.homLinearEquiv`, and
 those embed in maps into a power of the target by {name}`TauCeti.isNoetherian_linearMap_of_finite`.
 
 Morphisms into a bundled module $`B` are compared with the $`A`-linear maps into a module $`W` with
-a compatible native $`R`-action and an $`A`-linear equivalence from $`W` to $`B` by {forward}`ModuleCat.homLinearEquivOfLinearEquiv`;
-this compares the $`R`-action of the $`R`-linear structure of {lean}`ModuleCat A` with the native one.
+a compatible native $`R`-action and an $`A`-linear equivalence from $`W` to $`B` by
+{forward}`ModuleCat.homLinearEquivOfLinearEquiv`; this compares the $`R`-action of the $`R`-linear
+structure of {forward_lean}`ModuleCat A` with the native one.
 
-A module bundled in {lean}`ModuleCat A` remembers only the action of $`A`.
+A module bundled in {forward_lean}`ModuleCat A` remembers only the action of $`A`.
 {forward}`ModuleCat.moduleOfAlgebra` recovers its $`R`-action through the algebra map, for any
 commutative base ring $`R`; Mathlib records this for algebras over a field in
 {name}`ModuleCat.moduleOfAlgebraModule`.

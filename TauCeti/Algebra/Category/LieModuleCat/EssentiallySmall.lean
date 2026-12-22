@@ -8,35 +8,40 @@ module
 public import Mathlib.Algebra.Category.FGModuleCat.EssentiallySmall
 public import TauCeti.Algebra.Category.LieModuleCat.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Lie modules form an essentially small category
 
-For a commutative ring `R : Type u` and a Lie algebra `L : Type v` over `R`, the category
-`TauCeti.FGLieModuleCat R L` of Lie modules finite over `R` is essentially small in the universe
-`max u v`, whatever the universe of the carriers.
+For a commutative ring $`R : \operatorname{Type} u` and a Lie algebra $`L : \operatorname{Type} v`
+over $`R`, the category {name}`TauCeti.FGLieModuleCat` $`R` $`L` of Lie modules finite over $`R` is
+essentially small in the universe $`\max(u, v)`, whatever the universe of the carriers.
 
-A Lie module is a module over the universal enveloping algebra `U(L)`
-(`TauCeti.UniversalEnvelopingAlgebra.asModule`), and its morphisms of Lie modules are exactly its
-`U(L)`-linear maps (`TauCeti.UniversalEnvelopingAlgebra.lieModuleHomEquiv`). A module finite over
-`R` is finitely generated over `U(L)`, so this gives a fully faithful functor into Mathlib's
-`FGModuleCat U(L)`, which Mathlib proves essentially small in the universe of `U(L)`.
+A Lie module is a module over the universal enveloping algebra $`U(L)`
+({name}`TauCeti.UniversalEnvelopingAlgebra.asModule`), and its morphisms of Lie modules are exactly
+its $`U(L)`-linear maps ({name}`TauCeti.UniversalEnvelopingAlgebra.lieModuleHomEquiv`). A module
+finite over $`R` is finitely generated over $`U(L)`, so this gives a fully faithful functor into
+Mathlib's {name}`FGModuleCat` over $`U(L)`, which Mathlib proves essentially small in the universe
+of $`U(L)`.
 
-Essential smallness is the hypothesis of the split Grothendieck group `TauCeti.SplitK0`, whose
-elements, over a field, are the virtual finite-dimensional representations of `L`.
+Essential smallness is the hypothesis of the split Grothendieck group
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Split")}`TauCeti.SplitK0`, whose elements,
+over a field, are the virtual finite-dimensional representations of $`L`.
 
 ## Main results
 
-* `TauCeti.FGLieModuleCat.essentiallySmall`: finite Lie modules form an essentially small
+* {forward}`TauCeti.FGLieModuleCat.essentiallySmall`: finite Lie modules form an essentially small
   category.
 
 ## References
 
-* Tau Ceti's `TauCeti.Algebra.Category.FiniteHopfModuleCat.EssentiallySmall`
-  (`TauCeti.FiniteHopfModuleCat.essentiallySmall`), for the proof plan of lifting a fully faithful
-  functor to `FGModuleCat`.
-* Mathlib's `Mathlib.Algebra.Category.FGModuleCat.EssentiallySmall`, for the essential smallness
-  of `FGModuleCat`.
+* Tau Ceti's {module -checked}`TauCeti.Algebra.Category.FiniteHopfModuleCat.EssentiallySmall`
+  ({name (scope := "TauCeti.Algebra.Category.FiniteHopfModuleCat.EssentiallySmall")}`TauCeti.FiniteHopfModuleCat.essentiallySmall`),
+  for the proof plan of lifting a fully faithful functor to {name}`FGModuleCat`.
+* Mathlib's {module}`Mathlib.Algebra.Category.FGModuleCat.EssentiallySmall`, for the essential
+  smallness of {name}`FGModuleCat`.
 -/
 
 public section
@@ -71,8 +76,8 @@ private noncomputable def fullyFaithfulToEnvelopingModule :
   map_preimage _ := by ext; simp [toEnvelopingModule]
   preimage_map _ := by ext; simp [toEnvelopingModule]
 
-/-- **Finite Lie modules form an essentially small category**, in the universe `max u v` of the
-ring `R : Type u` and the Lie algebra `L : Type v`. -/
+/-- *Finite Lie modules form an essentially small category*, in the universe $`\max(u, v)` of the
+ring {lean}`R : Type u` and the Lie algebra {lean}`L : Type v`. -/
 instance essentiallySmall : EssentiallySmall.{max u v} (FGLieModuleCat.{w} R L) :=
   have := fullyFaithfulToEnvelopingModule.{w} (R := R) (L := L).full
   have := fullyFaithfulToEnvelopingModule.{w} (R := R) (L := L).faithful

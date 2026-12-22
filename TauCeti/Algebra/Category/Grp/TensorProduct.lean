@@ -9,19 +9,23 @@ public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 
-/-!
-# Tensor products of abelian groups in `AddCommGrpCat`
+set_option doc.verso true
 
-Two morphisms of `AddCommGrpCat` out of the tensor product `A ⊗[ℤ] B` of abelian groups agree if
-they agree on pure tensors (`AddCommGrpCat.tensor_hom_ext`). Tensoring on the left with a fixed
-abelian group `A` defines an additive endofunctor `AddCommGrpCat.tensorLeft A` on `AddCommGrpCat`.
+/-!
+# Tensor products of abelian groups in {name}`AddCommGrpCat`
+
+Two morphisms of {name}`AddCommGrpCat` out of the tensor product $`A \otimes_{\mathbb{Z}} B` of
+abelian groups agree if they agree on pure tensors ({forward}`AddCommGrpCat.tensor_hom_ext`).
+Tensoring on the left with a fixed abelian group $`A` defines an additive endofunctor
+{forward_lean (ns := AddCommGrpCat)}`tensorLeft A` on {name}`AddCommGrpCat`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, files
-  `src/Lib/Cohomology/Hodge/CupProduct.lean` (declaration `New.Variety.addCommGrp_tensor_hom_ext`)
-  and `src/Lib/PadicComparison/HodgeTate/Map.lean`; Apache 2.0, Copyright 2026 Anthropic, PBC.
-  The lemmas and functor are adapted from these declarations.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, files
+  src/Lib/Cohomology/Hodge/CupProduct.lean (the source's extensionality lemma for homomorphisms
+  out of a tensor product of abelian groups) and src/Lib/PadicComparison/HodgeTate/Map.lean;
+  Apache 2.0, Copyright 2026 Anthropic, PBC. The lemmas and functor are adapted from these
+  declarations.
 -/
 
 public section
@@ -38,7 +42,8 @@ lemma tensor_hom_ext {A B X : AddCommGrpCat.{w}} {f g : AddCommGrpCat.of (A ⊗[
     (h : ∀ (a : A) (b : B), f (a ⊗ₜ b) = g (a ⊗ₜ b)) : f = g :=
   AddCommGrpCat.hom_ext (AddMonoidHom.toIntLinearMap_injective (TensorProduct.ext' h))
 
-/-- Tensoring on the left with a fixed abelian group `A` as an endofunctor of `AddCommGrpCat`. -/
+/-- Tensoring on the left with a fixed abelian group {lean}`A` as an endofunctor of
+{name}`AddCommGrpCat`. -/
 @[expose] noncomputable def tensorLeft (A : AddCommGrpCat.{w}) :
     AddCommGrpCat.{w} ⥤ AddCommGrpCat.{w} where
   obj B := AddCommGrpCat.of (A ⊗[ℤ] B)
@@ -46,7 +51,7 @@ lemma tensor_hom_ext {A B X : AddCommGrpCat.{w}} {f g : AddCommGrpCat.of (A ⊗[
   map_id _ := tensor_hom_ext fun _ _ ↦ by simp
   map_comp _ _ := tensor_hom_ext fun _ _ ↦ by simp
 
-/-- Two morphisms out of `(tensorLeft A).obj X` agree if they agree on pure tensors. -/
+/-- Two morphisms out of {lean}`(tensorLeft A).obj X` agree if they agree on pure tensors. -/
 -- The `show (tensorLeft A).obj X from a ⊗ₜ x` ascription lets downstream `rw` steps (which check
 -- types at `implicit` transparency) match `ConcreteCategory.hom` on `(tensorLeft A).obj X`.
 lemma tensorLeft_hom_ext {A X Y : AddCommGrpCat.{w}} {f g : (tensorLeft A).obj X ⟶ Y}
@@ -55,7 +60,7 @@ lemma tensorLeft_hom_ext {A X Y : AddCommGrpCat.{w}} {f g : (tensorLeft A).obj X
     f = g :=
   tensor_hom_ext h
 
-/-- Action of `(tensorLeft A).map f` on pure tensors. -/
+/-- Action of {lean}`(tensorLeft A).map f` on pure tensors. -/
 -- The `show (tensorLeft A).obj X from a ⊗ₜ x` ascription lets downstream `rw` steps (which check
 -- types at `implicit` transparency) match `ConcreteCategory.hom` on `(tensorLeft A).obj X`.
 @[simp]

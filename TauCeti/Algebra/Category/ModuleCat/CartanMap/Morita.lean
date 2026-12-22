@@ -9,65 +9,74 @@ public import Mathlib.RingTheory.Morita.Basic
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Equivalence
 public import TauCeti.CategoryTheory.Adjunction.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morita invariance of `K₀(proj A)`, `G₀(mod A)` and the Cartan map
+# Morita invariance of $`K_0(\operatorname{proj}(A))`, $`G_0(\operatorname{mod}(A))` and the Cartan
+map
 
-An equivalence of categories `e : ModuleCat A ≌ ModuleCat B` between the module categories of two
-rings -- for instance the underlying equivalence of a Morita equivalence -- preserves and reflects
-finite generation and projectivity, and it is exact. It therefore restricts to exact equivalences
-between the finitely generated modules and between the finitely generated projective modules over
-the two rings, and on Grothendieck groups it induces isomorphisms
+An equivalence of categories $`e : \operatorname{ModuleCat}(A) \simeq \operatorname{ModuleCat}(B)`
+between the module categories of two rings -- for instance the underlying equivalence of a Morita
+equivalence -- preserves and reflects finite generation and projectivity, and it is exact. It
+therefore restricts to exact equivalences between the finitely generated modules and between the
+finitely generated projective modules over the two rings, and on Grothendieck groups it induces
+isomorphisms
 
-```text
+```
 K₀(proj A) ≃ K₀(proj B),   G₀(mod A) ≃ G₀(mod B),
 ```
 
-both sending the class of a module `M` to the class of `e.functor.obj M`. The square they form
-with the two Cartan maps commutes, so the Cartan map of `A` is an isomorphism if and only if that
-of `B` is. In particular, for Morita equivalent algebras `A` and `B` in Mathlib's sense
-(`IsMoritaEquivalent R A B`), the groups `K₀(proj A)` and `G₀(mod A)` and the bijectivity of the
-Cartan map are Morita invariants.
+both sending the class of a module $`M` to the class of its image under the functor of $`e`. The
+square they form with the two Cartan maps commutes, so the Cartan map of $`A` is an isomorphism if
+and only if that of $`B` is. In particular, for Morita equivalent algebras $`A` and $`B` in
+Mathlib's sense ({name}`IsMoritaEquivalent` $`R` $`A` $`B`), the groups
+$`K_0(\operatorname{proj}(A))` and $`G_0(\operatorname{mod}(A))` and the bijectivity of the Cartan
+map are Morita invariants.
 
-For the equivalence `ModuleCat.restrictScalarsEquivalenceOfRingEquiv e` induced by a ring
-isomorphism `e`, the induced maps send the class of a module to the class of the same module with
-scalars restricted along `e`; their functoriality in `e` is proved in
-`TauCeti/Algebra/Category/ModuleCat/CartanMap/RingEquiv.lean`.
+For the equivalence {name}`ModuleCat.restrictScalarsEquivalenceOfRingEquiv` $`e` induced by a ring
+isomorphism $`e`, the induced maps send the class of a module to the class of the same module with
+scalars restricted along $`e`; their functoriality in $`e` is proved in
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.CartanMap.RingEquiv`.
 
-The API is dot notation on the equivalence: use `e.finiteModulesK0Equiv`,
-`e.finiteProjectiveModulesK0Equiv` and `e.cartanMap_bijective_iff`. The two rings may live in
+The API is dot notation on the equivalence: use
+{forward}`CategoryTheory.Equivalence.finiteModulesK0Equiv` of $`e`,
+{forward}`CategoryTheory.Equivalence.finiteProjectiveModulesK0Equiv` of $`e` and
+{forward}`CategoryTheory.Equivalence.cartanMap_bijective_iff` of $`e`. The two rings may live in
 different universes; only the Morita corollaries put them in one, as Mathlib's
-`MoritaEquivalence` does.
+{name}`MoritaEquivalence` does.
 
 ## Main definitions
 
-* `CategoryTheory.Equivalence.finiteModulesEquivalence` and
-  `CategoryTheory.Equivalence.finiteProjectiveModulesEquivalence`: the restrictions of an
+* {forward}`CategoryTheory.Equivalence.finiteModulesEquivalence` and
+  {forward}`CategoryTheory.Equivalence.finiteProjectiveModulesEquivalence`: the restrictions of an
   equivalence of module categories to the finitely generated, respectively finitely generated
   projective, modules over the two rings.
-* `CategoryTheory.Equivalence.finiteModulesK0Equiv` and
-  `CategoryTheory.Equivalence.finiteProjectiveModulesK0Equiv`: the induced isomorphisms
-  `G₀(mod A) ≃+ G₀(mod B)` and `K₀(proj A) ≃+ K₀(proj B)`.
+* {forward}`CategoryTheory.Equivalence.finiteModulesK0Equiv` and
+  {forward}`CategoryTheory.Equivalence.finiteProjectiveModulesK0Equiv`: the induced isomorphisms
+  $`G_0(\operatorname{mod}(A)) \simeq_{+} G_0(\operatorname{mod}(B))` and
+  $`K_0(\operatorname{proj}(A)) \simeq_{+} K_0(\operatorname{proj}(B))`.
 
 ## Main results
 
-* `CategoryTheory.Equivalence.finiteProjectiveModules_inverseImage`: an equivalence of module
-  categories pulls the finitely generated projective modules back to the finitely generated
+* {forward}`CategoryTheory.Equivalence.finiteProjectiveModules_inverseImage`: an equivalence of
+  module categories pulls the finitely generated projective modules back to the finitely generated
   projective modules.
-* `CategoryTheory.Equivalence.cartanMap_comp_finiteProjectiveModulesK0Equiv` and
-  `CategoryTheory.Equivalence.cartanMap_finiteProjectiveModulesK0Equiv`: the Cartan maps of `A`
-  and `B` commute with the two induced isomorphisms.
-* `CategoryTheory.Equivalence.cartanMap_bijective_iff`: the Cartan map of `A` is bijective if and
-  only if the Cartan map of `B` is.
-* `IsMoritaEquivalent.nonempty_finiteProjectiveModulesK0Equiv`,
-  `IsMoritaEquivalent.nonempty_finiteModulesK0Equiv` and
-  `IsMoritaEquivalent.cartanMap_bijective_iff`: the same statements for Morita equivalent
+* {forward}`CategoryTheory.Equivalence.cartanMap_comp_finiteProjectiveModulesK0Equiv` and
+  {forward}`CategoryTheory.Equivalence.cartanMap_finiteProjectiveModulesK0Equiv`: the Cartan maps of
+  $`A` and $`B` commute with the two induced isomorphisms.
+* {forward}`CategoryTheory.Equivalence.cartanMap_bijective_iff`: the Cartan map of $`A` is bijective
+  if and only if the Cartan map of $`B` is.
+* {forward}`IsMoritaEquivalent.nonempty_finiteProjectiveModulesK0Equiv`,
+  {forward}`IsMoritaEquivalent.nonempty_finiteModulesK0Equiv` and
+  {forward}`IsMoritaEquivalent.cartanMap_bijective_iff`: the same statements for Morita equivalent
   algebras.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 2,
-  for the Morita invariance of `K₀` of a ring.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 2,
+  for the Morita invariance of $`K_0` of a ring.
 -/
 
 public section
@@ -82,8 +91,8 @@ variable {A : Type u} [Ring A] {B : Type u'} [Ring B] (e : ModuleCat.{u} A ≌ M
 
 /-! ### The two object properties -/
 
-/-- An equivalence of module categories pulls the finitely generated projective `B`-modules back
-to the finitely generated projective `A`-modules. -/
+/-- An equivalence of module categories pulls the finitely generated projective {lean}`B`-modules
+back to the finitely generated projective {lean}`A`-modules. -/
 @[simp]
 theorem finiteProjectiveModules_inverseImage :
     (finiteProjectiveModules B).inverseImage e.functor = finiteProjectiveModules A := by
@@ -93,15 +102,15 @@ theorem finiteProjectiveModules_inverseImage :
 
 /-! ### The equivalences of module subcategories -/
 
-/-- **Finitely generated modules along an equivalence of module categories.** An equivalence
-`e : ModuleCat A ≌ ModuleCat B` restricts to an equivalence from the finitely generated
-`A`-modules to the finitely generated `B`-modules. -/
+/-- *Finitely generated modules along an equivalence of module categories.* An equivalence
+{lean}`e : ModuleCat A ≌ ModuleCat B` restricts to an equivalence from the finitely generated
+{lean}`A`-modules to the finitely generated {lean}`B`-modules. -/
 noncomputable def finiteModulesEquivalence : FGModuleCat.{u} A ≌ FGModuleCat.{u'} B :=
   e.congrFullSubcategory e.isFG_inverseImage
 
-/-- **Finitely generated projective modules along an equivalence of module categories.** An
-equivalence `e : ModuleCat A ≌ ModuleCat B` restricts to an equivalence from the finitely
-generated projective `A`-modules to the finitely generated projective `B`-modules. -/
+/-- *Finitely generated projective modules along an equivalence of module categories.* An
+equivalence {lean}`e : ModuleCat A ≌ ModuleCat B` restricts to an equivalence from the finitely
+generated projective {lean}`A`-modules to the finitely generated projective {lean}`B`-modules. -/
 noncomputable def finiteProjectiveModulesEquivalence :
     (finiteProjectiveModules A).FullSubcategory ≌ (finiteProjectiveModules B).FullSubcategory :=
   e.congrFullSubcategory e.finiteProjectiveModules_inverseImage
@@ -115,7 +124,8 @@ instance : e.finiteProjectiveModulesEquivalence.functor.Additive := by
   infer_instance
 
 open scoped ModuleCat.Algebra in
-/-- The restriction to finitely generated modules of an `R`-linear equivalence is `R`-linear. -/
+/-- The restriction to finitely generated modules of an {lean}`R`-linear equivalence is
+{lean}`R`-linear. -/
 instance {R : Type*} [CommSemiring R] [Algebra R A] [Algebra R B] [e.functor.Linear R] :
     e.finiteModulesEquivalence.functor.Linear R where
   -- `congrFullSubcategory` acts on underlying morphisms as `e.functor`, by definition.
@@ -231,17 +241,20 @@ theorem isConflationExact_finiteProjectiveModulesEquivalence_inverse :
 
 /-! ### The induced isomorphisms of Grothendieck groups -/
 
-/-- **Morita invariance of `G₀(mod A)`.** An equivalence `e : ModuleCat A ≌ ModuleCat B` induces
-`G₀(mod A) ≃+ G₀(mod B)`, sending the class of a finitely generated `A`-module `M` to the class
-of `e.functor.obj M`. -/
+/-- *Morita invariance of $`G_0(\operatorname{mod}(A))`.* An equivalence
+{lean}`e : ModuleCat A ≌ ModuleCat B` induces
+$`G_0(\operatorname{mod}(A)) \simeq_{+} G_0(\operatorname{mod}(B))`, sending the class of a finitely
+generated {lean}`A`-module $`M` to the class of its image under {lean}`e.functor`. -/
 noncomputable def finiteModulesK0Equiv :
     ExactK0.{u} (finiteModulesExactStructure A) ≃+ ExactK0.{u'} (finiteModulesExactStructure B) :=
   ExactK0.mapEquiv e.finiteModulesEquivalence e.isConflationExact_finiteModulesEquivalence_functor
     e.isConflationExact_finiteModulesEquivalence_inverse
 
-/-- **Morita invariance of `K₀(proj A)`.** An equivalence `e : ModuleCat A ≌ ModuleCat B` induces
-`K₀(proj A) ≃+ K₀(proj B)`, sending the class of a finitely generated projective `A`-module `M`
-to the class of `e.functor.obj M`. -/
+/-- *Morita invariance of $`K_0(\operatorname{proj}(A))`.* An equivalence
+{lean}`e : ModuleCat A ≌ ModuleCat B` induces
+$`K_0(\operatorname{proj}(A)) \simeq_{+} K_0(\operatorname{proj}(B))`, sending the class of a
+finitely generated projective {lean}`A`-module $`M` to the class of its image under
+{lean}`e.functor`. -/
 noncomputable def finiteProjectiveModulesK0Equiv :
     ExactK0.{u} (finiteProjectiveModulesExactStructure A) ≃+
       ExactK0.{u'} (finiteProjectiveModulesExactStructure B) :=
@@ -275,7 +288,7 @@ theorem finiteProjectiveModulesK0Equiv_symm_of
 
 /-! ### Compatibility with the Cartan map -/
 
-/-- **Morita naturality of the Cartan map.** The Cartan maps of two rings with equivalent module
+/-- *Morita naturality of the Cartan map.* The Cartan maps of two rings with equivalent module
 categories are intertwined by the induced isomorphisms of Grothendieck groups. -/
 theorem cartanMap_comp_finiteProjectiveModulesK0Equiv :
     (cartanMap B).comp e.finiteProjectiveModulesK0Equiv.toAddMonoidHom =
@@ -287,9 +300,11 @@ theorem cartanMap_comp_finiteProjectiveModulesK0Equiv :
   rw [cartanMap_of B (e.finiteProjectiveModulesEquivalence.functor.obj ⟨M, hM⟩)]
   exact congrArg ExactK0.of (FullSubcategory.ext (by simp))
 
-/-- Pointwise form of `CategoryTheory.Equivalence.cartanMap_comp_finiteProjectiveModulesK0Equiv`:
-applying the Cartan map of `B` after transporting a class from `K₀(proj A)` along `e` agrees
-with transporting its image under the Cartan map of `A` from `G₀(mod A)` along `e`. -/
+/-- Pointwise form of
+{name}`CategoryTheory.Equivalence.cartanMap_comp_finiteProjectiveModulesK0Equiv`: applying the
+Cartan map of {lean}`B` after transporting a class from $`K_0(\operatorname{proj}(A))` along
+{lean}`e` agrees with transporting its image under the Cartan map of {lean}`A` from
+$`G_0(\operatorname{mod}(A))` along {lean}`e`. -/
 @[simp]
 theorem cartanMap_finiteProjectiveModulesK0Equiv
     (x : ExactK0.{u} (finiteProjectiveModulesExactStructure A)) :
@@ -298,8 +313,9 @@ theorem cartanMap_finiteProjectiveModulesK0Equiv
   DFunLike.congr_fun e.cartanMap_comp_finiteProjectiveModulesK0Equiv x
 
 include e in
-/-- **Bijectivity of the Cartan map is a Morita invariant**: for rings with equivalent module
-categories, the Cartan map of `A` is bijective if and only if the Cartan map of `B` is. -/
+/-- *Bijectivity of the Cartan map is a Morita invariant*: for rings with equivalent module
+categories, the Cartan map of {lean}`A` is bijective if and only if the Cartan map of {lean}`B` is.
+-/
 theorem cartanMap_bijective_iff :
     Function.Bijective (cartanMap A) ↔ Function.Bijective (cartanMap B) := by
   have hB : ⇑(cartanMap B) =
@@ -337,22 +353,22 @@ variable {R : Type u₀} [CommSemiring R] {A B : Type u} [Ring A] [Ring B] [Alge
 
 include h
 
-/-- **`K₀(proj A)` is a Morita invariant**: Morita equivalent algebras have isomorphic
-Grothendieck groups of finitely generated projective modules. -/
+/-- *$`K_0(\operatorname{proj}(A))` is a Morita invariant*: Morita equivalent algebras have
+isomorphic Grothendieck groups of finitely generated projective modules. -/
 theorem nonempty_finiteProjectiveModulesK0Equiv :
     Nonempty (ExactK0.{u} (finiteProjectiveModulesExactStructure A) ≃+
       ExactK0.{u} (finiteProjectiveModulesExactStructure B)) :=
   h.cond.map fun e ↦ e.eqv.finiteProjectiveModulesK0Equiv
 
-/-- **`G₀(mod A)` is a Morita invariant**: Morita equivalent algebras have isomorphic Grothendieck
-groups of finitely generated modules. -/
+/-- *$`G_0(\operatorname{mod}(A))` is a Morita invariant*: Morita equivalent algebras have
+isomorphic Grothendieck groups of finitely generated modules. -/
 theorem nonempty_finiteModulesK0Equiv :
     Nonempty (ExactK0.{u} (finiteModulesExactStructure A) ≃+
       ExactK0.{u} (finiteModulesExactStructure B)) :=
   h.cond.map fun e ↦ e.eqv.finiteModulesK0Equiv
 
-/-- **Bijectivity of the Cartan map is a Morita invariant**: for Morita equivalent algebras, the
-Cartan map of `A` is bijective if and only if the Cartan map of `B` is. -/
+/-- *Bijectivity of the Cartan map is a Morita invariant*: for Morita equivalent algebras, the
+Cartan map of {lean}`A` is bijective if and only if the Cartan map of {lean}`B` is. -/
 theorem cartanMap_bijective_iff :
     Function.Bijective (cartanMap A) ↔ Function.Bijective (cartanMap B) :=
   h.cond.elim fun e ↦ e.eqv.cartanMap_bijective_iff

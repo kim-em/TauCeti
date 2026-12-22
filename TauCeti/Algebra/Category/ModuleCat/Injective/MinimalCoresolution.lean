@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import TauCeti.Algebra.Module.Injective.Envelope.ModuleCat
 public import TauCeti.CategoryTheory.Abelian.Injective.MinimalCoresolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal injective coresolutions of modules
 
-Every module has an injective envelope (`ModuleCat.exists_injective_and_isEssentialMono`), so every
-object of `ModuleCat` has minimal injective coresolutions of every length
-(`ModuleCat.exists_isMinimalInjectiveCoresolution`), by
-`CategoryTheory.ComposableArrows.exists_isMinimalInjectiveCoresolution`.
+Every module has an injective envelope ({name}`ModuleCat.exists_injective_and_isEssentialMono`), so
+every object of {name}`ModuleCat` has minimal injective coresolutions of every length
+({forward}`ModuleCat.exists_isMinimalInjectiveCoresolution`), by
+{name}`CategoryTheory.ComposableArrows.exists_isMinimalInjectiveCoresolution`.
 
 ## Main results
 
-* `ModuleCat.exists_isMinimalInjectiveCoresolution`: every module has minimal injective
+* {forward}`ModuleCat.exists_isMinimalInjectiveCoresolution`: every module has minimal injective
   coresolutions of every length.
 -/
 
@@ -29,7 +32,7 @@ open CategoryTheory
 
 universe u v
 
-/-- **Every module has minimal injective coresolutions of every length**, since every module has
+/-- *Every module has minimal injective coresolutions of every length*, since every module has
 an injective envelope. -/
 theorem ModuleCat.exists_isMinimalInjectiveCoresolution {R : Type u} [Ring R] [Small.{v} R]
     (M : ModuleCat.{v} R) (n : ℕ) :

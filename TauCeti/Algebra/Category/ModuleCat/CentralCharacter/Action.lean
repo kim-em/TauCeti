@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.CentralCharacter.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Twist
 
+set_option doc.verso true
+
 /-!
 # Coherent twists of strict central-character modules
 
@@ -17,15 +19,16 @@ Its unit and product comparisons are inherited from native restriction of scalar
 independently: both directions have identity underlying maps. In particular, a center-fixing
 action preserves every character fiber.
 
-The construction consumes `discreteCentralCharacterModules` and its single-automorphism
-transport theorem. Coherence comes from `MonoidHom.restrictScalarsMonoidalLeftAction` and the
-native stable-full-subcategory action. The inclusion in all modules is equivariant with
-identity lineators, and the action functors are linear over the coefficient ring.
-For left actions the comparison at `g * h` has target `T_h ⋙ T_g`.
+The construction consumes {name}`TauCeti.discreteCentralCharacterModules` and its
+single-automorphism transport theorem. Coherence comes from
+{name}`MonoidHom.restrictScalarsMonoidalLeftAction` and the native stable-full-subcategory action.
+The inclusion in all modules is equivariant with identity lineators, and the action functors are
+linear over the coefficient ring. For left actions the comparison at $`g \cdot h` has target
+$`T_h \mathbin{⋙} T_g`.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups* (2007), §1.3: the loop-group
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_ (2007), §1.3: the loop-group
 actions on categories with a prescribed central character.
 -/
 
@@ -125,7 +128,7 @@ lemma discreteCentralCharacterMonoidalLeftAction_unit
   (rfl)
 
 /-- The product cell in the fiber is precisely the lift of native scalar-restriction
-composition, with the order `T_(g*h) ≅ T_h ⋙ T_g`. This equality pins both directions. -/
+composition, with the order $`T_{g h} \cong T_h \ggg T_g`. This equality pins both directions. -/
 lemma discreteCentralCharacterMonoidalLeftAction_assoc (g h : H)
     (M : (TauCeti.discreteCentralCharacterModules.{v} χ).FullSubcategory) :
     letI := a.discreteCentralCharacterMonoidalLeftAction χ ha hχ

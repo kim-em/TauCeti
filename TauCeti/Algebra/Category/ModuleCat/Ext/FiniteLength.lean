@@ -16,30 +16,39 @@ import TauCeti.Algebra.Module.Projective.FinitePresentation
 import TauCeti.CategoryTheory.Exact.YonedaExt.Abelian.Basic
 import TauCeti.CategoryTheory.Exact.YonedaExt.Projective
 import TauCeti.RingTheory.Artinian.FiniteLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite length of `Ext¹` of modules
+# Finite length of $`\operatorname{Ext}^1` of modules
 
-Let `A` be an algebra over a commutative ring `R`, and `f : P₁ → P₀` a map of `A`-modules with
-`P₀` projective. The presentation `range f ⟶ P₀ ⟶ P₀ ⧸ range f` makes `Ext¹(P₀ ⧸ range f, N)` a
-quotient of `Hom_A(range f, N)`, which embeds in `Hom_A(P₁, N)`. Hence `Ext¹(P₀ ⧸ range f, N)` has
-finite length over `R` as soon as `P₁` is finitely generated over `A` and `N` has finite length
-over `R` (`LinearMap.isFiniteLength_ext1_cokernel`). Neither `f` nor `P₁` need be injective or
-projective, and `A` need not be finitely generated over `R`: for instance `f` may be multiplication
-by `x` on `k[x]`, with `N = k`.
+Let $`A` be an algebra over a commutative ring $`R`, and $`f : P_1 \to P_0` a map of $`A`-modules
+with $`P_0` projective. The presentation
+$`\operatorname{range} f \longrightarrow P_0 \longrightarrow P_0 / \operatorname{range} f` makes
+$`\operatorname{Ext}^1(P_0 / \operatorname{range} f, N)` a quotient of
+$`\operatorname{Hom}_A(\operatorname{range} f, N)`, which embeds in $`\operatorname{Hom}_A(P_1, N)`.
+Hence $`\operatorname{Ext}^1(P_0 / \operatorname{range} f, N)` has finite length over $`R` as soon
+as $`P_1` is finitely generated over $`A` and $`N` has finite length over $`R`
+({forward}`LinearMap.isFiniteLength_ext1_cokernel`). Neither $`f` nor $`P_1` need be injective or
+projective, and $`A` need not be finitely generated over $`R`: for instance $`f` may be
+multiplication by $`x` on $`k[x]`, with $`N = k`.
 
-The same holds for Mathlib's derived `Ext¹` (`LinearMap.isFiniteLength_ext_cokernel`, in
-`TauCeti/Algebra/Category/ModuleCat/HomCocycle.lean`).
+The same holds for Mathlib's derived $`\operatorname{Ext}^1`
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.HomCocycle")}`LinearMap.isFiniteLength_ext_cokernel`,
+in {module -checked}`TauCeti.Algebra.Category.ModuleCat.HomCocycle`).
 
-Over an Artin algebra, every finitely generated module has such a presentation, so `Ext¹` between
-finitely generated modules has finite length over the base ring (`ModuleCat.isFiniteLength_ext1`).
+Over an Artin algebra, every finitely generated module has such a presentation, so
+$`\operatorname{Ext}^1` between finitely generated modules has finite length over the base ring
+({forward}`ModuleCat.isFiniteLength_ext1`).
 
-Here `Ext¹` is the Yoneda `Ext¹` of the abelian exact structure on `ModuleCat A`, with the
-`R`-linear structure of the scoped instances of `ModuleCat.Algebra`.
+Here $`\operatorname{Ext}^1` is the Yoneda $`\operatorname{Ext}^1` of the abelian exact structure on
+{name}`ModuleCat` over $`A`, with the $`R`-linear structure given by the scoped instance
+{name}`ModuleCat.Algebra.instLinear` and the other scoped instances of its namespace.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section IV.2.
 -/
 
@@ -57,10 +66,11 @@ namespace LinearMap
 variable {P₀ P₁ : Type t} [AddCommGroup P₀] [Module A P₀] [Module.Projective A P₀]
   [AddCommGroup P₁] [Module A P₁] [Module.Finite A P₁]
 
-/-- **`Ext¹` of a cokernel has finite length** over the base ring when the source of the presenting
-map is finitely generated and the coefficients have finite length over the base ring: for
-`f : P₁ → P₀` with `P₀` projective, `Ext¹(P₀ ⧸ range f, N)` is a quotient of
-`Hom_A(range f, N) ⊆ Hom_A(P₁, N)`. -/
+/-- *$`\operatorname{Ext}^1` of a cokernel has finite length* over the base ring when the source of
+the presenting map is finitely generated and the coefficients have finite length over the base ring:
+for $`f : P_1 \to P_0` with {lean}`P₀` projective,
+$`\operatorname{Ext}^1(P_0 / \operatorname{range} f, N)` is a quotient of
+$`\operatorname{Hom}_A(\operatorname{range} f, N) \subseteq \operatorname{Hom}_A(P_1, N)`. -/
 theorem isFiniteLength_ext1_cokernel (f : P₁ →ₗ[A] P₀) {N : ModuleCat.{t} A}
     (hN : IsFiniteLength R N) :
     IsFiniteLength R ((ExactStructure.abelian (ModuleCat.{t} A)).Ext1
@@ -87,9 +97,9 @@ namespace ModuleCat
 
 variable (R) [IsArtinianRing R] [Module.Finite R A]
 
-/-- **`Ext¹` between finitely generated modules over an Artin algebra has finite length** over the
-base ring. A finitely generated module is the cokernel of a map between finitely generated
-projective modules, to which `LinearMap.isFiniteLength_ext1_cokernel` applies. -/
+/-- *$`\operatorname{Ext}^1` between finitely generated modules over an Artin algebra has finite
+length* over the base ring. A finitely generated module is the cokernel of a map between finitely
+generated projective modules, to which {name}`LinearMap.isFiniteLength_ext1_cokernel` applies. -/
 theorem isFiniteLength_ext1 [Small.{w} A] (M N : ModuleCat.{w} A) [Module.Finite A M]
     [Module.Finite A N] :
     IsFiniteLength R ((ExactStructure.abelian (ModuleCat.{w} A)).Ext1 M N) := by

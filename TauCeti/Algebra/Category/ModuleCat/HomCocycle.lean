@@ -12,26 +12,29 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import TauCeti.Algebra.Category.ModuleCat.Quotient
 public import Mathlib.RingTheory.FiniteLength
 import TauCeti.Algebra.Module.LinearMap.FiniteLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom cocycles compute Ext¹
 
-For `f : P₁ → P₀` with `P₀` projective, maps `P₁ → N` killing `ker f`,
-modulo maps extending across `f`, compute `Ext¹(P₀ / range f,N)`. No
-injectivity of `f`, projectivity of `P₁`, or minimality is required.
+For $`f : P_1 \to P_0` with $`P_0` projective, maps $`P_1 \to N` killing $`\ker f`, modulo maps
+extending across $`f`, compute $`\operatorname{Ext}^1(P_0 / \operatorname{range} f, N)`. No
+injectivity of $`f`, projectivity of $`P_1`, or minimality is required.
 
-The comparison descends cocycles to `range f`, then applies
-`TauCeti.homCokernelEquivExt` to the short exact sequence
-`0 → range f → P₀ → P₀ / range f → 0`. This connects the cocycle form
-of the Auslander–Reiten pairing to the usual extension group.
-Precomposition by a square of presentations agrees with pullback along its
-induced cokernel map; postcomposition agrees with pushforward in the coefficients.
-Hence `Ext¹(P₀ / range f, N)` has finite length over `k` when `P₁` is finitely
-generated over `A` and `N` has finite length over `k` (`LinearMap.isFiniteLength_ext_cokernel`).
+The comparison descends cocycles to $`\operatorname{range} f`, then applies
+{name}`TauCeti.homCokernelEquivExt` to the short exact sequence
+$`0 \to \operatorname{range} f \to P_0 \to P_0 / \operatorname{range} f \to 0`. This connects the
+cocycle form of the Auslander–Reiten pairing to the usual extension group. Precomposition by a
+square of presentations agrees with pullback along its induced cokernel map; postcomposition agrees
+with pushforward in the coefficients. Hence $`\operatorname{Ext}^1(P_0 / \operatorname{range} f, N)`
+has finite length over $`k` when $`P_1` is finitely generated over $`A` and $`N` has finite length
+over $`k` ({forward}`LinearMap.isFiniteLength_ext_cokernel`).
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 
@@ -50,7 +53,7 @@ variable {k : Type u} {A : Type v} [CommRing k] [Ring A] [Algebra k A]
   [AddCommGroup P₁] [Module A P₁]
 
 /-- Hom cocycles modulo coboundaries compute the first extension group of the
-cokernel of `f`, provided its middle term is projective. -/
+cokernel of {lean}`f`, provided its middle term is projective. -/
 noncomputable def homCocycleQuotientEquivExt (f : P₁ →ₗ[A] P₀)
     (N : ModuleCat.{max u v w} A) :
     HomCocycleQuotient (k := k) f N ≃ₗ[k]
@@ -158,12 +161,15 @@ theorem homCocycleQuotientEquivExt_precomp
 
 end Presentation
 
-/-- **Derived `Ext¹` of a cokernel has finite length** over `k` when the source of the presenting
-map is finitely generated and the coefficients have finite length over `k`. The cocycles, the maps
-`P₁ →ₗ[A] N` vanishing on `ker f`, form a submodule of `Hom_A(P₁, N)`, and modulo
-coboundaries they compute `Ext¹(P₀ ⧸ range f, N)` (`LinearMap.homCocycleQuotientEquivExt`). This
-is the counterpart for Mathlib's derived `Ext` of the Yoneda statement
-`LinearMap.isFiniteLength_ext1_cokernel`. -/
+/-- *Derived $`\operatorname{Ext}^1` of a cokernel has finite length* over {lean}`k` when the source
+of the presenting map is finitely generated and the coefficients have finite length over {lean}`k`.
+The cocycles, the maps {lean}`P₁ →ₗ[A] N` vanishing on {lean}`ker f`, form a submodule of
+$`\operatorname{Hom}_A(P_1, N)`, and modulo coboundaries they compute
+$`\operatorname{Ext}^1(P_0 / \operatorname{range} f, N)`
+({name}`LinearMap.homCocycleQuotientEquivExt`). This is the counterpart for Mathlib's derived
+{name}`Ext` of the Yoneda statement
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Ext.FiniteLength")}`LinearMap.isFiniteLength_ext1_cokernel`.
+-/
 theorem isFiniteLength_ext_cokernel [Module.Finite A P₁] (f : P₁ →ₗ[A] P₀)
     {N : ModuleCat.{max u v w} A} (hN : IsFiniteLength k N) :
     IsFiniteLength k (Ext (ModuleCat.of A (P₀ ⧸ range f)) N 1) := by

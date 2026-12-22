@@ -12,81 +12,92 @@ public import Mathlib.RingTheory.PicardGroup
 import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Ring
 import TauCeti.LinearAlgebra.ExteriorPower.Invertible
 import TauCeti.LinearAlgebra.ExteriorPower.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exterior pre-λ structure on projective `K₀`
+# The exterior pre-λ structure on projective $`K_0`
 
-Let `R` be a commutative ring and `K₀(R)` the split Grothendieck group of finitely generated
-projective `R`-modules, a commutative ring under the tensor product. The exterior powers of a
+Let $`R` be a commutative ring and $`K_0(R)` the split Grothendieck group of finitely generated
+projective $`R`-modules, a commutative ring under the tensor product. The exterior powers of a
 finitely generated projective module are finitely generated projective, and the exterior powers
 of a direct sum are given by the sum formula
 
-```text
+```
 ⋀ⁿ (P ⊕ Q) ≅ ⨁ i + j = n, ⋀ⁱ P ⊗ ⋀ʲ Q
 ```
 
-(`TauCeti.exteriorPower.prodEquivTensor`). In `K₀(R)` this says that the series
-`λ_t [P] = ∑ₙ [⋀ⁿ P] tⁿ`, whose constant coefficient is `[⋀⁰ P] = [R] = 1`, turns direct sums
-into products: `λ_t [P ⊕ Q] = λ_t [P] λ_t [Q]`. It therefore extends from the classes of modules
-to a homomorphism from the additive group of `K₀(R)` to the multiplicative group of power series
-with constant coefficient `1`, whose coefficients are the operations `λⁿ` of a pre-λ structure on
-`K₀(R)`, the exterior pre-λ structure. On a virtual class it is given by the formal inverse,
-`λ_t ([P] - [Q]) = λ_t [P] / λ_t [Q]` (`TauCeti.PreLambdaStructure.totalSeries_sub`), and, when
-`R` is nonzero, the operations `λⁿ`, `n ≥ 2`, are not additive.
+({name}`TauCeti.exteriorPower.prodEquivTensor`). In $`K_0(R)` this says that the series
+$`\lambda_t [P] = \sum_n [\bigwedge^n P] t^n`, whose constant coefficient is
+$`[\bigwedge^0 P] = [R] = 1`, turns direct sums into products:
+$`\lambda_t [P \oplus Q] = \lambda_t [P] \, \lambda_t [Q]`. It therefore extends from the classes of
+modules to a homomorphism from the additive group of $`K_0(R)` to the multiplicative group of power
+series with constant coefficient $`1`, whose coefficients are the operations $`\lambda^n` of a pre-λ
+structure on $`K_0(R)`, the exterior pre-λ structure. On a virtual class it is given by the formal
+inverse, $`\lambda_t ([P] - [Q]) = \lambda_t [P] / \lambda_t [Q]`
+({name}`TauCeti.PreLambdaStructure.totalSeries_sub`), and, when $`R` is nonzero, the operations
+$`\lambda^n`, $`n \ge 2`, are not additive.
 
-The exterior powers of `P` vanish above its rank at every prime, so the class of a module of rank
-at most one at every prime, for instance an invertible module or `R` itself, is a line element:
-`λ_t [L] = 1 + [L] t`. As `1 = [R]` is a line element, `λⁿ m = (m choose n)` for every integer `m`
-(`TauCeti.PreLambdaStructure.lambda_intCast_of_isLine_one`): for instance `λ² 2 = 1` although
-`λ² 1 = 0`, and `λ_t (-1) = 1 - t + t² - ⋯`.
+The exterior powers of $`P` vanish above its rank at every prime, so the class of a module of rank
+at most one at every prime, for instance an invertible module or $`R` itself, is a line element:
+$`\lambda_t [L] = 1 + [L] \, t`. As $`1 = [R]` is a line element, $`\lambda^n m = \binom{m}{n}` for
+every integer $`m` ({name}`TauCeti.PreLambdaStructure.lambda_intCast_of_isLine_one`): for instance
+$`\lambda^2 (2) = 1` although $`\lambda^2 (1) = 0`, and $`\lambda_t (-1) = 1 - t + t^2 - \cdots`.
 
-The structure is natural. Extension of scalars along a ring homomorphism `R →+* S` is a morphism
-of exterior pre-λ structures, because exterior powers commute with base change
-(`RingHom.balancedExtensionExteriorPowerEquiv`). The rank `K₀(R) →+* H(R)`, valued in the
-locally constant integer functions on `Spec R`, is a morphism to the pointwise binomial
-structure, because the rank of `⋀ⁿ P` at a prime `𝔭` is `(rank_𝔭 P choose n)`
-(`exteriorPower.rankAtStalk_eq_choose`).
+The structure is natural. Extension of scalars along a ring homomorphism $`R \to S` is a morphism of
+exterior pre-λ structures, because exterior powers commute with base change
+({name}`RingHom.balancedExtensionExteriorPowerEquiv`). The rank (a ring homomorphism)
+$`K_0(R) \to H(R)`, valued in the locally constant integer functions on $`\operatorname{Spec} R`, is
+a morphism to the pointwise binomial structure, because the rank of $`\bigwedge^n P` at a prime
+$`\mathfrak{p}` is $`\binom{\operatorname{rank}_{\mathfrak{p}} P}{n}`
+({name}`exteriorPower.rankAtStalk_eq_choose`).
 
-The rank section `H(R) →+* K₀(R)`, which sends the characteristic function `χ_U` of a clopen set
-`U` to the class of the projective module `P_U`, is a morphism in the other direction, so it is a
-λ-section of the rank. The characteristic functions generate `H(R)` additively, and `χ_U` and
-`[P_U]` are line elements: `χ_U` takes the values `0` and `1`, and `P_U` has rank at most one at
-every prime. The Adams operations `ψᵏ`, `k ≥ 1`, of the pointwise binomial structure are the
-identity, so `ψᵏ` fixes every class in the image of the rank section: this image has Adams weight
-zero.
+The rank section (a ring homomorphism) $`H(R) \to K_0(R)`, which sends the characteristic function
+$`\chi_U` of a clopen set $`U` to the class of the projective module $`P_U`, is a morphism in the
+other direction, so it is a λ-section of the rank. The characteristic functions generate $`H(R)`
+additively, and $`\chi_U` and $`[P_U]` are line elements: $`\chi_U` takes the values $`0` and $`1`,
+and $`P_U` has rank at most one at every prime. The Adams operations $`\psi^k`, $`k \ge 1`, of the
+pointwise binomial structure are the identity, so $`\psi^k` fixes every class in the image of the
+rank section: this image has Adams weight zero.
 
 ## Main definitions
 
-* `TauCeti.FiniteProjectiveModules.exteriorLambda R`: the exterior pre-λ structure on `K₀(R)`.
-* `TauCeti.FiniteProjectiveModules.rankLambdaHom R`: the rank, as a morphism from the exterior
-  pre-λ structure to the pointwise binomial structure on `LocallyConstant (PrimeSpectrum R) ℤ`.
-* `TauCeti.FiniteProjectiveModules.rankSectionLambdaHom R`: the rank section, as a morphism from
-  the pointwise binomial structure to the exterior pre-λ structure.
-* `RingHom.finiteProjectiveModulesExteriorLambdaHom f`: extension of scalars along
-  `f : R →+* S`, as a morphism of exterior pre-λ structures.
+* {forward}`TauCeti.FiniteProjectiveModules.exteriorLambda` $`R`: the exterior pre-λ structure on
+  $`K_0(R)`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankLambdaHom` $`R`: the rank, as a morphism from the
+  exterior pre-λ structure to the pointwise binomial structure on {name}`LocallyConstant`
+  ({name}`PrimeSpectrum` $`R`) ℤ.
+* {forward}`TauCeti.FiniteProjectiveModules.rankSectionLambdaHom` $`R`: the rank section, as a
+  morphism from the pointwise binomial structure to the exterior pre-λ structure.
+* {forward}`RingHom.finiteProjectiveModulesExteriorLambdaHom` $`f`: extension of scalars along
+  a ring homomorphism $`f \colon R \to S`, as a morphism of exterior pre-λ structures.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveModules.splitK0_of_exteriorPower_zero` and
-  `TauCeti.FiniteProjectiveModules.splitK0_of_exteriorPower_one`: `[⋀⁰ P] = 1` and `[⋀¹ P] = [P]`.
-* `TauCeti.FiniteProjectiveModules.exteriorLambda_lambda_of`: `λⁿ [P] = [⋀ⁿ P]`, and
-  `TauCeti.FiniteProjectiveModules.totalSeries_exteriorLambda_of`: `λ_t [P] = ∑ₙ [⋀ⁿ P] tⁿ`.
-* `TauCeti.FiniteProjectiveModules.eq_exteriorLambda`: the exterior pre-λ structure is the only
-  pre-λ structure on `K₀(R)` with `λⁿ [P] = [⋀ⁿ P]`.
-* `TauCeti.FiniteProjectiveModules.exteriorLambda_lambda_of_eq_zero_of_rankAtStalk_lt`:
-  `λⁿ [P] = 0` when `n` exceeds the rank of `P` at every prime.
-* `TauCeti.FiniteProjectiveModules.isLine_exteriorLambda_of_rankAtStalk_le_one`: the class of a
-  module of rank at most one at every prime is a line element; so are the class of an invertible
-  module (`TauCeti.FiniteProjectiveModules.isLine_exteriorLambda_of_invertible`) and `1`
-  (`TauCeti.FiniteProjectiveModules.isLine_exteriorLambda_one`).
-* `TauCeti.FiniteProjectiveModules.rankLambdaHom_comp_rankSectionLambdaHom`: the rank section is a
-  λ-section of the rank.
-* `TauCeti.FiniteProjectiveModules.adams_rankSection`: `ψᵏ (rankSection f) = rankSection f` for
-  `k ≥ 1`.
+* {forward}`TauCeti.FiniteProjectiveModules.splitK0_of_exteriorPower_zero` and
+  {forward}`TauCeti.FiniteProjectiveModules.splitK0_of_exteriorPower_one`: $`[\bigwedge^0 P] = 1`
+  and $`[\bigwedge^1 P] = [P]`.
+* {forward}`TauCeti.FiniteProjectiveModules.exteriorLambda_lambda_of`:
+  $`\lambda^n [P] = [\bigwedge^n P]`, and
+  {forward}`TauCeti.FiniteProjectiveModules.totalSeries_exteriorLambda_of`:
+  $`\lambda_t [P] = \sum_n [\bigwedge^n P] t^n`.
+* {forward}`TauCeti.FiniteProjectiveModules.eq_exteriorLambda`: the exterior pre-λ structure is the
+  only pre-λ structure on $`K_0(R)` with $`\lambda^n [P] = [\bigwedge^n P]`.
+* {forward}`TauCeti.FiniteProjectiveModules.exteriorLambda_lambda_of_eq_zero_of_rankAtStalk_lt`:
+  $`\lambda^n [P] = 0` when $`n` exceeds the rank of $`P` at every prime.
+* {forward}`TauCeti.FiniteProjectiveModules.isLine_exteriorLambda_of_rankAtStalk_le_one`: the class
+  of a module of rank at most one at every prime is a line element; so are the class of an
+  invertible module ({forward}`TauCeti.FiniteProjectiveModules.isLine_exteriorLambda_of_invertible`)
+  and $`1` ({forward}`TauCeti.FiniteProjectiveModules.isLine_exteriorLambda_one`).
+* {forward}`TauCeti.FiniteProjectiveModules.rankLambdaHom_comp_rankSectionLambdaHom`: the rank
+  section is a λ-section of the rank.
+* {forward}`TauCeti.FiniteProjectiveModules.adams_rankSection`:
+  $`\psi^k(\operatorname{rankSection}(f)) = \operatorname{rankSection}(f)` for $`k \ge 1`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society, 2013, Chapter II, §4, Example 4.1.2 and
   Exercise 4.1.
 -/
@@ -106,7 +117,7 @@ variable (R : Type u) [CommRing R]
 /-! ### Classes of exterior powers -/
 
 variable {R} in
-/-- The class of the zeroth exterior power is `1 = [R]`. -/
+/-- The class of the zeroth exterior power is $`1 = [R]`. -/
 @[simp]
 theorem splitK0_of_exteriorPower_zero (P : (finiteProjectiveModules R).FullSubcategory) :
     SplitK0.of.{u} (exteriorPower P 0) = 1 := by
@@ -123,7 +134,7 @@ theorem splitK0_of_exteriorPower_one (P : (finiteProjectiveModules R).FullSubcat
 
 /-! ### The total exterior operation on classes of modules -/
 
-/-- The series `∑ₙ [⋀ⁿ P] tⁿ` of the classes of the exterior powers of `P`. -/
+/-- The series $`\sum_n [\bigwedge^n P] t^n` of the classes of the exterior powers of {lean}`P`. -/
 private def exteriorSeries (P : (finiteProjectiveModules R).FullSubcategory) :
     (SplitK0.{u} (finiteProjectiveModules R).FullSubcategory)⟦X⟧ :=
   PowerSeries.mk fun n ↦ SplitK0.of.{u} (exteriorPower P n)
@@ -136,7 +147,9 @@ private theorem coeff_one_exteriorSeries (P : (finiteProjectiveModules R).FullSu
     coeff 1 (exteriorSeries R P) = SplitK0.of.{u} P := by
   rw [exteriorSeries, coeff_mk, splitK0_of_exteriorPower_one]
 
-/-- The sum formula: `∑ₙ [⋀ⁿ (P ⊕ Q)] tⁿ = (∑ₙ [⋀ⁿ P] tⁿ) (∑ₙ [⋀ⁿ Q] tⁿ)`. -/
+/-- The sum formula:
+$`\sum_n [\bigwedge^n (P \oplus Q)] t^n = \left(\sum_n [\bigwedge^n P] t^n\right) \left(\sum_n [\bigwedge^n Q] t^n\right)`.
+-/
 private theorem exteriorSeries_biprod (P Q : (finiteProjectiveModules R).FullSubcategory) :
     exteriorSeries R (P ⊞ Q) = exteriorSeries R P * exteriorSeries R Q := by
   refine PowerSeries.ext fun n ↦ ?_
@@ -158,7 +171,7 @@ private theorem isUnit_exteriorSeries (P : (finiteProjectiveModules R).FullSubca
   isUnit_iff_constantCoeff.2 (by rw [constantCoeff_exteriorSeries]; exact isUnit_one)
 
 /-- The total exterior operation on the classes of modules, as a biproduct-additive invariant
-with values in the units of `K₀(R)⟦t⟧`, written additively. -/
+with values in the units of $`K_0(R)[[t]]`, written additively. -/
 private def exteriorInvariant :
     SplitK0.AdditiveInvariant (finiteProjectiveModules R).FullSubcategory
       (Additive (SplitK0.{u} (finiteProjectiveModules R).FullSubcategory)⟦X⟧ˣ) where
@@ -172,8 +185,8 @@ private def exteriorInvariant :
     rw [← ofMul_mul]
     exact congrArg Additive.ofMul (Units.ext (exteriorSeries_biprod R P Q))
 
-/-- The total exterior operation `x ↦ λ_t x` on `K₀(R)`, as a monoid homomorphism from the
-additive group of `K₀(R)`, written multiplicatively. -/
+/-- The total exterior operation $`x \mapsto \lambda_t x` on $`K_0(R)`, as a monoid homomorphism
+from the additive group of $`K_0(R)`, written multiplicatively. -/
 private def exteriorTotalHom :
     Multiplicative (SplitK0.{u} (finiteProjectiveModules R).FullSubcategory) →*
       (SplitK0.{u} (finiteProjectiveModules R).FullSubcategory)⟦X⟧ :=
@@ -207,9 +220,9 @@ private theorem coeff_one_exteriorTotalHom
 
 /-! ### The exterior pre-λ structure -/
 
-/-- **The exterior pre-λ structure on projective `K₀`**: `λⁿ [P] = [⋀ⁿ P]` on the class of a
-finitely generated projective module `P`, extended to virtual classes by the sum law
-`λ_t (x + y) = λ_t x λ_t y`. -/
+/-- *The exterior pre-λ structure on projective $`K_0`*: $`\lambda^n [P] = [\bigwedge^n P]` on the
+class of a finitely generated projective module $`P`, extended to virtual classes by the sum law
+$`\lambda_t (x + y) = \lambda_t x \, \lambda_t y`. -/
 def exteriorLambda : PreLambdaStructure (SplitK0.{u} (finiteProjectiveModules R).FullSubcategory) :=
   PreLambdaStructure.ofTotalHom (exteriorTotalHom R) (constantCoeff_exteriorTotalHom R)
     (coeff_one_exteriorTotalHom R)
@@ -220,14 +233,15 @@ theorem exteriorLambda_lambda_of (n : ℕ) (P : (finiteProjectiveModules R).Full
     (exteriorLambda R).lambda n (SplitK0.of.{u} P) = SplitK0.of.{u} (exteriorPower P n) := by
   simp [exteriorLambda, exteriorTotalHom_of, exteriorSeries]
 
-/-- The total exterior operation on the class of a module: `λ_t [P] = ∑ₙ [⋀ⁿ P] tⁿ`. -/
+/-- The total exterior operation on the class of a module:
+$`\lambda_t [P] = \sum_n [\bigwedge^n P] t^n`. -/
 theorem totalSeries_exteriorLambda_of (P : (finiteProjectiveModules R).FullSubcategory) :
     (exteriorLambda R).totalSeries (SplitK0.of.{u} P) =
       PowerSeries.mk fun n ↦ SplitK0.of.{u} (exteriorPower P n) := by
   ext n
   simp
 
-/-- The exterior pre-λ structure is the only pre-λ structure on `K₀(R)` whose operations on the
+/-- The exterior pre-λ structure is the only pre-λ structure on $`K_0(R)` whose operations on the
 class of every finitely generated projective module are the classes of its exterior powers. -/
 theorem eq_exteriorLambda
     {Λ : PreLambdaStructure (SplitK0.{u} (finiteProjectiveModules R).FullSubcategory)}
@@ -241,8 +255,8 @@ theorem eq_exteriorLambda
 
 variable {R}
 
-/-- The exterior operations vanish above the rank: `λⁿ [P] = 0` when `n` exceeds the rank of `P`
-at every prime. -/
+/-- The exterior operations vanish above the rank: $`\lambda^n [P] = 0` when {lean}`n` exceeds the
+rank of {lean}`P` at every prime. -/
 theorem exteriorLambda_lambda_of_eq_zero_of_rankAtStalk_lt {n : ℕ}
     {P : (finiteProjectiveModules R).FullSubcategory}
     (hn : ∀ p, Module.rankAtStalk (R := R) P.obj p < n) :
@@ -253,7 +267,7 @@ theorem exteriorLambda_lambda_of_eq_zero_of_rankAtStalk_lt {n : ℕ}
     (finiteProjectiveModules R).ι _ (ModuleCat.isZero_of_subsingleton (.of R (⋀[R]^n P.obj))))
 
 /-- The class of a finitely generated projective module of rank at most one at every prime is a
-line element: `λ_t [P] = 1 + [P] t`. -/
+line element: $`\lambda_t [P] = 1 + [P] \, t`. -/
 theorem isLine_exteriorLambda_of_rankAtStalk_le_one
     {P : (finiteProjectiveModules R).FullSubcategory}
     (h : ∀ p, Module.rankAtStalk (R := R) P.obj p ≤ 1) :
@@ -261,8 +275,8 @@ theorem isLine_exteriorLambda_of_rankAtStalk_le_one
   (PreLambdaStructure.isLine_iff _).2 fun _ hn ↦
     exteriorLambda_lambda_of_eq_zero_of_rankAtStalk_lt fun p ↦ (h p).trans_lt hn
 
-/-- The class of an invertible module, a line bundle on `Spec R`, is a line element:
-`λ_t [L] = 1 + [L] t`. -/
+/-- The class of an invertible module, a line bundle on $`\operatorname{Spec} R`, is a line element:
+$`\lambda_t [L] = 1 + [L] \, t`. -/
 theorem isLine_exteriorLambda_of_invertible {L : (finiteProjectiveModules R).FullSubcategory}
     [Module.Invertible R L.obj] : (exteriorLambda R).IsLine (SplitK0.of.{u} L) :=
   isLine_exteriorLambda_of_rankAtStalk_le_one fun p ↦
@@ -270,7 +284,7 @@ theorem isLine_exteriorLambda_of_invertible {L : (finiteProjectiveModules R).Ful
 
 variable (R)
 
-/-- `1 = [R]` is a line element of the exterior structure: `λ_t 1 = 1 + t`. -/
+/-- $`1 = [R]` is a line element of the exterior structure: $`\lambda_t 1 = 1 + t`. -/
 @[simp]
 theorem isLine_exteriorLambda_one : (exteriorLambda R).IsLine 1 := by
   rw [← splitK0_of_self]
@@ -280,9 +294,10 @@ theorem isLine_exteriorLambda_one : (exteriorLambda R).IsLine 1 := by
 
 /-! ### The rank -/
 
-/-- **The pointwise binomial rank formula.** The rank `K₀(R) →+* H(R)`, valued in the locally
-constant integer functions on `Spec R`, is a morphism from the exterior pre-λ structure to the
-pointwise binomial structure: the rank of `λⁿ x` at a prime `𝔭` is `(rank_𝔭 x choose n)`. -/
+/-- *The pointwise binomial rank formula.* The rank (a ring homomorphism) $`K_0(R) \to H(R)`, valued
+in the locally constant integer functions on $`\operatorname{Spec} R`, is a morphism from the
+exterior pre-λ structure to the pointwise binomial structure: the rank of $`\lambda^n x` at a prime
+$`\mathfrak{p}` is $`\binom{\operatorname{rank}_{\mathfrak{p}} x}{n}`. -/
 def rankLambdaHom : PreLambdaHom (exteriorLambda R)
     ((PreLambdaStructure.binomial ℤ).locallyConstant (PrimeSpectrum R)) :=
   PreLambdaHom.ofClosure (rank R) SplitK0.closure_range_of <| by
@@ -299,10 +314,11 @@ theorem coe_rankLambdaHom : ⇑(rankLambdaHom R) = rank R :=
 
 /-! ### The rank section -/
 
-/-- **The rank section is a λ-section.** The rank section `H(R) →+* K₀(R)`, which sends the
-characteristic function of a clopen set `U` to the class of the projective module `P_U`, is a
-morphism from the pointwise binomial structure to the exterior pre-λ structure. The
-characteristic functions generate `H(R)` additively, and `χ_U` and `[P_U]` are line elements. -/
+/-- *The rank section is a λ-section.* The rank section (a ring homomorphism) $`H(R) \to K_0(R)`,
+which sends the characteristic function of a clopen set $`U` to the class of the projective module
+$`P_U`, is a morphism from the pointwise binomial structure to the exterior pre-λ structure. The
+characteristic functions generate $`H(R)` additively, and $`\chi_U` and $`[P_U]` are line elements.
+-/
 def rankSectionLambdaHom :
     PreLambdaHom ((PreLambdaStructure.binomial ℤ).locallyConstant (PrimeSpectrum R))
       (exteriorLambda R) :=
@@ -328,9 +344,9 @@ theorem rankLambdaHom_comp_rankSectionLambdaHom :
     (rankLambdaHom R).comp (rankSectionLambdaHom R) = PreLambdaHom.id _ :=
   PreLambdaHom.ext fun f ↦ by simp
 
-/-- **The rank section has Adams weight zero.** For `k ≥ 1`, the Adams operation `ψᵏ` of the
-exterior structure fixes `rankSection f`, because `ψᵏ` is the identity of the pointwise binomial
-structure. -/
+/-- *The rank section has Adams weight zero.* For $`k \ge 1`, the Adams operation $`\psi^k` of the
+exterior structure fixes $`\operatorname{rankSection}(f)`, because $`\psi^k` is the identity of the
+pointwise binomial structure. -/
 @[simp]
 theorem adams_rankSection {k : ℕ} (hk : k ≠ 0) (f : LocallyConstant (PrimeSpectrum R) ℤ) :
     (exteriorLambda R).adams k (rankSection R f) = rankSection R f := by
@@ -351,9 +367,10 @@ universe u
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- **Extension of scalars is a morphism of exterior pre-λ structures.** Along a ring
-homomorphism `f : R →+* S`, the ring homomorphism `K₀(R) →+* K₀(S)` induced by extension of
-scalars commutes with every `λⁿ`, since `S ⊗_R ⋀ⁿ P ≅ ⋀ⁿ (S ⊗_R P)`. -/
+/-- *Extension of scalars is a morphism of exterior pre-λ structures.* Along a ring homomorphism
+{lean}`f : R →+* S`, the ring homomorphism $`K_0(R) \to K_0(S)` induced by extension of scalars
+commutes with every $`\lambda^n`, since
+$`S \otimes_R \bigwedge^n P \cong \bigwedge^n (S \otimes_R P)`. -/
 def finiteProjectiveModulesExteriorLambdaHom (f : R →+* S) :
     PreLambdaHom (exteriorLambda R) (exteriorLambda S) :=
   PreLambdaHom.ofClosure f.finiteProjectiveModulesSplitK0Extend SplitK0.closure_range_of <| by

@@ -16,43 +16,50 @@ public import Mathlib.CategoryTheory.Adjunction.Additive
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.RingTheory.Finiteness.Cardinality
 import TauCeti.Algebra.Module.Projective.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness and finite generation under coextension of scalars
 
-Let `f : R →+* S` be a ring homomorphism. Mathlib's coextension of scalars
-`ModuleCat.coextendScalars f` sends an `R`-module `M` to the `S`-module `Hom_R(S, M)`, with `S`
-acting through right multiplication on the source. It is right adjoint to restriction of
-scalars, so it is left exact. This file records when it is exact and when it preserves finite
-generation.
+Let $`f : R \to S` be a ring homomorphism. Mathlib's coextension of scalars
+{name}`ModuleCat.coextendScalars` of $`f` sends an $`R`-module $`M` to the $`S`-module
+$`\operatorname{Hom}_R(S, M)`, with $`S` acting through right multiplication on the source. It is
+right adjoint to restriction of scalars, so it is left exact. This file records when it is exact and
+when it preserves finite generation.
 
-* If `S` is a projective `R`-module through `f`, then `Hom_R(S, -)` preserves surjections, so
-  coextension of scalars sends short exact sequences to short exact sequences.
-* If `R` and `S` are algebras over a commutative ring `k`, `f` is a `k`-algebra homomorphism,
-  `R` is a finitely generated `k`-module and `S` is a finitely generated projective `R`-module
-  through `f`, then coextension of scalars sends finitely generated `R`-modules to finitely
-  generated `S`-modules: `Hom_R(S, M)` is then finitely generated already over `k`.
+* If $`S` is a projective $`R`-module through $`f`, then $`\operatorname{Hom}_R(S, -)` preserves
+  surjections, so coextension of scalars sends short exact sequences to short exact sequences.
+* If $`R` and $`S` are algebras over a commutative ring $`k`, $`f` is a $`k`-algebra homomorphism,
+  $`R` is a finitely generated $`k`-module and $`S` is a finitely generated projective $`R`-module
+  through $`f`, then coextension of scalars sends finitely generated $`R`-modules to finitely
+  generated $`S`-modules: $`\operatorname{Hom}_R(S, M)` is then finitely generated already over
+  $`k`.
 
-The motivating instance is coinduction of representations from a subgroup `H` of a finite group
-`G`: the group algebra `k[G]` is free of finite rank over `k[H]`, and `Hom_{k[H]}(k[G], M)` is the
-coinduced module.
+The motivating instance is coinduction of representations from a subgroup $`H` of a finite group
+$`G`: the group algebra $`k[G]` is free of finite rank over $`k[H]`, and
+$`\operatorname{Hom}_{k[H]}(k[G], M)` is the coinduced module.
 
 ## Main definitions
 
-* `AlgHom.coextendScalarsLinearEquiv`: `k`-linear identification of
-  `(ModuleCat.coextendScalars f.toRingHom).obj M` with
-  `(ModuleCat.restrictScalars f.toRingHom).obj (ModuleCat.of S S) →ₗ[R] M`.
-* `TauCeti.coextendScalarsBaseEquiv`: specialization identifying
-  `(ModuleCat.coextendScalars (algebraMap k A)).obj (ModuleCat.of k V)` with `A →ₗ[k] V`.
-* `AlgHom.finiteModulesCoextendScalars`: coextension of scalars as a functor between the
+* {forward}`AlgHom.coextendScalarsLinearEquiv`: $`k`-linear identification of
+  $`\operatorname{coextendScalars}(f)(M)` with the $`R`-linear maps to $`M` from the image
+  ({name}`CategoryTheory.Functor.obj`) of {name}`ModuleCat.of` $`S` $`S` under
+  {name}`ModuleCat.restrictScalars` of $`f` viewed as a ring map via {name}`AlgHom.toRingHom`.
+* {forward}`TauCeti.coextendScalarsBaseEquiv`: specialization identifying the image
+  ({name}`CategoryTheory.Functor.obj`) of {name}`ModuleCat.of` $`k` $`V` under
+  {name}`ModuleCat.coextendScalars` of {name}`algebraMap` $`k` $`A` with the $`k`-linear maps from
+  $`A` to $`V`.
+* {forward}`AlgHom.finiteModulesCoextendScalars`: coextension of scalars as a functor between the
   categories of finitely generated modules.
 
 ## Main results
 
-* `ModuleCat.coextendScalars_map_shortExact`: coextension of scalars along a ring homomorphism
-  making `S` a projective `R`-module preserves short exact sequences.
-* `AlgHom.isFG_coextendScalars`: coextension of scalars along a finite projective homomorphism of
-  algebras over `k`, with `R` finite over `k`, preserves finite generation.
+* {forward}`ModuleCat.coextendScalars_map_shortExact`: coextension of scalars along a ring
+  homomorphism making $`S` a projective $`R`-module preserves short exact sequences.
+* {forward}`AlgHom.isFG_coextendScalars`: coextension of scalars along a finite projective
+  homomorphism of algebras over $`k`, with $`R` finite over $`k`, preserves finite generation.
 -/
 
 public section
@@ -70,9 +77,9 @@ scalars. -/
 instance : (coextendScalars.{u₁, u₂, max v u₂} f).Additive :=
   (restrictCoextendScalarsAdj.{v, u₁, u₂} f).right_adjoint_additive
 
-/-- **Coextension of scalars along a projective ring homomorphism is exact.** If `S` is a
-projective `R`-module through `f`, then `Hom_R(S, -)` sends a short exact sequence of
-`R`-modules to a short exact sequence of `S`-modules. -/
+/-- *Coextension of scalars along a projective ring homomorphism is exact.* If {lean}`S` is a
+projective {lean}`R`-module through {lean}`f`, then $`\operatorname{Hom}_R(S, -)` sends a short
+exact sequence of {lean}`R`-modules to a short exact sequence of {lean}`S`-modules. -/
 theorem coextendScalars_map_shortExact (hf : letI := f.toModule; Module.Projective R S)
     {T : ShortComplex (ModuleCat.{max v u₂} R)} (hT : T.ShortExact) :
     (T.map (coextendScalars f)).ShortExact := by
@@ -112,8 +119,9 @@ private theorem coextendScalars_equiv_algebraMap_smul_apply (M : ModuleCat.{v} R
   exact (congrArg (ModuleCat.CoextendScalars.equiv f.toRingHom M x) hs.symm).trans
     (map_smul _ _ _)
 
-/-- Over `k`, the coextension of scalars `(ModuleCat.coextendScalars f.toRingHom).obj M` is
-`k`-linearly equivalent to `(ModuleCat.restrictScalars f.toRingHom).obj (ModuleCat.of S S) →ₗ[R] M`.
+/-- Over {lean}`k`, the coextension of scalars {lean}`(ModuleCat.coextendScalars f.toRingHom).obj M`
+is {lean}`k`-linearly equivalent to
+{lean}`(ModuleCat.restrictScalars f.toRingHom).obj (ModuleCat.of S S) →ₗ[R] M`.
 -/
 noncomputable def coextendScalarsLinearEquiv (M : ModuleCat.{v} R)
     [Module k M] [IsScalarTower k R M] :
@@ -127,7 +135,8 @@ noncomputable def coextendScalarsLinearEquiv (M : ModuleCat.{v} R)
     map_smul' := fun c x ↦ LinearMap.ext fun s ↦
       coextendScalars_equiv_algebraMap_smul_apply f M c x s }
 
-/-- Evaluating `AlgHom.coextendScalarsLinearEquiv` recovers `ModuleCat.CoextendScalars.equiv`. -/
+/-- Evaluating {name}`AlgHom.coextendScalarsLinearEquiv` recovers
+{name}`ModuleCat.CoextendScalars.equiv`. -/
 @[simp]
 theorem coextendScalarsLinearEquiv_apply (M : ModuleCat.{v} R)
     [Module k M] [IsScalarTower k R M]
@@ -137,8 +146,8 @@ theorem coextendScalarsLinearEquiv_apply (M : ModuleCat.{v} R)
       ModuleCat.CoextendScalars.equiv f.toRingHom M x s := by
   rw [coextendScalarsLinearEquiv]; rfl
 
-/-- Evaluating the inverse of `AlgHom.coextendScalarsLinearEquiv` recovers the inverse of
-`ModuleCat.CoextendScalars.equiv`. -/
+/-- Evaluating the inverse of {name}`AlgHom.coextendScalarsLinearEquiv` recovers the inverse of
+{name}`ModuleCat.CoextendScalars.equiv`. -/
 @[simp]
 theorem coextendScalarsLinearEquiv_symm_apply (M : ModuleCat.{v} R)
     [Module k M] [IsScalarTower k R M]
@@ -147,7 +156,8 @@ theorem coextendScalarsLinearEquiv_symm_apply (M : ModuleCat.{v} R)
       (ModuleCat.CoextendScalars.equiv f.toRingHom M).symm φ := by
   rw [coextendScalarsLinearEquiv]; rfl
 
-/-- Applying `AlgHom.coextendScalarsLinearEquiv` to `algebraMap k S c • x` scales by `c`. -/
+/-- Applying {name}`AlgHom.coextendScalarsLinearEquiv` to {lean}`algebraMap k S c • x` scales by
+{lean}`c`. -/
 theorem coextendScalarsLinearEquiv_algebraMap_smul (M : ModuleCat.{v} R)
     [Module k M] [IsScalarTower k R M] (c : k)
     (x : (ModuleCat.coextendScalars (f : R →+* S)).obj M) :
@@ -155,8 +165,8 @@ theorem coextendScalarsLinearEquiv_algebraMap_smul (M : ModuleCat.{v} R)
       c • f.coextendScalarsLinearEquiv M x :=
   LinearMap.ext fun s ↦ coextendScalars_equiv_algebraMap_smul_apply f M c x s
 
-/-- Applying the inverse of `AlgHom.coextendScalarsLinearEquiv` to `c • φ` multiplies by
-`algebraMap k S c`. -/
+/-- Applying the inverse of {name}`AlgHom.coextendScalarsLinearEquiv` to $`c \cdot \varphi`
+multiplies by {lean}`algebraMap k S c`. -/
 theorem coextendScalarsLinearEquiv_symm_smul (M : ModuleCat.{v} R)
     [Module k M] [IsScalarTower k R M] (c : k)
     (φ : (ModuleCat.restrictScalars (f : R →+* S)).obj (ModuleCat.of S S) →ₗ[R] M) :
@@ -167,10 +177,11 @@ theorem coextendScalarsLinearEquiv_symm_smul (M : ModuleCat.{v} R)
       coextendScalarsLinearEquiv_algebraMap_smul,
       (f.coextendScalarsLinearEquiv M).apply_symm_apply])
 
-/-- **Finite generation under coextension of scalars.** Let `f : R →ₐ[k] S` be a homomorphism of
-algebras over a commutative ring `k`, with `R` finitely generated over `k` and `S` finitely
-generated and projective over `R` through `f`. Then `Hom_R(S, M)` is a finitely generated
-`S`-module for every finitely generated `R`-module `M`. -/
+/-- *Finite generation under coextension of scalars.* Let {lean}`f : R →ₐ[k] S` be a homomorphism of
+algebras over a commutative ring {lean}`k`, with {lean}`R` finitely generated over {lean}`k` and
+{lean}`S` finitely generated and projective over {lean}`R` through {lean}`f`. Then
+$`\operatorname{Hom}_R(S, M)` is a finitely generated {lean}`S`-module for every finitely generated
+{lean}`R`-module {lean}`M`. -/
 theorem isFG_coextendScalars [Module.Finite k R]
     (hproj : letI := f.toRingHom.toModule; Module.Projective R S)
     (hfin : letI := f.toRingHom.toModule; Module.Finite R S)
@@ -193,10 +204,11 @@ theorem isFG_coextendScalars [Module.Finite k R]
   have : Module.Finite k X := .equiv e.symm
   exact .of_restrictScalars_finite k S X
 
-/-- **Coextension of scalars on finitely generated modules.** A homomorphism `f : R →ₐ[k] S`
-of algebras over a commutative ring `k`, with `R` finitely generated over `k` and `S` finitely
-generated and projective over `R` through `f`, induces a functor from the finitely generated
-`R`-modules to the finitely generated `S`-modules, sending `M` to `Hom_R(S, M)`. -/
+/-- *Coextension of scalars on finitely generated modules.* A homomorphism {lean}`f : R →ₐ[k] S` of
+algebras over a commutative ring {lean}`k`, with {lean}`R` finitely generated over {lean}`k` and
+{lean}`S` finitely generated and projective over {lean}`R` through {lean}`f`, induces a functor from
+the finitely generated {lean}`R`-modules to the finitely generated {lean}`S`-modules, sending $`M`
+to $`\operatorname{Hom}_R(S, M)`. -/
 noncomputable def finiteModulesCoextendScalars [Module.Finite k R]
     (hproj : letI := f.toRingHom.toModule; Module.Projective R S)
     (hfin : letI := f.toRingHom.toModule; Module.Finite R S) :
@@ -213,7 +225,8 @@ instance [Module.Finite k R]
   infer_instance
 
 /-- The underlying module of the image of a finitely generated module under
-`AlgHom.finiteModulesCoextendScalars` is its coextension of scalars, naturally in the module. -/
+{name}`AlgHom.finiteModulesCoextendScalars` is its coextension of scalars, naturally in the module.
+-/
 noncomputable def finiteModulesCoextendScalarsCompιIso [Module.Finite k R]
     (hproj : letI := f.toRingHom.toModule; Module.Projective R S)
     (hfin : letI := f.toRingHom.toModule; Module.Finite R S) :
@@ -233,9 +246,9 @@ end AlgHom
 
 namespace TauCeti
 
-/-- For a `k`-algebra `A` and a `k`-module `V`, coextension of scalars
-`(ModuleCat.coextendScalars (algebraMap k A)).obj (ModuleCat.of k V)` is `k`-linearly equivalent
-to `A →ₗ[k] V`. -/
+/-- For a {lean}`k`-algebra {lean}`A` and a {lean}`k`-module {lean}`V`, coextension of scalars
+{lean}`(ModuleCat.coextendScalars (algebraMap k A)).obj (ModuleCat.of k V)` is {lean}`k`-linearly
+equivalent to {lean}`A →ₗ[k] V`. -/
 noncomputable def coextendScalarsBaseEquiv (k : Type u₁) (A : Type u₂) (V : Type v)
     [CommRing k] [Ring A] [Algebra k A] [AddCommGroup V] [Module k V] :
     let M := (ModuleCat.coextendScalars (algebraMap k A)).obj (ModuleCat.of k V)
@@ -254,7 +267,7 @@ noncomputable def coextendScalarsBaseEquiv (k : Type u₁) (A : Type u₂) (V : 
   ((Algebra.ofId k A).coextendScalarsLinearEquiv (ModuleCat.of k V)).trans
     (LinearEquiv.congrLeft (ModuleCat.of k V) k eA)
 
-/-- Evaluating `TauCeti.coextendScalarsBaseEquiv` on a functional agrees with pointwise
+/-- Evaluating {name}`TauCeti.coextendScalarsBaseEquiv` on a functional agrees with pointwise
 evaluation. -/
 @[simp]
 theorem coextendScalarsBaseEquiv_apply (k : Type u₁) (A : Type u₂) (V : Type v)
@@ -263,7 +276,8 @@ theorem coextendScalarsBaseEquiv_apply (k : Type u₁) (A : Type u₂) (V : Type
     coextendScalarsBaseEquiv k A V ψ b = ψ b := by
   rw [coextendScalarsBaseEquiv]; rfl
 
-/-- Evaluating `TauCeti.coextendScalarsBaseEquiv` on `a • ψ` right-translates the argument by `a`.
+/-- Evaluating {name}`TauCeti.coextendScalarsBaseEquiv` on $`a \cdot \psi` right-translates the
+argument by {lean}`a`.
 -/
 theorem coextendScalarsBaseEquiv_smul_apply (k : Type u₁) (A : Type u₂) (V : Type v)
     [CommRing k] [Ring A] [Algebra k A] [AddCommGroup V] [Module k V] (a : A)
@@ -272,7 +286,8 @@ theorem coextendScalarsBaseEquiv_smul_apply (k : Type u₁) (A : Type u₂) (V :
   rw [coextendScalarsBaseEquiv_apply, ModuleCat.CoextendScalars.smul_apply,
     coextendScalarsBaseEquiv_apply]
 
-/-- Applying `TauCeti.coextendScalarsBaseEquiv` to `algebraMap k A c • ψ` scales by `c`. -/
+/-- Applying {name}`TauCeti.coextendScalarsBaseEquiv` to {lean}`algebraMap k A c • ψ` scales by
+{lean}`c`. -/
 theorem coextendScalarsBaseEquiv_algebraMap_smul (k : Type u₁) (A : Type u₂) (V : Type v)
     [CommRing k] [Ring A] [Algebra k A] [AddCommGroup V] [Module k V] (c : k)
     (ψ : (ModuleCat.coextendScalars (algebraMap k A)).obj (ModuleCat.of k V)) :
@@ -281,8 +296,8 @@ theorem coextendScalarsBaseEquiv_algebraMap_smul (k : Type u₁) (A : Type u₂)
   congrArg (LinearEquiv.congrLeft (ModuleCat.of k V) k _).toLinearMap
     ((Algebra.ofId k A).coextendScalarsLinearEquiv_algebraMap_smul (ModuleCat.of k V) c ψ)
 
-/-- Applying the inverse of `TauCeti.coextendScalarsBaseEquiv` to `c • φ` multiplies by
-`algebraMap k A c`. -/
+/-- Applying the inverse of {name}`TauCeti.coextendScalarsBaseEquiv` to $`c \cdot \varphi`
+multiplies by {lean}`algebraMap k A c`. -/
 theorem coextendScalarsBaseEquiv_symm_smul (k : Type u₁) (A : Type u₂) (V : Type v)
     [CommRing k] [Ring A] [Algebra k A] [AddCommGroup V] [Module k V] (c : k) (φ : A →ₗ[k] V) :
     (coextendScalarsBaseEquiv k A V).symm (c • φ) =

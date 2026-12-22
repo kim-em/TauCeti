@@ -9,75 +9,88 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Defs
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.ScalarChange
 public import TauCeti.RingTheory.Patching.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching triples and the patching functor of a fibre product of rings
 
-Let `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q` be ring homomorphisms between possibly noncommutative
-rings, and let `D = A₁ ×_Q A₂` be their fibre product, Mathlib's `RingHom.pullback π₁ π₂`, with
-projections `p₁` and `p₂`. A **patching triple** `(P₁, P₂, α)` consists of finitely generated
-projective right modules `P₁` over `A₁` and `P₂` over `A₂` and an isomorphism
-`α : P₁ ⊗ Q ≅ P₂ ⊗ Q` of right `Q`-modules; a morphism of patching triples is a pair of module
-maps compatible with the isomorphisms. The category of patching triples is the categorical
-pullback of the two extension-of-scalars functors on finitely generated projective right modules.
+Let $`\pi_1` from $`A_1` to $`Q` and $`\pi_2` from $`A_2` to $`Q` be ring homomorphisms between
+possibly noncommutative rings, and let $`D = A_1 \times_Q A_2` be their fibre product, Mathlib's
+{name}`RingHom.pullback` π₁ π₂, with projections $`p_1` and $`p_2`. A *patching triple*
+$`(P_1, P_2, \alpha)` consists of finitely generated projective right modules $`P_1` over $`A_1` and
+$`P_2` over $`A_2` and an isomorphism $`\alpha : P_1 \otimes Q \cong P_2 \otimes Q` of right
+$`Q`-modules; a morphism of patching triples is a pair of module maps compatible with the
+isomorphisms. The category of patching triples is the categorical pullback of the two
+extension-of-scalars functors on finitely generated projective right modules.
 
-Every finitely generated projective right `D`-module `P` gives the patching triple
-`(P ⊗_D A₁, P ⊗_D A₂, α_P)`, whose isomorphism `α_P` is the canonical one through `P ⊗_D Q`
-(`RingHom.finiteProjectiveModulesExtendScalarsCompIso` for the square `π₁ ∘ p₁ = π₂ ∘ p₂`). It
-sends `(p ⊗ a) ⊗ q` to `(p ⊗ 1) ⊗ (π₁ a * q)`, in particular `(p ⊗ 1) ⊗ 1` to `(p ⊗ 1) ⊗ 1`
-(`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_tmul`); on underlying modules
-it is the gluing isomorphism `TauCeti.BalancedExtension.commSqEquiv`. This is the **patching
-functor**. Milnor's patching theorem says that it is an equivalence of categories as soon
-as `π₁` or `π₂` is surjective; the inverse sends `(P₁, P₂, α)` to the fibre product module
-`{(x, y) ∈ P₁ × P₂ | α (x ⊗ 1) = y ⊗ 1}`.
+Every finitely generated projective right $`D`-module $`P` gives the patching triple
+$`(P \otimes_D A_1, P \otimes_D A_2, \alpha_P)`, whose isomorphism $`\alpha_P` is the canonical one
+through $`P \otimes_D Q` ({name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso` for the square
+$`\pi_1 \circ p_1 = \pi_2 \circ p_2`). It sends $`(p \otimes a) \otimes q` to
+$`(p \otimes 1) \otimes (\pi_1(a) \cdot q)`, in particular $`(p \otimes 1) \otimes 1` to
+$`(p \otimes 1) \otimes 1`
+({name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_tmul`); on underlying
+modules it is the gluing isomorphism {name}`TauCeti.BalancedExtension.commSqEquiv`. This is the
+*patching functor*. Milnor's patching theorem says that it is an equivalence of categories as soon
+as $`\pi_1` or $`\pi_2` is surjective; the inverse sends $`(P_1, P_2, \alpha)` to the fibre product
+module $`\{(x, y) \in P_1 \times P_2 \mid \alpha(x \otimes 1) = y \otimes 1\}`.
 
-The patching functor is fully faithful for all `π₁` and `π₂`. On underlying modules this is
-`TauCeti.BalancedExtension.existsUnique_map_eq_and_map_eq` over the square of opposite rings: a
-compatible pair of maps `P ⊗_D Aⱼ → P' ⊗_D Aⱼ` comes from exactly one map `P → P'`, because a
-finitely generated projective module over `D` is the patched module of its triple.
+The patching functor is fully faithful for all $`\pi_1` and $`\pi_2`. On underlying modules this is
+{name}`TauCeti.BalancedExtension.existsUnique_map_eq_and_map_eq` over the square of opposite rings:
+a compatible pair of maps $`P \otimes_D A_j \to P' \otimes_D A_j` comes from exactly one map
+$`P \to P'`, because a finitely generated projective module over $`D` is the patched module of its
+triple.
 
-When `π₁` or `π₂` is surjective, the patched module `M(P₁, P₂, α)` of every patching triple is
-finitely generated projective and its triple is isomorphic to `(P₁, P₂, α)` through the comparison
-maps `M ⊗_D Aⱼ → Pⱼ` (`TauCeti.finite_patchedModule`, `TauCeti.projective_patchedModule`,
-`TauCeti.PatchedModule.bijective_compareFst`, `TauCeti.PatchedModule.bijective_compareSnd`). This
-file packages these module-level statements as the patched module functor and the counit of an
-equivalence of categories whose functor is the patching functor: this is **Milnor's patching
-theorem** (`RingHom.milnor_patching`). The unit is the isomorphism `p ↦ (p ⊗ 1, p ⊗ 1)` of a
-module with the patched module of its triple (`TauCeti.patchedModuleEquiv`). Essential
-surjectivity needs the surjective leg: for the inclusions `ℤ → ℚ ← ℤ` the fibre product is `ℤ`,
-and the triple `(ℤ, ℤ, 2)` is not isomorphic to the image `(ℤ, ℤ, 1)` of any module.
+When $`\pi_1` or $`\pi_2` is surjective, the patched module $`M(P_1, P_2, \alpha)` of every patching
+triple is finitely generated projective and its triple is isomorphic to $`(P_1, P_2, \alpha)`
+through the comparison maps $`M \otimes_D A_j \to P_j` ({name}`TauCeti.finite_patchedModule`,
+{name}`TauCeti.projective_patchedModule`, {name}`TauCeti.PatchedModule.bijective_compareFst`,
+{name}`TauCeti.PatchedModule.bijective_compareSnd`). This file packages these module-level
+statements as the patched module functor and the counit of an equivalence of categories whose
+functor is the patching functor: this is *Milnor's patching theorem*
+({forward}`RingHom.milnor_patching`). The unit is the isomorphism
+$`p \mapsto (p \otimes 1, p \otimes 1)` of a module with the patched module of its triple
+({name}`TauCeti.patchedModuleEquiv`). Essential surjectivity needs the surjective leg: for the
+inclusions $`\mathbb{Z} \to \mathbb{Q} \leftarrow \mathbb{Z}` the fibre product is $`\mathbb{Z}`,
+and the triple $`(\mathbb{Z}, \mathbb{Z}, 2)` is not isomorphic to the image
+$`(\mathbb{Z}, \mathbb{Z}, 1)` of any module.
 
 ## Main definitions
 
-* `RingHom.PatchingTriples π₁ π₂`: the category of patching triples, with the gluing isomorphism
-  `RingHom.PatchingTriples.gluing` of a triple.
-* `RingHom.patchingFunctor π₁ π₂`: the functor `P ↦ (P ⊗_D A₁, P ⊗_D A₂, α_P)` from finitely
-  generated projective right `D`-modules to patching triples.
-* `RingHom.patchedModuleFunctor π₁ π₂ hπ`: with a surjective leg, the functor
-  `(P₁, P₂, α) ↦ M(P₁, P₂, α)` from patching triples to finitely generated projective right
-  `D`-modules.
-* `RingHom.patchingUnitIso hπ P`: the isomorphism `p ↦ (p ⊗ 1, p ⊗ 1)` of `P` with the patched
-  module of its patching triple.
-* `RingHom.patchingCounitIso hπ T`: the isomorphism of the patching triple of `M(T)` with `T`.
-* `RingHom.patchingEquivalence π₁ π₂ hπ`: the equivalence of categories formed by these two
+* {forward}`RingHom.PatchingTriples` π₁ π₂: the category of patching triples, with the gluing
+  isomorphism {forward}`RingHom.PatchingTriples.gluing` of a triple.
+* {forward}`RingHom.patchingFunctor` π₁ π₂: the functor
+  $`P \mapsto (P \otimes_D A_1, P \otimes_D A_2, \alpha_P)` from finitely generated projective right
+  $`D`-modules to patching triples.
+* {forward}`RingHom.patchedModuleFunctor` π₁ π₂ hπ: with a surjective leg, the functor
+  $`(P_1, P_2, \alpha) \mapsto M(P_1, P_2, \alpha)` from patching triples to finitely generated
+  projective right $`D`-modules.
+* {forward}`RingHom.patchingUnitIso` hπ P: the isomorphism $`p \mapsto (p \otimes 1, p \otimes 1)`
+  of $`P` with the patched module of its patching triple.
+* {forward}`RingHom.patchingCounitIso` hπ T: the isomorphism of the patching triple of $`M(T)` with
+  $`T`.
+* {forward}`RingHom.patchingEquivalence` π₁ π₂ hπ: the equivalence of categories formed by these two
   functors.
 
 ## Main results
 
-* `RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_eq_commSqEquiv`: for every
-  commuting square, the isomorphism `RingHom.finiteProjectiveModulesExtendScalarsCompIso` is the
-  gluing isomorphism `TauCeti.BalancedExtension.commSqEquiv` on underlying modules.
-* `RingHom.faithful_patchingFunctor`, `RingHom.full_patchingFunctor`: the patching functor is
-  faithful and full.
-* `RingHom.milnor_patching`: with a surjective leg, the patching functor is an equivalence.
-* `RingHom.fst_patchingUnitIso_hom`, `RingHom.snd_patchingUnitIso_hom`: the unit sends `p` to
-  `(p ⊗ 1, p ⊗ 1)`.
+* {forward}`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_eq_commSqEquiv`: for
+  every commuting square, the isomorphism
+  {name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso` is the gluing isomorphism
+  {name}`TauCeti.BalancedExtension.commSqEquiv` on underlying modules.
+* {forward}`RingHom.faithful_patchingFunctor`, {forward}`RingHom.full_patchingFunctor`: the patching
+  functor is faithful and full.
+* {forward}`RingHom.milnor_patching`: with a surjective leg, the patching functor is an equivalence.
+* {forward}`RingHom.fst_patchingUnitIso_hom`, {forward}`RingHom.snd_patchingUnitIso_hom`: the unit
+  sends $`p` to $`(p \otimes 1, p \otimes 1)`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §2
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §2
   (projective modules over a fibre product of rings).
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter I, Milnor Patching
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter I, Milnor Patching
   Theorem 2.7, p. 12.
 -/
 
@@ -96,9 +109,10 @@ section Square
 variable {A B C D : Type u} [Ring A] [Ring B] [Ring C] [Ring D] (f₁ : A →+* B) (g₁ : B →+* D)
   (f₂ : A →+* C) (g₂ : C →+* D) (h : g₁.comp f₁ = g₂.comp f₂)
 
-/-- For every commuting square `g₁ ∘ f₁ = g₂ ∘ f₂`, the component at `P` of
-`RingHom.finiteProjectiveModulesExtendScalarsCompIso` is, on underlying modules, the gluing
-isomorphism `TauCeti.BalancedExtension.commSqEquiv h P : D ⊗_B (B ⊗_A P) ≃ D ⊗_C (C ⊗_A P)`. -/
+/-- For every commuting square $`g_1 \circ f_1 = g_2 \circ f_2`, the component at {lean}`P` of
+{name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso` is, on underlying modules, the gluing
+isomorphism {lean}`TauCeti.BalancedExtension.commSqEquiv h P.obj`, a linear isomorphism
+$`D \otimes_B (B \otimes_A P) \simeq D \otimes_C (C \otimes_A P)`. -/
 theorem finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_eq_commSqEquiv
     (P : (finiteProjectiveModules A).FullSubcategory) :
     ((finiteProjectiveModulesExtendScalarsCompIso f₁ g₁ f₂ g₂ h).hom.app P).hom.hom =
@@ -111,19 +125,21 @@ end Square
 
 variable {A₁ A₂ Q : Type u} [Ring A₁] [Ring A₂] [Ring Q] (π₁ : A₁ →+* Q) (π₂ : A₂ →+* Q)
 
-/-- The category of **patching triples** of ring homomorphisms `π₁ : A₁ →+* Q` and
-`π₂ : A₂ →+* Q`: the categorical pullback of the extension-of-scalars functors along `π₁` and `π₂`
-on finitely generated projective right modules. An object is a triple `(P₁, P₂, α)` with `Pⱼ` a
-finitely generated projective right `Aⱼ`-module and `α : P₁ ⊗ Q ≅ P₂ ⊗ Q` an isomorphism of right
-`Q`-modules; a morphism is a pair of module maps compatible with the isomorphisms. -/
+/-- The category of *patching triples* of ring homomorphisms {lean}`π₁ : A₁ →+* Q` and
+{lean}`π₂ : A₂ →+* Q`: the categorical pullback of the extension-of-scalars functors along
+{lean}`π₁` and {lean}`π₂` on finitely generated projective right modules. An object is a triple
+$`(P_1, P_2, \alpha)` with $`P_j` a finitely generated projective right $`A_j`-module and
+$`\alpha : P_1 \otimes Q \cong P_2 \otimes Q` an isomorphism of right {lean}`Q`-modules; a morphism
+is a pair of module maps compatible with the isomorphisms. -/
 abbrev PatchingTriples : Type (u + 1) :=
   CategoricalPullback (RingHom.op π₁).finiteProjectiveModulesExtendScalars
     (RingHom.op π₂).finiteProjectiveModulesExtendScalars
 
-/-- The **patching functor** of the fibre product `D = A₁ ×_Q A₂` of `π₁ : A₁ →+* Q` and
-`π₂ : A₂ →+* Q`: it sends a finitely generated projective right `D`-module `P` to the patching
-triple `(P ⊗_D A₁, P ⊗_D A₂, α_P)`, where `α_P : (P ⊗_D A₁) ⊗ Q ≅ (P ⊗_D A₂) ⊗ Q` is the
-canonical isomorphism through `P ⊗_D Q`, and a map to the pair of its extensions. -/
+/-- The *patching functor* of the fibre product $`D = A_1 \times_Q A_2` of {lean}`π₁ : A₁ →+* Q` and
+{lean}`π₂ : A₂ →+* Q`: it sends a finitely generated projective right $`D`-module $`P` to the
+patching triple $`(P \otimes_D A_1, P \otimes_D A_2, \alpha_P)`, where
+$`\alpha_P : (P \otimes_D A_1) \otimes Q \cong (P \otimes_D A_2) \otimes Q` is the canonical
+isomorphism through $`P \otimes_D Q`, and a map to the pair of its extensions. -/
 -- Exposed so that the components of the image of a module or map are definitionally its
 -- extensions, as recorded by the `simps` lemmas.
 @[expose, simps! obj_fst obj_snd obj_iso map_fst map_snd]
@@ -133,8 +149,9 @@ def patchingFunctor : FiniteProjectiveRight (π₁.pullback π₂) ⥤ π₁.Pat
       snd := (RingHom.op (π₁.pullbackSnd π₂)).finiteProjectiveModulesExtendScalars
       iso := finiteProjectiveModulesExtendScalarsCompIso _ _ _ _ (op_pullback_comm_sq π₁ π₂) }
 
-/-- The first component of the image of a map `f` under the patching functor is, on underlying
-modules, the extension `TauCeti.BalancedExtension.map` of `f` along the first projection. -/
+/-- The first component of the image of a map {lean}`f` under the patching functor is, on underlying
+modules, the extension {name}`TauCeti.BalancedExtension.map` of {lean}`f` along the first
+projection. -/
 private theorem patchingFunctor_map_fst_hom_hom {P P' : FiniteProjectiveRight (π₁.pullback π₂)}
     (f : P ⟶ P') :
     ((patchingFunctor π₁ π₂).map f).fst.hom.hom = map (RingHom.op (π₁.pullbackFst π₂)) f.hom.hom :=
@@ -142,8 +159,9 @@ private theorem patchingFunctor_map_fst_hom_hom {P P' : FiniteProjectiveRight (�
   congr($(patchingFunctor_map_fst π₁ π₂ f).hom.hom).trans
     congr($(finiteProjectiveModulesExtendScalars_map_hom _ f).hom)
 
-/-- The second component of the image of a map `f` under the patching functor is, on underlying
-modules, the extension `TauCeti.BalancedExtension.map` of `f` along the second projection. -/
+/-- The second component of the image of a map {lean}`f` under the patching functor is, on
+underlying modules, the extension {name}`TauCeti.BalancedExtension.map` of {lean}`f` along the
+second projection. -/
 private theorem patchingFunctor_map_snd_hom_hom {P P' : FiniteProjectiveRight (π₁.pullback π₂)}
     (f : P ⟶ P') :
     ((patchingFunctor π₁ π₂).map f).snd.hom.hom = map (RingHom.op (π₁.pullbackSnd π₂)) f.hom.hom :=
@@ -151,8 +169,8 @@ private theorem patchingFunctor_map_snd_hom_hom {P P' : FiniteProjectiveRight (�
   congr($(patchingFunctor_map_snd π₁ π₂ f).hom.hom).trans
     congr($(finiteProjectiveModulesExtendScalars_map_hom _ f).hom)
 
-/-- A map `P → P'` of finitely generated projective right modules over `A₁ ×_Q A₂` is determined
-by a compatible pair of maps of their extensions to `A₁` and `A₂`. -/
+/-- A map $`P \to P'` of finitely generated projective right modules over $`A_1 \times_Q A_2` is
+determined by a compatible pair of maps of their extensions to {lean}`A₁` and {lean}`A₂`. -/
 private theorem existsUnique_patchingFunctor {P P' : FiniteProjectiveRight (π₁.pullback π₂)}
     (g₁ : BalancedExtension (RingHom.op (π₁.pullbackFst π₂)) P.obj →ₗ[A₁ᵐᵒᵖ]
       BalancedExtension (RingHom.op (π₁.pullbackFst π₂)) P'.obj)
@@ -165,8 +183,8 @@ private theorem existsUnique_patchingFunctor {P P' : FiniteProjectiveRight (π�
   existsUnique_map_eq_and_map_eq (op_pullback_comm_sq π₁ π₂)
     (fun _ _ ↦ existsUnique_op_pullbackFst_eq_and_op_pullbackSnd_eq π₁ π₂) g₁ g₂ hg
 
-/-- The extensions to `Q` of the two components of a morphism of patching triples between images
-of the patching functor are intertwined by the gluing isomorphisms `commSqEquiv`. -/
+/-- The extensions to {lean}`Q` of the two components of a morphism of patching triples between
+images of the patching functor are intertwined by the gluing isomorphisms {name}`commSqEquiv`. -/
 private theorem commSqEquiv_map_hom_fst {P P' : FiniteProjectiveRight (π₁.pullback π₂)}
     (φ : (patchingFunctor π₁ π₂).obj P ⟶ (patchingFunctor π₁ π₂).obj P')
     (x : BalancedExtension (RingHom.op π₁)
@@ -181,8 +199,8 @@ private theorem commSqEquiv_map_hom_fst {P P' : FiniteProjectiveRight (π₁.pul
       (finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_eq_commSqEquiv
         _ _ _ _ (op_pullback_comm_sq π₁ π₂) P) x)))
 
-/-- **The patching functor is faithful**: a map of finitely generated projective right modules over
-`A₁ ×_Q A₂` is determined by its extensions to `A₁` and `A₂`. -/
+/-- *The patching functor is faithful*: a map of finitely generated projective right modules over
+$`A_1 \times_Q A_2` is determined by its extensions to {lean}`A₁` and {lean}`A₂`. -/
 instance faithful_patchingFunctor : (patchingFunctor π₁ π₂).Faithful where
   map_injective {_ _} φ ψ hφψ :=
     ObjectProperty.hom_ext _ <| ModuleCat.hom_ext <|
@@ -194,9 +212,9 @@ instance faithful_patchingFunctor : (patchingFunctor π₁ π₂).Faithful where
             (congr($(congrArg CategoricalPullback.Hom.snd hφψ).hom.hom).symm.trans
               (patchingFunctor_map_snd_hom_hom π₁ π₂ φ))⟩
 
-/-- **The patching functor is full**: a morphism of patching triples between the images of
-finitely generated projective right modules `P` and `P'` over `A₁ ×_Q A₂` is the image of a map
-`P → P'`. -/
+/-- *The patching functor is full*: a morphism of patching triples between the images of finitely
+generated projective right modules $`P` and $`P'` over $`A_1 \times_Q A_2` is the image of a map
+$`P \to P'`. -/
 instance full_patchingFunctor : (patchingFunctor π₁ π₂).Full where
   map_surjective {P P'} φ := by
     obtain ⟨g, hg, -⟩ := existsUnique_patchingFunctor π₁ π₂ _ _ (commSqEquiv_map_hom_fst π₁ π₂ φ)
@@ -210,8 +228,8 @@ section Equivalence
 
 variable {π₁ π₂}
 
-/-- The gluing isomorphism `α : P₁ ⊗ Q ≃ P₂ ⊗ Q` of a patching triple `(P₁, P₂, α)`, as a linear
-equivalence of balanced extensions. -/
+/-- The gluing isomorphism $`\alpha : P_1 \otimes Q \simeq P_2 \otimes Q` of a patching triple
+$`(P_1, P_2, \alpha)`, as a linear equivalence of balanced extensions. -/
 def PatchingTriples.gluing (T : π₁.PatchingTriples π₂) :
     BalancedExtension (RingHom.op π₁) T.fst.obj ≃ₗ[Qᵐᵒᵖ]
       BalancedExtension (RingHom.op π₂) T.snd.obj :=
@@ -231,15 +249,15 @@ theorem PatchingTriples.gluing_map {T T' : π₁.PatchingTriples π₂} (φ : T 
       map (RingHom.op π₂) φ.snd.hom.hom (T.gluing x) :=
   congr($(φ.w).hom x)
 
-/-- A surjective leg of `π₁` and `π₂` gives a surjective leg of the square of opposite rings, the
-hypothesis of the module-level patching results. -/
+/-- A surjective leg of {lean}`π₁` and {lean}`π₂` gives a surjective leg of the square of opposite
+rings, the hypothesis of the module-level patching results. -/
 private theorem surjective_op_or_surjective_op
     (hπ : Function.Surjective π₁ ∨ Function.Surjective π₂) :
     Function.Surjective (RingHom.op π₁) ∨ Function.Surjective (RingHom.op π₂) :=
   hπ.imp (surjective_op_iff _).2 (surjective_op_iff _).2
 
-/-- **Milnor patching**: with a surjective leg, the patched module of a patching triple
-`(P₁, P₂, α)` is a finitely generated projective right module over `A₁ ×_Q A₂`. -/
+/-- *Milnor patching*: with a surjective leg, the patched module of a patching triple
+$`(P_1, P_2, \alpha)` is a finitely generated projective right module over $`A_1 \times_Q A_2`. -/
 theorem finiteProjectiveModules_patchedModule
     (hπ : Function.Surjective π₁ ∨ Function.Surjective π₂) (T : π₁.PatchingTriples π₂) :
     finiteProjectiveModules (π₁.pullback π₂)ᵐᵒᵖ
@@ -253,12 +271,13 @@ theorem finiteProjectiveModules_patchedModule
         (surjective_op_or_surjective_op hπ)⟩
 
 variable (π₁ π₂) in
-/-- The **patched module functor** of a fibre product `D = A₁ ×_Q A₂` with a surjective leg: it
-sends a patching triple `(P₁, P₂, α)` to the patched module
-`M(P₁, P₂, α) = {(x, y) ∈ P₁ × P₂ | α (x ⊗ 1) = y ⊗ 1}`, a finitely generated projective right
-`D`-module by Milnor's theorem (`TauCeti.finite_patchedModule`,
-`TauCeti.projective_patchedModule`), and a morphism `(g₁, g₂)` to `(x, y) ↦ (g₁ x, g₂ y)`. It is
-the inverse of the patching functor (`RingHom.patchingEquivalence`). -/
+/-- The *patched module functor* of a fibre product $`D = A_1 \times_Q A_2` with a surjective leg:
+it sends a patching triple $`(P_1, P_2, \alpha)` to the patched module
+$`M(P_1, P_2, \alpha) = \{(x, y) \in P_1 \times P_2 \mid \alpha(x \otimes 1) = y \otimes 1\}`, a
+finitely generated projective right $`D`-module by Milnor's theorem
+({name}`TauCeti.finite_patchedModule`, {name}`TauCeti.projective_patchedModule`), and a morphism
+$`(g_1, g_2)` to $`(x, y) \mapsto (g_1 x, g_2 y)`. It is the inverse of the patching functor
+({forward}`RingHom.patchingEquivalence`). -/
 -- Exposed so that the underlying module of the image of a triple is definitionally its patched
 -- module, as recorded by `RingHom.patchedModuleFunctor_obj_obj`.
 @[expose, simps! obj_obj]
@@ -278,8 +297,8 @@ theorem patchedModuleFunctor_map_hom_hom (hπ : Function.Surjective π₁ ∨ Fu
 
 variable (hπ : Function.Surjective π₁ ∨ Function.Surjective π₂)
 
-/-- The morphism from the patching triple of `M(P₁, P₂, α)` to `T = (P₁, P₂, α)` given by the
-comparison maps `M ⊗ A₁ → P₁` and `M ⊗ A₂ → P₂`. -/
+/-- The morphism from the patching triple of $`M(P_1, P_2, \alpha)` to $`T = (P_1, P_2, \alpha)`
+given by the comparison maps $`M \otimes A_1 \to P_1` and $`M \otimes A_2 \to P_2`. -/
 private def patchingCounit (T : π₁.PatchingTriples π₂) :
     (patchingFunctor π₁ π₂).obj ((patchedModuleFunctor π₁ π₂ hπ).obj T) ⟶ T where
   fst := ObjectProperty.homMk (ModuleCat.ofHom (PatchedModule.compareFst _ T.gluing.toLinearMap))
@@ -294,10 +313,11 @@ private def patchingCounit (T : π₁.PatchingTriples π₂) :
         (finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_eq_commSqEquiv _ _ _ _ _ _)
         x).symm)))
 
-/-- **Milnor patching: every patching triple is patched from a module.** With a surjective leg,
-the patching triple of the patched module `M(P₁, P₂, α)` is isomorphic to `T = (P₁, P₂, α)`,
-through the comparison maps `M ⊗_D A₁ → P₁` and `M ⊗_D A₂ → P₂`, which are bijective by Milnor's
-theorem. This is the counit of the patching equivalence (`RingHom.patchingEquivalence`). -/
+/-- *Milnor patching: every patching triple is patched from a module.* With a surjective leg, the
+patching triple of the patched module $`M(P_1, P_2, \alpha)` is isomorphic to
+$`T = (P_1, P_2, \alpha)`, through the comparison maps $`M \otimes_D A_1 \to P_1` and
+$`M \otimes_D A_2 \to P_2`, which are bijective by Milnor's theorem. This is the counit of the
+patching equivalence ({forward}`RingHom.patchingEquivalence`). -/
 def patchingCounitIso (T : π₁.PatchingTriples π₂) :
     (patchingFunctor π₁ π₂).obj ((patchedModuleFunctor π₁ π₂ hπ).obj T) ≅ T :=
   CategoricalPullback.mkIso
@@ -309,21 +329,21 @@ def patchingCounitIso (T : π₁.PatchingTriples π₂) :
       (surjective_op_or_surjective_op hπ))).toModuleIso)
     (patchingCounit hπ T).w
 
-/-- The first component of `RingHom.patchingCounitIso` is the comparison map `M ⊗_D A₁ → P₁`,
-`(x, y) ⊗ a ↦ x a`. -/
+/-- The first component of {name}`RingHom.patchingCounitIso` is the comparison map
+$`M \otimes_D A_1 \to P_1`, $`(x, y) \otimes a \mapsto x a`. -/
 @[simp]
 theorem patchingCounitIso_hom_fst_hom_hom (T : π₁.PatchingTriples π₂) :
     (patchingCounitIso hπ T).hom.fst.hom.hom = PatchedModule.compareFst _ T.gluing.toLinearMap :=
   (rfl)
 
-/-- The second component of `RingHom.patchingCounitIso` is the comparison map `M ⊗_D A₂ → P₂`,
-`(x, y) ⊗ a ↦ y a`. -/
+/-- The second component of {name}`RingHom.patchingCounitIso` is the comparison map
+$`M \otimes_D A_2 \to P_2`, $`(x, y) \otimes a \mapsto y a`. -/
 @[simp]
 theorem patchingCounitIso_hom_snd_hom_hom (T : π₁.PatchingTriples π₂) :
     (patchingCounitIso hπ T).hom.snd.hom.hom = PatchedModule.compareSnd _ T.gluing.toLinearMap :=
   (rfl)
 
-/-- `RingHom.patchingCounitIso` is natural in morphisms of patching triples. -/
+/-- {name}`RingHom.patchingCounitIso` is natural in morphisms of patching triples. -/
 @[reassoc]
 theorem patchingCounitIso_hom_naturality {T T' : π₁.PatchingTriples π₂} (φ : T ⟶ T') :
     (patchingFunctor π₁ π₂).map ((patchedModuleFunctor π₁ π₂ hπ).map φ) ≫
@@ -334,11 +354,12 @@ theorem patchingCounitIso_hom_naturality {T T' : π₁.PatchingTriples π₂} (�
     (ObjectProperty.hom_ext _ (ModuleCat.hom_ext (LinearMap.ext fun x ↦
       PatchedModule.compareSnd_map_map _ _ _ _ _ x)))
 
-/-- The isomorphism `p ↦ (p ⊗ 1, p ⊗ 1)` of a finitely generated projective right module `P` over
-`A₁ ×_Q A₂` with the patched module of its patching triple: `TauCeti.patchedModuleEquiv`, whose
-gluing map `TauCeti.BalancedExtension.commSqEquiv` is the gluing isomorphism of the patching triple
-of `P` (`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_eq_commSqEquiv`). This is
-the unit of the patching equivalence (`RingHom.patchingEquivalence`). -/
+/-- The isomorphism $`p \mapsto (p \otimes 1, p \otimes 1)` of a finitely generated projective right
+module {lean}`P` over $`A_1 \times_Q A_2` with the patched module of its patching triple:
+{name}`TauCeti.patchedModuleEquiv`, whose gluing map {name}`TauCeti.BalancedExtension.commSqEquiv`
+is the gluing isomorphism of the patching triple of {lean}`P`
+({name}`RingHom.finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_eq_commSqEquiv`). This is
+the unit of the patching equivalence ({forward}`RingHom.patchingEquivalence`). -/
 def patchingUnitIso (P : FiniteProjectiveRight (π₁.pullback π₂)) :
     P ≅ (patchedModuleFunctor π₁ π₂ hπ).obj ((patchingFunctor π₁ π₂).obj P) :=
   ObjectProperty.isoMk _ ((patchedModuleEquiv (op_pullback_comm_sq π₁ π₂)
@@ -347,7 +368,8 @@ def patchingUnitIso (P : FiniteProjectiveRight (π₁.pullback π₂)) :
         (finiteProjectiveModulesExtendScalarsCompIso_hom_app_hom_eq_commSqEquiv
           _ _ _ _ (op_pullback_comm_sq π₁ π₂) P).symm)).toModuleIso
 
-/-- `RingHom.patchingUnitIso` sends `p` to `(p ⊗ 1, p ⊗ 1)`: its first component. -/
+/-- {name}`RingHom.patchingUnitIso` sends $`p` to $`(p \otimes 1, p \otimes 1)`: its first
+component. -/
 @[simp]
 theorem fst_patchingUnitIso_hom (P : FiniteProjectiveRight (π₁.pullback π₂)) (x : P.obj) :
     ((patchingUnitIso hπ P).hom.hom.hom x).fst = tmul (RingHom.op (π₁.pullbackFst π₂)) 1 x :=
@@ -355,7 +377,8 @@ theorem fst_patchingUnitIso_hom (P : FiniteProjectiveRight (π₁.pullback π₂
     ((congrArg PatchedModule.fst (patchedModuleEquiv_apply _ _ _ x)).trans
       (PatchedModule.fst_toPatchedModule _ x))
 
-/-- `RingHom.patchingUnitIso` sends `p` to `(p ⊗ 1, p ⊗ 1)`: its second component. -/
+/-- {name}`RingHom.patchingUnitIso` sends $`p` to $`(p \otimes 1, p \otimes 1)`: its second
+component. -/
 @[simp]
 theorem snd_patchingUnitIso_hom (P : FiniteProjectiveRight (π₁.pullback π₂)) (x : P.obj) :
     ((patchingUnitIso hπ P).hom.hom.hom x).snd = tmul (RingHom.op (π₁.pullbackSnd π₂)) 1 x :=
@@ -363,7 +386,7 @@ theorem snd_patchingUnitIso_hom (P : FiniteProjectiveRight (π₁.pullback π₂
     ((congrArg PatchedModule.snd (patchedModuleEquiv_apply _ _ _ x)).trans
       (PatchedModule.snd_toPatchedModule _ x))
 
-/-- `RingHom.patchingUnitIso` is natural in maps of finitely generated projective modules. -/
+/-- {name}`RingHom.patchingUnitIso` is natural in maps of finitely generated projective modules. -/
 @[reassoc]
 theorem patchingUnitIso_hom_naturality {P P' : FiniteProjectiveRight (π₁.pullback π₂)}
     (f : P ⟶ P') :
@@ -381,8 +404,8 @@ theorem patchingUnitIso_hom_naturality {P P' : FiniteProjectiveRight (π₁.pull
         (congrArg _ (snd_patchingUnitIso_hom hπ P x).symm).trans
           (PatchedModule.snd_map _ _ _ _).symm)))
 
-/-- The triangle identity of `RingHom.patchingUnitIso` and `RingHom.patchingCounitIso`: the image
-of the unit under the patching functor, followed by the counit, is the identity. -/
+/-- The triangle identity of {name}`RingHom.patchingUnitIso` and {name}`RingHom.patchingCounitIso`:
+the image of the unit under the patching functor, followed by the counit, is the identity. -/
 @[reassoc (attr := simp)]
 theorem patchingFunctor_map_patchingUnitIso_hom_comp_patchingCounitIso_hom
     (P : FiniteProjectiveRight (π₁.pullback π₂)) :
@@ -402,12 +425,14 @@ theorem patchingFunctor_map_patchingUnitIso_hom_comp_patchingCounitIso_hom
             (one_smul _ _).trans (snd_patchingUnitIso_hom hπ P x))))
 
 variable (π₁ π₂) in
-/-- **Milnor's patching theorem**, as an equivalence of categories. Let `D = A₁ ×_Q A₂` be the
-fibre product of ring homomorphisms `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q`, one of which is
-surjective. The patching functor `P ↦ (P ⊗_D A₁, P ⊗_D A₂, α_P)` from finitely generated projective
-right `D`-modules to patching triples is an equivalence, with inverse the patched module functor
-`(P₁, P₂, α) ↦ M(P₁, P₂, α) = {(x, y) ∈ P₁ × P₂ | α (x ⊗ 1) = y ⊗ 1}`. Its unit is
-`RingHom.patchingUnitIso`, `p ↦ (p ⊗ 1, p ⊗ 1)`, and its counit is `RingHom.patchingCounitIso`. -/
+/-- *Milnor's patching theorem*, as an equivalence of categories. Let $`D = A_1 \times_Q A_2` be the
+fibre product of ring homomorphisms {lean}`π₁ : A₁ →+* Q` and {lean}`π₂ : A₂ →+* Q`, one of which is
+surjective. The patching functor $`P \mapsto (P \otimes_D A_1, P \otimes_D A_2, \alpha_P)` from
+finitely generated projective right $`D`-modules to patching triples is an equivalence, with inverse
+the patched module functor
+$`(P_1, P_2, \alpha) \mapsto M(P_1, P_2, \alpha) = \{(x, y) \in P_1 \times P_2 \mid \alpha(x \otimes 1) = y \otimes 1\}`.
+Its unit is {name}`RingHom.patchingUnitIso`, $`p \mapsto (p \otimes 1, p \otimes 1)`, and its counit
+is {name}`RingHom.patchingCounitIso`. -/
 -- Exposed so that its functor and inverse are definitionally the patching and patched module
 -- functors, and its unit and counit are `RingHom.patchingUnitIso` and `RingHom.patchingCounitIso`,
 -- as recorded by the `simps` lemmas.
@@ -423,10 +448,11 @@ def patchingEquivalence :
 
 variable (π₁ π₂) in
 include hπ in
-/-- **Milnor's patching theorem.** For ring homomorphisms `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q`, one
-of which is surjective, the patching functor `P ↦ (P ⊗_D A₁, P ⊗_D A₂, α_P)` from finitely
-generated projective right modules over `D = A₁ ×_Q A₂` to patching triples is an equivalence of
-categories; its inverse is the patched module functor (`RingHom.patchingEquivalence`). -/
+/-- *Milnor's patching theorem.* For ring homomorphisms {lean}`π₁ : A₁ →+* Q` and
+{lean}`π₂ : A₂ →+* Q`, one of which is surjective, the patching functor
+$`P \mapsto (P \otimes_D A_1, P \otimes_D A_2, \alpha_P)` from finitely generated projective right
+modules over $`D = A_1 \times_Q A_2` to patching triples is an equivalence of categories; its
+inverse is the patched module functor ({name}`RingHom.patchingEquivalence`). -/
 theorem milnor_patching : (patchingFunctor π₁ π₂).IsEquivalence :=
   (patchingEquivalence π₁ π₂ hπ).isEquivalence_functor
 

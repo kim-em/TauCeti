@@ -13,32 +13,37 @@ public import TauCeti.Algebra.Category.ModuleCat.End
 public import TauCeti.Algebra.Homology.Ext.Presentation
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.LinearAlgebra.Dual.Opposite.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular dual of Ext over the opposite ring
 
-For a right module `M` over a ring `A`, the group `Extⁿ(M, A)`, taken in right modules, is a
-left `A`-module by postcomposition with left multiplication on the regular bimodule. As elsewhere in
-Tau Ceti, the right regular module is lifted to the module universe as `ULift A`, and the action is
-`TauCeti.Abelian.ExtWithAction` for `TauCeti.rightRegularEndRingEquiv`. Use
-`open scoped ModuleCat.RightRegularExt` to enable this action. Yoneda precomposition
-(`CategoryTheory.Abelian.Ext.rightRegularPrecomp`), the connecting map of a short exact sequence
-(`CategoryTheory.ShortComplex.ShortExact.rightRegularExtBoundary`) and dimension shifting along
-a projective presentation
-(`CategoryTheory.ShortComplex.ShortExact.rightRegularExtSuccEquiv`) are left-linear. If `M` is
-finitely generated and `A` is Noetherian on both sides, this Ext module is finitely generated
-on the left in every degree (`ModuleCat.finite_rightRegularExt`).
+For a right module $`M` over a ring $`A`, the group $`\operatorname{Ext}^n(M, A)`, taken in right
+modules, is a left $`A`-module by postcomposition with left multiplication on the regular bimodule.
+As elsewhere in Tau Ceti, the right regular module is lifted to the module universe as
+{forward_lean}`ULift A`, and the action is {name}`TauCeti.Abelian.ExtWithAction` for
+{name}`TauCeti.rightRegularEndRingEquiv`. Use
+{syntax command}`open scoped ModuleCat.RightRegularExt` to enable this action. Yoneda
+precomposition ({forward}`CategoryTheory.Abelian.Ext.rightRegularPrecomp`), the
+connecting map of a short exact sequence
+({forward}`CategoryTheory.ShortComplex.ShortExact.rightRegularExtBoundary`) and dimension shifting
+along a projective presentation
+({forward}`CategoryTheory.ShortComplex.ShortExact.rightRegularExtSuccEquiv`) are left-linear. If
+$`M` is finitely generated and $`A` is Noetherian on both sides, this Ext module is finitely
+generated on the left in every degree ({forward}`ModuleCat.finite_rightRegularExt`).
 
 Over a right Noetherian ring, if the left regular module embeds in a projective-injective left
-module, the left regular dual of this Ext module vanishes for every finitely generated right
-module in every positive degree (`ModuleCat.subsingleton_dual_rightRegularExt_succ`). In degree
+module, the left regular dual of this Ext module vanishes for every finitely generated right module
+in every positive degree ({forward}`ModuleCat.subsingleton_dual_rightRegularExt_succ`). In degree
 one this follows by dualizing a projective presentation. Higher degrees follow by dimension
 shifting. The vanishing supplies the grade-zero step in the left-right symmetry of dominant
 dimension.
 
 ## References
 
-* M. Hoshino, *On dominant dimension of Noetherian rings*, Osaka J. Math. 26 (1989), 275–280,
+* M. Hoshino, _On dominant dimension of Noetherian rings_, Osaka J. Math. 26 (1989), 275–280,
   Lemma 1.1 and the proof of the main theorem in Section 2, p. 277.
 -/
 
@@ -55,8 +60,8 @@ variable {A : Type u} [Ring A]
 namespace RightRegularExt
 
 /-- The left action on Ext into the right regular module is the action
-`TauCeti.Abelian.ExtWithAction` pulled back along left multiplication
-`TauCeti.rightRegularEndRingEquiv`. -/
+{name}`TauCeti.Abelian.ExtWithAction` pulled back along left multiplication
+{name}`TauCeti.rightRegularEndRingEquiv`. -/
 scoped instance rightRegularExtModule (M : ModuleCat.{u} Aᵐᵒᵖ) (n : ℕ) :
     Module A (Ext M (ModuleCat.of Aᵐᵒᵖ (ULift.{u} A)) n) :=
   inferInstanceAs (Module A
@@ -74,7 +79,7 @@ private theorem uliftHom_add {M : ModuleCat.{u} Aᵐᵒᵖ} (f g : M →ₗ[Aᵐ
   rw [uliftHom, LinearMap.comp_add, ModuleCat.ofHom_add]
 
 /-- Left multiplication on the values of a functional is the action of
-`rightRegularEndRingEquiv`. -/
+{name}`rightRegularEndRingEquiv`. -/
 private theorem uliftHom_smul {M : ModuleCat.{u} Aᵐᵒᵖ} (a : A) (f : M →ₗ[Aᵐᵒᵖ] A) :
     uliftHom (a • f) = TauCeti.rightRegularEndRingEquiv.{u, u} a • uliftHom f := by
   rw [End.smul_right, TauCeti.rightRegularEndRingEquiv_apply_asHom, uliftHom, uliftHom,
@@ -181,8 +186,9 @@ theorem rightRegularExtBoundary_surjective [Projective S.X₂] :
   rw [rightRegularExtBoundary_eq_homBoundaryEnd, ← hf]
   exact congrArg (homBoundaryEnd hS _) (ModuleCat.uliftHom_down f)
 
-/-- For a projective presentation, the boundary identifies the quotient of the maps from the
-kernel to the right regular module by the restrictions from the middle term with `Ext¹`. -/
+/-- For a projective presentation, the boundary identifies the quotient of the maps from the kernel
+to the right regular module by the restrictions from the middle term with $`\operatorname{Ext}^1`.
+-/
 def quotRangeEquivRightRegularExt [Projective S.X₂] :
     ((S.X₁ →ₗ[Aᵐᵒᵖ] A) ⧸ (S.f.hom.lcomp A A).range) ≃ₗ[A]
       Ext S.X₃ (ModuleCat.of Aᵐᵒᵖ (ULift.{u} A)) 1 :=
@@ -252,9 +258,10 @@ section Vanishing
 
 variable {I : Type u} [AddCommGroup I] [Module A I] [Module.Projective A I] [Module.Injective A I]
 
-/-- Let `S` be a short exact sequence of right modules with finitely generated kernel term and
-projective middle term. Every left-linear map from `Ext¹(S.X₃, A)` to a projective-injective left
-module vanishes on the image of the boundary. -/
+/-- Let {lean}`S` be a short exact sequence of right modules with finitely generated kernel term and
+projective middle term. Every left-linear map from $`\operatorname{Ext}^1(X_3, A)`, with $`X_3` the
+third term of {lean}`S`, to a projective-injective left module vanishes on the image of the
+boundary. -/
 private theorem comp_rightRegularExtBoundary_eq_zero
     {S : ShortComplex (ModuleCat.{u} Aᵐᵒᵖ)} (hS : S.ShortExact)
     [Module.Finite Aᵐᵒᵖ S.X₁] [Module.Projective Aᵐᵒᵖ S.X₂]

@@ -10,19 +10,23 @@ public import Mathlib.Algebra.Category.ModuleCat.ExteriorPower
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
 public import TauCeti.LinearAlgebra.ExteriorPower.ProjectiveDeterminant.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars, exterior powers, and determinant lines
 
-Exterior powers commute with extension of scalars along an arbitrary map of commutative rings.
-This file packages Mathlib's `exteriorPower.baseChangeEquiv` as a natural isomorphism of module
-functors. Its forward map sends a scalar tensored with a wedge to the scalar multiple of the
-wedge of the base-changed vectors. This is the module calculation for pullback of exterior
-powers of quasicoherent sheaves on affine schemes.
+Exterior powers commute with extension of scalars along an arbitrary map of commutative rings. This
+file packages Mathlib's {name}`exteriorPower.baseChangeEquiv` as a natural isomorphism of module
+functors. Its forward map sends a scalar tensored with a wedge to the scalar multiple of the wedge
+of the base-changed vectors. This is the module calculation for pullback of exterior powers of
+quasicoherent sheaves on affine schemes.
 
-For finite projective modules, `projectiveDeterminant` also commutes with arbitrary extension
-of scalars, compatibly with `projectiveDeterminantOfExteriorPower` and
-`projectiveDeterminantComponent`. Neither flatness nor constant rank is required.
+For finite projective modules, {forward_lean (ns := TauCeti)}`projectiveDeterminant` also commutes
+with arbitrary extension of scalars, compatibly with
+{name}`TauCeti.projectiveDeterminantOfExteriorPower` and
+{name}`TauCeti.projectiveDeterminantComponent`. Neither flatness nor constant rank is required.
 
 ## References
 
@@ -123,7 +127,7 @@ theorem extendScalarsExteriorPowerIso_hom_naturality (n : ℕ)
   erw [_root_.exteriorPower.map_apply_ιMulti] at h
   exact h
 
-/-- The natural scalar-extension comparison for the `n`-th exterior power. -/
+/-- The natural scalar-extension comparison for the {lean}`n`-th exterior power. -/
 def extendScalarsExteriorPowerNatIso (n : ℕ) :
     ModuleCat.exteriorPower.functor.{max u₁ v} R n ⋙
         ModuleCat.extendScalars.{u₁, u₂, max u₁ v} f ≅
@@ -147,7 +151,7 @@ theorem extendScalarsExteriorPowerNatIso_inv_app (n : ℕ) (M : ModuleCat.{max u
   (rfl)
 
 /-- Determinant lines of finite projective modules commute with extension of scalars along any
-ring homomorphism `f : R →+* S`, without flatness or constant rank. -/
+ring homomorphism {lean}`f : R →+* S`, without flatness or constant rank. -/
 def extendScalarsProjectiveDeterminantIso (M : ModuleCat.{max u₁ v} R)
     [Module.Finite R M] [Module.Projective R M] :
     (ModuleCat.extendScalars f).obj (ModuleCat.of R (projectiveDeterminant R M)) ≅
@@ -155,8 +159,8 @@ def extendScalarsProjectiveDeterminantIso (M : ModuleCat.{max u₁ v} R)
   let _ := f.toAlgebra
   exact (projectiveDeterminantBaseChangeEquiv R M S).toModuleIso
 
-/-- On a pure tensor, `extendScalarsProjectiveDeterminantIso` acts by
-`ExteriorAlgebra.baseChangeEquiv` inside the exterior algebra. -/
+/-- On a pure tensor, {name}`extendScalarsProjectiveDeterminantIso` acts by
+{name}`ExteriorAlgebra.baseChangeEquiv` inside the exterior algebra. -/
 @[simp]
 theorem coe_extendScalarsProjectiveDeterminantIso_hom_tmul (M : ModuleCat.{max u₁ v} R)
     [Module.Finite R M] [Module.Projective R M] (s : S) (x : projectiveDeterminant R M) :
@@ -167,7 +171,7 @@ theorem coe_extendScalarsProjectiveDeterminantIso_hom_tmul (M : ModuleCat.{max u
   let _ := f.toAlgebra
   exact coe_projectiveDeterminantBaseChangeEquiv_tmul S s x
 
-/-- `extendScalarsProjectiveDeterminantIso` is natural in morphisms between finite projective
+/-- {name}`extendScalarsProjectiveDeterminantIso` is natural in morphisms between finite projective
 modules of equal local rank. -/
 @[reassoc]
 theorem extendScalarsProjectiveDeterminantIso_hom_naturality
@@ -186,8 +190,9 @@ theorem extendScalarsProjectiveDeterminantIso_hom_naturality
   exact (congrArg (extendScalarsProjectiveDeterminantIso.{u₁, u₂, v} f N).hom
     (ModuleCat.ExtendScalars.map_tmul f _ 1 x)).trans h1
 
-/-- On rank-`n` pieces, `extendScalarsProjectiveDeterminantIso` intertwines
-`projectiveDeterminantOfExteriorPower n` with `extendScalarsExteriorPowerIso f n M`. -/
+/-- On rank-{lean}`n` pieces, {name}`extendScalarsProjectiveDeterminantIso` intertwines
+$`\operatorname{projectiveDeterminantOfExteriorPower}(n)` with
+{lean}`extendScalarsExteriorPowerIso f n M`. -/
 theorem extendScalarsProjectiveDeterminantIso_hom_tmul_ofExteriorPower (n : ℕ)
     (M : ModuleCat.{max u₁ v} R) [Module.Finite R M] [Module.Projective R M]
     (s : S) (x : ⋀[R]^n M) :
@@ -211,8 +216,8 @@ theorem extendScalarsProjectiveDeterminantIso_hom_tmul_ofExteriorPower (n : ℕ)
     map_smul, algebraMap_rankIdempotent (A := S) n,
     TauCeti.exteriorPower.coe_baseChangeEquiv_tmul S n s x]
 
-/-- `extendScalarsProjectiveDeterminantIso` intertwines the degree-`n` component projection with
-`extendScalarsExteriorPowerIso f n M`. -/
+/-- {name}`extendScalarsProjectiveDeterminantIso` intertwines the degree-{lean}`n` component
+projection with {lean}`extendScalarsExteriorPowerIso f n M`. -/
 theorem projectiveDeterminantComponent_extendScalarsProjectiveDeterminantIso_hom (n : ℕ)
     (M : ModuleCat.{max u₁ v} R) [Module.Finite R M] [Module.Projective R M]
     (s : S) (x : projectiveDeterminant R M) :

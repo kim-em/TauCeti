@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Free
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.ScalarChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of free modules
 
-Let `f : R →+* S` be a homomorphism of possibly noncommutative rings, and let
-`T_f : P ↦ P ⊗_R S` be extension of scalars on finitely generated projective right modules,
-`(RingHom.op f).finiteProjectiveModulesExtendScalars`. It sends the free module `R^ι` of columns
-to `S^ι`, by `v ⊗ s ↦ (f (vᵢ) s)ᵢ`, and under this identification it sends the action of an
-invertible matrix `u` over `R` to the action of `f(u)`.
+Let $`f` from $`R` to $`S` be a homomorphism of possibly noncommutative rings, and let
+$`T_f : P \mapsto P \otimes_R S` be extension of scalars on finitely generated projective right
+modules, {name}`RingHom.finiteProjectiveModulesExtendScalars` applied to {name}`RingHom.op` of $`f`.
+It sends the free module $`R^{\iota}` of columns to $`S^{\iota}`, by
+$`v \otimes s \mapsto (f (v_i) s)_i`, and under this identification it sends the action of an
+invertible matrix $`u` over $`R` to the action of $`f(u)`.
 
 ## Main definitions
 
-* `TauCeti.FiniteProjectiveRight.extendScalarsFreeLinearEquiv f ι`: the linear equivalence
-  `R^ι ⊗_R S ≃ S^ι`.
-* `TauCeti.FiniteProjectiveRight.extendScalarsFreeIso f ι`: the isomorphism `T_f(R^ι) ≅ S^ι` of
-  finitely generated projective right `S`-modules.
+* {forward_lean}`TauCeti.FiniteProjectiveRight.extendScalarsFreeLinearEquiv f ι`: the linear
+  equivalence $`R^{\iota} \otimes_R S \simeq S^{\iota}`.
+* {forward_lean}`TauCeti.FiniteProjectiveRight.extendScalarsFreeIso f ι`: the isomorphism
+  $`T_f(R^{\iota}) \cong S^{\iota}` of finitely generated projective right $`S`-modules.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveRight.autFreeEquiv_unitsMap_mapMatrix`: under `T_f(R^ι) ≅ S^ι`,
-  extension of scalars sends the action of `u` to the action of `f(u)`.
+* {forward}`TauCeti.FiniteProjectiveRight.autFreeEquiv_unitsMap_mapMatrix`: under
+  $`T_f(R^{\iota}) \cong S^{\iota}`, extension of scalars sends the action of $`u` to the action of
+  $`f(u)`.
 -/
 
 public noncomputable section
@@ -46,7 +51,8 @@ section Free
 
 variable (ι : Type) [Finite ι]
 
-/-- The linear equivalence `R^ι ⊗_R S ≃ S^ι`, `v ⊗ s ↦ (f (vᵢ) s)ᵢ`, of right `S`-modules. -/
+/-- The linear equivalence $`R^{\iota} \otimes_R S \simeq S^{\iota}`,
+$`v \otimes s \mapsto (f (v_i) s)_i`, of right {lean}`S`-modules. -/
 def extendScalarsFreeLinearEquiv :
     BalancedExtension (RingHom.op f) (ι → R) ≃ₗ[Sᵐᵒᵖ] (ι → S) :=
   letI := Fintype.ofFinite ι
@@ -55,7 +61,7 @@ def extendScalarsFreeLinearEquiv :
     (BalancedExtension.piScalarRight (RingHom.op f) ι).trans
       (LinearEquiv.piCongrRight fun _ ↦ (opLinearEquiv Sᵐᵒᵖ).symm)
 
-/-- `R^ι ⊗_R S ≃ S^ι` sends `v ⊗ s` to `(f (vᵢ) s)ᵢ`. -/
+/-- $`R^{\iota} \otimes_R S \simeq S^{\iota}` sends $`v \otimes s` to $`(f (v_i) s)_i`. -/
 @[simp]
 theorem extendScalarsFreeLinearEquiv_tmul (s : Sᵐᵒᵖ) (v : ι → R) :
     extendScalarsFreeLinearEquiv f ι (BalancedExtension.tmul (RingHom.op f) s v) =
@@ -63,15 +69,16 @@ theorem extendScalarsFreeLinearEquiv_tmul (s : Sᵐᵒᵖ) (v : ι → R) :
   ext i
   simp [extendScalarsFreeLinearEquiv]
 
-/-- Extension of scalars along `f` sends the free right module `R^ι` of columns to `S^ι`. -/
+/-- Extension of scalars along {lean}`f` sends the free right module $`R^{\iota}` of columns to
+$`S^{\iota}`. -/
 def extendScalarsFreeIso :
     (RingHom.op f).finiteProjectiveModulesExtendScalars.obj (free R ι) ≅ free S ι :=
   ObjectProperty.isoMk _
     (eqToIso ((RingHom.op f).finiteProjectiveModulesExtendScalars_obj_obj (free R ι)) ≪≫
       (extendScalarsFreeLinearEquiv f ι).toModuleIso)
 
-/-- The underlying linear map of `T_f(R^ι) ≅ S^ι` is
-`TauCeti.FiniteProjectiveRight.extendScalarsFreeLinearEquiv`. -/
+/-- The underlying linear map of $`T_f(R^{\iota}) \cong S^{\iota}` is
+{name}`TauCeti.FiniteProjectiveRight.extendScalarsFreeLinearEquiv`. -/
 @[simp]
 theorem extendScalarsFreeIso_hom_hom :
     (extendScalarsFreeIso f ι).hom.hom =
@@ -81,9 +88,9 @@ theorem extendScalarsFreeIso_hom_hom :
 
 end Free
 
-/-- **Extension of scalars of the action of an invertible matrix.** Under
-`T_f(R^ι) ≅ S^ι`, extension of scalars along `f` sends the action of `u ∈ GL_ι(R)` on `R^ι` to the
-action of `f(u)` on `S^ι`. -/
+/-- *Extension of scalars of the action of an invertible matrix.* Under
+$`T_f(R^{\iota}) \cong S^{\iota}`, extension of scalars along {lean}`f` sends the action of
+$`u \in \operatorname{GL}_{\iota}(R)` on $`R^{\iota}` to the action of $`f(u)` on $`S^{\iota}`. -/
 theorem autFreeEquiv_unitsMap_mapMatrix (ι : Type) [Fintype ι] [DecidableEq ι] (u : GL ι R) :
     (autFreeEquiv S ι (Units.map f.mapMatrix.toMonoidHom u)).asIso =
       (extendScalarsFreeIso f ι).symm ≪≫

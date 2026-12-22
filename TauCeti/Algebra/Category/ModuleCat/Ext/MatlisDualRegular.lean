@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.DerivedCategory.Ext.WithSourceAction
 public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import TauCeti.Algebra.Category.ModuleCat.End
 
+set_option doc.verso true
+
 /-!
 # The source action of the dual right regular module on Ext
 
@@ -64,8 +66,8 @@ open scoped ModuleCat.Algebra
 
 attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_moduleOfAlgebra
 
-/-- The dual of left multiplication by `algebraMap R A r` on the right regular module is
-multiplication by `r` on its dual. -/
+/-- The dual of left multiplication by {lean}`algebraMap R A r` on the right regular module is
+multiplication by {lean}`r` on its dual. -/
 theorem matlisDualRightRegularEnd_algebraMap (r : R) :
     (matlisDualRightRegularEnd.{u, v, w, a} R E (algebraMap R A r)).unop.asHom = r • 𝟙 _ := by
   rw [matlisDualRightRegularEnd_unop_asHom]

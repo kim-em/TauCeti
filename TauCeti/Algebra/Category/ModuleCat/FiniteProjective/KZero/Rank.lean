@@ -12,75 +12,84 @@ public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Defs
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.StableEquivalent
 public import TauCeti.LinearAlgebra.InvariantBasisNumber
 public import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K₀` of rings whose projective modules are stably free
+# $`K_0` of rings whose projective modules are stably free
 
-For a ring `A`, not necessarily commutative, the class `[A]` of the regular module
-(`TauCeti.finiteProjectiveModulesRegular A`) generates a copy of `ℤ` in the split Grothendieck
-group of finitely generated projective `A`-modules as soon as `A` has the invariant basis number
-property: `n[A] = m[A]` forces `Aⁿ⁺ᵏ ≃ Aᵐ⁺ᵏ` for some `k`, hence `n = m`. If moreover every
-finitely generated projective `A`-module is stably free, every class is a multiple of `[A]`, so
-this group is `ℤ`, with `[A] ↦ 1`. Over a ring with the strong rank condition the isomorphism sends
-the class of a free module to its rank.
+For a ring $`A`, not necessarily commutative, the class $`[A]` of the regular module
+({name}`TauCeti.finiteProjectiveModulesRegular` applied to $`A`) generates a copy of $`\mathbb{Z}`
+in the split Grothendieck group of finitely generated projective $`A`-modules as soon as $`A` has
+the invariant basis number property: $`n[A] = m[A]` forces $`A^{n+k} \simeq A^{m+k}` for some $`k`,
+hence $`n = m`. If moreover every finitely generated projective $`A`-module is stably free, every
+class is a multiple of $`[A]`, so this group is $`\mathbb{Z}`, with $`[A] \mapsto 1`. Over a ring
+with the strong rank condition the isomorphism sends the class of a free module to its rank.
 
-Both hypotheses are also necessary for `n ↦ n[A]` to be an isomorphism. If it is injective, then
-`Aⁿ ≃ Aᵐ` forces `n = m`, as it gives `n[A] = m[A]`. The class of a module `P` is a multiple of
-`[A]` only when `P` is stably free, since `[P] = a[A] - b[A]` makes `P × Aᵇ` stably equivalent to
-`Aᵃ`. In general every class is `[P] - n[A]`: adding a complement `N` of `Q`, with `Q × N ≃ Aⁿ`,
-turns `[P] - [Q]` into `[P × N] - n[A]`.
+Both hypotheses are also necessary for $`n \mapsto n[A]` to be an isomorphism. If it is injective,
+then $`A^n \simeq A^m` forces $`n = m`, as it gives $`n[A] = m[A]`. The class of a module $`P` is a
+multiple of $`[A]` only when $`P` is stably free, since $`[P] = a[A] - b[A]` makes $`P \times A^b`
+stably equivalent to $`A^a`. In general every class is $`[P] - n[A]`: adding a complement $`N` of
+$`Q`, with $`Q \times N \simeq A^n`, turns $`[P] - [Q]` into $`[P \times N] - n[A]`.
 
-Following the right-module convention of algebraic `K`-theory, `K₀(R)` is the split Grothendieck
-group of finitely generated projective right `R`-modules, encoded as left `Rᵐᵒᵖ`-modules:
-`TauCeti.FiniteProjectiveRight R` and `TauCeti.KZero R`, defined in
-`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Defs`. The criterion applies to
-division rings, where every module is free, to possibly noncommutative local rings and to
-commutative principal ideal domains such as `ℤ`, where every finitely generated projective module
-is free; for these `K₀(R) ≅ ℤ`. Over the zero ring every module is zero and `K₀` is trivial.
+Following the right-module convention of algebraic $`K`-theory, $`K_0(R)` is the split Grothendieck
+group of finitely generated projective right $`R`-modules, encoded as left $`R^{mop}`-modules:
+{name}`TauCeti.FiniteProjectiveRight` applied to $`R` and {name}`TauCeti.KZero` applied to $`R`,
+defined in {module}`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Defs`. The criterion
+applies to division rings, where every module is free, to possibly noncommutative local rings and to
+commutative principal ideal domains such as $`\mathbb{Z}`, where every finitely generated projective
+module is free; for these $`K_0(R) \cong \mathbb{Z}`. Over the zero ring every module is zero and
+$`K_0` is trivial.
 
 ## Main definitions
 
-* `TauCeti.FiniteProjectiveModules.freeProjective A n`: the finite free module `Aⁿ` as a finitely
-  generated projective `A`-module, with class `n[A]`
-  (`TauCeti.FiniteProjectiveModules.of_freeProjective`).
-* `TauCeti.FiniteProjectiveModules.rankEquiv A h`: the isomorphism of the split `K₀` of finitely
-  generated projective `A`-modules with `ℤ`, when `A` has invariant basis number and every such
-  module is stably free.
+* {forward}`TauCeti.FiniteProjectiveModules.freeProjective` applied to $`A` and $`n`: the finite
+  free module $`A^n` as a finitely generated projective $`A`-module, with class $`n[A]`
+  ({forward}`TauCeti.FiniteProjectiveModules.of_freeProjective`).
+* {forward}`TauCeti.FiniteProjectiveModules.rankEquiv` applied to $`A` and a hypothesis $`h`: the
+  isomorphism of the split $`K_0` of finitely generated projective $`A`-modules with $`\mathbb{Z}`,
+  when $`A` has invariant basis number and every such module is stably free.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveModules.zsmul_of_finiteProjectiveModulesRegular_injective`: with
-  invariant basis number, `n ↦ n[A]` is injective, and
-  `TauCeti.FiniteProjectiveModules.zsmul_of_finiteProjectiveModulesRegular_injective_iff`: it is
-  injective exactly when `A` has invariant basis number.
-* `TauCeti.FiniteProjectiveModules.exists_zsmul_eq_of_isStablyFree`: the class of a stably free
-  module is a multiple of `[A]`, and
-  `TauCeti.FiniteProjectiveModules.exists_zsmul_eq_iff_isStablyFree`: only the classes of stably
-  free modules are.
-* `TauCeti.FiniteProjectiveModules.exists_zsmul_of_finiteProjectiveModulesRegular_eq`: when every
-  finitely generated projective module is stably free, every class is a multiple of `[A]`, and
-  `TauCeti.FiniteProjectiveModules.zsmul_of_finiteProjectiveModulesRegular_surjective_iff`: only
-  then.
-* `TauCeti.FiniteProjectiveModules.zsmul_of_finiteProjectiveModulesRegular_bijective_iff`:
-  `n ↦ n[A]` is bijective exactly when `A` has invariant basis number and every finitely generated
-  projective module is stably free.
-* `TauCeti.FiniteProjectiveModules.exists_of_sub_nsmul_of_finiteProjectiveModulesRegular_eq`: every
-  class is `[P] - n[A]`.
-* `TauCeti.FiniteProjectiveModules.rankEquiv_of`: the class of a free module goes to its rank.
-* `TauCeti.FiniteProjectiveModules.subsingleton_splitK0`: `K₀` of the zero ring is trivial.
-* `TauCeti.FiniteProjectiveModules.isAddTorsionFree_splitK0`: the split `K₀` of finitely
+* {forward}`TauCeti.FiniteProjectiveModules.zsmul_of_finiteProjectiveModulesRegular_injective`: with
+  invariant basis number, $`n \mapsto n[A]` is injective, and
+  {forward}`TauCeti.FiniteProjectiveModules.zsmul_of_finiteProjectiveModulesRegular_injective_iff`:
+  it is injective exactly when $`A` has invariant basis number.
+* {forward}`TauCeti.FiniteProjectiveModules.exists_zsmul_eq_of_isStablyFree`: the class of a stably
+  free module is a multiple of $`[A]`, and
+  {forward}`TauCeti.FiniteProjectiveModules.exists_zsmul_eq_iff_isStablyFree`: only the classes of
+  stably free modules are.
+* {forward}`TauCeti.FiniteProjectiveModules.exists_zsmul_of_finiteProjectiveModulesRegular_eq`: when
+  every finitely generated projective module is stably free, every class is a multiple of $`[A]`,
+  and
+  {forward}`TauCeti.FiniteProjectiveModules.zsmul_of_finiteProjectiveModulesRegular_surjective_iff`:
+  only then.
+* {forward}`TauCeti.FiniteProjectiveModules.zsmul_of_finiteProjectiveModulesRegular_bijective_iff`:
+  $`n \mapsto n[A]` is bijective exactly when $`A` has invariant basis number and every finitely
+  generated projective module is stably free.
+* {forward}`TauCeti.FiniteProjectiveModules.exists_of_sub_nsmul_of_finiteProjectiveModulesRegular_eq`:
+  every class is $`[P] - n[A]`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankEquiv_of`: the class of a free module goes to its
+  rank.
+* {forward}`TauCeti.FiniteProjectiveModules.subsingleton_splitK0`: $`K_0` of the zero ring is
+  trivial.
+* {forward}`TauCeti.FiniteProjectiveModules.isAddTorsionFree_splitK0`: the split $`K_0` of finitely
   generated projective modules over a possibly noncommutative local ring is torsion-free.
-* `TauCeti.kZero_divisionRing`: `K₀` of a division ring is `ℤ`, with `[D] ↦ 1`.
-* `TauCeti.kZero_of_isLocalRing`: `K₀` of a possibly noncommutative local ring is `ℤ`, with
-  `[R] ↦ 1`.
-* `TauCeti.kZero_of_isPrincipalIdealRing`: `K₀` of a commutative principal ideal domain is `ℤ`,
-  with `[R] ↦ 1`, and `TauCeti.kZero_int` the case of `ℤ`.
+* {forward}`TauCeti.kZero_divisionRing`: $`K_0` of a division ring is $`\mathbb{Z}`, with
+  $`[D] \mapsto 1`.
+* {forward}`TauCeti.kZero_of_isLocalRing`: $`K_0` of a possibly noncommutative local ring is
+  $`\mathbb{Z}`, with $`[R] \mapsto 1`.
+* {forward}`TauCeti.kZero_of_isPrincipalIdealRing`: $`K_0` of a commutative principal ideal domain
+  is $`\mathbb{Z}`, with $`[R] \mapsto 1`, and {forward}`TauCeti.kZero_int` the case of
+  $`\mathbb{Z}`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §2, the
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §2, the
   examples of division rings and principal ideal domains at the start of the section, p. 5,
-  Lemma 2.1, for the normal form `[P] - n[A]`, and Chapter I, Lemma 2.2 (finitely generated
+  Lemma 2.1, for the normal form $`[P] - n[A]`, and Chapter I, Lemma 2.2 (finitely generated
   projective modules over a local ring are free).
 -/
 
@@ -96,19 +105,20 @@ namespace FiniteProjectiveModules
 
 variable (A : Type u) [Ring A]
 
-/-- The finite free module `Aⁿ`, including `A⁰ = 0`, as a finitely generated projective
-`A`-module. -/
+/-- The finite free module $`A^n`, including $`A^0 = 0`, as a finitely generated projective
+{lean}`A`-module. -/
 abbrev freeProjective (n : ℕ) : (finiteProjectiveModules A).FullSubcategory :=
   of A (Fin n → A)
 
-/-- The class of `Aⁿ` is `n[A]`. -/
+/-- The class of $`A^n` is $`n[A]`. -/
 @[simp]
 theorem of_freeProjective (n : ℕ) :
     SplitK0.of.{u} (freeProjective A n) = n • SplitK0.of.{u} (finiteProjectiveModulesRegular A) :=
   SplitK0.of_eq_nsmul_of_linearEquiv_fin (.refl _ _) (.refl _ _)
 
-/-- **Invariant basis number in `K₀`.** If `A` has the invariant basis number property, then the
-multiples `n[A]`, `n : ℤ`, of the class of the regular module are pairwise distinct. -/
+/-- *Invariant basis number in $`K_0`.* If {lean}`A` has the invariant basis number property, then
+the multiples $`n[A]`, $`n : \mathbb{Z}`, of the class of the regular module are pairwise distinct.
+-/
 theorem zsmul_of_finiteProjectiveModulesRegular_injective [InvariantBasisNumber A] :
     Function.Injective fun z : ℤ ↦ z • SplitK0.of.{u} (finiteProjectiveModulesRegular A) := by
   refine (injective_iff_map_eq_zero
@@ -123,8 +133,8 @@ theorem zsmul_of_finiteProjectiveModulesRegular_injective [InvariantBasisNumber 
     e.trans (LinearEquiv.piFinAppend A A m k).symm
   omega
 
-/-- The class of a stably free finitely generated projective `A`-module is an integer multiple
-of `[A]`. -/
+/-- The class of a stably free finitely generated projective {lean}`A`-module is an integer multiple
+of $`[A]`. -/
 theorem exists_zsmul_eq_of_isStablyFree
     (P : (finiteProjectiveModules A).FullSubcategory) [IsStablyFree A P.obj] :
     ∃ z : ℤ, z • SplitK0.of.{u} (finiteProjectiveModulesRegular A) = SplitK0.of.{u} P := by
@@ -141,8 +151,8 @@ theorem exists_zsmul_eq_of_isStablyFree
     ← SplitK0.of_eq_nsmul_of_linearEquiv_fin (X := of A N) eN (.refl _ _), hPN,
     add_sub_cancel_right]
 
-/-- If every finitely generated projective `A`-module is stably free, every class in the split
-`K₀` of finitely generated projective `A`-modules is an integer multiple of `[A]`. -/
+/-- If every finitely generated projective {lean}`A`-module is stably free, every class in the split
+$`K_0` of finitely generated projective {lean}`A`-modules is an integer multiple of $`[A]`. -/
 theorem exists_zsmul_of_finiteProjectiveModulesRegular_eq
     (h : ∀ P : (finiteProjectiveModules A).FullSubcategory, IsStablyFree A P.obj)
     (x : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) :
@@ -154,9 +164,9 @@ theorem exists_zsmul_of_finiteProjectiveModulesRegular_eq
       let ⟨z, hz⟩ := exists_zsmul_eq_of_isStablyFree A P
       AddMonoidHom.mem_range.2 ⟨z, by rw [zmultiplesHom_apply, hz]⟩) x
 
-/-- **The free-class map and invariant basis number.** The map `n ↦ n[A]` from `ℤ` to the split
-`K₀` of finitely generated projective `A`-modules is injective exactly when `A` has the invariant
-basis number property. -/
+/-- *The free-class map and invariant basis number.* The map $`n \mapsto n[A]` from $`\mathbb{Z}` to
+the split $`K_0` of finitely generated projective {lean}`A`-modules is injective exactly when
+{lean}`A` has the invariant basis number property. -/
 theorem zsmul_of_finiteProjectiveModulesRegular_injective_iff :
     (Function.Injective fun z : ℤ ↦ z • SplitK0.of.{u} (finiteProjectiveModulesRegular A)) ↔
       InvariantBasisNumber A := by
@@ -168,8 +178,8 @@ theorem zsmul_of_finiteProjectiveModulesRegular_injective_iff :
     exact SplitK0.of_eq_nsmul_of_linearEquiv_fin e (.refl _ _)
   exact_mod_cast h hnm
 
-/-- **Stably free classes.** The class of a finitely generated projective `A`-module `P` is an
-integer multiple of `[A]` exactly when `P` is stably free. -/
+/-- *Stably free classes.* The class of a finitely generated projective {lean}`A`-module {lean}`P`
+is an integer multiple of $`[A]` exactly when {lean}`P` is stably free. -/
 theorem exists_zsmul_eq_iff_isStablyFree (P : (finiteProjectiveModules A).FullSubcategory) :
     (∃ z : ℤ, z • SplitK0.of.{u} (finiteProjectiveModulesRegular A) = SplitK0.of.{u} P) ↔
       IsStablyFree A P.obj := by
@@ -186,18 +196,18 @@ theorem exists_zsmul_eq_iff_isStablyFree (P : (finiteProjectiveModules A).FullSu
       (((biprodLinearEquiv P (freeProjective A b)).symm.prodCongr (.refl A _)).trans e)).symm
   exact IsStablyFree.of_free_prod A P.obj ((Fin b → A) × (Fin k → A))
 
-/-- **The free-class map and stably free modules.** The map `n ↦ n[A]` from `ℤ` to the split `K₀`
-of finitely generated projective `A`-modules is surjective exactly when every finitely generated
-projective `A`-module is stably free. -/
+/-- *The free-class map and stably free modules.* The map $`n \mapsto n[A]` from $`\mathbb{Z}` to
+the split $`K_0` of finitely generated projective {lean}`A`-modules is surjective exactly when every
+finitely generated projective {lean}`A`-module is stably free. -/
 theorem zsmul_of_finiteProjectiveModulesRegular_surjective_iff :
     (Function.Surjective fun z : ℤ ↦ z • SplitK0.of.{u} (finiteProjectiveModulesRegular A)) ↔
       ∀ P : (finiteProjectiveModules A).FullSubcategory, IsStablyFree A P.obj :=
   ⟨fun h P ↦ (exists_zsmul_eq_iff_isStablyFree A P).1 (h _),
     exists_zsmul_of_finiteProjectiveModulesRegular_eq A⟩
 
-/-- The map `n ↦ n[A]` from `ℤ` to the split `K₀` of finitely generated projective `A`-modules is
-bijective exactly when `A` has the invariant basis number property and every finitely generated
-projective `A`-module is stably free. -/
+/-- The map $`n \mapsto n[A]` from $`\mathbb{Z}` to the split $`K_0` of finitely generated
+projective {lean}`A`-modules is bijective exactly when {lean}`A` has the invariant basis number
+property and every finitely generated projective {lean}`A`-module is stably free. -/
 theorem zsmul_of_finiteProjectiveModulesRegular_bijective_iff :
     (Function.Bijective fun z : ℤ ↦ z • SplitK0.of.{u} (finiteProjectiveModulesRegular A)) ↔
       InvariantBasisNumber A ∧
@@ -205,9 +215,9 @@ theorem zsmul_of_finiteProjectiveModulesRegular_bijective_iff :
   and_congr (zsmul_of_finiteProjectiveModulesRegular_injective_iff A)
     (zsmul_of_finiteProjectiveModulesRegular_surjective_iff A)
 
-/-- **Normal form in projective `K₀`.** Every class in the split `K₀` of finitely generated
-projective `A`-modules is `[P] - n[A]` for a finitely generated projective `A`-module `P` and a
-natural number `n`. -/
+/-- *Normal form in projective $`K_0`.* Every class in the split $`K_0` of finitely generated
+projective {lean}`A`-modules is $`[P] - n[A]` for a finitely generated projective {lean}`A`-module
+$`P` and a natural number $`n`. -/
 theorem exists_of_sub_nsmul_of_finiteProjectiveModulesRegular_eq
     (x : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) :
     ∃ (P : (finiteProjectiveModules A).FullSubcategory) (n : ℕ),
@@ -224,9 +234,10 @@ theorem exists_of_sub_nsmul_of_finiteProjectiveModulesRegular_eq
 variable [InvariantBasisNumber A]
   (h : ∀ P : (finiteProjectiveModules A).FullSubcategory, IsStablyFree A P.obj)
 
-/-- **`K₀` is `ℤ` when projective modules are stably free.** If `A` has invariant basis number and
-every finitely generated projective `A`-module is stably free, then the split `K₀` of finitely
-generated projective `A`-modules is `ℤ`, with inverse `n ↦ n[A]`. -/
+/-- *$`K_0` is $`\mathbb{Z}` when projective modules are stably free.* If {lean}`A` has invariant
+basis number and every finitely generated projective {lean}`A`-module is stably free, then the split
+$`K_0` of finitely generated projective {lean}`A`-modules is $`\mathbb{Z}`, with inverse
+$`n \mapsto n[A]`. -/
 noncomputable def rankEquiv : SplitK0.{u} (finiteProjectiveModules A).FullSubcategory ≃+ ℤ :=
   (AddEquiv.ofBijective (zmultiplesHom _ (SplitK0.of.{u} (finiteProjectiveModulesRegular A)))
     ⟨zsmul_of_finiteProjectiveModulesRegular_injective A,
@@ -246,8 +257,8 @@ theorem rankEquiv_of_finiteProjectiveModulesRegular :
     rankEquiv A h (SplitK0.of.{u} (finiteProjectiveModulesRegular A)) = 1 := by
   simpa using rankEquiv_zsmul_of_finiteProjectiveModulesRegular A h 1
 
-/-- Over a ring with the strong rank condition, `TauCeti.FiniteProjectiveModules.rankEquiv` sends
-the class of a free module to its rank. -/
+/-- Over a ring with the strong rank condition, {name}`TauCeti.FiniteProjectiveModules.rankEquiv`
+sends the class of a free module to its rank. -/
 @[simp]
 theorem rankEquiv_of [StrongRankCondition A] (P : (finiteProjectiveModules A).FullSubcategory)
     [Module.Free A P.obj] : rankEquiv A h (SplitK0.of.{u} P) = finrank A P.obj := by
@@ -257,7 +268,7 @@ theorem rankEquiv_of [StrongRankCondition A] (P : (finiteProjectiveModules A).Fu
 
 end FiniteProjectiveModules
 
-/-- Over the zero ring every module is zero, so the split `K₀` of finitely generated projective
+/-- Over the zero ring every module is zero, so the split $`K_0` of finitely generated projective
 modules is trivial. -/
 instance FiniteProjectiveModules.subsingleton_splitK0 (A : Type u) [Ring A] [Subsingleton A] :
     Subsingleton (SplitK0.{u} (finiteProjectiveModules A).FullSubcategory) := by
@@ -275,8 +286,8 @@ instance FiniteProjectiveModules.subsingleton_splitK0 (A : Type u) [Ring A] [Sub
   | add x y hx hy => rw [hx, hy, add_zero]
 
 /-- Over a possibly noncommutative local ring every finitely generated projective module is free,
-so the split `K₀` of finitely generated projective modules is `ℤ`
-(`TauCeti.FiniteProjectiveModules.rankEquiv`) and in particular torsion-free. -/
+so the split $`K_0` of finitely generated projective modules is $`\mathbb{Z}`
+({name}`TauCeti.FiniteProjectiveModules.rankEquiv`) and in particular torsion-free. -/
 instance FiniteProjectiveModules.isAddTorsionFree_splitK0 (B : Type u) [Ring B]
     [IsLocalRing B] :
     IsAddTorsionFree (SplitK0.{u} (finiteProjectiveModules B).FullSubcategory) :=
@@ -285,16 +296,16 @@ instance FiniteProjectiveModules.isAddTorsionFree_splitK0 (B : Type u) [Ring B]
     inferInstance
   e.injective.isAddTorsionFree e.toAddMonoidHom
 
-/-- `K₀` of a division ring `D` is `ℤ`, with the class of the free right module of rank one going
-to `1`. -/
+/-- $`K_0` of a division ring {lean}`D` is $`\mathbb{Z}`, with the class of the free right module of
+rank one going to $`1`. -/
 theorem kZero_divisionRing (D : Type u) [DivisionRing D] :
     ∃ e : KZero D ≃+ ℤ, e (SplitK0.of (finiteProjectiveModulesRegular Dᵐᵒᵖ)) = 1 :=
   ⟨FiniteProjectiveModules.rankEquiv Dᵐᵒᵖ fun _ ↦ inferInstance,
     FiniteProjectiveModules.rankEquiv_of_finiteProjectiveModulesRegular _ _⟩
 
-/-- `K₀` of a possibly noncommutative local ring `R` is `ℤ`, with the class of the free right
-module of rank one going to `1`: every finitely generated projective module is free, and a local
-ring has invariant basis number. -/
+/-- $`K_0` of a possibly noncommutative local ring {lean}`R` is $`\mathbb{Z}`, with the class of the
+free right module of rank one going to $`1`: every finitely generated projective module is free, and
+a local ring has invariant basis number. -/
 theorem kZero_of_isLocalRing (R : Type u) [Ring R] [IsLocalRing R] :
     ∃ e : KZero R ≃+ ℤ, e (SplitK0.of (finiteProjectiveModulesRegular Rᵐᵒᵖ)) = 1 :=
   ⟨FiniteProjectiveModules.rankEquiv Rᵐᵒᵖ fun P ↦
@@ -302,8 +313,8 @@ theorem kZero_of_isLocalRing (R : Type u) [Ring R] [IsLocalRing R] :
       inferInstance,
     FiniteProjectiveModules.rankEquiv_of_finiteProjectiveModulesRegular _ _⟩
 
-/-- `K₀` of a commutative principal ideal domain `R` is `ℤ`, with the class of the free right
-module of rank one going to `1`: every finitely generated projective module is free. -/
+/-- $`K_0` of a commutative principal ideal domain {lean}`R` is $`\mathbb{Z}`, with the class of the
+free right module of rank one going to $`1`: every finitely generated projective module is free. -/
 theorem kZero_of_isPrincipalIdealRing (R : Type u) [CommRing R] [IsDomain R]
     [IsPrincipalIdealRing R] :
     ∃ e : KZero R ≃+ ℤ, e (SplitK0.of (finiteProjectiveModulesRegular Rᵐᵒᵖ)) = 1 := by
@@ -312,7 +323,8 @@ theorem kZero_of_isPrincipalIdealRing (R : Type u) [CommRing R] [IsDomain R]
   exact ⟨FiniteProjectiveModules.rankEquiv Rᵐᵒᵖ fun _ ↦ inferInstance,
     FiniteProjectiveModules.rankEquiv_of_finiteProjectiveModulesRegular _ _⟩
 
-/-- `K₀(ℤ)` is `ℤ`, with the class of the free module of rank one going to `1`. -/
+/-- $`K_0(\mathbb{Z})` is $`\mathbb{Z}`, with the class of the free module of rank one going to
+$`1`. -/
 theorem kZero_int :
     ∃ e : KZero ℤ ≃+ ℤ, e (SplitK0.of (finiteProjectiveModulesRegular ℤᵐᵒᵖ)) = 1 :=
   kZero_of_isPrincipalIdealRing ℤ

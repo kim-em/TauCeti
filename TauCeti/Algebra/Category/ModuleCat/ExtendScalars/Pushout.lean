@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Constructions
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars along pushout squares
 
-For a pushout square `S → X`, `S → Y`, `Pm : X → P`, `Y → P` of commutative rings and a `Y`-module
-`M`, the `X`-modules `X ⊗_S M` and `P ⊗_Y M` are isomorphic by `x ⊗ m ↦ Pm(x) ⊗ m` (Mathlib's
-`Algebra.IsPushout.cancelBaseChange`). `ModuleCat.isIso_of_isPushout_of_one_tmul` states that any
-morphism of `X`-modules between them sending `1 ⊗ m` to `1 ⊗ m` is an isomorphism, in the form used
-for base change of the module pseudofunctor.
+For a pushout square $`S \to X`, $`S \to Y`, $`P_m : X \to P`, $`Y \to P` of commutative rings and a
+$`Y`-module $`M`, the $`X`-modules $`X \otimes_S M` and $`P \otimes_Y M` are isomorphic by
+$`x \otimes m \mapsto \operatorname{Pm}(x) \otimes m` (Mathlib's
+{name}`Algebra.IsPushout.cancelBaseChange`). {forward}`ModuleCat.isIso_of_isPushout_of_one_tmul`
+states that any morphism of $`X`-modules between them sending $`1 \otimes m` to $`1 \otimes m` is an
+isomorphism, in the form used for base change of the module pseudofunctor.
 -/
 
 public section
@@ -30,9 +34,10 @@ namespace ModuleCat
 variable {S X Y P : Type u} [CommRing S] [CommRing X] [CommRing Y] [CommRing P]
   (F : S →+* X) (G : S →+* Y) (Pm : X →+* P) (Q : Y →+* P)
 
-/-- Let `S → X`, `S → Y`, `X → P`, `Y → P` be a pushout square of commutative rings and `M` a
-`Y`-module. A morphism of `X`-modules `X ⊗_S M ⟶ P ⊗_Y M` sending `1 ⊗ m` to `1 ⊗ m` is an
-isomorphism: it agrees with `Algebra.IsPushout.cancelBaseChange`. -/
+/-- Let $`S \to X`, $`S \to Y`, $`X \to P`, $`Y \to P` be a pushout square of commutative rings and
+{lean}`M` a {lean}`Y`-module. A morphism of {lean}`X`-modules
+$`X \otimes_S M \longrightarrow P \otimes_Y M` sending $`1 \otimes m` to $`1 \otimes m` is an
+isomorphism: it agrees with {name}`Algebra.IsPushout.cancelBaseChange`. -/
 theorem isIso_of_isPushout_of_one_tmul
     (h : IsPushout (CommRingCat.ofHom F) (CommRingCat.ofHom G) (CommRingCat.ofHom Pm)
       (CommRingCat.ofHom Q)) (M : ModuleCat.{u} Y)

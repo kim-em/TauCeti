@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 import Mathlib.Algebra.Category.ModuleCat.Products
 import TauCeti.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Testing composites through coproducts of module-valued functors
 

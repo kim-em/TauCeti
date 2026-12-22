@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.AB
 
+set_option doc.verso true
+
 /-!
 # Exact filtered colimits, products and coproducts of modules with independent universes
 
@@ -15,7 +17,7 @@ and the modules live in different universes. This supplies the exactness needed 
 varying coefficients and to commute cohomology with products of cochain complexes. The indexing
 category or type must be small in the universe of the modules.
 
-The arguments follow Mathlib's AB instances for `ModuleCat`, by Dagur Asgeirsson: transfer
+The arguments follow Mathlib's AB instances for {name}`ModuleCat`, by Dagur Asgeirsson: transfer
 exactness from abelian groups along the forgetful functor. For products and coproducts indexed by
 a small type, the index type is first replaced by a small copy. In all cases the ring universe is
 independent of the module universe.

@@ -14,6 +14,8 @@ import Mathlib.CategoryTheory.Preadditive.Schur
 import TauCeti.Algebra.Category.ModuleCat.Indecomposable
 import TauCeti.Algebra.Category.ModuleCat.RepresentationFinite
 
+set_option doc.verso true
+
 /-!
 # Weak components of the valued Auslander–Reiten quiver of a semisimple ring
 
@@ -24,7 +26,7 @@ two fields has exactly two weak components, corresponding to the simple modules 
 factors.
 
 The description uses the definition of the valued Auslander–Reiten quiver in Auslander, Reiten
-and Smalø, *Representation Theory of Artin Algebras*, Cambridge University Press (1995),
+and Smalø, _Representation Theory of Artin Algebras_, Cambridge University Press (1995),
 §VII.1, p. 225. The product example illustrates the indecomposability hypothesis in their
 connectedness criterion, Theorem VII.2.1.
 -/
@@ -94,8 +96,9 @@ theorem equivWeaklyConnectedComponentOfIsSemisimpleRing_symm_mk
       (Quiver.WeaklyConnectedComponent.mk (ValuedQuiver.of a)) = a := by
   rw [← equivWeaklyConnectedComponentOfIsSemisimpleRing_apply, Equiv.symm_apply_apply]
 
-/-- For fields `k` and `ℓ` that are algebras over a commutative ring `R`, the valued
-Auslander–Reiten quiver of `k × ℓ` over `R` has exactly two weak components. -/
+/-- For fields {lean}`k` and {lean}`ℓ` that are algebras over a commutative ring {lean}`R`, the
+valued Auslander–Reiten quiver of $`k \times \mathcal{l}` over {lean}`R` has exactly two weak
+components. -/
 theorem card_weaklyConnectedComponent_valuationMatrix_prod_field (R : Type*) [CommRing R]
     (k ℓ : Type*) [Field k] [Field ℓ] [Algebra R k] [Algebra R ℓ]
     [Small.{w} k] [Small.{w} ℓ] :

@@ -11,31 +11,35 @@ public import TauCeti.RingTheory.DominantDimension.Basic
 import TauCeti.Algebra.Category.ModuleCat.Colimits
 import TauCeti.Algebra.Category.ModuleCat.Ext.Basic
 import TauCeti.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ext criterion for dominant dimension
 
-Over a left Artinian ring `A` of positive left dominant dimension, a finitely generated module `M`
-has dominant dimension at least `n` exactly when `Extⁱ(T, M) = 0` for every `i < n` and every
-finitely generated `T` with `Hom(T, A) = 0`. The forward implication holds over any ring and for
-every `T` with `Hom(T, A) = 0` (`ModuleCat.subsingleton_ext_of_natCast_le_dominantDimension`). In
-degree zero this tests whether `M` embeds into a finite power of a projective-injective module
-containing the regular module. The higher degrees follow by dimension shifting along a
-projective-injective coresolution.
+Over a left Artinian ring $`A` of positive left dominant dimension, a finitely generated module $`M`
+has dominant dimension at least $`n` exactly when $`\operatorname{Ext}^i(T, M) = 0` for every
+$`i < n` and every finitely generated $`T` with $`\operatorname{Hom}(T, A) = 0`. The forward
+implication holds over any ring and for every $`T` with $`\operatorname{Hom}(T, A) = 0`
+({forward}`ModuleCat.subsingleton_ext_of_natCast_le_dominantDimension`). In degree zero this tests
+whether $`M` embeds into a finite power of a projective-injective module containing the regular
+module. The higher degrees follow by dimension shifting along a projective-injective coresolution.
 
 For the regular module the degree-zero test already holds. The resulting criterion for
 projective-injective dominant dimension over a left Artinian ring is an analogue of the
 criterion Hoshino uses to prove left-right symmetry for flat dominant dimension.
 
 Over a left Artinian ring of positive dominant dimension, along a short exact sequence
-`0 → X → I → Z → 0` with `I` finitely generated and projective-injective, the bound `n + 1` for
-`X` is the bound `n` for `Z` (`ModuleCat.natCast_add_one_le_dominantDimension_iff_of_shortExact`).
-The implication from `Z` to `X` holds over any ring
-(`CategoryTheory.ShortComplex.ShortExact.natCast_add_one_le_dominantDimension`).
+$`0 \to X \to I \to Z \to 0` with $`I` finitely generated and projective-injective, the bound
+$`n + 1` for $`X` is the bound $`n` for $`Z`
+({forward}`ModuleCat.natCast_add_one_le_dominantDimension_iff_of_shortExact`). The implication from
+$`Z` to $`X` holds over any ring
+({name}`CategoryTheory.ShortComplex.ShortExact.natCast_add_one_le_dominantDimension`).
 
 ## References
 
-* M. Hoshino, *On dominant dimension of Noetherian rings*, Osaka J. Math. 26 (1989), 275–280,
+* M. Hoshino, _On dominant dimension of Noetherian rings_, Osaka J. Math. 26 (1989), 275–280,
   Lemma 2.2, for flat dominant dimension over left and right Noetherian rings.
 -/
 
@@ -90,9 +94,9 @@ private theorem exists_mono_projective_injective_of_hom [IsArtinianRing A]
     (IsProjective.iff_projective (R := A) _).mp inferInstance,
     Module.injective_object_of_injective_module _ _⟩
 
-/-- **Dominant dimension at least `n` forces Ext vanishing below `n`.** Over any ring, if a module
-`M` has dominant dimension at least `n`, then `Extⁱ(T, M) = 0` for every `i < n` and every module
-`T` with zero regular-module dual. -/
+/-- *Dominant dimension at least {lean}`n` forces Ext vanishing below {lean}`n`.* Over any ring, if
+a module {lean}`M` has dominant dimension at least {lean}`n`, then $`\operatorname{Ext}^i(T, M) = 0`
+for every $`i < n` and every module {lean}`T` with zero regular-module dual. -/
 theorem subsingleton_ext_of_natCast_le_dominantDimension [Small.{v} A] (M : ModuleCat.{v} A)
     {n : ℕ} (h : (n : ℕ∞) ≤ dominantDimension M) (T : ModuleCat.{v} A)
     (hT : Subsingleton (T →ₗ[A] A)) : ∀ i < n, Subsingleton (Ext T M i) := by
@@ -107,8 +111,8 @@ theorem subsingleton_ext_of_natCast_le_dominantDimension [Small.{v} A] (M : Modu
       exact ⟨fun x y ↦ Ext.postcomp_mk₀_injective_of_mono T f (Subsingleton.elim _ _)⟩
     · exact (subsingleton_ext_cokernel_iff f hT i).mp (ih _ hc i (Nat.lt_of_succ_lt_succ hi))
 
-/-- Over a left Artinian ring of positive dominant dimension, the cutoff `n` for a finitely
-generated module is equivalent to Ext vanishing in degrees below `n` against all finitely
+/-- Over a left Artinian ring of positive dominant dimension, the cutoff {lean}`n` for a finitely
+generated module is equivalent to Ext vanishing in degrees below {lean}`n` against all finitely
 generated modules with zero regular-module dual. -/
 theorem natCast_le_dominantDimension_iff_forall_subsingleton_ext [IsArtinianRing A]
     (hA : 1 ≤ TauCeti.dominantDimension A) (M : ModuleCat.{u} A) [Module.Finite A M] (n : ℕ) :
@@ -127,11 +131,11 @@ theorem natCast_le_dominantDimension_iff_forall_subsingleton_ext [IsArtinianRing
     exact ⟨I, f, hf, ⟨hfin, hP, hI⟩, ih _ fun T _ hT i hi ↦
       (subsingleton_ext_cokernel_iff f hT i).mpr (h T hT (i + 1) (Nat.succ_lt_succ hi))⟩
 
-/-- **Dominant dimension along a projective-injective extension.** Over a left Artinian ring `A` of
-positive dominant dimension, let `0 → X → I → Z → 0` be short exact with `I` finitely generated,
-projective and injective. Then `X` has dominant dimension at least `n + 1` exactly when `Z` has
-dominant dimension at least `n`. The backward implication holds over any ring
-(`CategoryTheory.ShortComplex.ShortExact.natCast_add_one_le_dominantDimension`). -/
+/-- *Dominant dimension along a projective-injective extension.* Over a left Artinian ring {lean}`A`
+of positive dominant dimension, let $`0 \to X \to I \to Z \to 0` be short exact with $`I` finitely
+generated, projective and injective. Then $`X` has dominant dimension at least $`n + 1` exactly when
+$`Z` has dominant dimension at least {lean}`n`. The backward implication holds over any ring
+({name}`CategoryTheory.ShortComplex.ShortExact.natCast_add_one_le_dominantDimension`). -/
 theorem natCast_add_one_le_dominantDimension_iff_of_shortExact [IsArtinianRing A]
     (hA : 1 ≤ TauCeti.dominantDimension A) {S : ShortComplex (ModuleCat.{u} A)}
     (hS : S.ShortExact) [Projective S.X₂] [Injective S.X₂] [Module.Finite A S.X₂] (n : ℕ) :
@@ -149,10 +153,10 @@ end ModuleCat
 
 namespace TauCeti
 
-/-- **Ext criterion for projective-injective dominant dimension.** This is the left Artinian
-analogue of Hoshino's Lemma 2.2. If the left dominant dimension is positive, the cutoff `n + 1`
-holds exactly when `Extⁱ(T, A)` vanishes for `1 ≤ i ≤ n` and every finitely generated left module
-`T` with zero regular-module dual. -/
+/-- *Ext criterion for projective-injective dominant dimension.* This is the left Artinian analogue
+of Hoshino's Lemma 2.2. If the left dominant dimension is positive, the cutoff $`n + 1` holds
+exactly when $`\operatorname{Ext}^i(T, A)` vanishes for $`1 \le i \le n` and every finitely
+generated left module $`T` with zero regular-module dual. -/
 theorem succ_le_dominantDimension_iff_forall_subsingleton_ext {A : Type u} [Ring A]
     [IsArtinianRing A] (hA : 1 ≤ dominantDimension A) (n : ℕ) :
     ((n + 1 : ℕ) : ℕ∞) ≤ dominantDimension A ↔

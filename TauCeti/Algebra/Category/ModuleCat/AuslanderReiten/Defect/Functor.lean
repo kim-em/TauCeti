@@ -11,13 +11,16 @@ public import TauCeti.Algebra.Module.AuslanderReiten.TensorCokernel
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Exact.Stable.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Defect functors of module maps and their descent to stable categories
 
-Let `R` be a commutative ring and `A` an `R`-algebra. The covariant defect of a map `f` of
-`A`-modules is a functor from `A`-modules to `R`-modules, and so is the `Q`-valued dual of the
-contravariant defect of a map `g`. The covariant defect of a monomorphism vanishes on injective
+Let $`R` be a commutative ring and $`A` an $`R`-algebra. The covariant defect of a map $`f` of
+$`A`-modules is a functor from $`A`-modules to $`R`-modules, and so is the $`Q`-valued dual of the
+contravariant defect of a map $`g`. The covariant defect of a monomorphism vanishes on injective
 modules, so it descends to modules modulo injectives. The dual contravariant defect of an
 epimorphism vanishes on projective modules, so it descends to modules modulo projectives.
 A commutative square between two monomorphisms, respectively two epimorphisms, induces a natural
@@ -25,18 +28,19 @@ transformation between the stable defect functors.
 
 ## Main definitions
 
-* `ModuleCat.covariantDefectFunctor` and `ModuleCat.dualContravariantDefectFunctor`: the defect
-  functors of a map of modules.
-* `ModuleCat.stableCovariantDefect`: the covariant defect of a monomorphism on modules modulo
-  injectives.
-* `ModuleCat.stableDualContravariantDefect`: the dual contravariant defect of an epimorphism on
-  modules modulo projectives.
-* `ModuleCat.stableCovariantDefectNatTrans` and `ModuleCat.stableDualContravariantDefectNatTrans`:
-  the transformations induced by a commutative square.
+* {forward}`ModuleCat.covariantDefectFunctor` and
+  {forward}`ModuleCat.dualContravariantDefectFunctor`: the defect functors of a map of modules.
+* {forward}`ModuleCat.stableCovariantDefect`: the covariant defect of a monomorphism on modules
+  modulo injectives.
+* {forward}`ModuleCat.stableDualContravariantDefect`: the dual contravariant defect of an
+  epimorphism on modules modulo projectives.
+* {forward}`ModuleCat.stableCovariantDefectNatTrans` and
+  {forward}`ModuleCat.stableDualContravariantDefectNatTrans`: the transformations induced by a
+  commutative square.
 
 ## References
 
-* H. Krause, *A short proof for Auslander's defect formula*, Linear Algebra Appl. **365** (2003),
+* H. Krause, _A short proof for Auslander's defect formula_, Linear Algebra Appl. *365* (2003),
   267–270.
 -/
 
@@ -58,8 +62,8 @@ section Covariant
 
 variable {L M : ModuleCat.{t} A} (f : L ⟶ M)
 
-/-- The covariant defect functor of `f` sends a module `Y` to the cokernel of
-`Hom(f, Y)` and acts on morphisms by postcomposition. -/
+/-- The covariant defect functor of {lean}`f` sends a module $`Y` to the cokernel of
+$`\operatorname{Hom}(f, Y)` and acts on morphisms by postcomposition. -/
 @[expose]
 def covariantDefectFunctor : ModuleCat.{t} A ⥤ ModuleCat.{t} R where
   obj Y := of R (covariantDefect R f.hom Y)
@@ -67,7 +71,7 @@ def covariantDefectFunctor : ModuleCat.{t} A ⥤ ModuleCat.{t} R where
   map_id _ := by simp
   map_comp g h := by simp [homCokernelMap_comp]
 
-/-- The object of the covariant defect functor is the cokernel of precomposition with `f`. -/
+/-- The object of the covariant defect functor is the cokernel of precomposition with {lean}`f`. -/
 @[simp]
 theorem covariantDefectFunctor_obj (Y : ModuleCat.{t} A) :
     (covariantDefectFunctor R f).obj Y = of R (covariantDefect R f.hom Y) :=
@@ -159,8 +163,9 @@ section Contravariant
 variable (Q : Type w) [AddCommGroup Q] [Module R Q]
 variable {M N : ModuleCat.{t} A} (g : M ⟶ N)
 
-/-- The dual contravariant defect functor of `g` sends a module `X` to the `Q`-valued dual of the
-cokernel of `Hom(X, g)`. On morphisms it acts by the dual of precomposition. -/
+/-- The dual contravariant defect functor of {lean}`g` sends a module $`X` to the {lean}`Q`-valued
+dual of the cokernel of $`\operatorname{Hom}(X, g)`. On morphisms it acts by the dual of
+precomposition. -/
 @[expose]
 def dualContravariantDefectFunctor : ModuleCat.{t} A ⥤ ModuleCat.{max t w} R where
   obj X := of R (contravariantDefect R g.hom X →ₗ[R] Q)
@@ -277,8 +282,9 @@ section Covariant
 variable {L M L' M' : ModuleCat.{t} A} {f : L ⟶ M} {f' : L' ⟶ M'} [Mono f] [Mono f']
   {a : L ⟶ L'} {b : M ⟶ M'}
 
-/-- A commutative square from a monomorphism `f` to a monomorphism `f'` acts contravariantly on
-the stable covariant defects, by precomposition with its component on the sources. -/
+/-- A commutative square from a monomorphism {lean}`f` to a monomorphism {lean}`f'` acts
+contravariantly on the stable covariant defects, by precomposition with its component on the
+sources. -/
 def stableCovariantDefectNatTrans (h : f ≫ b = a ≫ f') :
     stableCovariantDefect R f' ⟶ stableCovariantDefect R f := by
   refine ⟨fun Y ↦ ofHom (covariantDefectMap R (congrArg Hom.hom h) Y.as), ?_⟩
@@ -340,9 +346,9 @@ variable (Q : Type w) [AddCommGroup Q] [Module R Q]
 variable {M N M' N' : ModuleCat.{t} A} {g : M ⟶ N} {g' : M' ⟶ N'} [Epi g] [Epi g']
   {b : M ⟶ M'} {c : N ⟶ N'}
 
-/-- A commutative square from an epimorphism `g` to an epimorphism `g'` acts contravariantly on
-the stable dual contravariant defects, by dualizing postcomposition with its component on the
-targets. -/
+/-- A commutative square from an epimorphism {lean}`g` to an epimorphism {lean}`g'` acts
+contravariantly on the stable dual contravariant defects, by dualizing postcomposition with its
+component on the targets. -/
 def stableDualContravariantDefectNatTrans (h : g ≫ c = b ≫ g') :
     stableDualContravariantDefect R Q g' ⟶ stableDualContravariantDefect R Q g := by
   refine ⟨fun X ↦ ofHom (lcomp R Q (contravariantDefectMap R (congrArg Hom.hom h) X.as)), ?_⟩

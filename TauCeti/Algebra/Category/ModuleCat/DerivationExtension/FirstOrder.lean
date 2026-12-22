@@ -12,15 +12,19 @@ public import TauCeti.Algebra.Lie.Derivation.BaseChange
 public import TauCeti.Algebra.Lie.Derivation.FirstOrder
 public import TauCeti.RingTheory.TensorProduct.CentralBaseChange
 
+set_option doc.verso true
+
 /-!
 # First-order restriction and derivation self-extensions
 
-For an associative `R`-algebra `A`, extend a derivation `δ` to `R[ε] ⊗[R] A`.
-Restricting the constant module `R[ε] ⊗[R] M` through `1 + εδ`, and then along
-`A → R[ε] ⊗[R] A`, gives exactly `DerivationExtension δ M`. The comparison sends
-`s ⊗ m` to `(s.snd • m, s.fst • m)`, so that the submodule is `ε ⊗ M` and the
-quotient is reduction modulo `ε`. In particular the sign is positive: this is
-restriction through the inverse of `1 - εδ`, not through `1 - εδ` itself.
+For an associative $`R`-algebra $`A`, extend a derivation $`\delta` to
+$`R[\varepsilon] \otimes_{R} A`. Restricting the constant module $`R[\varepsilon] \otimes_{R} M`
+through $`1 + \varepsilon\delta`, and then along $`A \to R[\varepsilon] \otimes_{R} A`, gives
+exactly {name}`TauCeti.DerivationExtension` applied to δ and M. The comparison sends $`s \otimes m`
+to $`(\operatorname{snd}(s) \cdot m, \operatorname{fst}(s) \cdot m)`, so that the submodule is
+$`\varepsilon \otimes M` and the quotient is reduction modulo $`\varepsilon`. In particular the sign
+is positive: this is restriction through the inverse of $`1 - \varepsilon\delta`, not through
+$`1 - \varepsilon\delta` itself.
 
 The comparison is natural in module maps and identifies the entire short exact
 sequence, with identity maps at both endpoints. This is an algebraic statement;
@@ -28,13 +32,14 @@ it does not assert integration of a derivation or
 transport between fixed strict central-character fibers.
 
 The automorphism and its scalar extension are the existing
-`derivationLieAlgebra.firstOrderAlgEquiv` and `derivationLieAlgebra.baseChange`.
-The constant module uses `CentralBaseChange.module`; coordinates use Mathlib's
-`TensorProduct.prodLeft` and `TensorProduct.lid`.
+{name (full := TauCeti.derivationLieAlgebra.firstOrderAlgEquiv)}`derivationLieAlgebra.firstOrderAlgEquiv`
+and {name (full := TauCeti.derivationLieAlgebra.baseChange)}`derivationLieAlgebra.baseChange`. The
+constant module uses {name (full := TauCeti.CentralBaseChange.module)}`CentralBaseChange.module`;
+coordinates use Mathlib's {name}`TensorProduct.prodLeft` and {name}`TensorProduct.lid`.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups* (2007), for the
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_ (2007), for the
   infinitesimal deformation of modules by outer derivations.
 -/
 
@@ -50,8 +55,9 @@ universe u v w
 variable {R : Type u} [CommRing R] {A : Type v} [Ring A] [Algebra R A]
   (δ : derivationLieAlgebra R A)
 
-/-- The inclusion of `A` in its dual-number coefficient extension, followed by
-`1 + εδ`. Thus restricting through this map uses the inverse of the negative flow. -/
+/-- The inclusion of {lean}`A` in its dual-number coefficient extension, followed by
+$`1 + \varepsilon\delta`. Thus restricting through this map uses the inverse of the negative flow.
+-/
 noncomputable def firstOrderRestrictionMap : A →+* DualNumber R ⊗[R] A :=
   (derivationLieAlgebra.firstOrderAlgEquiv (ε : DualNumber R) DualNumber.eps_mul_eps
     (derivationLieAlgebra.baseChange (DualNumber R) δ)).toRingHom.comp
@@ -69,7 +75,7 @@ variable (M : Type w) [AddCommGroup M] [Module A M] [Module R M] [IsScalarTower 
 attribute [local instance low] CentralBaseChange.module
 
 /-- The constant dual-number module restricted through the inverse negative flow.
-This uses native `ModuleCat.restrictScalars` on the actual coefficient extension. -/
+This uses native {name}`ModuleCat.restrictScalars` on the actual coefficient extension. -/
 -- Reducible because its restricted carrier occurs in tensor component formulas.
 noncomputable abbrev firstOrderModule : ModuleCat A :=
   (ModuleCat.restrictScalars (firstOrderRestrictionMap δ)).obj
@@ -120,7 +126,7 @@ private theorem firstOrderCoordinates_smul (a : A) (x : DualNumber R ⊗[R] M) :
     · exact smul_comm (s.fst : R) a m
 
 /-- The restricted constant dual-number module is the derivation self-extension.
-The coordinates are `(infinitesimal part, constant part)`. -/
+The coordinates are (infinitesimal part, constant part). -/
 noncomputable def firstOrderEquiv : firstOrderModule δ M ≃ₗ[A] DerivationExtension δ M where
   toFun := firstOrderCoordinates δ M
   invFun := (firstOrderCoordinates δ M).symm
@@ -135,7 +141,7 @@ theorem firstOrderEquiv_tmul (s : DualNumber R) (m : M) :
     firstOrderEquiv δ M (s ⊗ₜ[R] m) = ⟨s.snd • m, s.fst • m⟩ :=
   firstOrderCoordinates_tmul δ M s m
 
-/-- The inverse comparison writes `(u,v)` as `ε ⊗ u + 1 ⊗ v`. -/
+/-- The inverse comparison writes $`(u,v)` as $`\varepsilon \otimes u + 1 \otimes v`. -/
 @[simp]
 theorem firstOrderEquiv_symm_apply (x : DerivationExtension δ M) :
     (firstOrderEquiv δ M).symm x =
@@ -157,7 +163,7 @@ section Sequence
 variable (P : Type (max u w)) [AddCommGroup P] [Module A P] [Module R P]
   [IsScalarTower R A P]
 
-/-- The coefficient-restriction extension, with inclusion `m ↦ ε ⊗ m` and
+/-- The coefficient-restriction extension, with inclusion $`m \mapsto \varepsilon \otimes m` and
 projection given by the constant coefficient. The universe bound puts all three
 terms in the same native module category. -/
 -- Exposed to retain the actual middle object in the comparison and component formulas.
@@ -174,7 +180,7 @@ terms in the same native module category. -/
         ((firstOrderEquiv δ P).symm (inlHom δ P m))) = 0
       simp)
 
-/-- The first map of the restriction extension is `ε ⊗ -`. -/
+/-- The first map of the restriction extension is $`\varepsilon \otimes -`. -/
 @[simp]
 theorem firstOrderShortComplex_f_apply (m : P) :
     (firstOrderShortComplex δ P).f m = (ε : DualNumber R) ⊗ₜ[R] m := by
@@ -184,7 +190,7 @@ theorem firstOrderShortComplex_f_apply (m : P) :
   exact ((firstOrderEquiv δ P).apply_symm_apply _).trans
     (firstOrderEquiv_eps_tmul δ P m).symm
 
-/-- The second map is reduction modulo `ε`, on every pure tensor. -/
+/-- The second map is reduction modulo $`\varepsilon`, on every pure tensor. -/
 @[simp]
 theorem firstOrderShortComplex_g_tmul (s : DualNumber R) (m : P) :
     (firstOrderShortComplex δ P).g (s ⊗ₜ[R] m) = s.fst • m := by

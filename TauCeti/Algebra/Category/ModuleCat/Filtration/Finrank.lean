@@ -12,16 +12,19 @@ public import TauCeti.Algebra.Category.FGModuleCat.Exact
 public import TauCeti.Algebra.Category.ModuleCat.Finrank
 public import TauCeti.CategoryTheory.Filtration.Concentrated
 public import TauCeti.CategoryTheory.Filtration.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of filtered modules
 
-Let `R` be a ring with the strong rank condition and the rank-nullity property
-(`HasRankNullity`), such as a division ring or a commutative domain. If an exhaustive separated
-filtration of an `R`-module has finitely generated graded pieces that vanish outside a finite set
-`s`, then the module is finitely generated and its finrank is the sum of those of the graded
-pieces (`CategoryTheory.FilteredObject.finite_and_finrank_eq_sum_finrank_gr`). Over a division
-ring this is the dimension count for a finitely filtered vector space.
+Let $`R` be a ring with the strong rank condition and the rank-nullity property
+({name}`HasRankNullity`), such as a division ring or a commutative domain. If an exhaustive
+separated filtration of an $`R`-module has finitely generated graded pieces that vanish outside a
+finite set $`s`, then the module is finitely generated and its finrank is the sum of those of the
+graded pieces ({forward}`CategoryTheory.FilteredObject.finite_and_finrank_eq_sum_finrank_gr`). Over
+a division ring this is the dimension count for a finitely filtered vector space.
 -/
 
 public section
@@ -38,8 +41,9 @@ variable {R : Type u} [Ring R] [HasRankNullity.{v} R]
 
 include hzero
 
-/-- If the step `F^b` is zero and every element of `s` is less than `b`, each step `F^p` with
-`p ≤ b` has rank the sum of the ranks of the graded pieces `gr^q` with `q ≥ p`. -/
+/-- If the step $`F^b` is zero and every element of {lean}`s` is less than {lean}`b`, each step
+$`F^p` with $`p \le b` has rank the sum of the ranks of the graded pieces $`gr^q` with $`q \ge p`.
+-/
 private lemma rank_step {b : ℤ} (hb : F.step (op b) = ⊥) (hsb : ∀ q ∈ s, q < b) (p : ℤ)
     (hpb : p ≤ b) :
     Module.rank R (F.filtration.obj (op p)) =
@@ -66,9 +70,9 @@ private lemma rank_step {b : ℤ} (hb : F.step (op b) = ⊥) (hsb : ∀ q ∈ s,
     refine Finset.sum_congr rfl fun q _ ↦ ?_
     split_ifs <;> first | lia | simp
 
-/-- **Dimension of a finitely filtered module.** Over a ring with the strong rank condition and
-the rank-nullity property, an exhaustive separated filtration of a module whose graded pieces
-`gr^p` are finitely generated and vanish for `p ∉ s` has a finitely generated underlying module,
+/-- *Dimension of a finitely filtered module.* Over a ring with the strong rank condition and the
+rank-nullity property, an exhaustive separated filtration of a module whose graded pieces $`gr^p`
+are finitely generated and vanish for $`p \notin s` has a finitely generated underlying module,
 whose finrank is the sum of the finranks of the graded pieces. -/
 theorem finite_and_finrank_eq_sum_finrank_gr [StrongRankCondition R]
     (hfin : ∀ p ∈ s, Module.Finite R ((gr (C := ModuleCat.{v} R) p).obj F))

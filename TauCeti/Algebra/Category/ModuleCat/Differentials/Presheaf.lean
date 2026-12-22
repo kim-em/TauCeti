@@ -6,23 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of a universal derivation of presheaves
 
-Mathlib's `PresheafOfModulesOfCommRing.Derivation.Universal` records that a derivation
-`d : M.Derivation φ`, relative to a morphism of presheaves of commutative rings
-`φ : S ⟶ F.op ⋙ R`, is universal: every derivation `d'` into a presheaf of `R`-modules `N`
-factors as `d.postcomp f` for a unique morphism `f : M ⟶ N`. This file packages that universal
-property as a bijection `(M ⟶ N) ≃ N.Derivation φ`, natural in `N`, which is the form in which it
-is transported along adjunctions, for instance to sheaves of modules through sheafification.
+Mathlib's {name}`PresheafOfModulesOfCommRing.Derivation.Universal` records that a derivation
+$`d : \operatorname{Derivation}(M, \varphi)`, relative to a morphism of presheaves of commutative
+rings $`\varphi : S \longrightarrow F^{\mathrm{op}} \ggg R`, is universal: every derivation $`d'`
+into a presheaf of $`R`-modules $`N` factors as $`\operatorname{postcomp}(d, f)` for a unique
+morphism $`f : M \longrightarrow N`. This file packages that universal property as a bijection
+$`(M \longrightarrow N) \simeq \operatorname{Derivation}(N, \varphi)`, natural in $`N`, which is the
+form in which it is transported along adjunctions, for instance to sheaves of modules through
+sheafification.
 
 ## Main declarations
 
-* `PresheafOfModulesOfCommRing.Derivation.postcomp_comp`: postcomposing a derivation is
+* {forward}`PresheafOfModulesOfCommRing.Derivation.postcomp_comp`: postcomposing a derivation is
   functorial;
-* `PresheafOfModulesOfCommRing.Derivation.Universal.homEquiv`: for a universal derivation
-  `d : M.Derivation φ`, the bijection `(M ⟶ N) ≃ N.Derivation φ` sending `f` to `d.postcomp f`.
+* {forward}`PresheafOfModulesOfCommRing.Derivation.Universal.homEquiv`: for a universal derivation
+  $`d : \operatorname{Derivation}(M, \varphi)`, the bijection
+  $`(M \longrightarrow N) \simeq \operatorname{Derivation}(N, \varphi)` sending $`f` to
+  $`\operatorname{postcomp}(d, f)`.
 -/
 
 public section
@@ -45,8 +52,9 @@ lemma postcomp_comp (d : M.Derivation φ)
     d.postcomp (f ≫ g) = (d.postcomp f).postcomp g :=
   (rfl)
 
-/-- The universal property of a universal derivation `d : M.Derivation φ`: morphisms `M ⟶ N` of
-presheaves of modules correspond to derivations into `N`, by postcomposition with `d`. -/
+/-- The universal property of a universal derivation {lean}`d : M.Derivation φ`: morphisms
+$`M \longrightarrow N` of presheaves of modules correspond to derivations into {lean}`N`, by
+postcomposition with {name}`d`. -/
 noncomputable def Universal.homEquiv
     {d : M.Derivation φ} (hd : d.Universal) (N : PresheafOfModulesOfCommRing.{v} R) :
     (M ⟶ N) ≃ N.Derivation φ where
@@ -55,7 +63,8 @@ noncomputable def Universal.homEquiv
   left_inv _ := hd.postcomp_injective _ _ (hd.fac _)
   right_inv d' := hd.fac d'
 
-/-- The bijection of a universal derivation `d` sends a morphism `f` to `d.postcomp f`. -/
+/-- The bijection of a universal derivation {name}`d` sends a morphism {lean}`f` to
+{lean}`d.postcomp f`. -/
 @[simp]
 lemma Universal.homEquiv_apply
     {d : M.Derivation φ} (hd : d.Universal) (f : M ⟶ N) :

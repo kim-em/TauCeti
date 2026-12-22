@@ -13,16 +13,19 @@ public import TauCeti.CategoryTheory.AlmostSplit.Basic
 import Mathlib.Algebra.Category.ModuleCat.Injective
 import TauCeti.Algebra.Category.ModuleCat.Indecomposable
 import TauCeti.Algebra.Module.Injective.Envelope.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left almost split map out of an indecomposable injective module
 
-An indecomposable injective module `N` is uniform: every nonzero submodule is essential
-(`TauCeti.IsIndecomposableModule.isEssential_of_ne_bot`), so any two nonzero submodules meet
-nontrivially. If `N` is Artinian, it
-therefore has a smallest nonzero submodule `S`, which is simple, and the quotient map `N ⟶ N ⧸ S`
-is left almost split (`TauCeti.exists_isAtom_isLeftAlmostSplit_ofHom_mkQ`). A morphism out of `N`
-that is not a split monomorphism is not injective, so its kernel contains `S`.
+An indecomposable injective module $`N` is uniform: every nonzero submodule is essential
+({name}`TauCeti.IsIndecomposableModule.isEssential_of_ne_bot`), so any two nonzero submodules meet
+nontrivially. If $`N` is Artinian, it therefore has a smallest nonzero submodule $`S`, which is
+simple, and the quotient map $`N \longrightarrow N / S` is left almost split
+({forward}`TauCeti.exists_isAtom_isLeftAlmostSplit_ofHom_mkQ`). A morphism out of $`N` that is not a
+split monomorphism is not injective, so its kernel contains $`S`.
 
 Indecomposable injective modules start no almost-split sequence, and this is the left almost split
 map that takes the place of such a sequence at them. It is the dual of the inclusion of the radical
@@ -30,7 +33,7 @@ of an indecomposable projective module.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section V.1.
 -/
 
@@ -44,8 +47,8 @@ universe v w
 
 variable {A : Type v} [Ring A] {N : ModuleCat.{w} A} [Injective N]
 
-/-- If `S` is a nonzero submodule of an injective module `N` contained in every nonzero submodule,
-the quotient map `N ⟶ N ⧸ S` is left almost split. -/
+/-- If {lean}`S` is a nonzero submodule of an injective module {lean}`N` contained in every nonzero
+submodule, the quotient map $`N \longrightarrow N / S` is left almost split. -/
 theorem isLeftAlmostSplit_ofHom_mkQ {S : Submodule A N} (hS : S ≠ ⊥)
     (hmin : ∀ U : Submodule A N, U ≠ ⊥ → S ≤ U) :
     IsLeftAlmostSplit (ModuleCat.ofHom S.mkQ) := by
@@ -59,19 +62,20 @@ theorem isLeftAlmostSplit_ofHom_mkQ {S : Submodule A N} (hS : S ≠ ⊥)
       exact hg (IsSplitMono.mk' ⟨Injective.factorThru (𝟙 N) g, by simp⟩)
     exact ⟨ModuleCat.ofHom (S.liftQ g.hom (hmin _ hker)), ModuleCat.hom_ext (by ext; simp)⟩
 
-/-- **The left almost split map out of an indecomposable injective module**, for a given simple
-submodule: if `S` is a simple submodule of an indecomposable injective module `N`, then
-`N ⟶ N ⧸ S` is left almost split. -/
+/-- *The left almost split map out of an indecomposable injective module*, for a given simple
+submodule: if {lean}`S` is a simple submodule of an indecomposable injective module {lean}`N`, then
+$`N \longrightarrow N / S` is left almost split. -/
 theorem isLeftAlmostSplit_ofHom_mkQ_of_isAtom (hN : Indecomposable N) {S : Submodule A N}
     (hS : IsAtom S) : IsLeftAlmostSplit (ModuleCat.ofHom S.mkQ) := by
   have : Module.Injective A N := Module.injective_module_of_injective_object A N
   have hN : IsIndecomposableModule A N := (indecomposable_iff_isIndecomposableModule N).mp hN
   exact isLeftAlmostSplit_ofHom_mkQ hS.1 fun U hU ↦ (hN.isEssential_of_ne_bot hU).atom_le hS
 
-/-- **The left almost split map out of an indecomposable injective module.** An indecomposable
-injective module `N` whose submodule lattice is atomic, for instance an Artinian one, has a simple
-submodule `S` such that `N ⟶ N ⧸ S` is left almost split. For a given simple submodule this is
-`TauCeti.isLeftAlmostSplit_ofHom_mkQ_of_isAtom`; atomicity only supplies one. -/
+/-- *The left almost split map out of an indecomposable injective module.* An indecomposable
+injective module {lean}`N` whose submodule lattice is atomic, for instance an Artinian one, has a
+simple submodule $`S` such that $`N \longrightarrow N / S` is left almost split. For a given simple
+submodule this is {name}`TauCeti.isLeftAlmostSplit_ofHom_mkQ_of_isAtom`; atomicity only supplies
+one. -/
 theorem exists_isAtom_isLeftAlmostSplit_ofHom_mkQ (hN : Indecomposable N)
     [IsAtomic (Submodule A N)] :
     ∃ S : Submodule A N, IsAtom S ∧ IsLeftAlmostSplit (ModuleCat.ofHom S.mkQ) := by

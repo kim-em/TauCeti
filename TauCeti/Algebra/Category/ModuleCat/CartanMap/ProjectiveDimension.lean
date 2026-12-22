@@ -8,11 +8,13 @@ module
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite projective dimension and the Cartan map
 
-Over a left Noetherian ring, a finitely generated module of projective dimension at most `n`
-admits a resolution of length at most `n` by finitely generated projectives. Successive finite
+Over a left Noetherian ring, a finitely generated module of projective dimension at most $`n`
+admits a resolution of length at most $`n` by finitely generated projectives. Successive finite
 free surjections have finitely generated kernels, and dimension shifting makes the last kernel
 projective.
 
@@ -22,15 +24,15 @@ dimensions of all modules have a common finite bound.
 
 ## References
 
-* Charles A. Weibel, *The K-book*, Chapter II, Section 7, for the resolution theorem.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 2.2 and 4.1, for finite
+* Charles A. Weibel, _The K-book_, Chapter II, Section 7, for the resolution theorem.
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 2.2 and 4.1, for finite
   projective resolutions and dimension shifting.
 
 The induction refines Mathlib's
-`CategoryTheory.ObjectProperty.hasFiniteResolutionOfLength.iff_hasProjectiveDimensionLE`
+{name (scope := "Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Projective")}`CategoryTheory.ObjectProperty.hasFiniteResolutionOfLength.iff_hasProjectiveDimensionLE`
 by choosing finite free covers, retaining finite generation, and constructing explicit
-`TauCeti.ExactStructure.FiniteResolution` data. The dimension-shifting step uses
-`CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₃_iff`.
+{name}`TauCeti.ExactStructure.FiniteResolution` data. The dimension-shifting step uses
+{name}`CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₃_iff`.
 -/
 
 public section

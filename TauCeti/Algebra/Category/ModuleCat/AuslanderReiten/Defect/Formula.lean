@@ -9,29 +9,33 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Defect.Functor
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.StableEquivalence
 public import TauCeti.Algebra.Module.AuslanderReiten.Defect.Formula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auslander's defect formula on stable categories
 
 The covariant defect of a monomorphism descends to modules modulo injectives, and the dual
 contravariant defect of an epimorphism descends to modules modulo projectives
-(`TauCeti/Algebra/Category/ModuleCat/AuslanderReiten/Defect/Functor.lean`). For a short
-exact sequence, Auslander's defect formula identifies the two functors on finitely presented
-modules after composing the covariant defect with the stable translate `D Tr`. Morphisms of
-short exact sequences give commutative squares of these natural isomorphisms.
+({module}`TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Defect.Functor`). For a short exact
+sequence, Auslander's defect formula identifies the two functors on finitely presented modules after
+composing the covariant defect with the stable translate $`D\operatorname{Tr}`. Morphisms of short
+exact sequences give commutative squares of these natural isomorphisms.
 
 ## Main results
 
-* `defectFormulaEquiv`: Auslander's defect formula as a linear equivalence for a short exact
-  sequence.
-* `stableDefectFormula`: the formula as a natural isomorphism of functors on the stable category,
-  with its components `stableDefectFormula_hom_app`.
-* `stableDefectFormula_naturality`: morphisms of short exact sequences give commutative squares
-  of these natural isomorphisms.
+* {forward (full := CategoryTheory.ShortComplex.ShortExact.defectFormulaEquiv)}`defectFormulaEquiv`:
+  Auslander's defect formula as a linear equivalence for a short exact sequence.
+* {forward (full := CategoryTheory.ShortComplex.ShortExact.stableDefectFormula)}`stableDefectFormula`:
+  the formula as a natural isomorphism of functors on the stable category, with its components
+  {forward (full := CategoryTheory.ShortComplex.ShortExact.stableDefectFormula_hom_app)}`stableDefectFormula_hom_app`.
+* {forward (full := CategoryTheory.ShortComplex.ShortExact.stableDefectFormula_naturality)}`stableDefectFormula_naturality`:
+  morphisms of short exact sequences give commutative squares of these natural isomorphisms.
 
 ## References
 
-* H. Krause, *A short proof for Auslander's defect formula*, Linear Algebra Appl. **365** (2003),
+* H. Krause, _A short proof for Auslander's defect formula_, Linear Algebra Appl. *365* (2003),
   267–270, Theorem and the functoriality argument on p. 269.
 -/
 
@@ -56,7 +60,7 @@ variable {R : Type v} [CommRing R] {A : Type u} [Ring A] [Algebra R A]
 -- The target is the bundled translate. The formula for linear maps uses the native base
 -- action of the dual of the transpose, so transport via the underlying `A`-linear equivalence.
 /-- Auslander's defect formula for a specified finite projective presentation, with the
-covariant defect evaluated at the bundled translate `D Tr X`. -/
+covariant defect evaluated at the bundled translate $`D\operatorname{Tr}(X)`. -/
 def defectFormulaEquiv {X : ModuleCat.{max u v} A} (P : FiniteProjectivePresentation X) :
     (contravariantDefect R S.g.hom X →ₗ[R] Q) ≃ₗ[R]
       covariantDefect R S.f.hom (matlisDualTranspose R Q P) :=
@@ -70,7 +74,7 @@ def defectFormulaEquiv {X : ModuleCat.{max u v} A} (P : FiniteProjectivePresenta
       (by rw [← homCokernelMap_comp, LinearEquiv.symm_comp, homCokernelMap_id])
 
 /-- On linear forms, the bundled defect formula is the linear-map formula followed by the
-change of target to the bundled `D Tr X`. -/
+change of target to the bundled $`D\operatorname{Tr}(X)`. -/
 theorem defectFormulaEquiv_apply {X : ModuleCat.{max u v} A} (P : FiniteProjectivePresentation X)
     (χ : contravariantDefect R S.g.hom X →ₗ[R] Q) :
     hS.defectFormulaEquiv P χ =
@@ -97,7 +101,7 @@ theorem defectFormulaEquiv_naturality {X Y : ModuleCat.{max u v} A}
     LinearMap.comp_assoc, LinearEquiv.symm_comp, LinearMap.comp_id]
 
 /-- The component of the stable defect formula is the presentation formula, transported
-along the canonical comparison between the stable translate and `D Tr X`. -/
+along the canonical comparison between the stable translate and $`D\operatorname{Tr}(X)`. -/
 private def stableDefectFormulaApp (X : FinitelyPresentedStableModule.{u, max u v} A) :
     letI := hS.epi_g
     letI := hS.mono_f
@@ -129,10 +133,10 @@ private theorem stableDefectFormulaApp_hom_comp (X : FinitelyPresentedStableModu
     rw [Category.assoc, e.inv_hom_id, Category.comp_id]
   exact h
 
-/-- **Auslander's defect formula on the stable category.** For a short exact sequence
-`δ : 0 → L → M → N → 0`, the dual of its contravariant defect on finitely presented
+/-- *Auslander's defect formula on the stable category.* For a short exact sequence
+$`\delta : 0 \to L \to M \to N \to 0`, the dual of its contravariant defect on finitely presented
 modules modulo projectives is naturally isomorphic to its covariant defect applied to the
-stable translate `D Tr`. -/
+stable translate $`D\operatorname{Tr}`. -/
 def stableDefectFormula :
     letI := hS.epi_g
     letI := hS.mono_f
@@ -170,7 +174,7 @@ private theorem stableDefectFormula_hom_app_eq (X : FinitelyPresentedStableModul
   (rfl)
 
 /-- The forward component is the presentation defect formula composed with the inverse of
-the comparison between the stable translate and the chosen `D Tr X`. -/
+the comparison between the stable translate and the chosen $`D\operatorname{Tr}(X)`. -/
 @[simp]
 theorem stableDefectFormula_hom_app (X : FinitelyPresentedStableModule.{u, max u v} A) :
     letI := hS.epi_g
@@ -183,8 +187,8 @@ theorem stableDefectFormula_hom_app (X : FinitelyPresentedStableModule.{u, max u
               (stableTranslateObjIsoMatlisDualTranspose (R := R) (E := Q) X).inv :=
   (rfl)
 
-/-- The inverse component is the comparison between the stable translate and the chosen `D Tr X`,
-followed by the inverse of the presentation defect formula. -/
+/-- The inverse component is the comparison between the stable translate and the chosen
+$`D\operatorname{Tr}(X)`, followed by the inverse of the presentation defect formula. -/
 @[simp]
 theorem stableDefectFormula_inv_app (X : FinitelyPresentedStableModule.{u, max u v} A) :
     letI := hS.epi_g

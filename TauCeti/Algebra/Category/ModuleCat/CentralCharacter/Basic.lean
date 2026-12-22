@@ -8,28 +8,34 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Smooth.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict central-character modules
 
-For an associative `R`-algebra `A` and a character `χ : Subalgebra.center R A →ₐ[R] R`,
-`centralCharacterModules χ` is the object property on `ModuleCat A` given by
-`z • m = algebraMap R A (χ z) • m`. Writing the scalar through `algebraMap` avoids choosing
-an additional `R`-module structure on a bundled `A`-module. This is equivalent to requiring
-that every element of `ker χ` annihilate the module. Restriction through the inverse of an
-algebra equivalence transports this property to the character precomposed with the inverse
-center equivalence; `discreteCentralCharacterTwist` lifts this functor to the discrete fibers.
+For an associative $`R`-algebra $`A` and a character $`\chi`, an $`R`-algebra homomorphism from the
+center {name}`Subalgebra.center` of $`A` over $`R` to $`R`,
+$`\operatorname{centralCharacterModules}(\chi)` is the object property on {name}`ModuleCat` over
+$`A` given by $`z \cdot m = \operatorname{algebraMap}_{R,A}(\chi(z)) \cdot m`. Writing the scalar
+through {name}`algebraMap` avoids choosing an additional $`R`-module structure on a bundled
+$`A`-module. This is equivalent to requiring that every element of $`\ker \chi` annihilate the
+module. Restriction through the inverse of an algebra equivalence transports this property to the
+character precomposed with the inverse center equivalence;
+{forward (full := TauCeti.discreteCentralCharacterTwist)}`discreteCentralCharacterTwist` lifts this
+functor to the discrete fibers.
 
-The property is closed under subobjects, quotients, all limits and all colimits. Its native
-full subcategory is therefore abelian. Intersecting with `discreteModules A` gives
-`discreteCentralCharacterModules χ`, the strict character fiber in the category of discrete
-modules over a topological algebra. This fiber is also abelian, with exact inclusion into
-`ModuleCat A`. No closure under arbitrary ambient extensions is asserted: a self-extension
-can have a nonzero off-diagonal central action.
+The property is closed under subobjects, quotients, all limits and all colimits. Its native full
+subcategory is therefore abelian. Intersecting with $`\operatorname{discreteModules}(A)` gives
+$`\operatorname{discreteCentralCharacterModules}(\chi)`, the strict character fiber in the category
+of discrete modules over a topological algebra. This fiber is also abelian, with exact inclusion
+into {name}`ModuleCat` over $`A`. No closure under arbitrary ambient extensions is asserted: a
+self-extension can have a nonzero off-diagonal central action.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups* (2007), §1.3: categories of
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_ (2007), §1.3: categories of
   smooth modules with a prescribed central character.
 -/
 
@@ -43,7 +49,7 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {A : Type u} [Ring A] [Algebra R A]
 
-/-- Modules on which every central element acts by its value under `χ`. -/
+/-- Modules on which every central element acts by its value under {lean}`χ`. -/
 def centralCharacterModules (χ : Subalgebra.center R A →ₐ[R] R) :
     ObjectProperty (ModuleCat.{v} A) :=
   fun M => ∀ (z : Subalgebra.center R A) (m : M),
@@ -127,8 +133,8 @@ section Discrete
 
 variable [TopologicalSpace A]
 
-/-- The strict central-character fiber among pointwise-continuous discrete `A`-modules.
-Its full subcategory inherits an abelian structure from `ModuleCat A`. -/
+/-- The strict central-character fiber among pointwise-continuous discrete {lean}`A`-modules.
+Its full subcategory inherits an abelian structure from {lean}`ModuleCat A`. -/
 def discreteCentralCharacterModules : ObjectProperty (ModuleCat.{v} A) :=
   discreteModules A ⊓ centralCharacterModules χ
 
@@ -173,7 +179,8 @@ section Transport
 
 variable {B : Type*} [Ring B] [Algebra R B]
 
-/-- Restriction through `e⁻¹` transports a strict central character by the inverse center map. -/
+/-- Restriction through $`e^{-1}` transports a strict central character by the inverse center map.
+-/
 theorem centralCharacterModules_restrictScalars_iff (e : A ≃ₐ[R] B) (M : ModuleCat.{v} A) :
     centralCharacterModules (χ.comp (Subalgebra.centerCongr e.symm).toAlgHom)
         ((ModuleCat.restrictScalars e.symm.toRingHom).obj M) ↔

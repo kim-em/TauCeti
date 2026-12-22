@@ -9,12 +9,14 @@ public import TauCeti.Algebra.Category.ModuleCat.CentralCharacter.Basic
 public import TauCeti.Algebra.Lie.Derivation.Continuous
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Annihilator
 
+set_option doc.verso true
+
 /-!
 # Derivation actions on discrete modules with strict central character
 
-For a continuous center-linear family `D` of continuous derivations and a discrete module
-of strict character `χ`, the operator `D ξ a` on the module is unchanged if `ξ` changes by
-an element of the closure of `(ker χ) • Ω`. In particular, for a family on continuous
+For a continuous center-linear family $`D` of continuous derivations and a discrete module
+of strict character $`\chi`, the operator $`D \xi a` on the module is unchanged if $`\xi` changes by
+an element of the closure of $`(\ker \chi) \cdot \Omega`. In particular, for a family on continuous
 differentials this gives independence of cotangent lifts whose difference lies in that closure.
 -/
 
@@ -59,8 +61,8 @@ theorem derivation_apply_smul_eq_zero_of_mem_closure {ξ : Ω}
 variable [AddCommGroup Ω] [Module (Subalgebra.center R A) Ω]
   (D : Ω →L[Subalgebra.center R A] continuousDerivationLieAlgebra R A)
 
-/-- Two global parameters with the same value in the fiber at `χ` give exactly the same
-off-diagonal action on every discrete module of strict character `χ`. -/
+/-- Two global parameters with the same value in the fiber at {lean}`χ` give exactly the same
+off-diagonal action on every discrete module of strict character {lean}`χ`. -/
 theorem derivation_apply_smul_eq_of_sub_mem_closure {ξ η : Ω}
     (hξη : ξ - η ∈ closure ↑(RingHom.ker (χ : Subalgebra.center R A →+* R) •
       (⊤ : Submodule (Subalgebra.center R A) Ω)))

@@ -21,11 +21,14 @@ import TauCeti.Algebra.Category.FGModuleCat.RepresentationFinite
 import TauCeti.Algebra.Category.ModuleCat.Injective.LeftAlmostSplit
 import TauCeti.Algebra.Category.ModuleCat.KrullSchmidt
 import TauCeti.CategoryTheory.AlmostSplit.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Brauer–Thrall conjecture
 
-The **first Brauer–Thrall conjecture**, proved by Roiter, says that an algebra whose finitely
+The *first Brauer–Thrall conjecture*, proved by Roiter, says that an algebra whose finitely
 generated indecomposable modules have bounded length has only finitely many of them up to
 isomorphism. This file proves it for Artin algebras, finite algebras over a commutative Artinian
 ring, through Auslander's argument with almost-split sequences and the Harada–Sai lemma:
@@ -33,31 +36,31 @@ ring, through Auslander's argument with almost-split sequences and the Harada–
 * every nonzero module receives a nonzero morphism from an indecomposable summand of the ring;
 * such a morphism, unless it is an isomorphism, factors through a left almost split map, whose
   target has finitely many indecomposable summands;
-* a chain of `2 ^ b - 1` non-isomorphisms between indecomposable modules of length at most `b`
+* a chain of $`2^b - 1` non-isomorphisms between indecomposable modules of length at most $`b`
   vanishes by the Harada–Sai lemma, so the factoring process stops after finitely many steps.
 
 At an indecomposable injective module, which starts no almost-split sequence, the left almost split
-map is `TauCeti.exists_isAtom_isLeftAlmostSplit_ofHom_mkQ`. Over any Artinian ring, the conjecture
-therefore holds as soon as every finitely generated indecomposable non-injective module has a left
-almost split map with finitely generated target
-(`TauCeti.isRepresentationFinite_of_length_le_of_isLeftAlmostSplit`). Over an Artin algebra this
-is the existence half of the Auslander–Reiten theorem,
-`ModuleCat.exists_isAlmostSplit_of_not_injective`.
+map is {name}`TauCeti.exists_isAtom_isLeftAlmostSplit_ofHom_mkQ`. Over any Artinian ring, the
+conjecture therefore holds as soon as every finitely generated indecomposable non-injective module
+has a left almost split map with finitely generated target
+({forward}`TauCeti.isRepresentationFinite_of_length_le_of_isLeftAlmostSplit`). Over an Artin algebra
+this is the existence half of the Auslander–Reiten theorem,
+{name}`ModuleCat.exists_isAlmostSplit_of_not_injective`.
 
 ## Main results
 
-* `TauCeti.isRepresentationFinite_of_length_le`: **the first Brauer–Thrall conjecture** for an Artin
-  algebra.
-* `TauCeti.isRepresentationFinite_iff_exists_length_le`: an Artin algebra is
+* {forward}`TauCeti.isRepresentationFinite_of_length_le`: *the first Brauer–Thrall conjecture* for
+  an Artin algebra.
+* {forward}`TauCeti.isRepresentationFinite_iff_exists_length_le`: an Artin algebra is
   representation-finite exactly when the lengths of its finitely generated indecomposable modules
   are bounded.
-* `TauCeti.isRepresentationFinite_of_length_le_fgModuleCat`: the first Brauer–Thrall conjecture,
-  with the bound stated on the indecomposable objects of `mod A`.
+* {forward}`TauCeti.isRepresentationFinite_of_length_le_fgModuleCat`: the first Brauer–Thrall
+  conjecture, with the bound stated on the indecomposable objects of $`\operatorname{mod}(A)`.
 
 ## References
 
-* M. Auslander, *Representation theory of Artin algebras II*, Comm. Algebra 1 (1974), 269–310.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, _Representation theory of Artin algebras II_, Comm. Algebra 1 (1974), 269–310.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Corollary VI.1.5.
 * A. V. Roiter, *Unboundedness of the dimensions of the indecomposable representations of an
   algebra which has infinitely many indecomposable representations*, Izv. Akad. Nauk SSSR
@@ -74,10 +77,10 @@ universe u v w
 
 variable {A : Type v} [Ring A]
 
-/-- **The first Brauer–Thrall conjecture from left almost split maps.** Let `A` be an Artinian ring
-over which every finitely generated indecomposable non-injective module has a left almost split map
-with finitely generated target. If the finitely generated indecomposable modules have bounded
-length, then `A` is representation-finite. -/
+/-- *The first Brauer–Thrall conjecture from left almost split maps.* Let {lean}`A` be an Artinian
+ring over which every finitely generated indecomposable non-injective module has a left almost split
+map with finitely generated target. If the finitely generated indecomposable modules have bounded
+length, then {lean}`A` is representation-finite. -/
 theorem isRepresentationFinite_of_length_le_of_isLeftAlmostSplit [IsArtinianRing A] (b : ℕ)
     (hlen : ∀ M : ModuleCat.{max v w} A, Module.Finite A M → Indecomposable M →
       Module.length A M ≤ b)
@@ -124,7 +127,7 @@ theorem isRepresentationFinite_of_length_le_of_isLeftAlmostSplit [IsArtinianRing
   obtain ⟨j, f, hj⟩ := (ModuleCat.isSeparator A).exists_hom_ne_zero_of_iso_biproduct e hi.1
   exact hSmem M ⟨hf, hi⟩ (P j) ⟨j, rfl⟩ f hj
 
-/-- **The first Brauer–Thrall conjecture** for an Artin algebra: if the finitely generated
+/-- *The first Brauer–Thrall conjecture* for an Artin algebra: if the finitely generated
 indecomposable modules have bounded length, then there are only finitely many of them up to
 isomorphism. -/
 theorem isRepresentationFinite_of_length_le (R : Type u) [CommRing R] [IsArtinianRing R]
@@ -140,8 +143,8 @@ theorem isRepresentationFinite_of_length_le (R : Type u) [CommRing R] [IsArtinia
     ModuleCat.exists_isAlmostSplit_of_not_injective.{u, v, max v w} R N hi hinj
   exact ⟨E, i, hE, hS.isLeftAlmostSplit_f⟩
 
-/-- **An Artin algebra is representation-finite exactly when the lengths of its finitely
-generated indecomposable modules are bounded.** -/
+/-- *An Artin algebra is representation-finite exactly when the lengths of its finitely
+generated indecomposable modules are bounded.* -/
 theorem isRepresentationFinite_iff_exists_length_le (R : Type u) [CommRing R] [IsArtinianRing R]
     [Algebra R A] [Module.Finite R A] :
     IsRepresentationFinite.{max v w} A ↔
@@ -151,8 +154,9 @@ theorem isRepresentationFinite_iff_exists_length_le (R : Type u) [CommRing R] [I
   exact ⟨IsRepresentationFinite.exists_length_le,
     fun ⟨b, hb⟩ ↦ isRepresentationFinite_of_length_le.{u, v, w} R b hb⟩
 
-/-- **The first Brauer–Thrall conjecture in `mod A`**: if the indecomposable objects of
-`FGModuleCat A` over an Artin algebra have bounded length, then `A` is representation-finite. -/
+/-- *The first Brauer–Thrall conjecture in $`\operatorname{mod}(A)`*: if the indecomposable objects
+of {lean}`FGModuleCat A` over an Artin algebra have bounded length, then {lean}`A` is
+representation-finite. -/
 theorem isRepresentationFinite_of_length_le_fgModuleCat (R : Type u) [CommRing R]
     [IsArtinianRing R] [Algebra R A] [Module.Finite R A] (b : ℕ)
     (h : ∀ X : FGModuleCat.{max v w} A, Indecomposable X.obj → Module.length A X.obj ≤ b) :

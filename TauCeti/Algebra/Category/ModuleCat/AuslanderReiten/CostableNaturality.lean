@@ -9,22 +9,25 @@ public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Formula
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.StableEquivalence
 public import TauCeti.Algebra.Category.ModuleCat.Ext.FiniteLength
 
+set_option doc.verso true
+
 /-!
 # Naturality of the Auslander–Reiten formula in the presented module
 
-For a finitely presented module `X`, the Auslander–Reiten formula identifies the dual of
-`Ext¹(X, N)` with morphisms `N ⟶ D Tr X` modulo maps factoring through injectives. For a map
-`t : X ⟶ X'` lifted to finite projective presentations, the dual of pullback along `t`
-corresponds to postcomposition with the class of `D Tr(t)`.
+For a finitely presented module $`X`, the Auslander–Reiten formula identifies the dual of
+$`\operatorname{Ext}^1(X, N)` with morphisms $`N \longrightarrow D \operatorname{Tr} X` modulo maps
+factoring through injectives. For a map $`t : X \longrightarrow X'` lifted to finite projective
+presentations, the dual of pullback along $`t` corresponds to postcomposition with the class of
+$`D \operatorname{Tr}(t)`.
 
-The stable translate makes the presentation-level formula independent of a choice of lifts.
-The resulting pairing is natural in both variables. Matlis biduality turns the pairing into
-the first Auslander–Reiten formula when `Ext¹(X, N)` has finite length over the base ring.
+The stable translate makes the presentation-level formula independent of a choice of lifts. The
+resulting pairing is natural in both variables. Matlis biduality turns the pairing into the first
+Auslander–Reiten formula when $`\operatorname{Ext}^1(X, N)` has finite length over the base ring.
 This holds for finitely generated modules over an Artin algebra.
 
 ## References
 
-* H. Krause, *A short proof for Auslander's defect formula*, Linear Algebra Appl. **365**
+* H. Krause, _A short proof for Auslander's defect formula_, Linear Algebra Appl. *365*
   (2003), 267–270, second Corollary, p. 269.
 -/
 
@@ -43,8 +46,8 @@ open scoped ModuleCat.Algebra
 
 local notation "S" => ExactStructure.abelian (ModuleCat A)
 
-/-- The Auslander–Reiten pairing for the stable translate `τ`. Maps from `N` to `τX`
-modulo injectives identify with the dual of `Ext¹(X, N)`. -/
+/-- The Auslander–Reiten pairing for the stable translate $`\tau`. Maps from {lean}`N` to $`\tau X`
+modulo injectives identify with the dual of $`\operatorname{Ext}^1(X, N)`. -/
 noncomputable def stableAuslanderReitenFormula
     (X : FinitelyPresentedStableModule.{u, max u v} A) (N : ModuleCat.{max u v} A) :
     ((S).injectiveStableFunctor.obj N ⟶ (stableTranslate R A E).obj X) ≃ₗ[R]
@@ -67,8 +70,8 @@ theorem stableAuslanderReitenFormula_apply
   simp only [stableAuslanderReitenFormula, LinearEquiv.trans_apply, Linear.homCongr_apply,
     Iso.refl_inv, Category.id_comp]
 
-/-- On the stable class of a map `b` to the dual transpose of the chosen presentation, the stable
-pairing evaluates the Auslander–Reiten form on the pushout along `b`. -/
+/-- On the stable class of a map {lean}`b` to the dual transpose of the chosen presentation, the
+stable pairing evaluates the Auslander–Reiten form on the pushout along {lean}`b`. -/
 @[simp]
 theorem stableAuslanderReitenFormula_map_comp_inv
     (X : FinitelyPresentedStableModule.{u, max u v} A) {N : ModuleCat.{max u v} A}
@@ -92,8 +95,8 @@ theorem exists_map_comp_stableTranslateObjIsoMatlisDualTranspose_inv_eq
     (a ≫ (stableTranslateObjIsoMatlisDualTranspose (R := R) (E := E) X).hom)
   exact ⟨b, by rw [hb, Category.assoc, Iso.hom_inv_id, Category.comp_id]⟩
 
-/-- In the stable pairing, pullback along `t` corresponds to postcomposition with the translate
-of its stable class. -/
+/-- In the stable pairing, pullback along {lean}`t` corresponds to postcomposition with the
+translate of its stable class. -/
 @[simp]
 theorem stableAuslanderReitenFormula_pullback
     {X X' : FinitelyPresentedStableModule.{u, max u v} A} (t : X.obj.as ⟶ X'.obj.as)
@@ -143,11 +146,11 @@ theorem stableAuslanderReitenFormula_pushout
 
 variable (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 
-/-- **The first Auslander–Reiten formula.** If `Ext¹(X, N)` has finite length over `R`, it is
-the Matlis dual of maps from `N` to `τX` modulo injectives.
-Here `τ` is the stable translate `D Tr`, and the dual is taken with respect to an injective
-`R`-module `E` whose socle contains one copy of each simple `R`-module. Yoneda extensions are
-computed in `ModuleCat A`. -/
+/-- *The first Auslander–Reiten formula.* If $`\operatorname{Ext}^1(X, N)` has finite length over
+{lean}`R`, it is the Matlis dual of maps from {lean}`N` to $`\tau X` modulo injectives. Here $`\tau`
+is the stable translate $`D \operatorname{Tr}`, and the dual is taken with respect to an injective
+{lean}`R`-module {lean}`E` whose socle contains one copy of each simple {lean}`R`-module. Yoneda
+extensions are computed in {lean}`ModuleCat A`. -/
 noncomputable def ext1EquivDualCostableHom
     (X : FinitelyPresentedStableModule.{u, max u v} A) (N : ModuleCat.{max u v} A)
     (h : IsFiniteLength R ((S).Ext1 X.obj.as N)) :
@@ -181,7 +184,7 @@ theorem ext1EquivDualCostableHom_map_comp_inv
       ModuleCat.auslanderReitenForm R E X.presentation (ξ.pushout a) := by
   rw [ext1EquivDualCostableHom_apply_apply, stableAuslanderReitenFormula_map_comp_inv]
 
-/-- Pullback along `t` corresponds to the dual of postcomposition with the translate of its
+/-- Pullback along {lean}`t` corresponds to the dual of postcomposition with the translate of its
 stable class. -/
 theorem ext1EquivDualCostableHom_pullback
     {X X' : FinitelyPresentedStableModule.{u, max u v} A} (t : X.obj.as ⟶ X'.obj.as)
@@ -210,7 +213,7 @@ theorem ext1EquivDualCostableHom_pushout
 variable [IsArtinianRing R] [Module.Finite R A]
 
 /-- The first Auslander–Reiten formula for finitely generated modules over an Artin algebra,
-where `Ext¹(X, N)` has finite length over the base ring. -/
+where $`\operatorname{Ext}^1(X, N)` has finite length over the base ring. -/
 noncomputable def ext1EquivDualCostableHomOfArtinAlgebra
     (X : FinitelyPresentedStableModule.{u, max u v} A) (N : ModuleCat.{max u v} A)
     [Module.Finite A N] :

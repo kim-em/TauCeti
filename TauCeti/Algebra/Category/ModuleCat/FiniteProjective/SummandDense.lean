@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.StableEquivalent
 public import TauCeti.CategoryTheory.Functor.SummandDense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars is summand-dense on finitely generated projective modules
 
-Let `f : R →+* S` be a homomorphism of possibly noncommutative rings. Extension of scalars
-`T_f : P ↦ S ⊗_R P` on finitely generated projective modules is summand-dense: every finitely
-generated projective `S`-module `Q` has a complement `N` with `Q ⊕ N ≅ Sⁿ`, and `Sⁿ ≅ S ⊗_R Rⁿ` is
-the extension of a free module. This is the hypothesis under which the relative Grothendieck group
-of `T_f` fits into the exact sequence `K₀(T_f) → K₀(R) → K₀(S)`.
+Let $`f \colon R \to S` be a homomorphism of possibly noncommutative rings. Extension of scalars
+$`T_f \colon P \mapsto S \otimes_R P` on finitely generated projective modules is summand-dense:
+every finitely generated projective $`S`-module $`Q` has a complement $`N` with
+$`Q \oplus N \cong S^n`, and $`S^n \cong S \otimes_R R^n` is the extension of a free module. This is
+the hypothesis under which the relative Grothendieck group of $`T_f` fits into the exact sequence
+$`K_0(T_f) \to K_0(R) \to K_0(S)`.
 
 ## Main results
 
-* `RingHom.isSummandDense_finiteProjectiveModulesExtendScalars`: extension of scalars along a
-  ring homomorphism is summand-dense on finitely generated projective modules.
+* {forward}`RingHom.isSummandDense_finiteProjectiveModulesExtendScalars`: extension of scalars along
+  a ring homomorphism is summand-dense on finitely generated projective modules.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Exercise 2.17 (cofinal functors).
 -/
 
@@ -38,9 +42,9 @@ variable {R S : Type u} [Ring R] [Ring S]
 
 namespace RingHom
 
-/-- **Extension of scalars is summand-dense** on finitely generated projective modules: every
-finitely generated projective `S`-module `Q` is a direct summand of a free module `Sⁿ`, which is
-the extension of scalars of `Rⁿ`. -/
+/-- *Extension of scalars is summand-dense* on finitely generated projective modules: every finitely
+generated projective {lean}`S`-module $`Q` is a direct summand of a free module $`S^n`, which is the
+extension of scalars of $`R^n`. -/
 instance isSummandDense_finiteProjectiveModulesExtendScalars (f : R →+* S) :
     f.finiteProjectiveModulesExtendScalars.IsSummandDense where
   exists_biprod_mem_essImage Q := by

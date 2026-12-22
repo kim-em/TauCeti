@@ -13,14 +13,16 @@ import Mathlib.Algebra.Category.ModuleCat.Ulift
 import Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Testing monomorphisms of coefficient functors on prime quotients
 
-Let `η : F ⟶ G` be a natural transformation out of the category of modules over a
+Let $`\eta : F \longrightarrow G` be a natural transformation out of the category of modules over a
 Noetherian commutative ring into an abelian category in which monomorphisms
 are stable under filtered colimits.
-If `F` is left exact and preserves filtered colimits and
-`G` preserves monomorphisms, then monicity of `η.app` can be checked on the prime
+If $`F` is left exact and preserves filtered colimits and
+$`G` preserves monomorphisms, then monicity of the components $`\eta_M` can be checked on the prime
 quotients alone. Over a domain of dimension at most one it suffices to test the
 fraction field and the quotients by maximal ideals.
 
@@ -29,11 +31,12 @@ of PEL-type Shimura varieties*, proof of Proposition 7.1.2.14. A Fourier–Jacob
 takes values in an invariant submodule of an infinite product. Only the source of the
 expansion has to commute with filtered colimits.
 
-The two reductions also apply separately. For finitely generated modules the prime-quotient
-test uses Mathlib's `IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime` and needs
-no filtered-colimit hypotheses. Over any ring, `CategoryTheory.NatTrans.mono_app_of_forall_finite`
-reduces monicity on all modules to monicity on finitely generated modules by writing each
-module as the filtered union of its finite spans. This step does not require left exactness.
+The two reductions also apply separately. For finitely generated modules the prime-quotient test
+uses Mathlib's {name}`IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime` and needs no
+filtered-colimit hypotheses. Over any ring,
+{name}`CategoryTheory.NatTrans.mono_app_of_forall_finite` reduces monicity on all modules to
+monicity on finitely generated modules by writing each module as the filtered union of its finite
+spans. This step does not require left exactness.
 -/
 
 public section
@@ -48,10 +51,10 @@ variable {C : Type*} [Category* C]
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] [Abelian C]
 
-/-- Over a commutative Noetherian ring, let `F` be left exact and `G` preserve monomorphisms,
-both with values in an abelian category. If `η` is monic on modules linearly equivalent to
-prime quotients, it is monic on every finitely generated module. The module and ring universes
-may differ, and neither functor needs to preserve filtered colimits. -/
+/-- Over a commutative Noetherian ring, let {lean}`F` be left exact and {lean}`G` preserve
+monomorphisms, both with values in an abelian category. If {lean}`η` is monic on modules linearly
+equivalent to prime quotients, it is monic on every finitely generated module. The module and ring
+universes may differ, and neither functor needs to preserve filtered colimits. -/
 theorem mono_app_of_finite_of_mono_primeQuotient
     {F G : ModuleCat.{v} R ⥤ C} [PreservesFiniteLimits F] [G.PreservesMonomorphisms]
     (η : F ⟶ G) (h : ∀ (N : ModuleCat.{v} R) (p : PrimeSpectrum R),
@@ -80,9 +83,10 @@ variable [MorphismProperty.IsStableUnderFilteredColimits.{max u v, max u v}
   {F G : ModuleCat.{max u v} R ⥤ C} [PreservesFiniteLimits F]
   [PreservesFilteredColimitsOfSize.{max u v, max u v} F] [G.PreservesMonomorphisms]
 
-/-- Over a commutative Noetherian ring, suppose the codomain is abelian and monomorphisms
-are stable under filtered colimits. If `F` is left exact and preserves filtered colimits and
-`G` preserves monomorphisms, monicity of `η` on prime quotients implies monicity on all modules. -/
+/-- Over a commutative Noetherian ring, suppose the codomain is abelian and monomorphisms are stable
+under filtered colimits. If {lean}`F` is left exact and preserves filtered colimits and {lean}`G`
+preserves monomorphisms, monicity of {lean}`η` on prime quotients implies monicity on all modules.
+-/
 theorem mono_app_of_mono_primeQuotient (η : F ⟶ G)
     (h : ∀ p : PrimeSpectrum R, Mono (η.app (ModuleCat.of R (ULift.{v} (R ⧸ p.asIdeal)))))
     (M : ModuleCat.{max u v} R) : Mono (η.app M) := by
@@ -94,7 +98,7 @@ theorem mono_app_of_mono_primeQuotient (η : F ⟶ G)
   let i := (e.trans ULift.moduleEquiv.{_, _, v}.symm).toModuleIso
   exact mono_of_mono_fac (η.naturality i.hom).symm
 
-/-- Under the hypotheses of `mono_app_of_mono_primeQuotient`, suppose the ring has no zero
+/-- Under the hypotheses of {name}`mono_app_of_mono_primeQuotient`, suppose the ring has no zero
 divisors and dimension at most one, as for a field or a Dedekind domain. Monicity on the
 fraction ring and all maximal quotients then implies monicity on every module. -/
 theorem mono_app_of_mono_fractionRing_of_mono_maximalQuotient

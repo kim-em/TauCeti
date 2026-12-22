@@ -20,51 +20,63 @@ import TauCeti.Topology.LocallyConstant.Algebra
 import TauCeti.Topology.LocallyConstant.CharFn
 import TauCeti.Topology.LocallyConstant.Connected
 import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduced `K₀`, clopen section partitions, and semilocal / PID rank classifications
+# Reduced $`K_0`, clopen section partitions, and semilocal / PID rank classifications
 
-Building on the locally constant rank homomorphism `TauCeti.FiniteProjectiveModules.rank`, its
-section `TauCeti.FiniteProjectiveModules.rankSection`, and their scalar-extension naturality from
-`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.StalkRank`, this file records:
+Building on the locally constant rank homomorphism {name}`TauCeti.FiniteProjectiveModules.rank`, its
+section {name}`TauCeti.FiniteProjectiveModules.rankSection`, and their scalar-extension naturality
+from {module}`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.StalkRank`, this file
+records:
 
-* Partition formulas and the realization of `rankSection` on `ℕ`-valued functions via
-  `PrimeSpectrum.ClopenGlued`.
-* The reduced `K₀` ideal `TauCeti.FiniteProjectiveModules.reducedK0 R := RingHom.ker (rank R)` and
-  the additive splitting `TauCeti.FiniteProjectiveModules.splitK0EquivProdReducedK0` of
-  `K₀(proj R)` into `LocallyConstant (PrimeSpectrum R) ℤ × reducedK0 R`.
-* Vanishing of `reducedK0 R` for semilocal rings and rings whose finitely generated projective
-  modules are stably free, the integer ring isomorphism
-  `TauCeti.FiniteProjectiveModules.rankEquivIntOfFiniteMaximalSpectrum` for connected semilocal
-  rings, and stalk-rank evaluation of the stably free and PID ring isomorphisms from `KZero.Ring`.
+* Partition formulas and the realization of
+  {forward_lean (ns := TauCeti.FiniteProjectiveModules)}`rankSection` on $`\mathbb{N}`-valued
+  functions via {name}`PrimeSpectrum.ClopenGlued`.
+* The reduced $`K_0` ideal {forward}`TauCeti.FiniteProjectiveModules.reducedK0` of $`R`, defined as
+  {forward_lean (ns := TauCeti.FiniteProjectiveModules)}`RingHom.ker (rank R)` and the additive
+  splitting {forward}`TauCeti.FiniteProjectiveModules.splitK0EquivProdReducedK0` of
+  $`K_0(\operatorname{proj}(R))` into
+  $`\operatorname{LocallyConstant}(\operatorname{PrimeSpectrum}(R), \mathbb{Z}) \times \operatorname{reducedK0}(R)`.
+* Vanishing of {forward_lean (ns := TauCeti.FiniteProjectiveModules)}`reducedK0 R` for semilocal
+  rings and rings whose finitely generated projective modules are stably free, the integer ring
+  isomorphism {forward}`TauCeti.FiniteProjectiveModules.rankEquivIntOfFiniteMaximalSpectrum` for
+  connected semilocal rings, and stalk-rank evaluation of the stably free and PID ring isomorphisms
+  from {module}`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Ring`.
 
 ## Main definitions
 
-* `TauCeti.FiniteProjectiveModules.reducedK0`: the ideal `RingHom.ker (rank R)` of rank-zero
-  classes, together with the splitting `splitK0EquivProdReducedK0`.
-* `TauCeti.FiniteProjectiveModules.rankEquivIntOfFiniteMaximalSpectrum`: the ring isomorphism
-  `K₀(proj R) ≃+* ℤ` for a commutative semilocal ring with connected prime spectrum (including all
-  commutative local rings).
+* {forward}`TauCeti.FiniteProjectiveModules.reducedK0`: the ideal $`\ker(\operatorname{rank}(R))` of
+  rank-zero classes, together with the splitting
+  {forward (full := TauCeti.FiniteProjectiveModules.splitK0EquivProdReducedK0)}`splitK0EquivProdReducedK0`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankEquivIntOfFiniteMaximalSpectrum`: the ring
+  isomorphism $`K_0(\operatorname{proj}(R)) \simeq_{+*} \mathbb{Z}` for a commutative semilocal ring
+  with connected prime spectrum (including all commutative local rings).
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveModules.rankSection_eq_sum_of_partition` and
-  `TauCeti.FiniteProjectiveModules.rankSection_map_natCast`: partition and clopen-glued module
-  formulas for `rankSection`.
-* `TauCeti.FiniteProjectiveModules.reducedK0_eq_bot_of_rankSection_comp_rank`: kernel vanishing
-  when `rankSection R` is a left inverse to `rank R`.
-* `TauCeti.FiniteProjectiveModules.reducedK0_eq_bot_of_finite_maximalSpectrum` and
-  `reducedK0_eq_bot_of_forall_isStablyFree`: vanishing of reduced `K₀` for semilocal rings and rings
-  whose finitely generated projective modules are stably free.
-* `TauCeti.FiniteProjectiveModules.rankEquivIntOfForallIsStablyFree_apply`,
-  `rankEquivIntOfFiniteMaximalSpectrum_apply`, and `rankEquivIntOfIsPrincipalIdealRing_apply`:
-  evaluation of the integer rank equivalences via `rank`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankSection_eq_sum_of_partition` and
+  {forward}`TauCeti.FiniteProjectiveModules.rankSection_map_natCast`: partition and clopen-glued
+  module formulas for {forward_lean (ns := TauCeti.FiniteProjectiveModules)}`rankSection`.
+* {forward}`TauCeti.FiniteProjectiveModules.reducedK0_eq_bot_of_rankSection_comp_rank`: kernel
+  vanishing when $`\operatorname{rankSection}(R)` is a left inverse to $`\operatorname{rank} R`.
+* {forward}`TauCeti.FiniteProjectiveModules.reducedK0_eq_bot_of_finite_maximalSpectrum` and
+  {forward (full := TauCeti.FiniteProjectiveModules.reducedK0_eq_bot_of_forall_isStablyFree)}`reducedK0_eq_bot_of_forall_isStablyFree`:
+  vanishing of reduced $`K_0` for semilocal rings and rings whose finitely generated projective
+  modules are stably free.
+* {forward}`TauCeti.FiniteProjectiveModules.rankEquivIntOfForallIsStablyFree_apply`,
+  {forward (full := TauCeti.FiniteProjectiveModules.rankEquivIntOfFiniteMaximalSpectrum_apply)}`rankEquivIntOfFiniteMaximalSpectrum_apply`,
+  and
+  {forward (full := TauCeti.FiniteProjectiveModules.rankEquivIntOfIsPrincipalIdealRing_apply)}`rankEquivIntOfIsPrincipalIdealRing_apply`:
+  evaluation of the integer rank equivalences via $`\operatorname{rank}`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §2,
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §2,
   Lemmas 2.2–2.3 and Corollary 2.6.2, pp. 71–75.
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, §§1.1–1.3.
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, §§1.1–1.3.
 -/
 
 public section
@@ -128,8 +140,8 @@ theorem of_clopenProjective_finset_sup {ι : Type*} (s : Finset ι)
   hdisj.map_finset_sup (fun V ↦ SplitK0.of.{u} (clopenProjective R V))
     (of_clopenProjective_bot R) fun _ _ h ↦ of_clopenProjective_sup_of_disjoint R h
 
-/-- `rankSection R g` is computed by any finite clopen partition of `Spec R` on which `g` is
-constant on each piece. -/
+/-- {lean}`rankSection R g` is computed by any finite clopen partition of $`\operatorname{Spec} R`
+on which {lean}`g` is constant on each piece. -/
 theorem rankSection_eq_sum_of_partition (g : LocallyConstant (PrimeSpectrum R) ℤ)
     {ι : Type*} (s : Finset ι) (U : ι → Clopens (PrimeSpectrum R)) (c : ι → ℤ)
     (hdisj : (s : Set ι).PairwiseDisjoint U) (hcover : s.sup U = ⊤)
@@ -144,7 +156,8 @@ theorem rankSection_const (n : ℤ) :
     rankSection R (LocallyConstant.const (PrimeSpectrum R) n) = n := by
   simpa [LocallyConstant.intCast_eq_const] using map_intCast (rankSection R) n
 
-/-- The finite-projective object `R ⧸ (1 - e_{f⁻¹{k}})` repeated `k` times for a rank fiber `k`. -/
+/-- The finite-projective object $`R / (1 - e_{f^{-1}\{k\}})` repeated {lean}`k` times for a rank
+fiber {lean}`k`. -/
 private noncomputable def clopenRankPiece (f : LocallyConstant (PrimeSpectrum R) ℕ) (k : ℕ) :
     (finiteProjectiveModules R).FullSubcategory :=
   ⟨ModuleCat.of R (Fin k → (clopenProjective R (f.fiberClopens k)).obj),
@@ -156,8 +169,8 @@ private theorem clopenRankPiece_obj (f : LocallyConstant (PrimeSpectrum R) ℕ) 
       ModuleCat.of R (Fin k → (clopenProjective R (f.fiberClopens k)).obj) :=
   (rfl)
 
-/-- On a nonnegative locally constant function `f : Spec R → ℕ`, the rank section produces the
-class of the clopen-glued module `PrimeSpectrum.ClopenGlued f`. -/
+/-- On a nonnegative locally constant function $`f : \operatorname{Spec} R \to \mathbb{N}`, the rank
+section produces the class of the clopen-glued module {lean}`PrimeSpectrum.ClopenGlued f`. -/
 theorem rankSection_map_natCast (f : LocallyConstant (PrimeSpectrum R) ℕ) :
     rankSection R (f.map (Nat.cast : ℕ → ℤ)) = SplitK0.of.{u} (clopenRankObj R f) := by
   let s := f.range_finite.toFinset
@@ -186,14 +199,15 @@ theorem rankSection_map_natCast (f : LocallyConstant (PrimeSpectrum R) ℕ) :
 
 end RankSection
 
-/-! ### Reduced `K₀` and split exactness -/
+/-! ### Reduced $`K_0` and split exactness -/
 
 section ReducedK0
 
 variable (R : Type u) [CommRing R]
 
-/-- **Reduced `K₀` of a commutative ring.** The ideal `reducedK0 R := ker(rank R)` of virtual
-finitely generated projective modules of locally constant rank zero. -/
+/-- *Reduced $`K_0` of a commutative ring.* The ideal
+$`\operatorname{reducedK0}(R) := \ker(\operatorname{rank}(R))` of virtual finitely generated
+projective modules of locally constant rank zero. -/
 noncomputable def reducedK0 : Ideal (SplitK0.{u} (finiteProjectiveModules R).FullSubcategory) :=
   RingHom.ker (rank R)
 
@@ -204,8 +218,9 @@ theorem mem_reducedK0_iff {x : SplitK0.{u} (finiteProjectiveModules R).FullSubca
   Iff.rfl
 
 variable {R} in
-/-- A class lies in `reducedK0 R` if and only if its scalar extension along the canonical ring
-homomorphism to `Localization.AtPrime p.asIdeal` vanishes for every prime `p`. -/
+/-- A class lies in {lean}`reducedK0 R` if and only if its scalar extension along the canonical ring
+homomorphism to {name}`Localization.AtPrime` of the ideal {name}`PrimeSpectrum.asIdeal` of $`p`
+vanishes for every prime $`p`. -/
 theorem mem_reducedK0_iff_forall_localization
     {x : SplitK0.{u} (finiteProjectiveModules R).FullSubcategory} :
     x ∈ reducedK0 R ↔ ∀ p : PrimeSpectrum R,
@@ -213,8 +228,9 @@ theorem mem_reducedK0_iff_forall_localization
         0 :=
   mem_reducedK0_iff.trans (rank_eq_zero_iff_forall_extend_eq_zero x)
 
-/-- **Splitting of `K₀(proj R)`.** The rank homomorphism and its clopen section split
-`K₀(proj R)` additively into `LocallyConstant (PrimeSpectrum R) ℤ × reducedK0 R`. -/
+/-- *Splitting of $`K_0(\operatorname{proj}(R))`.* The rank homomorphism and its clopen section
+split $`K_0(\operatorname{proj}(R))` additively into
+{lean}`LocallyConstant (PrimeSpectrum R) ℤ × reducedK0 R`. -/
 noncomputable def splitK0EquivProdReducedK0 :
     SplitK0.{u} (finiteProjectiveModules R).FullSubcategory ≃+
       LocallyConstant (PrimeSpectrum R) ℤ × reducedK0 R where
@@ -251,20 +267,21 @@ section Classification
 
 variable (R : Type u) [CommRing R]
 
-/-- Whenever `rankSection R` is a left inverse to `rank R`, the reduced `K₀` ideal vanishes. -/
+/-- Whenever {lean}`rankSection R` is a left inverse to {lean}`rank R`, the reduced $`K_0` ideal
+vanishes. -/
 theorem reducedK0_eq_bot_of_rankSection_comp_rank
     (h : (rankSection R).comp (rank R) = RingHom.id _) :
     reducedK0 R = ⊥ :=
   (RingHom.injective_iff_ker_eq_bot _).1
     (Function.LeftInverse.injective (g := rankSection R) (DFunLike.congr_fun h))
 
-/-- The reduced `K₀` ideal of a commutative semilocal ring vanishes. -/
+/-- The reduced $`K_0` ideal of a commutative semilocal ring vanishes. -/
 theorem reducedK0_eq_bot_of_finite_maximalSpectrum [Finite (MaximalSpectrum R)] :
     reducedK0 R = ⊥ :=
   (RingHom.injective_iff_ker_eq_bot _).1 (rank_injective R)
 
-/-- If every finitely generated projective `R`-module is stably free, then `rankSection R` is a
-left inverse to `rank R`. -/
+/-- If every finitely generated projective {lean}`R`-module is stably free, then
+{lean}`rankSection R` is a left inverse to {lean}`rank R`. -/
 theorem rankSection_comp_rank_of_forall_isStablyFree
     (h : ∀ P : (finiteProjectiveModules R).FullSubcategory, Module.IsStablyFree R P.obj) :
     (rankSection R).comp (rank R) = RingHom.id _ := by
@@ -275,8 +292,8 @@ theorem rankSection_comp_rank_of_forall_isStablyFree
     rw [RingHom.comp_apply, RingHom.id_apply, splitK0_of_finiteProjectiveModulesRegular R,
       zsmul_one, map_intCast, map_intCast]
 
-/-- If every finitely generated projective `R`-module is stably free, then the reduced `K₀` ideal
-of `R` vanishes. -/
+/-- If every finitely generated projective {lean}`R`-module is stably free, then the reduced $`K_0`
+ideal of {lean}`R` vanishes. -/
 theorem reducedK0_eq_bot_of_forall_isStablyFree
     (h : ∀ P : (finiteProjectiveModules R).FullSubcategory, Module.IsStablyFree R P.obj) :
     reducedK0 R = ⊥ :=
@@ -290,9 +307,9 @@ theorem rankEquivIntOfForallIsStablyFree_apply [Nontrivial R]
   obtain ⟨z, rfl⟩ := exists_zsmul_of_finiteProjectiveModulesRegular_eq R h x
   simp [splitK0_of_finiteProjectiveModulesRegular R, LocallyConstant.intCast_eq_const]
 
-/-- **Connected semilocal / local `K₀` classification.** Over a commutative semilocal ring with
+/-- *Connected semilocal / local $`K_0` classification.* Over a commutative semilocal ring with
 connected prime spectrum (in particular, over any commutative local ring), stalk rank gives a ring
-isomorphism `K₀(proj R) ≃+* ℤ`. -/
+isomorphism $`K_0(\operatorname{proj}(R)) \simeq_{+*} \mathbb{Z}`. -/
 noncomputable def rankEquivIntOfFiniteMaximalSpectrum
     [Finite (MaximalSpectrum R)] [ConnectedSpace (PrimeSpectrum R)] :
     SplitK0.{u} (finiteProjectiveModules R).FullSubcategory ≃+* ℤ :=

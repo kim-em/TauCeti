@@ -12,19 +12,26 @@ public import Mathlib.RingTheory.Artinian.Module
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 import Mathlib.Algebra.Category.ModuleCat.Subobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Artinian modules as an object property of `ModuleCat`
+# Artinian modules as an object property of {name}`ModuleCat`
 
 This file bridges Mathlib's categorical Artinian object property
-`CategoryTheory.isArtinianObject : ObjectProperty (ModuleCat R)` with `IsArtinian R M` via
-`ModuleCat.subobjectModule M` (`ModuleCat.isArtinianObject_iff`) and records its closure under
-quotients and finite products (supplementing Mathlib's closure under subobjects and zero objects).
+{name}`CategoryTheory.isArtinianObject`, an
+{name (full := CategoryTheory.ObjectProperty)}`ObjectProperty` of {name}`ModuleCat` $`R`, with
+{name}`IsArtinian` $`R` $`M` via {name}`ModuleCat.subobjectModule` $`M`
+({forward}`ModuleCat.isArtinianObject_iff`) and records its closure under quotients and finite
+products (supplementing Mathlib's closure under subobjects and zero objects).
 
 As a consequence, the full subcategory
-`(CategoryTheory.isArtinianObject (C := ModuleCat R)).FullSubcategory` is abelian (via
-`Mathlib.CategoryTheory.Abelian.Subcategory`), and its inclusion into `ModuleCat R` preserves
-finite limits and finite colimits (via `TauCeti.CategoryTheory.ObjectProperty.Kernels`).
+({name}`CategoryTheory.ObjectProperty.FullSubcategory`) of {name}`ModuleCat` $`R` on
+{name}`CategoryTheory.isArtinianObject` is abelian (via
+{module -checked}`Mathlib.CategoryTheory.Abelian.Subcategory`), and its inclusion into
+{name}`ModuleCat` $`R` preserves finite limits and finite colimits (via
+{module -checked}`TauCeti.CategoryTheory.ObjectProperty.Kernels`).
 -/
 
 public section
@@ -37,7 +44,8 @@ universe u v
 
 variable {R : Type v} [Ring R]
 
-/-- A bundled `R`-module is a categorical Artinian object iff it is an Artinian `R`-module. -/
+/-- A bundled {lean}`R`-module is a categorical Artinian object iff it is an Artinian
+{lean}`R`-module. -/
 @[simp]
 theorem isArtinianObject_iff (M : ModuleCat.{u} R) :
     isArtinianObject M ↔ IsArtinian R M :=

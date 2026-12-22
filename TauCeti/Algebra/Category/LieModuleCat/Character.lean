@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Algebra.Category.LieModuleCat.Finrank
 public import TauCeti.Algebra.Lie.Weights.FormalCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal character of virtual finite-dimensional Lie modules
 
-Let `L` be a Lie algebra over a field `K`. Finite-dimensional `L`-modules
-form the essentially small category `TauCeti.FGLieModuleCat K L` with binary biproducts, so they
-have a split Grothendieck group `TauCeti.SplitK0 (FGLieModuleCat K L)`: the group of virtual
-finite-dimensional representations `[M] - [N]`, with `[M ⊕ N] = [M] + [N]`.
+Let $`L` be a Lie algebra over a field $`K`. Finite-dimensional $`L`-modules form the essentially
+small category {name}`TauCeti.FGLieModuleCat` of $`K` and $`L` with binary biproducts, so they have
+a split Grothendieck group {name}`TauCeti.SplitK0` of {name}`TauCeti.FGLieModuleCat` $`K` $`L`: the
+group of virtual finite-dimensional representations $`[M] - [N]`, with $`[M \oplus N] = [M] + [N]`.
 
-For a nilpotent Lie subalgebra `H` of `L` (in the main application, a Cartan subalgebra) whose
+For a nilpotent Lie subalgebra $`H` of $`L` (in the main application, a Cartan subalgebra) whose
 generalized weights on finite-dimensional modules are linear (as in characteristic zero), the formal
-character `TauCeti.formalCharacter K H M` of a finite-dimensional module is an isomorphism
-invariant and additive on direct sums. It therefore descends to a homomorphism
-
-`TauCeti.FGLieModuleCat.characterK0 K H : SplitK0 (FGLieModuleCat K L) →+ ℤ[Module.Dual K H]`
-
-sending `[M] - [N]` to `ch M - ch N`. When `H` is triangularizable on every finite-dimensional
-module (for instance, when `K` is algebraically closed) the coefficients of the character of a
-virtual module add up to its dimension `TauCeti.FGLieModuleCat.finrankK0`. Let `K` have
-characteristic zero, `L` be finite-dimensional and Killing, and `H` be a Cartan subalgebra. If `H`
-is splitting (`IsTriangularizable K H L`), the character of a virtual module is supported on
-integral weights; if `K` is algebraically closed, it is invariant under the Weyl group.
+character {name}`TauCeti.formalCharacter` $`K` $`H` $`M` of a finite-dimensional module is an
+isomorphism invariant and additive on direct sums. It therefore descends to an additive
+homomorphism {forward}`TauCeti.FGLieModuleCat.characterK0` $`K` $`H` from
+{name}`TauCeti.SplitK0` ({name}`TauCeti.FGLieModuleCat` $`K` $`L`) to the group algebra
+{name}`AddMonoidAlgebra` ℤ ({name}`Module.Dual` $`K` $`H`), sending $`[M] - [N]` to
+$`\operatorname{ch}(M) - \operatorname{ch}(N)`. When $`H` is
+triangularizable on every finite-dimensional module (for instance, when $`K` is algebraically
+closed) the coefficients of the character of a virtual module add up to its dimension
+{name}`TauCeti.FGLieModuleCat.finrankK0`. Let $`K` have characteristic zero, $`L` be
+finite-dimensional and Killing, and $`H` be a Cartan subalgebra. If $`H` is splitting
+({name}`LieModule.IsTriangularizable` $`K` $`H` $`L`), the character of a virtual module is
+supported on integral weights; if $`K` is algebraically closed, it is invariant under the Weyl
+group.
 
 ## Main definitions
 
-* `TauCeti.FGLieModuleCat.characterK0`: the formal character of a virtual module.
+* {forward}`TauCeti.FGLieModuleCat.characterK0`: the formal character of a virtual module.
 
 ## Main results
 
-* `TauCeti.FGLieModuleCat.characterK0_splitK0_of`: the value on the class of a module.
-* `TauCeti.FGLieModuleCat.sum_characterK0_coeff_eq_finrankK0`: for a triangularizable `H`, the
-  augmentation of the character is the dimension `TauCeti.FGLieModuleCat.finrankK0`.
-* `TauCeti.FGLieModuleCat.isIntegralWeight_of_characterK0_coeff_ne_zero`: the character of a
-  virtual module is supported on integral weights.
-* `TauCeti.FGLieModuleCat.characterK0_coeff_weylGroup_smul`: the character of a virtual module is
-  Weyl invariant.
+* {forward}`TauCeti.FGLieModuleCat.characterK0_splitK0_of`: the value on the class of a module.
+* {forward}`TauCeti.FGLieModuleCat.sum_characterK0_coeff_eq_finrankK0`: for a triangularizable $`H`,
+  the augmentation of the character is the dimension {name}`TauCeti.FGLieModuleCat.finrankK0`.
+* {forward}`TauCeti.FGLieModuleCat.isIntegralWeight_of_characterK0_coeff_ne_zero`: the character of
+  a virtual module is supported on integral weights.
+* {forward}`TauCeti.FGLieModuleCat.characterK0_coeff_weylGroup_smul`: the character of a virtual
+  module is Weyl invariant.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Graduate Texts in Mathematics
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Graduate Texts in Mathematics
   129, Lecture 23, for the representation ring of a semisimple Lie algebra and its character
   homomorphism.
 -/
@@ -74,9 +79,9 @@ private noncomputable def characterInvariant :
   map_biprod M N := by
     rw [formalCharacter_congr ((biprodLieModuleEquiv M N).restrictLie H), formalCharacter_prod]
 
-/-- **The formal character of a virtual finite-dimensional Lie module**: the homomorphism on the
-split Grothendieck group sending `[M] - [N]` to `ch M - ch N`, the characters being read on the
-nilpotent Lie subalgebra `H`. -/
+/-- *The formal character of a virtual finite-dimensional Lie module*: the homomorphism on the split
+Grothendieck group sending $`[M] - [N]` to $`\operatorname{ch}(M) - \operatorname{ch}(N)`, the
+characters being read on the nilpotent Lie subalgebra {lean}`H`. -/
 noncomputable def characterK0 :
     SplitK0 (FGLieModuleCat.{w} K L) →+ AddMonoidAlgebra ℤ (Dual K H) :=
   SplitK0.lift (characterInvariant K H)
@@ -87,9 +92,9 @@ theorem characterK0_splitK0_of (M : FGLieModuleCat.{w} K L) :
     characterK0 K H (SplitK0.of M) = formalCharacter K H M.obj :=
   SplitK0.lift_of _ M
 
-/-- **The augmentation of the character is the dimension.** When `H` is triangularizable on every
-finite-dimensional module (for instance, over an algebraically closed field), the coefficients of
-the character of a virtual module add up to its dimension. -/
+/-- *The augmentation of the character is the dimension.* When {lean}`H` is triangularizable on
+every finite-dimensional module (for instance, over an algebraically closed field), the coefficients
+of the character of a virtual module add up to its dimension. -/
 theorem sum_characterK0_coeff_eq_finrankK0
     [∀ M : FGLieModuleCat.{w} K L, IsTriangularizable K H M.obj]
     (x : SplitK0 (FGLieModuleCat.{w} K L)) :
@@ -111,10 +116,10 @@ section Killing
 
 variable {K H} [CharZero K] [IsKilling K L] [FiniteDimensional K L] [H.IsCartanSubalgebra]
 
-/-- **The character of a virtual module is supported on integral weights.** For a splitting Cartan
-subalgebra `H` of a finite-dimensional Killing Lie algebra over a field of characteristic zero,
-every linear form with a nonzero coefficient in the character of a virtual module is an integral
-weight. -/
+/-- *The character of a virtual module is supported on integral weights.* For a splitting Cartan
+subalgebra {lean}`H` of a finite-dimensional Killing Lie algebra over a field of characteristic
+zero, every linear form with a nonzero coefficient in the character of a virtual module is an
+integral weight. -/
 theorem isIntegralWeight_of_characterK0_coeff_ne_zero [IsTriangularizable K H L]
     {x : SplitK0 (FGLieModuleCat.{w} K L)} {χ : Dual K H} (hχ : (characterK0 K H x).coeff χ ≠ 0) :
     IsIntegralWeight χ := by
@@ -128,7 +133,7 @@ theorem isIntegralWeight_of_characterK0_coeff_ne_zero [IsTriangularizable K H L]
 
 variable [IsAlgClosed K]
 
-/-- **Weyl invariance of the character of a virtual module.** -/
+/-- *Weyl invariance of the character of a virtual module.* -/
 @[simp]
 theorem characterK0_coeff_weylGroup_smul (w : (IsKilling.rootSystem H).weylGroup) (χ : Dual K H)
     (x : SplitK0 (FGLieModuleCat.{w} K L)) :

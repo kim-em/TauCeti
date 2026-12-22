@@ -9,30 +9,33 @@ public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.MilnorBo
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Prod
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.AlgebraicK1
 public import TauCeti.RingTheory.MilnorSquare.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Milnor boundary at the projective K₀ of a pullback
 
-For a pullback `D = A₁ ×_Q A₂` with one surjective leg, the sequence
+For a pullback $`D = A_1 \times_Q A_2` with one surjective leg, the sequence
 
-```text
+```
 K₁(Q) ──δ──▶ K₀(D) ──(K₀(p₁), K₀(p₂))──▶ K₀(A₁) × K₀(A₂)
 ```
 
-is exact at `K₀(D)` (`RingHom.ker_prod_map_eq_range_milnorBoundary`).
+is exact at $`K_0(D)` ({forward}`RingHom.ker_prod_map_eq_range_milnorBoundary`).
 
-The matrix formula `RingHom.milnorBoundary_mkOfFintype_eq_sub` expresses the boundary as
-`[E] - [1]`, where `E` is the Milnor idempotent for any pair of local bases whose transition
-is block diagonal with first block `u`. A lift of `diag(u,u⁻¹)` along either leg supplies
-such bases. Conversely, write a class in the kernel as `[p] - [1]`. Add a common free summand
-to make the images of `p` equivalent to identity matrices over both endpoints, then pad by
-zeros to make those equivalences conjugacies. The two conjugating matrices recover `E`
-and the first block of their transition gives the desired preimage.
+The matrix formula {forward}`RingHom.milnorBoundary_mkOfFintype_eq_sub` expresses the boundary as
+$`[E] - [1]`, where $`E` is the Milnor idempotent for any pair of local bases whose transition is
+block diagonal with first block $`u`. A lift of $`\operatorname{diag}(u,u^{-1})` along either leg
+supplies such bases. Conversely, write a class in the kernel as $`[p] - [1]`. Add a common free
+summand to make the images of $`p` equivalent to identity matrices over both endpoints, then pad by
+zeros to make those equivalences conjugacies. The two conjugating matrices recover $`E` and the
+first block of their transition gives the desired preimage.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, §§2–3.
-* C. A. Weibel, *The K-book*, Chapter II, §2.9 and Chapter III, Theorem 2.6.
+* J. Milnor, _Introduction to Algebraic K-Theory_, §§2–3.
+* C. A. Weibel, _The K-book_, Chapter II, §2.9 and Chapter III, Theorem 2.6.
 -/
 
 public section
@@ -52,11 +55,12 @@ variable {A₁ : Type w₁} {A₂ : Type w₂} {Q : Type z} [Ring A₁] [Ring A�
   {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
   {X : GL (n ⊕ m) A₁} {Y : GL (n ⊕ m) A₂} {u : GL n Q} {v : GL m Q}
 
-/-- **Matrix formula for the Milnor boundary.** If `π₁(X) = π₂(Y) diag(u,v)`, then the
-boundary of `[u]` is the class of the Milnor idempotent minus the free class of size `n`.
-In particular, with `Y = 1`, any invertible lift of `diag(u,v)` along `π₁` gives the same
-class, independently of the lift and the complementary block `v`. The free class is also
-represented by `diag(1,0)` by `TauCeti.IdempotentMonoid.mk_fromBlocks_zero_right`. -/
+/-- *Matrix formula for the Milnor boundary.* If $`\pi_1(X) = \pi_2(Y) \operatorname{diag}(u,v)`,
+then the boundary of $`[u]` is the class of the Milnor idempotent minus the free class of size
+{lean}`n`. In particular, with $`Y = 1`, any invertible lift of $`\operatorname{diag}(u,v)` along
+{lean}`π₁` gives the same class, independently of the lift and the complementary block {lean}`v`.
+The free class is also represented by $`\operatorname{diag}(1,0)` by
+{name}`TauCeti.IdempotentMonoid.mk_fromBlocks_zero_right`. -/
 theorem milnorBoundary_mkOfFintype_eq_sub
     (hXY : Units.map π₁.mapMatrix.toMonoidHom X =
       Units.map π₂.mapMatrix.toMonoidHom Y * fromBlocksGL (u, v)) :
@@ -120,7 +124,7 @@ theorem prod_map_milnorBoundary (x : Additive (AlgebraicK1 Q)) :
     exact prod_map_milnorBoundary_of_transition (.inr h₂) (X := 1) (Y := Y⁻¹) (v := u⁻¹)
       (by rw [map_one, map_inv, hY, inv_mul_cancel])
 
-/-- An idempotent whose endpoint images are both equivalent to the identity of size `n`
+/-- An idempotent whose endpoint images are both equivalent to the identity of size {lean}`n`
 comes from a transition matrix of that size, after subtracting the free class. -/
 private theorem sub_mem_range_milnorBoundary_of_idempotentEquivalent
     {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m]
@@ -147,8 +151,8 @@ private theorem sub_mem_range_milnorBoundary_of_idempotentEquivalent
   rw [milnorBoundary_mkOfFintype_eq_sub h hXY, mk_congr_matrix _
     (IsIdempotentElem.zero.fromBlocks_zero₁₂_zero₂₁ hp) he, mk_fromBlocks_zero_left]
 
-/-- **Mayer–Vietoris exactness at the pullback.** A projective `K₀` class over `A₁ ×_Q A₂`
-vanishes over both endpoints if and only if it is the boundary of a class in `K₁(Q)`. -/
+/-- *Mayer–Vietoris exactness at the pullback.* A projective $`K_0` class over $`A_1 \times_Q A_2`
+vanishes over both endpoints if and only if it is the boundary of a class in $`K_1(Q)`. -/
 theorem ker_prod_map_eq_range_milnorBoundary :
     ((KZero.map (π₁.pullbackFst π₂)).prod (KZero.map (π₁.pullbackSnd π₂))).ker =
       (milnorBoundary π₁ π₂ h).range := by

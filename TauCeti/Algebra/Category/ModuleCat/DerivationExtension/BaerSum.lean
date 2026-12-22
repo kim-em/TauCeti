@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Ext
 public import TauCeti.Algebra.Homology.Ext.BaerSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of derivation extension classes
 
-For continuous derivations `δ` and `η` of a topological algebra `A` and a discrete `A`-module
-`M`, the native `Ext¹` class of the self-extension `E_(δ + η)(M)` is the sum of the classes of
-`E_δ(M)` and `E_η(M)`. Equivalently, the Baer sum of `E_δ(M)` and `E_η(M)` has the same class
-as `E_(δ + η)(M)`. Together with the invariance under inner changes
-(`TauCeti.DerivationExtension.extClass_eq_of_inner`), this shows the class depends only on the
+For continuous derivations $`\delta` and $`\eta` of a topological algebra $`A` and a discrete
+$`A`-module $`M`, the native $`\operatorname{Ext}^1` class of the self-extension
+$`E_{\delta + \eta}(M)` is the sum of the classes of $`E_{\delta}(M)` and $`E_{\eta}(M)`.
+Equivalently, the Baer sum of $`E_{\delta}(M)` and $`E_{\eta}(M)` has the same class as
+$`E_{\delta + \eta}(M)`. Together with the invariance under inner changes
+({name}`TauCeti.DerivationExtension.extClass_eq_of_inner`), this shows the class depends only on the
 outer class of the derivation and is additive in it.
 
-The comparison uses the fibre product `E_δ(M) ×_M E_η(M)` of the two projections. It is the
-middle term of an extension of `M` by `M × M`, which maps onto `E_δ(M)` and `E_η(M)` over the two
-projections `M × M → M`, and onto `E_(δ + η)(M)` over the addition map `M × M → M`, by
-`((u, v), (u', v)) ↦ (u + u', v)`. Naturality of native extension classes and additivity of
-composition in `Ext` then give the sum formula. This is the pullback step of the Baer sum,
-carried out concretely in modules.
+The comparison uses the fibre product $`E_{\delta}(M) \times_M E_{\eta}(M)` of the two projections.
+It is the middle term of an extension of $`M` by $`M \times M`, which maps onto $`E_{\delta}(M)` and
+$`E_{\eta}(M)` over the two projections $`M \times M \to M`, and onto $`E_{\delta + \eta}(M)` over
+the addition map $`M \times M \to M`, by $`((u, v), (u', v)) \mapsto (u + u', v)`. Naturality of
+native extension classes and additivity of composition in $`\operatorname{Ext}` then give the sum
+formula. This is the pullback step of the Baer sum, carried out concretely in modules.
 
 ## Main results
 
-* `TauCeti.DerivationExtension.extClass_add`: the class of `E_(δ + η)(M)` is the sum of the
-  classes of `E_δ(M)` and `E_η(M)`.
-* `TauCeti.DerivationExtension.extClass_baerSum`: the Baer sum of `E_δ(M)` and `E_η(M)`, formed
-  by `CategoryTheory.ShortComplex.baerSum`, has the class of `E_(δ + η)(M)`.
+* {forward}`TauCeti.DerivationExtension.extClass_add`: the class of $`E_{\delta + \eta}(M)` is the
+  sum of the classes of $`E_{\delta}(M)` and $`E_{\eta}(M)`.
+* {forward}`TauCeti.DerivationExtension.extClass_baerSum`: the Baer sum of $`E_{\delta}(M)` and
+  $`E_{\eta}(M)`, formed by {name}`CategoryTheory.ShortComplex.baerSum`, has the class of
+  $`E_{\delta + \eta}(M)`.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge Studies in Advanced
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge Studies in Advanced
   Mathematics 103, Cambridge University Press, 2007, for first-order deformations of modules
   over the completed enveloping algebra at the critical level.
-* Saunders Mac Lane, *Homology*, Grundlehren der mathematischen Wissenschaften 114,
+* Saunders Mac Lane, _Homology_, Grundlehren der mathematischen Wissenschaften 114,
   Springer, 1963, Chapter III, for the Baer sum of extensions.
 -/
 
@@ -55,7 +60,8 @@ section FiberProduct
 
 variable (δ η : derivationLieAlgebra R A) (M : Type v) [AddCommGroup M] [Module A M]
 
-/-- The fibre product `E_δ(M) ×_M E_η(M)` of the two projections onto the quotient `M`. -/
+/-- The fibre product $`E_{\delta}(M) \times_M E_{\eta}(M)` of the two projections onto the quotient
+{lean}`M`. -/
 private def fiberProd : Submodule A (DerivationExtension δ M × DerivationExtension η M) :=
   LinearMap.eqLocus ((sndHom δ M).comp (LinearMap.fst A _ _))
     ((sndHom η M).comp (LinearMap.snd A _ _))
@@ -64,7 +70,7 @@ private theorem mem_fiberProd {x : DerivationExtension δ M × DerivationExtensi
     x ∈ fiberProd δ η M ↔ x.1.snd = x.2.snd := by
   simp [fiberProd]
 
-/-- The inclusion `(u, u') ↦ ((u, 0), (u', 0))` of `M × M` into the fibre product. -/
+/-- The inclusion $`(u, u') \mapsto ((u, 0), (u', 0))` of $`M \times M` into the fibre product. -/
 private def fiberInl : (M × M) →ₗ[A] fiberProd δ η M :=
   LinearMap.codRestrict _ ((inlHom δ M).prodMap (inlHom η M)) fun _ => by
     simp [mem_fiberProd]
@@ -74,11 +80,12 @@ private theorem coe_fiberInl (x : M × M) :
       (inlHom δ M x.1, inlHom η M x.2) :=
   (rfl)
 
-/-- The common projection `((u, v), (u', v)) ↦ v` of the fibre product onto `M`. -/
+/-- The common projection $`((u, v), (u', v)) \mapsto v` of the fibre product onto {lean}`M`. -/
 private def fiberSnd : fiberProd δ η M →ₗ[A] M :=
   (sndHom δ M).comp ((LinearMap.fst A _ _).comp (fiberProd δ η M).subtype)
 
-/-- The map `((u, v), (u', v)) ↦ (u + u', v)` from the fibre product to `E_(δ + η)(M)`. -/
+/-- The map $`((u, v), (u', v)) \mapsto (u + u', v)` from the fibre product to
+$`E_{\delta + \eta}(M)`. -/
 private def fiberAdd : fiberProd δ η M →ₗ[A] DerivationExtension (δ + η) M where
   toFun x := ⟨x.val.1.fst + x.val.2.fst, x.val.1.snd⟩
   map_add' x y := by
@@ -129,7 +136,8 @@ end FiberProduct
 
 variable [TopologicalSpace A] {δ η : derivationLieAlgebra R A}
 
-/-- The extension `0 → M × M → E_δ(M) ×_M E_η(M) → M → 0` in the category of discrete modules. -/
+/-- The extension $`0 \to M \times M \to E_{\delta}(M) \times_M E_{\eta}(M) \to M \to 0` in the
+category of discrete modules. -/
 private def fiberShortComplex (hδ : Continuous (δ : Module.End R A))
     (hη : Continuous (η : Module.End R A)) (M : (discreteModules.{v} A).FullSubcategory) :
     ShortComplex (discreteModules.{v} A).FullSubcategory where
@@ -154,8 +162,8 @@ private theorem shortExact_fiberShortComplex (hδ : Continuous (δ : Module.End 
 
 variable [SeparatelyContinuousAdd A]
 
-/-- Pushing the fibre-product extension forward along a map `M × M → M` gives the
-self-extension along `γ`, when there is a middle map over the identity of `M`. -/
+/-- Pushing the fibre-product extension forward along a map $`M \times M \to M` gives the
+self-extension along {lean}`γ`, when there is a middle map over the identity of {lean}`M`. -/
 private theorem extClass_eq_comp_fiberShortComplex (hδ : Continuous (δ : Module.End R A))
     (hη : Continuous (η : Module.End R A)) {γ : derivationLieAlgebra R A}
     (hγ : Continuous (γ : Module.End R A)) (M : (discreteModules.{max u w} A).FullSubcategory)
@@ -168,10 +176,10 @@ private theorem extClass_eq_comp_fiberShortComplex (hδ : Continuous (δ : Modul
   rw [extClass_def]
   exact (hn.trans (Ext.mk₀_id_comp _)).symm
 
-/-- **Additivity of derivation extension classes.** The native `Ext¹` class of the
-self-extension along `δ + η` is the sum of the classes along `δ` and along `η`. Continuity of
-`δ + η` is a separate hypothesis, since addition on `A` is only assumed separately
-continuous. -/
+/-- *Additivity of derivation extension classes.* The native $`\operatorname{Ext}^1` class of the
+self-extension along $`\delta + \eta` is the sum of the classes along {lean}`δ` and along {lean}`η`.
+Continuity of $`\delta + \eta` is a separate hypothesis, since addition on {lean}`A` is only assumed
+separately continuous. -/
 theorem extClass_add (hδ : Continuous (δ : Module.End R A))
     (hη : Continuous (η : Module.End R A))
     (hδη : Continuous ((δ + η : derivationLieAlgebra R A) : Module.End R A))
@@ -208,9 +216,9 @@ theorem extClass_add (hδ : Continuous (δ : Module.End R A))
   exact (congrArg (fun f => Ext.comp _ f (add_zero 1)) (Ext.mk₀_add p₁ p₂)).trans
     (Ext.comp_add _ _ _ _)
 
-/-- **The Baer sum of derivation self-extensions.** The Baer sum of `E_δ(M)` and `E_η(M)`, the
-pushout along the codiagonal of their pullback along the diagonal, has the native `Ext¹` class
-of `E_(δ + η)(M)`. -/
+/-- *The Baer sum of derivation self-extensions.* The Baer sum of $`E_{\delta}(M)` and
+$`E_{\eta}(M)`, the pushout along the codiagonal of their pullback along the diagonal, has the
+native $`\operatorname{Ext}^1` class of $`E_{\delta + \eta}(M)`. -/
 theorem extClass_baerSum (hδ : Continuous (δ : Module.End R A))
     (hη : Continuous (η : Module.End R A))
     (hδη : Continuous ((δ + η : derivationLieAlgebra R A) : Module.End R A))

@@ -10,39 +10,44 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.CategoryTheory.Adjunction.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars along a ring homomorphism of noncommutative rings, as a functor
 
-For a ring homomorphism `f : R →+* S` of possibly noncommutative rings, the balanced extension of
-scalars `P ↦ S ⊗_R P` of `TauCeti.BalancedExtension` is an additive functor
-`ModuleCat R ⥤ ModuleCat S`, left adjoint to Mathlib's restriction of scalars
-`ModuleCat.restrictScalars f`. When `R` and `S` are commutative it is therefore isomorphic to
-Mathlib's `ModuleCat.extendScalars f`, by `s ⊗ p ↦ s ⊗ₜ p`.
+For a ring homomorphism $`f` from $`R` to $`S` of possibly noncommutative rings, the balanced
+extension of scalars $`P \mapsto S \otimes_R P` of {name}`TauCeti.BalancedExtension` is an additive
+functor {name}`ModuleCat` $`R` ⥤ {name}`ModuleCat` $`S`, left adjoint to Mathlib's restriction of
+scalars {name}`ModuleCat.restrictScalars` along $`f`. When $`R` and $`S` are commutative it is
+therefore isomorphic to Mathlib's {name}`ModuleCat.extendScalars` along $`f`, by
+$`s \otimes p \mapsto s \otimes_{\mathrm{t}} p`.
 
 ## Main definitions
 
-* `TauCeti.BalancedExtension.functor f`: the functor `ModuleCat R ⥤ ModuleCat S`.
-* `TauCeti.BalancedExtension.adjunction f`: extension of scalars is left adjoint to
+* {forward}`TauCeti.BalancedExtension.functor` $`f`: the functor {name}`ModuleCat` $`R` ⥤
+  {name}`ModuleCat` $`S`.
+* {forward}`TauCeti.BalancedExtension.adjunction` $`f`: extension of scalars is left adjoint to
   restriction of scalars.
-* `TauCeti.BalancedExtension.functorComp f g`: extension along `g ∘ f` is extension along `f`
-  followed by extension along `g`.
-* `TauCeti.BalancedExtension.functorCongr h`: extension along equal ring homomorphisms.
-* `TauCeti.BalancedExtension.extendScalarsIso f`: for commutative rings, the identification with
-  `ModuleCat.extendScalars f`.
-* `TauCeti.BalancedExtension.restrictScalarsTensorIso f Q P`: for commutative rings, the
-  projection formula `Q ⊗_S (S ⊗_R P) ≅ Q ⊗_R P` of `R`-modules, with the scalars of the left side
-  restricted along `f`.
+* {forward}`TauCeti.BalancedExtension.functorComp` $`f` $`g`: extension along $`g \circ f` is
+  extension along $`f` followed by extension along $`g`.
+* {forward}`TauCeti.BalancedExtension.functorCongr` $`h`: extension along equal ring homomorphisms.
+* {forward}`TauCeti.BalancedExtension.extendScalarsIso` $`f`: for commutative rings, the
+  identification with {name}`ModuleCat.extendScalars` along $`f`.
+* {forward}`TauCeti.BalancedExtension.restrictScalarsTensorIso` $`f` $`Q` $`P`: for commutative
+  rings, the projection formula $`Q \otimes_S (S \otimes_R P) \cong Q \otimes_R P` of $`R`-modules,
+  with the scalars of the left side restricted along $`f`.
 
 ## Main results
 
-* `TauCeti.BalancedExtension.functor_map_surjective`: along a surjective ring homomorphism,
-  every `S`-linear map `S ⊗_R P → S ⊗_R N` with `P` projective is the extension of an `R`-linear
-  map `P → N`.
+* {forward}`TauCeti.BalancedExtension.functor_map_surjective`: along a surjective ring homomorphism,
+  every $`S`-linear map $`S \otimes_R P \to S \otimes_R N` with $`P` projective is the extension of
+  an $`R`-linear map $`P \to N`.
 
 ## References
 
-* C. A. Weibel, *The K-book*, Chapter I, §2, pp. 7–8.
+* C. A. Weibel, _The K-book_, Chapter I, §2, pp. 7–8.
 -/
 
 public section
@@ -57,8 +62,8 @@ section Ring
 
 variable {R : Type u₁} {S : Type u₂} [Ring R] [Ring S] (f : R →+* S)
 
-/-- Extension of scalars `P ↦ S ⊗_R P` along a ring homomorphism `f : R →+* S`, as a functor
-`ModuleCat R ⥤ ModuleCat S`. -/
+/-- Extension of scalars $`P \mapsto S \otimes_R P` along a ring homomorphism {lean}`f : R →+* S`,
+as a functor {lean}`ModuleCat R ⥤ ModuleCat S`. -/
 -- Exposed so that elements of `(functor f).obj P` can be written as tensors in `S ⊗_R P`.
 @[expose]
 noncomputable def functor : ModuleCat.{v} R ⥤ ModuleCat.{max v u₂} S where
@@ -79,7 +84,7 @@ instance : (functor.{u₁, u₂, v} f).Additive where
   map_add {_ _ g g'} := ModuleCat.hom_ext (map_add g.hom g'.hom)
 
 /-- Morphisms out of an extension of scalars are morphisms into a restriction of scalars: the
-categorical form of `TauCeti.BalancedExtension.liftEquiv`. -/
+categorical form of {name}`TauCeti.BalancedExtension.liftEquiv`. -/
 private noncomputable def adjunctionHomEquiv (M : ModuleCat.{max v u₂} R)
     (N : ModuleCat.{max v u₂} S) :
     (ModuleCat.of S (BalancedExtension f M) ⟶ N) ≃ (M ⟶ (ModuleCat.restrictScalars f).obj N) where
@@ -101,8 +106,8 @@ private theorem adjunctionHomEquiv_symm_apply {M : ModuleCat.{max v u₂} R}
     (adjunctionHomEquiv f M N).symm ψ (tmul f s m) = s • ψ m :=
   lift_tmul _ s m
 
-/-- **The universal property of extension of scalars**, as an adjunction: extension of scalars
-along `f` is left adjoint to restriction of scalars along `f`. -/
+/-- *The universal property of extension of scalars*, as an adjunction: extension of scalars
+along {lean}`f` is left adjoint to restriction of scalars along {lean}`f`. -/
 noncomputable def adjunction :
     functor.{u₁, u₂, max v u₂} f ⊣ ModuleCat.restrictScalars.{max v u₂} f :=
   Adjunction.mkOfHomEquiv
@@ -122,15 +127,16 @@ theorem adjunction_homEquiv_apply {M : ModuleCat.{max v u₂} R} {N : ModuleCat.
     (adjunction f).homEquiv M N φ m = φ (tmul f 1 m) :=
   adjunctionHomEquiv_apply f φ m
 
-/-- The unit of the adjunction is `m ↦ 1 ⊗ m`. Not `@[simp]`: its left-hand side mentions the
-composite functor, which `simp` unfolds. -/
+/-- The unit of the adjunction is $`m \mapsto 1 \otimes m`. Not {attr}`@[simp]`: its left-hand side
+mentions the composite functor, which {tactic}`simp` unfolds. -/
 theorem adjunction_unit_app_apply (M : ModuleCat.{max v u₂} R) (m : M) :
     (adjunction f).unit.app M m = tmul f 1 m :=
   adjunctionHomEquiv_apply f (𝟙 _) m
 
-/-- The counit of the adjunction is `s ⊗ n ↦ s • n`. Not `@[simp]`: its left-hand side mentions
-the composite functor, which `simp` unfolds. The carrier of `restrictScalars f N` is `N` itself,
-but only `R` acts on it, so `n` is read back in `N` to apply the `S`-action. -/
+/-- The counit of the adjunction is $`s \otimes n \mapsto s \cdot n`. Not {attr}`@[simp]`: its
+left-hand side mentions the composite functor, which {tactic}`simp` unfolds. The carrier of
+$`\operatorname{restrictScalars}(f, N)` is {lean}`N` itself, but only {lean}`R` acts on it, so
+{lean}`n` is read back in {lean}`N` to apply the {lean}`S`-action. -/
 theorem adjunction_counit_app_tmul (N : ModuleCat.{max v u₂} S) (s : S)
     (n : (ModuleCat.restrictScalars f).obj N) :
     (adjunction f).counit.app N (tmul f s n) = s • (show N from n) :=
@@ -144,10 +150,12 @@ theorem adjunction_homEquiv_symm_apply_tmul {M : ModuleCat.{max v u₂} R}
   exact (congrArg ((adjunction f).counit.app N) (map_tmul (f := f) ψ.hom s m)).trans
     (adjunction_counit_app_tmul f N s (ψ m))
 
-/-- **Extension of scalars along a surjection is full on projective sources.** If `f` is
-surjective and `P` is projective, every `S`-linear map `S ⊗_R P → S ⊗_R N` is `S ⊗_R g` for an
-`R`-linear map `g : P → N`. Without surjectivity this fails: along `ℤ → ℚ`, multiplication by `1/2`
-on `ℚ ⊗_ℤ ℤ ≅ ℚ` is not `ℚ ⊗_ℤ g` for any `g : ℤ → ℤ`. -/
+/-- *Extension of scalars along a surjection is full on projective sources.* If {lean}`f` is
+surjective and {lean}`P` is projective, every {lean}`S`-linear map
+$`S \otimes_R P \to S \otimes_R N` is $`S \otimes_R g` for an {lean}`R`-linear map $`g : P \to N`.
+Without surjectivity this fails: along $`\mathbb{Z} \to \mathbb{Q}`, multiplication by $`1/2` on
+$`\mathbb{Q} \otimes_{\mathbb{Z}} \mathbb{Z} \cong \mathbb{Q}` is not
+$`\mathbb{Q} \otimes_{\mathbb{Z}} g` for any $`g : \mathbb{Z} \to \mathbb{Z}`. -/
 theorem functor_map_surjective (hf : Function.Surjective f) {P N : ModuleCat.{max v u₂} R}
     [Module.Projective R P] :
     Function.Surjective ((functor.{u₁, u₂, max v u₂} f).map :
@@ -169,7 +177,8 @@ section Congr
 variable {R : Type u₁} {S : Type u₂} [Ring R] [Ring S]
 
 /-- Extension of scalars along equal ring homomorphisms gives isomorphic functors: the natural
-isomorphism whose components are `TauCeti.BalancedExtension.congrRingHom`, `s ⊗ p ↦ s ⊗ p`. -/
+isomorphism whose components are {name}`TauCeti.BalancedExtension.congrRingHom`,
+$`s \otimes p \mapsto s \otimes p`. -/
 noncomputable def functorCongr {f f' : R →+* S} (h : f = f') :
     functor.{u₁, u₂, v} f ≅ functor.{u₁, u₂, v} f' :=
   NatIso.ofComponents (fun P ↦ (congrRingHom (P := P) h).toModuleIso) fun φ ↦
@@ -187,8 +196,8 @@ theorem functorCongr_inv_app_tmul {f f' : R →+* S} (h : f = f') (P : ModuleCat
     (functorCongr h).inv.app P (tmul f' s p) = tmul f s p :=
   (LinearEquiv.symm_apply_eq _).2 (congrRingHom_tmul h s p).symm
 
-/-- The component of `TauCeti.BalancedExtension.functorCongr h` is
-`TauCeti.BalancedExtension.congrRingHom h` on every element, not only on pure tensors. -/
+/-- The component of {lean}`TauCeti.BalancedExtension.functorCongr h` is
+{name}`TauCeti.BalancedExtension.congrRingHom` $`h` on every element, not only on pure tensors. -/
 theorem functorCongr_hom_app_apply {f f' : R →+* S} (h : f = f') (P : ModuleCat.{v} R)
     (x : BalancedExtension f P) :
     (functorCongr h).hom.app P x = congrRingHom h x :=
@@ -209,40 +218,42 @@ variable {R S T : Type u₁} [Ring R] [Ring S] [Ring T]
 
 variable (f : R →+* S) (g : S →+* T)
 
-/-- **Extension of scalars along a composite**, as a natural isomorphism: extending along `g ∘ f`
-is extending along `f` and then along `g`. Its component at `P` is the inverse of
-`TauCeti.BalancedExtension.cancelBaseChange`, `t ⊗ p ↦ t ⊗ (1 ⊗ p)`. This is the form of Mathlib's
-`ModuleCat.extendScalarsComp` for possibly noncommutative rings. -/
+/-- *Extension of scalars along a composite*, as a natural isomorphism: extending along $`g \circ f`
+is extending along {lean}`f` and then along {lean}`g`. Its component at $`P` is the inverse of
+{name}`TauCeti.BalancedExtension.cancelBaseChange`, $`t \otimes p \mapsto t \otimes (1 \otimes p)`.
+This is the form of Mathlib's {name}`ModuleCat.extendScalarsComp` for possibly noncommutative rings.
+-/
 noncomputable def functorComp :
     functor.{u₁, u₁, max v u₁} (g.comp f) ≅
       functor.{u₁, u₁, max v u₁} f ⋙ functor.{u₁, u₁, max v u₁} g :=
   (NatIso.ofComponents (fun P ↦ (cancelBaseChange f g (P := P)).toModuleIso) fun φ ↦
     ModuleCat.hom_ext (cancelBaseChange_comp_map f g (ModuleCat.Hom.hom φ))).symm
 
-/-- The component of `TauCeti.BalancedExtension.functorComp` sends `t ⊗ p` to `t ⊗ (1 ⊗ p)`. Not
-`@[simp]`: its left-hand side mentions the composite functor, which `simp` unfolds. -/
+/-- The component of {name}`TauCeti.BalancedExtension.functorComp` sends $`t \otimes p` to
+$`t \otimes (1 \otimes p)`. Not {attr}`@[simp]`: its left-hand side mentions the composite functor,
+which {tactic}`simp` unfolds. -/
 theorem functorComp_hom_app_tmul (P : ModuleCat.{max v u₁} R) (t : T) (p : P) :
     (functorComp f g).hom.app P (tmul (g.comp f) t p) = tmul g t (tmul f 1 p) :=
   cancelBaseChange_symm_tmul f g t p
 
-/-- The inverse component of `TauCeti.BalancedExtension.functorComp` sends `t ⊗ (s ⊗ p)` to
-`(t * g s) ⊗ p`. Not `@[simp]`: its left-hand side mentions the composite functor, which `simp`
-unfolds. -/
+/-- The inverse component of {name}`TauCeti.BalancedExtension.functorComp` sends
+$`t \otimes (s \otimes p)` to $`(t \cdot g(s)) \otimes p`. Not {attr}`@[simp]`: its left-hand side
+mentions the composite functor, which {tactic}`simp` unfolds. -/
 theorem functorComp_inv_app_tmul (P : ModuleCat.{max v u₁} R) (t : T) (s : S) (p : P) :
     (functorComp f g).inv.app P (tmul g t (tmul f s p)) = tmul (g.comp f) (t * g s) p :=
   cancelBaseChange_tmul f g t s p
 
-/-- The component of `TauCeti.BalancedExtension.functorComp` is the inverse of
-`TauCeti.BalancedExtension.cancelBaseChange` on every element, not only on pure tensors. Not
-`@[simp]`: its left-hand side mentions the composite functor, which `simp` unfolds. -/
+/-- The component of {name}`TauCeti.BalancedExtension.functorComp` is the inverse of
+{name}`TauCeti.BalancedExtension.cancelBaseChange` on every element, not only on pure tensors. Not
+{attr}`@[simp]`: its left-hand side mentions the composite functor, which {tactic}`simp` unfolds. -/
 theorem functorComp_hom_app_apply (P : ModuleCat.{max v u₁} R)
     (x : BalancedExtension (g.comp f) P) :
     (functorComp f g).hom.app P x = (cancelBaseChange f g).symm x :=
   (rfl)
 
-/-- The inverse component of `TauCeti.BalancedExtension.functorComp` is
-`TauCeti.BalancedExtension.cancelBaseChange` on every element, not only on pure tensors. Not
-`@[simp]`: its left-hand side mentions the composite functor, which `simp` unfolds. -/
+/-- The inverse component of {name}`TauCeti.BalancedExtension.functorComp` is
+{name}`TauCeti.BalancedExtension.cancelBaseChange` on every element, not only on pure tensors. Not
+{attr}`@[simp]`: its left-hand side mentions the composite functor, which {tactic}`simp` unfolds. -/
 theorem functorComp_inv_app_apply (P : ModuleCat.{max v u₁} R)
     (x : BalancedExtension g (BalancedExtension f P)) :
     (functorComp f g).inv.app P x = cancelBaseChange f g x :=
@@ -256,9 +267,9 @@ variable {R : Type u₁} {S : Type u₂} [CommRing R] [CommRing S] (f : R →+* 
 
 open scoped ChangeOfRings
 
-/-- For commutative rings, the balanced extension of scalars along `f` is Mathlib's extension of
-scalars `ModuleCat.extendScalars f`, by `s ⊗ p ↦ s ⊗ₜ p`
-(`TauCeti.BalancedExtension.extendScalarsIso_hom_app_tmul`). -/
+/-- For commutative rings, the balanced extension of scalars along {lean}`f` is Mathlib's extension
+of scalars {lean}`ModuleCat.extendScalars f`, by $`s \otimes p \mapsto s \otimes_{\mathrm{t}} p`
+({forward}`TauCeti.BalancedExtension.extendScalarsIso_hom_app_tmul`). -/
 noncomputable def extendScalarsIso :
     functor.{u₁, u₂, max v u₂} f ≅ ModuleCat.extendScalars.{u₁, u₂, max v u₂} f :=
   (adjunction f).leftAdjointUniq (ModuleCat.extendRestrictScalarsAdj f)
@@ -292,9 +303,10 @@ open MonoidalCategory
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
-/-- The `S`-linear equivalence `Q ⊗_S (S ⊗_R P) ≃ Q ⊗_R P`, `q ⊗ (s ⊗ p) ↦ s q ⊗ p`, underlying
-`TauCeti.BalancedExtension.restrictScalarsTensorIso`: identify `S ⊗_R P` with Mathlib's extension
-of scalars and cancel the base change. -/
+/-- The {lean}`S`-linear equivalence $`Q \otimes_S (S \otimes_R P) \simeq Q \otimes_R P`,
+$`q \otimes (s \otimes p) \mapsto s q \otimes p`, underlying
+{forward}`TauCeti.BalancedExtension.restrictScalarsTensorIso`: identify $`S \otimes_R P` with
+Mathlib's extension of scalars and cancel the base change. -/
 private noncomputable def restrictScalarsTensorEquiv (Q : ModuleCat.{u} S) (P : ModuleCat.{u} R) :
     letI := f.toAlgebra
     letI : Module R Q := Module.compHom Q f
@@ -325,10 +337,10 @@ private theorem restrictScalarsTensorEquiv_tmul (Q : ModuleCat.{u} S) (P : Modul
       (congrArg (q ⊗ₜ[S] ·) (extendScalarsIso_hom_app_tmul f P s p)))).trans
     (TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul R S S q p s)
 
-/-- **The projection formula for modules.** For commutative rings, an `S`-module `Q` and an
-`R`-module `P`, the `R`-module `Q ⊗_S (S ⊗_R P)`, with scalars restricted along `f`, is
-`Q ⊗_R P`, by `q ⊗ (s ⊗ p) ↦ s q ⊗ p`
-(`TauCeti.BalancedExtension.restrictScalarsTensorIso_hom_tmul`). -/
+/-- *The projection formula for modules.* For commutative rings, an {lean}`S`-module {lean}`Q` and
+an {lean}`R`-module {lean}`P`, the {lean}`R`-module $`Q \otimes_S (S \otimes_R P)`, with scalars
+restricted along {lean}`f`, is $`Q \otimes_R P`, by $`q \otimes (s \otimes p) \mapsto s q \otimes p`
+({forward}`TauCeti.BalancedExtension.restrictScalarsTensorIso_hom_tmul`). -/
 noncomputable def restrictScalarsTensorIso (Q : ModuleCat.{u} S)
     (P : ModuleCat.{u} R) :
     (ModuleCat.restrictScalars f).obj (Q ⊗ (functor.{u, u, u} f).obj P) ≅

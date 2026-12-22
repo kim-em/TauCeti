@@ -9,27 +9,30 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Module.FinitePresentation
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.FiniteBiproducts
 public import TauCeti.CategoryTheory.FinitelyPresentedFunctor.RestrictedYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented modules as finitely presented functors
 
-For a ring `R`, a module is finitely presented exactly when it is the cokernel of a morphism between
-finitely generated projective modules. So the Yoneda description of the finitely presented functors
-on a category of projective objects identifies the finitely presented `R`-modules with
-`mod (proj R)`, the finitely presented functors on the category of finitely generated projective
-`R`-modules. Evaluating the functor attached to a module at the regular module `R` recovers the
-underlying abelian group of the module.
+For a ring $`R`, a module is finitely presented exactly when it is the cokernel of a morphism
+between finitely generated projective modules. So the Yoneda description of the finitely presented
+functors on a category of projective objects identifies the finitely presented $`R`-modules with
+$`\operatorname{mod}(\operatorname{proj}(R))`, the finitely presented functors on the category of
+finitely generated projective $`R`-modules. Evaluating the functor attached to a module at the
+regular module $`R` recovers the underlying abelian group of the module.
 
 ## Main declarations
 
-* `TauCeti.finitePresentationModules`: the finitely presented modules, as a property of objects of
-  `ModuleCat R`.
-* `TauCeti.presented_finiteProjectiveModules`: the finitely presented modules are the modules with a
-  presentation by finitely generated projective modules.
-* `TauCeti.finitePresentationEquivalenceMod`: the equivalence between the finitely presented
-  `R`-modules and `mod (proj R)`.
-* `TauCeti.finitePresentationEquivalenceModCompEvaluationIso`: the composite of this equivalence
-  with evaluation at `R` is the underlying abelian group of a module.
+* {forward}`TauCeti.finitePresentationModules`: the finitely presented modules, as a property of
+  objects of {name}`ModuleCat` $`R`.
+* {forward}`TauCeti.presented_finiteProjectiveModules`: the finitely presented modules are the
+  modules with a presentation by finitely generated projective modules.
+* {forward}`TauCeti.finitePresentationEquivalenceMod`: the equivalence between the finitely
+  presented $`R`-modules and $`\operatorname{mod}(\operatorname{proj}(R))`.
+* {forward}`TauCeti.finitePresentationEquivalenceModCompEvaluationIso`: the composite of this
+  equivalence with evaluation at $`R` is the underlying abelian group of a module.
 -/
 
 public section
@@ -87,23 +90,25 @@ theorem presented_finiteProjectiveModules :
 instance : (finitePresentationModules R).IsClosedUnderIsomorphisms :=
   presented_finiteProjectiveModules R ▸ inferInstance
 
-/-- **The finitely presented modules are `mod (proj R)`.** The functor `M ↦ (-, M)|_{proj R}` is an
-equivalence from the finitely presented `R`-modules to the finitely presented functors on the
-finitely generated projective `R`-modules. -/
+/-- *The finitely presented modules are $`\operatorname{mod}(\operatorname{proj}(R))`.* The functor
+$`M \mapsto (-, M)|_{\operatorname{proj}(R)}` is an equivalence from the finitely presented
+{lean}`R`-modules to the finitely presented functors on the finitely generated projective
+{lean}`R`-modules. -/
 noncomputable def finitePresentationEquivalenceMod :
     (finitePresentationModules R).FullSubcategory ≌
       (isFinitelyPresentedFunctor (finiteProjectiveModules R).FullSubcategory).FullSubcategory :=
   ObjectProperty.equivalenceMod (finiteProjectiveModules_le_categoryTheory_isProjective R)
     (presented_finiteProjectiveModules R).symm
 
-/-- The functor of `finitePresentationEquivalenceMod` is `M ↦ (-, M)|_{proj R}`. -/
+/-- The functor of {name}`finitePresentationEquivalenceMod` is
+$`M \mapsto (-, M)|_{\operatorname{proj}(R)}`. -/
 noncomputable def finitePresentationEquivalenceModCompιIso :
     (finitePresentationEquivalenceMod R).functor ⋙ (isFinitelyPresentedFunctor _).ι ≅
       (finitePresentationModules R).ι ⋙ (finiteProjectiveModules R).restrictedPreadditiveYoneda :=
   ObjectProperty.equivalenceModCompιIso _ _
 
-/-- The functor attached to a finitely presented `R`-module `M` takes the value `(R, M)` at the
-regular module, and `(R, M)` is the underlying abelian group of `M`, naturally in `M`. -/
+/-- The functor attached to a finitely presented {lean}`R`-module $`M` takes the value $`(R, M)` at
+the regular module, and $`(R, M)` is the underlying abelian group of $`M`, naturally in $`M`. -/
 noncomputable def finitePresentationEquivalenceModCompEvaluationIso :
     ((finitePresentationEquivalenceMod R).functor ⋙ (isFinitelyPresentedFunctor _).ι) ⋙
         (evaluation _ _).obj (op (finiteProjectiveModulesRegular R)) ≅

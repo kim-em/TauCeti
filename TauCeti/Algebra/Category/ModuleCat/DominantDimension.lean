@@ -11,31 +11,35 @@ public import TauCeti.Algebra.Module.Injective.Envelope.ModuleCat
 public import TauCeti.Algebra.Module.Injective.Envelope.Projective
 public import TauCeti.CategoryTheory.Abelian.DominantDimension
 import TauCeti.Algebra.Category.ModuleCat.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dominant dimension of modules
 
 This file specializes the dominant dimension of objects of an abelian category
-(`CategoryTheory.dominantDimension`) to modules over a ring.
+({name}`CategoryTheory.dominantDimension`) to modules over a ring.
 
-For a finitely generated module `M` over any ring, `n ≤ dom.dim M` exactly when `M` has a
-coresolution `0 → M → I⁰ → ⋯ → Iⁿ⁻¹` by **finitely generated** projective-injective modules
-(`ModuleCat.natCast_le_dominantDimension_iff_of_finite`). Indeed the injective envelope of `M` is a
-retract of every injective module containing `M`, so it is projective as soon as some
-projective-injective module contains `M`, and a projective injective envelope of a finitely
-generated module is finitely generated (`TauCeti.IsInjectiveEnvelope.finite_of_projective`).
+For a finitely generated module $`M` over any ring, $`n \le \operatorname{dom.dim} M` exactly
+when $`M` has a coresolution $`0 \to M \to I^0 \to \cdots \to I^{n-1}` by *finitely generated*
+projective-injective modules ({forward}`ModuleCat.natCast_le_dominantDimension_iff_of_finite`).
+Indeed the injective envelope of $`M` is a retract of every injective module containing $`M`, so it
+is projective as soon as some projective-injective module contains $`M`, and a projective
+injective envelope of a finitely generated module is finitely generated
+({name}`TauCeti.IsInjectiveEnvelope.finite_of_projective`).
 
 ## Main results
 
-* `ModuleCat.natCast_le_dominantDimension_iff_of_finite`: for a finitely generated module,
-  `n ≤ dom.dim` exactly when there is a coresolution with `n` terms by finitely generated
-  projective-injective modules.
-* `ModuleCat.dominantDimension_pi`: the dominant dimension of a finite product of modules is the
-  infimum of those of its factors.
+* {forward}`ModuleCat.natCast_le_dominantDimension_iff_of_finite`: for a finitely generated module,
+  $`n \le \operatorname{dom.dim}` exactly when there is a coresolution with $`n` terms by finitely
+  generated projective-injective modules.
+* {forward}`ModuleCat.dominantDimension_pi`: the dominant dimension of a finite product of modules
+  is the infimum of those of its factors.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), §VI.5, p. 211.
 -/
 
@@ -45,11 +49,11 @@ universe w u v
 
 open CategoryTheory Limits TauCeti
 
-/-- **Finitely generated coresolutions.** For a finitely generated module `M` over any ring,
-`n ≤ dom.dim M` exactly when `M` has a coresolution with `n` terms by finitely generated
-projective-injective modules. The injective envelope of `M` is a retract of every
-projective-injective module containing `M`, hence projective, and a projective injective envelope
-of a finitely generated module is finitely generated. -/
+/-- *Finitely generated coresolutions.* For a finitely generated module {lean}`M` over any ring,
+$`n \le \operatorname{dom.dim} M` exactly when {lean}`M` has a coresolution with {lean}`n` terms
+by finitely generated projective-injective modules. The injective envelope of {lean}`M` is a
+retract of every projective-injective module containing {lean}`M`, hence projective, and a
+projective injective envelope of a finitely generated module is finitely generated. -/
 theorem ModuleCat.natCast_le_dominantDimension_iff_of_finite {Γ : Type u} [Ring Γ] [Small.{v} Γ]
     (M : ModuleCat.{v} Γ) [Module.Finite Γ M] (n : ℕ) :
     (n : ℕ∞) ≤ CategoryTheory.dominantDimension M ↔
@@ -74,7 +78,7 @@ theorem ModuleCat.natCast_le_dominantDimension_iff_of_finite {Γ : Type u} [Ring
       ⟨inferInstance, inferInstance, hE⟩, ih _
       ((hasProjectiveInjectiveCoresolution_iff_isSyzygy.2 h').of_retract r')⟩
 
-/-- **Finite products.** The dominant dimension of a finite product of modules is the infimum of
+/-- *Finite products.* The dominant dimension of a finite product of modules is the infimum of
 those of its factors. -/
 theorem ModuleCat.dominantDimension_pi {Γ : Type u} [Ring Γ] {J : Type w} [Finite J]
     (f : J → ModuleCat.{max w v} Γ) :

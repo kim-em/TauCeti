@@ -10,51 +10,60 @@ public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Sequence
 public import TauCeti.Algebra.Category.ModuleCat.KrullSchmidt
 public import TauCeti.CategoryTheory.AlmostSplit.Residue
 public import TauCeti.CategoryTheory.Preadditive.Radical.IrreducibleMorphismQuiver.Valued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valued Auslander–Reiten quiver of an Artin algebra
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`. Its **valued Auslander–Reiten
-quiver** has as vertices the isomorphism classes of finitely generated indecomposable
-`A`-modules. An arrow `[M] ⟶ [N]` exists exactly when there is an irreducible morphism
-`M ⟶ N` and is valued by the dimensions of `Irr(M, N)` over the residue division rings of `N`
-and `M`. The partial translation `τ`, the Auslander–Reiten translate, is defined exactly on the
-non-projective vertices. In Tau Ceti it is the valued quiver
-`TauCeti.ValuedQuiver (TauCeti.IrreducibleMorphismQuiver.valuationMatrix R P)` for the property
-`P` of being finitely generated, with the translation
-`(ModuleCat.arTranslation R A E hE).valuedTranslation`, where `E` is a Matlis dualizing module
-with condition `hE`. The arrow criterion is
-`TauCeti.IrreducibleMorphismQuiver.isSome_valuationMatrix_iff`, whose hypotheses are instances here.
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`. Its *valued Auslander–Reiten
+quiver* has as vertices the isomorphism classes of finitely generated indecomposable $`A`-modules.
+An arrow $`[M] \longrightarrow [N]` exists exactly when there is an irreducible morphism
+$`M \longrightarrow N` and is valued by the dimensions of $`\operatorname{Irr}(M, N)` over the
+residue division rings of $`N` and $`M`. The partial translation $`\tau`, the Auslander–Reiten
+translate, is defined exactly on the non-projective vertices. In Tau Ceti it is the valued quiver
+{name}`TauCeti.ValuedQuiver` of the matrix {name}`TauCeti.IrreducibleMorphismQuiver.valuationMatrix`
+over $`R` for the property $`P` of being finitely generated, with the translation
+{name}`TauCeti.ARTranslation.valuedTranslation` of {name}`ModuleCat.arTranslation` over $`R`, $`A`,
+$`E` and $`\mathit{hE}`, where $`E` is a Matlis dualizing module with condition $`\mathit{hE}`.
+The arrow criterion is {name}`TauCeti.IrreducibleMorphismQuiver.isSome_valuationMatrix_iff`, whose
+hypotheses are instances here.
 
-The main theorem, `ModuleCat.isValuedTranslationQuiver_valuedTranslation`, is the **valued mesh**:
-this valued quiver is a valued translation quiver. For a non-projective vertex `[M]` with
-translate `[τ M]` and every vertex `[X]`, there is an arrow `[τ M] ⟶ [X]` exactly when there is an
-arrow `[X] ⟶ [M]`, and its valuation is that of `[X] ⟶ [M]` with the two entries exchanged
-(`ModuleCat.irreducibleMorphismValuation_eq_swap_of_translate_eq_some`). Both are read off the
-almost-split sequence `0 ⟶ τ M ⟶ Y ⟶ M ⟶ 0` of `ModuleCat.exists_isAlmostSplit_arTranslate`,
-through the multiplicity of `X` in a decomposition of `Y` into indecomposables
-(`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_snd_eq_fst`) and the
-isomorphism of the residue division rings of `τ M` and `M`
-(`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_fst_eq_snd`).
+The main theorem, {forward}`ModuleCat.isValuedTranslationQuiver_valuedTranslation`, is the *valued
+mesh*: this valued quiver is a valued translation quiver. For a non-projective vertex $`[M]` with
+translate $`[\tau M]` and every vertex $`[X]`, there is an arrow $`[\tau M] \longrightarrow [X]`
+exactly when there is an arrow $`[X] \longrightarrow [M]`, and its valuation is that of
+$`[X] \longrightarrow [M]` with the two entries exchanged
+({forward}`ModuleCat.irreducibleMorphismValuation_eq_swap_of_translate_eq_some`). Both are read off
+the almost-split sequence
+$`0 \longrightarrow \tau M \longrightarrow Y \longrightarrow M \longrightarrow 0` of
+{name}`ModuleCat.exists_isAlmostSplit_arTranslate`, through the multiplicity of $`X` in a
+decomposition of $`Y` into indecomposables
+({name}`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_snd_eq_fst`) and the
+isomorphism of the residue division rings of $`\tau M` and $`M`
+({name}`CategoryTheory.ShortComplex.IsAlmostSplit.irreducibleMorphismValuation_fst_eq_snd`).
 
-Over a field the arrows of the unvalued quiver of irreducible morphisms count `k`-dimensions
-(`TauCeti.IrreducibleMorphismQuiver.card_arrows`), and
-`TauCeti.finrank_residueOp_mul_irreducibleMorphismValuation_snd` compares these with the
-valuations; the `k`-dimensional mesh `ModuleCat.card_arrows_eq_card_arrows_of_translate_eq_some`
+Over a field the arrows of the unvalued quiver of irreducible morphisms count $`k`-dimensions
+({name}`TauCeti.IrreducibleMorphismQuiver.card_arrows`), and
+{name}`TauCeti.finrank_residueOp_mul_irreducibleMorphismValuation_snd` compares these with the
+valuations; the $`k`-dimensional mesh
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Mesh")}`ModuleCat.card_arrows_eq_card_arrows_of_translate_eq_some`
 is the shadow of the valued one. No algebraic closedness is assumed.
 
 ## Main results
 
-* `ModuleCat.irreducibleMorphismValuation_eq_swap_of_translate_eq_some`: the valuation of
-  `Irr(τ M, X)` is the valuation of `Irr(X, M)` with its two entries exchanged.
-* `ModuleCat.isValuedTranslationQuiver_valuedTranslation`: **the valued Auslander–Reiten quiver
-  is a valued translation quiver.**
-* `ModuleCat.nonempty_hom_valuedQuiver_of_iff`: there is an arrow between the classes of two
-  finitely generated indecomposable modules exactly when they admit an irreducible morphism.
+* {forward}`ModuleCat.irreducibleMorphismValuation_eq_swap_of_translate_eq_some`: the valuation of
+  $`\operatorname{Irr}(\tau M, X)` is the valuation of $`\operatorname{Irr}(X, M)` with its two
+  entries exchanged.
+* {forward}`ModuleCat.isValuedTranslationQuiver_valuedTranslation`: *the valued Auslander–Reiten
+  quiver is a valued translation quiver.*
+* {forward}`ModuleCat.nonempty_hom_valuedQuiver_of_iff`: there is an arrow between the classes of
+  two finitely generated indecomposable modules exactly when they admit an irreducible morphism.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section VII.1, Propositions VII.1.3 and VII.1.5 and Lemma VII.1.4.
 -/
 
@@ -73,8 +82,9 @@ variable (R : Type u) (A : Type v) [CommRing R] [IsArtinianRing R] [Ring A] [Alg
   (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 
 variable {R A E hE} in
-/-- If the Auslander–Reiten translation sends the class `m` to `t`, then for every class `x`
-the valuation of `Irr(t, x)` is the valuation of `Irr(x, m)` with its two entries exchanged. -/
+/-- If the Auslander–Reiten translation sends the class {lean}`m` to {lean}`t`, then for every class
+{lean}`x` the valuation of $`\operatorname{Irr}(t, x)` is the valuation of
+$`\operatorname{Irr}(x, m)` with its two entries exchanged. -/
 theorem irreducibleMorphismValuation_eq_swap_of_translate_eq_some
     {m t : IrreducibleMorphismQuiver R fun M : ModuleCat.{max u v w} A ↦ Module.Finite A M}
     (h : (arTranslation.{u, v, w} R A E hE).translate m = some t)

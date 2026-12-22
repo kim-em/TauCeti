@@ -15,13 +15,16 @@ import TauCeti.Algebra.Category.AlgCat.FilteredColimits
 import TauCeti.Algebra.Category.CommAlgCat.FilteredColimits
 import TauCeti.CategoryTheory.Filtered.Under
 
+set_option doc.verso true
+
 /-!
 # Scalar extension along a filtered colimit of rings
 
-After restriction to a starting ring, the module obtained by extending scalars along a
-filtered ring colimit is the colimit of the extensions along the transition maps.
-Mathlib's `Limits.IsColimit.underPost` gives the coefficient cocone under the starting ring,
-and tensoring with the source module preserves its colimit.
+After restriction to a starting ring, the module obtained by extending scalars along a filtered ring
+colimit is the colimit of the extensions along the transition maps. Mathlib's
+{name (full := CategoryTheory.Limits.IsColimit.underPost)}`Limits.IsColimit.underPost` gives the
+coefficient cocone under the starting ring, and tensoring with the source module preserves its
+colimit.
 -/
 
 public noncomputable section
@@ -35,7 +38,7 @@ open ModuleCat
 
 namespace CommRingCat
 
-/-- The coefficient-module functor regards a ring under `R` as an `R`-module. -/
+/-- The coefficient-module functor regards a ring under {lean}`R` as an {lean}`R`-module. -/
 noncomputable abbrev underToModuleCat (R : CommRingCat.{u}) : Under R ⥤ ModuleCat.{u} R :=
   (commAlgCatEquivUnder R).inverse ⋙ forget₂ (CommAlgCat R) (AlgCat R) ⋙
     forget₂ (AlgCat R) (ModuleCat R)
@@ -73,13 +76,13 @@ variable {J : Type v} [Category.{w} J] {D : J ⥤ CommRingCat.{u}} {i : J}
 
 namespace CategoryTheory.Functor
 
-/-- The diagram of stage extensions of `N`, restricted to the starting ring. -/
+/-- The diagram of stage extensions of {lean}`N`, restricted to the starting ring. -/
 abbrev scalarExtensionDiagram (D : J ⥤ CommRingCat.{u}) (i : J)
     (N : ModuleCat.{u} (D.obj i)) : Under i ⥤ ModuleCat.{u} (D.obj i) :=
   Under.post D ⋙ (D.obj i).underToModuleCat ⋙ tensorRight N
 
-/-- A stage of the diagram is the scalar extension along its transition from `i`,
-restricted back to the ring at `i`. -/
+/-- A stage of the diagram is the scalar extension along its transition from {lean}`i`,
+restricted back to the ring at {lean}`i`. -/
 theorem scalarExtensionDiagram_obj (D : J ⥤ CommRingCat.{u})
     (N : ModuleCat.{u} (D.obj i)) (j : Under i) :
     (D.scalarExtensionDiagram i N).obj j =
@@ -98,7 +101,8 @@ end CategoryTheory.Functor
 
 namespace CategoryTheory.Limits.Cocone
 
-/-- The scalar extensions at the stages under `i` map to the extension along the leg at `i`. -/
+/-- The scalar extensions at the stages under {lean}`i` map to the extension along the leg at
+{lean}`i`. -/
 @[reducible, expose]
 def scalarExtensionCocone (c : Cocone D) (N : ModuleCat.{u} (D.obj i)) :
     Cocone (D.scalarExtensionDiagram i N) :=

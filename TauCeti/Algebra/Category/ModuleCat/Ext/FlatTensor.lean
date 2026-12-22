@@ -16,33 +16,39 @@ import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.RingTheory.Finiteness.Cardinality
 import TauCeti.RingTheory.Flat.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ext` with coefficients in a flat tensor product
+# $`\operatorname{Ext}` with coefficients in a flat tensor product
 
-Let `R` be a commutative ring, `N` an `R`-module and `X`, `Y` two `R`-modules. Composing with the
-maps `Y → N ⊗[R] Y`, `y ↦ x ⊗ y`, for `x ∈ N`, gives an `R`-linear map
-`N ⊗[R] Extⁿ(X, Y) → Extⁿ(X, N ⊗[R] Y)` (`ModuleCat.tensorExt`). It is compatible with
-precomposition by classes in `Ext(X', X)` (`ModuleCat.precompOfLinear_comp_tensorExt`), so it is a
+Let $`R` be a commutative ring, $`N` an $`R`-module and $`X`, $`Y` two $`R`-modules. Composing with
+the maps $`Y \to N \otimes_{R} Y`, $`y \mapsto x \otimes y`, for $`x \in N`, gives an $`R`-linear
+map $`N \otimes_{R} \operatorname{Ext}^n(X, Y) \to \operatorname{Ext}^n(X, N \otimes_{R} Y)`
+({forward}`ModuleCat.tensorExt`). It is compatible with precomposition by classes in
+$`\operatorname{Ext}(X', X)` ({forward}`ModuleCat.precompOfLinear_comp_tensorExt`), so it is a
 morphism of the long exact sequences in the first variable.
 
-When `R` is Noetherian, `X` is finite and `N` is flat, it is bijective
-(`ModuleCat.tensorExt_bijective`, `ModuleCat.tensorExtEquiv`): `Ext` out of a finite module
-commutes with flat tensor products in the coefficients. In degree zero this is the statement for
-linear maps out of a finitely presented module (`TensorProduct.lTensorHomToHomLTensor_bijective`),
-which holds over any commutative ring (`ModuleCat.tensorExt_zero_bijective`).
-In higher degrees it follows by dimension shifting: for a surjection `Rᵐ → X` with kernel `K`,
-which is finite as `R` is Noetherian, the long exact sequences give exact rows
-`Extⁿ(Rᵐ, -) → Extⁿ(K, -) → Extⁿ⁺¹(X, -) → 0`, tensoring with `N` preserves the first, and the five
-lemma applies.
+When $`R` is Noetherian, $`X` is finite and $`N` is flat, it is bijective
+({forward}`ModuleCat.tensorExt_bijective`, {forward}`ModuleCat.tensorExtEquiv`):
+$`\operatorname{Ext}` out of a finite module commutes with flat tensor products in the coefficients.
+In degree zero this is the statement for linear maps out of a finitely presented module
+({name}`TensorProduct.lTensorHomToHomLTensor_bijective`), which holds over any commutative ring
+({forward}`ModuleCat.tensorExt_zero_bijective`). In higher degrees it follows by dimension shifting:
+for a surjection $`R^m \to X` with kernel $`K`, which is finite as $`R` is Noetherian, the long
+exact sequences give exact rows
+$`\operatorname{Ext}^n(R^m, -) \to \operatorname{Ext}^n(K, -) \to \operatorname{Ext}^{n+1}(X, -) \to 0`,
+tensoring with $`N` preserves the first, and the five lemma applies.
 
 The comparison is the input for local cohomology, which is a colimit of the groups
-`Extⁿ(R ⧸ Iᵗ, -)`: over a Noetherian ring, local cohomology commutes with flat tensor products
-(`localCohomology.tensorIso`).
+$`\operatorname{Ext}^n(R / I^t, -)`: over a Noetherian ring, local cohomology commutes with flat
+tensor products
+({name (scope := "TauCeti.Algebra.Homology.LocalCohomology.FlatTensor")}`localCohomology.tensorIso`).
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Cambridge Studies in Advanced Mathematics 8, Cambridge
+* H. Matsumura, _Commutative Ring Theory_, Cambridge Studies in Advanced Mathematics 8, Cambridge
   University Press (1986), Theorem 7.11.
 -/
 
@@ -58,8 +64,10 @@ namespace ModuleCat
 
 variable {R : Type u} [CommRing R] (N : Type u) [AddCommGroup N] [Module R N]
 
-/-- The comparison map `N ⊗[R] Extⁿ(X, Y) → Extⁿ(X, N ⊗[R] Y)`, sending `x ⊗ e` to `e` followed
-by the map `Y → N ⊗[R] Y`, `y ↦ x ⊗ y` (`ModuleCat.tensorExt_tmul`). -/
+/-- The comparison map
+$`N \otimes_{R} \operatorname{Ext}^n(X, Y) \to \operatorname{Ext}^n(X, N \otimes_{R} Y)`, sending
+$`x \otimes e` to $`e` followed by the map $`Y \to N \otimes_{R} Y`, $`y \mapsto x \otimes y`
+({forward}`ModuleCat.tensorExt_tmul`). -/
 def tensorExt (X Y : ModuleCat.{u} R) (n : ℕ) :
     N ⊗[R] Ext.{u} X Y n →ₗ[R] Ext.{u} X (of R (N ⊗[R] Y)) n :=
   TensorProduct.lift <| LinearMap.mk₂ R
@@ -77,9 +85,10 @@ theorem tensorExt_tmul {X Y : ModuleCat.{u} R} {n : ℕ} (x : N) (e : Ext.{u} X 
       e.comp (Ext.mk₀ (ofHom (TensorProduct.mk R N Y x))) (add_zero n) :=
   (rfl)
 
-/-- `ModuleCat.tensorExt` commutes with precomposition by a class `α ∈ Extᵐ(X', X)`. For `m = 0`
-this is its naturality in `X`; for `m = 1` and `α` the class of a short exact sequence, it is its
-compatibility with the connecting maps of the long exact sequences in the first variable. -/
+/-- {name}`ModuleCat.tensorExt` commutes with precomposition by a class
+$`\alpha \in \operatorname{Ext}^m(X', X)`. For $`m = 0` this is its naturality in {lean}`X`; for
+$`m = 1` and {lean}`α` the class of a short exact sequence, it is its compatibility with the
+connecting maps of the long exact sequences in the first variable. -/
 theorem precompOfLinear_comp_tensorExt {X X' Y : ModuleCat.{u} R} {m n p : ℕ}
     (α : Ext.{u} X' X m) (h : m + n = p) :
     α.precompOfLinear R (of R (N ⊗[R] Y)) h ∘ₗ tensorExt N X Y n =
@@ -88,9 +97,10 @@ theorem precompOfLinear_comp_tensorExt {X X' Y : ModuleCat.{u} R} {m n p : ℕ}
 
 variable {N}
 
-/-- In degree zero, `ModuleCat.tensorExt` is bijective for `X` finitely presented and `N` flat:
-through `Ext⁰ = Hom` it is the map `N ⊗[R] (X →ₗ[R] Y) → (X →ₗ[R] N ⊗[R] Y)` of
-`TensorProduct.lTensorHomToHomLTensor_bijective`. -/
+/-- In degree zero, {name}`ModuleCat.tensorExt` is bijective for {lean}`X` finitely presented and
+{lean}`N` flat: through $`\operatorname{Ext}^0 = \operatorname{Hom}` it is the map
+{lean}`N ⊗[R] (X →ₗ[R] Y) → (X →ₗ[R] N ⊗[R] Y)` of
+{name}`TensorProduct.lTensorHomToHomLTensor_bijective`. -/
 theorem tensorExt_zero_bijective [Module.Flat R N] (X Y : ModuleCat.{u} R)
     [Module.FinitePresentation R X] : Function.Bijective (tensorExt N X Y 0) := by
   let e₁ : Ext.{u} X Y 0 ≃ₗ[R] (X →ₗ[R] Y) := Ext.linearEquiv₀.trans homLinearEquiv
@@ -115,9 +125,10 @@ theorem tensorExt_zero_bijective [Module.Flat R N] (X Y : ModuleCat.{u} R)
   rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap] at h
   exact (Function.Bijective.of_comp_iff _ (e₁.lTensor N).symm.bijective).1 h
 
-/-- **`Ext` out of a finite module commutes with flat tensor products.** Over a Noetherian ring
-`R`, for `X` finite and `N` flat, the map `N ⊗[R] Extⁿ(X, Y) → Extⁿ(X, N ⊗[R] Y)` sending `x ⊗ e`
-to `e` followed by `y ↦ x ⊗ y` is bijective. -/
+/-- *{name}`Ext` out of a finite module commutes with flat tensor products.* Over a Noetherian ring
+{lean}`R`, for {lean}`X` finite and {lean}`N` flat, the map
+$`N \otimes_{R} \operatorname{Ext}^n(X, Y) \to \operatorname{Ext}^n(X, N \otimes_{R} Y)` sending
+$`x \otimes e` to $`e` followed by $`y \mapsto x \otimes y` is bijective. -/
 theorem tensorExt_bijective [IsNoetherianRing R] [Module.Flat R N] (X Y : ModuleCat.{u} R)
     [Module.Finite R X] (n : ℕ) : Function.Bijective (tensorExt N X Y n) := by
   induction n generalizing X with
@@ -150,8 +161,9 @@ theorem tensorExt_bijective [IsNoetherianRing R] [Module.Flat R N] (X Y : Module
       (LinearMap.lTensor_surjective N (hsurj Y)) (hsurj _)
 
 variable (N) in
-/-- **`Ext` out of a finite module commutes with flat tensor products**, as a linear equivalence
-`N ⊗[R] Extⁿ(X, Y) ≃ Extⁿ(X, N ⊗[R] Y)` given by `ModuleCat.tensorExt`. -/
+/-- *{name}`Ext` out of a finite module commutes with flat tensor products*, as a linear equivalence
+$`N \otimes_{R} \operatorname{Ext}^n(X, Y) \simeq \operatorname{Ext}^n(X, N \otimes_{R} Y)` given by
+{name}`ModuleCat.tensorExt`. -/
 def tensorExtEquiv [IsNoetherianRing R] [Module.Flat R N] (X Y : ModuleCat.{u} R)
     [Module.Finite R X] (n : ℕ) :
     N ⊗[R] Ext.{u} X Y n ≃ₗ[R] Ext.{u} X (of R (N ⊗[R] Y)) n :=

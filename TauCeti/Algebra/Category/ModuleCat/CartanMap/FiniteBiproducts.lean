@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite biproducts of finitely generated projective modules
 
-The full subcategory `TauCeti.finiteProjectiveModules R` of finitely generated projective
-`R`-modules contains zero and is closed under binary products, so it has finite products. It is
+The full subcategory {name}`TauCeti.finiteProjectiveModules` $`R` of finitely generated projective
+$`R`-modules contains zero and is closed under binary products, so it has finite products. It is
 preadditive, so these are finite biproducts.
 
 ## Main declarations
 
-* `TauCeti.hasFiniteBiproducts_finiteProjectiveModules`: the instance
-  `HasFiniteBiproducts (finiteProjectiveModules R).FullSubcategory`.
+* {forward}`TauCeti.hasFiniteBiproducts_finiteProjectiveModules`: the instance
+  {name}`CategoryTheory.Limits.HasFiniteBiproducts` for the full subcategory
+  {name}`CategoryTheory.ObjectProperty.FullSubcategory` of {name}`TauCeti.finiteProjectiveModules`
+  of $`R`.
 -/
 
 public section
@@ -30,8 +35,8 @@ universe u
 
 variable (R : Type u) [Ring R]
 
-/-- The finitely generated projective `R`-modules have finite biproducts, since they contain zero
-and are closed under binary products. -/
+/-- The finitely generated projective {lean}`R`-modules have finite biproducts, since they contain
+zero and are closed under binary products. -/
 instance hasFiniteBiproducts_finiteProjectiveModules :
     HasFiniteBiproducts (finiteProjectiveModules R).FullSubcategory :=
   have := hasFiniteProducts_of_has_binary_and_terminal

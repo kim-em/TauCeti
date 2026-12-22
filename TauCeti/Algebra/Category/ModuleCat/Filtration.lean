@@ -9,31 +9,44 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.Algebra.Category.ModuleCat.Subobject
 public import TauCeti.CategoryTheory.Filtration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtrations of modules by submodules
 
-A family `F : I → Submodule R M` of submodules, indexed by a category `I` and with `F i ≤ F j`
-for every morphism `i ⟶ j`, is a filtered object of `ModuleCat R` indexed by `I`
-(`CategoryTheory.FilteredObject.ofSubmodules`), whose step `F_i` is the subobject of `F i`
-(`step_ofSubmodules`), and whose inclusions of steps are the inclusions of submodules
-(`hom_stepMap_ofSubmodules`). An antitone family `ℤ → Submodule R M`, read at `ℤᵒᵖ`, is a
-decreasing filtration (`ofAntitone`), and a monotone family on a preorder an increasing one.
-Mathlib's order isomorphism `ModuleCat.subobjectModule` between subobjects and submodules carries
-the steps to the submodules `F i` (`subobjectModule_step_ofSubmodules`), so the lattice conditions
-on the steps read in the lattice of submodules.
+A family $`F : I \to \operatorname{Submodule}(R, M)` of submodules, indexed by a category $`I` and
+with $`F i \le F j` for every morphism $`i \longrightarrow j`, is a filtered object of
+{name}`ModuleCat` $`R` indexed by $`I` ({forward}`CategoryTheory.FilteredObject.ofSubmodules`),
+whose step $`F_i` is the subobject of $`F(i)`
+({forward (full := CategoryTheory.FilteredObject.step_ofSubmodules)}`step_ofSubmodules`), and whose
+inclusions of steps are the inclusions of submodules
+({forward (full := CategoryTheory.FilteredObject.hom_stepMap_ofSubmodules)}`hom_stepMap_ofSubmodules`).
+An antitone family $`\mathbb{Z} \to \operatorname{Submodule}(R, M)`, read at
+$`\mathbb{Z}^{\mathrm{op}}`, is a decreasing filtration
+({forward (full := CategoryTheory.FilteredObject.ofAntitone)}`ofAntitone`), and a monotone family on
+a preorder an increasing one. Mathlib's order isomorphism {name}`ModuleCat.subobjectModule` between
+subobjects and submodules carries the steps to the submodules $`F(i)`
+({forward (full := CategoryTheory.FilteredObject.subobjectModule_step_ofSubmodules)}`subobjectModule_step_ofSubmodules`),
+so the lattice conditions on the steps read in the lattice of submodules.
 
 ## Main results
 
-* `isExhaustive_ofSubmodules_iff_iSup`, `isExhaustive_ofSubmodules_iff_forall_mem`: the
-  filtration is exhaustive exactly when `⨆ i, F i = ⊤`, that is, for a filtered index category,
-  when every element lies in some `F i`.
-* `isSeparated_ofSubmodules_iff_iInf`, `isSeparated_ofSubmodules_iff_forall_mem`: the filtration
-  is separated exactly when `⨅ i, F i = ⊥`, that is, when only `0` lies in every `F i`.
-* `cokernel_π_stepι_ofSubmodules_apply_eq_iff`: through `ModuleCat.cokernelIsoRangeQuotient`,
-  two elements of `M` agree in the quotient `M / F_i` exactly when their difference lies in `F i`.
-* `comp_cokernel_π_stepι_ofSubmodules_eq_iff`: two maps `f g : A ⟶ M` agree in the quotient
-  `M / F_i` exactly when `f a - g a ∈ F i` for all `a`.
+* {forward (full := CategoryTheory.FilteredObject.isExhaustive_ofSubmodules_iff_iSup)}`isExhaustive_ofSubmodules_iff_iSup`,
+  {forward (full := CategoryTheory.FilteredObject.isExhaustive_ofSubmodules_iff_forall_mem)}`isExhaustive_ofSubmodules_iff_forall_mem`:
+  the filtration is exhaustive exactly when $`\bigvee_i F(i) = \top`, that is, for a filtered index
+  category, when every element lies in some $`F(i)`.
+* {forward (full := CategoryTheory.FilteredObject.isSeparated_ofSubmodules_iff_iInf)}`isSeparated_ofSubmodules_iff_iInf`,
+  {forward (full := CategoryTheory.FilteredObject.isSeparated_ofSubmodules_iff_forall_mem)}`isSeparated_ofSubmodules_iff_forall_mem`:
+  the filtration is separated exactly when $`\bigwedge_i F(i) = \bot`, that is, when only $`0` lies
+  in every $`F(i)`.
+* {forward (full := CategoryTheory.FilteredObject.cokernel_π_stepι_ofSubmodules_apply_eq_iff)}`cokernel_π_stepι_ofSubmodules_apply_eq_iff`:
+  through {name}`ModuleCat.cokernelIsoRangeQuotient`, two elements of $`M` agree in the quotient
+  $`M / F_i` exactly when their difference lies in $`F(i)`.
+* {forward (full := CategoryTheory.FilteredObject.comp_cokernel_π_stepι_ofSubmodules_eq_iff)}`comp_cokernel_π_stepι_ofSubmodules_eq_iff`:
+  two maps $`f g : A \longrightarrow M` agree in the quotient $`M / F_i` exactly when
+  $`f a - g a \in F i` for all $`a`.
 -/
 
 public section
@@ -47,8 +60,8 @@ namespace CategoryTheory.FilteredObject
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
   {I : Type*} [Category* I]
 
-/-- The filtered module with steps a family `F` of submodules that increases along the morphisms
-of the index category. -/
+/-- The filtered module with steps a family {lean}`F` of submodules that increases along the
+morphisms of the index category. -/
 noncomputable abbrev ofSubmodules (F : I → Submodule R M) (hF : ∀ ⦃i j⦄, (i ⟶ j) → F i ≤ F j) :
     FilteredObject (ModuleCat.{v} R) I where
   X := ModuleCat.of R M
@@ -57,21 +70,22 @@ noncomputable abbrev ofSubmodules (F : I → Submodule R M) (hF : ∀ ⦃i j⦄,
         (ModuleCat.ofHom (F i).subtype)
       map f := MonoOver.homMk (ModuleCat.ofHom (Submodule.inclusion (hF f))) rfl }
 
-/-- The decreasingly filtered module with steps `F^p = F p`, for an antitone family `F`. -/
+/-- The decreasingly filtered module with steps $`F^p = F p`, for an antitone family {lean}`F`. -/
 noncomputable abbrev ofAntitone (F : ℤ → Submodule R M) (hF : Antitone F) :
     FilteredObject (ModuleCat.{v} R) ℤᵒᵖ :=
   ofSubmodules (fun p : ℤᵒᵖ ↦ F p.unop) fun _ _ f ↦ hF (leOfHom f.unop)
 
 variable (F : I → Submodule R M) (hF : ∀ ⦃i j⦄, (i ⟶ j) → F i ≤ F j)
 
-/-- The inclusion of the step `F_i` of `ofSubmodules F hF` is the inclusion of `F i`. -/
+/-- The inclusion of the step $`F_i` of {lean}`ofSubmodules F hF` is the inclusion of {lean}`F i`.
+-/
 @[simp]
 theorem stepι_ofSubmodules (i : I) :
     (ofSubmodules F hF).stepι i = ModuleCat.ofHom (F i).subtype := by
   rw [← FilteredObject.filtration_ι_app]
   rfl
 
-/-- The linear map underlying the inclusion of the step `F_i` is the inclusion of `F i`. -/
+/-- The linear map underlying the inclusion of the step $`F_i` is the inclusion of {lean}`F i`. -/
 theorem hom_stepι_ofSubmodules (i : I) : ((ofSubmodules F hF).stepι i).hom = (F i).subtype := by
   rw [stepι_ofSubmodules]
   -- The rewritten `ModuleCat.Hom.hom` still carries the step and `X` of `ofSubmodules F hF` as its
@@ -79,8 +93,9 @@ theorem hom_stepι_ofSubmodules (i : I) : ((ofSubmodules F hF).stepι i).hom = (
   -- unfolding, so `ModuleCat.hom_ofHom` is applied by `exact` rather than by `rw`.
   exact ModuleCat.hom_ofHom _
 
-/-- The linear map underlying the inclusion of steps `F_i ⟶ F_j` of `ofSubmodules F hF` along a
-morphism `f : i ⟶ j` is the inclusion of `F i` in `F j`. -/
+/-- The linear map underlying the inclusion of steps $`F_i \longrightarrow F_j` of
+{lean}`ofSubmodules F hF` along a morphism $`f : i \longrightarrow j` is the inclusion of
+{lean}`F i` in {lean}`F j`. -/
 theorem hom_stepMap_ofSubmodules {i j : I} (f : i ⟶ j) :
     ((ofSubmodules F hF).stepMap f).hom = Submodule.inclusion (hF f) := by
   rw [← filtrationDiagram_map]
@@ -90,7 +105,7 @@ theorem hom_stepMap_ofSubmodules {i j : I} (f : i ⟶ j) :
   -- unfolding, so `ModuleCat.hom_ofHom` is applied by `exact` rather than by `rw`.
   exact ModuleCat.hom_ofHom _
 
-/-- The step `F_i` of `ofSubmodules F hF` is the subobject of `F i`. -/
+/-- The step $`F_i` of {lean}`ofSubmodules F hF` is the subobject of {lean}`F i`. -/
 theorem step_ofSubmodules (i : I) :
     (ofSubmodules F hF).step i = (ModuleCat.subobjectModule (ModuleCat.of R M)).symm (F i) := by
   have hm : Mono (ModuleCat.ofHom (F i).subtype) :=
@@ -98,38 +113,39 @@ theorem step_ofSubmodules (i : I) :
   rw [← FilteredObject.mk_stepι]
   exact Subobject.mk_eq_mk_of_comm _ (ModuleCat.ofHom (F i).subtype) (Iso.refl _) (by simp)
 
-/-- `ModuleCat.subobjectModule` sends the step `F_i` of `ofSubmodules F hF` to `F i`. -/
+/-- {name}`ModuleCat.subobjectModule` sends the step $`F_i` of {lean}`ofSubmodules F hF` to
+{lean}`F i`. -/
 @[simp]
 theorem subobjectModule_step_ofSubmodules (i : I) :
     ModuleCat.subobjectModule (ModuleCat.of R M) ((ofSubmodules F hF).step i) = F i := by
   rw [step_ofSubmodules, OrderIso.apply_symm_apply]
 
-/-- `ofSubmodules F hF` is exhaustive exactly when every submodule containing every `F i` is
+/-- {lean}`ofSubmodules F hF` is exhaustive exactly when every submodule containing every $`F(i)` is
 everything. -/
 theorem isExhaustive_ofSubmodules_iff :
     (ofSubmodules F hF).IsExhaustive ↔ ∀ N : Submodule R M, (∀ i, F i ≤ N) → N = ⊤ := by
   rw [isExhaustive_iff, (ModuleCat.subobjectModule (ModuleCat.of R M)).symm.surjective.forall]
   simp only [step_ofSubmodules, OrderIso.le_iff_le, map_eq_top_iff]
 
-/-- `ofSubmodules F hF` is separated exactly when every submodule contained in every `F i` is
-zero. -/
+/-- {lean}`ofSubmodules F hF` is separated exactly when every submodule contained in every $`F(i)`
+is zero. -/
 theorem isSeparated_ofSubmodules_iff :
     (ofSubmodules F hF).IsSeparated ↔ ∀ N : Submodule R M, (∀ i, N ≤ F i) → N = ⊥ := by
   rw [isSeparated_iff, (ModuleCat.subobjectModule (ModuleCat.of R M)).symm.surjective.forall]
   simp only [step_ofSubmodules, OrderIso.le_iff_le, map_eq_bot_iff]
 
-/-- `ofSubmodules F hF` is exhaustive exactly when the `F i` generate `M`. -/
+/-- {lean}`ofSubmodules F hF` is exhaustive exactly when the $`F(i)` generate {lean}`M`. -/
 theorem isExhaustive_ofSubmodules_iff_iSup : (ofSubmodules F hF).IsExhaustive ↔ ⨆ i, F i = ⊤ := by
   rw [isExhaustive_ofSubmodules_iff]
   exact ⟨fun h ↦ h _ (le_iSup F), fun h N hN ↦ top_le_iff.1 (h ▸ iSup_le hN)⟩
 
-/-- `ofSubmodules F hF` is separated exactly when the `F i` meet in `0`. -/
+/-- {lean}`ofSubmodules F hF` is separated exactly when the $`F(i)` meet in $`0`. -/
 theorem isSeparated_ofSubmodules_iff_iInf : (ofSubmodules F hF).IsSeparated ↔ ⨅ i, F i = ⊥ := by
   rw [isSeparated_ofSubmodules_iff]
   exact ⟨fun h ↦ h _ (iInf_le F), fun h N hN ↦ le_bot_iff.1 (h ▸ le_iInf hN)⟩
 
-/-- Over a filtered index category, `ofSubmodules F hF` is exhaustive exactly when every element
-lies in some `F i`. -/
+/-- Over a filtered index category, {lean}`ofSubmodules F hF` is exhaustive exactly when every
+element lies in some $`F(i)`. -/
 theorem isExhaustive_ofSubmodules_iff_forall_mem [IsFiltered I] :
     (ofSubmodules F hF).IsExhaustive ↔ ∀ x, ∃ i, x ∈ F i := by
   have hd : Directed (· ≤ ·) F := fun i j ↦
@@ -138,13 +154,14 @@ theorem isExhaustive_ofSubmodules_iff_forall_mem [IsFiltered I] :
   simp_rw [isExhaustive_ofSubmodules_iff_iSup, Submodule.eq_top_iff',
     Submodule.mem_iSup_of_directed F hd]
 
-/-- `ofSubmodules F hF` is separated exactly when `0` is the only element of every `F i`. -/
+/-- {lean}`ofSubmodules F hF` is separated exactly when $`0` is the only element of every $`F(i)`.
+-/
 theorem isSeparated_ofSubmodules_iff_forall_mem :
     (ofSubmodules F hF).IsSeparated ↔ ∀ x, (∀ i, x ∈ F i) → x = 0 := by
   simp_rw [isSeparated_ofSubmodules_iff_iInf, Submodule.eq_bot_iff, Submodule.mem_iInf]
 
-/-- Two elements of `M` have the same image in the quotient `M / F_i`, the cokernel of the
-inclusion of the step `F_i`, exactly when their difference lies in `F i`. -/
+/-- Two elements of {lean}`M` have the same image in the quotient $`M / F_i`, the cokernel of the
+inclusion of the step $`F_i`, exactly when their difference lies in {lean}`F i`. -/
 theorem cokernel_π_stepι_ofSubmodules_apply_eq_iff (i : I) (x y : M) :
     (Limits.cokernel.π ((ofSubmodules F hF).stepι i)).hom x =
       (Limits.cokernel.π ((ofSubmodules F hF).stepι i)).hom y ↔ x - y ∈ F i := by
@@ -158,9 +175,9 @@ theorem cokernel_π_stepι_ofSubmodules_apply_eq_iff (i : I) (x y : M) :
     Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq, hom_stepι_ofSubmodules]
   exact ⟨fun ⟨z, hz⟩ ↦ hz ▸ z.property, fun h ↦ ⟨⟨x - y, h⟩, rfl⟩⟩
 
-/-- Two maps into the underlying module of `ofSubmodules F hF` agree in its quotient `M / F_i`,
-the cokernel of the inclusion of the step `F_i` (the leg `quotientCone_π_app` of its cone of
-quotients), exactly when their difference lands in `F i`. -/
+/-- Two maps into the underlying module of {lean}`ofSubmodules F hF` agree in its quotient
+$`M / F_i`, the cokernel of the inclusion of the step $`F_i` (the leg {name}`quotientCone_π_app` of
+its cone of quotients), exactly when their difference lands in {lean}`F i`. -/
 theorem comp_cokernel_π_stepι_ofSubmodules_eq_iff (i : I) {A : ModuleCat.{v} R}
     (f g : A ⟶ (ofSubmodules F hF).X) :
     f ≫ Limits.cokernel.π ((ofSubmodules F hF).stepι i) =

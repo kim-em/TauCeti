@@ -9,75 +9,91 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Abelian.ShortExact
 public import TauCeti.Algebra.Category.ModuleCat.Smooth.Basic
 public import TauCeti.Algebra.Lie.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The self-extension of a module attached to a derivation
 
-Let `A` be an `R`-algebra, `δ` a derivation of `A` (an element of
-`TauCeti.derivationLieAlgebra R A`) and `M` an `A`-module. The pairs `(u, v)` of elements of `M`
-form an `A`-module `E_δ(M)` under
-`a • (u, v) = (a • u + δ a • v, a • v)`;
-the Leibniz rule `δ (a * b) = δ a * b + a * δ b` is exactly what makes this action associative.
-The maps `u ↦ (u, 0)` and `(u, v) ↦ v` are `A`-linear, so `E_δ(M)` is an extension of `M` by
-itself:
-`0 → M → E_δ(M) → M → 0`.
-Writing `(u, v) = v + ε u` with `ε² = 0`, the module `E_δ(M)` is `M[ε]` with `a` acting through
-`a + ε δ a`, so it is the first-order deformation of `M` in the direction of `δ`. Changing `δ` by
-the inner derivation `ad b = ⁅b, -⁆` does not change the extension: `(u, v) ↦ (u + b • v, v)` is
-an isomorphism `E_δ(M) ≅ E_(δ + ad b)(M)` compatible with both maps. These are the extensions
-through which outer derivations of `A` give classes in `Ext¹_A(M, M)`; this file constructs the
-extensions themselves, not their `Ext` classes.
+Let $`A` be an $`R`-algebra, $`\delta` a derivation of $`A` (an element of
+{forward_lean}`TauCeti.derivationLieAlgebra R A`) and $`M` an $`A`-module. The pairs $`(u, v)`
+of elements of $`M` form an $`A`-module $`E_{\delta}(M)` under
+$`a \cdot (u, v) = (a \cdot u + \delta a \cdot v, a \cdot v)`; the Leibniz rule
+$`\delta(a \cdot b) = \delta(a) \cdot b + a \cdot \delta(b)` is exactly what makes this action
+associative. The maps $`u \mapsto (u, 0)` and $`(u, v) \mapsto v` are $`A`-linear, so
+$`E_{\delta}(M)` is an extension of $`M` by itself: $`0 \to M \to E_{\delta}(M) \to M \to 0`.
+Writing $`(u, v) = v + \varepsilon u` with $`\varepsilon^2 = 0`, the module $`E_{\delta}(M)` is
+$`M[\varepsilon]` with $`a` acting through $`a + \varepsilon \delta a`, so it is the first-order
+deformation of $`M` in the direction of $`\delta`. Changing $`\delta` by the inner derivation
+$`\operatorname{ad} b = [b, -]` does not change the extension: $`(u, v) \mapsto (u + b \cdot v, v)`
+is an isomorphism $`E_{\delta}(M) \cong E_{\delta + ad b}(M)` compatible with both maps. These are
+the extensions through which outer derivations of $`A` give classes in
+$`\operatorname{Ext}^1_A(M, M)`; this file constructs the extensions themselves, not their
+$`\operatorname{Ext}` classes.
 
-When `A` carries a topology, `δ` is continuous and `M` is a discrete module, `E_δ(M)` is again
-discrete, and the short exact sequence lives in the abelian category of discrete `A`-modules.
+When $`A` carries a topology, $`\delta` is continuous and $`M` is a discrete module,
+$`E_{\delta}(M)` is again discrete, and the short exact sequence lives in the abelian category of
+discrete $`A`-modules.
 
 ## Main definitions
 
-* `TauCeti.DerivationExtension δ M`: the module `E_δ(M)`, with coordinates `fst = u`, `snd = v`.
-* `TauCeti.DerivationExtension.inlHom`, `TauCeti.DerivationExtension.sndHom`: the inclusion
-  `u ↦ (u, 0)` and the projection `(u, v) ↦ v`.
-* `TauCeti.DerivationExtension.map`: functoriality in `M`.
-* `TauCeti.DerivationExtension.congr`: the coordinate identification when the values of two
-  derivations act identically on `M`.
-* `TauCeti.DerivationExtension.innerEquiv`: for `δ' = δ + innerDerivation R b`, the isomorphism
-  `(u, v) ↦ (u + b • v, v)` from `E_δ(M)` to `E_δ'(M)`.
-* `TauCeti.DerivationExtension.shortComplex`: the short complex `M → E_δ(M) → M` in
-  `ModuleCat A`, and `TauCeti.DerivationExtension.functor`: the same, as a functor of `M`.
-* `TauCeti.DerivationExtension.functorInnerIso`: the natural isomorphism of short complexes
-  induced by `innerEquiv`, the identity on both ends.
-* `TauCeti.DerivationExtension.discreteShortComplex`: the short complex in the full subcategory
-  of discrete modules, for a continuous derivation.
-* `TauCeti.DerivationExtension.discreteShortComplexIsoMk`: the comparison fixing both endpoints
-  associated to a middle equivalence compatible with the inclusion and projection.
-* `TauCeti.DerivationExtension.discreteCongrIso`: the isomorphism of these short complexes
-  induced by `congr`, fixing both endpoints. It is the coordinate analogue of
-  `discreteInnerIso` in `DerivationExtension.Inner`.
+* {forward}`TauCeti.DerivationExtension` (of δ and $`M`): the module $`E_{\delta}(M)`, with
+  coordinates {forward}`TauCeti.DerivationExtension.fst` $`= u`,
+  {forward}`TauCeti.DerivationExtension.snd` $`= v`.
+* {forward}`TauCeti.DerivationExtension.inlHom`, {forward}`TauCeti.DerivationExtension.sndHom`: the
+  inclusion $`u \mapsto (u, 0)` and the projection $`(u, v) \mapsto v`.
+* {forward}`TauCeti.DerivationExtension.map`: functoriality in $`M`.
+* {forward}`TauCeti.DerivationExtension.congr`: the coordinate identification when the values of two
+  derivations act identically on $`M`.
+* {forward}`TauCeti.DerivationExtension.innerEquiv`: for
+  $`\delta' = \delta + \operatorname{innerDerivation}(R, b)`, the isomorphism
+  $`(u, v) \mapsto (u + b \cdot v, v)` from $`E_{\delta}(M)` to $`E_{\delta}'(M)`.
+* {forward}`TauCeti.DerivationExtension.shortComplex`: the short complex
+  $`M \to E_{\delta}(M) \to M` in {name}`ModuleCat` $`A`, and
+  {forward}`TauCeti.DerivationExtension.functor`: the same, as a functor of $`M`.
+* {forward}`TauCeti.DerivationExtension.functorInnerIso`: the natural isomorphism of short complexes
+  induced by {forward (full := TauCeti.DerivationExtension.innerEquiv)}`innerEquiv`, the identity on
+  both ends.
+* {forward}`TauCeti.DerivationExtension.discreteShortComplex`: the short complex in the full
+  subcategory of discrete modules, for a continuous derivation.
+* {forward}`TauCeti.DerivationExtension.discreteShortComplexIsoMk`: the comparison fixing both
+  endpoints associated to a middle equivalence compatible with the inclusion and projection.
+* {forward}`TauCeti.DerivationExtension.discreteCongrIso`: the isomorphism of these short complexes
+  induced by {name}`congr`, fixing both endpoints. It is the coordinate analogue of
+  {name (scope := "TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Inner")}`TauCeti.DerivationExtension.discreteInnerIso`
+  in the companion file on inner derivations.
 
 ## Main results
 
-* `TauCeti.DerivationExtension.shortExact_shortComplex`: `0 → M → E_δ(M) → M → 0` is short exact.
-* `TauCeti.DerivationExtension.innerEquiv_zero`, `TauCeti.DerivationExtension.innerEquiv_trans`:
-  the comparison for `b = 0` is the identity, and the comparisons for `b` and `b'` compose to the
-  comparison for `b + b'`.
-* `TauCeti.discreteModules_derivationExtension`: `E_δ(M)` is discrete when `δ` is continuous and
-  `M` is discrete.
-* `TauCeti.DerivationExtension.shortExact_discreteShortComplex`: the sequence is short exact in the
-  category of discrete modules.
+* {forward}`TauCeti.DerivationExtension.shortExact_shortComplex`:
+  $`0 \to M \to E_{\delta}(M) \to M \to 0` is short exact.
+* {forward}`TauCeti.DerivationExtension.innerEquiv_zero`,
+  {forward}`TauCeti.DerivationExtension.innerEquiv_trans`: the comparison for $`b = 0` is the
+  identity, and the comparisons for $`b` and $`b'` compose to the comparison for $`b + b'`.
+* {forward}`TauCeti.discreteModules_derivationExtension`: $`E_{\delta}(M)` is discrete when
+  $`\delta` is continuous and $`M` is discrete.
+* {forward}`TauCeti.DerivationExtension.shortExact_discreteShortComplex`: the sequence is short
+  exact in the category of discrete modules.
 
 ## Implementation notes
 
-`DerivationExtension δ M` is a structure rather than a synonym for `M × M`: the product already
-carries the componentwise `A`-module structure, which is a different one. The additive group is
-transported from `M × M` along `DerivationExtension.equivProd`.
+{forward (full := TauCeti.DerivationExtension)}`DerivationExtension` (of δ and $`M`) is a structure
+rather than a synonym for $`M \times M`: the product already carries the componentwise $`A`-module
+structure, which is a different one. The additive group is transported from $`M \times M` along
+{forward (full := TauCeti.DerivationExtension.equivProd)}`DerivationExtension.equivProd`.
 
-The bodies of `shortComplex`, `functor` and `discreteShortComplex` are exposed: their objects and
-maps are the data a consumer computes with, and their `simps` lemmas are proved by unfolding.
+The bodies of {forward (full := TauCeti.DerivationExtension.shortComplex)}`shortComplex`,
+{forward (full := TauCeti.DerivationExtension.functor)}`functor` and
+{forward (full := TauCeti.DerivationExtension.discreteShortComplex)}`discreteShortComplex` are
+exposed: their objects and maps are the data a consumer computes with, and their {attr}`simps`
+lemmas are proved by unfolding.
 
 ## References
 
-* Edward Frenkel, [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
-  for the role of first-order deformations of modules over the completed enveloping algebra at
-  the critical level.
+* Edward Frenkel, [Langlands Correspondence for Loop
+  Groups](https://math.berkeley.edu/~frenkel/loop.pdf), for the role of first-order deformations of
+  modules over the completed enveloping algebra at the critical level.
 -/
 
 public section
@@ -92,14 +108,15 @@ universe u v w
 
 variable {R : Type*} [CommRing R] {A : Type u} [Ring A] [Algebra R A]
 
-/-- The **self-extension** `E_δ(M)` of a module `M` attached to a derivation `δ`: pairs `(u, v)`
-of elements of `M`, on which `a` acts by `a • (u, v) = (a • u + δ a • v, a • v)`. The first
-coordinate carries the submodule `M` and the second the quotient `M`. -/
+/-- The *self-extension* $`E_{\delta}(M)` of a module {lean}`M` attached to a derivation {lean}`δ`:
+pairs $`(u, v)` of elements of {lean}`M`, on which $`a` acts by
+$`a \cdot (u, v) = (a \cdot u + \delta a \cdot v, a \cdot v)`. The first coordinate carries the
+submodule {lean}`M` and the second the quotient {lean}`M`. -/
 @[ext]
 structure DerivationExtension (δ : derivationLieAlgebra R A) (M : Type v) where
-  /-- The coordinate `u` of `(u, v)`, in which the submodule `M` sits. -/
+  /-- The coordinate $`u` of $`(u, v)`, in which the submodule {lean}`M` sits. -/
   fst : M
-  /-- The coordinate `v` of `(u, v)`, the image in the quotient `M`. -/
+  /-- The coordinate $`v` of $`(u, v)`, the image in the quotient {lean}`M`. -/
   snd : M
 
 namespace DerivationExtension
@@ -108,7 +125,7 @@ section Module
 
 variable (δ : derivationLieAlgebra R A) (M : Type v)
 
-/-- The underlying set of `E_δ(M)` is `M × M`. -/
+/-- The underlying set of $`E_{\delta}(M)` is $`M \times M`. -/
 def equivProd : DerivationExtension δ M ≃ M × M where
   toFun x := (x.fst, x.snd)
   invFun x := ⟨x.1, x.2⟩
@@ -202,7 +219,7 @@ section Maps
 
 variable (δ : derivationLieAlgebra R A) (M : Type v) [AddCommGroup M] [Module A M]
 
-/-- The inclusion `u ↦ (u, 0)` of the submodule `M` into `E_δ(M)`. -/
+/-- The inclusion $`u \mapsto (u, 0)` of the submodule {lean}`M` into $`E_{\delta}(M)`. -/
 def inlHom : M →ₗ[A] DerivationExtension δ M where
   toFun u := ⟨u, 0⟩
   map_add' u u' := by ext <;> simp
@@ -216,7 +233,7 @@ theorem fst_inlHom (u : M) : (inlHom δ M u).fst = u :=
 theorem snd_inlHom (u : M) : (inlHom δ M u).snd = 0 :=
   (rfl)
 
-/-- The projection `(u, v) ↦ v` of `E_δ(M)` onto the quotient `M`. -/
+/-- The projection $`(u, v) \mapsto v` of $`E_{\delta}(M)` onto the quotient {lean}`M`. -/
 def sndHom : DerivationExtension δ M →ₗ[A] M where
   toFun := snd
   map_add' := snd_add
@@ -236,8 +253,8 @@ theorem sndHom_surjective : Function.Surjective (sndHom δ M) :=
 theorem sndHom_comp_inlHom : sndHom δ M ∘ₗ inlHom δ M = 0 :=
   LinearMap.ext fun _ => (rfl)
 
-/-- `E_δ(M)` is an extension of `M` by `M`: the kernel of the projection is the image of the
-inclusion. -/
+/-- $`E_{\delta}(M)` is an extension of {lean}`M` by {lean}`M`: the kernel of the projection is the
+image of the inclusion. -/
 theorem exact_inlHom_sndHom : Function.Exact (inlHom δ M) (sndHom δ M) := by
   intro x
   refine ⟨fun hx => ⟨x.fst, ?_⟩, ?_⟩
@@ -249,7 +266,7 @@ theorem exact_inlHom_sndHom : Function.Exact (inlHom δ M) (sndHom δ M) := by
 
 variable {δ M} {N : Type w} [AddCommGroup N] [Module A N]
 
-/-- The functoriality of `E_δ(-)`: a linear map `f` acts coordinatewise. -/
+/-- The functoriality of $`E_{\delta}(-)`: a linear map {lean}`f` acts coordinatewise. -/
 def map (f : M →ₗ[A] N) : DerivationExtension δ M →ₗ[A] DerivationExtension δ N where
   toFun x := ⟨f x.fst, f x.snd⟩
   map_add' x y := by ext <;> simp
@@ -285,8 +302,8 @@ variable {δ η θ : derivationLieAlgebra R A}
   {M : Type*} [AddCommGroup M] [Module A M]
   (h : ∀ (a : A) (m : M), (δ : Module.End R A) a • m = (η : Module.End R A) a • m)
 
-/-- When the two derivations act identically on `M`, the coordinate identification of their
-self-extensions is `A`-linear. The derivations themselves need not agree. -/
+/-- When the two derivations act identically on {lean}`M`, the coordinate identification of their
+self-extensions is {lean}`A`-linear. The derivations themselves need not agree. -/
 def congr : DerivationExtension δ M ≃ₗ[A] DerivationExtension η M where
   toEquiv := (equivProd δ M).trans (equivProd η M).symm
   map_add' x y := by ext <;> simp
@@ -342,7 +359,8 @@ variable {δ δ' δ'' : derivationLieAlgebra R A} {b b' : A} (M : Type v) [AddCo
   [Module A M]
 
 /-- Changing a derivation by an inner derivation does not change its self-extension: when
-`δ' = δ + ad b`, the map `(u, v) ↦ (u + b • v, v)` is an isomorphism `E_δ(M) ≃ E_δ'(M)`. -/
+$`\delta' = \delta + ad b`, the map $`(u, v) \mapsto (u + b \cdot v, v)` is an isomorphism
+$`E_{\delta}(M) \simeq E_{\delta}'(M)`. -/
 def innerEquiv (h : δ' = δ + innerDerivation R b) :
     DerivationExtension δ M ≃ₗ[A] DerivationExtension δ' M where
   toFun x := ⟨x.fst + b • x.snd, x.snd⟩
@@ -383,21 +401,21 @@ theorem snd_innerEquiv_symm (h : δ' = δ + innerDerivation R b) (x : Derivation
     ((innerEquiv M h).symm x).snd = x.snd :=
   (rfl)
 
-/-- The comparison `innerEquiv` restricts to the identity on the submodule `M`. -/
+/-- The comparison {name}`innerEquiv` restricts to the identity on the submodule {lean}`M`. -/
 @[simp]
 theorem innerEquiv_comp_inlHom (h : δ' = δ + innerDerivation R b) :
     (innerEquiv M h : DerivationExtension δ M →ₗ[A] DerivationExtension δ' M) ∘ₗ inlHom δ M =
       inlHom δ' M := by
   ext u <;> simp
 
-/-- The comparison `innerEquiv` induces the identity on the quotient `M`. -/
+/-- The comparison {name}`innerEquiv` induces the identity on the quotient {lean}`M`. -/
 @[simp]
 theorem sndHom_comp_innerEquiv (h : δ' = δ + innerDerivation R b) :
     sndHom δ' M ∘ₗ (innerEquiv M h : DerivationExtension δ M →ₗ[A] DerivationExtension δ' M) =
       sndHom δ M :=
   (rfl)
 
-/-- The comparison `innerEquiv` is natural in `M`. -/
+/-- The comparison {name}`innerEquiv` is natural in {lean}`M`. -/
 theorem map_comp_innerEquiv {N : Type w} [AddCommGroup N] [Module A N]
     (h : δ' = δ + innerDerivation R b) (f : M →ₗ[A] N) :
     map f ∘ₗ (innerEquiv M h : DerivationExtension δ M →ₗ[A] DerivationExtension δ' M) =
@@ -410,13 +428,13 @@ theorem innerEquiv_zero (h : δ = δ + innerDerivation R (0 : A)) :
     innerEquiv M h = LinearEquiv.refl A (DerivationExtension δ M) := by
   ext x <;> simp
 
-/-- The comparisons for `b` and `b'` compose to the comparison for `b + b'`. -/
+/-- The comparisons for {lean}`b` and {lean}`b'` compose to the comparison for $`b + b'`. -/
 theorem innerEquiv_trans (h : δ' = δ + innerDerivation R b) (h' : δ'' = δ' + innerDerivation R b') :
     (innerEquiv M h).trans (innerEquiv M h') =
       innerEquiv M (b := b + b') (by rw [h', h, map_add, add_assoc]) := by
   ext x <;> simp [add_smul, add_assoc]
 
-/-- The inverse of the comparison for `b` is the comparison for `-b`. -/
+/-- The inverse of the comparison for {lean}`b` is the comparison for $`-b`. -/
 theorem innerEquiv_symm (h : δ' = δ + innerDerivation R b) :
     (innerEquiv M h).symm = innerEquiv M (b := -b) (by rw [h, map_neg, add_neg_cancel_right]) := by
   ext x <;> simp [sub_eq_add_neg]
@@ -427,7 +445,8 @@ section ShortComplex
 
 variable (δ : derivationLieAlgebra R A) (M : ModuleCat.{v} A)
 
-/-- The self-extension `0 → M → E_δ(M) → M → 0`, as a short complex in `ModuleCat A`. -/
+/-- The self-extension $`0 \to M \to E_{\delta}(M) \to M \to 0`, as a short complex in
+{lean}`ModuleCat A`. -/
 @[expose, simps]
 def shortComplex : ShortComplex (ModuleCat.{v} A) where
   X₁ := M
@@ -437,12 +456,12 @@ def shortComplex : ShortComplex (ModuleCat.{v} A) where
   g := ModuleCat.ofHom (sndHom δ M)
   zero := ModuleCat.hom_ext (sndHom_comp_inlHom δ M)
 
-/-- The self-extension of `M` attached to a derivation is a short exact sequence. -/
+/-- The self-extension of {lean}`M` attached to a derivation is a short exact sequence. -/
 theorem shortExact_shortComplex : (shortComplex δ M).ShortExact :=
   ModuleCat.shortComplex_shortExact _ (exact_inlHom_sndHom δ M) (inlHom_injective δ M)
     (sndHom_surjective δ M)
 
-/-- The self-extension `0 → M → E_δ(M) → M → 0`, as a functor of `M`. -/
+/-- The self-extension $`0 \to M \to E_{\delta}(M) \to M \to 0`, as a functor of $`M`. -/
 @[expose, simps]
 def functor : ModuleCat.{v} A ⥤ ShortComplex (ModuleCat.{v} A) where
   obj M := shortComplex δ M
@@ -455,9 +474,9 @@ def functor : ModuleCat.{v} A ⥤ ShortComplex (ModuleCat.{v} A) where
 
 variable {δ} {δ' : derivationLieAlgebra R A} {b : A}
 
-/-- When `δ' = δ + ad b`, the self-extensions attached to `δ` and `δ'` are isomorphic as
-extensions, naturally in `M`: the isomorphism is `innerEquiv` in the middle and the identity on
-both ends. -/
+/-- When $`\delta' = \delta + ad b`, the self-extensions attached to {lean}`δ` and {lean}`δ'` are
+isomorphic as extensions, naturally in $`M`: the isomorphism is {name}`innerEquiv` in the middle and
+the identity on both ends. -/
 def functorInnerIso (h : δ' = δ + innerDerivation R b) : functor δ ≅ functor δ' :=
   NatIso.ofComponents
     (fun M => ShortComplex.isoMk (Iso.refl _) (innerEquiv M h).toModuleIso (Iso.refl _)
@@ -533,8 +552,8 @@ variable {δ' : derivationLieAlgebra R A}
   (hδ : Continuous (δ : Module.End R A)) (hδ' : Continuous (δ' : Module.End R A))
   (M : (discreteModules.{v} A).FullSubcategory)
 
-/-- For a continuous derivation `δ` and a discrete module `M`, the self-extension
-`0 → M → E_δ(M) → M → 0`, as a short complex in the category of discrete modules. -/
+/-- For a continuous derivation {lean}`δ` and a discrete module {lean}`M`, the self-extension
+$`0 \to M \to E_{\delta}(M) \to M \to 0`, as a short complex in the category of discrete modules. -/
 @[expose, simps]
 def discreteShortComplex : ShortComplex (discreteModules.{v} A).FullSubcategory where
   X₁ := M
@@ -545,7 +564,7 @@ def discreteShortComplex : ShortComplex (discreteModules.{v} A).FullSubcategory 
   g := ObjectProperty.homMk (shortComplex δ M.obj).g
   zero := InducedCategory.hom_ext (shortComplex δ M.obj).zero
 
-/-- The inclusion of discrete modules sends `discreteShortComplex` to `shortComplex`. -/
+/-- The inclusion of discrete modules sends {name}`discreteShortComplex` to {name}`shortComplex`. -/
 @[simp]
 theorem discreteShortComplex_map_ι :
     (discreteShortComplex hδ M).map (discreteModules.{v} A).ι = shortComplex δ M.obj :=
@@ -662,7 +681,7 @@ end IsoMk
 
 variable (h : ∀ (a : A) (m : M.obj), (δ : Module.End R A) a • m = (δ' : Module.End R A) a • m)
 
-/-- For continuous derivations acting identically on `M`, the coordinate identification
+/-- For continuous derivations acting identically on {lean}`M`, the coordinate identification
 is an isomorphism of discrete short complexes fixing both endpoints. -/
 def discreteCongrIso : discreteShortComplex hδ M ≅ discreteShortComplex hδ' M :=
   discreteShortComplexIsoMk hδ hδ' M (congr h) (congr_comp_inlHom h) (sndHom_comp_congr h)

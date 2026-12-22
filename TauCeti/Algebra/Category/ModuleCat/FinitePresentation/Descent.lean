@@ -12,6 +12,8 @@ import TauCeti.CategoryTheory.Filtered.Under
 import Mathlib.CategoryTheory.Filtered.Final
 import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
 
+set_option doc.verso true
+
 /-!
 # Descent of module morphisms over filtered ring colimits
 
@@ -22,9 +24,12 @@ provided their source is finitely generated over the starting ring.
 Together these results descend maps between base-changed modules and enforce their equations at
 a later stage, for example for overlap maps in Noetherian approximation.
 
-Factorization uses `IsCardinalPresentable.exists_hom_of_isColimit` over the
-essentially small index category `Under i`. Agreement at a later stage uses
-`IsColimit.exists_comp_map_eq_zero_of_finite` on the difference of the two maps.
+Factorization uses
+{name (full := CategoryTheory.IsCardinalPresentable.exists_hom_of_isColimit)}`IsCardinalPresentable.exists_hom_of_isColimit`
+over the essentially small index category {name (full := CategoryTheory.Under)}`Under` $`i`.
+Agreement at a later stage uses
+{name (full := CategoryTheory.Limits.IsColimit.exists_comp_map_eq_zero_of_finite)}`IsColimit.exists_comp_map_eq_zero_of_finite`
+on the difference of the two maps.
 -/
 
 public section

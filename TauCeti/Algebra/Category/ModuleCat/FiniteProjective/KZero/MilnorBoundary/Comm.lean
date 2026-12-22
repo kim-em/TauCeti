@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Map
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.MilnorBoundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Milnor boundary changes sign when the legs are swapped
 
-Let `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q` be ring homomorphisms, one of which is surjective. The
-fibre products `D = A₁ ×_Q A₂` and `D' = A₂ ×_Q A₁` of the two orderings of the legs are identified
-by the swap `RingHom.pullbackComm π₁ π₂ : D ≃+* D'`. Transported along this identification, the
-boundary `δ : K₁(Q) → K₀(D)` of the Milnor square (`RingHom.milnorBoundary`) is the negative of
-the boundary `δ' : K₁(Q) → K₀(D')` of the swapped square:
+Let $`\pi_1 : A_1 \to Q` and $`\pi_2 : A_2 \to Q` be ring homomorphisms, one of which is surjective.
+The fibre products $`D = A_1 \times_Q A_2` and $`D' = A_2 \times_Q A_1` of the two orderings of the
+legs are identified by the swap ring isomorphism {name}`RingHom.pullbackComm` applied to
+$`\pi_1, \pi_2`, of type $`D \simeq_{+*} D'`. Transported along this identification, the
+boundary $`\delta : K_1(Q) \to K_0(D)` of the Milnor square
+({name}`RingHom.milnorBoundary`) is the negative of the boundary $`\delta' : K_1(Q) \to K_0(D')` of
+the swapped square:
 
-  `K₀(swap) (δ x) = -δ' x`.
+  $`K_0(\operatorname{swap})(\delta(x)) = -\delta'(x)`.
 
-On the class of `u ∈ GLₙ(Q)`, swapping the coordinates identifies the patched module
-`M(u) = {(a, b) | u π₁(a) = π₂(b)}` of `D` with the patched module
-`{(b, a) | u⁻¹ π₂(b) = π₁(a)}` of `u⁻¹` over `D'` (`RingHom.patchedSubgroupCommEquiv`), so
-`K₀(swap) (δ [u]) = δ' [u⁻¹] = -δ' [u]`. The sign is therefore forced by the orientation
-`u π₁(a) = π₂(b)` of the boundary, which is not symmetric in the two legs.
+On the class of $`u \in \operatorname{GL}_n(Q)`, swapping the coordinates identifies the patched
+module $`M(u) = \{(a, b) \mid u \pi_1(a) = \pi_2(b)\}` of $`D` with the patched module
+$`\{(b, a) \mid u^{-1} \pi_2(b) = \pi_1(a)\}` of $`u^{-1}` over $`D'`
+({name}`RingHom.patchedSubgroupCommEquiv`), so
+$`K_0(\operatorname{swap})(\delta[u]) = \delta'[u^{-1}] = -\delta'[u]`. The sign is therefore forced
+by the orientation $`u \pi_1(a) = \pi_2(b)` of the boundary, which is not symmetric in the two legs.
 
 ## Main results
 
-* `TauCeti.KZero.map_pullbackComm_milnorBoundary`: `K₀(swap) (δ x) = -δ' x`.
-* `TauCeti.KZero.map_pullbackComm_comp_milnorBoundary`: the same identity of homomorphisms
-  `K₁(Q) → K₀(D')`.
+* {forward}`TauCeti.KZero.map_pullbackComm_milnorBoundary`:
+  $`K_0(\operatorname{swap})(\delta(x)) = -\delta'(x)`.
+* {forward}`TauCeti.KZero.map_pullbackComm_comp_milnorBoundary`: the same identity of homomorphisms
+  $`K_1(Q) \to K_0(D')`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §2
-  (the projective modules `M(P₁, P₂, h)` over a fibre product) and Theorem 6.4 (the boundary
-  `K₁(Q) → K₀(D)` of the Mayer–Vietoris sequence).
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §2, the
-  Mayer–Vietoris paragraph before Theorem 2.9 (the boundary `∂ₙ(g) = [P] - [Rⁿ]`).
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §2
+  (the projective modules $`M(P_1, P_2, h)` over a fibre product) and Theorem 6.4 (the boundary
+  $`K_1(Q) \to K_0(D)` of the Mayer–Vietoris sequence).
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §2, the
+  Mayer–Vietoris paragraph before Theorem 2.9 (the boundary $`\partial_n(g) = [P] - [R^n]`).
 -/
 
 public section
@@ -53,9 +60,10 @@ universe u₁ u₂ v
 variable {A₁ : Type u₁} {A₂ : Type u₂} {Q : Type v} [Ring A₁] [Ring A₂] [Ring Q]
   {π₁ : A₁ →+* Q} {π₂ : A₂ →+* Q}
 
-/-- **The Milnor boundary changes sign when the legs are swapped.** Transported along the swap
-`π₁.pullback π₂ ≃+* π₂.pullback π₁` of the fibre products, the boundary of the Milnor square with
-legs `(π₁, π₂)` is the negative of the boundary of the square with legs `(π₂, π₁)`. -/
+/-- *The Milnor boundary changes sign when the legs are swapped.* Transported along the swap
+{lean}`π₁.pullback π₂ ≃+* π₂.pullback π₁` of the fibre products, the boundary of the Milnor square
+with legs $`(\pi_1, \pi_2)` is the negative of the boundary of the square with legs
+$`(\pi_2, \pi_1)`. -/
 @[simp]
 theorem map_pullbackComm_milnorBoundary (h : Function.Surjective π₁ ∨ Function.Surjective π₂)
     (x : Additive (AlgebraicK1 Q)) :
@@ -77,8 +85,8 @@ theorem map_pullbackComm_milnorBoundary (h : Function.Surjective π₁ ∨ Funct
   rw [hinv]
   simp only [milnorBoundary_mk, map_sub, map_nsmul, hM, map_of_finiteProjectiveModulesRegular]
 
-/-- **The Milnor boundary changes sign when the legs are swapped**, as an identity of
-homomorphisms `K₁(Q) → K₀(π₂.pullback π₁)`. -/
+/-- *The Milnor boundary changes sign when the legs are swapped*, as an identity of
+homomorphisms $`K_1(Q) \to K_0(D')`, where $`D'` is {lean}`π₂.pullback π₁`. -/
 theorem map_pullbackComm_comp_milnorBoundary
     (h : Function.Surjective π₁ ∨ Function.Surjective π₂) :
     (map (π₁.pullbackComm π₂ : π₁.pullback π₂ →+* π₂.pullback π₁)).comp

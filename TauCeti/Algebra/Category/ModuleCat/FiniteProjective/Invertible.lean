@@ -13,39 +13,42 @@ import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
 import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.RingTheory.PicardGroup.RankOne
 import TauCeti.RingTheory.PicardGroup.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective classes of invertible modules
 
-For an invertible module `M` over a commutative ring `A`, the reduced class `[M] - [A]` in
-projective `K₀(A)` vanishes exactly when `M` is free. One direction is the stable-freeness
-criterion `TauCeti.FiniteProjectiveModules.classOf_eq_zero_iff`: a stably free invertible module
-is free (`Module.free_of_isStablyFree_of_invertible`). For invertible submodules, and in
-particular nonzero finite projective ideals of a domain, freeness is principality.
+For an invertible module $`M` over a commutative ring $`A`, the reduced class $`[M] - [A]` in
+projective $`K_0(A)` vanishes exactly when $`M` is free. One direction is the stable-freeness
+criterion {name}`TauCeti.FiniteProjectiveModules.classOf_eq_zero_iff`: a stably free invertible
+module is free ({name}`Module.free_of_isStablyFree_of_invertible`). For invertible submodules, and
+in particular nonzero finite projective ideals of a domain, freeness is principality.
 
-Extension of scalars along a ring homomorphism `f : A →+* B` sends the class of the invertible
-module representing a Picard class `L` to the class of the invertible module representing
-`CommRing.Pic.mapRingHom f L`: on the classes of invertible modules, the map of projective `K₀`
-induced by `f` is the map of Picard groups.
+Extension of scalars along a ring homomorphism $`f` from $`A` to $`B` sends the class of the
+invertible module representing a Picard class $`L` to the class of the invertible module
+representing {name}`CommRing.Pic.mapRingHom` applied to $`f` and $`L`: on the classes of invertible
+modules, the map of projective $`K_0` induced by $`f` is the map of Picard groups.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveModules.classOf_one_eq_zero_iff`: a finite projective module has
+* {forward}`TauCeti.FiniteProjectiveModules.classOf_one_eq_zero_iff`: a finite projective module has
   zero reduced class in rank one exactly when it is isomorphic to the base ring.
-* `TauCeti.FiniteProjectiveModules.classOf_eq_zero_iff_free`: an invertible module has zero
+* {forward}`TauCeti.FiniteProjectiveModules.classOf_eq_zero_iff_free`: an invertible module has zero
   reduced class exactly when it is free.
-* `TauCeti.FiniteProjectiveModules.classOf_submodule_eq_zero_iff_isPrincipal`: an invertible
-  submodule has zero reduced class exactly when it is principal.
-* `TauCeti.FiniteProjectiveModules.classOf_ideal_eq_zero_iff_isPrincipal`: a nonzero finite
+* {forward}`TauCeti.FiniteProjectiveModules.classOf_submodule_eq_zero_iff_isPrincipal`: an
+  invertible submodule has zero reduced class exactly when it is principal.
+* {forward}`TauCeti.FiniteProjectiveModules.classOf_ideal_eq_zero_iff_isPrincipal`: a nonzero finite
   projective ideal of a domain has zero reduced class exactly when it is principal.
-* `TauCeti.FiniteProjectiveModules.splitK0_of_pic_one`: the invertible module of the trivial
-  Picard class has class `1` in projective `K₀`.
-* `TauCeti.FiniteProjectiveModules.map_extendScalars_of_pic`: extension of scalars on the class
-  of the invertible module of a Picard class.
+* {forward}`TauCeti.FiniteProjectiveModules.splitK0_of_pic_one`: the invertible module of the
+  trivial Picard class has class $`1` in projective $`K_0`.
+* {forward}`TauCeti.FiniteProjectiveModules.map_extendScalars_of_pic`: extension of scalars on the
+  class of the invertible module of a Picard class.
 
 ## References
 
-* C. A. Weibel, *The K-book: an introduction to algebraic K-theory*, Chapter II,
+* C. A. Weibel, _The K-book: an introduction to algebraic K-theory_, Chapter II,
   Proposition 2.6 (the determinant map), and Chapter I, Proposition 3.5 (invertible ideals).
 -/
 
@@ -93,7 +96,7 @@ theorem classOf_submodule_eq_zero_iff_isPrincipal {P : Type u} [AddCommGroup P] 
 
 /-- A nonzero finite projective ideal of a domain has zero reduced projective class exactly when
 it is principal. The finiteness and projectivity instances are required to express the left-hand
-side using `classOf`. -/
+side using {name}`classOf`. -/
 theorem classOf_ideal_eq_zero_iff_isPrincipal [IsDomain A] {I : Ideal A} [Module.Finite A I]
     [Module.Projective A I] (hI : I ≠ ⊥) : classOf A I 1 = 0 ↔ I.IsPrincipal := by
   have : Module.Invertible A I := I.moduleInvertible_of_ne_bot hI
@@ -106,7 +109,7 @@ theorem classOf_fractionalIdeal_eq_zero_iff_isPrincipal {S : Submonoid A} {P : T
     classOf A (I : FractionalIdeal S P) 1 = 0 ↔ (I : Submodule A P).IsPrincipal :=
   classOf_submodule_eq_zero_iff_isPrincipal (I : Submodule A P)
 
-/-- The invertible module of the trivial Picard class has class `1 = [A]` in projective `K₀(A)`:
+/-- The invertible module of the trivial Picard class has class $`1 = [A]` in projective $`K_0(A)`:
 it is free of rank one. -/
 @[simp]
 theorem splitK0_of_pic_one : SplitK0.of.{u} (of A (1 : CommRing.Pic A)) = 1 := by
@@ -115,10 +118,10 @@ theorem splitK0_of_pic_one : SplitK0.of.{u} (of A (1 : CommRing.Pic A)) = 1 := b
     (Module.Invertible.free_iff_linearEquiv.mp inferInstance).some.toModuleIso)
 
 open scoped TensorProduct in
-/-- **Extension of scalars of an invertible module.** Along a ring homomorphism `f : A →+* B`,
-extension of scalars sends the class in projective `K₀(A)` of the invertible module of a Picard
-class `L` to the class in projective `K₀(B)` of the invertible module of
-`CommRing.Pic.mapRingHom f L`. -/
+/-- *Extension of scalars of an invertible module.* Along a ring homomorphism {lean}`f : A →+* B`,
+extension of scalars sends the class in projective $`K_0(A)` of the invertible module of a Picard
+class {lean}`L` to the class in projective $`K_0(B)` of the invertible module of
+{lean}`CommRing.Pic.mapRingHom f L`. -/
 theorem map_extendScalars_of_pic {B : Type u} [CommRing B] (f : A →+* B) (L : CommRing.Pic A) :
     SplitK0.map.{u, u} f.finiteProjectiveModulesExtendScalars (SplitK0.of.{u} (of A L)) =
       SplitK0.of.{u} (of B (CommRing.Pic.mapRingHom f L)) := by

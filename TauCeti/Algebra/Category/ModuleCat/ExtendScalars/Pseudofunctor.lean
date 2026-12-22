@@ -7,25 +7,33 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Pseudofunctor
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The module pseudofunctor with values in adjunctions
 
-Mathlib's `CommRingCat.moduleCatExtendScalarsPseudofunctor` sends a commutative ring `R` to
-`ModuleCat R` and a ring map `f : R ⟶ S` to extension of scalars `S ⊗_R -`. Each extension of
-scalars has restriction of scalars as a right adjoint (`ModuleCat.extendRestrictScalarsAdj`), and
-the unit and composition isomorphisms of extension of scalars are by definition the conjugates of
-the inverses of those of restriction of scalars. This file packages these adjunctions into a
-pseudofunctor `TauCeti.CommRingCat.moduleCatAdjPseudofunctor` from `LocallyDiscrete CommRingCat` to
-`Adj Cat`, whose left adjoints, identity and composition isomorphisms are those of
-`CommRingCat.moduleCatExtendScalarsPseudofunctor`, and whose right components are the inverses of
-`ModuleCat.restrictScalarsId` and `ModuleCat.restrictScalarsComp`. Pseudofunctors into `Adj Cat` are
-the input of the comparison between descent data and coalgebras.
+Mathlib's {name}`CommRingCat.moduleCatExtendScalarsPseudofunctor` sends a commutative ring $`R` to
+{name}`ModuleCat` over $`R` and a ring map $`f : R \longrightarrow S` to extension of scalars
+$`S \otimes_R -`. Each extension of scalars has restriction of scalars as a right adjoint
+({name}`ModuleCat.extendRestrictScalarsAdj`), and the unit and composition isomorphisms of extension
+of scalars are by definition the conjugates of the inverses of those of restriction of scalars. This
+file packages these adjunctions into a pseudofunctor
+{forward}`TauCeti.CommRingCat.moduleCatAdjPseudofunctor` from
+{lean}`CategoryTheory.LocallyDiscrete CommRingCat` to
+{lean}`CategoryTheory.Bicategory.Adj CategoryTheory.Cat`, whose left adjoints, identity and
+composition isomorphisms are those of {name}`CommRingCat.moduleCatExtendScalarsPseudofunctor`, and
+whose right components are the inverses of {name}`ModuleCat.restrictScalarsId` and
+{name}`ModuleCat.restrictScalarsComp`. Pseudofunctors into
+{lean}`CategoryTheory.Bicategory.Adj CategoryTheory.Cat` are the input of the comparison between
+descent data and coalgebras.
 
 ## Main declarations
 
-* `TauCeti.CommRingCat.moduleCatAdjPseudofunctor`: the pseudofunctor sending `f : R ⟶ S` to the
-  adjunction `extendScalars f ⊣ restrictScalars f`.
+* {forward}`TauCeti.CommRingCat.moduleCatAdjPseudofunctor`: the pseudofunctor sending
+  $`f : R \longrightarrow S` to the adjunction
+  $`\operatorname{extendScalars}(f) \dashv \operatorname{restrictScalars}(f)`.
 -/
 
 public section
@@ -36,12 +44,13 @@ open CategoryTheory ModuleCat Bicategory
 
 namespace TauCeti.CommRingCat
 
-/-- The pseudofunctor from `LocallyDiscrete CommRingCat` to `Adj Cat` sending a commutative ring
-`R` to `ModuleCat R` and a ring map `f` to the adjunction between extension and restriction of
-scalars along `f`. The forward identity and composition isomorphisms have left components
-`ModuleCat.extendScalarsId` and `ModuleCat.extendScalarsComp`, and right components the inverses of
-`ModuleCat.restrictScalarsId` and `ModuleCat.restrictScalarsComp` (right components of
-`2`-morphisms of `Adj Cat` go in the opposite direction). -/
+/-- The pseudofunctor from {lean}`LocallyDiscrete CommRingCat` to {lean}`Adj Cat` sending a
+commutative ring $`R` to {name}`ModuleCat` over $`R` and a ring map $`f` to the adjunction between
+extension and restriction of scalars along $`f`. The forward identity and composition isomorphisms
+have left components {name}`ModuleCat.extendScalarsId` and {name}`ModuleCat.extendScalarsComp`, and
+right components the inverses of {name}`ModuleCat.restrictScalarsId` and
+{name}`ModuleCat.restrictScalarsComp` (right components of $`2`-morphisms of {lean}`Adj Cat` go in
+the opposite direction). -/
 @[expose, simps! obj map mapId mapComp]
 noncomputable def moduleCatAdjPseudofunctor :
     LocallyDiscrete CommRingCat.{u} ⥤ᵖ Adj Cat.{u, u + 1} :=

@@ -8,24 +8,34 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.DerivationExtension.BaerSum
 public import TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Scalar
 public import TauCeti.Algebra.Category.ModuleCat.Smooth.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Center-linearity of the extension class map
 
-For a discrete module `M` over a topological `R`-algebra `A`,
-`TauCeti.DerivationExtension.extClassHom R M` sends a continuous derivation `δ` to the class of
-its self-extension `E_δ(M)` in `Ext¹(M, M)` in the category of discrete modules. The map is
-linear over the algebraic center `Z(A) = Subalgebra.center R A`. The center acts on the category
-of discrete modules through its canonical inclusion into `A`. Scaling the derivation by a
+For a discrete module $`M` over a topological $`R`-algebra $`A`,
+{forward}`TauCeti.DerivationExtension.extClassHom` applied to $`R` and $`M` sends a continuous
+derivation $`\delta` to the class of its self-extension $`E_{\delta}(M)` in
+$`\operatorname{Ext}^1(M, M)` in the category of discrete modules. The map is linear over the
+algebraic center $`Z(A)` =
+{forward_lean (ns := TauCeti.DerivationExtension)}`Subalgebra.center R A`. The center acts on the
+category of discrete modules through its canonical inclusion into $`A`. Scaling the derivation by a
 central element pushes the extension forward along multiplication by that element
-(`extClass_center_smul` in `DerivationExtension.Scalar`).
+({name (full := TauCeti.DerivationExtension.extClass_center_smul)}`extClass_center_smul` in
+{module}`TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Scalar`).
 
-`extClass_center_smul'` expresses this compatibility as scalar multiplication on `Ext`, and
-`extClass_smul` gives the base-ring specialization. The central scaling law and `extClass_add`
-from `DerivationExtension.BaerSum` give the center-linearity of `extClassHom`. This map descends
-to continuous outer derivations in `DerivationExtension.Outer`. For a continuous center-linear
-family of derivations and a module with strict central character, the resulting class map on
-parameters descends to the parameter fiber in `DerivationExtension.Fiber`.
+{forward (full := TauCeti.DerivationExtension.extClass_center_smul')}`extClass_center_smul'`
+expresses this compatibility as scalar multiplication on $`\operatorname{Ext}`, and
+{forward (full := TauCeti.DerivationExtension.extClass_smul)}`extClass_smul` gives the base-ring
+specialization. The central scaling law and
+{name (full := TauCeti.DerivationExtension.extClass_add)}`extClass_add` from
+{module}`TauCeti.Algebra.Category.ModuleCat.DerivationExtension.BaerSum` give the center-linearity
+of {forward (full := TauCeti.DerivationExtension.extClassHom)}`extClassHom`. This map descends to
+continuous outer derivations in the Outer file of DerivationExtension. For a continuous
+center-linear family of derivations and a module with strict central character, the resulting class
+map on parameters descends to the parameter fiber in the Fiber file of DerivationExtension.
 -/
 
 public section
@@ -58,8 +68,8 @@ theorem extClass_center_smul' (z : Subalgebra.center R A) {δ : derivationLieAlg
   rw [extClass_def, extClass_def]
   exact extClass_center_smul z δ hδ M
 
-/-- Scaling a continuous derivation by `r : R` scales the self-extension class by `r` for
-the `R`-linear structure of the category of discrete `A`-modules. -/
+/-- Scaling a continuous derivation by $`r : R` scales the self-extension class by {lean}`r` for
+the {lean}`R`-linear structure of the category of discrete {lean}`A`-modules. -/
 theorem extClass_smul (r : R) {δ : derivationLieAlgebra R A}
     (hδ : Continuous (δ : Module.End R A))
     (M : (discreteModules.{max u w} A).FullSubcategory) :
@@ -84,8 +94,9 @@ variable [IsTopologicalAddGroup A] [SeparatelyContinuousMul A] [ContinuousConstS
 open continuousDerivationLieAlgebra (continuous)
 
 variable (R) in
-/-- The extension class of the self-extension `E_δ(M)` of a discrete module `M`, as a center-linear
-map `δ ↦ [E_δ(M)]` from the continuous derivations to `Ext¹(M, M)`. -/
+/-- The extension class of the self-extension $`E_{\delta}(M)` of a discrete module {lean}`M`, as a
+center-linear map $`\delta \mapsto [E_{\delta}(M)]` from the continuous derivations to
+$`\operatorname{Ext}^1(M, M)`. -/
 noncomputable def extClassHom (M : (discreteModules.{max u w} A).FullSubcategory) :
     continuousDerivationLieAlgebra R A →ₗ[Subalgebra.center R A] Ext.{max u w} M M 1 where
   toFun D := extClass (continuous D) M

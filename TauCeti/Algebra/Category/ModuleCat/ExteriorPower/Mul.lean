@@ -9,17 +9,20 @@ public import Mathlib.Algebra.Category.ModuleCat.ExteriorPower
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
 
+set_option doc.verso true
+
 /-!
 # Multiplication of exterior powers in the category of modules
 
-The wedge product gives `⋀ⁱ M ⊗ ⋀ʲ M ⟶ ⋀ⁱ⁺ʲ M`, naturally in `M`. Together with the
-zeroth exterior-power isomorphism it is associative and unital, and swapping the factors
-introduces the Koszul sign `(-1)^(i*j)`. These sectionwise maps induce multiplication of
-exterior powers of sheaves of modules.
+The wedge product gives $`\bigwedge^i M \otimes \bigwedge^j M \longrightarrow \bigwedge^{i+j} M`,
+naturally in $`M`. Together with the zeroth exterior-power isomorphism it is associative and unital,
+and swapping the factors introduces the Koszul sign $`(-1)^{i\cdot j}`. These sectionwise maps
+induce multiplication of exterior powers of sheaves of modules.
 
-The construction packages Mathlib's `exteriorPower.wedge`; the characteristic formula on
-wedges uses `exteriorPower.wedge_ιMulti`. The categorical API follows the pattern of
-`ModuleCat.symmetricPower.mul` in `TauCeti/Algebra/Category/ModuleCat/SymmetricPower/Mul.lean`.
+The construction packages Mathlib's {name}`exteriorPower.wedge`; the characteristic formula on
+wedges uses {name}`exteriorPower.wedge_ιMulti`. The categorical API follows the pattern of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Mul")}`ModuleCat.symmetricPower.mul`
+in {module -checked}`TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Mul`.
 -/
 
 public section

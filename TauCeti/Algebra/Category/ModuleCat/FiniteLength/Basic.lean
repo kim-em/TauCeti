@@ -14,19 +14,22 @@ public import TauCeti.Algebra.Category.ModuleCat.Quotient
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 public import TauCeti.CategoryTheory.ObjectProperty.Retract
 import TauCeti.RingTheory.Artinian.FiniteLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-length modules
 
-An object property holding on zero and simple modules and closed under short exact extensions
-holds on every finite-length module. This packages composition-series induction in `ModuleCat`.
+An object property holding on zero and simple modules and closed under short exact extensions holds
+on every finite-length module. This packages composition-series induction in {name}`ModuleCat`.
 
-The finite-length modules form the object property `ModuleCat.isFiniteLength R`, closed under
-subobjects (hence retracts and isomorphisms) and finite products. Over a left Artinian ring it is
-the property of being finitely generated (`ModuleCat.isFiniteLength_eq_isFG`). For an algebra `B`
-over a commutative ring `R`, the `B`-modules of finite length over `R` are the inverse image of
-`ModuleCat.isFiniteLength R` under restriction of scalars
-(`ModuleCat.isFiniteLength_inverseImage_restrictScalars_iff`).
+The finite-length modules form the object property {forward}`ModuleCat.isFiniteLength` of $`R`,
+closed under subobjects (hence retracts and isomorphisms) and finite products. Over a left Artinian
+ring it is the property of being finitely generated ({forward}`ModuleCat.isFiniteLength_eq_isFG`).
+For an algebra $`B` over a commutative ring $`R`, the $`B`-modules of finite length over $`R` are
+the inverse image of {forward_lean}`ModuleCat.isFiniteLength R` under restriction of scalars
+({forward}`ModuleCat.isFiniteLength_inverseImage_restrictScalars_iff`).
 -/
 
 public section
@@ -56,7 +59,7 @@ theorem prop_of_isFiniteLength (X : ModuleCat.{u} R) (hX : IsFiniteLength R X)
     exact hext L.shortExact_quotientShortComplex ih (hsimple _ inferInstance)
 
 variable (R) in
-/-- The finite-length modules, as a property of objects of `ModuleCat R`. -/
+/-- The finite-length modules, as a property of objects of {lean}`ModuleCat R`. -/
 def isFiniteLength : ObjectProperty (ModuleCat.{u} R) := fun M ↦ IsFiniteLength R M
 
 @[simp]
@@ -96,8 +99,8 @@ section Algebra
 
 attribute [local instance] moduleOfAlgebra
 
-/-- A module over an `R`-algebra lies in the inverse image of the modules of finite length over `R`
-exactly when it has finite length over `R`. -/
+/-- A module over an {lean}`R`-algebra lies in the inverse image of the modules of finite length
+over {lean}`R` exactly when it has finite length over {lean}`R`. -/
 theorem isFiniteLength_inverseImage_restrictScalars_iff {R : Type*} [CommRing R] {B : Type*}
     [Ring B] [Algebra R B] (M : ModuleCat.{u} B) :
     (isFiniteLength.{u} R).inverseImage (restrictScalars.{u} (algebraMap R B)) M ↔

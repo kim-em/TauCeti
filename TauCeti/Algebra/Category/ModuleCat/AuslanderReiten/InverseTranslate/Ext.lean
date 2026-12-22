@@ -10,27 +10,32 @@ public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.DualTransposeEx
 public import TauCeti.Algebra.Category.ModuleCat.Projective.Presentation.Dimension
 import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.RingTheory.GlobalDimension.MulOpposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computing the inverse Auslander–Reiten translate by Ext¹
 
-Let `A` be an Artin algebra over `R` and let `D = Hom_R(-, E)`, where `E` is finite
-and injective over `R` with `length_R Hom_R(R/𝔪, E) = 1` for every maximal ideal `𝔪`.
-For a finitely generated left module `M`, if the right module `D M` has projective dimension
-at most one, there is a left `A`-linear equivalence `τ⁻ M ≃ Ext¹_A(D A, M)`. The action on
-Ext is pullback along the dual of left multiplication on the right regular module. Over a
-right hereditary algebra the projective dimension bound is automatic. The equivalence is also
-`R`-linear for the `R`-linear structure of `ModuleCat A` on Ext
-(`ModuleCat.nonempty_baseLinearEquiv_arInverseTranslate_ext`).
+Let $`A` be an Artin algebra over $`R` and let $`D = \operatorname{Hom}_R(-, E)`, where $`E` is
+finite and injective over $`R` with
+$`\operatorname{length}_R \operatorname{Hom}_R(R/\mathfrak{m}, E) = 1` for every maximal ideal
+$`\mathfrak{m}`. For a finitely generated left module $`M`, if the right module $`D(M)` has
+projective dimension at most one, there is a left $`A`-linear equivalence
+$`\tau^- M \simeq \operatorname{Ext}^1_A(D A, M)`. The action on Ext is pullback along the dual of
+left multiplication on the right regular module. Over a right hereditary algebra the projective
+dimension bound is automatic. The equivalence is also $`R`-linear for the $`R`-linear structure of
+{name}`ModuleCat` $`A` on Ext
+({forward}`ModuleCat.nonempty_baseLinearEquiv_arInverseTranslate_ext`).
 
-The computation starts from `ModuleCat.nonempty_iso_arInverseTranslate` and uses the
-dual Ext comparison and `ModuleCat.matlisDualEvalIso`.
+The computation starts from {name}`ModuleCat.nonempty_iso_arInverseTranslate` and uses the
+dual Ext comparison and {name}`ModuleCat.matlisDualEvalIso`.
 
 Over a hereditary Artin algebra, one whose left modules all have projective dimension at most
 one, the right modules do too, by Auslander's equality of left and right global dimension
-(`TauCeti.hasProjectiveDimensionLE_mulOpposite_of_moduleFinite`). So there
-`τ⁻ M ≃ Ext¹_A(D A, M)` for every finitely generated `M`
-(`ModuleCat.nonempty_linearEquiv_arInverseTranslate_ext_of_hereditary`).
+({name}`TauCeti.hasProjectiveDimensionLE_mulOpposite_of_moduleFinite`). So there
+$`\tau^- M \simeq \operatorname{Ext}^1_A(D A, M)` for every finitely generated $`M`
+({forward}`ModuleCat.nonempty_linearEquiv_arInverseTranslate_ext_of_hereditary`).
 This applies, for instance, to the path algebra of a finite quiver without oriented cycles.
 
 This is the Ext description used in Grant, *The Nakayama automorphism of a self-injective
@@ -52,10 +57,11 @@ variable (R : Type w) [CommRing R] [IsArtinianRing R] (E : Type w)
   [AddCommGroup E] [Module R E] [Module.Finite R E] [Module.Injective R E]
   {A : Type a} [Ring A] [Algebra R A] [Module.Finite R A]
 
-/-- If the right dual of `M` has projective dimension at most one, there is a left
-`A`-linear equivalence between its inverse Auslander–Reiten translate and `Ext¹_A(D A, M)`,
-with the action by pullback along dualized left multiplications. The dual uses finite injective
-coefficients `E` with `Hom_R(R/𝔪, E)` of length one for each maximal ideal `𝔪`. -/
+/-- If the right dual of {lean}`M` has projective dimension at most one, there is a left
+{lean}`A`-linear equivalence between its inverse Auslander–Reiten translate and
+$`\operatorname{Ext}^1_A(D A, M)`, with the action by pullback along dualized left multiplications.
+The dual uses finite injective coefficients {lean}`E` with
+$`\operatorname{Hom}_R(R/\mathfrak{m}, E)` of length one for each maximal ideal $`\mathfrak{m}`. -/
 theorem nonempty_linearEquiv_arInverseTranslate_ext (M : ModuleCat.{max a u w} A)
     [Module.Finite A M] [HasProjectiveDimensionLE (matlisDualObj R E M) 1]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1) :
@@ -86,9 +92,10 @@ theorem nonempty_linearEquiv_arInverseTranslate_ext (M : ModuleCat.{max a u w} A
   exact ⟨eP.toLinearEquiv.trans
     ((P.rightTransposeLinearEquivExtDual.{u, w, w, a} R E hE hB hp).trans e)⟩
 
-/-- If the right dual of `M` has projective dimension at most one, the left `A`-linear equivalence
-`τ⁻ M ≃ Ext¹_A(D A, M)` of `ModuleCat.nonempty_linearEquiv_arInverseTranslate_ext` gives one that is
-linear over the base ring `R`, for the `R`-linear structure of `ModuleCat A` on `Ext`. -/
+/-- If the right dual of {lean}`M` has projective dimension at most one, the left {lean}`A`-linear
+equivalence $`\tau^- M \simeq \operatorname{Ext}^1_A(D A, M)` of
+{name}`ModuleCat.nonempty_linearEquiv_arInverseTranslate_ext` gives one that is linear over the base
+ring {lean}`R`, for the {lean}`R`-linear structure of {lean}`ModuleCat A` on {name}`Ext`. -/
 theorem nonempty_baseLinearEquiv_arInverseTranslate_ext (M : ModuleCat.{max a u w} A)
     [Module.Finite A M] [HasProjectiveDimensionLE (matlisDualObj R E M) 1]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1) :
@@ -105,10 +112,11 @@ theorem nonempty_baseLinearEquiv_arInverseTranslate_ext (M : ModuleCat.{max a u 
   rw [← algebraMap_smul A r x, e.map_smul, ExtWithSourceAction.toExt_smul,
     matlisDualRightRegularEnd_algebraMap, Ext.mk₀_smul_id_comp]
 
-/-- **The inverse Auslander–Reiten translate over a hereditary Artin algebra.** If every left
-`A`-module has projective dimension at most one, then for every finitely generated left module `M`
-there is a left `A`-linear equivalence `τ⁻ M ≃ Ext¹_A(D A, M)`, with the action by pullback along
-dualized left multiplications. -/
+/-- *The inverse Auslander–Reiten translate over a hereditary Artin algebra.* If every left
+{lean}`A`-module has projective dimension at most one, then for every finitely generated left module
+{lean}`M` there is a left {lean}`A`-linear equivalence
+$`\tau^- M \simeq \operatorname{Ext}^1_A(D A, M)`, with the action by pullback along dualized left
+multiplications. -/
 theorem nonempty_linearEquiv_arInverseTranslate_ext_of_hereditary
     [∀ N : ModuleCat.{max a u w} A, HasProjectiveDimensionLE N 1]
     (M : ModuleCat.{max a u w} A) [Module.Finite A M]

@@ -9,49 +9,55 @@ public import TauCeti.Algebra.Category.HopfModuleCat.Closed
 public import TauCeti.Algebra.Category.HopfModuleCat.Frobenius
 public import TauCeti.Algebra.Category.HopfModuleCat.Projective
 import Mathlib.RingTheory.Finiteness.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective and projective internal Homs
 
-Let `H` be a Hopf algebra over a field `k` with bijective antipode. The internal Hom
-`Hom_k(M, N)` of the category `HopfModuleCat k H` of all left `H`-modules carries Qi's action
-`(h • f)(m) = ∑ h₂ • f(S⁻¹(h₁) • m)` and is right adjoint to `M ⊗ -`
-(`TauCeti.HopfModuleCat.ihomAdjunction`). This file shows that internal Homs with a projective
-argument on either side are projective when `H` is finite-dimensional, which is Qi's Lemma 2.3.
+Let $`H` be a Hopf algebra over a field $`k` with bijective antipode. The internal Hom
+$`\operatorname{Hom}_k(M, N)` of the category $`\operatorname{HopfModuleCat}(k, H)` of all left
+$`H`-modules carries Qi's action $`(h \cdot f)(m) = \sum h_2 \cdot f(S^{-1}(h_1) \cdot m)` and is
+right adjoint to $`M \otimes -` ({name}`TauCeti.HopfModuleCat.ihomAdjunction`). This file shows that
+internal Homs with a projective argument on either side are projective when $`H` is
+finite-dimensional, which is Qi's Lemma 2.3.
 
-* Since `M ⊗ -` preserves monomorphisms, its right adjoint `Hom_k(M, -)` preserves injective
-  objects, so `Hom_k(M, I)` is injective whenever `I` is
-  (`TauCeti.HopfModuleCat.injective_ihom_obj_right`, in
-  `TauCeti.Algebra.Category.HopfModuleCat.Closed`). This needs no finiteness.
-* For finite-dimensional `H`, the module `P ⊗ X` is projective, hence injective, for every
-  projective `P`, so `P ◁ f` is a split monomorphism for every monomorphism `f`. Through the
-  adjunction this makes `Hom_k(P, M)` injective for every `M`
-  (`TauCeti.HopfModuleCat.injective_ihom_obj_left`).
-* For finite-dimensional `H` projective and injective modules coincide
-  (`TauCeti.HopfModuleCat.projective_iff_injective`), so `Hom_k(M, P)` and `Hom_k(P, M)` are
-  projective whenever `P` is (`TauCeti.HopfModuleCat.projective_ihom_obj_right`,
-  `TauCeti.HopfModuleCat.projective_ihom_obj_left`).
+* Since $`M \otimes -` preserves monomorphisms, its right adjoint $`\operatorname{Hom}_k(M, -)`
+  preserves injective objects, so $`\operatorname{Hom}_k(M, I)` is injective whenever $`I` is
+  ({name}`TauCeti.HopfModuleCat.injective_ihom_obj_right`, in
+  {module}`TauCeti.Algebra.Category.HopfModuleCat.Closed`). This needs no finiteness.
+* For finite-dimensional $`H`, the module $`P \otimes X` is projective, hence injective, for every
+  projective $`P`, so $`P \triangleleft f` is a split monomorphism for every monomorphism $`f`.
+  Through the adjunction this makes $`\operatorname{Hom}_k(P, M)` injective for every $`M`
+  ({forward}`TauCeti.HopfModuleCat.injective_ihom_obj_left`).
+* For finite-dimensional $`H` projective and injective modules coincide
+  ({name}`TauCeti.HopfModuleCat.projective_iff_injective`), so $`\operatorname{Hom}_k(M, P)` and
+  $`\operatorname{Hom}_k(P, M)` are projective whenever $`P` is
+  ({forward}`TauCeti.HopfModuleCat.projective_ihom_obj_right`,
+  {forward}`TauCeti.HopfModuleCat.projective_ihom_obj_left`).
 
-Consequently the morphisms factoring through a projective module are preserved by the internal
-Hom in each variable (`TauCeti.HopfModuleCat.factorsThrough_ihom_map`,
-`TauCeti.HopfModuleCat.factorsThrough_pre_app`). This is what the internal Hom needs in order to
-pass to the stable module category, as the tensor product does through
-`TauCeti.HopfModuleCat.projectiveIdeal`.
+Consequently the morphisms factoring through a projective module are preserved by the internal Hom
+in each variable ({forward}`TauCeti.HopfModuleCat.factorsThrough_ihom_map`,
+{forward}`TauCeti.HopfModuleCat.factorsThrough_pre_app`). This is what the internal Hom needs in
+order to pass to the stable module category, as the tensor product does through
+{name}`TauCeti.HopfModuleCat.projectiveIdeal`.
 
 ## Main declarations
 
-* `TauCeti.HopfModuleCat.injective_ihom_obj_left`: for finite-dimensional `H`, `Hom_k(P, M)` is
-  injective for projective `P`.
-* `TauCeti.HopfModuleCat.projective_ihom_obj_right`,
-  `TauCeti.HopfModuleCat.projective_ihom_obj_left`: for finite-dimensional `H`, `Hom_k(M, P)` and
-  `Hom_k(P, M)` are projective for projective `P`.
-* `TauCeti.HopfModuleCat.factorsThrough_ihom_map`, `TauCeti.HopfModuleCat.factorsThrough_pre_app`:
-  postcomposition and precomposition with a morphism factoring through a projective module factor
-  through a projective module.
+* {forward}`TauCeti.HopfModuleCat.injective_ihom_obj_left`: for finite-dimensional $`H`,
+  $`\operatorname{Hom}_k(P, M)` is injective for projective $`P`.
+* {forward}`TauCeti.HopfModuleCat.projective_ihom_obj_right`,
+  {forward}`TauCeti.HopfModuleCat.projective_ihom_obj_left`: for finite-dimensional $`H`,
+  $`\operatorname{Hom}_k(M, P)` and $`\operatorname{Hom}_k(P, M)` are projective for projective
+  $`P`.
+* {forward}`TauCeti.HopfModuleCat.factorsThrough_ihom_map`,
+  {forward}`TauCeti.HopfModuleCat.factorsThrough_pre_app`: postcomposition and precomposition with a
+  morphism factoring through a projective module factor through a projective module.
 
 ## References
 
-* Y. Qi, *Hopfological algebra*, Compos. Math. 150 (2014), Lemma 2.3.
+* Y. Qi, _Hopfological algebra_, Compos. Math. 150 (2014), Lemma 2.3.
 -/
 
 public section
@@ -65,8 +71,8 @@ universe u v
 variable {k : Type u} [Field k] {H : Type v} [Ring H] [HopfAlgebra k H]
   {hS : Function.Bijective (HopfAlgebra.antipode k : H →ₗ[k] H)} [FiniteDimensional k H]
 
-/-- Over a finite-dimensional Hopf algebra, the internal Hom `Hom_k(P, M)` out of a projective
-module `P` is injective. -/
+/-- Over a finite-dimensional Hopf algebra, the internal Hom $`\operatorname{Hom}_k(P, M)` out of a
+projective module {lean}`P` is injective. -/
 instance injective_ihom_obj_left (P M : HopfModuleCat k H) [Projective P] :
     Injective ((ihom hS P).obj M) where
   factors {X Y} g f _ := by
@@ -80,15 +86,15 @@ instance injective_ihom_obj_left (P M : HopfModuleCat k H) [Projective P] :
     rw [← adj.homEquiv_naturality_left]
     simp [adj]
 
-/-- Over a finite-dimensional Hopf algebra, the internal Hom `Hom_k(M, P)` into a projective
-module `P` is projective. -/
+/-- Over a finite-dimensional Hopf algebra, the internal Hom $`\operatorname{Hom}_k(M, P)` into a
+projective module {lean}`P` is projective. -/
 instance projective_ihom_obj_right (M P : HopfModuleCat k H) [Projective P] :
     Projective ((ihom hS M).obj P) :=
   have := (projective_iff_injective P).1 ‹_›
   (projective_iff_injective _).2 (injective_ihom_obj_right M P)
 
-/-- Over a finite-dimensional Hopf algebra, the internal Hom `Hom_k(P, M)` out of a projective
-module `P` is projective. -/
+/-- Over a finite-dimensional Hopf algebra, the internal Hom $`\operatorname{Hom}_k(P, M)` out of a
+projective module {lean}`P` is projective. -/
 instance projective_ihom_obj_left (P M : HopfModuleCat k H) [Projective P] :
     Projective ((ihom hS P).obj M) :=
   (projective_iff_injective _).2 (injective_ihom_obj_left P M)

@@ -9,49 +9,57 @@ public import TauCeti.Algebra.Module.AuslanderReiten.StableTranslate
 public import TauCeti.Algebra.Module.AuslanderReiten.Equivalence
 public import TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Stable.Equivalence
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.MatlisDualTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander–Reiten translate as a stable equivalence
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`, and `E` an injective `R`-module
-such that `Hom_R(R ⧸ 𝔪, E)` has length one for every maximal ideal `𝔪` of `R`. The
-Auslander–Reiten translate `τ = D Tr` is an equivalence
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`, and $`E` an injective
+$`R`-module such that $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal
+ideal $`\mathfrak{m}` of $`R`. The Auslander–Reiten translate $`\tau = D \operatorname{Tr}` is an
+equivalence
 
-`τ : (mod A) / 𝒫 ≌ (mod A) / ℐ`
+$`\tau : (\operatorname{mod} A) / \mathcal{P} \simeq (\operatorname{mod} A) / \mathcal{I}` (an
+equivalence of categories)
 
 from finitely presented (equivalently, finitely generated) modules modulo maps through projectives
 to finitely generated modules modulo maps through injectives. It is the composite of the
-Auslander–Bridger duality `Tr` (`TauCeti.stableTransposeEquivalence`, over any ring) and the stable
-Matlis duality `D` (`TauCeti.finiteStableMatlisDualEquivalence`). Its chosen quasi-inverse is the
-inverse of the stable Matlis duality followed by the inverse transpose; mathematically it is the
-inverse translate `τ⁻ = Tr D`, and `TauCeti.stableTranslateEquivalenceInverseObjIso` identifies it
-with the inverse transpose of `D N`, naturally in `N`.
+Auslander–Bridger duality $`\operatorname{Tr}` ({name}`TauCeti.stableTransposeEquivalence`, over any
+ring) and the stable Matlis duality $`D` ({name}`TauCeti.finiteStableMatlisDualEquivalence`). Its
+chosen quasi-inverse is the inverse of the stable Matlis duality followed by the inverse transpose;
+mathematically it is the inverse translate $`\tau^- = \operatorname{Tr} D`, and
+{forward}`TauCeti.stableTranslateEquivalenceInverseObjIso` identifies it with the inverse transpose
+of $`D N`, naturally in $`N`.
 
-For computations, the translate of `X` is compared with the class of the bundled module `D Tr X`
-for the presentation chosen by `TauCeti.stableTranspose`
-(`TauCeti.stableTranslateObjIsoMatlisDualTranspose`), and `τ τ⁻ N ≅ N` is read through these
-presentations (`TauCeti.matlisDualTransposeInverseIso`).
+For computations, the translate of $`X` is compared with the class of the bundled module
+$`D \operatorname{Tr} X` for the presentation chosen by {name}`TauCeti.stableTranspose`
+({forward}`TauCeti.stableTranslateObjIsoMatlisDualTranspose`), and $`\tau \tau^- N \cong N` is read
+through these presentations ({forward}`TauCeti.matlisDualTransposeInverseIso`).
 
 ## Main definitions
 
-* `TauCeti.finiteStableTranslate`: the translate `τ = D Tr` with values in finitely generated
-  modules modulo injectives; it is `TauCeti.stableTranslate` up to the inclusion
-  (`TauCeti.finiteStableTranslateCompιIso`).
-* `TauCeti.stableTranslateEquivalence`: **the translate is an equivalence**
-  `(mod A) / 𝒫 ≌ (mod A) / ℐ`.
-* `TauCeti.stableTranslateEquivalenceInverseObjIso`: its chosen quasi-inverse is `Tr D`.
-* `TauCeti.stableTranslateObjIsoMatlisDualTranspose` and `TauCeti.matlisDualTransposeInverseIso`:
-  the translate is the class of `D Tr X`, and `τ τ⁻ N ≅ N` modulo injectives.
+* {forward}`TauCeti.finiteStableTranslate`: the translate $`\tau = D \operatorname{Tr}` with values
+  in finitely generated modules modulo injectives; it is {name}`TauCeti.stableTranslate` up to the
+  inclusion ({forward}`TauCeti.finiteStableTranslateCompιIso`).
+* {forward}`TauCeti.stableTranslateEquivalence`: *the translate is an equivalence*
+  $`(\operatorname{mod} A) / \mathcal{P} \simeq (\operatorname{mod} A) / \mathcal{I}`.
+* {forward}`TauCeti.stableTranslateEquivalenceInverseObjIso`: its chosen quasi-inverse is
+  $`\operatorname{Tr} D`.
+* {forward}`TauCeti.stableTranslateObjIsoMatlisDualTranspose` and
+  {forward}`TauCeti.matlisDualTransposeInverseIso`: the translate is the class of
+  $`D \operatorname{Tr} X`, and $`\tau \tau^- N \cong N` modulo injectives.
 
 ## Main results
 
-* `TauCeti.stableTranslateEquivalenceInverseObjIso_naturality`,
-  `TauCeti.stableTranslateObjIsoMatlisDualTranspose_naturality` and
-  `TauCeti.matlisDualTransposeInverseIso_naturality`: naturality of these comparisons.
+* {forward}`TauCeti.stableTranslateEquivalenceInverseObjIso_naturality`,
+  {forward}`TauCeti.stableTranslateObjIsoMatlisDualTranspose_naturality` and
+  {forward}`TauCeti.matlisDualTransposeInverseIso_naturality`: naturality of these comparisons.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Proposition IV.1.9.
 -/
 
@@ -71,8 +79,9 @@ variable (R : Type*) [CommRing R] (A : Type u) [Ring A] [Algebra R A] (E : Type 
   [AddCommGroup E] [Module R E] [Module.Injective R E] [Small.{v} R]
   [IsNoetherianRing R] [Module.Finite R A] [Module.Finite R E]
 
-/-- **The Auslander–Reiten translate on finitely generated modules**: `τ = D Tr`, from finitely
-presented modules modulo projectives to finitely generated modules modulo injectives. -/
+/-- *The Auslander–Reiten translate on finitely generated modules*: $`\tau = D \operatorname{Tr}`,
+from finitely presented modules modulo projectives to finitely generated modules modulo injectives.
+-/
 def finiteStableTranslate :
     FinitelyPresentedStableModule.{u, max u v} A ⥤
       FinitelyGeneratedInjectiveStableModule.{u, max u v} A :=
@@ -82,8 +91,8 @@ instance : (finiteStableTranslate R A E).Additive := by
   unfold finiteStableTranslate
   infer_instance
 
-/-- The translate on finitely generated modules is the translate `TauCeti.stableTranslate`, up to
-the inclusion of finitely generated modules modulo injectives. -/
+/-- The translate on finitely generated modules is the translate {name}`TauCeti.stableTranslate`, up
+to the inclusion of finitely generated modules modulo injectives. -/
 def finiteStableTranslateCompιIso :
     finiteStableTranslate R A E ⋙ ObjectProperty.ι _ ≅ stableTranslate R A E :=
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (finiteStableMatlisDualOpCompιIso R E) ≪≫
@@ -94,11 +103,12 @@ variable {R E} [IsArtinianRing R]
 
 omit [IsNoetherianRing R] [Module.Finite R E] in
 variable (R E) in
-/-- **The Auslander–Reiten translate is a stable equivalence.** Over an Artin algebra, `τ = D Tr`
-is an equivalence from finitely presented modules modulo projectives to finitely generated modules
-modulo injectives. Its chosen quasi-inverse is the stable Matlis dual followed by the inverse
-transpose (`TauCeti.stableTranslateEquivalence_inverse`); mathematically it is the inverse
-translate `τ⁻ = Tr D` (`TauCeti.stableTranslateEquivalenceInverseObjIso`). -/
+/-- *The Auslander–Reiten translate is a stable equivalence.* Over an Artin algebra,
+$`\tau = D \operatorname{Tr}` is an equivalence from finitely presented modules modulo projectives
+to finitely generated modules modulo injectives. Its chosen quasi-inverse is the stable Matlis dual
+followed by the inverse transpose ({forward}`TauCeti.stableTranslateEquivalence_inverse`);
+mathematically it is the inverse translate $`\tau^- = \operatorname{Tr} D`
+({forward}`TauCeti.stableTranslateEquivalenceInverseObjIso`). -/
 def stableTranslateEquivalence :
     FinitelyPresentedStableModule.{u, max u v} A ≌
       FinitelyGeneratedInjectiveStableModule.{u, max u v} A :=
@@ -124,9 +134,9 @@ theorem stableTranslateEquivalence_inverse :
 
 variable {A}
 
-/-- **The inverse translate is `Tr D`.** The chosen quasi-inverse of the translate sends `N` to the
-inverse transpose of the dual `D N`, the cokernel of the dual of the chosen presentation of `D N`
-(`TauCeti.stableTransposeInverse_obj`). -/
+/-- *The inverse translate is $`\operatorname{Tr} D`.* The chosen quasi-inverse of the translate
+sends {lean}`N` to the inverse transpose of the dual $`D N`, the cokernel of the dual of the chosen
+presentation of $`D N` ({name}`TauCeti.stableTransposeInverse_obj`). -/
 noncomputable def stableTranslateEquivalenceInverseObjIso
     (N : FinitelyGeneratedInjectiveStableModule.{u, max u v} A) :
     (stableTranslateEquivalence R A E hE).inverse.obj N ≅
@@ -137,8 +147,9 @@ noncomputable def stableTranslateEquivalenceInverseObjIso
       FinitelyPresentedStableModule.presentation).mapIso
         (finiteStableMatlisDualEquivalenceInverseObjIso hE N)
 
-/-- **Naturality of `τ⁻ N ≅ Tr D N`.** For a representative `g₀` of `g : N ⟶ N'`, the inverse
-translate of `g` is the inverse transpose of the class of `D g₀`. -/
+/-- *Naturality of $`\tau^- N \cong \operatorname{Tr} D N`.* For a representative {lean}`g₀` of
+$`g : N \longrightarrow N'`, the inverse translate of {lean}`g` is the inverse transpose of the
+class of $`D g_0`. -/
 theorem stableTranslateEquivalenceInverseObjIso_naturality
     {N N' : FinitelyGeneratedInjectiveStableModule.{u, max u v} A} (g : N ⟶ N')
     (g₀ : N.obj.as ⟶ N'.obj.as)
@@ -159,15 +170,15 @@ theorem stableTranslateEquivalenceInverseObjIso_naturality
     Functor.map_comp]
 
 include hE in
-/-- **`τ τ⁻ N ≅ N`**: the counit of the translate equivalence, read through
-`TauCeti.finiteStableTranslate`. -/
+/-- *$`\tau \tau^- N \cong N`*: the counit of the translate equivalence, read through
+{name}`TauCeti.finiteStableTranslate`. -/
 noncomputable def finiteStableTranslateInverseIso
     (N : FinitelyGeneratedInjectiveStableModule.{u, max u v} A) :
     (finiteStableTranslate R A E).obj ((stableTranslateEquivalence R A E hE).inverse.obj N) ≅ N :=
   eqToIso (by rw [← Functor.comp_obj, stableTranslateEquivalence_functor]) ≪≫
     (stableTranslateEquivalence R A E hE).counitIso.app N
 
-/-- **Naturality of `τ τ⁻ N ≅ N`.** -/
+/-- *Naturality of $`\tau \tau^- N \cong N`.* -/
 theorem finiteStableTranslateInverseIso_naturality
     {N N' : FinitelyGeneratedInjectiveStableModule.{u, max u v} A} (g : N ⟶ N') :
     (finiteStableTranslate R A E).map ((stableTranslateEquivalence R A E hE).inverse.map g) ≫
@@ -181,7 +192,7 @@ theorem finiteStableTranslateInverseIso_naturality
 
 end Translate
 
-/-! ### The translate and its inverse through `D Tr` of chosen presentations -/
+/-! ### The translate and its inverse through $`D \operatorname{Tr}` of chosen presentations -/
 
 section Comparison
 
@@ -193,8 +204,8 @@ variable {R : Type w} [CommRing R] {A : Type u} [Ring A] [Algebra R A] {E : Type
   (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 
 omit [IsArtinianRing R] [Module.Finite R A] in
-/-- The translate of a finitely presented module, as the class of `D Tr X` for the presentation
-chosen by `TauCeti.stableTranspose`. -/
+/-- The translate of a finitely presented module, as the class of $`D \operatorname{Tr} X` for the
+presentation chosen by {name}`TauCeti.stableTranspose`. -/
 noncomputable def stableTranslateObjIsoMatlisDualTranspose
     (X : FinitelyPresentedStableModule.{u, max u v} A) :
     (stableTranslate R A E).obj X ≅
@@ -208,9 +219,10 @@ noncomputable def stableTranslateObjIsoMatlisDualTranspose
       (ModuleCat.matlisDualOpTransposeIso R E P)
 
 omit [IsArtinianRing R] [Module.Finite R A] in
-/-- **Naturality of `τX ≅ D Tr X` modulo injectives.** For a map `t : X → X'` lifted by
-`(t₀, t₁)` to the presentations chosen by `TauCeti.stableTranspose`, the translate of the stable
-class of `t` is the class of `D Tr(t)`. -/
+/-- *Naturality of $`\tau X \cong D \operatorname{Tr} X` modulo injectives.* For a map
+$`t : X \to X'` lifted by $`(t_0, t_1)` to the presentations chosen by
+{name}`TauCeti.stableTranspose`, the translate of the stable class of {lean}`t` is the class of
+$`D \operatorname{Tr}(t)`. -/
 theorem stableTranslateObjIsoMatlisDualTranspose_naturality
     {X X' : FinitelyPresentedStableModule.{u, max u v} A} (t : X.obj.as ⟶ X'.obj.as)
     {t₀ : (FinitelyPresentedStableModule.presentation X).P₀ →ₗ[A]
@@ -244,8 +256,8 @@ theorem stableTranslateObjIsoMatlisDualTranspose_naturality
     Iso.inv_hom_id_assoc, key]
 
 include hE in
-/-- **`τ τ⁻ N ≅ N`** modulo injectives, with `τ` computed as `D Tr` of the presentation chosen by
-`TauCeti.stableTranspose`. -/
+/-- *$`\tau \tau^- N \cong N`* modulo injectives, with $`\tau` computed as $`D \operatorname{Tr}` of
+the presentation chosen by {name}`TauCeti.stableTranspose`. -/
 noncomputable def matlisDualTransposeInverseIso
     (N : FinitelyGeneratedInjectiveStableModule.{u, max u v} A) :
     (ExactStructure.abelian _).injectiveStableFunctor.obj
@@ -258,9 +270,9 @@ noncomputable def matlisDualTransposeInverseIso
     (ObjectProperty.ι _).mapIso (finiteStableTranslateInverseIso hE N)
 
 include hE in
-/-- **Naturality of `τ τ⁻ N ≅ N` modulo injectives.** For a map `g : N ⟶ N'` and a lift
-`(t₀, t₁)` of a representative `t` of `τ⁻ g` to the chosen presentations, `D Tr(t)` corresponds to
-`g`. -/
+/-- *Naturality of $`\tau \tau^- N \cong N` modulo injectives.* For a map
+$`g : N \longrightarrow N'` and a lift $`(t_0, t_1)` of a representative {lean}`t` of $`\tau^- g` to
+the chosen presentations, $`D \operatorname{Tr}(t)` corresponds to {lean}`g`. -/
 theorem matlisDualTransposeInverseIso_naturality
     {N N' : FinitelyGeneratedInjectiveStableModule.{u, max u v} A} (g : N ⟶ N')
     (t : ((stableTranslateEquivalence R A E hE).inverse.obj N).obj.as ⟶

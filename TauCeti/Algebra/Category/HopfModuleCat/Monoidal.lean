@@ -10,45 +10,60 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.Algebra.Bialgebra.Module.TensorProduct
 public import TauCeti.Algebra.Category.HopfModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal category of all bialgebra modules
 
-For a bialgebra `H` over a field `k`, all left `H`-modules form a monoidal category. The tensor
-product is the tensor product over `k`, on which `H` acts through its coproduct
-(`BialgebraModule.Tensor`), so `h • (m ⊗ n) = ∑ h₁ • m ⊗ h₂ • n`. The unit is `k` with `H`
-acting through its counit (`BialgebraModule.Trivial`). The associator and unitors are the usual
-tensor-product equivalences, which are `H`-linear by coassociativity and the counit laws. No
-finiteness and no antipode are needed.
+For a bialgebra $`H` over a field $`k`, all left $`H`-modules form a monoidal category. The tensor
+product is the tensor product over $`k`, on which $`H` acts through its coproduct
+({name (full := TauCeti.BialgebraModule.Tensor)}`BialgebraModule.Tensor`), so
+$`h \cdot (m \otimes n) = \sum h_1 \cdot m \otimes h_2 \cdot n`. The unit is $`k` with $`H` acting
+through its counit ({name (full := TauCeti.BialgebraModule.Trivial)}`BialgebraModule.Trivial`). The
+associator and unitors are the usual tensor-product equivalences, which are $`H`-linear by
+coassociativity and the counit laws. No finiteness and no antipode are needed.
 
-This is a tensor product over `k`, not over `H`: even when `H` is commutative, the category
-`ModuleCat H` has a different monoidal structure, which is not used here.
+This is a tensor product over $`k`, not over $`H`: even when $`H` is commutative, the category
+{name}`ModuleCat` over $`H` has a different monoidal structure, which is not used here.
 
-The coherence laws are pulled back along the faithful forgetful functor to `ModuleCat k` using
-`Monoidal.induced`. The forgetful functor is therefore monoidal, and the structure is
-preadditive and `k`-linear. Since every module is flat over the field `k`, tensoring with a module
-on either side preserves monomorphisms. The finite-dimensional modules `FiniteHopfModuleCat k H`
-form a full monoidal subcategory, whose structure is installed in
-`TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal`.
+The coherence laws are pulled back along the faithful forgetful functor to {name}`ModuleCat` over
+$`k` using {name (full := CategoryTheory.Monoidal.induced)}`Monoidal.induced`. The forgetful functor
+is therefore monoidal, and the structure is preadditive and $`k`-linear. Since every module is flat
+over the field $`k`, tensoring with a module on either side preserves monomorphisms. The
+finite-dimensional modules
+{name (scope := "TauCeti.Algebra.Category.FiniteHopfModuleCat")}`TauCeti.FiniteHopfModuleCat` over
+$`k` and $`H` form a full monoidal subcategory, whose structure is installed in
+{module -checked}`TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal`.
 
 ## Main declarations
 
-* `MonoidalCategory (TauCeti.HopfModuleCat k H)`: the monoidal structure.
-* `(TauCeti.HopfModuleCat.forgetToModule k H).Monoidal`: the forgetful functor is monoidal.
-* `TauCeti.HopfModuleCat.preservesMonomorphisms_tensorLeft`,
-  `TauCeti.HopfModuleCat.preservesMonomorphisms_tensorRight`: tensoring with a module preserves
-  monomorphisms.
-* `TauCeti.HopfModuleCat.tensor_ext`, `tensorHom_tmul`, `associator_hom_tmul`,
-  `leftUnitor_hom_tmul`, `rightUnitor_hom_tmul`: the monoidal structure on pure tensors.
-* `TauCeti.HopfModuleCat.tensorEquiv_whiskerLeft_hom`, `tensorEquiv_whiskerRight_hom`: under
-  `BialgebraModule.tensorEquiv`, whiskering is `LinearMap.lTensor` or `LinearMap.rTensor` over `k`.
+* {name (full := CategoryTheory.MonoidalCategory)}`MonoidalCategory` on
+  {name}`TauCeti.HopfModuleCat` over $`k` and $`H`: the monoidal structure.
+* {name}`TauCeti.HopfModuleCat.forgetToModule` for $`k` and $`H` is
+  {name (full := CategoryTheory.Functor.Monoidal)}`Monoidal`: the forgetful functor is monoidal.
+* {forward}`TauCeti.HopfModuleCat.preservesMonomorphisms_tensorLeft`,
+  {forward}`TauCeti.HopfModuleCat.preservesMonomorphisms_tensorRight`: tensoring with a module
+  preserves monomorphisms.
+* {forward}`TauCeti.HopfModuleCat.tensor_ext`,
+  {forward (full := TauCeti.HopfModuleCat.tensorHom_tmul)}`tensorHom_tmul`,
+  {forward (full := TauCeti.HopfModuleCat.associator_hom_tmul)}`associator_hom_tmul`,
+  {forward (full := TauCeti.HopfModuleCat.leftUnitor_hom_tmul)}`leftUnitor_hom_tmul`,
+  {forward (full := TauCeti.HopfModuleCat.rightUnitor_hom_tmul)}`rightUnitor_hom_tmul`: the monoidal
+  structure on pure tensors.
+* {forward}`TauCeti.HopfModuleCat.tensorEquiv_whiskerLeft_hom`,
+  {forward (full := TauCeti.HopfModuleCat.tensorEquiv_whiskerRight_hom)}`tensorEquiv_whiskerRight_hom`:
+  under {name (full := TauCeti.BialgebraModule.tensorEquiv)}`BialgebraModule.tensorEquiv`,
+  whiskering is {name}`LinearMap.lTensor` or {name}`LinearMap.rTensor` over $`k`.
 
 ## References
 
-See C. Kassel, *Quantum Groups*, Proposition III.5.1, for the tensor product of modules over a
+See C. Kassel, _Quantum Groups_, Proposition III.5.1, for the tensor product of modules over a
 bialgebra, and M. Khovanov, *Hopfological algebra and categorification at a root of unity: the
 first steps*, §1, for its use on the category of all modules over a finite-dimensional Hopf
-algebra. The packaging follows Mathlib's monoidal structure on `CoalgCat`, which is also induced
+algebra. The packaging follows Mathlib's monoidal structure on
+{name (scope := "Mathlib.Algebra.Category.CoalgCat.Monoidal")}`CoalgCat`, which is also induced
 along the forgetful functor to modules.
 -/
 
@@ -99,33 +114,33 @@ theorem whiskerLeft_hom (g : N ⟶ N') :
 theorem whiskerRight_hom (f : M ⟶ M') :
     (f ▷ N).hom = tensorMap k H f.hom LinearMap.id := (rfl)
 
-/-- Under `tensorEquiv`, left whiskering is `LinearMap.lTensor` over `k`. -/
+/-- Under {name}`tensorEquiv`, left whiskering is {name}`LinearMap.lTensor` over {lean}`k`. -/
 @[simp]
 theorem tensorEquiv_whiskerLeft_hom (g : N ⟶ N') (x : Tensor k H M N) :
     tensorEquiv k H M N' ((M ◁ g).hom x) =
       (g.hom.restrictScalars k).lTensor M (tensorEquiv k H M N x) := by
   rw [whiskerLeft_hom, tensorEquiv_tensorMap, LinearMap.lTensor_def, LinearMap.restrictScalars_id]
 
-/-- Under `tensorEquiv`, right whiskering is `LinearMap.rTensor` over `k`. -/
+/-- Under {name}`tensorEquiv`, right whiskering is {name}`LinearMap.rTensor` over {lean}`k`. -/
 @[simp]
 theorem tensorEquiv_whiskerRight_hom (f : M ⟶ M') (x : Tensor k H M N) :
     tensorEquiv k H M' N ((f ▷ N).hom x) =
       (f.hom.restrictScalars k).rTensor N (tensorEquiv k H M N x) := by
   rw [whiskerRight_hom, tensorEquiv_tensorMap, LinearMap.rTensor_def, LinearMap.restrictScalars_id]
 
-/-- The associator is the reassociation equivalence `BialgebraModule.assoc`. -/
+/-- The associator is the reassociation equivalence {name}`BialgebraModule.assoc`. -/
 theorem associator_hom_hom : (α_ M N P).hom.hom = (assoc k H M N P).toLinearMap := (rfl)
 
 /-- The inverse associator is the inverse reassociation equivalence. -/
 theorem associator_inv_hom : (α_ M N P).inv.hom = (assoc k H M N P).symm.toLinearMap := (rfl)
 
-/-- The left unitor is the left unit equivalence `BialgebraModule.lid`. -/
+/-- The left unitor is the left unit equivalence {name}`BialgebraModule.lid`. -/
 theorem leftUnitor_hom_hom : (λ_ M).hom.hom = (lid k H M).toLinearMap := (rfl)
 
 /-- The inverse left unitor is the inverse left unit equivalence. -/
 theorem leftUnitor_inv_hom : (λ_ M).inv.hom = (lid k H M).symm.toLinearMap := (rfl)
 
-/-- The right unitor is the right unit equivalence `BialgebraModule.rid`. -/
+/-- The right unitor is the right unit equivalence {name}`BialgebraModule.rid`. -/
 theorem rightUnitor_hom_hom : (ρ_ M).hom.hom = (rid k H M).toLinearMap := (rfl)
 
 /-- The inverse right unitor is the inverse right unit equivalence. -/
@@ -197,9 +212,9 @@ theorem rightUnitor_inv_apply (m : M) :
 
 end Struct
 
-/-- The data inducing the monoidal structure along the forgetful functor to `k`-modules. The
-tensor comparison is the inverse of `BialgebraModule.tensorEquiv`, and the unit comparison is
-the inverse of `BialgebraModule.trivialEquiv`. -/
+/-- The data inducing the monoidal structure along the forgetful functor to {lean}`k`-modules. The
+tensor comparison is the inverse of {name}`BialgebraModule.tensorEquiv`, and the unit comparison is
+the inverse of {name}`BialgebraModule.trivialEquiv`. -/
 def inducingFunctorData : Monoidal.InducingFunctorData (forgetToModule k H) where
   μIso M N := (tensorEquiv k H M N).symm.toModuleIso
   whiskerLeft_eq _ _ _ g := by
@@ -224,11 +239,11 @@ def inducingFunctorData : Monoidal.InducingFunctorData (forgetToModule k H) wher
     exact (LinearMap.congr_fun rightUnitor_hom_hom x).trans (rid_apply k H M x)
 
 /-- All modules over a bialgebra form a monoidal category under the tensor product over the base
-field, with `H` acting through its coproduct. -/
+field, with {lean}`H` acting through its coproduct. -/
 instance instMonoidalCategory : MonoidalCategory (HopfModuleCat k H) :=
   Monoidal.induced (forgetToModule k H) (inducingFunctorData k H)
 
-/-- The forgetful functor to `k`-modules is monoidal. -/
+/-- The forgetful functor to {lean}`k`-modules is monoidal. -/
 instance : (forgetToModule k H).Monoidal :=
   Monoidal.fromInducedMonoidal (forgetToModule k H) (inducingFunctorData k H)
 
@@ -247,14 +262,14 @@ theorem forgetToModule_μ (M N : HopfModuleCat k H) :
     Functor.LaxMonoidal.μ (forgetToModule k H) M N =
       ModuleCat.ofHom (tensorEquiv k H M N).symm.toLinearMap := (rfl)
 
-/-- The unit comparison of the forgetful functor identifies `k` with the trivial module. -/
+/-- The unit comparison of the forgetful functor identifies {lean}`k` with the trivial module. -/
 @[simp]
 theorem forgetToModule_ε :
     Functor.LaxMonoidal.ε (forgetToModule k H) =
       ModuleCat.ofHom (trivialEquiv k H).symm.toLinearMap := (rfl)
 
 /-- Tensoring on the left with a module preserves monomorphisms, since every module is flat over
-the field `k`. -/
+the field {lean}`k`. -/
 instance preservesMonomorphisms_tensorLeft (M : HopfModuleCat k H) :
     (tensorLeft M).PreservesMonomorphisms where
   preserves {X Y} f hf := by
@@ -266,7 +281,7 @@ instance preservesMonomorphisms_tensorLeft (M : HopfModuleCat k H) :
         ((congrArg _ hxy).trans (tensorEquiv_whiskerLeft_hom f y)))
 
 /-- Tensoring on the right with a module preserves monomorphisms, since every module is flat over
-the field `k`. -/
+the field {lean}`k`. -/
 instance preservesMonomorphisms_tensorRight (M : HopfModuleCat k H) :
     (tensorRight M).PreservesMonomorphisms where
   preserves {X Y} f hf := by

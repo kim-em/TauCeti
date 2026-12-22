@@ -9,27 +9,35 @@ public import Mathlib.Algebra.DualNumber
 public import TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Basic
 public import TauCeti.Algebra.Lie.Derivation.OuterCenter
 public import TauCeti.RingTheory.Derivation.TrivSqZeroExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central characters of derivation self-extensions
 
-For an associative `R`-algebra `A`, a derivation `δ` and a central character `χ`, the central
-character deforms to the dual-number character `z ↦ χ(z) + ε χ(δ(z))`. On a module with strict
-character `χ`, the center acts on `E_δ(M)` by the matrix with diagonal entries `χ(z)` and upper
-right entry `χ(δ(z))`. Consequently this extension stays in the strict character fiber exactly
-when all the infinitesimal scalar actions vanish. For a faithful scalar action this is
-equivalent to the deformed character being constant.
+For an associative $`R`-algebra $`A`, a derivation $`\delta` and a central character $`\chi`, the
+central character deforms to the dual-number character
+$`z \mapsto \chi(z) + \varepsilon \chi(\delta(z))`. On a module with strict character $`\chi`, the
+center acts on $`E_{\delta}(M)` by the matrix with diagonal entries $`\chi(z)` and upper right entry
+$`\chi(\delta(z))`. Consequently this extension stays in the strict character fiber exactly when all
+the infinitesimal scalar actions vanish. For a faithful scalar action this is equivalent to the
+deformed character being constant.
 
-The character uses `derivationLieAlgebra.restrictCenter` and the existing
-`derivationToTrivSqZeroExtEquivLift` dictionary. No commutativity of `A` or continuity of its
-derivation is needed for this algebraic calculation. For continuous derivations on topological
-algebras, `DerivationExtension.discreteShortComplex` supplies the corresponding extension in
-the category of discrete modules. The character deformation depends only on the continuous
-outer class, through `ContinuousOuterDerivation.restrictCenter`.
+The character uses
+{name (full := TauCeti.derivationLieAlgebra.restrictCenter)}`derivationLieAlgebra.restrictCenter`
+and the existing
+{forward_lean (ns := TauCeti.derivationLieAlgebra)}`derivationToTrivSqZeroExtEquivLift` dictionary.
+No commutativity of $`A` or continuity of its derivation is needed for this algebraic calculation.
+For continuous derivations on topological algebras,
+{name (full := TauCeti.DerivationExtension.discreteShortComplex)}`DerivationExtension.discreteShortComplex`
+supplies the corresponding extension in the category of discrete modules. The character deformation
+depends only on the continuous outer class, through
+{name (full := TauCeti.ContinuousOuterDerivation.restrictCenter)}`ContinuousOuterDerivation.restrictCenter`.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups* (2007), for infinitesimal motion
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_ (2007), for infinitesimal motion
   of central characters of modules at the critical level.
 -/
 
@@ -124,8 +132,9 @@ variable (δ : derivationLieAlgebra R A) (χ : Subalgebra.center R A →ₐ[R] R
 
 include hχ
 
-/-- The action of the center on the self-extension has diagonal character `χ` and off-diagonal
-character `χ ∘ δ`. The two coefficients are the components of the deformed character. -/
+/-- The action of the center on the self-extension has diagonal character {lean}`χ` and off-diagonal
+character $`\chi \circ \delta`. The two coefficients are the components of the deformed character.
+-/
 theorem center_smul (z : Subalgebra.center R A) (x : DerivationExtension δ M) :
     (z : A) • x =
       ⟨TrivSqZeroExt.fst (characterDeformation δ χ z) • x.fst +
@@ -153,7 +162,7 @@ theorem center_smul_eq_iff :
     simp [h]
 
 /-- With faithful scalar action, staying in the strict character fiber is equivalent to the
-dual-number character being the constant lift of `χ`. -/
+dual-number character being the constant lift of {lean}`χ`. -/
 theorem center_smul_eq_iff_characterDeformation_eq [FaithfulSMul R M] :
     (∀ (z : Subalgebra.center R A) (x : DerivationExtension δ M),
       (z : A) • x = ⟨χ z • x.fst, χ z • x.snd⟩) ↔

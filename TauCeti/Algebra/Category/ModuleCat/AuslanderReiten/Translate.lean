@@ -17,40 +17,47 @@ import TauCeti.Algebra.Module.AuslanderReiten.Surjectivity
 import TauCeti.Algebra.Module.AuslanderReiten.DoubleTranspose.Recovery
 import Mathlib.Algebra.Category.ModuleCat.Injective
 import TauCeti.RingTheory.Artinian.FiniteLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander–Reiten translate of a module
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`, and `E` an injective `R`-module
-such that each `Hom_R(R ⧸ 𝔪, E)` has length one, for instance an injective hull of `R ⧸ J(R)`, or
-`E = k` for a field `R = k` (`TauCeti.length_quotient_linearMap_self_eq_one`). For a finitely
-generated module `M`, `ModuleCat.arTranslate R E M` is `D Tr` of a chosen finite minimal projective
-presentation of `M`, as an object of `ModuleCat A`, and `ModuleCat.arInverseTranslate R E N` is
-`Tr D N`, the right transpose of a chosen finite minimal presentation of the Matlis dual of
-`N`.
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`, and $`E` an injective
+$`R`-module such that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, for instance
+an injective hull of $`R / J(R)`, or $`E = k` for a field $`R = k`
+({name}`TauCeti.length_quotient_linearMap_self_eq_one`). For a finitely generated module $`M`,
+{forward}`TauCeti.ModuleCat.arTranslate` applied to $`R`, $`E` and $`M` is $`D \operatorname{Tr}` of
+a chosen finite minimal projective presentation of $`M`, as an object of {name}`ModuleCat` over
+$`A`, and {forward}`TauCeti.ModuleCat.arInverseTranslate` applied to $`R`, $`E` and $`N` is
+$`\operatorname{Tr}(D, N)`, the right transpose of a chosen finite minimal presentation of the
+Matlis dual of $`N`.
 
 The translate is finitely generated, independent of the minimal presentation up to isomorphism
-(`ModuleCat.nonempty_iso_arTranslate`), and zero exactly when `M` is projective. For
-indecomposable `M`, it is indecomposable exactly when `M` is non-projective, and it is injective
-exactly when `M` is projective. On non-projective indecomposables it detects isomorphism classes
-(`ModuleCat.nonempty_iso_arTranslate_iff`). Dually the inverse translate vanishes exactly on the
-injective modules and is projective exactly on them. The two are mutually inverse on
-indecomposables: `τ⁻ τ M ≅ M` for non-projective `M`
-(`ModuleCat.nonempty_iso_arInverseTranslate_arTranslate`) and `τ τ⁻ N ≅ N` for non-injective `N`
-(`ModuleCat.nonempty_iso_arTranslate_arInverseTranslate`), so every non-injective indecomposable is
-a translate (`ModuleCat.exists_nonempty_iso_arTranslate`).
+({forward}`ModuleCat.nonempty_iso_arTranslate`), and zero exactly when $`M` is projective. For
+indecomposable $`M`, it is indecomposable exactly when $`M` is non-projective, and it is injective
+exactly when $`M` is projective. On non-projective indecomposables it detects isomorphism classes
+({forward}`ModuleCat.nonempty_iso_arTranslate_iff`). Dually the inverse translate vanishes exactly
+on the injective modules and is projective exactly on them. The two are mutually inverse on
+indecomposables: $`\tau^- \tau M \cong M` for non-projective $`M`
+({forward}`ModuleCat.nonempty_iso_arInverseTranslate_arTranslate`) and $`\tau \tau^- N \cong N` for
+non-injective $`N` ({forward}`ModuleCat.nonempty_iso_arTranslate_arInverseTranslate`), so every
+non-injective indecomposable is a translate ({forward}`ModuleCat.exists_nonempty_iso_arTranslate`).
 
 The presentation-level constructions and their properties are in
-`TauCeti/Algebra/Module/AuslanderReiten/`; this file chooses the presentations, so that the
-translates become functions of the module.
+{module}`TauCeti.Algebra.Module.AuslanderReiten.Translate`,
+{module}`TauCeti.Algebra.Module.AuslanderReiten.Inverse` and the other modules of that directory;
+this file chooses the presentations, so that the translates become functions of the module.
 
-The algebra may be noncommutative. The module lives in a universe containing those of `R`, `E` and
-the algebra, as do its transpose and their Matlis duals. Over a field `k`, the classical translate
-`Hom_k(Tr M, k)` is `ModuleCat.arTranslate k k M`.
+The algebra may be noncommutative. The module lives in a universe containing those of $`R`, $`E` and
+the algebra, as do its transpose and their Matlis duals. Over a field $`k`, the classical translate
+$`\operatorname{Hom}_k(\operatorname{Tr} M, k)` is {forward}`TauCeti.ModuleCat.arTranslate` applied
+to $`k`, $`k` and $`M`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections IV.1 and V.1.
 -/
 
@@ -83,14 +90,14 @@ variable (E : Type u) [AddCommGroup E] [Module R E]
 
 section Translate
 
-/-- The Auslander–Reiten translate `τ M = D Tr M` of a finitely generated module, formed from a
-chosen finite minimal projective presentation. -/
+/-- The Auslander–Reiten translate $`\tau M = D \operatorname{Tr} M` of a finitely generated module,
+formed from a chosen finite minimal projective presentation. -/
 noncomputable def arTranslate (M : ModuleCat.{max u v w} A) [Module.Finite A M] :
     ModuleCat.{max u v w} A :=
   ModuleCat.of A (AuslanderReitenTranslate R E (arPresentation R M).p)
 
 /-- Any finite minimal projective presentation computes the same translate up to isomorphism.
-This characterizes `ModuleCat.arTranslate` without referring to its chosen presentation. -/
+This characterizes {name}`ModuleCat.arTranslate` without referring to its chosen presentation. -/
 theorem nonempty_iso_arTranslate (M : ModuleCat.{max u v w} A) [Module.Finite A M]
     (P : FiniteProjectivePresentation M) (hP : IsMinimalProjectivePresentation P.p P.π) :
     Nonempty (arTranslate R E M ≅ ModuleCat.of A (AuslanderReitenTranslate R E P.p)) := by
@@ -112,8 +119,8 @@ instance [Module.Finite R E] (M : ModuleCat.{max u v w} A) [Module.Finite A M] :
 
 variable {R E} [Module.Injective R E]
 
-/-- The translate vanishes precisely on the projective modules, for an injective `E` receiving a
-nonzero map from every simple `R`-module. -/
+/-- The translate vanishes precisely on the projective modules, for an injective {lean}`E` receiving
+a nonzero map from every simple {lean}`R`-module. -/
 @[simp]
 theorem isZero_arTranslate_iff (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] E))
     (M : ModuleCat.{max u v w} A) [Module.Finite A M] :
@@ -195,8 +202,9 @@ private theorem arInversePresentation_isMinimal (N : ModuleCat.{max u v w} A)
   have := Module.finitePresentation_of_finite Aᵐᵒᵖ (MatlisDual R E N)
   exact FiniteProjectivePresentation.isMinimal_minimal
 
-/-- The inverse Auslander–Reiten translate `τ⁻ N = Tr D N` of a finitely generated module: the
-right transpose of a chosen finite minimal projective presentation of its Matlis dual. -/
+/-- The inverse Auslander–Reiten translate $`\tau^- N = \operatorname{Tr} D N` of a finitely
+generated module: the right transpose of a chosen finite minimal projective presentation of its
+Matlis dual. -/
 noncomputable def arInverseTranslate (N : ModuleCat.{max u v w} A) [Module.Finite A N] :
     ModuleCat.{max u v w} A :=
   (arInversePresentation R E N).rightTranspose
@@ -262,7 +270,7 @@ theorem indecomposable_arInverseTranslate_iff (N : ModuleCat.{max u v w} A) [Mod
         (not_congr ((moduleProjective_op_matlisDual_iff_injective hE).trans
           (Module.injective_iff_injective_object A N))))
 
-/-- **`τ⁻ τ M ≅ M`.** The inverse translate recovers a finitely generated non-projective
+/-- *$`\tau^- \tau M \cong M`.* The inverse translate recovers a finitely generated non-projective
 indecomposable module from its translate. -/
 theorem nonempty_iso_arInverseTranslate_arTranslate (M : ModuleCat.{max u v w} A)
     [Module.Finite A M] (hiM : Indecomposable M) (hpM : ¬ Projective M) :
@@ -277,8 +285,8 @@ theorem nonempty_iso_arInverseTranslate_arTranslate (M : ModuleCat.{max u v w} A
     (fun h ↦ hpM ((IsProjective.iff_projective (R := A) M).mp h))
   exact ⟨f.toModuleIso⟩
 
-/-- **`τ τ⁻ N ≅ N`.** The translate recovers a finitely generated non-injective indecomposable
-module from its inverse translate. -/
+/-- *$`\tau \tau^- N \cong N`.* The translate recovers a finitely generated non-injective
+indecomposable module from its inverse translate. -/
 theorem nonempty_iso_arTranslate_arInverseTranslate (N : ModuleCat.{max u v w} A)
     [Module.Finite A N] (hiN : Indecomposable N) (hinj : ¬ Injective N) :
     Nonempty (arTranslate R E (arInverseTranslate R E N) ≅ N) := by

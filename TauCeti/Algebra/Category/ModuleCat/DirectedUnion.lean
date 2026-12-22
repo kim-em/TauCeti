@@ -17,35 +17,41 @@ import Mathlib.RingTheory.Finiteness.Basic
 import TauCeti.Algebra.Category.ModuleCat.AB
 import TauCeti.Algebra.Category.ModuleCat.Filtration
 import TauCeti.CategoryTheory.Filtration.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed unions as colimits of modules
 
-A monotone family of submodules over a directed preorder defines a diagram in `ModuleCat`, with
-the submodule inclusions as transition maps. If its supremum is a submodule `T`, the inclusions
-into `T` exhibit `ModuleCat.of R T` as the colimit of this diagram.
+A monotone family of submodules over a directed preorder defines a diagram in {name}`ModuleCat`,
+with the submodule inclusions as transition maps. If its supremum is a submodule $`T`, the
+inclusions into $`T` exhibit {name}`ModuleCat.of` applied to $`R` and $`T` as the colimit of this
+diagram.
 
-The universal map is the linear map `Submodule.iSupLift` glued from the legs of an
+The universal map is the linear map {name}`Submodule.iSupLift` glued from the legs of an
 arbitrary cocone.
 
-Dually, let a commutative ring `R` be the union of an increasing sequence of subrings
-`S₀ ⊆ S₁ ⊆ ⋯`. Every `R`-module `M` is the colimit of its base changes `R ⊗[Sₙ] M`, with
-transition maps `r ⊗ m ↦ r ⊗ m` and legs `r ⊗ m ↦ r • m`: each element of `R` already lies in
-some `Sₙ`, where it can be moved across the tensor sign.
+Dually, let a commutative ring $`R` be the union of an increasing sequence of subrings
+$`S_0 \subseteq S_1 \subseteq \cdots`. Every $`R`-module $`M` is the colimit of its base changes
+$`R \otimes_{S_n} M`, with transition maps $`r \otimes m \mapsto r \otimes m` and legs
+$`r \otimes m \mapsto r \cdot m`: each element of $`R` already lies in some $`S_n`, where it can be
+moved across the tensor sign.
 
 ## Main declarations
 
-* `TauCeti.ModuleCat.submoduleFunctor`: the diagram associated to a monotone family of submodules.
-* `TauCeti.ModuleCat.submoduleCocone`: the inclusion cocone into the supremum submodule.
-* `TauCeti.ModuleCat.submoduleCoconeIsColimit`: the inclusion cocone is a colimit.
-* `CategoryTheory.NatTrans.mono_app_of_forall_finite`: over any ring, test pointwise monicity
-  on finitely generated modules using `CategoryTheory.FilteredObject.IsExhaustive.isColimit`
-  for the filtration by finite spans.
-* `TauCeti.ModuleCat.tensorSubringFunctor`: the sequence `n ↦ R ⊗[S n] M` of base changes of an
-  `R`-module along an increasing sequence of subrings.
-* `TauCeti.ModuleCat.tensorSubringCocone`: the cocone over it with point `M`.
-* `TauCeti.ModuleCat.isColimitTensorSubringCocone`: this cocone is a colimit when the subrings
-  exhaust `R`.
+* {forward}`TauCeti.ModuleCat.submoduleFunctor`: the diagram associated to a monotone family of
+  submodules.
+* {forward}`TauCeti.ModuleCat.submoduleCocone`: the inclusion cocone into the supremum submodule.
+* {forward}`TauCeti.ModuleCat.submoduleCoconeIsColimit`: the inclusion cocone is a colimit.
+* {forward}`CategoryTheory.NatTrans.mono_app_of_forall_finite`: over any ring, test pointwise
+  monicity on finitely generated modules using
+  {name}`CategoryTheory.FilteredObject.IsExhaustive.isColimit` for the filtration by finite spans.
+* {forward}`TauCeti.ModuleCat.tensorSubringFunctor`: the sequence $`n \mapsto R \otimes_{S n} M` of
+  base changes of an $`R`-module along an increasing sequence of subrings.
+* {forward}`TauCeti.ModuleCat.tensorSubringCocone`: the cocone over it with point $`M`.
+* {forward}`TauCeti.ModuleCat.isColimitTensorSubringCocone`: this cocone is a colimit when the
+  subrings exhaust $`R`.
 -/
 
 public section
@@ -69,7 +75,7 @@ private theorem inclusion_hom_ext {A B : Submodule R M}
   ext m
   exact h m
 
-/-- A monotone family of submodules, regarded as a diagram in `ModuleCat` whose maps are the
+/-- A monotone family of submodules, regarded as a diagram in {name}`ModuleCat` whose maps are the
 canonical inclusions. -/
 noncomputable def submoduleFunctor (K : ι → Submodule R M) (hK : Monotone K) :
     CategoryTheory.Functor ι (ModuleCat.{v} R) where
@@ -161,7 +167,7 @@ private theorem submoduleFunctor_ι_app_eq_comp_inclusion [IsDirectedOrder ι]
     _ = coconeLinearMap K hK s j (Submodule.inclusion hij m) := h_app hjk _
 
 /-- A submodule equal to the supremum of a monotone family over a directed preorder is the
-colimit of that family in `ModuleCat`. -/
+colimit of that family in {name}`ModuleCat`. -/
 noncomputable def submoduleCoconeIsColimit [IsDirectedOrder ι]
     (K : ι → Submodule R M) (hK : Monotone K)
     (T : Submodule R M) (hT : ⨆ i, K i = T) : IsColimit (submoduleCocone K hK T hT) where
@@ -189,9 +195,9 @@ noncomputable def submoduleCoconeIsColimit [IsDirectedOrder ι]
 
 end ModuleCat
 
-/-- Over any ring, monicity on finitely generated modules implies monicity on all modules
-if `F` preserves filtered colimits, `G` preserves monomorphisms and monomorphisms in `C`
-are stable under filtered colimits. -/
+/-- Over any ring, monicity on finitely generated modules implies monicity on all modules if
+{lean}`F` preserves filtered colimits, {lean}`G` preserves monomorphisms and monomorphisms in
+{lean}`C` are stable under filtered colimits. -/
 theorem _root_.CategoryTheory.NatTrans.mono_app_of_forall_finite {R : Type*} [Ring R]
     {C : Type*} [Category* C]
     [MorphismProperty.IsStableUnderFilteredColimits.{v, v} (MorphismProperty.monomorphisms C)]
@@ -231,7 +237,8 @@ section Subring
 
 variable {R : Type u} [CommRing R] (M : Type u) [AddCommGroup M] [Module R M]
 
-/-- For subrings `A ≤ B` of `R`, the map `R ⊗[A] M → R ⊗[B] M`, `r ⊗ m ↦ r ⊗ m`. -/
+/-- For subrings $`A \le B` of {lean}`R`, the map $`R \otimes_{A} M \to R \otimes_{B} M`,
+$`r \otimes m \mapsto r \otimes m`. -/
 noncomputable def tensorSubringMap {A B : Subring R} (h : A ≤ B) :
     R ⊗[A] M →ₗ[R] R ⊗[B] M :=
   have : CompatibleSMul B A R M := ⟨fun a r m ↦ by
@@ -245,8 +252,8 @@ theorem tensorSubringMap_tmul {A B : Subring R} (h : A ≤ B) (r : R) (m : M) :
 
 variable {S : ℕ → Subring R} (hS : Monotone S)
 
-/-- The sequence `n ↦ R ⊗[S n] M` of base changes of `M` along an increasing sequence of
-subrings, with transition maps `tensorSubringMap`. -/
+/-- The sequence $`n \mapsto R \otimes_{S n} M` of base changes of {lean}`M` along an increasing
+sequence of subrings, with transition maps {name}`tensorSubringMap`. -/
 noncomputable def tensorSubringFunctor : ℕ ⥤ ModuleCat.{u} R where
   obj n := ModuleCat.of R (R ⊗[S n] M)
   map f := ModuleCat.ofHom (tensorSubringMap M (hS f.le))
@@ -257,13 +264,14 @@ noncomputable def tensorSubringFunctor : ℕ ⥤ ModuleCat.{u} R where
     ext : 1
     exact AlgebraTensorModule.ext fun r m ↦ by simp
 
-/-- The object at stage `n` of `tensorSubringFunctor M hS` is the base change `R ⊗[S n] M`. -/
+/-- The object at stage {lean}`n` of {lean}`tensorSubringFunctor M hS` is the base change
+{lean}`R ⊗[S n] M`. -/
 @[simp]
 theorem tensorSubringFunctor_obj (n : ℕ) :
     (tensorSubringFunctor M hS).obj n = ModuleCat.of R (R ⊗[S n] M) :=
   by rw [tensorSubringFunctor]
 
-/-- A transition map of `tensorSubringFunctor M hS` is `tensorSubringMap`. -/
+/-- A transition map of {lean}`tensorSubringFunctor M hS` is {name}`tensorSubringMap`. -/
 @[simp]
 theorem tensorSubringFunctor_map {i j : ℕ} (f : i ⟶ j) :
     eqToHom (tensorSubringFunctor_obj M hS i).symm ≫
@@ -274,7 +282,8 @@ theorem tensorSubringFunctor_map {i j : ℕ} (f : i ⟶ j) :
     unfold tensorSubringFunctor
     simp
 
-/-- The cocone over `tensorSubringFunctor M hS` with point `M` and legs `r ⊗ m ↦ r • m`. -/
+/-- The cocone over {lean}`tensorSubringFunctor M hS` with point {lean}`M` and legs
+$`r \otimes m \mapsto r \cdot m`. -/
 noncomputable def tensorSubringCocone : Cocone (tensorSubringFunctor M hS) where
   pt := ModuleCat.of R M
   ι :=
@@ -284,13 +293,13 @@ noncomputable def tensorSubringCocone : Cocone (tensorSubringFunctor M hS) where
         refine AlgebraTensorModule.ext fun r m ↦ ?_
         simp [tensorSubringFunctor] }
 
-/-- The point of `tensorSubringCocone M hS` is `M`. -/
+/-- The point of {lean}`tensorSubringCocone M hS` is {lean}`M`. -/
 @[simp]
 theorem tensorSubringCocone_pt : (tensorSubringCocone M hS).pt = ModuleCat.of R M :=
   by rw [tensorSubringCocone]
 
-/-- The leg at stage `n` of `tensorSubringCocone M hS` is `LinearMap.liftBaseChange` of the
-identity of `M`. -/
+/-- The leg at stage {lean}`n` of {lean}`tensorSubringCocone M hS` is
+{name}`LinearMap.liftBaseChange` of the identity of {lean}`M`. -/
 @[simp]
 theorem tensorSubringCocone_ι_app (n : ℕ) :
     eqToHom (tensorSubringFunctor_obj M hS n).symm ≫
@@ -301,7 +310,7 @@ theorem tensorSubringCocone_ι_app (n : ℕ) :
     unfold tensorSubringCocone tensorSubringFunctor
     simp
 
-/-- The legs of `tensorSubringCocone M hS` send `r ⊗ m` to `r • m`. -/
+/-- The legs of {lean}`tensorSubringCocone M hS` send $`r \otimes m` to $`r \cdot m`. -/
 private theorem tensorSubringCocone_ι_app_tmul (n : ℕ) (r : R) (m : M) :
     ((tensorSubringCocone M hS).ι.app n).hom (r ⊗ₜ[S n] m : R ⊗[S n] M) = (r • m : M) := by
   -- The point `(tensorSubringCocone M hS).pt` is only definitionally `ModuleCat.of R M`, so
@@ -311,19 +320,21 @@ private theorem tensorSubringCocone_ι_app_tmul (n : ℕ) (r : R) (m : M) :
 
 variable {M hS}
 
-/-- The leg at stage `n` of a cocone over `tensorSubringFunctor M hS`, as an `R`-linear map out of
-`R ⊗[S n] M`. -/
+/-- The leg at stage {lean}`n` of a cocone over {lean}`tensorSubringFunctor M hS`, as an
+{lean}`R`-linear map out of {lean}`R ⊗[S n] M`. -/
 private noncomputable abbrev tensorSubringLeg (s : Cocone (tensorSubringFunctor M hS)) (n : ℕ) :
     R ⊗[S n] M →ₗ[R] s.pt :=
   (s.ι.app n).hom
 
-/-- The legs of a cocone over `tensorSubringFunctor M hS` agree on `1 ⊗ m` at every stage. -/
+/-- The legs of a cocone over {lean}`tensorSubringFunctor M hS` agree on $`1 \otimes m` at every
+stage. -/
 private theorem tensorSubringLeg_one_tmul (s : Cocone (tensorSubringFunctor M hS)) (n : ℕ)
     (m : M) : tensorSubringLeg s n ((1 : R) ⊗ₜ m) = tensorSubringLeg s 0 ((1 : R) ⊗ₜ m) :=
   congr($(s.w (homOfLE (Nat.zero_le n))).hom ((1 : R) ⊗ₜ[S 0] m : R ⊗[S 0] M))
 
-/-- `m ↦ tensorSubringLeg s 0 (1 ⊗ m)` is `R`-linear when the `S n` exhaust `R`: for `r ∈ S k`,
-the element `1 ⊗ r • m` is `r • (1 ⊗ m)` at stage `k`. -/
+/-- {lean}`fun (m : M) => tensorSubringLeg s 0 ((1 : R) ⊗ₜ m)` is {lean}`R`-linear when the $`S(n)`
+exhaust {lean}`R`: for $`r \in S k`, the element $`1 \otimes r \cdot m` is $`r \cdot (1 \otimes m)`
+at stage $`k`. -/
 private theorem tensorSubringLeg_one_tmul_smul (htop : ∀ r, ∃ n, r ∈ S n)
     (s : Cocone (tensorSubringFunctor M hS)) (r : R) (m : M) :
     tensorSubringLeg s 0 ((1 : R) ⊗ₜ (r • m)) = r • tensorSubringLeg s 0 ((1 : R) ⊗ₜ m) := by
@@ -331,8 +342,8 @@ private theorem tensorSubringLeg_one_tmul_smul (htop : ∀ r, ∃ n, r ∈ S n)
   rw [← tensorSubringLeg_one_tmul s k, ← tensorSubringLeg_one_tmul s k,
     ← tmul_eq_one_tmul_smul_of_mem hk, tmul_eq_smul_one_tmul, map_smul]
 
-/-- When the subrings `S n` exhaust `R`, the module `M` is the colimit of the base changes
-`R ⊗[S n] M`. -/
+/-- When the subrings $`S(n)` exhaust {lean}`R`, the module {lean}`M` is the colimit of the base
+changes $`R \otimes_{S n} M`. -/
 noncomputable def isColimitTensorSubringCocone (htop : ∀ r, ∃ n, r ∈ S n) :
     IsColimit (tensorSubringCocone M hS) where
   desc s := ModuleCat.ofHom
@@ -359,8 +370,8 @@ noncomputable def isColimitTensorSubringCocone (htop : ∀ r, ∃ n, r ∈ S n) 
       _ = (s.ι.app 0).hom ((1 : R) ⊗ₜ[S 0] m : R ⊗[S 0] M) :=
           congr($(hg 0).hom ((1 : R) ⊗ₜ[S 0] m : R ⊗[S 0] M))
 
-/-- The map out of `M` induced by a cocone `s` over `tensorSubringFunctor M hS` sends `m` to the
-image of `1 ⊗ m` under any leg of `s`. -/
+/-- The map out of {lean}`M` induced by a cocone {lean}`s` over {lean}`tensorSubringFunctor M hS`
+sends {lean}`m` to the image of $`1 \otimes m` under any leg of {lean}`s`. -/
 theorem isColimitTensorSubringCocone_desc_apply (htop : ∀ r, ∃ n, r ∈ S n)
     (s : Cocone (tensorSubringFunctor M hS)) (n : ℕ) (m : M) :
     (eqToHom (tensorSubringCocone_pt M hS).symm ≫ (isColimitTensorSubringCocone htop).desc s).hom

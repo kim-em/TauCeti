@@ -7,24 +7,30 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.ExtTransposeTensor
 public import TauCeti.Algebra.Category.ModuleCat.Ext.LeftRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Ext¹` as a tensor product with `Ext¹` into the regular module
+# $`\operatorname{Ext}^1` as a tensor product with $`\operatorname{Ext}^1` into the regular module
 
-Let `X` be a left module over a `k`-algebra `A` with a projective resolution `0 → P₁ → P₀ → X → 0`
-by finitely generated projective modules. Then the comparison
-`Ext¹_A(X, A) ⊗_A M → Ext¹_A(X, M)`, `e ⊗ m ↦ (a ↦ a • m)_* e`, of `TauCeti.regularExtTensorHom` is
-bijective for every left `A`-module `M` (`TauCeti.regularExtTensorHom_one_bijective`), so that
-`Ext¹_A(X, M) ≃ Ext¹_A(X, A) ⊗_A M` naturally in `M` (`TauCeti.regularExtTensorEquivExt`). Here
-`A` acts on the right of `Ext¹_A(X, A)` through right multiplication on `A`
-(`ModuleCat.LeftRegularExt`). The proof compares both sides with the tensor product of `M` with the
-Auslander--Reiten transpose of the resolution (`TauCeti.transposeTensorEquivExt`). For `X = D A`
-over a hereditary Artin algebra this describes the inverse Auslander--Reiten translate as tensoring
-with `Ext¹_A(D A, A)`.
+Let $`X` be a left module over a $`k`-algebra $`A` with a projective resolution
+$`0 \to P_1 \to P_0 \to X \to 0` by finitely generated projective modules. Then the comparison
+$`\operatorname{Ext}^1_A(X, A) \otimes_A M \to \operatorname{Ext}^1_A(X, M)`,
+$`e \otimes m \mapsto (a \mapsto a \cdot m)_* e`, of {name}`TauCeti.regularExtTensorHom` is
+bijective for every left $`A`-module $`M` ({forward}`TauCeti.regularExtTensorHom_one_bijective`), so
+that $`\operatorname{Ext}^1_A(X, M) \simeq \operatorname{Ext}^1_A(X, A) \otimes_A M` naturally in
+$`M` ({forward}`TauCeti.regularExtTensorEquivExt`). Here $`A` acts on the right of
+$`\operatorname{Ext}^1_A(X, A)` through right multiplication on $`A`
+({name}`ModuleCat.LeftRegularExt.leftRegularExtModule`). The proof compares both sides with the
+tensor product of $`M` with the Auslander--Reiten transpose of the resolution
+({name}`TauCeti.transposeTensorEquivExt`). For $`X = D A` over a hereditary Artin algebra
+this describes the inverse Auslander--Reiten translate as tensoring with
+$`\operatorname{Ext}^1_A(D A, A)`.
 
 ## References
 
-* J. Grant, *The Nakayama automorphism of a self-injective preprojective algebra*,
+* J. Grant, _The Nakayama automorphism of a self-injective preprojective algebra_,
   https://arxiv.org/abs/1906.11817, Section 2.3 and Proposition 2.5.
 * W. Crawley-Boevey, *Preprojective algebras, differential operators and a Conze embedding for
   deformations of Kleinian singularities*, Comment. Math. Helv. 74 (1999), Lemma 2.2.
@@ -57,8 +63,9 @@ lifted regular module `ModuleCat.of A (ULift A)` the carrier reduces to `ULift A
 search finds the `k`-action of `ULift` instead of the action through `A` that
 `TauCeti.transposeTensorEquivExt` uses, so the regular module only ever enters by substitution. -/
 
-/-- The transpose of `P₁ → P₀` maps to `Ext¹_A(X, N)` by `t ↦ Φ(t ⊗ n)`, for the comparison `Φ`
-of `TauCeti.transposeTensorEquivExt`. -/
+/-- The transpose of $`P_1 \to P_0` maps to $`\operatorname{Ext}^1_A(X, N)` by
+$`t \mapsto \Phi(t \otimes n)`, for the comparison $`\Phi` of
+{name}`TauCeti.transposeTensorEquivExt`. -/
 private def transposeToExt (N : ModuleCat.{max u v} A) (n : N) :
     AuslanderReitenTranspose S.f.hom →ₗ[k] Ext S.X₃ N 1 :=
   (transposeTensorEquivExt k hS N).toLinearMap ∘ₗ (BalancedTensorProduct.mk k A).flip n
@@ -105,7 +112,7 @@ private theorem transposeToRegularExt_smul (a : A) (t : AuslanderReitenTranspose
   congr 2
   exact ULift.ext (by simp)
 
-/-- Tensoring `t ↦ Φ(t ⊗ 1)` with `M`. -/
+/-- Tensoring $`t \mapsto \Phi(t \otimes 1)` with {lean}`M`. -/
 private def transposeTensorToRegularExtTensor (M : ModuleCat.{max u v} A) :
     BalancedTensorProduct k A (AuslanderReitenTranspose S.f.hom) M →ₗ[k]
       BalancedTensorProduct k A (Ext S.X₃ (ModuleCat.of A (ULift.{v} A)) 1) M :=
@@ -127,8 +134,8 @@ private theorem transposeTensorToRegularExtTensor_surjective (M : ModuleCat.{max
     obtain ⟨w', hw'⟩ := hy
     exact ⟨w + w', by rw [map_add, hw, hw']⟩
 
-/-- Through `t ↦ Φ(t ⊗ 1)`, the comparison `TauCeti.regularExtTensorHom` becomes the comparison
-`TauCeti.transposeTensorEquivExt` with the transpose. -/
+/-- Through $`t \mapsto \Phi(t \otimes 1)`, the comparison {name}`TauCeti.regularExtTensorHom`
+becomes the comparison {name}`TauCeti.transposeTensorEquivExt` with the transpose. -/
 private theorem regularExtTensorHom_transposeTensorToRegularExtTensor (M : ModuleCat.{max u v} A)
     (z : BalancedTensorProduct k A (AuslanderReitenTranspose S.f.hom) M) :
     regularExtTensorHom k S.X₃ M 1 (transposeTensorToRegularExtTensor (k := k) hS M z) =
@@ -142,10 +149,11 @@ private theorem regularExtTensorHom_transposeTensorToRegularExtTensor (M : Modul
   | ha x y hx hy => simp only [map_add, hx, hy]
 
 include hS in
-/-- **`Ext¹` into the regular module computes every `Ext¹`.** If `X` has a projective resolution
-`0 → P₁ → P₀ → X → 0` with `P₀` and `P₁` finitely generated, the comparison
-`Ext¹_A(X, A) ⊗_A M → Ext¹_A(X, M)` of `TauCeti.regularExtTensorHom` is bijective for every left
-module `M`. -/
+/-- *$`\operatorname{Ext}^1` into the regular module computes every $`\operatorname{Ext}^1`.* If
+$`X` has a projective resolution $`0 \to P_1 \to P_0 \to X \to 0` with $`P_0` and $`P_1` finitely
+generated, the comparison
+$`\operatorname{Ext}^1_A(X, A) \otimes_A M \to \operatorname{Ext}^1_A(X, M)` of
+{name}`TauCeti.regularExtTensorHom` is bijective for every left module {lean}`M`. -/
 theorem regularExtTensorHom_one_bijective (M : ModuleCat.{max u v} A) :
     Function.Bijective (regularExtTensorHom k S.X₃ M 1) := by
   refine ⟨fun z z' hzz' ↦ ?_, fun y ↦ ?_⟩
@@ -158,17 +166,18 @@ theorem regularExtTensorHom_one_bijective (M : ModuleCat.{max u v} A) :
     exact ⟨_, regularExtTensorHom_transposeTensorToRegularExtTensor hS M w⟩
 
 variable (k) in
-/-- **`Ext¹_A(X, -)` is tensoring with `Ext¹_A(X, A)`.** If `X` has a projective resolution
-`0 → P₁ → P₀ → X → 0` with `P₀` and `P₁` finitely generated, then for every left module `M` the
-class of `e ⊗ m` in `Ext¹_A(X, A) ⊗_A M` corresponds to the pushforward of `e` along `a ↦ a • m`
-(`TauCeti.regularExtTensorEquivExt_apply`). This is natural in `M`
-(`TauCeti.regularExtTensorHom_lTensor`). -/
+/-- *$`\operatorname{Ext}^1_A(X, -)` is tensoring with $`\operatorname{Ext}^1_A(X, A)`.* If $`X` has
+a projective resolution $`0 \to P_1 \to P_0 \to X \to 0` with $`P_0` and $`P_1` finitely generated,
+then for every left module {lean}`M` the class of $`e \otimes m` in
+$`\operatorname{Ext}^1_A(X, A) \otimes_A M` corresponds to the pushforward of $`e` along
+$`a \mapsto a \cdot m` ({forward}`TauCeti.regularExtTensorEquivExt_apply`). This is natural in
+{lean}`M` ({name}`TauCeti.regularExtTensorHom_lTensor`). -/
 def regularExtTensorEquivExt (M : ModuleCat.{max u v} A) :
     BalancedTensorProduct k A (Ext S.X₃ (ModuleCat.of A (ULift.{v} A)) 1) M ≃ₗ[k] Ext S.X₃ M 1 :=
   LinearEquiv.ofBijective (regularExtTensorHom k S.X₃ M 1) (regularExtTensorHom_one_bijective hS M)
 
-/-- The equivalence `TauCeti.regularExtTensorEquivExt` is the comparison
-`TauCeti.regularExtTensorHom`. -/
+/-- The equivalence {name}`TauCeti.regularExtTensorEquivExt` is the comparison
+{name}`TauCeti.regularExtTensorHom`. -/
 @[simp]
 theorem regularExtTensorEquivExt_apply (M : ModuleCat.{max u v} A)
     (z : BalancedTensorProduct k A (Ext S.X₃ (ModuleCat.of A (ULift.{v} A)) 1) M) :

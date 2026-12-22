@@ -8,23 +8,29 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Card
 public import TauCeti.Algebra.Category.ModuleCat.Filtration
 public import TauCeti.CategoryTheory.Filtration.Decreasing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded pieces of decreasing filtrations of modules
 
-An antitone family `F : ℤ → Submodule R M`, read at `ℤᵒᵖ`, is a decreasingly filtered module
-(`CategoryTheory.FilteredObject.ofAntitone`). Its graded piece `gr^p = F^p / F^{p+1}`
-(`CategoryTheory.FilteredObject.gr`, a cokernel) is the quotient module of `F p` by `F (p + 1)`,
-seen inside `F p`.
+An antitone family
+{lean}`∀ (R M : Type) [Ring R] [AddCommGroup M] [Module R M] (F : ℤ → Submodule R M), Antitone F → True`,
+read at $`\mathbb{Z}^{\mathrm{op}}`, is a decreasingly filtered module
+({name}`CategoryTheory.FilteredObject.ofAntitone`). Its graded piece $`gr^p = F^p / F^{p+1}`
+({name}`CategoryTheory.FilteredObject.gr`, a cokernel) is the quotient module of $`F(p)` by
+$`F(p + 1)`, seen inside $`F(p)`.
 
 ## Main results
 
-* `CategoryTheory.FilteredObject.grIsoOfAntitone`: `gr^p ≅ F p ⧸ F (p + 1)`, carrying the
-  projection `F^p ⟶ gr^p` to the quotient map (`cokernel_π_grIsoOfAntitone_hom`).
-* `CategoryTheory.FilteredObject.card_step_eq_card_mul_card_gr`:
-  `|F p| = |F (p + 1)| · |gr^p|`.
-* `CategoryTheory.FilteredObject.isZero_gr_ofAntitone_const`: the graded pieces of a constant
-  filtration vanish.
+* {forward}`CategoryTheory.FilteredObject.grIsoOfAntitone`: $`gr^p \cong F p / F (p + 1)`, carrying
+  the projection $`F^p \longrightarrow gr^p` to the quotient map
+  ({forward (full := CategoryTheory.FilteredObject.cokernel_π_grIsoOfAntitone_hom)}`cokernel_π_grIsoOfAntitone_hom`).
+* {forward}`CategoryTheory.FilteredObject.card_step_eq_card_mul_card_gr`:
+  $`|F p| = |F (p + 1)| \cdot |gr^p|`.
+* {forward}`CategoryTheory.FilteredObject.isZero_gr_ofAntitone_const`: the graded pieces of a
+  constant filtration vanish.
 -/
 
 public section
@@ -38,8 +44,9 @@ namespace CategoryTheory.FilteredObject
 variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
   (F : ℤ → Submodule R M) (hF : Antitone F)
 
-/-- The graded piece `gr^p = F^p / F^{p+1}` of the filtration of a module by an antitone family
-`F` of submodules is the quotient of `F p` by `F (p + 1)`, seen inside `F p`. -/
+/-- The graded piece $`gr^p = F^p / F^{p+1}` of the filtration of a module by an antitone family
+{lean}`F` of submodules is the quotient of {lean}`F p` by {lean}`F (p + 1)`, seen inside
+{lean}`F p`. -/
 noncomputable def grIsoOfAntitone (p : ℤ) :
     (gr p).obj (ofAntitone F hF) ≅
       ModuleCat.of R (F p ⧸ (F (p + 1)).comap (F p).subtype) :=
@@ -48,8 +55,9 @@ noncomputable def grIsoOfAntitone (p : ℤ) :
       ((congrArg LinearMap.range (hom_stepMap_ofSubmodules _ _ _)).trans
         (Submodule.range_inclusion _ _ _))).toModuleIso
 
-/-- The projection `F^p ⟶ gr^p` onto the graded piece, followed by `grIsoOfAntitone`, is the
-quotient map of `F p` by `F (p + 1)`, seen inside `F p`. -/
+/-- The projection $`F^p \longrightarrow gr^p` onto the graded piece, followed by
+{name}`grIsoOfAntitone`, is the quotient map of {lean}`F p` by {lean}`F (p + 1)`, seen inside
+{lean}`F p`. -/
 @[reassoc (attr := simp)]
 theorem cokernel_π_grIsoOfAntitone_hom (p : ℤ) :
     cokernel.π ((ofAntitone F hF).stepMap (homOfLE (Int.le_add_one le_rfl)).op) ≫
@@ -66,9 +74,9 @@ theorem cokernel_π_grIsoOfAntitone_hom (p : ℤ) :
   -- source of the left side is the step of `ofAntitone F hF`, which is `F p` only up to unfolding.
   rfl
 
-/-- In the filtration of a module by an antitone family `F` of submodules, the cardinality of a
-step is the product of the cardinalities of the next step and of the graded piece:
-`|F p| = |F (p + 1)| · |gr^p|`. -/
+/-- In the filtration of a module by an antitone family {lean}`F` of submodules, the cardinality of
+a step is the product of the cardinalities of the next step and of the graded piece:
+$`|F p| = |F (p + 1)| \cdot |gr^p|`. -/
 theorem card_step_eq_card_mul_card_gr (p : ℤ) :
     Nat.card (F p) =
       Nat.card (F (p + 1)) * Nat.card ((gr (C := ModuleCat.{v} R) p).obj (ofAntitone F hF)) := by
@@ -76,7 +84,7 @@ theorem card_step_eq_card_mul_card_gr (p : ℤ) :
     Nat.card_congr (Submodule.comapSubtypeEquivOfLe (hF (Int.le_add_one le_rfl))).toEquiv,
     Nat.card_congr (grIsoOfAntitone F hF p).toLinearEquiv.toEquiv]
 
-/-- The graded pieces of the constant filtration `F^p = N` of a module by a submodule `N`
+/-- The graded pieces of the constant filtration $`F^p = N` of a module by a submodule {lean}`N`
 vanish. -/
 theorem isZero_gr_ofAntitone_const (N : Submodule R M) (p : ℤ) :
     IsZero ((gr p).obj (ofAntitone (fun _ : ℤ ↦ N) antitone_const)) :=

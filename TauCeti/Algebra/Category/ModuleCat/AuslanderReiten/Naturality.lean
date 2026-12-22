@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Basic
 public import TauCeti.Algebra.Module.AuslanderReiten.PairingNaturality
 
+set_option doc.verso true
+
 /-!
 # Auslander–Reiten duality is natural in the presented module
 
 A square between finite projective presentations induces a map on their
 Auslander–Reiten translates. Postcomposition by its injective stable class is
-dual to pullback of `Ext¹` along the induced cokernel map. Together with the
-coefficient naturality of `LinearMap.auslanderReitenExtEquiv`, this supplies
+dual to pullback of $`\operatorname{Ext}^1` along the induced cokernel map. Together with the
+coefficient naturality of {name}`LinearMap.auslanderReitenExtEquiv`, this supplies
 both variables of Auslander–Reiten duality.
 
 The statements allow nonminimal presentations, presenting arrows with nonzero
@@ -22,7 +24,7 @@ kernel, and arbitrary algebras and coefficient modules over a field.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 

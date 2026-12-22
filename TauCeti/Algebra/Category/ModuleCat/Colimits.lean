@@ -13,71 +13,75 @@ public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.LinearAlgebra.FreeModule.Filtration
 
 import TauCeti.CategoryTheory.Limits.Preserves.NatTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits of modules
 
-The point of a colimit cocone in `ModuleCat R` is spanned by the images of the legs of the cocone:
-the quotient by their span receives the zero morphism from every leg, so it vanishes by the
+The point of a colimit cocone in {name}`ModuleCat` $`R` is spanned by the images of the legs of the
+cocone: the quotient by their span receives the zero morphism from every leg, so it vanishes by the
 uniqueness part of the universal property. This lets elementwise properties that are stable under
 linear images and finite sums pass to colimits.
 
-Every `R`-module is the cokernel of a morphism between direct sums of copies of `R`. Hence a
-natural transformation `α : F ⟶ G` between colimit-preserving functors out of `ModuleCat R` is an
-isomorphism as soon as its component at `R` is: its components at direct sums of copies of `R`
-are then isomorphisms, and so are its components at their cokernels.
+Every $`R`-module is the cokernel of a morphism between direct sums of copies of $`R`. Hence a
+natural transformation $`\alpha : F \longrightarrow G` between colimit-preserving functors out of
+{name}`ModuleCat` $`R` is an isomorphism as soon as its component at $`R` is: its components at
+direct sums of copies of $`R` are then isomorphisms, and so are its components at their cokernels.
 
 This is the standard way of checking that a comparison map between two right exact
 constructions on modules is invertible, for instance that the sheaf associated with a tensor
 product of modules is the tensor product of the associated sheaves.
 
-The colimit `M` of a sequence `F₀ → F₁ → F₂ → ⋯` of modules, with transition maps
-`φₙ : Fₙ → Fₙ₊₁`, sits in the *telescope* short exact sequence
+The colimit $`M` of a sequence $`F_0 \to F_1 \to F_2 \to \cdots` of modules, with transition maps
+$`\varphi_n : F_n \to F_{n+1}`, sits in the _telescope_ short exact sequence
 
-```text
+```
 0 → ⨁ₙ Fₙ → ⨁ₙ Fₙ → M → 0,
 ```
 
-whose first map sends `x ∈ Fₙ` to `x - φₙ(x) ∈ Fₙ ⊕ Fₙ₊₁` and whose second map is induced by the
-legs `Fₙ → M` of the colimit cocone. When the transition maps are injective, so are the legs, and
-then `M` is free as soon as `F₀` and every cokernel `Fₙ₊₁ ⧸ φₙ(Fₙ)` are free: the images of
-the legs form an exhaustive filtration of `M` by free subquotients. This is how freeness passes to
-the homology of a space exhausted by subspaces whose successive relative homology is free.
+whose first map sends $`x \in F_n` to $`x - \varphi_n(x) \in F_n \oplus F_{n+1}` and whose second
+map is induced by the legs $`F_n \to M` of the colimit cocone. When the transition maps are
+injective, so are the legs, and then $`M` is free as soon as $`F_0` and every cokernel
+$`F_{n+1} / \varphi_n(F_n)` are free: the images of the legs form an exhaustive filtration of $`M`
+by free subquotients. This is how freeness passes to the homology of a space exhausted by subspaces
+whose successive relative homology is free.
 
 ## Main declarations
 
-* `TauCeti.ModuleCat.iSup_range_eq_top_of_isColimit`: the ranges of the legs of a colimit cocone
-  span its point.
-* `TauCeti.ModuleCat.colimit_linearMap_ext`: two linear maps out of a colimit of modules agree as
-  soon as they agree on the image of every member of the diagram.
-* `TauCeti.ModuleCat.isZero_of_isColimit_of_forall_exists_apply_eq_zero`: a colimit of modules
-  vanishes when every element of every term is killed by some map of the diagram.
-* `TauCeti.ModuleCat.hom_ext_of_isColimit_cofan`: morphisms into a coproduct of modules are
+* {forward}`TauCeti.ModuleCat.iSup_range_eq_top_of_isColimit`: the ranges of the legs of a colimit
+  cocone span its point.
+* {forward}`TauCeti.ModuleCat.colimit_linearMap_ext`: two linear maps out of a colimit of modules
+  agree as soon as they agree on the image of every member of the diagram.
+* {forward}`TauCeti.ModuleCat.isZero_of_isColimit_of_forall_exists_apply_eq_zero`: a colimit of
+  modules vanishes when every element of every term is killed by some map of the diagram.
+* {forward}`TauCeti.ModuleCat.hom_ext_of_isColimit_cofan`: morphisms into a coproduct of modules are
   detected by a family of maps out of it that is injective on one summand and vanishes on the
   others.
-* `TauCeti.ModuleCat.finite_coproduct_of_finite_support`: a coproduct of finite modules is finite if
-  only finitely many summands are nonzero.
-* `TauCeti.ModuleCat.isIso_of_isIso_app_self`: a natural transformation between
-  colimit-preserving functors out of `ModuleCat R` whose component at `R` is invertible is an
-  isomorphism.
-* `TauCeti.ModuleCat.exists_injective_of_iso_sigma`: a module isomorphic to a nonempty coproduct
-  of copies of `R` receives an injective linear map from `R`.
-* `ModuleCat.finite_cokernel`: the cokernel of a morphism with finitely generated target is
+* {forward}`TauCeti.ModuleCat.finite_coproduct_of_finite_support`: a coproduct of finite modules is
+  finite if only finitely many summands are nonzero.
+* {forward}`TauCeti.ModuleCat.isIso_of_isIso_app_self`: a natural transformation between
+  colimit-preserving functors out of {name}`ModuleCat` $`R` whose component at $`R` is invertible is
+  an isomorphism.
+* {forward}`TauCeti.ModuleCat.exists_injective_of_iso_sigma`: a module isomorphic to a nonempty
+  coproduct of copies of $`R` receives an injective linear map from $`R`.
+* {forward}`ModuleCat.finite_cokernel`: the cokernel of a morphism with finitely generated target is
   finitely generated.
-* `ModuleCat.telescopeDiff`: the map `⨁ₙ Fₙ → ⨁ₙ Fₙ`, `x ↦ x - φₙ(x)`, which is injective
-  (`ModuleCat.telescopeDiff_injective`).
-* `ModuleCat.telescopeShortComplex`: the telescope sequence of a cocone over `F : ℕ ⥤ ModuleCat R`,
-  short exact when the cocone is a colimit (`ModuleCat.shortExact_telescopeShortComplex`); its
-  exactness at the middle term, stated for the underlying linear maps, is
-  `ModuleCat.exact_telescopeDiff`.
-* `ModuleCat.injective_ι_app_of_isColimit`: the legs of a colimit of a sequence of injections are
-  injective.
-* `ModuleCat.free_of_isColimit`: a colimit of a sequence of injections with free cokernels,
+* {forward}`ModuleCat.telescopeDiff`: the map $`\bigoplus_n F_n \to \bigoplus_n F_n`,
+  $`x \mapsto x - \varphi_n(x)`, which is injective ({forward}`ModuleCat.telescopeDiff_injective`).
+* {forward}`ModuleCat.telescopeShortComplex`: the telescope sequence of a cocone over a functor $`F`
+  from $`\mathbb{N}` to {name}`ModuleCat` $`R`, short exact when the cocone is a colimit
+  ({forward}`ModuleCat.shortExact_telescopeShortComplex`); its exactness at the middle term, stated
+  for the underlying linear maps, is {forward}`ModuleCat.exact_telescopeDiff`.
+* {forward}`ModuleCat.injective_ι_app_of_isColimit`: the legs of a colimit of a sequence of
+  injections are injective.
+* {forward}`ModuleCat.free_of_isColimit`: a colimit of a sequence of injections with free cokernels,
   starting at a free module, is free.
 
 ## References
 
-* J. Milnor, *On axiomatic homology theory*, Pacific J. Math. 12 (1962), 337–341 (the telescope
+* J. Milnor, _On axiomatic homology theory_, Pacific J. Math. 12 (1962), 337–341 (the telescope
   sequence).
 -/
 
@@ -97,7 +101,7 @@ variable {R : Type u} [Ring R] {D : Type v} [Category.{w} D]
 
 -- The codomain `c.pt` is named because the leg `c.ι.app j` is typed with codomain
 -- `((Functor.const J).obj c.pt).obj j`, which depends on `j` until it is unfolded.
-/-- The ranges of the legs of a colimit cocone in `ModuleCat R` span its point. -/
+/-- The ranges of the legs of a colimit cocone in {lean}`ModuleCat R` span its point. -/
 theorem iSup_range_eq_top_of_isColimit {J : Type*} [Category* J] {F : J ⥤ ModuleCat.{v} R}
     {c : Cocone F} (hc : IsColimit c) :
     ⨆ j, LinearMap.range (Hom.hom (B := c.pt) (c.ι.app j)) = ⊤ := by
@@ -109,7 +113,7 @@ theorem iSup_range_eq_top_of_isColimit {J : Type*} [Category* J] {F : J ⥤ Modu
       Submodule.mem_iSup_of_mem j (LinearMap.mem_range_self (c.ι.app j).hom x)
   rw [← Submodule.ker_mkQ T, show T.mkQ = 0 from congr_arg Hom.hom h, LinearMap.ker_zero]
 
-/-- **Linear maps out of a colimit of modules are determined on the legs.** Two linear maps out of
+/-- *Linear maps out of a colimit of modules are determined on the legs.* Two linear maps out of
 the colimit of a diagram of modules are equal as soon as they agree on the image of every member of
 the diagram. -/
 theorem colimit_linearMap_ext {J : Type*} [Category* J] {F : J ⥤ ModuleCat.{v} R} [HasColimit F]
@@ -123,7 +127,7 @@ theorem colimit_linearMap_ext {J : Type*} [Category* J] {F : J ⥤ ModuleCat.{v}
         using h j y)
   simpa only [_root_.ModuleCat.hom_ofHom] using congrArg _root_.ModuleCat.Hom.hom hφψ
 
-/-- **A colimit of modules vanishes when every element is killed by the diagram.** The colimit of a
+/-- *A colimit of modules vanishes when every element is killed by the diagram.* The colimit of a
 diagram of modules is a zero object when every element of every term is sent to zero by some map of
 the diagram out of that term. -/
 theorem isZero_of_isColimit_of_forall_exists_apply_eq_zero {J : Type*} [Category* J]
@@ -136,11 +140,12 @@ theorem isZero_of_isColimit_of_forall_exists_apply_eq_zero {J : Type*} [Category
   simp only [Category.comp_id, comp_zero, _root_.ModuleCat.hom_zero, LinearMap.zero_apply]
   rw [← c.w f, _root_.ModuleCat.comp_apply, hf, map_zero]
 
-/-- **Morphisms into a coproduct of modules are detected by a diagonal family.** Let `c` be a
-coproduct cofan of a family `X` of modules, and let `φ i : c.pt ⟶ Y i` be morphisms such that
-`φ i` vanishes on the summand `k` for every `k ≠ i` and is injective on the summand `i`. Then two
-morphisms into `c.pt` are equal as soon as they agree after every `φ i`. Every element of `c.pt` is
-a finite sum of elements of the summands, and `φ i` reads off the component in the summand `i`. -/
+/-- *Morphisms into a coproduct of modules are detected by a diagonal family.* Let {lean}`c` be a
+coproduct cofan of a family {lean}`X` of modules, and let {lean}`fun i ↦ (φ i : c.pt ⟶ Y i)` be
+morphisms such that $`\varphi i` vanishes on the summand $`k` for every $`k \ne i` and is injective
+on the summand $`i`. Then two morphisms into {lean}`c.pt` are equal as soon as they agree after
+every $`\varphi i`. Every element of {lean}`c.pt` is a finite sum of elements of the summands, and
+$`\varphi i` reads off the component in the summand $`i`. -/
 theorem hom_ext_of_isColimit_cofan {ι : Type*} {X : ι → ModuleCat.{v} R} {c : Cofan X}
     (hc : IsColimit c) {Y : ι → ModuleCat.{v} R} (φ : ∀ i, c.pt ⟶ Y i)
     (hφ : ∀ i k, k ≠ i → c.inj k ≫ φ i = 0) (hinj : ∀ i, Function.Injective (c.inj i ≫ φ i).hom)
@@ -171,8 +176,8 @@ theorem hom_ext_of_isColimit_cofan {ι : Type*} {X : ι → ModuleCat.{v} R} {c 
     rw [← hw]
     exact ConcreteCategory.congr_hom (hφ j.as k.as fun e ↦ hk (Discrete.ext e)) w
 
-/-- A natural transformation between colimit-preserving functors out of `ModuleCat R` is an
-isomorphism as soon as its component at `R` is. -/
+/-- A natural transformation between colimit-preserving functors out of {lean}`ModuleCat R` is an
+isomorphism as soon as its component at {lean}`R` is. -/
 theorem isIso_of_isIso_app_self {F G : ModuleCat.{u} R ⥤ D}
     [PreservesColimitsOfSize.{u, u} F] [PreservesColimitsOfSize.{u, u} G] (α : F ⟶ G)
     [IsIso (α.app (ModuleCat.of R R))] : IsIso α := by
@@ -216,8 +221,8 @@ theorem finite_coproduct_of_finite_support {ι : Type*} (M : ι → ModuleCat.{v
   rw [← top_le_iff.1 htop]
   exact Submodule.fg_iSup _ fun i ↦ Submodule.fg_range _
 
-/-- A module isomorphic to a coproduct of copies of `R` indexed by a nonempty type receives an
-injective linear map from `R`, through a coproduct inclusion. -/
+/-- A module isomorphic to a coproduct of copies of {lean}`R` indexed by a nonempty type receives an
+injective linear map from {lean}`R`, through a coproduct inclusion. -/
 theorem exists_injective_of_iso_sigma {M : ModuleCat.{u} R} {J : Type u} [Nonempty J]
     (e : M ≅ ∐ fun _ : J ↦ ModuleCat.of R R) : ∃ f : R →ₗ[R] M, Function.Injective f :=
   let g := Sigma.ι (fun _ : J ↦ ModuleCat.of R R) (Classical.arbitrary J) ≫ e.inv
@@ -238,9 +243,9 @@ instance finite_cokernel {R : Type*} [Ring R] {M N : ModuleCat.{v} R}
 
 variable {R : Type u} [Ring R] (F : ℕ ⥤ ModuleCat.{v} R)
 
-/-- The difference map of the telescope of a sequence `F₀ → F₁ → ⋯` of modules: the endomorphism
-of `⨁ₙ Fₙ` sending `x` in the summand `Fₙ` to `x - φₙ(x)`, where `φₙ(x)` lies in the summand
-`Fₙ₊₁`. -/
+/-- The difference map of the telescope of a sequence $`F_0 \to F_1 \to \cdots` of modules: the
+endomorphism of $`\bigoplus_n F_n` sending $`x` in the summand $`F_n` to $`x - \varphi_n(x)`, where
+$`\varphi_n(x)` lies in the summand $`F_{n+1}`. -/
 noncomputable def telescopeDiff : (⨁ n, F.obj n) →ₗ[R] ⨁ n, F.obj n :=
   toModule R ℕ _ fun n ↦ lof R ℕ (fun n ↦ F.obj n) n -
     lof R ℕ (fun n ↦ F.obj n) (n + 1) ∘ₗ (F.map (homOfLE (n.le_add_right 1))).hom
@@ -275,17 +280,18 @@ theorem telescopeDiff_apply_succ (a : ⨁ n, F.obj n) (n : ℕ) :
       · simp [lof_eq_of, of_eq_of_ne, Ne.symm hmn]
   | add a b ha hb => simp [ha, hb, sub_add_sub_comm]
 
-/-- The difference map of the telescope is injective: the component of `a` in degree `n` is
-recovered from the components of `telescopeDiff F a` in degrees `≤ n`. -/
+/-- The difference map of the telescope is injective: the component of $`a` in degree $`n` is
+recovered from the components of {lean}`telescopeDiff F` applied to $`a` in degrees $`\le n`. -/
 theorem telescopeDiff_injective : Function.Injective (telescopeDiff F) := by
   refine (injective_iff_map_eq_zero _).2 fun a ha ↦ DFinsupp.ext fun n ↦ ?_
   induction n with
   | zero => simpa using congr($ha 0)
   | succ n ih => simpa [ih] using congr($ha (n + 1))
 
-/-- The telescope sequence `⨁ₙ Fₙ → ⨁ₙ Fₙ → c.pt` of a cocone `c` over a sequence of modules
-`F`: the first map is `telescopeDiff F`, the second is induced by the legs of `c`. It is short
-exact when `c` is a colimit cocone (`ModuleCat.shortExact_telescopeShortComplex`). -/
+/-- The telescope sequence $`\bigoplus_n F_n \to \bigoplus_n F_n \to` {lean}`c.pt` of a cocone
+{lean}`c` over a sequence of modules {lean}`F`: the first map is {lean}`telescopeDiff F`, the second
+is induced by the legs of {lean}`c`. It is short exact when {lean}`c` is a colimit cocone
+({forward}`ModuleCat.shortExact_telescopeShortComplex`). -/
 noncomputable def telescopeShortComplex (c : Cocone F) :
     ShortComplex (ModuleCat.{v} R) :=
   ShortComplex.mk (ofHom (telescopeDiff F))
@@ -316,7 +322,7 @@ theorem telescopeShortComplex_g (c : Cocone F) :
         (toModule R ℕ c.pt fun n ↦ (c.ι.app n).hom) ≫
       eqToHom (telescopeShortComplex_X₃ F c).symm := (rfl)
 
-/-- The cocone over `F` with point the cokernel of `telescopeDiff F`, whose legs are the
+/-- The cocone over {lean}`F` with point the cokernel of {lean}`telescopeDiff F`, whose legs are the
 summand inclusions followed by the quotient map. -/
 private noncomputable def telescopeCokernelCocone : Cocone F where
   pt := of R ((⨁ n, F.obj n) ⧸ LinearMap.range (telescopeDiff F))
@@ -357,16 +363,16 @@ theorem shortExact_telescopeShortComplex {c : Cocone F} (hc : IsColimit c) :
     (key a).symm.trans ((congrArg _ ha).trans (map_zero _))
 
 /-- The telescope sequence of a colimit cocone over a sequence of modules is exact at its middle
-term: an element of `⨁ₙ Fₙ` maps to zero in the colimit if and only if it lies in the image of
-`telescopeDiff F`. -/
+term: an element of $`\bigoplus_n F_n` maps to zero in the colimit if and only if it lies in the
+image of {lean}`telescopeDiff F`. -/
 theorem exact_telescopeDiff {c : Cocone F} (hc : IsColimit c) :
     Function.Exact (telescopeDiff F) (toModule R ℕ c.pt fun n ↦ (c.ι.app n).hom) :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
     (shortExact_telescopeShortComplex F hc).exact
 
-/-- **The legs of a sequential colimit of injections are injective.** If the transition maps
-`Fₙ → Fₙ₊₁` of a sequence of modules are injective, so are the legs `Fₙ → c.pt` of a colimit
-cocone. -/
+/-- *The legs of a sequential colimit of injections are injective.* If the transition maps
+$`F_n \to F_{n+1}` of a sequence of modules are injective, so are the legs $`F_n \to` {lean}`c.pt`
+of a colimit cocone. -/
 theorem injective_ι_app_of_isColimit {c : Cocone F} (hc : IsColimit c)
     (hinj : ∀ n : ℕ, Function.Injective (F.map (homOfLE (n.le_add_right 1))).hom) (n : ℕ) :
     Function.Injective (c.ι.app n).hom := by
@@ -399,10 +405,11 @@ theorem injective_ι_app_of_isColimit {c : Cocone F} (hc : IsColimit c)
   obtain ⟨m, hm⟩ := a.support.exists_nat_subset_range
   exact hzero (n + m) (by lia) (DFinsupp.notMem_support_iff.1 fun h ↦ by simpa using hm h)
 
-/-- **A sequential colimit of injections with free cokernels is free.** Let `F₀ → F₁ → F₂ → ⋯` be
-a sequence of modules with `F₀` free, whose transition maps `φₙ : Fₙ → Fₙ₊₁` are injective with
-free cokernels `Fₙ₊₁ ⧸ φₙ(Fₙ)`. Then the colimit of the sequence is free: the images of the legs
-filter it, with `F₀` and the cokernels as subquotients. No finiteness is assumed. -/
+/-- *A sequential colimit of injections with free cokernels is free.* Let
+$`F_0 \to F_1 \to F_2 \to \cdots` be a sequence of modules with $`F_0` free, whose transition maps
+$`\varphi_n : F_n \to F_{n+1}` are injective with free cokernels $`F_{n+1} / \varphi_n(F_n)`. Then
+the colimit of the sequence is free: the images of the legs filter it, with $`F_0` and the cokernels
+as subquotients. No finiteness is assumed. -/
 theorem free_of_isColimit {c : Cocone F} (hc : IsColimit c) (h0 : Module.Free R (F.obj 0))
     (hinj : ∀ n : ℕ, Function.Injective (F.map (homOfLE (n.le_add_right 1))).hom)
     (hfree : ∀ n : ℕ, Module.Free R

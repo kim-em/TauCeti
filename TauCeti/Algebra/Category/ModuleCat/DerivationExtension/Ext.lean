@@ -8,32 +8,43 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Inner
 public import TauCeti.Algebra.Category.ModuleCat.Smooth.Coinduction
 import TauCeti.Algebra.Homology.Ext.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Native extension classes of continuous derivations
 
-The short exact sequence constructed in `DerivationExtension.Basic` gives a class in native
-`CategoryTheory.Abelian.Ext` in the abelian category of discrete modules. Its existence follows
-from continuous coinduction and enough injectives, with module universe `max u w`. Naturality
-identifies pushforward along a module map with pullback. Changing a derivation by an inner
-derivation preserves the class (`extClass_eq_of_inner`). Two continuous derivations whose values
-act identically on the module also give the same class (`extClass_eq_of_smul_eq`). Vanishing
-detects a linear section of the projection, so these classes record the obstruction to splitting
-the first-order deformation.
+The short exact sequence constructed in
+{module}`TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Basic` gives a class in native
+{name}`CategoryTheory.Abelian.Ext` in the abelian category of discrete modules. Its existence
+follows from continuous coinduction and enough injectives, with module universe $`\max(u, w)`.
+Naturality identifies pushforward along a module map with pullback. Changing a derivation by an
+inner derivation preserves the class
+({forward (full := TauCeti.DerivationExtension.extClass_eq_of_inner)}`extClass_eq_of_inner`). Two
+continuous derivations whose values act identically on the module also give the same class
+({forward (full := TauCeti.DerivationExtension.extClass_eq_of_smul_eq)}`extClass_eq_of_smul_eq`).
+Vanishing detects a linear section of the projection, so these classes record the obstruction to
+splitting the first-order deformation.
 
 The extension is in the ambient discrete module category. Even when the original module has
 a fixed central character, its self-extension need not have that same strict character.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups*, Cambridge Studies in Advanced
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_, Cambridge Studies in Advanced
   Mathematics 103, Cambridge University Press, 2007, for infinitesimal deformations of modules
   over the completed enveloping algebra at the critical level.
 * The construction of the underlying self-extension and its inner comparison is
-  `TauCeti.DerivationExtension` in `DerivationExtension.Basic`.
-* Mathlib's `ShortComplex.ShortExact.extClass` and `ShortComplex.ShortExact.extClass_naturality`;
-  Tau Ceti's `ShortComplex.ShortExact.exists_hom_iff_extClass_eq` for comparisons fixing both
-  endpoints.
+  {name}`TauCeti.DerivationExtension` in
+  {module}`TauCeti.Algebra.Category.ModuleCat.DerivationExtension.Basic`.
+* Mathlib's
+  {name (full := CategoryTheory.ShortComplex.ShortExact.extClass)}`ShortComplex.ShortExact.extClass`
+  and
+  {name (full := CategoryTheory.ShortComplex.ShortExact.extClass_naturality)}`ShortComplex.ShortExact.extClass_naturality`;
+  Tau Ceti's
+  {name (full := CategoryTheory.ShortComplex.ShortExact.exists_hom_iff_extClass_eq)}`ShortComplex.ShortExact.exists_hom_iff_extClass_eq`
+  for comparisons fixing both endpoints.
 -/
 
 public section
@@ -101,7 +112,7 @@ theorem extClass_eq_of_smul_eq (hδ : Continuous (δ : Module.End R A))
       discreteCongrIso_hom_τ₃ hδ hδ' M h⟩
 
 /-- The class vanishes exactly when the projection of the self-extension admits an
-`A`-linear section. This is a splitting in the discrete module category, whose morphisms
+{lean}`A`-linear section. This is a splitting in the discrete module category, whose morphisms
 are all the underlying module maps. -/
 theorem extClass_eq_zero_iff (hδ : Continuous (δ : Module.End R A))
     (M : (discreteModules.{max u w} A).FullSubcategory) :

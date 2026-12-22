@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.CentralCharacter.Action
 public import TauCeti.Algebra.Category.ModuleCat.Smooth.Quotient
 
+set_option doc.verso true
+
 /-!
 # Closed central quotients and strict character fibers
 
@@ -22,15 +24,15 @@ topology and the actual closed two-sided ideal, without assuming that algebraic
 extensions retain the character.
 
 Continuous algebra automorphisms with continuous inverses that preserve the character preserve
-this closed ideal (`MonoidHom.map_closedCentralIdeal_ker`). The quotient presentation is then
+this closed ideal ({name}`MonoidHom.map_closedCentralIdeal_ker`). The quotient presentation is then
 equivariant: its functor and inverse are left-linear for the twisting action on discrete modules
 over the closed central quotient and the coherent twisting action
-`MonoidHom.discreteCentralCharacterMonoidalLeftAction` on the strict character fiber, and the
+{name}`MonoidHom.discreteCentralCharacterMonoidalLeftAction` on the strict character fiber, and the
 lineators of the functor are identity maps of the underlying modules.
 
 ## References
 
-* Edward Frenkel, *Langlands Correspondence for Loop Groups* (2007), §3.2 and §4.3,
+* Edward Frenkel, _Langlands Correspondence for Loop Groups_ (2007), §3.2 and §4.3,
   for central quotients of completed enveloping algebras and their module categories.
 -/
 
@@ -141,8 +143,8 @@ variable {H : Type*} [Monoid H] {R : Type*} [CommRing R] {A : Type u} [Ring A] [
 
 /-- The quotient presentation of a strict discrete character fiber is equivariant. The source
 carries the twisting action through the automorphisms of the closed central quotient induced by
-`a`, the target carries `discreteCentralCharacterMonoidalLeftAction`, and the lineators are the
-identity maps of `discreteQuotientEquivalence`. -/
+{lean}`a`, the target carries {name}`discreteCentralCharacterMonoidalLeftAction`, and the lineators
+are the identity maps of {name}`discreteQuotientEquivalence`. -/
 @[instance_reducible]
 noncomputable def leftLinearDiscreteCentralCharacterQuotientEquivalenceFunctor :
     letI := discreteQuotientMonoidalLeftAction.{v}

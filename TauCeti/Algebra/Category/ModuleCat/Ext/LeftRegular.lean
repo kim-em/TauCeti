@@ -11,39 +11,48 @@ public import TauCeti.Algebra.Category.ModuleCat.Algebra
 public import TauCeti.Algebra.Category.ModuleCat.End
 public import TauCeti.Algebra.Homology.DerivedCategory.Ext.WithAction
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ext into the left regular module, and its tensor products
 
-For a left module `X` over a ring `A`, the group `Extⁿ_A(X, A)` is a right `A`-module by
-postcomposition with right multiplication on the left regular module; right modules are
-represented as left `Aᵐᵒᵖ`-modules. As elsewhere in Tau Ceti, the left regular module is lifted to
-the module universe as `ULift A`, and the action is `TauCeti.Abelian.ExtWithAction` for
-`TauCeti.leftRegularEndRingEquiv`. Use `open scoped ModuleCat.LeftRegularExt` to enable this
-action; it mirrors the left action on Ext into the right regular module of
-`ModuleCat.RightRegularExt`. Yoneda precomposition commutes with it
-(`CategoryTheory.Abelian.Ext.comp_leftRegular_smul`).
+For a left module $`X` over a ring $`A`, the group $`\operatorname{Ext}^n_A(X, A)` is a right
+$`A`-module by postcomposition with right multiplication on the left regular module; right modules
+are represented as left $`A^{mop}`-modules. As elsewhere in Tau Ceti, the left regular module is
+lifted to the module universe as {forward_lean}`ULift A`, and the action is
+{name}`TauCeti.Abelian.ExtWithAction` for {name}`TauCeti.leftRegularEndRingEquiv`. Use
+{lit}`open scoped ModuleCat.LeftRegularExt` to enable this action; it mirrors the left action on
+Ext into the right regular module of the scope ModuleCat.RightRegularExt. Yoneda precomposition
+commutes with it ({forward}`CategoryTheory.Abelian.Ext.comp_leftRegular_smul`).
 
-For an algebra `A` over a commutative ring `k` and a left `A`-module `M`, pushing a class
-`e ∈ Extⁿ_A(X, A)` forward along `a ↦ a • m` gives the canonical `k`-linear comparison
+For an algebra $`A` over a commutative ring $`k` and a left $`A`-module $`M`, pushing a class
+$`e \in \operatorname{Ext}^n_A(X, A)` forward along $`a \mapsto a \cdot m` gives the canonical
+$`k`-linear comparison
 
-`Extⁿ_A(X, A) ⊗_A M → Extⁿ_A(X, M)`, `e ⊗ m ↦ (a ↦ a • m)_* e`
+$`\operatorname{Ext}^n_A(X, A) \otimes_A M \to \operatorname{Ext}^n_A(X, M)`,
+$`e \otimes m \mapsto (a \mapsto a \cdot m)_* e`
 
-(`TauCeti.regularExtTensorHom`, `TauCeti.regularExtTensorHom_tmul`). It is natural in `M`
-(`TauCeti.regularExtTensorHom_lTensor`) and commutes with Yoneda precomposition by any class
-`α ∈ Extᵖ_A(X', X)` (`TauCeti.precompOfLinear_comp_regularExtTensorHom`); for `α` of degree zero
-this is the compatibility with endomorphisms of `X`, which act on both sides on the left. Over a
-commutative ring `A`, the comparison `ModuleCat.tensorExt` with flat coefficients is the analogous
-map `N ⊗_A Extⁿ_A(X, Y) → Extⁿ_A(X, N ⊗_A Y)`; here `A` need not be commutative, and the
-coefficients of the first factor are the regular module.
+({forward}`TauCeti.regularExtTensorHom`, {forward}`TauCeti.regularExtTensorHom_tmul`). It is natural
+in $`M` ({forward}`TauCeti.regularExtTensorHom_lTensor`) and commutes with Yoneda precomposition by
+any class $`\alpha \in \operatorname{Ext}^p_A(X', X)`
+({forward}`TauCeti.precompOfLinear_comp_regularExtTensorHom`); for $`\alpha` of degree zero this is
+the compatibility with endomorphisms of $`X`, which act on both sides on the left. Over a
+commutative ring $`A`, the comparison
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Ext.FlatTensor")}`ModuleCat.tensorExt` with flat
+coefficients is the analogous map
+$`N \otimes_A \operatorname{Ext}^n_A(X, Y) \to \operatorname{Ext}^n_A(X, N \otimes_A Y)`; here $`A`
+need not be commutative, and the coefficients of the first factor are the regular module.
 
-When `X` has a projective resolution `0 → P₁ → P₀ → X → 0` by finitely generated projective modules,
-this comparison is bijective in degree one (`TauCeti.regularExtTensorEquivExt`, in
-`TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.RegularExtTensor`).
+When $`X` has a projective resolution $`0 \to P_1 \to P_0 \to X \to 0` by finitely generated
+projective modules, this comparison is bijective in degree one
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.RegularExtTensor")}`TauCeti.regularExtTensorEquivExt`,
+in {module -checked}`TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.RegularExtTensor`).
 
 ## References
 
-* J. Grant, *The Nakayama automorphism of a self-injective preprojective algebra*,
+* J. Grant, _The Nakayama automorphism of a self-injective preprojective algebra_,
   https://arxiv.org/abs/1906.11817, Section 2.3 and Proposition 2.5.
 * W. Crawley-Boevey, *Preprojective algebras, differential operators and a Conze embedding for
   deformations of Kleinian singularities*, Comment. Math. Helv. 74 (1999), Lemma 2.2.
@@ -61,9 +70,9 @@ variable {A : Type u} [Ring A]
 
 namespace LeftRegularExt
 
-/-- The right action of `A` on Ext into the left regular module is the action
-`TauCeti.Abelian.ExtWithAction` pulled back along right multiplication
-`TauCeti.leftRegularEndRingEquiv`. -/
+/-- The right action of {lean}`A` on Ext into the left regular module is the action
+{name}`TauCeti.Abelian.ExtWithAction` pulled back along right multiplication
+{name}`TauCeti.leftRegularEndRingEquiv`. -/
 scoped instance leftRegularExtModule (X : ModuleCat.{max u v} A) (n : ℕ) :
     Module Aᵐᵒᵖ (Ext X (ModuleCat.of A (ULift.{v} A)) n) :=
   inferInstanceAs (Module Aᵐᵒᵖ
@@ -80,13 +89,14 @@ namespace CategoryTheory.Abelian.Ext
 variable {A : Type u} [Ring A] {X X' : ModuleCat.{max u v} A} {n : ℕ}
 
 /-- The right action on Ext is the action of the right multiplication endomorphisms. This holds by
-definition: the scoped instance is `TauCeti.Abelian.ExtWithAction`'s `Module.compHom` of Mathlib's
-`CategoryTheory.Abelian.Ext.moduleEndRight` along `TauCeti.leftRegularEndRingEquiv`. -/
+definition: the scoped instance is {name}`TauCeti.Abelian.ExtWithAction`'s {name}`Module.compHom` of
+Mathlib's {name}`CategoryTheory.Abelian.Ext.moduleEndRight` along
+{name}`TauCeti.leftRegularEndRingEquiv`. -/
 private theorem leftRegular_smul_eq_end_smul (x : Ext X (ModuleCat.of A (ULift.{v} A)) n)
     (a : Aᵐᵒᵖ) : a • x = leftRegularEndRingEquiv.{u, v} a • x :=
   rfl
 
-/-- The right action of `A` on Ext into the left regular module is postcomposition with right
+/-- The right action of {lean}`A` on Ext into the left regular module is postcomposition with right
 multiplication. -/
 theorem leftRegular_smul_eq_comp_mk₀ (x : Ext X (ModuleCat.of A (ULift.{v} A)) n) (a : Aᵐᵒᵖ) :
     a • x = x.comp (mk₀ (ModuleCat.ofHom (ULift.moduleEquiv.symm.toLinearMap ∘ₗ
@@ -110,7 +120,7 @@ attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_mod
 
 variable (k : Type w) [CommRing k] {A : Type u} [Ring A] [Algebra k A]
 
-/-- The morphism from the lifted left regular module sending `1` to `m`. -/
+/-- The morphism from the lifted left regular module sending $`1` to {lean}`m`. -/
 private abbrev regularHom {M : ModuleCat.{max u v} A} (m : M) :
     ModuleCat.of A (ULift.{v} A) ⟶ M :=
   ModuleCat.ofHom (LinearMap.toSpanSingleton A M m ∘ₗ ULift.moduleEquiv.toLinearMap)
@@ -125,14 +135,15 @@ private theorem regularHom_smul {M : ModuleCat.{max u v} A} (c : k) (m : M) :
   ext x
   simpa using smul_comm x.down c m
 
-/-- Right multiplication by `a` followed by `1 ↦ m` sends `1` to `a • m`. -/
+/-- Right multiplication by {lean}`a` followed by $`1 \mapsto m` sends $`1` to $`a \cdot m`. -/
 private theorem leftRegularEnd_comp_regularHom {M : ModuleCat.{max u v} A} (a : A) (m : M) :
     (leftRegularEndRingEquiv.{u, v} (MulOpposite.op a)).asHom ≫ regularHom m =
       regularHom (a • m) := by
   ext x
   simp [mul_smul]
 
-/-- The pairing `(e, m) ↦ (a ↦ a • m)_* e` underlying `TauCeti.regularExtTensorHom`. -/
+/-- The pairing $`(e, m) \mapsto (a \mapsto a \cdot m)_* e` underlying
+{forward}`TauCeti.regularExtTensorHom`. -/
 private def regularExtPairing (X M : ModuleCat.{max u v} A) (n : ℕ) :
     Ext X (ModuleCat.of A (ULift.{v} A)) n →ₗ[k] M →ₗ[k] Ext X M n :=
   LinearMap.mk₂ k (fun e m ↦ e.comp (Ext.mk₀ (regularHom m)) (add_zero n))
@@ -153,14 +164,16 @@ private theorem regularExtPairing_balanced (X M : ModuleCat.{max u v} A) (n : �
     ← Ext.mk₀_comp_mk₀, ← Ext.comp_assoc_of_third_deg_zero, Ext.leftRegular_smul_eq_comp_mk₀,
     leftRegularEndRingEquiv_apply_asHom]
 
-/-- **The comparison `Extⁿ_A(X, A) ⊗_A M → Extⁿ_A(X, M)`.** For a left module `X` over a
-`k`-algebra `A` and a left module `M`, the class of `e ⊗ m` is the pushforward of `e` along the
-morphism `a ↦ a • m` from the regular module (`TauCeti.regularExtTensorHom_tmul`). -/
+/-- *The comparison $`\operatorname{Ext}^n_A(X, A) \otimes_A M \to \operatorname{Ext}^n_A(X, M)`.*
+For a left module {lean}`X` over a {lean}`k`-algebra {lean}`A` and a left module {lean}`M`, the
+class of $`e \otimes m` is the pushforward of $`e` along the morphism $`a \mapsto a \cdot m` from
+the regular module ({forward}`TauCeti.regularExtTensorHom_tmul`). -/
 def regularExtTensorHom (X M : ModuleCat.{max u v} A) (n : ℕ) :
     BalancedTensorProduct k A (Ext X (ModuleCat.of A (ULift.{v} A)) n) M →ₗ[k] Ext X M n :=
   BalancedTensorProduct.lift (regularExtPairing k X M n) (regularExtPairing_balanced k X M n)
 
-/-- The comparison sends `e ⊗ m` to the pushforward of `e` along `a ↦ a • m`. -/
+/-- The comparison sends $`e \otimes m` to the pushforward of {lean}`e` along
+$`a \mapsto a \cdot m`. -/
 @[simp]
 theorem regularExtTensorHom_tmul (X M : ModuleCat.{max u v} A) (n : ℕ)
     (e : Ext X (ModuleCat.of A (ULift.{v} A)) n) (m : M) :
@@ -169,8 +182,8 @@ theorem regularExtTensorHom_tmul (X M : ModuleCat.{max u v} A) (n : ℕ)
         (LinearMap.toSpanSingleton A M m ∘ₗ ULift.moduleEquiv.toLinearMap))) (add_zero n) :=
   BalancedTensorProduct.lift_tmul _ _ e m
 
-/-- The comparison is natural in the module `M`: tensoring with a morphism `g : M ⟶ M'`
-corresponds to pushing classes forward along `g`. -/
+/-- The comparison is natural in the module {lean}`M`: tensoring with a morphism
+$`g : M \longrightarrow M'` corresponds to pushing classes forward along {lean}`g`. -/
 theorem regularExtTensorHom_lTensor (X : ModuleCat.{max u v} A) {M M' : ModuleCat.{max u v} A}
     (g : M ⟶ M') (n : ℕ)
     (z : BalancedTensorProduct k A (Ext X (ModuleCat.of A (ULift.{v} A)) n) M) :
@@ -186,9 +199,10 @@ theorem regularExtTensorHom_lTensor (X : ModuleCat.{max u v} A) {M M' : ModuleCa
     simp
   | ha x y hx hy => simp only [map_add, hx, hy, Ext.add_comp]
 
-/-- The comparison commutes with Yoneda precomposition by a class `α ∈ Extᵖ_A(X', X)`, applied to
-the factor `Extⁿ_A(X, A)`. For `α` of degree zero this says that the comparison is linear for the
-left actions of endomorphisms of `X`; for `α` the class of a short exact sequence it is the
+/-- The comparison commutes with Yoneda precomposition by a class
+$`\alpha \in \operatorname{Ext}^p_A(X', X)`, applied to the factor $`\operatorname{Ext}^n_A(X, A)`.
+For {lean}`α` of degree zero this says that the comparison is linear for the left actions of
+endomorphisms of {lean}`X`; for {lean}`α` the class of a short exact sequence it is the
 compatibility with the connecting maps in the first variable. -/
 theorem precompOfLinear_comp_regularExtTensorHom {X X' : ModuleCat.{max u v} A}
     (M : ModuleCat.{max u v} A) {p n q : ℕ} (α : Ext X' X p) (h : p + n = q) :

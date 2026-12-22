@@ -32,63 +32,67 @@ import TauCeti.CategoryTheory.Abelian.HaradaSai
 import TauCeti.CategoryTheory.Generator.Biproduct
 import TauCeti.CategoryTheory.Preadditive.CentralIdempotent
 import TauCeti.CategoryTheory.Preadditive.Radical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auslander's theorem on classes of bounded length
 
-Let `A` be an Artinian ring, and `S` a nonempty class of finitely generated indecomposable
-`A`-modules, closed under isomorphism and under irreducible maps of `mod A = FGModuleCat A` between
-finitely generated indecomposable modules in both directions; the unions of components of the
-Auslander–Reiten quiver are exactly such classes. **Auslander's theorem** says that if the lengths
-of the modules in `S` are bounded, `A` is connected, and the modules in `S` that are not injective,
-respectively not projective, in `FGModuleCat A` are the sources of left almost split maps,
-respectively the targets of right almost split maps, in `FGModuleCat A`, then `S` contains every
-finitely generated indecomposable module, and `A` is representation-finite. Over an Artin
-algebra, a finite algebra over a commutative Artinian ring, these maps come from the almost-split
-sequences, and the hypothesis disappears
-(`TauCeti.forall_prop_and_isRepresentationFinite_of_length_le`).
+Let $`A` be an Artinian ring, and $`S` a nonempty class of finitely generated indecomposable
+$`A`-modules, closed under isomorphism and under irreducible maps of
+$`\operatorname{mod} A = \operatorname{FGModuleCat}(A)` between finitely generated indecomposable
+modules in both directions; the unions of components of the Auslander–Reiten quiver are exactly such
+classes. *Auslander's theorem* says that if the lengths of the modules in $`S` are bounded, $`A` is
+connected, and the modules in $`S` that are not injective, respectively not projective, in
+{name}`FGModuleCat` of $`A` are the sources of left almost split maps, respectively the targets of
+right almost split maps, in {name}`FGModuleCat` of $`A`, then $`S` contains every finitely generated
+indecomposable module, and $`A` is representation-finite. Over an Artin algebra, a finite algebra
+over a commutative Artinian ring, these maps come from the almost-split sequences, and the
+hypothesis disappears ({forward}`TauCeti.forall_prop_and_isRepresentationFinite_of_length_le`).
 
-The argument has three steps, all in `FGModuleCat A`.
+The argument has three steps, all in {name}`FGModuleCat` of $`A`.
 
-* Every module in `S` has a source map, a left minimal left almost split map, into a finite
+* Every module in $`S` has a source map, a left minimal left almost split map, into a finite
   biproduct of finitely generated indecomposable modules whose components are irreducible
-  (`FGModuleCat.exists_isLeftAlmostSplit_biproduct`), and dually a sink map
-  (`FGModuleCat.exists_isRightAlmostSplit_biproduct`): at a module that is not injective,
-  respectively not projective, the assumed almost split map is made minimal, and at injective
-  and projective modules they are `N ⟶ N ⧸ soc N` and `rad P ⟶ P`.
-* A nonzero morphism from a module in `S` to a finitely generated indecomposable module outside
-  `S` factors through such a source map, giving a nonzero composite with an irreducible map that
-  stays inside `S`. Repeating this gives arbitrarily long chains of non-isomorphisms in `S` with
-  nonzero composites, which the Harada–Sai lemma forbids. So every morphism between `S` and a
-  finitely generated indecomposable module outside `S`, in either direction, vanishes
-  (`CategoryTheory.ObjectProperty.eq_zero_of_length_le_of_prop_of_not_prop` and
-  `CategoryTheory.ObjectProperty.eq_zero_of_length_le_of_not_prop_of_prop`).
-* The indecomposable summands of the regular module split into those in `S` and the others, with
-  no nonzero morphisms between the two groups. The projection onto the first group is then right
-  multiplication by a central idempotent of `A`, so for connected `A` one group is empty
-  (`TauCeti.forall_or_forall_not_of_forall_hom_eq_zero` and
-  `TauCeti.centralIdempotents_end_subset_of_linearEquiv`).
-  Since `S` is nonempty, every summand of the regular module lies in `S`, and every finitely
-  generated indecomposable module receives a nonzero morphism from one of them, so it lies in `S`
-  too. Iterating the source maps from the summands of the regular module then reaches only
-  finitely many modules up to isomorphism (`TauCeti.exists_finite_forall_iso_of_hom_ne_zero`, the
-  argument of the first Brauer–Thrall conjecture), so `A` is representation-finite.
+  ({name}`FGModuleCat.exists_isLeftAlmostSplit_biproduct`), and dually a sink map
+  ({name}`FGModuleCat.exists_isRightAlmostSplit_biproduct`): at a module that is not injective,
+  respectively not projective, the assumed almost split map is made minimal, and at injective and
+  projective modules they are $`N \longrightarrow N / \operatorname{soc}(N)` and
+  $`\operatorname{rad} P \longrightarrow P`.
+* A nonzero morphism from a module in $`S` to a finitely generated indecomposable module outside
+  $`S` factors through such a source map, giving a nonzero composite with an irreducible map that
+  stays inside $`S`. Repeating this gives arbitrarily long chains of non-isomorphisms in $`S` with
+  nonzero composites, which the Harada–Sai lemma forbids. So every morphism between $`S` and a
+  finitely generated indecomposable module outside $`S`, in either direction, vanishes
+  ({forward}`CategoryTheory.ObjectProperty.eq_zero_of_length_le_of_prop_of_not_prop` and
+  {forward}`CategoryTheory.ObjectProperty.eq_zero_of_length_le_of_not_prop_of_prop`).
+* The indecomposable summands of the regular module split into those in $`S` and the others, with no
+  nonzero morphisms between the two groups. The projection onto the first group is then right
+  multiplication by a central idempotent of $`A`, so for connected $`A` one group is empty
+  ({name}`TauCeti.forall_or_forall_not_of_forall_hom_eq_zero` and
+  {name}`TauCeti.centralIdempotents_end_subset_of_linearEquiv`). Since $`S` is nonempty, every
+  summand of the regular module lies in $`S`, and every finitely generated indecomposable module
+  receives a nonzero morphism from one of them, so it lies in $`S` too. Iterating the source maps
+  from the summands of the regular module then reaches only finitely many modules up to isomorphism
+  ({name}`TauCeti.exists_finite_forall_iso_of_hom_ne_zero`, the argument of the first Brauer–Thrall
+  conjecture), so $`A` is representation-finite.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.eq_zero_of_length_le_of_prop_of_not_prop` and
-  `CategoryTheory.ObjectProperty.eq_zero_of_length_le_of_not_prop_of_prop`: the morphisms
+* {forward}`CategoryTheory.ObjectProperty.eq_zero_of_length_le_of_prop_of_not_prop` and
+  {forward}`CategoryTheory.ObjectProperty.eq_zero_of_length_le_of_not_prop_of_prop`: the morphisms
   between a class of finitely generated indecomposable modules of bounded length closed under
   irreducible maps and a finitely generated indecomposable module outside it vanish.
-* `TauCeti.forall_prop_and_isRepresentationFinite_of_isLeftAlmostSplit_of_isRightAlmostSplit`:
-  **Auslander's theorem** over an Artinian ring with source and sink maps.
-* `TauCeti.forall_prop_and_isRepresentationFinite_of_length_le`: **Auslander's theorem** for an
-  Artin algebra.
+* {forward}`TauCeti.forall_prop_and_isRepresentationFinite_of_isLeftAlmostSplit_of_isRightAlmostSplit`:
+  *Auslander's theorem* over an Artinian ring with source and sink maps.
+* {forward}`TauCeti.forall_prop_and_isRepresentationFinite_of_length_le`: *Auslander's theorem* for
+  an Artin algebra.
 
 ## References
 
-* M. Auslander, *Representation theory of Artin algebras II*, Comm. Algebra 1 (1974), 269–310.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, _Representation theory of Artin algebras II_, Comm. Algebra 1 (1974), 269–310.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Theorem VI.1.4.
 -/
 
@@ -110,7 +114,8 @@ variable {A : Type v} [Ring A] [IsArtinianRing A] [Small.{w} A]
 include hS hb
 
 omit [IsArtinianRing A] [Small.{w} A] [S.IsClosedUnderIsomorphisms] in
-/-- The Harada–Sai lemma for sequences of non-isomorphisms in `S`, read in `FGModuleCat A`. -/
+/-- The Harada–Sai lemma for sequences of non-isomorphisms in {lean}`S`, read in
+{lean}`FGModuleCat A`. -/
 private theorem ofSequence_map_eq_zero_of_prop (M : ℕ → FGModuleCat.{w} A)
     (f : ∀ n, M n ⟶ M (n + 1)) (hM : ∀ n, S (M n)) (hf : ∀ n, ¬ IsIso (f n)) :
     (Functor.ofSequence f).map (homOfLE (Nat.zero_le (2 ^ b - 1))) = 0 :=
@@ -122,12 +127,13 @@ private theorem ofSequence_map_eq_zero_of_prop (M : ℕ → FGModuleCat.{w} A)
     rw [Functor.comp_map, Functor.ofSequence_map_homOfLE_succ] at h
     exact (isIso_iff_of_reflects_iso (f n) (ObjectProperty.ι _)).mp h
 
-/-- **Morphisms out of a class of bounded length.** Let `A` be an Artinian ring, and `S` a class of
-finitely generated indecomposable modules of bounded length, closed under isomorphism, whose
-members that are not injective in `FGModuleCat A` have left almost split maps in
-`FGModuleCat A`. If `S` contains the target of every irreducible map of `FGModuleCat A` out of one
-of its members into a finitely generated indecomposable module, then every morphism from a module
-in `S` to a finitely generated indecomposable module outside `S` is zero. -/
+/-- *Morphisms out of a class of bounded length.* Let {lean}`A` be an Artinian ring, and {lean}`S` a
+class of finitely generated indecomposable modules of bounded length, closed under isomorphism,
+whose members that are not injective in {lean}`FGModuleCat A` have left almost split maps in
+{lean}`FGModuleCat A`. If {lean}`S` contains the target of every irreducible map of
+{lean}`FGModuleCat A` out of one of its members into a finitely generated indecomposable module,
+then every morphism from a module in {lean}`S` to a finitely generated indecomposable module outside
+{lean}`S` is zero. -/
 theorem eq_zero_of_length_le_of_prop_of_not_prop
     (hsrc : ∀ N, S N → ¬ Injective N → ∃ (E : FGModuleCat.{w} A) (i : N ⟶ E),
       IsLeftAlmostSplit i)
@@ -151,12 +157,13 @@ theorem eq_zero_of_length_le_of_prop_of_not_prop
     (ofSequence_map_eq_zero_of_prop S hS b hb) hX hf
   exact hSY (S.prop_of_iso e.symm hQ)
 
-/-- **Morphisms into a class of bounded length.** Let `A` be an Artinian ring, and `S` a class of
-finitely generated indecomposable modules of bounded length, closed under isomorphism, whose
-members that are not projective in `FGModuleCat A` are the targets of right almost split maps
-in `FGModuleCat A`. If `S` contains the source of every irreducible map of `FGModuleCat A` from a
-finitely generated indecomposable module into one of its members, then every morphism from a
-finitely generated indecomposable module outside `S` to a module in `S` is zero. -/
+/-- *Morphisms into a class of bounded length.* Let {lean}`A` be an Artinian ring, and {lean}`S` a
+class of finitely generated indecomposable modules of bounded length, closed under isomorphism,
+whose members that are not projective in {lean}`FGModuleCat A` are the targets of right almost split
+maps in {lean}`FGModuleCat A`. If {lean}`S` contains the source of every irreducible map of
+{lean}`FGModuleCat A` from a finitely generated indecomposable module into one of its members, then
+every morphism from a finitely generated indecomposable module outside {lean}`S` to a module in
+{lean}`S` is zero. -/
 theorem eq_zero_of_length_le_of_not_prop_of_prop
     (hsink : ∀ M, S M → ¬ Projective M → ∃ (E : FGModuleCat.{w} A) (p : E ⟶ M),
       IsRightAlmostSplit p)
@@ -197,13 +204,14 @@ section Artinian
 
 variable {A : Type v} [Ring A] [IsArtinianRing A] [Small.{w} A]
 
-/-- **Auslander's theorem from source and sink maps.** Let `A` be a connected Artinian ring, and
-`S` a nonempty class of finitely generated indecomposable `A`-modules, closed under isomorphism
-and under irreducible maps of `FGModuleCat A` between finitely generated indecomposable modules in
-both directions. Suppose that the members of `S` that are not injective, respectively not
-projective, in `FGModuleCat A` have left almost split maps out of them, respectively right almost
-split maps into them, in `FGModuleCat A`. If the lengths of the modules in `S` are bounded, then
-`S` contains every finitely generated indecomposable module, and `A` is representation-finite. -/
+/-- *Auslander's theorem from source and sink maps.* Let {lean}`A` be a connected Artinian ring, and
+{lean}`S` a nonempty class of finitely generated indecomposable {lean}`A`-modules, closed under
+isomorphism and under irreducible maps of {lean}`FGModuleCat A` between finitely generated
+indecomposable modules in both directions. Suppose that the members of {lean}`S` that are not
+injective, respectively not projective, in {lean}`FGModuleCat A` have left almost split maps out of
+them, respectively right almost split maps into them, in {lean}`FGModuleCat A`. If the lengths of
+the modules in {lean}`S` are bounded, then {lean}`S` contains every finitely generated
+indecomposable module, and {lean}`A` is representation-finite. -/
 theorem forall_prop_and_isRepresentationFinite_of_isLeftAlmostSplit_of_isRightAlmostSplit
     (hA : centralIdempotents A ⊆ {0, 1})
     (S : ObjectProperty (FGModuleCat.{w} A)) [S.IsClosedUnderIsomorphisms]
@@ -273,12 +281,13 @@ variable (R : Type u) [CommRing R] [IsArtinianRing R] {A : Type v} [Ring A] [Alg
   [Module.Finite R A] [Small.{w} A]
 
 include R in
-/-- **Auslander's theorem.** Let `A` be a connected Artin algebra over a commutative Artinian ring
-`R`, and `S` a nonempty class of finitely generated indecomposable `A`-modules, closed under
-isomorphism and under irreducible maps of `FGModuleCat A` between finitely generated
-indecomposable modules in both directions. If the lengths of the modules in `S` are bounded, then
-`S` contains every finitely generated indecomposable module, and `A` is representation-finite. The
-modules may live in any universe in which `A` is small. -/
+/-- *Auslander's theorem.* Let {lean}`A` be a connected Artin algebra over a commutative Artinian
+ring {lean}`R`, and {lean}`S` a nonempty class of finitely generated indecomposable
+{lean}`A`-modules, closed under isomorphism and under irreducible maps of {lean}`FGModuleCat A`
+between finitely generated indecomposable modules in both directions. If the lengths of the modules
+in {lean}`S` are bounded, then {lean}`S` contains every finitely generated indecomposable module,
+and {lean}`A` is representation-finite. The modules may live in any universe in which {lean}`A` is
+small. -/
 theorem forall_prop_and_isRepresentationFinite_of_length_le (hA : centralIdempotents A ⊆ {0, 1})
     (S : ObjectProperty (FGModuleCat.{w} A)) [S.IsClosedUnderIsomorphisms]
     (hS : ∀ X, S X → Indecomposable X.obj)

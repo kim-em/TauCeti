@@ -15,29 +15,31 @@ import TauCeti.Algebra.Category.FGModuleCat.RepresentationFinite
 import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Component
 import TauCeti.Combinatorics.Quiver.Reachable
 
+set_option doc.verso true
+
 /-!
 # Weak components of the valued Auslander–Reiten quiver
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`. Its valued Auslander–Reiten
-quiver is the valued quiver of
-`TauCeti.IrreducibleMorphismQuiver.valuationMatrix R fun M : ModuleCat A ↦ Module.Finite A M`: the
-vertices are the isomorphism classes of finitely generated indecomposable `A`-modules, and there
-is an arrow between two classes exactly when the modules admit an irreducible morphism
-(`ModuleCat.nonempty_hom_valuedQuiver_of_iff`, in
-`TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.ValuedQuiver`).
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`. Its valued Auslander–Reiten
+quiver is the valued quiver of {name}`TauCeti.IrreducibleMorphismQuiver.valuationMatrix` over $`R`
+for the predicate on {name}`ModuleCat` $`A` saying that $`M` is {name}`Module.Finite` over $`A`:
+the vertices are the isomorphism classes of finitely generated indecomposable $`A`-modules, and
+there is an arrow between two classes exactly when the modules admit an irreducible morphism
+({name}`ModuleCat.nonempty_hom_valuedQuiver_of_iff`, in
+{module}`TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.ValuedQuiver`).
 
 A weakly connected component of this quiver corresponds to a class of finitely generated
-indecomposable modules closed under isomorphism and under irreducible morphisms in both
-directions. Auslander's bounded-length theorem is stated for irreducible morphisms of
-`FGModuleCat A`; these are the irreducible morphisms of `A`-modules between the same modules
-(`FGModuleCat.isIrreducibleMorphism_hom`), so the theorem applies to such a class. It shows that
-over a connected Artin algebra any component of bounded length contains every vertex, and the
+indecomposable modules closed under isomorphism and under irreducible morphisms in both directions.
+Auslander's bounded-length theorem is stated for irreducible morphisms of {name}`FGModuleCat` $`A`;
+these are the irreducible morphisms of $`A`-modules between the same modules
+({name}`FGModuleCat.isIrreducibleMorphism_hom`), so the theorem applies to such a class. It shows
+that over a connected Artin algebra any component of bounded length contains every vertex, and the
 algebra is representation-finite. In particular the valued Auslander–Reiten quiver of a connected
 representation-finite Artin algebra is weakly connected.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Theorems VI.1.4 and VII.2.1.
 -/
 
@@ -57,7 +59,7 @@ variable (R : Type u) {A : Type v} [CommRing R] [IsArtinianRing R] [Ring A] [Alg
 
 variable [Small.{w} A]
 
-/-- **Auslander's bounded-component theorem.** If one weak component of the valued
+/-- *Auslander's bounded-component theorem.* If one weak component of the valued
 Auslander–Reiten quiver of a connected Artin algebra has a uniform bound on the lengths of its
 modules, then every vertex belongs to that component and the algebra is representation-finite. -/
 theorem forall_weaklyConnectedComponent_mk_eq_and_isRepresentationFinite_of_length_le

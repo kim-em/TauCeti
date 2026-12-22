@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
+set_option doc.verso true
+
 /-!
 # Linearization of semilinear equivalences
 
-Along a ring isomorphism `e : R ≃+* S`, evaluation on `1 ⊗ m` identifies isomorphisms
-out of the scalar extension of `M` with `e`-semilinear equivalences out of `M`.
-This restricts `ModuleCat.extendScalarsHomEquivSemilinearMap` to invertible maps.
-The reason is that restriction of scalars along `e` is an equivalence, so the unit
-`m ↦ 1 ⊗ m` of the extension-restriction adjunction is already bijective.
+Along a ring isomorphism $`e : R \simeq_{+*} S`, evaluation on $`1 \otimes m` identifies
+isomorphisms out of the scalar extension of $`M` with $`e`-semilinear equivalences out of $`M`. This
+restricts {name}`ModuleCat.extendScalarsHomEquivSemilinearMap` to invertible maps. The reason is
+that restriction of scalars along $`e` is an equivalence, so the unit $`m \mapsto 1 \otimes m` of
+the extension-restriction adjunction is already bijective.
 -/
 
 public section
@@ -56,7 +58,7 @@ instance isIso_extendScalarsHomEquivSemilinearMap_symm_toLinearMap (g : M ≃ₛ
 
 variable (M N)
 
-/-- Isomorphisms from the extension of scalars along `e` correspond to `e`-semilinear
+/-- Isomorphisms from the extension of scalars along {lean}`e` correspond to {lean}`e`-semilinear
 equivalences on the original modules. -/
 noncomputable def extendScalarsIsoEquivSemilinearEquiv :
     ((extendScalars (e : R →+* S)).obj M ≅ N) ≃ (M ≃ₛₗ[(e : R →+* S)] N) where
@@ -74,20 +76,20 @@ noncomputable def extendScalarsIsoEquivSemilinearEquiv :
 
 variable {M N}
 
-/-- The operator associated to a linearization is its value on `1 ⊗ m`. -/
+/-- The operator associated to a linearization is its value on $`1 \otimes m`. -/
 @[simp] theorem extendScalarsIsoEquivSemilinearEquiv_apply
     (i : (extendScalars (e : R →+* S)).obj M ≅ N) (m : M) :
     extendScalarsIsoEquivSemilinearEquiv e M N i m = i.hom ((1 : S) ⊗ₜ[R,(e : R →+* S)] m) :=
   extendScalarsHomEquivSemilinearMap_apply _ _ _
 
-/-- Linearizing a semilinear equivalence sends `s ⊗ m` to `s • g m`. -/
+/-- Linearizing a semilinear equivalence sends $`s \otimes m` to {lean}`s • g m`. -/
 @[simp] theorem extendScalarsIsoEquivSemilinearEquiv_symm_hom_tmul
     (g : M ≃ₛₗ[(e : R →+* S)] N) (s : S) (m : M) :
     ((extendScalarsIsoEquivSemilinearEquiv e M N).symm g).hom (s ⊗ₜ[R,(e : R →+* S)] m) =
       s • g m :=
   extendScalarsHomEquivSemilinearMap_symm_apply_tmul _ _ _ _
 
-/-- The inverse linearization sends `n` to `1 ⊗ g⁻¹(n)`. -/
+/-- The inverse linearization sends {lean}`n` to $`1 \otimes g^{-1}(n)`. -/
 @[simp] theorem extendScalarsIsoEquivSemilinearEquiv_symm_inv_apply
     (g : M ≃ₛₗ[(e : R →+* S)] N) (n : N) :
     ((extendScalarsIsoEquivSemilinearEquiv e M N).symm g).inv n =

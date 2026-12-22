@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.KrullSchmidt
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors detecting isomorphisms of finite-length modules
 
-Let `F` be an additive functor out of `ModuleCat A`, such as the quotient functor to the projective
-or the injective stable category. Suppose that for finite-length modules `M` and `N`, `F` reflects
-zero retracts: every retract of `M` or of `N` that `F` sends to zero is zero. If `F` is surjective
-on maps `N ⟶ M`, it detects invertibility of maps `M ⟶ N`; if it is also surjective on maps
-`M ⟶ N`, then `M ≅ N` as soon as `F M ≅ F N`.
+Let $`F` be an additive functor out of {name}`ModuleCat` over $`A`, such as the quotient functor to
+the projective or the injective stable category. Suppose that for finite-length modules $`M` and
+$`N`, $`F` reflects zero retracts: every retract of $`M` or of $`N` that $`F` sends to zero is zero.
+If $`F` is surjective on maps $`N \longrightarrow M`, it detects invertibility of maps
+$`M \longrightarrow N`; if it is also surjective on maps $`M \longrightarrow N`, then $`M \cong N`
+as soon as $`F M \cong F N`.
 
-These are the statements of `TauCeti/CategoryTheory/Preadditive/KrullSchmidt/Isomorphism.lean`
-for the restriction of `F` to the modules of finite length, which form a Krull-Schmidt category
-(`TauCeti.isKrullSchmidt_isFiniteLength`).
+These are the statements of {module}`TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Isomorphism`
+for the restriction of $`F` to the modules of finite length, which form a Krull-Schmidt category
+({name}`TauCeti.isKrullSchmidt_isFiniteLength`).
 
 ## Main results
 
-* `CategoryTheory.Functor.isIso_map_iff_of_isFiniteLength_of_reflects_isZero_retract`: `F` detects
-  invertibility.
-* `CategoryTheory.Functor.nonempty_iso_obj_iff_of_isFiniteLength_of_reflects_isZero_retract`: `F`
-  detects isomorphism classes.
+* {forward}`CategoryTheory.Functor.isIso_map_iff_of_isFiniteLength_of_reflects_isZero_retract`: $`F`
+  detects invertibility.
+* {forward}`CategoryTheory.Functor.nonempty_iso_obj_iff_of_isFiniteLength_of_reflects_isZero_retract`:
+  $`F` detects isomorphism classes.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -46,7 +50,8 @@ variable {A : Type u} [Ring A] {D : Type*} [Category* D] [Preadditive D]
   (F : ModuleCat.{v} A ⥤ D) [F.Additive]
 
 omit [Preadditive D] [F.Additive] in
-/-- A retract of `M` that `F` kills is zero, read in the category of finite-length modules. -/
+/-- A retract of {lean}`M` that {lean}`F` kills is zero, read in the category of finite-length
+modules. -/
 private theorem isZero_of_retract_of_isZero_map {M : ModuleCat.{v} A}
     (hZ : ∀ {K : ModuleCat.{v} A}, Retract K M → IsZero (F.obj K) → IsZero K)
     (hM : isFiniteLength.{v} A M) {K : (isFiniteLength.{v} A).FullSubcategory}
@@ -54,9 +59,10 @@ private theorem isZero_of_retract_of_isZero_map {M : ModuleCat.{v} A}
   IsZero.of_full_of_faithful_of_isZero (isFiniteLength.{v} A).ι K
     (hZ (r.map (isFiniteLength.{v} A).ι) hK)
 
-/-- **Detecting invertibility between finite-length modules**: if an additive functor `F` sends
-no nonzero retract of `M` or of `N` to zero and is surjective on maps `N ⟶ M`, a map `M ⟶ N` is
-invertible exactly when its image under `F` is. -/
+/-- *Detecting invertibility between finite-length modules*: if an additive functor {lean}`F` sends
+no nonzero retract of {lean}`M` or of {lean}`N` to zero and is surjective on maps
+$`N \longrightarrow M`, a map $`M \longrightarrow N` is invertible exactly when its image under
+{lean}`F` is. -/
 theorem isIso_map_iff_of_isFiniteLength_of_reflects_isZero_retract {M N : ModuleCat.{v} A}
     (f : M ⟶ N)
     (hF : Function.Surjective (F.map : (N ⟶ M) → (F.obj N ⟶ F.obj M)))
@@ -73,9 +79,10 @@ theorem isIso_map_iff_of_isFiniteLength_of_reflects_isZero_retract {M N : Module
     (isZero_of_retract_of_isZero_map F hZM hM') (isZero_of_retract_of_isZero_map F hZN hN')
   exact h.trans (isIso_iff_of_reflects_iso f' P.ι).symm
 
-/-- **Detecting isomorphism classes of finite-length modules**: if an additive functor `F` sends
-no nonzero retract of `M` or of `N` to zero and is surjective on maps `M ⟶ N` and `N ⟶ M`, then
-`F M ≅ F N` exactly when `M ≅ N`. -/
+/-- *Detecting isomorphism classes of finite-length modules*: if an additive functor {lean}`F` sends
+no nonzero retract of {lean}`M` or of {lean}`N` to zero and is surjective on maps
+$`M \longrightarrow N` and $`N \longrightarrow M`, then $`F M \cong F N` exactly when $`M \cong N`.
+-/
 theorem nonempty_iso_obj_iff_of_isFiniteLength_of_reflects_isZero_retract (M N : ModuleCat.{v} A)
     (hF : Function.Surjective (F.map : (M ⟶ N) → (F.obj M ⟶ F.obj N)))
     (hF' : Function.Surjective (F.map : (N ⟶ M) → (F.obj N ⟶ F.obj M)))

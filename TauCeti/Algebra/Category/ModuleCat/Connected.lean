@@ -7,17 +7,20 @@ module
 
 public import TauCeti.RingTheory.CentralIdempotent
 public import Mathlib.Algebra.Category.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular module of a connected ring
 
-A ring `A` is connected when its only central idempotents are `0` and `1`. The endomorphism ring of
-a module isomorphic to the regular module of `A` is the opposite ring `Aᵐᵒᵖ`, so it is connected
-too (`TauCeti.centralIdempotents_end_subset_of_linearEquiv`). Together with
-`TauCeti.forall_or_forall_not_of_forall_hom_eq_zero`, this rules out Hom-orthogonal splittings of
-the regular module of a connected ring into nonzero summands, the connectedness step in Auslander's
-theorem on classes of bounded length closed under irreducible maps,
-`TauCeti/Algebra/Category/ModuleCat/AuslanderReiten/Component.lean`.
+A ring $`A` is connected when its only central idempotents are $`0` and $`1`. The endomorphism ring
+of a module isomorphic to the regular module of $`A` is the opposite ring $`A^{mop}`, so it is
+connected too ({forward}`TauCeti.centralIdempotents_end_subset_of_linearEquiv`). Together with
+{name (scope := "TauCeti.CategoryTheory.Preadditive.CentralIdempotent")}`TauCeti.forall_or_forall_not_of_forall_hom_eq_zero`,
+this rules out Hom-orthogonal splittings of the regular module of a connected ring into nonzero
+summands, the connectedness step in Auslander's theorem on classes of bounded length closed under
+irreducible maps, {module -checked}`TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Component`.
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace TauCeti
 
 variable {A : Type v} [Ring A]
 
-/-- **The regular module of a connected ring has a connected endomorphism ring.** If `A` has no
-central idempotents other than `0` and `1`, neither has the endomorphism ring of a module `G`
-isomorphic to the regular module of `A`. -/
+/-- *The regular module of a connected ring has a connected endomorphism ring.* If {lean}`A` has no
+central idempotents other than $`0` and $`1`, neither has the endomorphism ring of a module
+{lean}`G` isomorphic to the regular module of {lean}`A`. -/
 theorem centralIdempotents_end_subset_of_linearEquiv (hA : centralIdempotents A ⊆ {0, 1})
     {G : ModuleCat.{w} A} (eG : A ≃ₗ[A] G) : centralIdempotents (End G) ⊆ {0, 1} := by
   intro x hx

@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.MilnorBoundary
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative and Milnor boundaries for a self-pullback
 
-For a surjection `f : R →+* S`, the ratios of two elements of the image of `K₁(f)`
-form that same image. Thus the two boundary maps out of `K₁(S)` have the same kernel.
+For a surjection ring homomorphism $`f` from $`R` to $`S`, the ratios of two elements of the image
+of $`K_1(f)` form that same image. Thus the two boundary maps out of $`K_1(S)` have the same kernel.
 
-* `TauCeti.KZero.Relative.boundary_eq_zero_iff_milnorBoundary_eq_zero` compares the kernels.
-* `TauCeti.KZero.Relative.exists_injective_of_surjective_boundary` embeds the relative group
-  into K₀ of the self-pullback when the relative boundary is surjective.
+* {forward}`TauCeti.KZero.Relative.boundary_eq_zero_iff_milnorBoundary_eq_zero` compares the
+  kernels.
+* {forward}`TauCeti.KZero.Relative.exists_injective_of_surjective_boundary` embeds the relative
+  group into K₀ of the self-pullback when the relative boundary is surjective.
 -/
 
 public section
@@ -28,7 +32,7 @@ universe u
 variable {R S : Type u} [Ring R] [Ring S] {f : R →+* S} (hf : Function.Surjective f)
 
 /-- A class has zero relative boundary exactly when its Milnor boundary for the
-self-pullback of `f` vanishes. -/
+self-pullback of {lean}`f` vanishes. -/
 theorem boundary_eq_zero_iff_milnorBoundary_eq_zero (y : Additive (AlgebraicK1 S)) :
     boundary f y = 0 ↔ RingHom.milnorBoundary f f (Or.inl hf) y = 0 := by
   obtain ⟨u, rfl⟩ := Additive.ofMul.surjective y

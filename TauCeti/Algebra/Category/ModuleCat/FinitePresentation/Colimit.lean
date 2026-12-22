@@ -17,6 +17,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+set_option doc.verso true
+
 /-!
 # Finitely presented modules over filtered ring colimits
 

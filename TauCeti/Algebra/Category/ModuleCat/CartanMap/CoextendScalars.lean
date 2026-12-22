@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.ModuleCat.CoextendScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coextension of scalars on `G₀(mod R)` along a finite projective algebra homomorphism
+# Coextension of scalars on $`G_0(\operatorname{mod}(R))` along a finite projective algebra
+homomorphism
 
-Let `f : R →ₐ[k] S` be a homomorphism of algebras over a commutative ring `k`, with `R` finitely
-generated over `k` and `S` finitely generated and projective over `R` through `f`. Coextension of
-scalars `M ↦ Hom_R(S, M)` then sends finitely generated `R`-modules to finitely generated
-`S`-modules (`AlgHom.isFG_coextendScalars`) and short exact sequences to short exact sequences
-(`ModuleCat.coextendScalars_map_shortExact`). It therefore induces a homomorphism of exact
-Grothendieck groups
+Let $`f` from $`R` to $`S` be a homomorphism of algebras over a commutative ring $`k`, with $`R`
+finitely generated over $`k` and $`S` finitely generated and projective over $`R` through $`f`.
+Coextension of scalars $`M \mapsto \operatorname{Hom}_R(S, M)` then sends finitely generated
+$`R`-modules to finitely generated $`S`-modules ({name}`AlgHom.isFG_coextendScalars`) and short
+exact sequences to short exact sequences ({name}`ModuleCat.coextendScalars_map_shortExact`). It
+therefore induces a homomorphism of exact Grothendieck groups
 
-```text
+```
 f_! : G₀(mod R) →+ G₀(mod S),   [M] ↦ [Hom_R(S, M)].
 ```
 
@@ -26,23 +30,24 @@ The motivating instance is coinduction from a subgroup of a finite group, which 
 finite index is also induction.
 
 The API is dot notation on the algebra homomorphism: use
-`f.finiteModulesK0Coextend hproj hfin`.
+{forward}`AlgHom.finiteModulesK0Coextend` applied to $`f` and the hypotheses hproj and hfin.
 
 ## Main definitions
 
-* `AlgHom.finiteModulesK0Coextend`: the induced homomorphism `G₀(mod R) →+ G₀(mod S)`.
+* {forward}`AlgHom.finiteModulesK0Coextend`: the induced additive homomorphism
+  $`G_0(\operatorname{mod} R) \to_{+} G_0(\operatorname{mod} S)`.
 
 ## Main results
 
-* `AlgHom.isConflationExact_finiteModulesCoextendScalars`: coextension of scalars on finitely
-  generated modules is conflation-exact.
-* `AlgHom.finiteModulesK0Coextend_of`: the induced homomorphism sends the class of a module to the
-  class of its coextension of scalars.
+* {forward}`AlgHom.isConflationExact_finiteModulesCoextendScalars`: coextension of scalars on
+  finitely generated modules is conflation-exact.
+* {forward}`AlgHom.finiteModulesK0Coextend_of`: the induced homomorphism sends the class of a module
+  to the class of its coextension of scalars.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 6,
-  for exact functors between categories of modules and the maps they induce on `G₀`.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 6,
+  for exact functors between categories of modules and the maps they induce on $`G_0`.
 -/
 
 public section
@@ -58,8 +63,8 @@ variable {k : Type*} [CommRing k] {R S : Type u} [Ring R] [Ring S] [Algebra k R]
   (hproj : letI := f.toRingHom.toModule; Module.Projective R S)
   (hfin : letI := f.toRingHom.toModule; Module.Finite R S)
 
-/-- Coextension of scalars on finitely generated modules is conflation-exact: it sends a short
-exact sequence of finitely generated `R`-modules to a short exact sequence of `S`-modules. -/
+/-- Coextension of scalars on finitely generated modules is conflation-exact: it sends a short exact
+sequence of finitely generated {lean}`R`-modules to a short exact sequence of {lean}`S`-modules. -/
 theorem isConflationExact_finiteModulesCoextendScalars :
     (finiteModulesExactStructure R).IsConflationExact (finiteModulesExactStructure S)
       (f.finiteModulesCoextendScalars hproj hfin) where
@@ -70,10 +75,12 @@ theorem isConflationExact_finiteModulesCoextendScalars :
     exact ShortComplex.shortExact_of_iso
       (X.mapNatIso (f.finiteModulesCoextendScalarsCompιIso hproj hfin).symm) hS
 
-/-- **Coextension of scalars on `G₀(mod R)`.** A homomorphism `f : R →ₐ[k] S` of algebras over a
-commutative ring `k`, with `R` finitely generated over `k` and `S` finitely generated and
-projective over `R` through `f`, induces `G₀(mod R) →+ G₀(mod S)`, sending the class of a
-finitely generated `R`-module `M` to the class of `Hom_R(S, M)`. -/
+/-- *Coextension of scalars on $`G_0(\operatorname{mod}(R))`.* A homomorphism {lean}`f : R →ₐ[k] S`
+of algebras over a commutative ring {lean}`k`, with {lean}`R` finitely generated over {lean}`k` and
+{lean}`S` finitely generated and projective over {lean}`R` through {lean}`f`, induces a homomorphism
+of additive groups from $`G_0(\operatorname{mod}(R))` to $`G_0(\operatorname{mod}(S))`, sending the
+class of a finitely generated {lean}`R`-module $`M` to the class of $`\operatorname{Hom}_R(S, M)`.
+-/
 noncomputable def finiteModulesK0Coextend :
     ExactK0.{u} (finiteModulesExactStructure R) →+ ExactK0.{u} (finiteModulesExactStructure S) :=
   ExactK0.map _ (f.isConflationExact_finiteModulesCoextendScalars hproj hfin)

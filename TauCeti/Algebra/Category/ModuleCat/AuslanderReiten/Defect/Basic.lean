@@ -13,56 +13,68 @@ public import TauCeti.Algebra.Module.AuslanderReiten.TensorCokernel
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.YonedaExt.Injective
 public import TauCeti.CategoryTheory.Exact.YonedaExt.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The defects of a short exact sequence of modules
 
-Let `R` be a commutative ring and `A` an `R`-algebra. The defects of a map of `A`-modules
-(`TauCeti/Algebra/Module/AuslanderReiten/Defect/Basic.lean`) are cokernels of `R`-linear maps
-between `Hom` spaces of `ModuleCat A`. For a short exact sequence whose middle term is injective or
-projective they are identified with `Ext¹` and with stable `Hom` spaces:
+Let $`R` be a commutative ring and $`A` an $`R`-algebra. The defects of a map of $`A`-modules
+({module}`TauCeti.Algebra.Module.AuslanderReiten.Defect.Basic`) are cokernels of $`R`-linear maps
+between $`\operatorname{Hom}` spaces of {name}`ModuleCat` $`A`. For a short exact sequence whose
+middle term is injective or projective they are identified with $`\operatorname{Ext}^1` and with
+stable $`\operatorname{Hom}` spaces:
 
-* for `N ⟶ I ⟶ N'` with `I` injective, the contravariant defect at `Y` is `Ext¹(Y, N)` and the
-  covariant defect at `W` is `Hom(N, W)` modulo the injectively trivial maps;
-* for `K ⟶ P ⟶ M` with `P` projective, the contravariant defect at `Y` is `Hom(Y, M)` modulo the
-  maps through projectives and the covariant defect at `W` is `Ext¹(M, W)`.
+* for $`N \longrightarrow I \longrightarrow N'` with $`I` injective, the contravariant defect at
+  $`Y` is $`\operatorname{Ext}^1(Y, N)` and the covariant defect at $`W` is
+  $`\operatorname{Hom}(N, W)` modulo the injectively trivial maps;
+* for $`K \longrightarrow P \longrightarrow M` with $`P` projective, the contravariant defect at
+  $`Y` is $`\operatorname{Hom}(Y, M)` modulo the maps through projectives and the covariant defect
+  at $`W` is $`\operatorname{Ext}^1(M, W)`.
 
 These are the categorical sides of Auslander's defect formula, used for the two
-Auslander–Reiten formulas, with `W` the translate `D Tr X`.
+Auslander–Reiten formulas, with $`W` the translate $`D \operatorname{Tr} X`.
 
 ## Implementation notes
 
-The covariant defect at an `A`-module `W` uses its native `R`-action. The `Hom` spaces of
-`ModuleCat A` carry the `R`-action of its `R`-linear structure, and on `N ⟶ ModuleCat.of A W` the
-two agree only propositionally. The covariant comparisons therefore take a bundled module `B`
-with an `A`-linear equivalence `W ≃ₗ[A] B`, compared on morphisms by
-`ModuleCat.homLinearEquivOfLinearEquiv`; for `D Tr X` this is `ModuleCat.matlisDualTransposeEquiv`.
+The covariant defect at an $`A`-module $`W` uses its native $`R`-action. The $`\operatorname{Hom}`
+spaces of {name}`ModuleCat` $`A` carry the $`R`-action of its $`R`-linear structure, and on
+the morphisms from $`N` to {name}`ModuleCat.of` $`A` $`W` the two agree only propositionally. The
+covariant comparisons therefore take
+a bundled module $`B` with an $`A`-linear equivalence $`W \simeq_{A} B`, compared on morphisms by
+{name}`ModuleCat.homLinearEquivOfLinearEquiv`; for $`D \operatorname{Tr} X` this is
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.MatlisDualTranspose")}`ModuleCat.matlisDualTransposeEquiv`.
 
 ## Main definitions
 
-* `ModuleCat.contravariantDefectEquivHomQuotient` and `ModuleCat.covariantDefectEquivHomQuotient`:
-  the defects as cokernels of `R`-linear maps between `Hom` spaces of `ModuleCat A`, through
-  `ModuleCat.homLinearEquiv_comp_rightComp` and
-  `ModuleCat.homLinearEquivOfLinearEquiv_symm_comp_lcomp`.
-* `ModuleCat.contravariantDefectEquivExt1` and `ModuleCat.covariantDefectEquivCostableHom`: the
-  defects of a short exact sequence with injective middle term.
-* `ModuleCat.contravariantDefectEquivStableHom` and `ModuleCat.covariantDefectEquivExt1`: the
-  defects of a short exact sequence with projective middle term.
+* {forward}`ModuleCat.contravariantDefectEquivHomQuotient` and
+  {forward}`ModuleCat.covariantDefectEquivHomQuotient`: the defects as cokernels of $`R`-linear maps
+  between $`\operatorname{Hom}` spaces of {name}`ModuleCat` $`A`, through
+  {name}`ModuleCat.homLinearEquiv_comp_rightComp` and
+  {name}`ModuleCat.homLinearEquivOfLinearEquiv_symm_comp_lcomp`.
+* {forward}`ModuleCat.contravariantDefectEquivExt1` and
+  {forward}`ModuleCat.covariantDefectEquivCostableHom`: the defects of a short exact sequence with
+  injective middle term.
+* {forward}`ModuleCat.contravariantDefectEquivStableHom` and
+  {forward}`ModuleCat.covariantDefectEquivExt1`: the defects of a short exact sequence with
+  projective middle term.
 
 ## Main results
 
-* `ModuleCat.contravariantDefectEquivExt1_comap` and
-  `ModuleCat.covariantDefectEquivCostableHom_homCokernelMap`: naturality of the comparisons for
-  an injective middle term in the test module.
-* `ModuleCat.contravariantDefectEquivStableHom_map` and
-  `ModuleCat.contravariantDefectEquivStableHom_comap`: naturality of the contravariant
+* {forward}`ModuleCat.contravariantDefectEquivExt1_comap` and
+  {forward}`ModuleCat.covariantDefectEquivCostableHom_homCokernelMap`: naturality of the comparisons
+  for an injective middle term in the test module.
+* {forward}`ModuleCat.contravariantDefectEquivStableHom_map` and
+  {forward}`ModuleCat.contravariantDefectEquivStableHom_comap`: naturality of the contravariant
   identification in the sequence and in the test module.
-* `ModuleCat.covariantDefectEquivExt1_map` and `ModuleCat.covariantDefectEquivExt1_homCokernelMap`:
-  naturality of the covariant identification in the sequence and in the test module.
+* {forward}`ModuleCat.covariantDefectEquivExt1_map` and
+  {forward}`ModuleCat.covariantDefectEquivExt1_homCokernelMap`: naturality of the covariant
+  identification in the sequence and in the test module.
 
 ## References
 
-* H. Krause, *A short proof for Auslander's defect formula*, Linear Algebra Appl. **365** (2003),
+* H. Krause, _A short proof for Auslander's defect formula_, Linear Algebra Appl. *365* (2003),
   267–270.
 -/
 
@@ -77,16 +89,18 @@ universe u v t z z'
 
 variable (R : Type u) {A : Type v} [CommRing R] [Ring A] [Algebra R A]
 
-/-- The underlying linear maps of a short exact sequence of `A`-modules form an exact sequence. -/
+/-- The underlying linear maps of a short exact sequence of {lean}`A`-modules form an exact
+sequence. -/
 theorem _root_.TauCeti.ExactStructure.Extension.function_exact {M K : ModuleCat.{t} A}
     (e : (ExactStructure.abelian (ModuleCat.{t} A)).Extension M K) :
     Function.Exact e.f.hom e.g.hom :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp e.shortExact.exact
 
-/-! ### Defects as cokernels of `Hom` maps -/
+/-! ### Defects as cokernels of {name}`Hom` maps -/
 
-/-- The contravariant defect of a map `g : M ⟶ N` of `A`-modules at `Y`, as the cokernel of the
-`R`-linear map `Hom(Y, M) → Hom(Y, N)` between `Hom` spaces of `ModuleCat A`. -/
+/-- The contravariant defect of a map $`g : M \longrightarrow N` of {lean}`A`-modules at {lean}`Y`,
+as the cokernel of the {lean}`R`-linear map $`\operatorname{Hom}(Y, M) \to \operatorname{Hom}(Y, N)`
+between {name}`Hom` spaces of {lean}`ModuleCat A`. -/
 noncomputable def contravariantDefectEquivHomQuotient {M N : ModuleCat.{t} A} (g : M ⟶ N)
     (Y : ModuleCat.{t} A) :
     contravariantDefect R g.hom Y ≃ₗ[R] ((Y ⟶ N) ⧸ LinearMap.range (Linear.rightComp R Y g)) :=
@@ -94,7 +108,8 @@ noncomputable def contravariantDefectEquivHomQuotient {M N : ModuleCat.{t} A} (g
     rw [← LinearMap.range_comp, homLinearEquiv_comp_rightComp,
       LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)])).symm
 
-/-- The class of `g' : Y → N` in the contravariant defect is the class of the morphism `g'`. -/
+/-- The class of $`g' : Y \to N` in the contravariant defect is the class of the morphism
+{lean}`g'`. -/
 @[simp]
 theorem contravariantDefectEquivHomQuotient_mk {M N : ModuleCat.{t} A} (g : M ⟶ N)
     {Y : ModuleCat.{t} A} (g' : Y →ₗ[A] N) :
@@ -112,14 +127,16 @@ section Injective
 variable {N N' : ModuleCat.{t} A} (e : (ExactStructure.abelian _).Extension N' N)
   (he : (ExactStructure.abelian _).isInjective e.obj)
 
-/-- **The contravariant defect is `Ext¹`.** For a short exact sequence `N ⟶ I ⟶ N'` of
-`A`-modules with `I` injective, the cokernel of `Hom_A(Y, I) → Hom_A(Y, N')` is `Ext¹(Y, N)`,
-through `u ↦ u^* [N ⟶ I ⟶ N']`. -/
+/-- *The contravariant defect is $`\operatorname{Ext}^1`.* For a short exact sequence
+$`N \longrightarrow I \longrightarrow N'` of {lean}`A`-modules with $`I` injective, the cokernel of
+$`\operatorname{Hom}_A(Y, I) \to \operatorname{Hom}_A(Y, N')` is $`\operatorname{Ext}^1(Y, N)`,
+through $`u \mapsto u^* [N \longrightarrow I \longrightarrow N']`. -/
 noncomputable def contravariantDefectEquivExt1 (Y : ModuleCat.{t} A) :
     contravariantDefect R e.g.hom Y ≃ₗ[R] (ExactStructure.abelian _).Ext1 Y N :=
   contravariantDefectEquivHomQuotient R e.g Y ≪≫ₗ e.homQuotientEquivExt1 he R Y
 
-/-- The class of `g : Y → N'` in the contravariant defect is the base change `g^* [N ⟶ I ⟶ N']`.
+/-- The class of $`g : Y \to N'` in the contravariant defect is the base change
+$`g^* [N \longrightarrow I \longrightarrow N']`.
 -/
 @[simp]
 theorem contravariantDefectEquivExt1_mk {Y : ModuleCat.{t} A} (g : Y →ₗ[A] N') :
@@ -128,8 +145,8 @@ theorem contravariantDefectEquivExt1_mk {Y : ModuleCat.{t} A} (g : Y →ₗ[A] N
   simp only [contravariantDefectEquivExt1, LinearEquiv.trans_apply,
     contravariantDefectEquivHomQuotient_mk, Extension.homQuotientEquivExt1_mk]
 
-/-- **Naturality of the contravariant defect as `Ext¹` in the test module.** Precomposition
-with `s : Y ⟶ Y'` on defects is base change along `s`. -/
+/-- *Naturality of the contravariant defect as $`\operatorname{Ext}^1` in the test module.*
+Precomposition with $`s : Y \longrightarrow Y'` on defects is base change along {lean}`s`. -/
 theorem contravariantDefectEquivExt1_comap {Y Y' : ModuleCat.{t} A} (s : Y ⟶ Y') :
     (contravariantDefectEquivExt1 R e he Y).toLinearMap ∘ₗ
         contravariantDefectComap R e.g.hom s.hom =
@@ -149,16 +166,17 @@ section Projective
 variable {M K : ModuleCat.{t} A} (e : (ExactStructure.abelian _).Extension M K)
   (he : (ExactStructure.abelian _).isProjective e.obj)
 
-/-- **The contravariant defect is stable `Hom`.** For a short exact sequence `K ⟶ P ⟶ M` of
-`A`-modules with `P` projective, the cokernel of `Hom_A(Y, P) → Hom_A(Y, M)` is the `Hom` space
-from `Y` to `M` modulo the maps factoring through projectives. -/
+/-- *The contravariant defect is stable {name}`Hom`.* For a short exact sequence
+$`K \longrightarrow P \longrightarrow M` of {lean}`A`-modules with $`P` projective, the cokernel of
+$`\operatorname{Hom}_A(Y, P) \to \operatorname{Hom}_A(Y, M)` is the {name}`Hom` space from {lean}`Y`
+to {lean}`M` modulo the maps factoring through projectives. -/
 noncomputable def contravariantDefectEquivStableHom (Y : ModuleCat.{t} A) :
     contravariantDefect R e.g.hom Y ≃ₗ[R]
       ((ExactStructure.abelian _).projectiveStableFunctor.obj Y ⟶
         (ExactStructure.abelian _).projectiveStableFunctor.obj M) :=
   contravariantDefectEquivHomQuotient R e.g Y ≪≫ₗ e.homQuotientEquivStableHom he R Y
 
-/-- The class of `g : Y → M` in the contravariant defect is its stable class. -/
+/-- The class of $`g : Y \to M` in the contravariant defect is its stable class. -/
 @[simp]
 theorem contravariantDefectEquivStableHom_mk {Y : ModuleCat.{t} A} (g : Y →ₗ[A] M) :
     contravariantDefectEquivStableHom R e he Y (Submodule.Quotient.mk g) =
@@ -166,9 +184,10 @@ theorem contravariantDefectEquivStableHom_mk {Y : ModuleCat.{t} A} (g : Y →ₗ
   simp only [contravariantDefectEquivStableHom, LinearEquiv.trans_apply,
     contravariantDefectEquivHomQuotient_mk, Extension.homQuotientEquivStableHom_mk]
 
-/-- **Naturality of the contravariant defect as stable `Hom` in the sequence.** For a morphism
-`(a₂, f)` from `K ⟶ P ⟶ M` to `K' ⟶ P' ⟶ M'`, postcomposition with `f` on defects is
-postcomposition with the stable class of `f`. -/
+/-- *Naturality of the contravariant defect as stable {name}`Hom` in the sequence.* For a morphism
+$`(a_2, f)` from $`K \longrightarrow P \longrightarrow M` to
+$`K' \longrightarrow P' \longrightarrow M'`, postcomposition with {lean}`f` on defects is
+postcomposition with the stable class of {lean}`f`. -/
 theorem contravariantDefectEquivStableHom_map {M' K' : ModuleCat.{t} A}
     (e' : (ExactStructure.abelian _).Extension M' K')
     (he' : (ExactStructure.abelian _).isProjective e'.obj) {a₂ : e.obj ⟶ e'.obj} {f : M ⟶ M'}
@@ -183,8 +202,9 @@ theorem contravariantDefectEquivStableHom_map {M' K' : ModuleCat.{t} A}
   -- `ofHom` of a composite of linear maps is the composite of morphisms, by definition.
   rfl
 
-/-- **Naturality of the contravariant defect as stable `Hom` in the test module.** Precomposition
-with `s : Y ⟶ Y'` on defects is precomposition with the stable class of `s`. -/
+/-- *Naturality of the contravariant defect as stable {name}`Hom` in the test module.*
+Precomposition with $`s : Y \longrightarrow Y'` on defects is precomposition with the stable class
+of {lean}`s`. -/
 theorem contravariantDefectEquivStableHom_comap {Y Y' : ModuleCat.{t} A} (s : Y ⟶ Y')
     (x : contravariantDefect R e.g.hom Y') :
     contravariantDefectEquivStableHom R e he Y (contravariantDefectComap R e.g.hom s.hom x) =
@@ -200,26 +220,30 @@ end Projective
 
 /-! ### Covariant defects
 
-The covariant defect at a module `W` uses the native `R`-action of `W`, while `Hom` spaces of
-`ModuleCat A` carry the `R`-action of its `R`-linear structure. For a bundled module `B` with an
-`A`-linear equivalence `W ≃ B`, `ModuleCat.homLinearEquivOfLinearEquiv` compares the two, and the
-covariant defect at `W` is described through morphisms into `B`. For `τX = D Tr X` this is the
-identity on carriers (`ModuleCat.matlisDualTransposeEquiv`). -/
+The covariant defect at a module $`W` uses the native $`R`-action of $`W`, while {name}`Hom` spaces
+of {name}`ModuleCat` $`A` carry the $`R`-action of its $`R`-linear structure. For a bundled module
+$`B` with an $`A`-linear equivalence $`W \simeq B`, {name}`ModuleCat.homLinearEquivOfLinearEquiv`
+compares the two, and the covariant defect at $`W` is described through morphisms into $`B`. For
+$`\tau X = D \operatorname{Tr} X` this is the identity on carriers
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.MatlisDualTranspose")}`ModuleCat.matlisDualTransposeEquiv`).
+-/
 
 section Covariant
 
 variable {W : Type z} [AddCommGroup W] [Module A W] [Module R W] [IsScalarTower R A W]
   {B : ModuleCat.{t} A} (eW : W ≃ₗ[A] B)
 
-/-- The covariant defect of a map `f : N ⟶ N'` of `A`-modules at `W`, as the cokernel of the
-`R`-linear map `Hom(N', B) → Hom(N, B)` between `Hom` spaces of `ModuleCat A`. -/
+/-- The covariant defect of a map $`f : N \longrightarrow N'` of {lean}`A`-modules at {lean}`W`, as
+the cokernel of the {lean}`R`-linear map $`\operatorname{Hom}(N', B) \to \operatorname{Hom}(N, B)`
+between {name}`Hom` spaces of {lean}`ModuleCat A`. -/
 noncomputable def covariantDefectEquivHomQuotient {N N' : ModuleCat.{t} A} (f : N ⟶ N') :
     covariantDefect R f.hom W ≃ₗ[R] ((N ⟶ B) ⧸ LinearMap.range (Linear.leftComp R B f)) :=
   Submodule.Quotient.equiv _ _ (homLinearEquivOfLinearEquiv R eW N).symm (by
     rw [← LinearMap.range_comp, homLinearEquivOfLinearEquiv_symm_comp_lcomp,
       LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)])
 
-/-- The class of `u : N → W` in the covariant defect is the class of the morphism `eW ∘ u`. -/
+/-- The class of $`u : N \to W` in the covariant defect is the class of the morphism {lean}`eW ∘ u`.
+-/
 @[simp]
 theorem covariantDefectEquivHomQuotient_mk {N N' : ModuleCat.{t} A} (f : N ⟶ N')
     (u : N →ₗ[A] W) :
@@ -232,15 +256,17 @@ section Injective
 variable {N N' : ModuleCat.{t} A} (e : (ExactStructure.abelian _).Extension N' N)
   (he : (ExactStructure.abelian _).isInjective e.obj)
 
-/-- **The covariant defect is costable `Hom`.** For a short exact sequence `N ⟶ I ⟶ N'` with `I`
-injective, the cokernel of `Hom_A(I, W) → Hom_A(N, W)` is `(A/ℐ)(N, B)`. -/
+/-- *The covariant defect is costable {name}`Hom`.* For a short exact sequence
+$`N \longrightarrow I \longrightarrow N'` with $`I` injective, the cokernel of
+$`\operatorname{Hom}_A(I, W) \to \operatorname{Hom}_A(N, W)` is $`(A/\mathcal{I})(N, B)`. -/
 noncomputable def covariantDefectEquivCostableHom :
     covariantDefect R e.f.hom W ≃ₗ[R]
       ((ExactStructure.abelian _).injectivelyTrivialIdeal.quotientFunctor.obj N ⟶
         (ExactStructure.abelian _).injectivelyTrivialIdeal.quotientFunctor.obj B) :=
   covariantDefectEquivHomQuotient R eW e.f ≪≫ₗ e.homQuotientEquivCostableHom he R _
 
-/-- The class of `u : N → W` in the covariant defect is the class of `eW ∘ u` modulo `ℐ`. -/
+/-- The class of $`u : N \to W` in the covariant defect is the class of {lean}`eW ∘ u` modulo
+$`\mathcal{I}`. -/
 @[simp]
 theorem covariantDefectEquivCostableHom_mk (u : N →ₗ[A] W) :
     covariantDefectEquivCostableHom R eW e he (Submodule.Quotient.mk u) =
@@ -248,9 +274,9 @@ theorem covariantDefectEquivCostableHom_mk (u : N →ₗ[A] W) :
         (ofHom (eW.toLinearMap ∘ₗ u)) := by
   simp [covariantDefectEquivCostableHom]
 
-/-- **Naturality of the covariant defect as costable `Hom` in the test module.** For
-`g : W → W'` and `W' ≃ B'`, postcomposition on defects is postcomposition with the costable
-class of the induced `B ⟶ B'`. -/
+/-- *Naturality of the covariant defect as costable {name}`Hom` in the test module.* For
+$`g : W \to W'` and $`W' \simeq B'`, postcomposition on defects is postcomposition with the costable
+class of the induced $`B \longrightarrow B'`. -/
 theorem covariantDefectEquivCostableHom_homCokernelMap {W' : Type z'} [AddCommGroup W']
     [Module A W'] [Module R W'] [IsScalarTower R A W'] {B' : ModuleCat.{t} A} (eW' : W' ≃ₗ[A] B')
     (g : W →ₗ[A] W') (y : covariantDefect R e.f.hom W) :
@@ -270,23 +296,26 @@ section Projective
 variable {M K : ModuleCat.{t} A} (e : (ExactStructure.abelian _).Extension M K)
   (he : (ExactStructure.abelian _).isProjective e.obj)
 
-/-- **The covariant defect is `Ext¹`.** For a short exact sequence `K ⟶ P ⟶ M` with `P` projective,
-the cokernel of `Hom_A(P, W) → Hom_A(K, W)` is `Ext¹(M, B)`, through `v ↦ v_* [K ⟶ P ⟶ M]`. -/
+/-- *The covariant defect is $`\operatorname{Ext}^1`.* For a short exact sequence
+$`K \longrightarrow P \longrightarrow M` with $`P` projective, the cokernel of
+$`\operatorname{Hom}_A(P, W) \to \operatorname{Hom}_A(K, W)` is $`\operatorname{Ext}^1(M, B)`,
+through $`v \mapsto v_* [K \longrightarrow P \longrightarrow M]`. -/
 noncomputable def covariantDefectEquivExt1 :
     covariantDefect R e.f.hom W ≃ₗ[R] (ExactStructure.abelian _).Ext1 M B :=
   covariantDefectEquivHomQuotient R eW e.f ≪≫ₗ e.homQuotientEquivExt1OfIsProjective he R _
 
-/-- The class of `v : K → W` in the covariant defect is the cobase change of `[K ⟶ P ⟶ M]` along
-`eW ∘ v`. -/
+/-- The class of $`v : K \to W` in the covariant defect is the cobase change of
+$`[K \longrightarrow P \longrightarrow M]` along {lean}`eW ∘ v`. -/
 @[simp]
 theorem covariantDefectEquivExt1_mk (v : K →ₗ[A] W) :
     covariantDefectEquivExt1 R eW e he (Submodule.Quotient.mk v) =
       (Ext1.mk e).pushout (ofHom (eW.toLinearMap ∘ₗ v)) := by
   simp [covariantDefectEquivExt1]
 
-/-- **Naturality of the covariant defect as `Ext¹` in the sequence.** For a morphism `(a₁, a₂, f)`
-from `K ⟶ P ⟶ M` to `K' ⟶ P' ⟶ M'`, precomposition with `a₁` on defects is base change along
-`f`. -/
+/-- *Naturality of the covariant defect as $`\operatorname{Ext}^1` in the sequence.* For a morphism
+$`(a_1, a_2, f)` from $`K \longrightarrow P \longrightarrow M` to
+$`K' \longrightarrow P' \longrightarrow M'`, precomposition with {lean}`a₁` on defects is base
+change along {lean}`f`. -/
 theorem covariantDefectEquivExt1_map {M' K' : ModuleCat.{t} A}
     (e' : (ExactStructure.abelian _).Extension M' K')
     (he' : (ExactStructure.abelian _).isProjective e'.obj) {a₁ : K ⟶ K'} {a₂ : e.obj ⟶ e'.obj}
@@ -302,8 +331,9 @@ theorem covariantDefectEquivExt1_map {M' K' : ModuleCat.{t} A}
       Ext1.pushout_pullback, ← Ext1.pushout_mk_eq_pullback_mk a₂ h₁ h₂.symm, Ext1.pushout_pushout]
     congr 1
 
-/-- **Naturality of the covariant defect as `Ext¹` in the test module.** For `g : W → W'` and
-`W' ≃ B'`, postcomposition with `g` on defects is cobase change along the induced `B ⟶ B'`. -/
+/-- *Naturality of the covariant defect as $`\operatorname{Ext}^1` in the test module.* For
+$`g : W \to W'` and $`W' \simeq B'`, postcomposition with {lean}`g` on defects is cobase change
+along the induced $`B \longrightarrow B'`. -/
 theorem covariantDefectEquivExt1_homCokernelMap {W' : Type z'} [AddCommGroup W'] [Module A W']
     [Module R W'] [IsScalarTower R A W'] {B' : ModuleCat.{t} A} (eW' : W' ≃ₗ[A] B')
     (g : W →ₗ[A] W') (y : covariantDefect R e.f.hom W) :

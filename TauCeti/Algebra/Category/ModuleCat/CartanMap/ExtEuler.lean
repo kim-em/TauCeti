@@ -9,36 +9,42 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import TauCeti.Algebra.Category.ModuleCat.Algebra
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Numerical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler form between projective and finitely generated modules
 
-Let `A` be a finite-dimensional algebra over a field `k`. A finitely generated projective
-`A`-module `P` has no higher `Ext`, and its Hom space into a finitely generated module `M` is
-finite-dimensional. Hence every such pair is Euler-admissible, with
-`χ(P, M) = dim_k Hom_A(P, M)`, and the Ext-Euler characteristic descends to a bilinear form
+Let $`A` be a finite-dimensional algebra over a field $`k`. A finitely generated projective
+$`A`-module $`P` has no higher $`\operatorname{Ext}`, and its Hom space into a finitely generated
+module $`M` is finite-dimensional. Hence every such pair is Euler-admissible, with
+$`\chi(P, M) = \dim_k \operatorname{Hom}_A(P, M)`, and the Ext-Euler characteristic descends to a
+bilinear form
 
-```text
+```
 χ : K₀(proj A) × G₀(mod A) ⟶ ℤ
 ```
 
-on the two Grothendieck groups between which the Cartan map `TauCeti.cartanMap` runs. No
-finiteness of the global dimension is needed: only projectives occur in the first argument. This
-is the ungraded counterpart of `TauCeti.gradedProjectiveExtEuler`.
+on the two Grothendieck groups between which the Cartan map {name}`TauCeti.cartanMap` runs. No
+finiteness of the global dimension is needed: only projectives occur in the first argument. This is
+the ungraded counterpart of
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ExtEuler.Basic")}`TauCeti.gradedProjectiveExtEuler`.
 
 ## Main definitions
 
-* `TauCeti.projectiveExtEuler`: the Euler form `K₀(proj A) × G₀(mod A) → ℤ`.
+* {forward}`TauCeti.projectiveExtEuler`: the Euler form
+  $`K_0(\operatorname{proj}(A)) \times G_0(\operatorname{mod}(A)) \to \mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.isEulerAdmissibleOn_finiteProjectiveModules_isFG`: finitely generated projectives and
-  finitely generated modules form Euler-admissible pairs.
-* `TauCeti.projectiveExtEuler_of_of`: on classes, the form is the Hom dimension
-  `dim_k Hom_A(P, M)`.
-* `TauCeti.extEulerPairing_cartanMap`: when every pair of finitely generated modules is
-  Euler-admissible, the Ext-Euler pairing of `G₀(mod A)` with itself, evaluated on the Cartan image
-  of a projective class `x`, is `χ(x, -)`.
+* {forward}`TauCeti.isEulerAdmissibleOn_finiteProjectiveModules_isFG`: finitely generated
+  projectives and finitely generated modules form Euler-admissible pairs.
+* {forward}`TauCeti.projectiveExtEuler_of_of`: on classes, the form is the Hom dimension
+  $`\dim_k \operatorname{Hom}_A(P, M)`.
+* {forward}`TauCeti.extEulerPairing_cartanMap`: when every pair of finitely generated modules is
+  Euler-admissible, the Ext-Euler pairing of $`G_0(\operatorname{mod}(A))` with itself, evaluated on
+  the Cartan image of a projective class $`x`, is $`\chi(x, -)`.
 
 ## References
 
@@ -59,8 +65,8 @@ universe u
 variable (k : Type*) [Field k] (A : Type u) [Ring A] [Algebra k A] [Module.Finite k A]
 
 /-- Over a finite-dimensional algebra, a finitely generated projective module and a finitely
-generated module form an Euler-admissible pair: the projective has no higher `Ext`, and the Hom
-space between two finitely generated modules is finite-dimensional. -/
+generated module form an Euler-admissible pair: the projective has no higher $`\operatorname{Ext}`,
+and the Hom space between two finitely generated modules is finite-dimensional. -/
 theorem isEulerAdmissibleOn_finiteProjectiveModules_isFG :
     IsEulerAdmissibleOn.{u} k (finiteProjectiveModules A) (ModuleCat.isFG A) :=
   isEulerAdmissibleOn_of_projective k (finiteProjectiveModules_le_categoryTheory_isProjective A)
@@ -69,9 +75,10 @@ theorem isEulerAdmissibleOn_finiteProjectiveModules_isFG :
       have : Module.Finite A Y := (ModuleCat.isFG_iff Y).mp hY
       inferInstance
 
-/-- **The Euler form between projective and finitely generated modules**,
-`K₀(proj A) × G₀(mod A) → ℤ`. Its value on two classes is the Ext-Euler characteristic, which is
-the Hom dimension `dim_k Hom_A(P, M)` by `TauCeti.projectiveExtEuler_of_of`. -/
+/-- *The Euler form between projective and finitely generated modules*,
+$`K_0(\operatorname{proj}(A)) \times G_0(\operatorname{mod}(A)) \to \mathbb{Z}`. Its value on two
+classes is the Ext-Euler characteristic, which is the Hom dimension
+$`\dim_k \operatorname{Hom}_A(P, M)` by {forward}`TauCeti.projectiveExtEuler_of_of`. -/
 noncomputable def projectiveExtEuler :
     ExactK0.{u} (finiteProjectiveModulesExactStructure A) →ₗ[ℤ]
       ExactK0.{u} (finiteModulesExactStructure A) →ₗ[ℤ] ℤ :=
@@ -81,8 +88,8 @@ noncomputable def projectiveExtEuler :
     (finiteModulesExactK0Equiv A).toIntLinearEquiv.toLinearMap
 
 /-- The Euler form is the Ext-Euler pairing of the two extension-closed subcategories of
-`ModuleCat A`, read through `TauCeti.finiteProjectiveModulesExactK0Equiv` and
-`TauCeti.finiteModulesExactK0Equiv`. -/
+{lean}`ModuleCat A`, read through {name}`TauCeti.finiteProjectiveModulesExactK0Equiv` and
+{name}`TauCeti.finiteModulesExactK0Equiv`. -/
 theorem projectiveExtEuler_apply (x : ExactK0.{u} (finiteProjectiveModulesExactStructure A))
     (y : ExactK0.{u} (finiteModulesExactStructure A)) :
     projectiveExtEuler k A x y =
@@ -92,8 +99,9 @@ theorem projectiveExtEuler_apply (x : ExactK0.{u} (finiteProjectiveModulesExactS
   simp only [projectiveExtEuler, LinearMap.compl₁₂_apply, LinearEquiv.coe_toLinearMap,
     AddEquiv.coe_toIntLinearEquiv, extEulerBilinear_apply]
 
-/-- **The Euler form on classes is the Hom dimension**: `χ([P], [M]) = dim_k Hom_A(P, M)` for a
-finitely generated projective `P` and a finitely generated module `M`. -/
+/-- *The Euler form on classes is the Hom dimension*:
+$`\chi([P], [M]) = \dim_k \operatorname{Hom}_A(P, M)` for a finitely generated projective {lean}`P`
+and a finitely generated module {lean}`M`. -/
 @[simp]
 theorem projectiveExtEuler_of_of (P : (finiteProjectiveModules A).FullSubcategory)
     (M : FGModuleCat.{u} A) :
@@ -104,9 +112,10 @@ theorem projectiveExtEuler_of_of (P : (finiteProjectiveModules A).FullSubcategor
     finiteModulesExactK0Equiv_of, extEulerPairing_of_of, extEuler_projective,
     (ModuleCat.homLinearEquiv (S := k)).finrank_eq]
 
-/-- **The Euler form is compatible with the Cartan map**: if every pair of finitely generated
-modules is Euler-admissible, then the Ext-Euler pairing of `G₀(mod A)` with itself, evaluated on
-the Cartan image of a projective class `x` and on a module class `y`, is `χ(x, y)`. -/
+/-- *The Euler form is compatible with the Cartan map*: if every pair of finitely generated modules
+is Euler-admissible, then the Ext-Euler pairing of $`G_0(\operatorname{mod}(A))` with itself,
+evaluated on the Cartan image of a projective class {lean}`x` and on a module class {lean}`y`, is
+$`\chi(x, y)`. -/
 @[simp]
 theorem extEulerPairing_cartanMap
     (h : IsEulerAdmissibleOn.{u} k (ModuleCat.isFG A) (ModuleCat.isFG A))

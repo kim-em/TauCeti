@@ -10,38 +10,47 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.CategoryTheory.Elementwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categories of Lie algebras and finite-dimensional Lie algebras
 
-`TauCeti.LieAlgCat R` bundles Lie algebras over `R`, with Lie homomorphisms as morphisms.
-`TauCeti.FGLieAlgCat R` is its full subcategory of algebras finite as modules. Over a field,
-these are precisely the finite-dimensional Lie algebras.
+{forward}`TauCeti.LieAlgCat` $`R` bundles Lie algebras over $`R`, with Lie homomorphisms as
+morphisms. {forward}`TauCeti.FGLieAlgCat` $`R` is its full subcategory of algebras finite as
+modules. Over a field, these are precisely the finite-dimensional Lie algebras.
 
 The finite-dimensional real subcategory is the codomain for differentiation of Lie groups
 and smooth homomorphisms.
 
 ## Main definitions and results
 
-* `TauCeti.LieAlgCat`: the bundled category, with object constructor `of`.
-* `TauCeti.LieAlgCat.isFG` and `TauCeti.FGLieAlgCat`: the finite-generation property and
-  its full subcategory, with object constructor `FGLieAlgCat.of`.
-* `TauCeti.LieAlgCat.Hom.hom` and `TauCeti.LieAlgCat.ofHom`: conversions between
+* {forward}`TauCeti.LieAlgCat`: the bundled category, with object constructor
+  {forward_lean (ns := TauCeti.LieAlgCat.Hom)}`of`.
+* {forward}`TauCeti.LieAlgCat.isFG` and {forward}`TauCeti.FGLieAlgCat`: the finite-generation
+  property and its full subcategory, with object constructor
+  {forward (full := TauCeti.FGLieAlgCat.of)}`FGLieAlgCat.of`.
+* {forward}`TauCeti.LieAlgCat.Hom.hom` and {forward}`TauCeti.LieAlgCat.ofHom`: conversions between
   categorical morphisms and Lie homomorphisms.
-* `TauCeti.LieAlgCat.hom_id`, `TauCeti.LieAlgCat.hom_comp`: identity and composition
-  of the underlying Lie homomorphisms.
-* `TauCeti.LieAlgCat.hom_ofHom`, `TauCeti.LieAlgCat.ofHom_hom`: the conversion laws.
-* `TauCeti.LieAlgCat.ofHom_id`, `TauCeti.LieAlgCat.ofHom_comp`: conversion preserves
-  identities and composition.
-* `TauCeti.LieAlgCat.hom_ext`: equality of morphisms from their Lie homomorphisms.
-* `LieEquiv.toLieAlgCatIso` and `CategoryTheory.Iso.toLieEquiv`: conversion between Lie
-  equivalences and categorical isomorphisms, with inverse-application and round-trip laws.
+* {forward}`TauCeti.LieAlgCat.hom_id`, {forward}`TauCeti.LieAlgCat.hom_comp`: identity and
+  composition of the underlying Lie homomorphisms.
+* {forward}`TauCeti.LieAlgCat.hom_ofHom`, {forward}`TauCeti.LieAlgCat.ofHom_hom`: the conversion
+  laws.
+* {forward}`TauCeti.LieAlgCat.ofHom_id`, {forward}`TauCeti.LieAlgCat.ofHom_comp`: conversion
+  preserves identities and composition.
+* {forward}`TauCeti.LieAlgCat.hom_ext`: equality of morphisms from their Lie homomorphisms.
+* {forward}`LieEquiv.toLieAlgCatIso` and {forward}`CategoryTheory.Iso.toLieEquiv`: conversion
+  between Lie equivalences and categorical isomorphisms, with inverse-application and round-trip
+  laws.
 
 ## References
 
-* Mathlib's `Mathlib.Algebra.Category.AlgCat.Basic`, for the concrete-category construction.
-* Mathlib's `Mathlib.Algebra.Category.FGModuleCat.Basic`, for the finite-subcategory construction.
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* Mathlib's {module -checked}`Mathlib.Algebra.Category.AlgCat.Basic`, for the concrete-category
+  construction.
+* Mathlib's {module -checked}`Mathlib.Algebra.Category.FGModuleCat.Basic`, for the
+  finite-subcategory construction.
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Corollary 3.44, for the real finite-dimensional category.
 -/
 
@@ -59,7 +68,7 @@ structure LieAlgCat (R : Type r) [CommRing R] where
   carrier : Type u
   /-- The additive group and Lie bracket. -/
   [lieRing : LieRing carrier]
-  /-- The Lie algebra structure over `R`. -/
+  /-- The Lie algebra structure over {lean}`R`. -/
   [lieAlgebra : LieAlgebra R carrier]
 
 attribute [instance] LieAlgCat.lieRing LieAlgCat.lieAlgebra
@@ -77,7 +86,7 @@ abbrev of (R : Type r) [CommRing R] (L : Type u) [LieRing L] [LieAlgebra R L] : 
 /-- A Lie homomorphism between bundled Lie algebras. -/
 @[ext]
 structure Hom (L K : LieAlgCat.{u} R) where
-  /-- The underlying Lie homomorphism. Use `Hom.hom` to access it. -/
+  /-- The underlying Lie homomorphism. Use {forward}`Hom.hom` to access it. -/
   hom' : L →ₗ⁅R⁆ K
 
 instance : Category (LieAlgCat.{u} R) where

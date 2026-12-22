@@ -8,25 +8,31 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Monoidal
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.ScalarChange
 public import TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar extension as a ring homomorphism on split `K₀`
+# Scalar extension as a ring homomorphism on split $`K_0`
 
-For commutative rings `R` and `S`, extension of scalars along any ring homomorphism `f : R →+* S`
-upgrades `SplitK0.map f.finiteProjectiveModulesExtendScalars` to a ring homomorphism
-`RingHom.finiteProjectiveModulesSplitK0Extend : K₀(proj R) →+* K₀(proj S)`, functorial in `f`.
+For commutative rings $`R` and $`S`, extension of scalars along any ring homomorphism
+$`f \colon R \to S` upgrades {name}`TauCeti.SplitK0.map` applied to
+{name}`RingHom.finiteProjectiveModulesExtendScalars` of $`f` to a ring homomorphism
+{forward}`RingHom.finiteProjectiveModulesSplitK0Extend` from $`K_0(\operatorname{proj} R)` to
+$`K_0(\operatorname{proj} S)`, functorial in $`f`.
 
 ## Main definitions
 
-* `RingHom.finiteProjectiveModulesSplitK0Extend`: the ring homomorphism
-  `K₀(proj R) →+* K₀(proj S)` induced by scalar extension along `f : R →+* S`.
+* {forward}`RingHom.finiteProjectiveModulesSplitK0Extend`: the ring homomorphism from
+  $`K_0(\operatorname{proj} R)` to $`K_0(\operatorname{proj} S)` induced by scalar extension along
+  $`f \colon R \to S`.
 
 ## Main results
 
-* `RingHom.finiteProjectiveModulesSplitK0Extend_toAddMonoidHom`,
-  `RingHom.finiteProjectiveModulesSplitK0Extend_of`,
-  `RingHom.finiteProjectiveModulesSplitK0Extend_id`, and
-  `RingHom.finiteProjectiveModulesSplitK0Extend_comp`: underlying additive map, action on
+* {forward}`RingHom.finiteProjectiveModulesSplitK0Extend_toAddMonoidHom`,
+  {forward}`RingHom.finiteProjectiveModulesSplitK0Extend_of`,
+  {forward}`RingHom.finiteProjectiveModulesSplitK0Extend_id`, and
+  {forward}`RingHom.finiteProjectiveModulesSplitK0Extend_comp`: underlying additive map, action on
   generators, and functoriality.
 -/
 
@@ -43,7 +49,7 @@ open TauCeti
 
 variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
 
-/-- Scalar extension preserves multiplication on split `K₀` of finitely generated projective
+/-- Scalar extension preserves multiplication on split $`K_0` of finitely generated projective
 modules over commutative rings. -/
 private theorem map_extendScalars_mul (f : R →+* S) :
     ∀ x y : SplitK0.{u} (finiteProjectiveModules R).FullSubcategory,
@@ -66,9 +72,10 @@ private theorem map_extendScalars_mul (f : R →+* S) :
               (f.finiteProjectiveModulesExtendScalarsObjEquiv Q)).trans
             (eqToIso (FiniteProjectiveModules.tensorObj_obj S _ _)).symm.toLinearEquiv)))
 
-/-- **Extension of scalars as a ring homomorphism on split `K₀`.** For commutative rings, a ring
-homomorphism `f : R →+* S` induces a ring homomorphism
-`K₀(proj R) →+* K₀(proj S)` extending `SplitK0.map f.finiteProjectiveModulesExtendScalars`. -/
+/-- *Extension of scalars as a ring homomorphism on split $`K_0`.* For commutative rings, a ring
+homomorphism {lean}`f : R →+* S` induces a ring homomorphism from $`K_0(\operatorname{proj} R)` to
+$`K_0(\operatorname{proj} S)` extending {name}`TauCeti.SplitK0.map` applied to
+{name}`RingHom.finiteProjectiveModulesExtendScalars` of $`f`. -/
 noncomputable def finiteProjectiveModulesSplitK0Extend (f : R →+* S) :
     SplitK0.{u} (finiteProjectiveModules R).FullSubcategory →+*
       SplitK0.{u} (finiteProjectiveModules S).FullSubcategory where

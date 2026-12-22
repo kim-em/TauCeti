@@ -14,15 +14,17 @@ import TauCeti.Algebra.Category.ModuleCat.MatlisDuality.HomCokernel
 import TauCeti.Algebra.Homology.Ext.Copresentation
 import TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Injective
 
+set_option doc.verso true
+
 /-!
 # Computing the right transpose by Ext¹ of the Matlis duals
 
-Dualizing a length-one projective resolution gives an injective copresentation. When the
-right regular module has finite length over `R` and the injective coefficient module `E`
-satisfies `length_R Hom_R(R/𝔪, E) = 1` for every maximal ideal `𝔪`, the covariant
-Hom-cokernel comparison identifies the transpose of a right module `N` with `Ext¹(D A, D N)`.
-The left action comes from pullback along duals of left multiplications on the right regular
-module.
+Dualizing a length-one projective resolution gives an injective copresentation. When the right
+regular module has finite length over $`R` and the injective coefficient module $`E` satisfies
+$`\operatorname{length}_R \operatorname{Hom}_R(R/\mathfrak{m}, E) = 1` for every maximal ideal
+$`\mathfrak{m}`, the covariant Hom-cokernel comparison identifies the transpose of a right module
+$`N` with $`\operatorname{Ext}^1(D A, D N)`. The left action comes from pullback along duals of left
+multiplications on the right regular module.
 -/
 
 public section
@@ -52,11 +54,11 @@ attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_mod
 variable (hB : @IsFiniteLength R _ (ModuleCat.of Aᵐᵒᵖ (ULift.{max u v} A)) _
   (ModuleCat.moduleOfAlgebra R (ModuleCat.of Aᵐᵒᵖ (ULift.{max u v} A))))
 
-/-- The transpose of a length-one right projective resolution computes `Ext¹(D A, D N)`
-via the dual injective copresentation. The coefficient module is injective over `R`,
-with a length-one socle over each residue field, and the right regular module has finite
-length over `R`. For a resolution of `N = D M`, this gives the Ext computation of the
-inverse Auslander–Reiten translate of `M`. -/
+/-- The transpose of a length-one right projective resolution computes
+$`\operatorname{Ext}^1(D A, D N)` via the dual injective copresentation. The coefficient module is
+injective over {lean}`R`, with a length-one socle over each residue field, and the right regular
+module has finite length over {lean}`R`. For a resolution of $`N = D M`, this gives the Ext
+computation of the inverse Auslander–Reiten translate of $`M`. -/
 noncomputable def rightTransposeEquivExtDual (hp : Function.Injective Q.p) :
     Q.rightTranspose ≃ₗ[R] Ext (D (ModuleCat.of Aᵐᵒᵖ (ULift.{max u v} A))) (D N) 1 := by
   have := injective_dual_shortComplex_X₂.{u, v, w, a} R E Q
@@ -134,8 +136,8 @@ theorem rightTransposeEquivExtDual_naturality {N' : ModuleCat.{max a u v} Aᵐ�
   rw [rightTransposeRep_eq] at h
   exact h
 
-/-- The dual Ext computation as an equivalence of left `A`-modules under the same
-finite-length and dualizing-coefficient hypotheses as `rightTransposeEquivExtDual`. -/
+/-- The dual Ext computation as an equivalence of left {lean}`A`-modules under the same
+finite-length and dualizing-coefficient hypotheses as {name}`rightTransposeEquivExtDual`. -/
 noncomputable def rightTransposeLinearEquivExtDual (hp : Function.Injective Q.p) :
     Q.rightTranspose ≃ₗ[A]
       ExtWithSourceAction (matlisDualRightRegularEnd.{u, v, w, a} R E (A := A)) (D N) 1 :=

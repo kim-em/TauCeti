@@ -12,18 +12,20 @@ public import TauCeti.LinearAlgebra.Submodule.Quotient
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 
+set_option doc.verso true
+
 /-!
 # The injectively trivial part of the Auslander–Reiten pairing
 
-A morphism `N → D Tr(f)` factors through an injective object exactly when its
-Nakayama Hom functional belongs to the image of dual restriction to `ker f`.
-This identifies the subspace killed on the Hom side of Auslander–Reiten duality.
-The cocycle pairing kills exactly the same morphisms as the injective stable quotient.
-It therefore identifies injective stable Hom into the translate with the scalar dual
-of Hom cocycles modulo coboundaries, naturally in the coefficient module.
-Descending cocycles to the presenting image identifies this quotient with `Ext¹`
-of the cokernel. Thus the pairing gives Auslander–Reiten duality
-`stableHom(N, D Tr(f)) ≃ D Ext¹(coker f,N)`, with Hom taken modulo injectives.
+A morphism $`N \to D \operatorname{Tr}(f)` factors through an injective object exactly when its
+Nakayama Hom functional belongs to the image of dual restriction to $`\ker f`. This identifies the
+subspace killed on the Hom side of Auslander–Reiten duality. The cocycle pairing kills exactly the
+same morphisms as the injective stable quotient. It therefore identifies injective stable Hom into
+the translate with the scalar dual of Hom cocycles modulo coboundaries, naturally in the coefficient
+module. Descending cocycles to the presenting image identifies this quotient with
+$`\operatorname{Ext}^1` of the cokernel. Thus the pairing gives Auslander–Reiten duality
+$`\operatorname{stableHom}(N, D \operatorname{Tr}(f)) \simeq D \operatorname{Ext}^1(\operatorname{coker} f, N)`,
+with Hom taken modulo injectives.
 
 The statement uses the existing injective stable category of modules and
 does not depend on a choice of injective envelope. It applies to arbitrary algebras
@@ -31,7 +33,7 @@ over a field and maps between finite projectives, without minimality or exactnes
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 
@@ -49,8 +51,8 @@ variable {k : Type u} {A : Type v} [Field k] [Ring A] [Algebra k A]
   [AddCommGroup P₀] [Module A P₀] [Module.Finite A P₀] [Module.Projective A P₀]
   [AddCommGroup P₁] [Module A P₁] [Module.Finite A P₁] [Module.Projective A P₁]
 
-/-- Maps into `D Tr(f)` factoring through injective objects correspond exactly to
-the image of dual restriction to the kernel of `f` under the Nakayama Hom pairing. -/
+/-- Maps into $`D \operatorname{Tr}(f)` factoring through injective objects correspond exactly to
+the image of dual restriction to the kernel of {lean}`f` under the Nakayama Hom pairing. -/
 theorem auslanderReitenTranslate_injectiveStableFunctor_map_eq_zero_iff
     (f : P₁ →ₗ[A] P₀) (N : ModuleCat.{max u v w} A)
     (g : N →ₗ[A] AuslanderReitenTranslate k k f) :
@@ -86,7 +88,7 @@ theorem auslanderReitenCocyclePairing_eq_zero_iff_injectiveStableFunctor_map_eq_
   rw [auslanderReitenCocyclePairing_eq_zero_iff,
     auslanderReitenTranslate_injectiveStableFunctor_map_eq_zero_iff]
 
-/-- Injective stable Hom into `D Tr(f)` is the scalar dual of Hom cocycles modulo
+/-- Injective stable Hom into $`D \operatorname{Tr}(f)` is the scalar dual of Hom cocycles modulo
 coboundaries. This comparison does not choose an injective embedding. -/
 noncomputable def auslanderReitenStableHomEquiv
     (f : P₁ →ₗ[A] P₀) (N : ModuleCat.{max u v w} A) :
@@ -162,8 +164,8 @@ theorem auslanderReitenStableHomEquiv_naturality
     auslanderReitenStableHomEquiv_map]
   exact (auslanderReitenCocyclePairing_naturality f g.hom h.hom).symm
 
-/-- Auslander–Reiten duality: injective stable Hom into `D Tr(f)` is the scalar
-dual of the first extension group of the cokernel of `f`. -/
+/-- Auslander–Reiten duality: injective stable Hom into $`D \operatorname{Tr}(f)` is the scalar
+dual of the first extension group of the cokernel of {lean}`f`. -/
 noncomputable def auslanderReitenExtEquiv
     (f : P₁ →ₗ[A] P₀) (N : ModuleCat.{max u v w} A) :
     ((ExactStructure.abelian (ModuleCat.{max u v w} A)).injectiveStableFunctor.obj N ⟶

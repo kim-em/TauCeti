@@ -8,31 +8,35 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.DualTensorIhom
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 import TauCeti.LinearAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dualizable modules and finite projectivity
 
-An `R`-module is dualizable in the symmetric monoidal category `ModuleCat R` exactly when it
-is finite projective. Under the internal-Hom identification, the categorical dual-tensor map
-is Mathlib's `dualTensorHom`; invertibility at the module itself supplies a finite dual basis,
+An $`R`-module is dualizable in the symmetric monoidal category {name}`ModuleCat` over $`R` exactly
+when it is finite projective. Under the internal-Hom identification, the categorical dual-tensor map
+is Mathlib's {name}`dualTensorHom`; invertibility at the module itself supplies a finite dual basis,
 and Mathlib's dual-basis criterion yields finite projectivity. Conversely, a finite projective
-module has an invertible contraction, so the categorical dual-basis criterion constructs its
-dual.
+module has an invertible contraction, so the categorical dual-basis criterion constructs its dual.
 
 This is the affine algebraic criterion used in comparing finite locally free sheaves with
 dualizable quasicoherent sheaves.
 
-A finite projective module also forms an exact pairing with its algebraic dual `Module.Dual R M`
-(`ModuleCat.exactPairingDual`), transported from the internal-Hom dual. Its evaluation is
-`f ⊗ m ↦ f m`, and its coevaluation is a finite dual basis: under `M ⊗ M^∨ ≅ End M` it is the
-identity. More generally, the coevaluation of every exact pairing `(M, Y)` is a finite dual basis
-of `M` for the functionals `m ↦ ε(y ⊗ m)` (`ModuleCat.dualTensorHom_comm_lTensor_coevaluation`).
+A finite projective module also forms an exact pairing with its algebraic dual {name}`Module.Dual`
+of $`M` over $`R` ({forward}`ModuleCat.exactPairingDual`), transported from the internal-Hom dual.
+Its evaluation is $`f \otimes m \mapsto f m`, and its coevaluation is a finite dual basis: under
+$`M \otimes M^\vee \cong \operatorname{End}(M)` it is the identity. More generally, the coevaluation
+of every exact pairing $`(M, Y)` is a finite dual basis of $`M` for the functionals
+$`m \mapsto \varepsilon(y \otimes m)`
+({forward}`ModuleCat.dualTensorHom_comm_lTensor_coevaluation`).
 
 A module identified with the ring has its internal Hom into the unit, which is its dual when it
-is finite projective, identified with the ring by evaluation at the element corresponding to `1`
-(`ModuleCat.ihomObjUnitIsoOfIsoSelf`).
+is finite projective, identified with the ring by evaluation at the element corresponding to $`1`
+({forward}`ModuleCat.ihomObjUnitIsoOfIsoSelf`).
 
-The dual-basis criterion used here is from Mathlib's `LinearAlgebra.Contraction`.
+The dual-basis criterion used here is from Mathlib's {module}`Mathlib.LinearAlgebra.Contraction`.
 -/
 
 public section
@@ -56,7 +60,7 @@ noncomputable instance hasLeftDualOfFiniteProjective
   exact exactPairingOfIsIsoDualTensorIhom (Y := M)
 
 /-- A finite projective module also has a right dual in the symmetric monoidal category
-`ModuleCat R`. -/
+{lean}`ModuleCat R`. -/
 noncomputable instance hasRightDualOfFiniteProjective
     [Module.Finite R M] [Module.Projective R M] : HasRightDual M :=
   BraidedCategory.hasRightDualOfHasLeftDual
@@ -75,16 +79,16 @@ theorem rightDual_of_finite_projective
     HasRightDual.rightDual (X := M) = (ihom M).obj (𝟙_ (ModuleCat.{u} R)) :=
   rfl
 
-/-- A finite projective module and its algebraic dual `Module.Dual R M` form an exact pairing,
-transported from the internal-Hom right dual along `ModuleCat.homLinearEquiv`. Its evaluation is
-`f ⊗ m ↦ f m` (`ModuleCat.evaluation_dual_tmul`). -/
+/-- A finite projective module and its algebraic dual {lean}`Module.Dual R M` form an exact pairing,
+transported from the internal-Hom right dual along {name}`ModuleCat.homLinearEquiv`. Its evaluation
+is $`f \otimes m \mapsto f m` ({forward}`ModuleCat.evaluation_dual_tmul`). -/
 noncomputable instance exactPairingDual [Module.Finite R M] [Module.Projective R M] :
     ExactPairing M (ModuleCat.of R (Module.Dual R M)) :=
   exactPairingCongrRight (X := M) (Y' := Mᘁ)
     (ModuleCat.homLinearEquiv.toModuleIso :
       (M ⟶[ModuleCat.{u} R] (𝟙_ (ModuleCat.{u} R))) ≅ ModuleCat.of R (Module.Dual R M)).symm
 
-/-- The evaluation of the algebraic dual is `f ⊗ m ↦ f m`. -/
+/-- The evaluation of the algebraic dual is $`f \otimes m \mapsto f m`. -/
 @[simp]
 theorem evaluation_dual_tmul [Module.Finite R M] [Module.Projective R M]
     (f : Module.Dual R M) (m : M) :
@@ -108,10 +112,12 @@ theorem evaluation_dual_tmul [Module.Finite R M] [Module.Projective R M]
   -- lemma does not fire through the `ModuleCat.of` carrier of the dual.
   rfl
 
-/-- The coevaluation of any exact pairing `(M, Y)` is a finite dual basis of `M`: writing it as
-`1 ↦ ∑ mᵢ ⊗ yᵢ`, every `x : M` is `∑ ε(yᵢ ⊗ x) • mᵢ`. Equivalently, after each `yᵢ` is sent to
-the functional `m ↦ ε(yᵢ ⊗ m)`, the coevaluation is the identity under the identification of
-`M ⊗ M^∨` with `End M`, `m ⊗ f ↦ (x ↦ f x • m)`. -/
+/-- The coevaluation of any exact pairing $`(M, Y)` is a finite dual basis of {lean}`M`: writing it
+as $`1 \mapsto \sum_i m_i \otimes y_i`, every $`x : M` is
+$`\sum_i \varepsilon(y_i \otimes x) \cdot m_i`. Equivalently, after each $`y_i` is sent to the
+functional $`m \mapsto \varepsilon(y_i \otimes m)`, the coevaluation is the identity under the
+identification of $`M \otimes M^\vee` with {lean}`End M`,
+$`m \otimes f \mapsto (x \mapsto f x \cdot m)`. -/
 theorem dualTensorHom_comm_lTensor_coevaluation {Y : ModuleCat.{u} R} [ExactPairing M Y] :
     dualTensorHom R M M (TensorProduct.comm R M (Module.Dual R M)
       (((TensorProduct.mk R Y M).compr₂ (ε_ M Y).hom).lTensor M ((η_ M Y).hom 1))) =
@@ -125,7 +131,8 @@ theorem dualTensorHom_comm_lTensor_coevaluation {Y : ModuleCat.{u} R} [ExactPair
   exact (LinearMap.dualTensorHom_comm_lTensor_apply (ε_ M Y).hom ((η_ M Y).hom 1) x).trans h
 
 /-- The coevaluation of the algebraic dual is a finite dual basis: under the identification of
-`M ⊗ M^∨` with `End M`, `m ⊗ f ↦ (x ↦ f x • m)`, it is the identity. -/
+$`M \otimes M^\vee` with {lean}`End M`, $`m \otimes f \mapsto (x \mapsto f x \cdot m)`, it is the
+identity. -/
 theorem dualTensorHom_comm_coevaluation_dual [Module.Finite R M] [Module.Projective R M] :
     dualTensorHom R M M (TensorProduct.comm R M (Module.Dual R M)
       ((η_ M (ModuleCat.of R (Module.Dual R M))).hom 1)) = LinearMap.id := by
@@ -152,7 +159,7 @@ theorem finite_projective_of_hasRightDual [HasRightDual M] :
   let _ : HasLeftDual M := BraidedCategory.hasLeftDualOfHasRightDual
   exact ModuleCat.finite_projective_of_hasLeftDual M
 
-/-- An `R`-module is dualizable if and only if it is finite projective. -/
+/-- An {lean}`R`-module is dualizable if and only if it is finite projective. -/
 theorem nonempty_hasLeftDual_iff_finite_projective :
     Nonempty (HasLeftDual M) ↔ Module.Finite R M ∧ Module.Projective R M := by
   constructor
@@ -164,7 +171,7 @@ theorem nonempty_hasLeftDual_iff_finite_projective :
     let _ : Module.Projective R M := hproj
     exact ⟨inferInstance⟩
 
-/-- An `R`-module has a right dual if and only if it is finite projective. -/
+/-- An {lean}`R`-module has a right dual if and only if it is finite projective. -/
 theorem nonempty_hasRightDual_iff_finite_projective :
     Nonempty (HasRightDual M) ↔ Module.Finite R M ∧ Module.Projective R M := by
   constructor
@@ -176,24 +183,26 @@ theorem nonempty_hasRightDual_iff_finite_projective :
     let _ : Module.Projective R M := hproj
     exact ⟨inferInstance⟩
 
-/-- A module `A` identified with the ring by `e` has its internal Hom into the unit identified
-with the ring: a linear functional `φ` is sent to its value at the element of `A` corresponding to
-`1`. When `A` is finite projective, this internal Hom is the right dual `Aᘁ` by definition
-(`ModuleCat.rightDual_of_finite_projective`), and also the left dual. -/
+/-- A module {lean}`A` identified with the ring by {lean}`e` has its internal Hom into the unit
+identified with the ring: a linear functional $`\varphi` is sent to its value at the element of
+{lean}`A` corresponding to $`1`. When {lean}`A` is finite projective, this internal Hom is the right
+dual $`A^{\vee}` by definition ({name}`ModuleCat.rightDual_of_finite_projective`), and also the left
+dual.
+-/
 noncomputable def ihomObjUnitIsoOfIsoSelf {A : ModuleCat.{u} R} (e : A ≅ ModuleCat.of R R) :
     (ihom A).obj (𝟙_ (ModuleCat.{u} R)) ≅ ModuleCat.of R R :=
   (ModuleCat.homLinearEquiv (S := R) ≪≫ₗ e.symm.toLinearEquiv.dualMap ≪≫ₗ
     LinearMap.ringLmapEquivSelf R R R).toModuleIso
 
-/-- `ModuleCat.ihomObjUnitIsoOfIsoSelf e` evaluates a linear functional at the element
-corresponding to `1`. -/
+/-- {lean}`ModuleCat.ihomObjUnitIsoOfIsoSelf e` evaluates a linear functional at the element
+corresponding to $`1`. -/
 theorem ihomObjUnitIsoOfIsoSelf_hom_apply {A : ModuleCat.{u} R} (e : A ≅ ModuleCat.of R R)
     (φ : A ⟶ ModuleCat.of R R) :
     (ihomObjUnitIsoOfIsoSelf e).hom.hom φ = φ.hom (e.inv.hom 1) :=
   (rfl)
 
-/-- The inverse of `ModuleCat.ihomObjUnitIsoOfIsoSelf e` sends `x` to the linear functional that
-multiplies by `x` the scalar corresponding to its argument. -/
+/-- The inverse of {lean}`ModuleCat.ihomObjUnitIsoOfIsoSelf e` sends {lean}`x` to the linear
+functional that multiplies by {lean}`x` the scalar corresponding to its argument. -/
 theorem ihomObjUnitIsoOfIsoSelf_inv_apply {A : ModuleCat.{u} R} (e : A ≅ ModuleCat.of R R)
     (x : R) (v : A) :
     ((ihomObjUnitIsoOfIsoSelf e).inv.hom x : A ⟶ ModuleCat.of R R).hom v = e.hom.hom v * x :=

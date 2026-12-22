@@ -12,36 +12,41 @@ public import TauCeti.Algebra.Category.ModuleCat.Algebra
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 -- Non-public: Fitting's lemma is used only in a proof.
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quiver of irreducible morphisms of an Artin algebra
 
-Let `A` be an Artin algebra, finite as a module over a commutative Artinian ring `R`.
-This file specializes `TauCeti.IrreducibleMorphismQuiver` to the finitely generated `A`-modules,
-`IrreducibleMorphismQuiver R fun M : ModuleCat A ↦ Module.Finite A M`. Its vertices are the
-isomorphism classes of finitely generated indecomposable `A`-modules. Representatives have local
-endomorphism rings by Fitting's lemma over an Artin algebra
-(`TauCeti.isLocalRing_end_of_indecomposable`), so the irreducible morphism spaces between them
-carry the residue division ring actions used to define their valuations.
+Let $`A` be an Artin algebra, finite as a module over a commutative Artinian ring $`R`. This file
+specializes {name}`TauCeti.IrreducibleMorphismQuiver` to the finitely generated $`A`-modules,
+{name}`TauCeti.IrreducibleMorphismQuiver` taken at $`R` with the predicate that $`M` in
+{name}`ModuleCat` $`A` is {name}`Module.Finite` over $`A`. Its vertices are the isomorphism classes
+of finitely generated indecomposable $`A`-modules. Representatives have local endomorphism rings by
+Fitting's lemma over an Artin algebra ({name}`TauCeti.isLocalRing_end_of_indecomposable`), so the
+irreducible morphism spaces between them carry the residue division ring actions used to define
+their valuations.
 
-The Auslander–Reiten translate `ModuleCat.arTranslate`
-is an Auslander–Reiten translation in the sense of `TauCeti.ARTranslation`
-(`ModuleCat.arTranslation`). On isomorphism classes, translation is undefined exactly at the
-projective vertices and bijects the non-projective vertices with the non-injective ones
-(`TauCeti.ARTranslation.existsUnique_translate_eq_some_iff`).
+The Auslander–Reiten translate {name}`ModuleCat.arTranslate` is an Auslander–Reiten translation in
+the sense of {name}`TauCeti.ARTranslation` ({forward}`ModuleCat.arTranslation`). On isomorphism
+classes, translation is undefined exactly at the projective vertices and bijects the non-projective
+vertices with the non-injective ones
+({name}`TauCeti.ARTranslation.existsUnique_translate_eq_some_iff`).
 
-When the base is a field `k`, the arrows of the unvalued quiver index a `k`-basis of `rad / rad²`
-between representatives. These spaces are finite-dimensional (`ModuleCat.finite_hom_of_finite`),
-and `TauCeti.IsRepresentationFinite.finite_irreducibleMorphismQuiver_arrows` gives finitely many
-arrows in total for a representation-finite algebra. For `A = kQ/I` over an algebraically closed
-field this is the underlying quiver of the Auslander–Reiten quiver of `A`. Ordinary linear duality
-is the case where the dualizing module is `k` itself.
+When the base is a field $`k`, the arrows of the unvalued quiver index a $`k`-basis of
+$`\operatorname{rad} / \operatorname{rad}^2` between representatives. These spaces are
+finite-dimensional ({name}`ModuleCat.finite_hom_of_finite`), and
+{forward}`TauCeti.IsRepresentationFinite.finite_irreducibleMorphismQuiver_arrows` gives finitely
+many arrows in total for a representation-finite algebra. For $`A = kQ/I` over an algebraically
+closed field this is the underlying quiver of the Auslander–Reiten quiver of $`A`. Ordinary linear
+duality is the case where the dualizing module is $`k` itself.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Vol. I (2006), IV.4.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), VII.1.
 -/
 
@@ -95,9 +100,9 @@ variable (R : Type u) (A : Type v) [CommRing R] [IsArtinianRing R] [Ring A] [Alg
   (E : Type u) [AddCommGroup E] [Module R E] [Module.Injective R E]
   (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 
-/-- The Auslander–Reiten translate `D Tr` for an Artin algebra, as a partial translation on
-isomorphism classes of finitely generated indecomposable modules. The dual is taken into the
-injective base module `E`, with the Matlis dualizing condition `hE`. -/
+/-- The Auslander–Reiten translate $`D \operatorname{Tr}` for an Artin algebra, as a partial
+translation on isomorphism classes of finitely generated indecomposable modules. The dual is taken
+into the injective base module {lean}`E`, with the Matlis dualizing condition {lean}`hE`. -/
 noncomputable def arTranslation :
     ARTranslation fun M : ModuleCat.{max u v w} A ↦ Module.Finite A M where
   obj M _ := arTranslate R E M

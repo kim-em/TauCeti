@@ -14,48 +14,58 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 public import Mathlib.RingTheory.Finiteness.Prod
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 public import TauCeti.Algebra.Lie.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categories of Lie modules and of finite Lie modules
 
-For a Lie algebra `L` over a commutative ring `R`, `TauCeti.LieModuleCat R L` bundles the
-`L`-modules over `R`, with morphisms the morphisms of Lie modules `M →ₗ⁅R,L⁆ N`.
-`TauCeti.FGLieModuleCat R L` is its full subcategory of modules finite over `R`; over a field
-these are the finite-dimensional representations of `L`.
+For a Lie algebra $`L` over a commutative ring $`R`, {forward}`TauCeti.LieModuleCat` of $`R` and
+$`L` bundles the $`L`-modules over $`R`, with morphisms the morphisms of Lie modules the $`R`-linear
+maps from $`M` to $`N` commuting with the action of $`L`. {forward}`TauCeti.FGLieModuleCat` of $`R`
+and $`L` is its full subcategory of modules finite over $`R`; over a field these are the
+finite-dimensional representations of $`L`.
 
 Both categories are preadditive, with the pointwise addition of morphisms, and have binary
-biproducts, given by the product `M × N` with its componentwise action
-(`TauCeti.Prod.instLieRingModule`). These are the structures the split Grothendieck group
-`TauCeti.SplitK0` needs, so that isomorphism classes of finite-dimensional representations can be
-added.
+biproducts, given by the product $`M \times N` with its componentwise action
+({name}`TauCeti.Prod.instLieRingModule`). These are the structures the split Grothendieck group
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Split")}`TauCeti.SplitK0` needs, so that
+isomorphism classes of finite-dimensional representations can be added.
 
 ## Main definitions
 
-* `TauCeti.LieModuleCat`: the bundled category, with object constructor `LieModuleCat.of`.
-* `TauCeti.LieModuleCat.Hom.hom` and `TauCeti.LieModuleCat.ofHom`: conversions between
-  categorical morphisms and morphisms of Lie modules; `TauCeti.FGLieModuleCat.ofHom` is the
-  analogue of `ofHom` for finite Lie modules.
-* `LieModuleEquiv.toLieModuleCatIso` and `CategoryTheory.Iso.toLieModuleEquiv`: conversion between
-  equivalences of Lie modules and categorical isomorphisms; `LieModuleEquiv.toFGLieModuleCatIso`
-  and `CategoryTheory.Iso.fgLieModuleCatIsoToLieModuleEquiv` are their analogues for finite Lie
+* {forward}`TauCeti.LieModuleCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.LieModuleCat.of)}`LieModuleCat.of`.
+* {forward}`TauCeti.LieModuleCat.Hom.hom` and {forward}`TauCeti.LieModuleCat.ofHom`: conversions
+  between categorical morphisms and morphisms of Lie modules;
+  {forward}`TauCeti.FGLieModuleCat.ofHom` is the analogue of
+  {forward (full := TauCeti.LieModuleCat.ofHom)}`ofHom` for finite Lie modules.
+* {forward}`LieModuleEquiv.toLieModuleCatIso` and {forward}`CategoryTheory.Iso.toLieModuleEquiv`:
+  conversion between equivalences of Lie modules and categorical isomorphisms;
+  {forward}`LieModuleEquiv.toFGLieModuleCatIso` and
+  {forward}`CategoryTheory.Iso.fgLieModuleCatIsoToLieModuleEquiv` are their analogues for finite Lie
   modules.
-* `TauCeti.LieModuleCat.binaryBicone`: the product bicone on `M × N`, a biproduct by
-  `TauCeti.LieModuleCat.binaryBiconeIsBilimit`.
-* `TauCeti.LieModuleCat.biprodIsoProd` and `TauCeti.FGLieModuleCat.biprodLieModuleEquiv`: the
-  identifications of the chosen biproduct `M ⊞ N` with the product `M × N`, under which the
-  biproduct projections and inclusions are those of `M × N`
-  (`TauCeti.LieModuleCat.biprodIsoProd_inv_comp_fst`,
-  `TauCeti.LieModuleCat.inl_comp_biprodIsoProd_hom`,
-  `TauCeti.FGLieModuleCat.biprodLieModuleEquiv_apply`,
-  `TauCeti.FGLieModuleCat.biprodLieModuleEquiv_symm_apply`, ...).
-* `TauCeti.LieModuleCat.isFG` and `TauCeti.FGLieModuleCat`: the finiteness property and its full
-  subcategory, with object constructor `FGLieModuleCat.of`.
+* {forward}`TauCeti.LieModuleCat.binaryBicone`: the product bicone on $`M \times N`, a biproduct by
+  {forward}`TauCeti.LieModuleCat.binaryBiconeIsBilimit`.
+* {forward}`TauCeti.LieModuleCat.biprodIsoProd` and
+  {forward}`TauCeti.FGLieModuleCat.biprodLieModuleEquiv`: the identifications of the chosen
+  biproduct $`M \boxplus N` with the product $`M \times N`, under which the biproduct projections
+  and inclusions are those of $`M \times N`
+  ({forward}`TauCeti.LieModuleCat.biprodIsoProd_inv_comp_fst`,
+  {forward}`TauCeti.LieModuleCat.inl_comp_biprodIsoProd_hom`,
+  {forward}`TauCeti.FGLieModuleCat.biprodLieModuleEquiv_apply`,
+  {forward}`TauCeti.FGLieModuleCat.biprodLieModuleEquiv_symm_apply`, ...).
+* {forward}`TauCeti.LieModuleCat.isFG` and {forward}`TauCeti.FGLieModuleCat`: the finiteness
+  property and its full subcategory, with object constructor
+  {forward (full := TauCeti.FGLieModuleCat.of)}`FGLieModuleCat.of`.
 
 ## References
 
-* Mathlib's `Mathlib.Algebra.Category.ModuleCat.Basic`, for the concrete-category and preadditive
-  constructions.
-* Tau Ceti's `TauCeti.Algebra.Category.LieAlgCat.Basic`, for the finite full subcategory.
+* Mathlib's {module -checked}`Mathlib.Algebra.Category.ModuleCat.Basic`, for the concrete-category
+  and preadditive constructions.
+* Tau Ceti's {module -checked}`TauCeti.Algebra.Category.LieAlgCat.Basic`, for the finite full
+  subcategory.
 -/
 
 public section
@@ -66,17 +76,17 @@ universe w u v
 
 namespace TauCeti
 
-/-- Modules over a Lie algebra `L` over a commutative ring `R`. -/
+/-- Modules over a Lie algebra {lean}`L` over a commutative ring {lean}`R`. -/
 structure LieModuleCat (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L] where
   /-- The underlying type. -/
   carrier : Type w
   /-- The additive group structure. -/
   [isAddCommGroup : AddCommGroup carrier]
-  /-- The module structure over `R`. -/
+  /-- The module structure over {lean}`R`. -/
   [isModule : Module R carrier]
-  /-- The action of `L`. -/
+  /-- The action of {lean}`L`. -/
   [isLieRingModule : LieRingModule L carrier]
-  /-- The compatibility of the action of `L` with the scalars. -/
+  /-- The compatibility of the action of {lean}`L` with the scalars. -/
   [isLieModule : LieModule R L carrier]
 
 attribute [instance] LieModuleCat.isAddCommGroup LieModuleCat.isModule
@@ -97,7 +107,7 @@ abbrev of (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L] (M
 /-- A morphism of Lie modules between bundled Lie modules. -/
 @[ext]
 structure Hom (M N : LieModuleCat.{w} R L) where
-  /-- The underlying morphism of Lie modules. Use `Hom.hom` to access it. -/
+  /-- The underlying morphism of Lie modules. Use {forward}`Hom.hom` to access it. -/
   hom' : M →ₗ⁅R,L⁆ N
 
 instance : Category (LieModuleCat.{w} R L) where
@@ -219,8 +229,8 @@ instance : HasZeroObject (LieModuleCat.{w} R L) :=
   ⟨⟨of R L (TrivialLieModule R L PUnit.{w + 1}), isZero_of_subsingleton _⟩⟩
 
 variable (M N) in
-/-- The product bicone of two Lie modules: the product `M × N` with its two projections and two
-inclusions. Its point is exposed, so that it is the product `M × N` by definition. -/
+/-- The product bicone of two Lie modules: the product $`M \times N` with its two projections and
+two inclusions. Its point is exposed, so that it is the product $`M \times N` by definition. -/
 @[expose]
 def binaryBicone : BinaryBicone M N where
   pt := of R L (M × N)
@@ -237,19 +247,19 @@ def binaryBicone : BinaryBicone M N where
 @[simp]
 theorem binaryBicone_pt : (binaryBicone M N).pt = of R L (M × N) := (rfl)
 
-/-- The first projection of the product bicone is the first projection of `M × N`. -/
+/-- The first projection of the product bicone is the first projection of $`M \times N`. -/
 @[simp]
 theorem binaryBicone_fst : (binaryBicone M N).fst = ofHom (LieModuleHom.fst R L M N) := (rfl)
 
-/-- The second projection of the product bicone is the second projection of `M × N`. -/
+/-- The second projection of the product bicone is the second projection of $`M \times N`. -/
 @[simp]
 theorem binaryBicone_snd : (binaryBicone M N).snd = ofHom (LieModuleHom.snd R L M N) := (rfl)
 
-/-- The first inclusion of the product bicone is the first inclusion into `M × N`. -/
+/-- The first inclusion of the product bicone is the first inclusion into $`M \times N`. -/
 @[simp]
 theorem binaryBicone_inl : (binaryBicone M N).inl = ofHom (LieModuleHom.inl R L M N) := (rfl)
 
-/-- The second inclusion of the product bicone is the second inclusion into `M × N`. -/
+/-- The second inclusion of the product bicone is the second inclusion into $`M \times N`. -/
 @[simp]
 theorem binaryBicone_inr : (binaryBicone M N).inr = ofHom (LieModuleHom.inr R L M N) := (rfl)
 
@@ -268,7 +278,7 @@ theorem binaryBicone_total :
   h
 
 variable (M N) in
-/-- **The product of two Lie modules is their biproduct.** -/
+/-- *The product of two Lie modules is their biproduct.* -/
 def binaryBiconeIsBilimit : (binaryBicone M N).IsBilimit :=
   isBinaryBilimitOfTotal _ (binaryBicone_total M N)
 
@@ -281,36 +291,38 @@ noncomputable def biprodIsoProd : M ⊞ N ≅ of R L (M × N) :=
   (biprod.uniqueUpToIso M N (binaryBiconeIsBilimit M N)).symm
 
 variable (M N) in
-/-- Under `biprodIsoProd`, the first biproduct projection is the first projection of `M × N`. -/
+/-- Under {name}`biprodIsoProd`, the first biproduct projection is the first projection of
+$`M \times N`. -/
 @[simp]
 theorem biprodIsoProd_inv_comp_fst :
     (biprodIsoProd M N).inv ≫ biprod.fst = ofHom (LieModuleHom.fst R L M N) :=
   biprod.lift_fst _ _
 
 variable (M N) in
-/-- Under `biprodIsoProd`, the second biproduct projection is the second projection of
-`M × N`. -/
+/-- Under {name}`biprodIsoProd`, the second biproduct projection is the second projection of
+$`M \times N`. -/
 @[simp]
 theorem biprodIsoProd_inv_comp_snd :
     (biprodIsoProd M N).inv ≫ biprod.snd = ofHom (LieModuleHom.snd R L M N) :=
   biprod.lift_snd _ _
 
 variable (M N) in
-/-- Under `biprodIsoProd`, the first biproduct inclusion is the first inclusion into `M × N`. -/
+/-- Under {name}`biprodIsoProd`, the first biproduct inclusion is the first inclusion into
+$`M \times N`. -/
 @[simp]
 theorem inl_comp_biprodIsoProd_hom :
     biprod.inl ≫ (biprodIsoProd M N).hom = ofHom (LieModuleHom.inl R L M N) :=
   biprod.inl_desc _ _
 
 variable (M N) in
-/-- Under `biprodIsoProd`, the second biproduct inclusion is the second inclusion into
-`M × N`. -/
+/-- Under {name}`biprodIsoProd`, the second biproduct inclusion is the second inclusion into
+$`M \times N`. -/
 @[simp]
 theorem inr_comp_biprodIsoProd_hom :
     biprod.inr ≫ (biprodIsoProd M N).hom = ofHom (LieModuleHom.inr R L M N) :=
   biprod.inr_desc _ _
 
-/-- The coordinates of `biprodIsoProd` are the two biproduct projections. -/
+/-- The coordinates of {name}`biprodIsoProd` are the two biproduct projections. -/
 @[simp]
 theorem biprodIsoProd_hom_apply (x : ↑(M ⊞ N)) :
     (biprodIsoProd M N).hom.hom x =
@@ -396,7 +408,7 @@ theorem CategoryTheory.Iso.toLieModuleEquiv_toLieModuleCatIso {M N : LieModuleCa
 
 namespace TauCeti.LieModuleCat
 
-/-- The inverse of `biprodIsoProd` is the sum of the two biproduct inclusions. -/
+/-- The inverse of {name}`biprodIsoProd` is the sum of the two biproduct inclusions. -/
 @[simp]
 theorem biprodIsoProd_inv_apply {M N : LieModuleCat.{w} R L} (p : M × N) :
     (biprodIsoProd M N).inv.hom p =
@@ -424,7 +436,7 @@ abbrev LieModuleCat.isFG (R : Type u) (L : Type v) [CommRing R] [LieRing L] [Lie
   fun M ↦ Module.Finite R M
 
 /-- The full subcategory of Lie modules finite over the ring of scalars. Over a field, these are
-the finite-dimensional representations of `L`. -/
+the finite-dimensional representations of {lean}`L`. -/
 abbrev FGLieModuleCat (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L] :=
   (LieModuleCat.isFG.{w} R L).FullSubcategory
 
@@ -557,7 +569,7 @@ noncomputable def biprodLieModuleEquiv (M N : FGLieModuleCat.{w} R L) :
   (((LieModuleCat.isFG R L).ι.mapBiprod M N).trans
     (LieModuleCat.biprodIsoProd M.obj N.obj)).toLieModuleEquiv
 
-/-- The coordinates of `biprodLieModuleEquiv` are the two biproduct projections. -/
+/-- The coordinates of {name}`biprodLieModuleEquiv` are the two biproduct projections. -/
 @[simp]
 theorem biprodLieModuleEquiv_apply (M N : FGLieModuleCat.{w} R L) (x : (M ⊞ N).obj) :
     biprodLieModuleEquiv M N x =
@@ -576,7 +588,7 @@ theorem biprodLieModuleEquiv_apply (M N : FGLieModuleCat.{w} R L) (x : (M ⊞ N)
   simp only [LieModuleCat.hom_comp, LieModuleHom.comp_apply] at h₁' h₂'
   exact Prod.ext h₁' h₂'
 
-/-- The inverse of `biprodLieModuleEquiv` is the sum of the two biproduct inclusions. -/
+/-- The inverse of {name}`biprodLieModuleEquiv` is the sum of the two biproduct inclusions. -/
 @[simp]
 theorem biprodLieModuleEquiv_symm_apply (M N : FGLieModuleCat.{w} R L) (p : M.obj × N.obj) :
     (biprodLieModuleEquiv M N).symm p =

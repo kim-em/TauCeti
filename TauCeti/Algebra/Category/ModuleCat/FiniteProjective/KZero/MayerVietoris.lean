@@ -8,50 +8,55 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Map
 public import TauCeti.Data.Matrix.Pullback
 public import TauCeti.LinearAlgebra.Matrix.Idempotent.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Mayer–Vietoris sequence of `K₀` at `K₀(A₁) × K₀(A₂)`
+# The Mayer–Vietoris sequence of $`K_0` at $`K_0(A_1) \times K_0(A_2)`
 
-Let `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q` be ring homomorphisms between arbitrary (possibly
-noncommutative) rings, and let `D = A₁ ×_Q A₂` be their fibre product, Mathlib's
-`RingHom.pullback π₁ π₂`, with projections `p₁ : D →+* A₁` and `p₂ : D →+* A₂`. When at least one
-of `π₁` and `π₂` is surjective, the projective `K₀`-groups (`TauCeti.KZero`) satisfy the last
-exactness statement of the Mayer–Vietoris sequence of the Milnor square:
+Let $`\pi_1 \colon A_1 \to Q` and $`\pi_2 \colon A_2 \to Q` be ring homomorphisms between arbitrary
+(possibly noncommutative) rings, and let $`D = A_1 \times_Q A_2` be their fibre product, Mathlib's
+{name}`RingHom.pullback` of π₁ and π₂, with projections $`p_1 \colon D \to A_1` and
+$`p_2 \colon D \to A_2`. When at least one of $`\pi_1` and $`\pi_2` is surjective, the projective
+$`K_0`-groups ({name}`TauCeti.KZero`) satisfy the last exactness statement of the Mayer–Vietoris
+sequence of the Milnor square:
 
-```text
+```
 K₀(D) ──(K₀(p₁), K₀(p₂))──▶ K₀(A₁) × K₀(A₂) ──(x, y) ↦ K₀(π₁) x - K₀(π₂) y──▶ K₀(Q)
 ```
 
-is exact at `K₀(A₁) × K₀(A₂)`. The composite is zero for every commutative square
-(`TauCeti.KZero.map_pullback_comm_sq`), without any surjectivity hypothesis.
+is exact at $`K_0(A_1) \times K_0(A_2)`. The composite is zero for every commutative square
+({forward}`TauCeti.KZero.map_pullback_comm_sq`), without any surjectivity hypothesis.
 
-The proof works with idempotent matrices (`TauCeti.IdempotentMonoid.kZeroEquiv`). Write the two
-classes as `[e₁] - m₁[A₁]` and `[e₂] - m₂[A₂]`. Their images in `K₀(Q)` agree exactly when, after
-adding identity blocks, the idempotent matrices `π₁(e₁)` and `π₂(e₂)` become equivalent. Equivalent
-idempotents are conjugate by an elementary matrix after padding with zero blocks
-(`Matrix.IdempotentEquivalent.exists_mem_elementarySubgroup_conj_fromBlocks_zero`), and elementary
-matrices lift along a surjective leg. So `e₁` (if `π₁` is onto, say) can be replaced by an
-equivalent idempotent whose image over `Q` *equals* the padded `π₂(e₂)`
-(`Matrix.IdempotentEquivalent.exists_idempotentEquivalent_map_eq`). The two matrices then glue
-entrywise to an idempotent matrix over `D` (`RingHom.pullbackMatrixEquiv`), whose class maps to the
-given pair. Surjectivity of one leg is used only to lift that elementary conjugator. Neither
-injectivity of `K₀(D) → K₀(A₁) × K₀(A₂)` nor surjectivity of `K₀(A₁) × K₀(A₂) → K₀(Q)` is claimed;
-both fail in general.
+The proof works with idempotent matrices ({name}`TauCeti.IdempotentMonoid.kZeroEquiv`). Write the
+two classes as $`[e_1] - m_1[A_1]` and $`[e_2] - m_2[A_2]`. Their images in $`K_0(Q)` agree exactly
+when, after adding identity blocks, the idempotent matrices $`\pi_1(e_1)` and $`\pi_2(e_2)` become
+equivalent. Equivalent idempotents are conjugate by an elementary matrix after padding with zero
+blocks ({name}`Matrix.IdempotentEquivalent.exists_mem_elementarySubgroup_conj_fromBlocks_zero`), and
+elementary matrices lift along a surjective leg. So $`e_1` (if $`\pi_1` is onto, say) can be
+replaced by an equivalent idempotent whose image over $`Q` _equals_ the padded $`\pi_2(e_2)`
+({name}`Matrix.IdempotentEquivalent.exists_idempotentEquivalent_map_eq`). The two matrices then glue
+entrywise to an idempotent matrix over $`D` ({name}`RingHom.pullbackMatrixEquiv`), whose class maps
+to the given pair. Surjectivity of one leg is used only to lift that elementary conjugator. Neither
+injectivity of $`K_0(D) \to K_0(A_1) \times K_0(A_2)` nor surjectivity of
+$`K_0(A_1) \times K_0(A_2) \to K_0(Q)` is claimed; both fail in general.
 
 ## Main results
 
-* `TauCeti.KZero.map_pullback_comm_sq`: the square of `K₀`-groups induced by the fibre product
-  square of rings commutes.
-* `TauCeti.KZero.mayerVietoris_exact`: exactness of
-  `K₀(A₁ ×_Q A₂) → K₀(A₁) × K₀(A₂) → K₀(Q)` at the middle term, when `π₁` or `π₂` is surjective.
+* {forward}`TauCeti.KZero.map_pullback_comm_sq`: the square of $`K_0`-groups induced by the fibre
+  product square of rings commutes.
+* {forward}`TauCeti.KZero.mayerVietoris_exact`: exactness of
+  $`K_0(A_1 \times_Q A_2) \to K_0(A_1) \times K_0(A_2) \to K_0(Q)` at the middle term, when $`\pi_1`
+  or $`\pi_2` is surjective.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971),
-  Theorem 3.3 (the exact sequence `K₀(D) → K₀(A₁) ⊕ K₀(A₂) → K₀(Q)` of a fibre product square
-  with a surjective leg).
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
-  Mathematics 145 (2013), Chapter II, §2 (idempotent matrices and `K₀`), and Chapter III,
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), Theorem
+  3.3 (the exact sequence $`K_0(D) \to K_0(A_1) \oplus K_0(A_2) \to K_0(Q)` of a fibre product
+  square with a surjective leg).
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
+  Mathematics 145 (2013), Chapter II, §2 (idempotent matrices and $`K_0`), and Chapter III,
   Theorem 2.6 (the Mayer–Vietoris sequence of a Milnor square).
 -/
 
@@ -69,16 +74,17 @@ universe u
 
 variable {A₁ A₂ Q : Type u} [Ring A₁] [Ring A₂] [Ring Q] (π₁ : A₁ →+* Q) (π₂ : A₂ →+* Q)
 
-/-- The square of `K₀`-groups induced by the fibre product square of rings commutes:
-`K₀(π₁) ∘ K₀(p₁) = K₀(π₂) ∘ K₀(p₂)` on `K₀(A₁ ×_Q A₂)`. -/
+/-- The square of $`K_0`-groups induced by the fibre product square of rings commutes:
+$`K_0(\pi_1) \circ K_0(p_1) = K_0(\pi_2) \circ K_0(p_2)` on $`K_0(A_1 \times_Q A_2)`. -/
 theorem map_pullback_comm_sq :
     (map π₁).comp (map (π₁.pullbackFst π₂)) = (map π₂).comp (map (π₁.pullbackSnd π₂)) := by
   rw [← map_comp, ← map_comp, RingHom.pullback_comm_sq]
 
-/-- **Gluing idempotents.** If idempotent matrices `e₁` over `A₁` and `e₂` over `A₂` are
-equivalent to idempotent matrices `f₁` and `f₂` of a common size with `π₁(f₁) = π₂(f₂)`, then the
-pair of classes `([e₁], [e₂])` comes from `K₀(A₁ ×_Q A₂)`: it is the image of the class of the
-idempotent matrix over the fibre product glued from `f₁` and `f₂`. -/
+/-- *Gluing idempotents.* If idempotent matrices {lean}`e₁` over {lean}`A₁` and {lean}`e₂` over
+{lean}`A₂` are equivalent to idempotent matrices {lean}`f₁` and {lean}`f₂` of a common size with
+$`\pi_1(f_1) = \pi_2(f_2)`, then the pair of classes $`([e_1], [e_2])` comes from
+$`K_0(A_1 \times_Q A_2)`: it is the image of the class of the idempotent matrix over the fibre
+product glued from {lean}`f₁` and {lean}`f₂`. -/
 private theorem mk_prod_mk_mem_range_of_map_eq {ι κ μ : Type*} [Fintype ι] [Fintype κ]
     [Fintype μ] {e₁ : Matrix ι ι A₁} {e₂ : Matrix κ κ A₂} {f₁ : Matrix μ μ A₁}
     {f₂ : Matrix μ μ A₂} (h₁ : IdempotentEquivalent e₁ f₁) (h₂ : IdempotentEquivalent e₂ f₂)
@@ -98,11 +104,11 @@ private theorem mk_prod_mk_mem_range_of_map_eq {ι κ μ : Type*} [Fintype ι] [
     mk_congr_matrix _ h₁.isIdempotentElem_right hf₁,
     mk_congr_matrix _ h₂.isIdempotentElem_right hf₂, mk_eq_mk h₁, mk_eq_mk h₂]
 
-/-- **Aligning idempotents along a surjective leg.** If the images over `Q` of idempotent matrices
-`e₁` over `A₁` and `e₂` over `A₂` are equivalent idempotents, and one of `π₁` and `π₂` is
-surjective, then the pair of classes `([e₁], [e₂])` comes from `K₀(A₁ ×_Q A₂)`. Padded by zero
-blocks, the idempotent over the surjective leg is equivalent to one whose image over `Q` is exactly
-the padded image of the other. -/
+/-- *Aligning idempotents along a surjective leg.* If the images over {lean}`Q` of idempotent
+matrices {lean}`e₁` over {lean}`A₁` and {lean}`e₂` over {lean}`A₂` are equivalent idempotents, and
+one of {lean}`π₁` and {lean}`π₂` is surjective, then the pair of classes $`([e_1], [e_2])` comes
+from $`K_0(A_1 \times_Q A_2)`. Padded by zero blocks, the idempotent over the surjective leg is
+equivalent to one whose image over {lean}`Q` is exactly the padded image of the other. -/
 private theorem mk_prod_mk_mem_range_of_idempotentEquivalent
     (h : Function.Surjective π₁ ∨ Function.Surjective π₂) {ι κ : Type*} [Fintype ι]
     [Fintype κ] {e₁ : Matrix ι ι A₁} {e₂ : Matrix κ κ A₂}
@@ -124,7 +130,7 @@ private theorem mk_prod_mk_mem_range_of_idempotentEquivalent
       (he₁.idempotentEquivalent_fromBlocks_fromBlocks_zero κ (κ ⊕ ι)).symm h₂
       (by simp [hf₂, fromBlocks_map])
 
-/-- The pair `([A₁], [A₂])` of classes of the free modules of rank one is the image of `[D]`. -/
+/-- The pair $`([A_1], [A_2])` of classes of the free modules of rank one is the image of $`[D]`. -/
 private theorem regular_prod_regular_mem_range :
     (SplitK0.of.{u} (finiteProjectiveModulesRegular A₁ᵐᵒᵖ),
         SplitK0.of.{u} (finiteProjectiveModulesRegular A₂ᵐᵒᵖ)) ∈
@@ -133,10 +139,10 @@ private theorem regular_prod_regular_mem_range :
     rw [AddMonoidHom.prod_apply, map_of_finiteProjectiveModulesRegular,
       map_of_finiteProjectiveModulesRegular]⟩
 
-/-- **Removing identity blocks.** If the pair of classes of `e₁ ⊕ 1ₘ` and `e₂ ⊕ 1ₙ` comes from
-`K₀(A₁ ×_Q A₂)`, then so does every pair `(x, y)` with `x + c[A₁] = [e₁] + m[A₁]` and
-`y + c[A₂] = [e₂] + n[A₂]`: the two pairs differ by `c` copies of `([A₁], [A₂])`, which is the
-image of `c[D]`. -/
+/-- *Removing identity blocks.* If the pair of classes of $`e_1 \oplus 1_m` and $`e_2 \oplus 1_n`
+comes from $`K_0(A_1 \times_Q A_2)`, then so does every pair $`(x, y)` with
+$`x + c[A_1] = [e_1] + m[A_1]` and $`y + c[A_2] = [e_2] + n[A_2]`: the two pairs differ by {lean}`c`
+copies of $`([A_1], [A_2])`, which is the image of $`c[D]`. -/
 private theorem mem_range_of_mk_fromBlocks_one_mem_range {ι κ : Type*} [Fintype ι] [Fintype κ]
     {e₁ : Matrix ι ι A₁} {e₂ : Matrix κ κ A₂} (he₁ : IsIdempotentElem e₁)
     (he₂ : IsIdempotentElem e₂) {m n : ℕ} (c : ℕ) {x : KZero A₁} {y : KZero A₂}
@@ -158,10 +164,11 @@ private theorem mem_range_of_mk_fromBlocks_one_mem_range {ι κ : Type*} [Fintyp
     ← Prod.mk_add_mk, ← Prod.smul_mk] at hmem
   exact (add_mem_cancel_right (nsmul_mem (regular_prod_regular_mem_range π₁ π₂) c)).1 hmem
 
-/-- If idempotent matrices `e₁` over `A₁` and `e₂` over `A₂` have images with the same class in
-`K₀(Q)`, and one of `π₁` and `π₂` is surjective, then `([e₁], [e₂])` comes from `K₀(A₁ ×_Q A₂)`.
-After adding a common identity block the images become equivalent idempotents, and the identity
-blocks themselves come from the free module over the fibre product. -/
+/-- If idempotent matrices {lean}`e₁` over {lean}`A₁` and {lean}`e₂` over {lean}`A₂` have images
+with the same class in $`K_0(Q)`, and one of {lean}`π₁` and {lean}`π₂` is surjective, then
+$`([e_1], [e_2])` comes from $`K_0(A_1 \times_Q A_2)`. After adding a common identity block the
+images become equivalent idempotents, and the identity blocks themselves come from the free module
+over the fibre product. -/
 private theorem mk_prod_mk_mem_range (h : Function.Surjective π₁ ∨ Function.Surjective π₂)
     {ι κ : Type*} [Fintype ι] [Fintype κ] {e₁ : Matrix ι ι A₁}
     {e₂ : Matrix κ κ A₂} (he₁ : IsIdempotentElem e₁) (he₂ : IsIdempotentElem e₂)
@@ -176,13 +183,14 @@ private theorem mk_prod_mk_mem_range (h : Function.Surjective π₁ ∨ Function
     (mk_prod_mk_mem_range_of_idempotentEquivalent π₁ π₂ h _ _
       (by simpa [fromBlocks_map, Matrix.map_one] using hk))
 
-/-- **Exactness of the Mayer–Vietoris sequence of `K₀` at `K₀(A₁) × K₀(A₂)`.** For ring
-homomorphisms `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q`, at least one of which is surjective, a pair of
-classes `(x, y)` with `K₀(π₁) x = K₀(π₂) y` in `K₀(Q)` is `(K₀(p₁) z, K₀(p₂) z)` for some class `z`
-of the fibre product `A₁ ×_Q A₂`, where `p₁` and `p₂` are its two projections; and conversely.
-That is, the sequence
-`K₀(A₁ ×_Q A₂) → K₀(A₁) × K₀(A₂) → K₀(Q)`, `z ↦ (K₀(p₁) z, K₀(p₂) z)`,
-`(x, y) ↦ K₀(π₁) x - K₀(π₂) y`, is exact at the middle term. -/
+/-- *Exactness of the Mayer–Vietoris sequence of $`K_0` at $`K_0(A_1) \times K_0(A_2)`.* For ring
+homomorphisms {lean}`π₁ : A₁ →+* Q` and {lean}`π₂ : A₂ →+* Q`, at least one of which is surjective,
+a pair of classes $`(x, y)` with $`K_0(\pi_1) x = K_0(\pi_2) y` in $`K_0(Q)` is
+$`(K_0(p_1) z, K_0(p_2) z)` for some class $`z` of the fibre product $`A_1 \times_Q A_2`, where
+$`p_1` and $`p_2` are its two projections; and conversely. That is, the sequence
+$`K_0(A_1 \times_Q A_2) \to K_0(A_1) \times K_0(A_2) \to K_0(Q)`,
+$`z \mapsto (K_0(p_1) z, K_0(p_2) z)`, $`(x, y) \mapsto K_0(\pi_1) x - K_0(\pi_2) y`, is exact at
+the middle term. -/
 theorem mayerVietoris_exact (h : Function.Surjective π₁ ∨ Function.Surjective π₂) :
     Function.Exact ((map (π₁.pullbackFst π₂)).prod (map (π₁.pullbackSnd π₂)))
       ((map π₁).comp (AddMonoidHom.fst (KZero A₁) (KZero A₂)) -

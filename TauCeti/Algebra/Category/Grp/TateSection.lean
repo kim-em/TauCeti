@@ -14,53 +14,62 @@ public import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed
 import Mathlib.Algebra.Module.ZMod
 import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed.RootsOfUnity
 import TauCeti.RingTheory.RootsOfUnity.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring torsion functors with a cyclotomic section of the Tate module
 
-Given a functor `ι : C ⥤ CommRingCat.{w}` and a compatible family `ε` of cyclotomic systems of
-roots of unity of order `n`, `CategoryTheory.Functor.tateSectionOfCyclotomic` packages `ε` as a
-compatible global section of the integral Tate module functor
-`𝕋 = (ι ⋙ CommRingCat.additiveUnits).tateFunctor`.
+Given a functor $`\iota \colon C \longrightarrow \operatorname{CommRingCat}_{w}` and a compatible
+family $`\varepsilon` of cyclotomic systems of roots of unity of order $`n`,
+{forward}`CategoryTheory.Functor.tateSectionOfCyclotomic` packages $`\varepsilon` as a compatible
+global section of the integral Tate module functor $`\mathbb{T}`, the
+{name}`CategoryTheory.Functor.tateFunctor` of the composite of $`\iota` with
+{name}`CommRingCat.additiveUnits`.
 
-For an `n`-torsion functor `S : C ⥤ AddCommGrpCat.{w}`, this file establishes conditional
-injectivity and local surjectivity of the natural transformation `S ⟶ S ⊗ 𝕋` (`s ↦ s ⊗ₜ[ℤ] ε`):
+For an $`n`-torsion functor $`S \colon C \longrightarrow \operatorname{AddCommGrpCat}_{w}`, this
+file establishes conditional injectivity and local surjectivity of the natural transformation
+$`S \longrightarrow S \otimes \mathbb{T}` ($`s \mapsto s \otimes_{\mathbb{Z}} \varepsilon`):
 
-* injectivity at an object `c` whenever `ι.obj c` admits a ring homomorphism into a domain `K`
-  with `(n : K) ≠ 0`;
-* local surjectivity at a submonoid `M` of `ι.obj c` (and in particular at a prime ideal `m` of
-  `ι.obj c`) whenever `Localization M` (respectively `Localization.AtPrime m`) is a domain in which
-  `n` is nonzero.
+* injectivity at an object $`c` whenever $`\iota(c)` admits a ring homomorphism into a domain $`K`
+  with $`(n : K) \ne 0`;
+* local surjectivity at a submonoid $`M` of $`\iota(c)` (and in particular at a prime ideal $`m` of
+  $`\iota(c)`) whenever {name}`Localization` at $`M` (respectively {name}`Localization.AtPrime` at
+  $`m`) is a domain in which $`n` is nonzero.
 
 Under additional categorical hypotheses (such as a Zariski-local isomorphism criterion and Zariski
 descent for coefficient functors), these conditional results are intended to yield an
-`Ext`-equivalence identifying Tate twists of torsion coefficients.
+$`\operatorname{Ext}`-equivalence identifying Tate twists of torsion coefficients.
 
 ## Main definitions and results
 
-* `CategoryTheory.Functor.tateSectionOfCyclotomic`: packages a compatible family `ε` of cyclotomic
-  systems of roots of unity as a compatible section of
-  `(ι ⋙ CommRingCat.additiveUnits).tateFunctor`.
-* `CategoryTheory.Functor.tensorSectionNatTrans_tateSectionOfCyclotomic_app_app_injective`: if
-  `S.obj c` is killed by `n` and `ι.obj c` maps to a domain `K` with `(n : K) ≠ 0`, then
-  `s ↦ s ⊗ₜ[ℤ] ε c` is injective at `c`.
-* `CategoryTheory.Functor.exists_mem_submonoid_tateFunctor_map_eq_zsmul_add_nsmul`: locally at a
-  submonoid `M` of `ι.obj c` whose localization is a domain with `n ≠ 0`, every element of the Tate
-  module pushes forward to a `ℤ`-multiple of `tateSectionOfCyclotomic` modulo `n`.
-* `exists_mem_submonoid_mem_range_tensorSectionNatTrans_tateSectionOfCyclotomic_app_app` (in
-  `CategoryTheory.Functor`): local surjectivity at any submonoid `M` of `ι.obj c` whose
-  localization is a domain with `n ≠ 0` (and its prime-ideal specialization
-  `exists_notMem_mem_range_tensorSectionNatTrans_tateSectionOfCyclotomic_app_app`).
-* `CategoryTheory.NatTrans.exists_monoidHom_rat_isRoot_cyclotomic`: constructs `ε` from an
-  absolutely integrally closed base ring `A` and a natural transformation
-  `(Functor.const C).obj A ⟶ ι`.
+* {forward}`CategoryTheory.Functor.tateSectionOfCyclotomic`: packages a compatible family
+  $`\varepsilon` of cyclotomic systems of roots of unity as a compatible section of
+  $`\operatorname{tateFunctor}(\iota \ggg \operatorname{additiveUnits})`.
+* {forward}`CategoryTheory.Functor.tensorSectionNatTrans_tateSectionOfCyclotomic_app_app_injective`:
+  if $`S(c)` is killed by $`n` and $`\iota(c)` maps to a domain $`K` with $`(n : K) \ne 0`, then
+  $`s \mapsto s \otimes_{\mathbb{Z}} \varepsilon(c)` is injective at $`c`.
+* {forward}`CategoryTheory.Functor.exists_mem_submonoid_tateFunctor_map_eq_zsmul_add_nsmul`: locally
+  at a submonoid $`M` of $`\iota(c)` whose localization is a domain with $`n \ne 0`, every element
+  of the Tate module pushes forward to a $`\mathbb{Z}`-multiple of
+  {forward (full := CategoryTheory.Functor.tateSectionOfCyclotomic)}`tateSectionOfCyclotomic` modulo
+  $`n`.
+* {forward (full := CategoryTheory.Functor.exists_mem_submonoid_mem_range_tensorSectionNatTrans_tateSectionOfCyclotomic_app_app)}`exists_mem_submonoid_mem_range_tensorSectionNatTrans_tateSectionOfCyclotomic_app_app`
+  (in {name}`CategoryTheory.Functor`): local surjectivity at any submonoid $`M` of $`\iota(c)` whose
+  localization is a domain with $`n \ne 0` (and its prime-ideal specialization
+  {forward (full := CategoryTheory.Functor.exists_notMem_mem_range_tensorSectionNatTrans_tateSectionOfCyclotomic_app_app)}`exists_notMem_mem_range_tensorSectionNatTrans_tateSectionOfCyclotomic_app_app`).
+* {forward}`CategoryTheory.NatTrans.exists_monoidHom_rat_isRoot_cyclotomic`: constructs
+  $`\varepsilon` from an absolutely integrally closed base ring $`A` and a natural transformation
+  $`\operatorname{const}_C(A) \longrightarrow \iota`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/ProjectiveLine/ChernClass.lean` (`New.Variety.tateGen`,
-`New.Variety.isCohomEquiv_tensorPoint_tateGen`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Cohomology/ProjectiveLine/ChernClass.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean)
+(the source's Tate generator New.Variety.tateGen, the source's lemma that tensoring a point with the
+Tate generator is a cohomological equivalence).
 -/
 
 public section
@@ -82,28 +91,29 @@ variable (ι : C ⥤ CommRingCat.{w}) {n : ℕ}
   (hε_root : ∀ c : C,
     (Polynomial.cyclotomic n (ι.obj c)).IsRoot ((ε c) (ofAdd (n : ℚ)⁻¹) : ι.obj c))
 
-/-- A compatible family of cyclotomic systems of roots of unity in `ι` yields a section of the
-integral Tate module functor `(ι ⋙ CommRingCat.additiveUnits).tateFunctor`. -/
+/-- A compatible family of cyclotomic systems of roots of unity in {lean}`ι` yields a section of the
+integral Tate module functor {lean}`(ι ⋙ CommRingCat.additiveUnits).tateFunctor`. -/
 def tateSectionOfCyclotomic (c : C) : (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c :=
   (ι.tateFunctorAdditiveUnitsEquiv c).symm
     (_root_.Additive.ofMul ⟨ε c, TauCeti.apply_ofAdd_one_eq_one_of_isRoot_cyclotomic (hε_root c)⟩)
 
-/-- The underlying additive homomorphism of `ι.tateSectionOfCyclotomic ε hε_root c` is
-`(ε c).toAdditiveRight`. -/
+/-- The underlying additive homomorphism of {lean}`ι.tateSectionOfCyclotomic ε hε_root c` is
+{lean}`(ε c).toAdditiveRight`. -/
 @[simp]
 theorem tateSectionOfCyclotomic_val (c : C) :
     (ι.tateSectionOfCyclotomic ε hε_root c).val = (ε c).toAdditiveRight :=
   ι.tateFunctorAdditiveUnitsEquiv_symm_apply_val c _
 
-/-- Applying `tateFunctorAdditiveUnitsEquiv` to `tateSectionOfCyclotomic` recovers `ε c`. -/
+/-- Applying {name}`tateFunctorAdditiveUnitsEquiv` to {name}`tateSectionOfCyclotomic` recovers
+{lean}`ε c`. -/
 theorem tateFunctorAdditiveUnitsEquiv_tateSectionOfCyclotomic_val (c : C) :
     (ι.tateFunctorAdditiveUnitsEquiv c (ι.tateSectionOfCyclotomic ε hε_root c)).toMul.val =
       ε c :=
   ι.tateFunctorAdditiveUnitsEquiv_apply_symm_val c _
 
 include hε_nat in
-/-- If `ε` is compatible along `ι` (`hε_nat`), then `tateSectionOfCyclotomic` is a compatible
-family of sections of the Tate module functor. -/
+/-- If {lean}`ε` is compatible along {lean}`ι` ({lean}`hε_nat`), then
+{name}`tateSectionOfCyclotomic` is a compatible family of sections of the Tate module functor. -/
 theorem tateSectionOfCyclotomic_naturality {c d : C} (f : c ⟶ d) :
     (ι ⋙ CommRingCat.additiveUnits).tateFunctor.map f
       (ι.tateSectionOfCyclotomic ε hε_root c) = ι.tateSectionOfCyclotomic ε hε_root d := by
@@ -112,8 +122,9 @@ theorem tateSectionOfCyclotomic_naturality {c d : C} (f : c ⟶ d) :
     ι.tateFunctorAdditiveUnitsEquiv_tateSectionOfCyclotomic_val,
     ι.tateFunctorAdditiveUnitsEquiv_tateSectionOfCyclotomic_val, hε_nat f]
 
-/-- If `S.obj c` is killed by `n` and `ι.obj c` admits a ring homomorphism `ψ` to a domain `K` with
-`(n : K) ≠ 0`, then `s ↦ s ⊗ₜ[ℤ] ε c` is injective at `c`. -/
+/-- If {lean}`S.obj c` is killed by {lean}`n` and {lean}`ι.obj c` admits a ring homomorphism
+{lean}`ψ` to a domain {lean}`K` with $`(n : K) \ne 0`, then
+$`s \mapsto s \otimes_{\mathbb{Z}} \varepsilon(c)` is injective at {lean}`c`. -/
 theorem tensorSectionNatTrans_tateSectionOfCyclotomic_app_app_injective
     {S : C ⥤ AddCommGrpCat.{w}} {c : C}
     (hS : ∀ s : S.obj c, n • s = 0) {K : Type*} [CommRing K] [IsDomain K] [NeZero (n : K)]
@@ -135,9 +146,10 @@ theorem tensorSectionNatTrans_tateSectionOfCyclotomic_app_app_injective
   simp [pairing, hself]
 
 include hε_nat in
-/-- Locally at a submonoid `M` of `ι.obj c` whose localization is a domain with `n ≠ 0`, every
-element `t` of `(ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c` pushes forward along morphisms
-inverting some `a ∈ M` to a `ℤ`-multiple of `tateSectionOfCyclotomic` modulo `n`. -/
+/-- Locally at a submonoid {lean}`M` of {lean}`ι.obj c` whose localization is a domain with
+$`n \ne 0`, every element {lean}`t` of {lean}`(ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c`
+pushes forward along morphisms inverting some $`a \in M` to a $`\mathbb{Z}`-multiple of
+{name}`tateSectionOfCyclotomic` modulo {lean}`n`. -/
 theorem exists_mem_submonoid_tateFunctor_map_eq_zsmul_add_nsmul {c : C}
     (t : (ι ⋙ CommRingCat.additiveUnits).tateFunctor.obj c)
     (M : Submonoid (ι.obj c)) [IsDomain (Localization M)] [NeZero (n : Localization M)] :
@@ -165,9 +177,11 @@ theorem exists_mem_submonoid_tateFunctor_map_eq_zsmul_add_nsmul {c : C}
     toMul_ofMul] at hq hεq ⊢
   rwa [hεq, mul_inv_eq_iff_eq_mul, mul_comm] at hq
 
-/-- Local surjectivity of `S ⟶ S ⊗ 𝕋` along `ε`: if `S.obj c` is killed by `n` and `M` is a
-submonoid of `ι.obj c` whose localization is a domain with `n ≠ 0`, then every element `x` of
-`(S ⊗ 𝕋).obj c` lands in the image of `S ⟶ S ⊗ 𝕋` along every morphism inverting some `a ∈ M`. -/
+/-- Local surjectivity of $`S \longrightarrow S \otimes \mathbb{T}` along {lean}`ε`: if
+{lean}`S.obj c` is killed by {lean}`n` and {lean}`M` is a submonoid of {lean}`ι.obj c` whose
+localization is a domain with $`n \ne 0`, then every element {lean}`x` of
+$`(S \otimes \mathbb{T})(c)` lands in the image of $`S \longrightarrow S \otimes \mathbb{T}` along
+every morphism inverting some $`a \in M`. -/
 theorem exists_mem_submonoid_mem_range_tensorSectionNatTrans_tateSectionOfCyclotomic_app_app
     {S : C ⥤ AddCommGrpCat.{w}} {c : C} (hS : ∀ s : S.obj c, n • s = 0)
     (x : (((objectwiseTensor C).obj S).obj (ι ⋙ CommRingCat.additiveUnits).tateFunctor).obj c)
@@ -199,9 +213,11 @@ theorem exists_mem_submonoid_mem_range_tensorSectionNatTrans_tateSectionOfCyclot
       (_root_.map_add _ sx sy).trans
         ((congrArg₂ (· + ·) hsx hsy).trans (_root_.map_add _ x y).symm)⟩
 
-/-- Zariski-local surjectivity of `S ⟶ S ⊗ 𝕋` along `ε`: if `S.obj c` is killed by `n` and `m` is
-a prime ideal of `ι.obj c` whose localization is a domain with `n ≠ 0`, then every element `x` of
-`(S ⊗ 𝕋).obj c` lands in the image of `S ⟶ S ⊗ 𝕋` along every morphism inverting some `a ∉ m`. -/
+/-- Zariski-local surjectivity of $`S \longrightarrow S \otimes \mathbb{T}` along {lean}`ε`: if
+{lean}`S.obj c` is killed by {lean}`n` and {lean}`m` is a prime ideal of {lean}`ι.obj c` whose
+localization is a domain with $`n \ne 0`, then every element {lean}`x` of
+$`(S \otimes \mathbb{T})(c)` lands in the image of $`S \longrightarrow S \otimes \mathbb{T}` along
+every morphism inverting some $`a \notin m`. -/
 theorem exists_notMem_mem_range_tensorSectionNatTrans_tateSectionOfCyclotomic_app_app
     {S : C ⥤ AddCommGrpCat.{w}} {c : C} (hS : ∀ s : S.obj c, n • s = 0)
     (x : (((objectwiseTensor C).obj S).obj (ι ⋙ CommRingCat.additiveUnits).tateFunctor).obj c)
@@ -222,9 +238,9 @@ namespace CategoryTheory.NatTrans
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Over an absolutely integrally closed ring `A`, every functor `ι : C ⥤ CommRingCat.{w}` with
-a natural transformation `(Functor.const C).obj A ⟶ ι` admits a compatible family of cyclotomic
-systems of roots of unity of order `n ≠ 0`. -/
+/-- Over an absolutely integrally closed ring {lean}`A`, every functor
+{lean}`ι : C ⥤ CommRingCat.{w}` with a natural transformation {lean}`(Functor.const C).obj A ⟶ ι`
+admits a compatible family of cyclotomic systems of roots of unity of order $`n \ne 0`. -/
 theorem exists_monoidHom_rat_isRoot_cyclotomic
     {A : CommRingCat.{w}} [TauCeti.IsAbsolutelyIntegrallyClosed A]
     {ι : C ⥤ CommRingCat.{w}} (α : (Functor.const C).obj A ⟶ ι) {n : ℕ} (hn : n ≠ 0) :

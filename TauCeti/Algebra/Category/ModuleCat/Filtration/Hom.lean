@@ -6,26 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Filtration.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered morphisms of filtered modules
 
-A linear map `g : M →ₗ[R] N` sending each step `F i` of a family of submodules of `M` into the
-step `G i` of a family of submodules of `N`, over any index category, is a morphism of filtered
-modules `ofSubmodules F hF ⟶ ofSubmodules G hG` (`CategoryTheory.FilteredObject.ofSubmodulesHom`).
-For antitone families indexed by `ℤ` it is a morphism of the decreasingly filtered modules
-`ofAntitone F hF ⟶ ofAntitone G hG`
-(`CategoryTheory.FilteredObject.ofAntitoneHom`). Through `grIsoOfAntitone`, the map it induces on
-the graded piece `gr^p` is the map `F p ⧸ F (p + 1) → G p ⧸ G (p + 1)` induced by `g`
-(`CategoryTheory.FilteredObject.gr_map_ofAntitoneHom`), so it is an isomorphism when that map of
-quotients is bijective (`CategoryTheory.FilteredObject.isIso_gr_map_ofAntitoneHom`).
+A linear map $`g` from $`M` to $`N` over $`R` sending each step $`F(i)` of a family of submodules of
+$`M` into the step $`G(i)` of a family of submodules of $`N`, over any index category, is a morphism
+of filtered modules
+{forward_lean (ns := CategoryTheory.FilteredObject)}`ofSubmodules F hF ⟶ ofSubmodules G hG`
+({forward}`CategoryTheory.FilteredObject.ofSubmodulesHom`). For antitone families indexed by
+$`\mathbb{Z}` it is a morphism of the decreasingly filtered modules
+{forward_lean (ns := CategoryTheory.FilteredObject)}`ofAntitone F hF ⟶ ofAntitone G hG`
+({forward}`CategoryTheory.FilteredObject.ofAntitoneHom`).
+Through {name (full := CategoryTheory.FilteredObject.grIsoOfAntitone)}`grIsoOfAntitone`, the map it
+induces on the graded piece $`gr^p` is the map $`F p / F (p + 1) \to G p / G (p + 1)` induced by
+$`g` ({forward}`CategoryTheory.FilteredObject.gr_map_ofAntitoneHom`), so it is an isomorphism when
+that map of quotients is bijective
+({forward}`CategoryTheory.FilteredObject.isIso_gr_map_ofAntitoneHom`).
 
 ## Main definitions
 
-* `CategoryTheory.FilteredObject.ofSubmodulesHom`: the filtered morphism given by `g`.
-* `CategoryTheory.FilteredObject.ofAntitoneHom`: the same for antitone families indexed by `ℤ`.
-* `CategoryTheory.FilteredObject.grMapOfAntitone`: the linear map `F p ⧸ F (p + 1) →
-  G p ⧸ G (p + 1)` induced by `g`.
+* {forward}`CategoryTheory.FilteredObject.ofSubmodulesHom`: the filtered morphism given by $`g`.
+* {forward}`CategoryTheory.FilteredObject.ofAntitoneHom`: the same for antitone families indexed by
+  $`\mathbb{Z}`.
+* {forward}`CategoryTheory.FilteredObject.grMapOfAntitone`: the linear map
+  $`F(p) / F(p + 1) \to G(p) / G(p + 1)` induced by $`g`.
 -/
 
 public section
@@ -45,8 +53,8 @@ variable {I : Type*} [Category* I] {F : I → Submodule R M} {hF : ∀ ⦃i j⦄
   {G : I → Submodule R N} {hG : ∀ ⦃i j⦄, (i ⟶ j) → G i ≤ G j} (g : M →ₗ[R] N)
   (hg : ∀ i, F i ≤ (G i).comap g)
 
-/-- A linear map sending every step `F i` into `G i`, as a morphism of filtered modules
-`ofSubmodules F hF ⟶ ofSubmodules G hG`. -/
+/-- A linear map sending every step $`F(i)` into $`G(i)`, as a morphism of filtered modules
+{lean}`ofSubmodules F hF ⟶ ofSubmodules G hG`. -/
 noncomputable def ofSubmodulesHom : ofSubmodules F hF ⟶ ofSubmodules G hG :=
   homMk (ModuleCat.ofHom g) (fun i ↦ ModuleCat.ofHom (g.restrict (hg i))) fun _ ↦ rfl
 
@@ -66,13 +74,13 @@ end ofSubmodules
 variable {F : ℤ → Submodule R M} {hF : Antitone F} {G : ℤ → Submodule R N} {hG : Antitone G}
   (g : M →ₗ[R] N) (hg : ∀ p, F p ≤ (G p).comap g)
 
-/-- A linear map sending every step `F p` into `G p`, as a morphism of decreasingly filtered
-modules `ofAntitone F hF ⟶ ofAntitone G hG`. -/
+/-- A linear map sending every step $`F(p)` into $`G(p)`, as a morphism of decreasingly filtered
+modules {lean}`ofAntitone F hF ⟶ ofAntitone G hG`. -/
 noncomputable abbrev ofAntitoneHom : ofAntitone F hF ⟶ ofAntitone G hG :=
   ofSubmodulesHom g fun p ↦ hg p.unop
 
-/-- The linear map `F p ⧸ F (p + 1) → G p ⧸ G (p + 1)` (both quotients seen inside the steps)
-induced by a linear map sending every step `F p` into `G p`. -/
+/-- The linear map $`F p / F (p + 1) \to G p / G (p + 1)` (both quotients seen inside the steps)
+induced by a linear map sending every step {lean}`F p` into {lean}`G p`. -/
 noncomputable def grMapOfAntitone (p : ℤ) :
     F p ⧸ (F (p + 1)).comap (F p).subtype →ₗ[R] G p ⧸ (G (p + 1)).comap (G p).subtype :=
   Submodule.mapQ _ _ (g.restrict (hg p)) fun _ hx ↦ hg (p + 1) hx
@@ -83,8 +91,8 @@ lemma grMapOfAntitone_mk (p : ℤ) (x : F p) :
       Submodule.Quotient.mk (g.restrict (hg p) x) :=
   (rfl)
 
-/-- Through `grIsoOfAntitone`, the map induced on `gr^p` by `ofAntitoneHom g hg` is
-`grMapOfAntitone g hg p`. -/
+/-- Through {name}`grIsoOfAntitone`, the map induced on $`gr^p` by {lean}`ofAntitoneHom g hg` is
+{lean}`grMapOfAntitone g hg p`. -/
 theorem gr_map_ofAntitoneHom (p : ℤ) :
     (gr p).map (ofAntitoneHom (hF := hF) (hG := hG) g hg) =
       (grIsoOfAntitone F hF p).hom ≫ ModuleCat.ofHom (grMapOfAntitone g hg p) ≫
@@ -106,8 +114,8 @@ theorem gr_map_ofAntitoneHom (p : ℤ) :
     (Category.assoc _ _ _))
   rfl
 
-/-- The map induced on `gr^p` by `ofAntitoneHom g hg` is an isomorphism when the induced map
-`F p ⧸ F (p + 1) → G p ⧸ G (p + 1)` is bijective. -/
+/-- The map induced on $`gr^p` by {lean}`ofAntitoneHom g hg` is an isomorphism when the induced map
+$`F p / F (p + 1) \to G p / G (p + 1)` is bijective. -/
 theorem isIso_gr_map_ofAntitoneHom (p : ℤ) (h : Function.Bijective (grMapOfAntitone g hg p)) :
     IsIso ((gr p).map (ofAntitoneHom (hF := hF) (hG := hG) g hg)) := by
   rw [gr_map_ofAntitoneHom]

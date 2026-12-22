@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.BassK1
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Free.ScalarChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Naturality of the comparison of Bass's `K₁` with algebraic `K₁`
+# Naturality of the comparison of Bass's $`K_1` with algebraic $`K_1`
 
-Let `f : R →+* S` be a homomorphism of possibly noncommutative rings, and let
-`T_f : P ↦ P ⊗_R S` be extension of scalars on finitely generated projective right modules,
-`(RingHom.op f).finiteProjectiveModulesExtendScalars`. Under the identification `T_f(R^ι) ≅ S^ι`
-of `TauCeti.FiniteProjectiveRight.extendScalarsFreeIso`, extension of scalars sends the action of
-an invertible matrix `u` over `R` to the action of `f(u)`
-(`TauCeti.FiniteProjectiveRight.autFreeEquiv_unitsMap_mapMatrix`). Hence the isomorphism
-`TauCeti.FiniteProjectiveRight.bassK1Equiv` between Bass's `K₁` of finitely generated projective
-right modules and the algebraic `K₁` of invertible matrices is natural in `f`: it intertwines
-`TauCeti.BassK1.map T_f` with `TauCeti.AlgebraicK1.map f`.
+Let $`f \colon R \to S` be a homomorphism of possibly noncommutative rings, and let
+$`T_f \colon P \mapsto P \otimes_R S` be extension of scalars on finitely generated projective right
+modules, {name}`RingHom.finiteProjectiveModulesExtendScalars` applied to {name}`RingHom.op` of $`f`.
+Under the identification $`T_f(R^{\iota}) \cong S^{\iota}` of
+{name}`TauCeti.FiniteProjectiveRight.extendScalarsFreeIso`, extension of scalars sends the action of
+an invertible matrix $`u` over $`R` to the action of $`f(u)`
+({name}`TauCeti.FiniteProjectiveRight.autFreeEquiv_unitsMap_mapMatrix`). Hence the isomorphism
+{name}`TauCeti.FiniteProjectiveRight.bassK1Equiv` between Bass's $`K_1` of finitely generated
+projective right modules and the algebraic $`K_1` of invertible matrices is natural in $`f`: it
+intertwines {name}`TauCeti.BassK1.map` applied to $`T_f` with {name}`TauCeti.AlgebraicK1.map`
+applied to $`f`.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveRight.bassK1Equiv_bassK1Map`: the comparison `K₁ᴮ ≅ K₁` intertwines
-  `TauCeti.BassK1.map T_f` with `TauCeti.AlgebraicK1.map f`.
+* {forward}`TauCeti.FiniteProjectiveRight.bassK1Equiv_bassK1Map`: the comparison
+  $`K_1^{\mathrm{B}} \cong K_1` intertwines {name}`TauCeti.BassK1.map` applied to $`T_f` with
+  {name}`TauCeti.AlgebraicK1.map` applied to $`f`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter III, Lemma 1.6
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter III, Lemma 1.6
   and Corollary 1.6.3.
 -/
 
@@ -44,9 +50,9 @@ variable {R S : Type u} [Ring R] [Ring S] (f : R →+* S)
 
 namespace FiniteProjectiveRight
 
-/-- **Naturality of `K₁ᴮ ≅ K₁` in the ring.** The isomorphism between Bass's `K₁` of finitely
-generated projective right modules and algebraic `K₁` intertwines the map induced by extension of
-scalars along `f` with `TauCeti.AlgebraicK1.map f`. -/
+/-- *Naturality of $`K_1^{\mathrm{B}} \cong K_1` in the ring.* The isomorphism between Bass's $`K_1`
+of finitely generated projective right modules and algebraic $`K_1` intertwines the map induced by
+extension of scalars along {lean}`f` with {lean}`TauCeti.AlgebraicK1.map f`. -/
 theorem bassK1Equiv_bassK1Map (x : BassK1 (FiniteProjectiveRight R)) :
     bassK1Equiv S (BassK1.map (RingHom.op f).finiteProjectiveModulesExtendScalars x) =
       (AlgebraicK1.map f).toAdditive (bassK1Equiv R x) := by
@@ -57,8 +63,8 @@ theorem bassK1Equiv_bassK1Map (x : BassK1 (FiniteProjectiveRight R)) :
     ← autFreeEquiv_unitsMap_mapMatrix]
   simp
 
-/-- `TauCeti.FiniteProjectiveRight.bassK1Equiv_bassK1Map` for the inverse isomorphism, on the
-class of `x ∈ K₁(R)`. -/
+/-- {name}`TauCeti.FiniteProjectiveRight.bassK1Equiv_bassK1Map` for the inverse isomorphism, on the
+class of $`x \in K_1(R)`. -/
 @[simp]
 theorem bassK1Map_bassK1Equiv_symm_ofMul (x : AlgebraicK1 R) :
     BassK1.map (RingHom.op f).finiteProjectiveModulesExtendScalars

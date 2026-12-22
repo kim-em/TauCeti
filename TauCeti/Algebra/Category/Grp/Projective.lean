@@ -8,17 +8,20 @@ module
 public import Mathlib.Algebra.Category.Grp.EpiMono
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # The integers are projective in the category of abelian groups
 
-The group of integers, universe-lifted as `ULift ℤ`, is a projective object of
-`AddCommGrpCat`: it is free on the generator `1`, so a morphism out of it is determined by the
-image of `1`, and that image lifts along any surjection. Epimorphisms of `AddCommGrpCat` are the
-surjections (`AddCommGrpCat.epi_iff_surjective`).
+The group of integers, universe-lifted as {lean}`ULift ℤ`, is a projective object of
+{name}`AddCommGrpCat`: it is free on the generator $`1`, so a morphism out of it is determined by
+the image of $`1`, and that image lifts along any surjection. Epimorphisms of {name}`AddCommGrpCat`
+are the surjections ({name}`AddCommGrpCat.epi_iff_surjective`).
 
-This is the object that Mathlib's sheaf cohomology `CategoryTheory.Sheaf.H` takes the constant
-sheaf on, so projectivity of a constant sheaf with value `ULift ℤ` follows whenever the constant
-sheaf functor is left adjoint to a functor preserving epimorphisms.
+This is the object that Mathlib's sheaf cohomology
+{name (scope := "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic")}`CategoryTheory.Sheaf.H` takes
+the constant sheaf on, so projectivity of a constant sheaf with value {lean}`ULift ℤ` follows
+whenever the constant sheaf functor is left adjoint to a functor preserving epimorphisms.
 -/
 
 public section
@@ -29,7 +32,7 @@ universe u
 
 namespace AddCommGrpCat
 
-/-- **The integers are projective in `AddCommGrpCat`.** -/
+/-- *The integers are projective in {name}`AddCommGrpCat`.* -/
 instance projective_of_uliftInt : Projective (AddCommGrpCat.of (ULift.{u} ℤ)) where
   factors {E X} f e he := by
     obtain ⟨y, hy⟩ := (AddCommGrpCat.epi_iff_surjective e).mp he (f (ULift.up 1))

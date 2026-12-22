@@ -10,17 +10,22 @@ public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.CategoryTheory.Generator.Basic
 
 import Mathlib.CategoryTheory.Generator.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational circle as an injective cogenerator of abelian groups
 
-The character module `P⁺ = Hom_ℤ(P, ℚ ⧸ ℤ)` of an abelian group `P` (Mathlib's
-`CharacterModule P`, with `ℚ ⧸ ℤ` realized as `AddCircle (1 : ℚ)`) is identified with the morphisms
-from `P` to the rational circle in `ModuleCat ℤ`, lifted to the universe of `P`
-(`ModuleCat.homULiftAddCircleAddEquiv`). The lifted rational circle is an injective cogenerator of
-`ModuleCat ℤ` (`ModuleCat.injective_uliftAddCircle`, `ModuleCat.isCoseparator_uliftAddCircle`): it
-is injective because it is divisible, and it detects nonzero morphisms because characters separate
-the points of an abelian group (`CharacterModule.exists_character_apply_ne_zero_of_ne_zero`).
+The character module $`P^+ = \operatorname{Hom}_{\mathbb{Z}}(P, \mathbb{Q} / \mathbb{Z})` of an
+abelian group $`P` (Mathlib's {name}`CharacterModule` of $`P`, with $`\mathbb{Q} / \mathbb{Z}`
+realized as {lean}`AddCircle (1 : ℚ)`) is identified with the morphisms from $`P` to the rational
+circle in {lean}`ModuleCat ℤ`, lifted to the universe of $`P`
+({forward}`ModuleCat.homULiftAddCircleAddEquiv`). The lifted rational circle is an injective
+cogenerator of {lean}`ModuleCat ℤ` ({forward}`ModuleCat.injective_uliftAddCircle`,
+{forward}`ModuleCat.isCoseparator_uliftAddCircle`): it is injective because it is divisible, and it
+detects nonzero morphisms because characters separate the points of an abelian group
+({name}`CharacterModule.exists_character_apply_ne_zero_of_ne_zero`).
 
 This is the coefficient module through which Lambek's duality between flat and injective modules is
 expressed by character modules.
@@ -34,8 +39,8 @@ universe u
 
 namespace ModuleCat
 
-/-- The characters of an abelian group `P` are the morphisms from `P` to the rational circle
-`ℚ ⧸ ℤ` in `ModuleCat ℤ`, lifted to the universe of `P`. -/
+/-- The characters of an abelian group {lean}`P` are the morphisms from {lean}`P` to the rational
+circle $`\mathbb{Q} / \mathbb{Z}` in {lean}`ModuleCat ℤ`, lifted to the universe of {lean}`P`. -/
 def homULiftAddCircleAddEquiv (P : ModuleCat.{u} ℤ) :
     (P ⟶ ModuleCat.of ℤ (ULift.{u} (AddCircle (1 : ℚ)))) ≃+ CharacterModule P where
   toFun φ := AddEquiv.ulift.toAddMonoidHom.comp φ.hom.toAddMonoidHom
@@ -48,7 +53,7 @@ def homULiftAddCircleAddEquiv (P : ModuleCat.{u} ℤ) :
   map_add' _ _ := (rfl)
 
 /-- The character attached to a morphism into the lifted rational circle is its composite with
-`ULift.down`. -/
+{name}`ULift.down`. -/
 @[simp]
 theorem homULiftAddCircleAddEquiv_apply (P : ModuleCat.{u} ℤ)
     (φ : P ⟶ ModuleCat.of ℤ (ULift.{u} (AddCircle (1 : ℚ)))) (p : P) :
@@ -61,16 +66,16 @@ theorem homULiftAddCircleAddEquiv_symm_apply_down (P : ModuleCat.{u} ℤ) (χ : 
     (p : P) : ((homULiftAddCircleAddEquiv P).symm χ p).down = χ p :=
   (rfl)
 
-/-- The rational circle `ℚ ⧸ ℤ`, lifted to any universe, is an injective `ℤ`-module, since it is
-divisible. -/
+/-- The rational circle $`\mathbb{Q} / \mathbb{Z}`, lifted to any universe, is an injective
+$`\mathbb{Z}`-module, since it is divisible. -/
 instance injective_uliftAddCircle :
     Injective (ModuleCat.of ℤ (ULift.{u} (AddCircle (1 : ℚ)))) :=
   Module.injective_object_of_injective_module ℤ _ (inj := Module.ulift_injective_of_injective ℤ
     (Module.Baer.injective (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ)))))
 
-/-- The rational circle `ℚ ⧸ ℤ`, lifted to any universe, is a coseparator of `ModuleCat ℤ`: a
-morphism whose composites with all morphisms into it vanish is zero, since characters separate
-points. -/
+/-- The rational circle $`\mathbb{Q} / \mathbb{Z}`, lifted to any universe, is a coseparator of
+{lean}`ModuleCat ℤ`: a morphism whose composites with all morphisms into it vanish is zero, since
+characters separate points. -/
 theorem isCoseparator_uliftAddCircle :
     IsCoseparator (ModuleCat.of ℤ (ULift.{u} (AddCircle (1 : ℚ)))) := by
   refine (Preadditive.isCoseparator_iff _).2 fun X Y f hf ↦ ?_
