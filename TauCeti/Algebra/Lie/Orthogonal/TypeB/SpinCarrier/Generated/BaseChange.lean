@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Arbitrary base change of the generated type-B spin group
 
@@ -23,14 +25,14 @@ where freeness is unavailable. It does not assert equality of the two subgroups 
 or identify either subgroup with an independently pinned simply connected group.
 
 The quotient comparison follows the free-extension construction in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`, using instead the
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`, using instead the
 unconditional common-kernel ideal inclusion from
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free`.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1 (base change of affine group schemes).
-* R. Steinberg, *Lectures on Chevalley Groups*, §3 (root-generated groups).
+* B. Conrad, _Reductive Group Schemes_, §1 (base change of affine group schemes).
+* R. Steinberg, _Lectures on Chevalley Groups_, §3 (root-generated groups).
 -/
 
 public section

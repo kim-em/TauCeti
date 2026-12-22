@@ -11,43 +11,50 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Basic
 public import Mathlib.LinearAlgebra.RootSystem.BaseExists
 import TauCeti.Algebra.Lie.Sl2.Basic
 import TauCeti.LinearAlgebra.RootSystem.TypeAPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The restricted root system of `𝔰𝔩_n(ℝ)` has type `A`
+# The restricted root system of $`\mathfrak{sl}_n(\mathbb{R})` has type $`A`
 
-On `𝔰𝔩_{r+1}(ℝ)` with the Cartan involution `θ X = -Xᵀ` and the maximal abelian subspace
-`𝔞 ⊆ 𝔭` of trace-zero diagonal matrices, the restricted roots are the `e_i - e_j`, `i ≠ j`, with
-root spaces the lines `ℝ E_ij` (`TauCeti.mem_restrictedRoots_specialLinearDiagonal_iff`,
-`TauCeti.restrictedRootSpace_specialLinearRestrictedRoot`). This file reads off the restricted
-root pairing `LieEquiv.IsCartanInvolution.restrictedRootPairing` of this example:
+On $`\mathfrak{sl}_{r+1}(\mathbb{R})` with the Cartan involution $`\theta X = -X^T` and the maximal
+abelian subspace $`\mathfrak{a} \subseteq \mathfrak{p}` of trace-zero diagonal matrices, the
+restricted roots are the $`e_i - e_j`, $`i \ne j`, with root spaces the lines $`\mathbb{R} E_{ij}`
+({name}`TauCeti.mem_restrictedRoots_specialLinearDiagonal_iff`,
+{name}`TauCeti.restrictedRootSpace_specialLinearRestrictedRoot`). This file reads off the restricted
+root pairing {name}`LieEquiv.IsCartanInvolution.restrictedRootPairing` of this example:
 
-* the restricted coroot of `e_i - e_j` is `E_ii - E_jj`, so the pairing of `e_i - e_j` with the
-  coroot of `e_k - e_l` is `δ_ik - δ_il - δ_jk + δ_jl`;
-* the simple roots `e_k - e_{k+1}`, `k < r`, form a base, whose Cartan matrix is
-  `CartanMatrix.A r`: the restricted root system has Cartan type `A_r`;
-* every restricted root has multiplicity `1`.
+* the restricted coroot of $`e_i - e_j` is $`E_{ii} - E_{jj}`, so the pairing of $`e_i - e_j` with
+  the coroot of $`e_k - e_l` is $`\delta_{ik} - \delta_{il} - \delta_{jk} + \delta_{jl}`;
+* the simple roots $`e_k - e_{k+1}`, $`k < r`, form a base, whose Cartan matrix is
+  {forward_lean}`CartanMatrix.A r`: the restricted root system has Cartan type $`A_r`;
+* every restricted root has multiplicity $`1`.
 
 The reducedness, the base and the Cartan type depend only on the pairing formula, and are read off
-it by the general results `RootPairing.isReduced_of_pairing_eq_delta`, `RootPairing.typeABase` and
-`RootPairing.hasCartanType_typeABase` of `TauCeti.LinearAlgebra.RootSystem.TypeAPairing`.
+it by the general results {name}`RootPairing.isReduced_of_pairing_eq_delta`,
+{name}`RootPairing.typeABase` and {name}`RootPairing.hasCartanType_typeABase` of
+{module}`TauCeti.LinearAlgebra.RootSystem.TypeAPairing`.
 
 ## Main definitions
 
-* `TauCeti.specialLinearRestrictedRootPairing`: the restricted root pairing of `𝔰𝔩_{r+1}(ℝ)`.
-* `TauCeti.specialLinearRestrictedRootIndex`: the restricted root `e_i - e_j` as an index.
-* `TauCeti.specialLinearRestrictedRootBase`: the base of simple roots `e_k - e_{k+1}`.
+* {forward}`TauCeti.specialLinearRestrictedRootPairing`: the restricted root pairing of
+  $`\mathfrak{sl}_{r+1}(\mathbb{R})`.
+* {forward}`TauCeti.specialLinearRestrictedRootIndex`: the restricted root $`e_i - e_j` as an index.
+* {forward}`TauCeti.specialLinearRestrictedRootBase`: the base of simple roots $`e_k - e_{k+1}`.
 
 ## Main results
 
-* `TauCeti.specialLinearRestrictedRootPairing_coroot`: the coroot of `e_i - e_j` is `E_ii - E_jj`.
-* `TauCeti.hasCartanType_specialLinearRestrictedRootPairing`: the restricted root system of
-  `𝔰𝔩_{r+1}(ℝ)` has Cartan type `A_r`.
-* `TauCeti.finrank_restrictedRootSpace_specialLinearDiagonal`: every restricted root of
-  `𝔰𝔩_{r+1}(ℝ)` has multiplicity `1`.
+* {forward}`TauCeti.specialLinearRestrictedRootPairing_coroot`: the coroot of $`e_i - e_j` is
+  $`E_{ii} - E_{jj}`.
+* {forward}`TauCeti.hasCartanType_specialLinearRestrictedRootPairing`: the restricted root system of
+  $`\mathfrak{sl}_{r+1}(\mathbb{R})` has Cartan type $`A_r`.
+* {forward}`TauCeti.finrank_restrictedRootSpace_specialLinearDiagonal`: every restricted root of
+  $`\mathfrak{sl}_{r+1}(\mathbb{R})` has multiplicity $`1`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4.
 -/
 
 public section
@@ -61,8 +68,8 @@ namespace TauCeti
 variable {r : ℕ}
 
 variable (r) in
-/-- **The restricted root pairing of `𝔰𝔩_{r+1}(ℝ)`**, for the Cartan involution `X ↦ -Xᵀ` and the
-trace-zero diagonal matrices `𝔞`. -/
+/-- *The restricted root pairing of $`\mathfrak{sl}_{r+1}(\mathbb{R})`*, for the Cartan involution
+$`X \mapsto -X^T` and the trace-zero diagonal matrices $`\mathfrak{a}`. -/
 noncomputable abbrev specialLinearRestrictedRootPairing :
     RootPairing (specialLinearDiagonal r ℝ).restrictedRoots ℝ
       (Dual ℝ (specialLinearDiagonal r ℝ)) (specialLinearDiagonal r ℝ) :=
@@ -70,7 +77,7 @@ noncomputable abbrev specialLinearRestrictedRootPairing :
     isMaximalAbelianInP_specialLinearDiagonal
 
 variable (r) in
-/-- The restricted root `e_i - e_j`, for `i ≠ j`, as an index of the restricted root pairing. -/
+/-- The restricted root $`e_i - e_j`, for $`i \ne j`, as an index of the restricted root pairing. -/
 def specialLinearRestrictedRootIndex (i j : Fin (r + 1)) (hij : i ≠ j) :
     (specialLinearDiagonal r ℝ).restrictedRoots :=
   ⟨specialLinearRestrictedRoot r ℝ i j,
@@ -82,14 +89,14 @@ theorem coe_specialLinearRestrictedRootIndex {i j : Fin (r + 1)} (hij : i ≠ j)
       specialLinearRestrictedRoot r ℝ i j :=
   (rfl)
 
-/-- Every restricted root of `𝔰𝔩_{r+1}(ℝ)` is some `e_i - e_j`. -/
+/-- Every restricted root of $`\mathfrak{sl}_{r+1}(\mathbb{R})` is some $`e_i - e_j`. -/
 theorem exists_eq_specialLinearRestrictedRootIndex
     (μ : (specialLinearDiagonal r ℝ).restrictedRoots) :
     ∃ i j, ∃ hij : i ≠ j, μ = specialLinearRestrictedRootIndex r i j hij := by
   obtain ⟨i, j, hij, h⟩ := mem_restrictedRoots_specialLinearDiagonal_iff.mp μ.property
   exact ⟨i, j, hij, Subtype.ext h⟩
 
-/-- **The restricted coroot of `e_i - e_j` is `E_ii - E_jj`.** -/
+/-- *The restricted coroot of $`e_i - e_j` is $`E_{ii} - E_{jj}`.* -/
 theorem specialLinearRestrictedRootPairing_coroot {i j : Fin (r + 1)} (hij : i ≠ j) :
     (specialLinearRestrictedRootPairing r).coroot (specialLinearRestrictedRootIndex r i j hij) =
       ⟨singleSubSingle i j 1, singleSubSingle_mem_specialLinearDiagonal r ℝ i j 1⟩ := by
@@ -120,7 +127,8 @@ theorem specialLinearRestrictedRootPairing_coroot {i j : Fin (r + 1)} (hij : i �
   rw [LieEquiv.IsCartanInvolution.restrictedRootPairing_coroot]
   exact Subtype.ext (hH.symm.trans (one_smul ℝ _))
 
-/-- The pairing of `e_i - e_j` with the coroot of `e_k - e_l` is `δ_ik - δ_il - δ_jk + δ_jl`. -/
+/-- The pairing of $`e_i - e_j` with the coroot of $`e_k - e_l` is
+$`\delta_{ik} - \delta_{il} - \delta_{jk} + \delta_{jl}`. -/
 theorem specialLinearRestrictedRootPairing_pairing {i j k l : Fin (r + 1)} (hij : i ≠ j)
     (hkl : k ≠ l) :
     (specialLinearRestrictedRootPairing r).pairing (specialLinearRestrictedRootIndex r i j hij)
@@ -134,13 +142,13 @@ theorem specialLinearRestrictedRootPairing_pairing {i j k l : Fin (r + 1)} (hij 
   simp only [val_singleSubSingle, Matrix.sub_apply, Matrix.single_apply, and_self]
   split_ifs <;> subst_vars <;> simp_all
 
-/-- The restricted roots of `𝔰𝔩_{r+1}(ℝ)` form a finite set. -/
+/-- The restricted roots of $`\mathfrak{sl}_{r+1}(\mathbb{R})` form a finite set. -/
 instance finite_restrictedRoots_specialLinearDiagonal :
     Finite (specialLinearDiagonal r ℝ).restrictedRoots :=
   ((isCartanInvolution_specialLinearNegTranspose r).finite_restrictedRoots _).to_subtype
 
-/-- **The restricted root system of `𝔰𝔩_{r+1}(ℝ)` is reduced**: the only restricted roots
-proportional to a restricted root `α` are `±α`. -/
+/-- *The restricted root system of $`\mathfrak{sl}_{r+1}(\mathbb{R})` is reduced*: the only
+restricted roots proportional to a restricted root $`\alpha` are $`\pm\alpha`. -/
 instance isReduced_specialLinearRestrictedRootPairing :
     (specialLinearRestrictedRootPairing r).IsReduced :=
   RootPairing.isReduced_of_pairing_eq_delta exists_eq_specialLinearRestrictedRootIndex
@@ -149,7 +157,8 @@ instance isReduced_specialLinearRestrictedRootPairing :
 /-! ### The base of simple roots -/
 
 variable (r) in
-/-- The simple restricted root `e_k - e_{k+1}` of `𝔰𝔩_{r+1}(ℝ)`, for `k < r`. -/
+/-- The simple restricted root $`e_k - e_{k+1}` of $`\mathfrak{sl}_{r+1}(\mathbb{R})`, for $`k < r`.
+-/
 def specialLinearSimpleRestrictedRootIndex (k : Fin r) :
     (specialLinearDiagonal r ℝ).restrictedRoots :=
   specialLinearRestrictedRootIndex r k.castSucc k.succ Fin.castSucc_lt_succ.ne
@@ -166,7 +175,7 @@ theorem specialLinearSimpleRestrictedRootIndex_injective :
     (fun _ _ _ _ ↦ specialLinearRestrictedRootPairing_pairing)
     specialLinearSimpleRestrictedRootIndex_def
 
-/-- `e_i - e_j = (e_i - e_0) - (e_j - e_0)`. -/
+/-- $`e_i - e_j = (e_i - e_0) - (e_j - e_0)`. -/
 private theorem specialLinearRestrictedRootPairing_root_eq_sub (i j : Fin (r + 1)) (hij : i ≠ j) :
     (specialLinearRestrictedRootPairing r).root (specialLinearRestrictedRootIndex r i j hij) =
       specialLinearRestrictedRoot r ℝ i 0 - specialLinearRestrictedRoot r ℝ j 0 := by
@@ -175,7 +184,8 @@ private theorem specialLinearRestrictedRootPairing_root_eq_sub (i j : Fin (r + 1
     specialLinearRestrictedRoot_sub_specialLinearRestrictedRoot]
 
 variable (r) in
-/-- **The base of simple restricted roots** `e_k - e_{k+1}`, `k < r`, of `𝔰𝔩_{r+1}(ℝ)`. -/
+/-- *The base of simple restricted roots* $`e_k - e_{k+1}`, $`k < r`, of
+$`\mathfrak{sl}_{r+1}(\mathbb{R})`. -/
 noncomputable def specialLinearRestrictedRootBase :
     (specialLinearRestrictedRootPairing r).Base :=
   RootPairing.typeABase (fun a ↦ specialLinearRestrictedRoot r ℝ a 0)
@@ -185,14 +195,14 @@ noncomputable def specialLinearRestrictedRootBase :
     (by rw [Subspace.dual_finrank_eq, finrank_eq_card_basis (specialLinearCorootBasis r ℝ),
       Fintype.card_fin])
 
-/-- The simple roots of `TauCeti.specialLinearRestrictedRootBase` are the `e_k - e_{k+1}`. -/
+/-- The simple roots of {name}`TauCeti.specialLinearRestrictedRootBase` are the $`e_k - e_{k+1}`. -/
 theorem specialLinearRestrictedRootBase_support :
     (specialLinearRestrictedRootBase r).support =
       simpleSupport (specialLinearSimpleRestrictedRootIndex_injective (r := r)) :=
   RootPairing.typeABase_support ..
 
-/-- The pairing of the simple roots `e_a - e_{a+1}` and `e_b - e_{b+1}` is the `(a, b)` entry of
-the Cartan matrix of type `A_r`. -/
+/-- The pairing of the simple roots $`e_a - e_{a+1}` and $`e_b - e_{b+1}` is the $`(a, b)` entry of
+the Cartan matrix of type $`A_r`. -/
 theorem specialLinearRestrictedRootPairing_pairing_simple (a b : Fin r) :
     (specialLinearRestrictedRootPairing r).pairing (specialLinearSimpleRestrictedRootIndex r a)
         (specialLinearSimpleRestrictedRootIndex r b) =
@@ -201,16 +211,16 @@ theorem specialLinearRestrictedRootPairing_pairing_simple (a b : Fin r) :
     (fun _ _ _ _ ↦ specialLinearRestrictedRootPairing_pairing)
     specialLinearSimpleRestrictedRootIndex_def a b
 
-/-- **The restricted root system of `𝔰𝔩_{r+1}(ℝ)` has Cartan type `A_r`**: relative to the base
-of simple roots `e_k - e_{k+1}` its Cartan matrix is `CartanMatrix.A r`. In particular the
-restricted root system of `𝔰𝔩₃(ℝ)` has type `A₂`. -/
+/-- *The restricted root system of $`\mathfrak{sl}_{r+1}(\mathbb{R})` has Cartan type $`A_r`*:
+relative to the base of simple roots $`e_k - e_{k+1}` its Cartan matrix is {lean}`CartanMatrix.A r`.
+In particular the restricted root system of $`\mathfrak{sl}_3(\mathbb{R})` has type $`A_2`. -/
 theorem hasCartanType_specialLinearRestrictedRootPairing :
     HasCartanType (specialLinearRestrictedRootPairing r) (specialLinearRestrictedRootBase r)
       (.A r) :=
   RootPairing.hasCartanType_typeABase ..
 
-/-- **Every restricted root of `𝔰𝔩_{r+1}(ℝ)` has multiplicity `1`**: its root space is the line
-`ℝ E_ij`. -/
+/-- *Every restricted root of $`\mathfrak{sl}_{r+1}(\mathbb{R})` has multiplicity $`1`*: its root
+space is the line $`\mathbb{R} E_{ij}`. -/
 theorem finrank_restrictedRootSpace_specialLinearDiagonal
     (μ : (specialLinearDiagonal r ℝ).restrictedRoots) :
     finrank ℝ ((specialLinearDiagonal r ℝ).restrictedRootSpace μ) = 1 := by

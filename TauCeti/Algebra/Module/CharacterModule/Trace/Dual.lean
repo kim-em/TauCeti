@@ -8,21 +8,24 @@ module
 public import TauCeti.Algebra.Module.CharacterModule.MatlisGenerator
 import Mathlib.LinearAlgebra.TensorProduct.Associator
 
+set_option doc.verso true
+
 /-!
 # Comparing linear duals and additive characters by a trace
 
-Let `R` be a finite commutative ring and `χ : CharacterModule R` a Matlis generator. Composition
-with `χ` identifies `Hom_R(M, R)` with `Hom_ℤ(M, ℚ/ℤ)` for every `R`-module `M`, without a
-freeness assumption. The construction uses Mathlib's `CharacterModule.homEquiv` and the
+Let $`R` be a finite commutative ring and `χ : CharacterModule R` a Matlis generator. Composition
+with $`\chi` identifies $`\operatorname{Hom}_R(M, R)` with
+$`\operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q}/\mathbb{Z})` for every $`R`-module $`M`, without a
+freeness assumption. The construction uses Mathlib's {name}`CharacterModule.homEquiv` and the
 identification `R ≃ₗ[R] CharacterModule R` supplied by the generator.
 
-The comparison is natural in `M` and scales by a unit when the generator does. A linear form
-vanishes on an `R`-submodule exactly when its additive character vanishes there. In particular,
+The comparison is natural in $`M` and scales by a unit when the generator does. A linear form
+vanishes on an $`R`-submodule exactly when its additive character vanishes there. In particular,
 annihilators computed by linear duality agree with those computed by additive duality, even
 though the trace character itself need not be injective as an additive map.
 
 Pairing applications are developed in
-`TauCeti.Algebra.Module.CharacterModule.Trace.Pairing`.
+{module -checked}`TauCeti.Algebra.Module.CharacterModule.Trace.Pairing`.
 
 These comparisons are the algebraic input for expressing finite Cartier duality and its local
 annihilators over self-injective coefficient rings. No Galois action or Tate twist is imposed
@@ -45,8 +48,8 @@ variable {R : Type*} [CommRing R] [Finite R]
   (hχ : χ.IsMatlisGenerator)
   (M : Type*) [AddCommGroup M] [Module R M]
 
-/-- A Matlis generator identifies the `R`-linear dual of any `R`-module with its additive
-character module, by composition with the generator. -/
+/-- A Matlis generator identifies the {lean}`R`-linear dual of any {lean}`R`-module with its
+additive character module, by composition with the generator. -/
 def IsMatlisGenerator.dualEquiv : Module.Dual R M ≃ₗ[R] CharacterModule M :=
   (LinearEquiv.congrRight hχ.linearEquiv).trans <|
     homEquiv.trans (congr (TensorProduct.rid R M))
@@ -74,8 +77,8 @@ theorem IsMatlisGenerator.trace_dualEquiv_symm_apply (η : CharacterModule M) (m
     χ ((hχ.dualEquiv M).symm η m) = η m := by
   simpa only [one_mul, one_smul] using hχ.trace_mul_dualEquiv_symm_apply η 1 m
 
-/-- Compute the inverse comparison at `m` by applying the inverse trace identification to
-the character `r ↦ η (r • m)`. -/
+/-- Compute the inverse comparison at {lean}`m` by applying the inverse trace identification to
+the character $`r \mapsto \eta (r \cdot m)`. -/
 theorem IsMatlisGenerator.dualEquiv_symm_apply (η : CharacterModule M) (m : M) :
     (hχ.dualEquiv M).symm η m =
       hχ.linearEquiv.symm (CharacterModule.dual (LinearMap.toSpanSingleton R M m) η) := by

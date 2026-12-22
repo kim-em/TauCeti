@@ -8,77 +8,87 @@ module
 public import TauCeti.Algebra.Lie.Sl2.TripleOrZero.Spectrum
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The increasing weight filtration of a zero-inclusive triple
 
-Let `h` be an element of a Lie algebra `L` over `K` and `M` an `L`-module, and write
-`M_j = ker(h - j)` for the eigenspace of the action of `h` at the integer `j`. The weight
-filtration `TauCeti.weightFiltration K h M` is the increasing family of submodules
+Let $`h` be an element of a Lie algebra $`L` over $`K` and $`M` an $`L`-module, and write
+$`M_j = \ker(h - j)` for the eigenspace of the action of $`h` at the integer $`j`. The weight
+filtration {forward}`TauCeti.weightFiltration` (of $`K`, $`h` and $`M`) is the increasing family of
+submodules
 
-`W_i(M) = ∑_(j ≤ i) M_j`,  `i ∈ ℤ`.
+$`W_i(M) = \sum_{j \le i} M_j`,  $`i \in \mathbb{Z}`.
 
-When `h` is the neutral element of a zero-inclusive `sl₂` triple `(h, e, f)`
-(`TauCeti.IsSl2TripleOrZero`) and `M` is finite-dimensional over a field of characteristic zero,
-`h` acts diagonalisably with integer eigenvalues, so `W_i(M)` is zero for `i` sufficiently negative
-and all of `M` for `i` sufficiently positive; `e` raises the index by two, `f` lowers it by two,
-`W_i` is the direct sum of `W_(i-1)` and `M_i`, and `h` acts on `W_i` by `i` modulo `W_(i-1)`.
-These are the defining properties
-of an `SL(2)`-type filtration in the sense of Ciubotaru–Harris. Each step is a subspace, generally
-not an `L`-submodule: in the adjoint module of `sl₂`, `W_(-2)` is the line through `f`, which `e`
-does not preserve.
+When $`h` is the neutral element of a zero-inclusive $`sl_2` triple $`(h, e, f)`
+({name}`TauCeti.IsSl2TripleOrZero`) and $`M` is finite-dimensional over a field of characteristic
+zero, $`h` acts diagonalisably with integer eigenvalues, so $`W_i(M)` is zero for $`i` sufficiently
+negative and all of $`M` for $`i` sufficiently positive; $`e` raises the index by two, $`f` lowers
+it by two, $`W_i` is the direct sum of $`W_{i-1}` and $`M_i`, and $`h` acts on $`W_i` by $`i` modulo
+$`W_{i-1}`. These are the defining properties of an $`\operatorname{SL}(2)`-type filtration in the
+sense of Ciubotaru–Harris. Each step is a subspace, generally not an $`L`-submodule: in the adjoint
+module of $`sl_2`, $`W_{-2}` is the line through $`f`, which $`e` does not preserve.
 
 The filtration is the data through which a module remembers a triple: the dimensions of the steps
-are the cumulative weight multiplicities of `M` restricted to `sl₂` along the triple, and the
+are the cumulative weight multiplicities of $`M` restricted to $`sl_2` along the triple, and the
 recognition of triples up to inner automorphism compares these dimensions over all modules. The
-transport lemmas `TauCeti.map_weightFiltration_eq_of_intertwine` and
-`TauCeti.finrank_weightFiltration_eq_of_intertwine` say that a linear isomorphism intertwining the
-two neutral elements preserves the filtration, and so its dimensions; Lie module maps preserve it
-(`LieModuleHom.map_weightFiltration_le`).
+transport lemmas {forward}`TauCeti.map_weightFiltration_eq_of_intertwine` and
+{forward}`TauCeti.finrank_weightFiltration_eq_of_intertwine` say that a linear isomorphism
+intertwining the two neutral elements preserves the filtration, and so its dimensions; Lie module
+maps preserve it ({forward}`LieModuleHom.map_weightFiltration_le`).
 
-The ordering is the increasing one of Ciubotaru–Harris: for the adjoint module of `sl₂` along its
-standard triple the dimensions of `W_(-2), …, W_2` are `1, 1, 2, 2, 3`, whereas the decreasing
-convention `∑_(j ≥ i) M_j` would give `3, 2, 2, 1, 1`.
+The ordering is the increasing one of Ciubotaru–Harris: for the adjoint module of $`sl_2` along its
+standard triple the dimensions of $`W_{-2}, \ldots, W_2` are $`1, 1, 2, 2, 3`, whereas the
+decreasing convention $`\sum_{j \ge i} M_j` would give $`3, 2, 2, 1, 1`.
 
 ## Main definitions
 
-* `TauCeti.weightFiltration K h M i`: the sum of the eigenspaces of `h` on `M` at the integers
-  `j ≤ i`.
-* `LieModuleHom.weightFiltrationMap`: the linear map induced on each filtration step.
+* {forward}`TauCeti.weightFiltration` (of $`K`, $`h`, $`M` at step $`i`): the sum of the eigenspaces
+  of $`h` on $`M` at the integers $`j \le i`.
+* {forward}`LieModuleHom.weightFiltrationMap`: the linear map induced on each filtration step.
 
 ## Main results
 
-* `TauCeti.mem_weightFiltration_iff`: the elements of the `i`-th step are the finite sums of
-  eigenvectors of `h` at integers `j ≤ i`.
-* `TauCeti.weightFiltration_mono`: the filtration is increasing.
-* `TauCeti.weightFiltration_eq_sup`, `TauCeti.disjoint_weightFiltration_eigenspace` and
-  `TauCeti.finrank_weightFiltration_sub_one_add_finrank_eigenspace`: the `i`-th step is the direct
-  sum of the `(i - 1)`-th step and `M_i`, so its dimension exceeds that of the `(i - 1)`-th by
-  `dim M_i`.
-* `TauCeti.finrank_weightFiltration_eq_iff_finrank_eigenspace_eq`: two filtrations have the same
-  dimension in every degree exactly when the eigenspaces at every integer have the same dimension.
-* `TauCeti.weightFiltration_eq_bot_iff` and `TauCeti.IsSl2TripleOrZero.weightFiltration_eq_top_iff`:
-  the `i`-th step vanishes exactly when `h` has no eigenvalue `j ≤ i`, and is everything exactly
-  when it has no eigenvalue `j > i`;
-  `TauCeti.exists_weightFiltration_eq_bot` bounds the filtration of any element below and
-  `TauCeti.IsSl2TripleOrZero.exists_weightFiltration_eq_bot_and_eq_top` bounds the filtration on
-  both sides.
-* `TauCeti.IsSl2TripleOrZero.lie_mem_weightFiltration_add_two`,
-  `TauCeti.IsSl2TripleOrZero.lie_mem_weightFiltration_sub_two`, `TauCeti.lie_mem_weightFiltration`
-  and `TauCeti.lie_sub_smul_mem_weightFiltration_sub_one`: `e`, `f` and `h` move the `i`-th step
-  into the `(i + 2)`-th, the `(i - 2)`-th and itself, and `h - i` moves it into the `(i - 1)`-th.
-* `TauCeti.weightFiltration_zero_eq_top_of_nonneg` and
-  `TauCeti.weightFiltration_zero_eq_bot_of_neg`: the filtration of the zero triple has its only
-  jump at `0`.
-* `TauCeti.map_weightFiltration_le_of_eigenspace_shift`: a linear map moving each eigenspace at `j`
-  into the eigenspace at `j + k` moves the `i`-th step into the `(i + k)`-th.
-* `TauCeti.map_weightFiltration_le_of_intertwine`, `TauCeti.map_weightFiltration_eq_of_intertwine`,
-  `TauCeti.finrank_weightFiltration_eq_of_intertwine` and `LieModuleHom.map_weightFiltration_le`:
-  functoriality, with identity and composition laws `LieModuleHom.weightFiltrationMap_id` and
-  `LieModuleHom.weightFiltrationMap_comp`, and preservation of injectivity
-  `LieModuleHom.injective_weightFiltrationMap`.
-* `LieSubmodule.map_weightFiltration_incl`: the filtration on a submodule is the intersection
-  with the ambient filtration.
+* {forward}`TauCeti.mem_weightFiltration_iff`: the elements of the $`i`-th step are the finite sums
+  of eigenvectors of $`h` at integers $`j \le i`.
+* {forward}`TauCeti.weightFiltration_mono`: the filtration is increasing.
+* {forward}`TauCeti.weightFiltration_eq_sup`,
+  {forward}`TauCeti.disjoint_weightFiltration_eigenspace` and
+  {forward}`TauCeti.finrank_weightFiltration_sub_one_add_finrank_eigenspace`: the $`i`-th step is
+  the direct sum of the $`(i - 1)`-th step and $`M_i`, so its dimension exceeds that of the
+  $`(i - 1)`-th by $`\dim M_i`.
+* {forward}`TauCeti.finrank_weightFiltration_eq_iff_finrank_eigenspace_eq`: two filtrations have the
+  same dimension in every degree exactly when the eigenspaces at every integer have the same
+  dimension.
+* {forward}`TauCeti.weightFiltration_eq_bot_iff` and
+  {forward}`TauCeti.IsSl2TripleOrZero.weightFiltration_eq_top_iff`: the $`i`-th step vanishes
+  exactly when $`h` has no eigenvalue $`j \le i`, and is everything exactly when it has no
+  eigenvalue $`j > i`; {forward}`TauCeti.exists_weightFiltration_eq_bot` bounds the filtration of
+  any element below and
+  {forward}`TauCeti.IsSl2TripleOrZero.exists_weightFiltration_eq_bot_and_eq_top` bounds the
+  filtration on both sides.
+* {forward}`TauCeti.IsSl2TripleOrZero.lie_mem_weightFiltration_add_two`,
+  {forward}`TauCeti.IsSl2TripleOrZero.lie_mem_weightFiltration_sub_two`,
+  {forward}`TauCeti.lie_mem_weightFiltration` and
+  {forward}`TauCeti.lie_sub_smul_mem_weightFiltration_sub_one`: $`e`, $`f` and $`h` move the $`i`-th
+  step into the $`(i + 2)`-th, the $`(i - 2)`-th and itself, and $`h - i` moves it into the
+  $`(i - 1)`-th.
+* {forward}`TauCeti.weightFiltration_zero_eq_top_of_nonneg` and
+  {forward}`TauCeti.weightFiltration_zero_eq_bot_of_neg`: the filtration of the zero triple has its
+  only jump at $`0`.
+* {forward}`TauCeti.map_weightFiltration_le_of_eigenspace_shift`: a linear map moving each
+  eigenspace at $`j` into the eigenspace at $`j + k` moves the $`i`-th step into the $`(i + k)`-th.
+* {forward}`TauCeti.map_weightFiltration_le_of_intertwine`,
+  {forward}`TauCeti.map_weightFiltration_eq_of_intertwine`,
+  {forward}`TauCeti.finrank_weightFiltration_eq_of_intertwine` and
+  {forward}`LieModuleHom.map_weightFiltration_le`: functoriality, with identity and composition laws
+  {forward}`LieModuleHom.weightFiltrationMap_id` and
+  {forward}`LieModuleHom.weightFiltrationMap_comp`, and preservation of injectivity
+  {forward}`LieModuleHom.injective_weightFiltrationMap`.
+* {forward}`LieSubmodule.map_weightFiltration_incl`: the filtration on a submodule is the
+  intersection with the ambient filtration.
 
 ## References
 
@@ -97,11 +107,11 @@ section Definition
 variable (K : Type*) {L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L] (h : L)
   (M : Type*) [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
 
-/-- **The increasing weight filtration of `h` on `M`.** Its `i`-th step is the sum of the
-eigenspaces of the action of `h` on `M` at the integers `j ≤ i` (Ciubotaru–Harris, Definition 2.2).
-For the neutral element of a zero-inclusive triple on a finite-dimensional module over a field of
-characteristic zero these steps exhaust `M`
-(`TauCeti.IsSl2TripleOrZero.exists_weightFiltration_eq_bot_and_eq_top`). -/
+/-- *The increasing weight filtration of {lean}`h` on {lean}`M`.* Its {lean}`i`-th step is the sum
+of the eigenspaces of the action of {lean}`h` on {lean}`M` at the integers $`j \le i`
+(Ciubotaru–Harris, Definition 2.2). For the neutral element of a zero-inclusive triple on a
+finite-dimensional module over a field of characteristic zero these steps exhaust {lean}`M`
+({forward}`TauCeti.IsSl2TripleOrZero.exists_weightFiltration_eq_bot_and_eq_top`). -/
 noncomputable def weightFiltration (i : ℤ) : Submodule K M :=
   ⨆ (j : ℤ) (_ : j ≤ i), (toEnd K L M h).eigenspace (j : K)
 
@@ -114,14 +124,14 @@ section CommRing
 variable {K L M : Type*} [CommRing K] [LieRing L] [LieAlgebra K L] [AddCommGroup M] [Module K M]
   [LieRingModule L M] [LieModule K L M] {h : L} {i j k : ℤ} {v : M}
 
-/-- The defining formula of the `i`-th step: the sum of the eigenspaces of `h` at the integers
-`j ≤ i`. -/
+/-- The defining formula of the {lean}`i`-th step: the sum of the eigenspaces of {lean}`h` at the
+integers $`j \le i`. -/
 theorem weightFiltration_def (i : ℤ) :
     weightFiltration K h M i = ⨆ (j : ℤ) (_ : j ≤ i), (toEnd K L M h).eigenspace (j : K) :=
   (rfl)
 
-/-- **Membership in a step.** A vector lies in the `i`-th step exactly when it is a finite sum of
-eigenvectors of `h` at integers `j ≤ i`. -/
+/-- *Membership in a step.* A vector lies in the {lean}`i`-th step exactly when it is a finite sum
+of eigenvectors of {lean}`h` at integers $`j \le i`. -/
 theorem mem_weightFiltration_iff :
     v ∈ weightFiltration K h M i ↔ ∃ g : ℤ →₀ M,
       (∀ j : ℤ, g j ∈ (toEnd K L M h).eigenspace (j : K)) ∧ (∀ j, i < j → g j = 0) ∧
@@ -136,34 +146,34 @@ theorem mem_weightFiltration_iff :
       exact ⟨fun h0 ↦ ⟨h0 ▸ zero_mem _, h0⟩, And.right⟩
   simp only [key, forall_and, and_assoc]
 
-/-- The eigenspace at an integer `j ≤ i` lies in the `i`-th step. -/
+/-- The eigenspace at an integer $`j \le i` lies in the {lean}`i`-th step. -/
 theorem eigenspace_le_weightFiltration (hj : j ≤ i) :
     (toEnd K L M h).eigenspace (j : K) ≤ weightFiltration K h M i :=
   le_iSup₂_of_le (f := fun (j : ℤ) (_ : j ≤ i) ↦ (toEnd K L M h).eigenspace (j : K)) j hj le_rfl
 
-/-- The `i`-th step lies in a submodule exactly when every eigenspace at an integer `j ≤ i`
+/-- The {lean}`i`-th step lies in a submodule exactly when every eigenspace at an integer $`j \le i`
 does. -/
 theorem weightFiltration_le_iff {N : Submodule K M} :
     weightFiltration K h M i ≤ N ↔ ∀ j ≤ i, (toEnd K L M h).eigenspace (j : K) ≤ N :=
   iSup₂_le_iff
 
-/-- **The weight filtration is increasing.** -/
+/-- *The weight filtration is increasing.* -/
 theorem weightFiltration_mono : Monotone (weightFiltration K h M) := fun _ _ hik ↦
   weightFiltration_le_iff.2 fun _ hj ↦ eigenspace_le_weightFiltration (hj.trans hik)
 
-/-- The `i`-th step lies in the `k`-th step for `i ≤ k`; the form of `TauCeti.weightFiltration_mono`
-used by `gcongr`. -/
+/-- The {lean}`i`-th step lies in the {lean}`k`-th step for $`i \le k`; the form of
+{name}`TauCeti.weightFiltration_mono` used by {tactic}`gcongr`. -/
 @[gcongr]
 theorem weightFiltration_le_weightFiltration (hik : i ≤ k) :
     weightFiltration K h M i ≤ weightFiltration K h M k :=
   weightFiltration_mono hik
 
-/-- The `i`-th step vanishes exactly when the eigenspaces at all integers `j ≤ i` do. -/
+/-- The {lean}`i`-th step vanishes exactly when the eigenspaces at all integers $`j \le i` do. -/
 theorem weightFiltration_eq_bot_iff :
     weightFiltration K h M i = ⊥ ↔ ∀ j ≤ i, (toEnd K L M h).eigenspace (j : K) = ⊥ := by
   simp only [← le_bot_iff, weightFiltration_le_iff]
 
-/-- **The `i`-th step is the `(i - 1)`-th step plus the eigenspace at `i`.** -/
+/-- *The {lean}`i`-th step is the $`(i - 1)`-th step plus the eigenspace at {lean}`i`.* -/
 theorem weightFiltration_eq_sup (i : ℤ) :
     weightFiltration K h M i =
       weightFiltration K h M (i - 1) ⊔ (toEnd K L M h).eigenspace (i : K) := by
@@ -173,22 +183,22 @@ theorem weightFiltration_eq_sup (i : ℤ) :
   · exact le_sup_of_le_left (eigenspace_le_weightFiltration (by omega))
   · exact le_sup_right
 
-/-- **A bound below.** If `h` has trivial eigenspaces at the integers `j` with `N < |j|`, then the
-`i`-th step vanishes for `i < -N`. -/
+/-- *A bound below.* If {lean}`h` has trivial eigenspaces at the integers $`j` with $`N < |j|`, then
+the {lean}`i`-th step vanishes for $`i < -N`. -/
 theorem weightFiltration_eq_bot_of_lt_neg {N : ℕ}
     (hN : ∀ j : ℤ, (N : ℤ) < |j| → (toEnd K L M h).eigenspace (j : K) = ⊥) (hi : i < -N) :
     weightFiltration K h M i = ⊥ :=
   weightFiltration_eq_bot_iff.2 fun j hj ↦ hN j (lt_abs.2 (Or.inr (by omega)))
 
-/-- **The filtration of `0`.** For `i ≥ 0` the `i`-th step of the filtration of `0` is
-everything: the eigenspace of the zero endomorphism at `0` is the whole module. -/
+/-- *The filtration of $`0`.* For $`i \ge 0` the {lean}`i`-th step of the filtration of $`0` is
+everything: the eigenspace of the zero endomorphism at $`0` is the whole module. -/
 @[simp]
 theorem weightFiltration_zero_eq_top_of_nonneg (hi : 0 ≤ i) : weightFiltration K (0 : L) M i = ⊤ :=
   eq_top_iff.2 <| (by simp : ⊤ ≤ (toEnd K L M 0).eigenspace ((0 : ℤ) : K)).trans
     (eigenspace_le_weightFiltration hi)
 
-/-- **The filtration of `0`.** For `i < 0` the `i`-th step of the filtration of `0` vanishes: the
-zero endomorphism has no eigenvalue other than `0`. -/
+/-- *The filtration of $`0`.* For $`i < 0` the {lean}`i`-th step of the filtration of $`0` vanishes:
+the zero endomorphism has no eigenvalue other than $`0`. -/
 @[simp]
 theorem weightFiltration_zero_eq_bot_of_neg [IsDomain K] [CharZero K] [IsTorsionFree K M]
     (hi : i < 0) : weightFiltration K (0 : L) M i = ⊥ :=
@@ -206,9 +216,9 @@ variable {K L L' M M' : Type*} [CommRing K] [LieRing L] [LieAlgebra K L] [LieRin
   [LieAlgebra K L'] [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   [AddCommGroup M'] [Module K M'] [LieRingModule L' M'] [LieModule K L' M'] {h : L} {h' : L'}
 
-/-- **Eigenspace shifts give filtration shifts.** A linear map `φ : M → M'` that moves the
-eigenspace of `h` at each integer `j` into the eigenspace of `h'` at `j + k` moves the `i`-th step
-for `h` into the `(i + k)`-th step for `h'`. -/
+/-- *Eigenspace shifts give filtration shifts.* A linear map $`\varphi : M \to M'` that moves the
+eigenspace of {lean}`h` at each integer $`j` into the eigenspace of {lean}`h'` at $`j + k` moves the
+{lean}`i`-th step for {lean}`h` into the $`(i + k)`-th step for {lean}`h'`. -/
 theorem map_weightFiltration_le_of_eigenspace_shift {φ : M →ₗ[K] M'} {k : ℤ}
     (hφ : ∀ j : ℤ, ∀ w ∈ (toEnd K L M h).eigenspace (j : K),
       φ w ∈ (toEnd K L' M' h').eigenspace ((j + k : ℤ) : K)) (i : ℤ) :
@@ -216,8 +226,9 @@ theorem map_weightFiltration_le_of_eigenspace_shift {φ : M →ₗ[K] M'} {k : �
   rw [Submodule.map_le_iff_le_comap, weightFiltration_le_iff]
   exact fun j hj w hw ↦ eigenspace_le_weightFiltration (by omega) (hφ j w hw)
 
-/-- **Intertwining maps respect the filtration.** A linear map `φ : M → M'` with
-`φ ⁅h, m⁆ = ⁅h', φ m⁆` sends the `i`-th step for `h` into the `i`-th step for `h'`. -/
+/-- *Intertwining maps respect the filtration.* A linear map $`\varphi : M \to M'` with
+{lean}`∀ m, φ ⁅h, m⁆ = ⁅h', φ m⁆` sends the {lean}`i`-th step for {lean}`h` into the {lean}`i`-th
+step for {lean}`h'`. -/
 theorem map_weightFiltration_le_of_intertwine {φ : M →ₗ[K] M'}
     (hφ : ∀ m, φ ⁅h, m⁆ = ⁅h', φ m⁆) (i : ℤ) :
     (weightFiltration K h M i).map φ ≤ weightFiltration K h' M' i := by
@@ -225,8 +236,9 @@ theorem map_weightFiltration_le_of_intertwine {φ : M →ₗ[K] M'}
   simpa using map_weightFiltration_le_of_eigenspace_shift (k := 0)
     (fun j w hw ↦ by simpa using End.map_genEigenspace_le φ hcomm (j : K) 1 ⟨w, hw, rfl⟩) i
 
-/-- **Intertwining isomorphisms identify the filtrations.** A linear isomorphism `φ : M ≃ M'` with
-`φ ⁅h, m⁆ = ⁅h', φ m⁆` carries the `i`-th step for `h` onto the `i`-th step for `h'`. -/
+/-- *Intertwining isomorphisms identify the filtrations.* A linear isomorphism
+$`\varphi : M \simeq M'` with {lean}`∀ m, φ ⁅h, m⁆ = ⁅h', φ m⁆` carries the {lean}`i`-th step for
+{lean}`h` onto the {lean}`i`-th step for {lean}`h'`. -/
 theorem map_weightFiltration_eq_of_intertwine {φ : M ≃ₗ[K] M'}
     (hφ : ∀ m, φ ⁅h, m⁆ = ⁅h', φ m⁆) (i : ℤ) :
     (weightFiltration K h M i).map (φ : M →ₗ[K] M') = weightFiltration K h' M' i := by
@@ -236,7 +248,7 @@ theorem map_weightFiltration_eq_of_intertwine {φ : M ≃ₗ[K] M'}
   rw [Submodule.map_equiv_eq_comap_symm, ← Submodule.map_le_iff_le_comap]
   exact map_weightFiltration_le_of_intertwine hψ i
 
-/-- **Intertwining isomorphisms preserve the dimensions of the filtration.** -/
+/-- *Intertwining isomorphisms preserve the dimensions of the filtration.* -/
 theorem finrank_weightFiltration_eq_of_intertwine {φ : M ≃ₗ[K] M'}
     (hφ : ∀ m, φ ⁅h, m⁆ = ⁅h', φ m⁆) (i : ℤ) :
     finrank K (weightFiltration K h M i) = finrank K (weightFiltration K h' M' i) := by
@@ -244,8 +256,9 @@ theorem finrank_weightFiltration_eq_of_intertwine {φ : M ≃ₗ[K] M'}
 
 end Intertwine
 
-/-- **Lie module maps respect the filtration.** A map of `L`-modules sends the `i`-th step of the
-filtration of `h` on `M` into the `i`-th step of the filtration of `h` on `M'`. -/
+/-- *Lie module maps respect the filtration.* A map of {lean}`L`-modules sends the {lean}`i`-th step
+of the filtration of {lean}`h` on {lean}`M` into the {lean}`i`-th step of the filtration of
+{lean}`h` on {lean}`M'`. -/
 theorem _root_.LieModuleHom.map_weightFiltration_le {K L M M' : Type*} [CommRing K] [LieRing L]
     [LieAlgebra K L] [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     [AddCommGroup M'] [Module K M'] [LieRingModule L M'] [LieModule K L M']
@@ -260,14 +273,14 @@ section Action
 variable {K L M : Type*} [CommRing K] [LieRing L] [LieAlgebra K L] [AddCommGroup M] [Module K M]
   [LieRingModule L M] [LieModule K L M] {h : L} {i : ℤ} {v : M}
 
-/-- **The action of `h` preserves every step.** -/
+/-- *The action of {lean}`h` preserves every step.* -/
 theorem lie_mem_weightFiltration (hv : v ∈ weightFiltration K h M i) :
     ⁅h, v⁆ ∈ weightFiltration K h M i := by
   simpa using map_weightFiltration_le_of_eigenspace_shift (φ := toEnd K L M h) (h' := h) (k := 0)
     (fun _ _ hw ↦ by simpa using lie_mem_eigenspace hw) i ⟨v, hv, rfl⟩
 
-/-- **`h` acts by `i` on the `i`-th successive quotient.** For `v` in the `i`-th step,
-`⁅h, v⁆ - i • v` lies in the `(i - 1)`-th step. -/
+/-- *{lean}`h` acts by {lean}`i` on the {lean}`i`-th successive quotient.* For {lean}`v` in the
+{lean}`i`-th step, {lean}`⁅h, v⁆ - i • v` lies in the $`(i - 1)`-th step. -/
 theorem lie_sub_smul_mem_weightFiltration_sub_one (hv : v ∈ weightFiltration K h M i) :
     ⁅h, v⁆ - (i : K) • v ∈ weightFiltration K h M (i - 1) := by
   rw [weightFiltration_eq_sup] at hv
@@ -285,8 +298,9 @@ section Domain
 variable {K L M : Type*} [CommRing K] [IsDomain K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M] [IsTorsionFree K M] {h : L}
 
-/-- **The `i`-th step meets the higher eigenspaces trivially.** For `i < j` the `i`-th step and the
-eigenspace at `j` are disjoint, eigenspaces at distinct eigenvalues being independent. -/
+/-- *The {lean}`i`-th step meets the higher eigenspaces trivially.* For $`i < j` the {lean}`i`-th
+step and the eigenspace at {lean}`j` are disjoint, eigenspaces at distinct eigenvalues being
+independent. -/
 theorem disjoint_weightFiltration_eigenspace {i j : ℤ} (hij : i < j) :
     Disjoint (weightFiltration K h M i) ((toEnd K L M h).eigenspace (j : K)) :=
   (((toEnd K L M h).eigenspaces_iSupIndep.comp (f := fun z : ℤ ↦ (z : K))
@@ -299,8 +313,9 @@ section Field
 variable {K L M : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [AddCommGroup M]
   [Module K M] [LieRingModule L M] [LieModule K L M] [FiniteDimensional K M]
 
-/-- **The dimension jumps by the weight multiplicity.** For a finite-dimensional module the
-dimension of the `i`-th step is that of the `(i - 1)`-th step plus that of the eigenspace at `i`. -/
+/-- *The dimension jumps by the weight multiplicity.* For a finite-dimensional module the dimension
+of the {lean}`i`-th step is that of the $`(i - 1)`-th step plus that of the eigenspace at {lean}`i`.
+-/
 theorem finrank_weightFiltration_sub_one_add_finrank_eigenspace (h : L) (i : ℤ) :
     finrank K (weightFiltration K h M (i - 1)) + finrank K ((toEnd K L M h).eigenspace (i : K)) =
       finrank K (weightFiltration K h M i) := by
@@ -309,7 +324,7 @@ theorem finrank_weightFiltration_sub_one_add_finrank_eigenspace (h : L) (i : ℤ
   rwa [← weightFiltration_eq_sup, (disjoint_weightFiltration_eigenspace (by omega)).eq_bot,
     finrank_bot, add_zero, eq_comm] at this
 
-/-- **The filtration starts at zero.** On a finite-dimensional module, the steps of the filtration
+/-- *The filtration starts at zero.* On a finite-dimensional module, the steps of the filtration
 of any element vanish below some index: only finitely many integers are eigenvalues. -/
 theorem exists_weightFiltration_eq_bot (h : L) :
     ∃ N : ℤ, ∀ i ≤ N, weightFiltration K h M i = ⊥ := by
@@ -324,10 +339,10 @@ theorem exists_weightFiltration_eq_bot (h : L) :
 variable {L' M' : Type*} [LieRing L'] [LieAlgebra K L'] [AddCommGroup M'] [Module K M']
   [LieRingModule L' M'] [LieModule K L' M'] [FiniteDimensional K M']
 
-/-- **The dimensions of the filtration are the cumulative weight multiplicities.** For
-finite-dimensional modules `M` over `L` and `M'` over `L'`, the filtrations of `h : L` and
-`h' : L'` have the same dimension in every degree exactly when their eigenspaces at every integer
-have the same dimension. -/
+/-- *The dimensions of the filtration are the cumulative weight multiplicities.* For
+finite-dimensional modules {lean}`M` over {lean}`L` and {lean}`M'` over {lean}`L'`, the filtrations
+of $`h : L` and $`h' : L'` have the same dimension in every degree exactly when their eigenspaces at
+every integer have the same dimension. -/
 theorem finrank_weightFiltration_eq_iff_finrank_eigenspace_eq {h : L} {h' : L'} :
     (∀ i : ℤ, finrank K (weightFiltration K h M i) = finrank K (weightFiltration K h' M' i)) ↔
       ∀ i : ℤ, finrank K ((toEnd K L M h).eigenspace (i : K)) =
@@ -371,15 +386,15 @@ section CommRing
 variable (K : Type*) {L M : Type*} [CommRing K] [LieRing L] [LieAlgebra K L] [AddCommGroup M]
   [Module K M] [LieRingModule L M] [LieModule K L M] {h e f : L} {i : ℤ} {v : M}
 
-/-- **The raising operator raises the index by two.** For `v` in the `i`-th step, `⁅e, v⁆` lies in
-the `(i + 2)`-th step. -/
+/-- *The raising operator raises the index by two.* For {lean}`v` in the {lean}`i`-th step,
+{lean}`⁅e, v⁆` lies in the $`(i + 2)`-th step. -/
 theorem lie_mem_weightFiltration_add_two (t : IsSl2TripleOrZero h e f)
     (hv : v ∈ weightFiltration K h M i) : ⁅e, v⁆ ∈ weightFiltration K h M (i + 2) :=
   map_weightFiltration_le_of_eigenspace_shift (φ := toEnd K L M e) (h' := h)
     (fun _ _ hw ↦ by simpa using t.lie_mem_eigenspace_add_two hw) i ⟨v, hv, rfl⟩
 
-/-- **The lowering operator lowers the index by two.** For `v` in the `i`-th step, `⁅f, v⁆` lies in
-the `(i - 2)`-th step. -/
+/-- *The lowering operator lowers the index by two.* For {lean}`v` in the {lean}`i`-th step,
+{lean}`⁅f, v⁆` lies in the $`(i - 2)`-th step. -/
 theorem lie_mem_weightFiltration_sub_two (t : IsSl2TripleOrZero h e f)
     (hv : v ∈ weightFiltration K h M i) : ⁅f, v⁆ ∈ weightFiltration K h M (i - 2) := by
   rw [sub_eq_add_neg]
@@ -394,9 +409,9 @@ section Field
 variable {K L M : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [AddCommGroup M]
   [Module K M] [LieRingModule L M] [LieModule K L M] [FiniteDimensional K M] {h e f : L} {i : ℤ}
 
-/-- **The filtration exhausts the module.** For the neutral element of a zero-inclusive triple on a
-finite-dimensional module over a field of characteristic zero, the `i`-th step is everything
-exactly when `h` has trivial eigenspaces at all integers `j > i`. -/
+/-- *The filtration exhausts the module.* For the neutral element of a zero-inclusive triple on a
+finite-dimensional module over a field of characteristic zero, the {lean}`i`-th step is everything
+exactly when {lean}`h` has trivial eigenspaces at all integers $`j > i`. -/
 theorem weightFiltration_eq_top_iff (t : IsSl2TripleOrZero h e f) :
     weightFiltration K h M i = ⊤ ↔ ∀ j : ℤ, i < j → (toEnd K L M h).eigenspace (j : K) = ⊥ := by
   refine ⟨fun H j hij ↦ ?_, fun H ↦ top_unique ?_⟩
@@ -407,16 +422,16 @@ theorem weightFiltration_eq_top_iff (t : IsSl2TripleOrZero h e f) :
     · exact eigenspace_le_weightFiltration hj
     · simp [H j hj]
 
-/-- **A bound above.** If `h` has trivial eigenspaces at the integers `j` with `N < |j|`, then the
-`i`-th step is everything for `i ≥ N`. -/
+/-- *A bound above.* If {lean}`h` has trivial eigenspaces at the integers $`j` with $`N < |j|`, then
+the {lean}`i`-th step is everything for $`i \ge N`. -/
 theorem weightFiltration_eq_top_of_le (t : IsSl2TripleOrZero h e f) {N : ℕ}
     (hN : ∀ j : ℤ, (N : ℤ) < |j| → (toEnd K L M h).eigenspace (j : K) = ⊥) (hi : N ≤ i) :
     weightFiltration K h M i = ⊤ :=
   t.weightFiltration_eq_top_iff.2 fun j hj ↦ hN j (lt_abs.2 (Or.inl (by omega)))
 
-/-- **The filtration is bounded.** For the neutral element of a zero-inclusive triple on a
-finite-dimensional module over a field of characteristic zero, there is `N : ℕ` such that the
-`i`-th step vanishes for `i < -N` and is everything for `i ≥ N`. -/
+/-- *The filtration is bounded.* For the neutral element of a zero-inclusive triple on a
+finite-dimensional module over a field of characteristic zero, there is $`N : \mathbb{N}` such that
+the $`i`-th step vanishes for $`i < -N` and is everything for $`i \ge N`. -/
 theorem exists_weightFiltration_eq_bot_and_eq_top (t : IsSl2TripleOrZero h e f) :
     ∃ N : ℕ, ∀ i : ℤ, (i < -N → weightFiltration K h M i = ⊥) ∧
       (N ≤ i → weightFiltration K h M i = ⊤) := by

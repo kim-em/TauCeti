@@ -19,18 +19,19 @@ set_option doc.verso true
 # A Lie algebra over a field with nondegenerate Killing form is perfect
 
 A Lie algebra $`L` over a field whose Killing form $`\kappa` is nondegenerate satisfies
-`⁅L, L⁆ = L`; no finite-dimensionality hypothesis is needed, since a Killing Lie algebra is
+$`[L, L] = L`; no finite-dimensionality hypothesis is needed, since a Killing Lie algebra is
 automatically finite-dimensional ({name}`TauCeti.finite_of_isKilling`). The proof is a two-line use
-of the invariance `κ ⁅x, y⁆ z = κ x ⁅y, z⁆`: a linear form vanishing on the derived ideal is
-$`\kappa x` for a unique $`x`, and then `κ ⁅x, y⁆ z = κ x ⁅y, z⁆` vanishes for all $`z`, so $`x` is
-central; a central element of a Killing algebra is zero, so the form is zero and the derived ideal
-was already everything.
+of the invariance $`\kappa([x, y], z) = \kappa(x, [y, z])`: a linear form vanishing on the derived
+ideal is $`\kappa x` for a unique $`x`, and then $`\kappa([x, y], z) = \kappa(x, [y, z])` vanishes
+for all $`z`, so $`x` is central; a central element of a Killing algebra is zero, so the form is
+zero and the derived ideal was already everything.
 
 The statement is recorded here in the form its consumers use: an action of $`L` that composes to
 zero is itself zero ({forward}`TauCeti.isTrivial_of_derivedSeries_one_eq_top_of_lie_lie_eq_zero`),
 which is what turns a two-step filtration of a module into a trivial action. This is the step that
 rules out the degenerate case in the Casimir proof of Weyl's complete reducibility theorem, where a
-module $`M` with `⁅L, M⁆ ⊆ N` and $`N` acted on trivially would otherwise escape the argument.
+module $`M` with $`[L, M] \subseteq N` and $`N` acted on trivially would otherwise escape the
+argument.
 
 ## Main results
 
@@ -58,7 +59,7 @@ section Killing
 
 variable (K L : Type*) [Field K] [LieRing L] [LieAlgebra K L] [LieAlgebra.IsKilling K L]
 
-/-- *A Lie algebra over a field with nondegenerate Killing form is perfect*: `⁅L, L⁆ = L`.
+/-- *A Lie algebra over a field with nondegenerate Killing form is perfect*: $`[L, L] = L`.
 
 No finite-dimensionality hypothesis is needed, since a Killing Lie algebra is finite-dimensional
 ({name}`TauCeti.finite_of_isKilling`). -/
@@ -100,7 +101,7 @@ section Perfect
 variable {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
 variable {M : Type*} [AddCommGroup M] [LieRingModule L M]
 
-/-- *Over a perfect Lie algebra an action that composes to zero is zero.* Each bracket `⁅y, z⁆`
+/-- *Over a perfect Lie algebra an action that composes to zero is zero.* Each bracket $`[y, z]`
 acts as a composite of two actions by the Leibniz rule, hence by zero, and the brackets span a
 perfect Lie algebra. -/
 theorem isTrivial_of_derivedSeries_one_eq_top_of_lie_lie_eq_zero (hL : derivedSeries K L 1 = ⊤)

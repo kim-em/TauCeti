@@ -6,69 +6,73 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.StructureConstant.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root vectors compatible with a Chevalley involution
 
-Let `L` be a finite-dimensional Lie algebra with nondegenerate Killing form over a field of
-characteristic zero, and let `H` be a splitting Cartan subalgebra. A normalized root-vector system
-`x` satisfies
+Let $`L` be a finite-dimensional Lie algebra with nondegenerate Killing form over a field of
+characteristic zero, and let $`H` be a splitting Cartan subalgebra. A normalized root-vector system
+$`x` satisfies
 
-```text
-⁅x α, x (-α)⁆ = α∨.
-```
+$$`[x(\alpha), x(-\alpha)] = \alpha^\vee.`
 
-A *Chevalley system* additionally comes with a Lie automorphism `ω` exchanging opposite root
+A _Chevalley system_ additionally comes with a Lie automorphism $`\omega` exchanging opposite root
 vectors with a sign:
 
-```text
-ω (x α) = -x (-α).
-```
+$$`\omega(x(\alpha)) = -x(-\alpha).`
 
-This file packages those two compatible pieces of data as `TauCeti.IsChevalleySystem`. The
-compatibility already forces `ω` to act by negation on the Cartan subalgebra and to be an
-involution on all of `L`: the coroots span `H`, while the root vectors together with `H` span `L`.
+This file packages those two compatible pieces of data as {forward}`TauCeti.IsChevalleySystem`. The
+compatibility already forces $`\omega` to act by negation on the Cartan subalgebra and to be an
+involution on all of $`L`: the coroots span $`H`, while the root vectors together with $`H` span
+$`L`.
 
 The main mathematical result is the integral normalization of every genuine root-sum bracket. If
-`γ = α + β`, then
+$`\gamma = \alpha + \beta`, then
 
-```text
+```
 ⁅x α, x β⁆ = ±(p + 1) x γ,
 ```
 
-where `p = chainBotCoeff α β`. The proof combines the Chevalley-involution symmetry and square
-calculation from `TauCeti.Algebra.Lie.Weights.StructureConstant.Normalization` with the root-length
-ratio from `TauCeti.Algebra.Lie.Weights.RootString`. The resulting integer-coefficient theorem is
-stated both for the named structure constant and directly for the bracket, in the form consumed by
-the integral root--coroot span.
+where $`p = \operatorname{chainBotCoeff}(\alpha, \beta)`. The proof combines the
+Chevalley-involution symmetry and square calculation from
+{module}`TauCeti.Algebra.Lie.Weights.StructureConstant.Normalization` with the root-length ratio
+from {module}`TauCeti.Algebra.Lie.Weights.Root.String`. The resulting integer-coefficient theorem
+is stated both for the named structure constant and directly for the bracket, in the form consumed
+by the integral root--coroot span.
 
 ## Main definitions and results
 
-* `TauCeti.IsChevalleySystem`: a normalized root-vector system compatible with a Lie automorphism
-  exchanging opposite root vectors with a sign.
-* `TauCeti.IsChevalleySystem.map_coroot`: the automorphism negates every coroot.
-* `TauCeti.IsChevalleySystem.map_cartan`: the automorphism negates the Cartan subalgebra.
-* `TauCeti.IsChevalleySystem.involutive`: compatibility on the root vectors forces the
-  automorphism to be an involution on all of `L`.
-* `TauCeti.IsChevalleySystem.symm_eq`: the automorphism is its own inverse.
-* `TauCeti.IsChevalleySystem.smul`: rescaling by signs that agree on opposite roots gives a
+* {forward}`TauCeti.IsChevalleySystem`: a normalized root-vector system compatible with a Lie
+  automorphism exchanging opposite root vectors with a sign.
+* {forward}`TauCeti.IsChevalleySystem.map_coroot`: the automorphism negates every coroot.
+* {forward}`TauCeti.IsChevalleySystem.map_cartan`: the automorphism negates the Cartan subalgebra.
+* {forward}`TauCeti.IsChevalleySystem.involutive`: compatibility on the root vectors forces the
+  automorphism to be an involution on all of $`L`.
+* {forward}`TauCeti.IsChevalleySystem.symm_eq`: the automorphism is its own inverse.
+* {forward}`TauCeti.IsChevalleySystem.smul`: rescaling by signs that agree on opposite roots gives a
   Chevalley system for the same automorphism.
-* `TauCeti.IsChevalleySystem.eq_or_eq_neg`: conversely, two Chevalley systems for the same
+* {forward}`TauCeti.IsChevalleySystem.eq_or_eq_neg`: conversely, two Chevalley systems for the same
   automorphism agree up to sign at every weight.
-* `TauCeti.IsChevalleySystem.structureConstant_eq_natCast_or_eq_neg_natCast`: every genuine
-  root-sum structure constant is `p + 1` or its negative.
-* `TauCeti.IsChevalleySystem.inv_smul_lie_eq_or_eq_neg`: dividing a root-sum bracket by `p + 1`
-  gives the root vector of the sum up to sign.
-* `TauCeti.IsChevalleySystem.exists_int_lie_eq_smul`: every root-sum bracket has an integral
-  coefficient.
-* `TauCeti.IsChevalleySystem.intStructureConstant`: that coefficient, named as an integer, with
-  `lie_eq_intStructureConstant_zsmul` its defining equation and
-  `intStructureConstant_eq_natCast_or_eq_neg_natCast` identifying it as `±(p + 1)`.
+* {forward}`TauCeti.IsChevalleySystem.structureConstant_eq_natCast_or_eq_neg_natCast`: every genuine
+  root-sum structure constant is $`p + 1` or its negative.
+* {forward}`TauCeti.IsChevalleySystem.inv_smul_lie_eq_or_eq_neg`: dividing a root-sum bracket by
+  $`p + 1` gives the root vector of the sum up to sign.
+* {forward}`TauCeti.IsChevalleySystem.exists_int_lie_eq_smul`: every root-sum bracket has an
+  integral coefficient.
+* {forward}`TauCeti.IsChevalleySystem.intStructureConstant`: that coefficient, named as an integer,
+  with
+  {forward (full := TauCeti.IsChevalleySystem.lie_eq_intStructureConstant_zsmul)}`lie_eq_intStructureConstant_zsmul`
+  its defining equation and
+  {forward (full := TauCeti.IsChevalleySystem.intStructureConstant_eq_natCast_or_eq_neg_natCast)}`intStructureConstant_eq_natCast_or_eq_neg_natCast`
+  identifying it as $`\pm(p + 1)`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
 
 This supplies the integral Chevalley-basis input to the explicit Chevalley--Demazure construction.
 -/
@@ -86,11 +90,11 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [LieModule.IsTriangularizable K H L]
 
 /-- A normalized family of root vectors compatible with a Chevalley involution. The Lie
-automorphism `ω` exchanges each root vector with the negative of its opposite.
+automorphism {lean}`ω` exchanges each root vector with the negative of its opposite.
 
-There is no separate involutivity field: `TauCeti.IsChevalleySystem.involutive` proves it from this
-compatibility and the fact that the root vectors and Cartan subalgebra span the ambient Lie
-algebra. -/
+There is no separate involutivity field: {forward}`TauCeti.IsChevalleySystem.involutive` proves it
+from this compatibility and the fact that the root vectors and Cartan subalgebra span the ambient
+Lie algebra. -/
 structure IsChevalleySystem (ω : L ≃ₗ⁅K⁆ L) (x : Weight K H L → L) : Prop where
   /-- The root vectors are normalized against the coroots. -/
   toIsSl2System : IsSl2System x
@@ -121,7 +125,7 @@ theorem map_coroot (α : Weight K H L) :
     simp
 
 /-- A Chevalley-system automorphism acts by negation on the splitting Cartan subalgebra. It is
-enough to check the coroots because they span `H`. -/
+enough to check the coroots because they span {lean}`H`. -/
 theorem map_cartan (h : H) : ω (h : L) = -(h : L) := by
   have hh : h ∈ Submodule.span K (Set.range (rootSystem H).coroot) := by
     rw [RootPairing.IsRootSystem.span_coroot_eq_top]
@@ -143,8 +147,8 @@ theorem map_cartan (h : H) : ω (h : L) = -(h : L) := by
       rw [map_smul, hy]
       simp
 
-/-- **A Chevalley-system automorphism is an involution.** The compatibility equation on root
-vectors forces this globally: the root vectors together with the Cartan subalgebra span `L`. -/
+/-- *A Chevalley-system automorphism is an involution.* The compatibility equation on root vectors
+forces this globally: the root vectors together with the Cartan subalgebra span {lean}`L`. -/
 theorem involutive : Function.Involutive ω := by
   intro z
   let f : L →ₗ[K] L := ω.toLinearMap.comp ω.toLinearMap - LinearMap.id
@@ -175,10 +179,10 @@ theorem symm_eq : ω.symm = ω := by
   rw [ω.apply_symm_apply, hx.involutive z]
 
 omit [CharZero K] in
-/-- **Rescaling a Chevalley system by signs.** Multiplying the root vectors by scalars that are
+/-- *Rescaling a Chevalley system by signs.* Multiplying the root vectors by scalars that are
 inverse to, and equal to, the scalars at the opposite roots gives a Chevalley system for the same
-automorphism. Together the two conditions say that the scalar at each root is `1` or `-1`, the
-same at `α` and at `-α`. -/
+automorphism. Together the two conditions say that the scalar at each root is $`1` or $`-1`, the
+same at $`\alpha` and at $`-\alpha`. -/
 theorem smul (u : Weight K H L → K) (hu : ∀ α, α.IsNonZero → u α * u (-α) = 1)
     (hneg : ∀ α, α.IsNonZero → u (-α) = u α) :
     IsChevalleySystem ω fun α ↦ u α • x α where
@@ -190,10 +194,10 @@ theorem smul (u : Weight K H L → K) (hu : ∀ α, α.IsNonZero → u α * u (-
         hx.toIsSl2System.eq_zero_of_isZero (-α) (not_not.1 hα).neg, smul_zero, smul_zero,
         map_zero, neg_zero]
 
-/-- **Two Chevalley systems for the same automorphism agree up to sign.** At each weight the root
-vectors of two Chevalley systems for `ω` are equal or opposite: the root spaces are lines, the
-normalisation makes the scalars at `α` and `-α` inverse to each other, and compatibility with `ω`
-makes them equal. -/
+/-- *Two Chevalley systems for the same automorphism agree up to sign.* At each weight the root
+vectors of two Chevalley systems for {lean}`ω` are equal or opposite: the root spaces are lines, the
+normalisation makes the scalars at {lean}`α` and $`-\alpha` inverse to each other, and compatibility
+with {lean}`ω` makes them equal. -/
 theorem eq_or_eq_neg {y : Weight K H L → L} (hy : IsChevalleySystem ω y) (α : Weight K H L) :
     y α = x α ∨ y α = -x α := by
   by_cases hα : α.IsNonZero
@@ -212,12 +216,12 @@ theorem eq_or_eq_neg {y : Weight K H L → L} (hy : IsChevalleySystem ω y) (α 
       hy.toIsSl2System.eq_zero_of_isZero α (not_not.1 hα), neg_zero]
     exact .inl rfl
 
-/-- **Chevalley normalization of structure constants.** If `γ = α + β` is a genuine root sum,
-then the structure constant of a Chevalley system is `p + 1` or its negative, where
-`p = chainBotCoeff α β`.
+/-- *Chevalley normalization of structure constants.* If $`\gamma = \alpha + \beta` is a genuine
+root sum, then the structure constant of a Chevalley system is $`p + 1` or its negative, where
+$`p = \operatorname{chainBotCoeff}(\alpha, \beta)`.
 
-The root-length ratio is automatic for normalized root vectors; compatibility with `ω` supplies
-the symmetry that turns the root-string product formula into a square. -/
+The root-length ratio is automatic for normalized root vectors; compatibility with {lean}`ω`
+supplies the symmetry that turns the root-string product formula into a square. -/
 theorem structureConstant_eq_natCast_or_eq_neg_natCast
     (α β γ : Weight K H L) (hα : α.IsNonZero) (hβ : β.IsNonZero) (hγ : γ.IsNonZero)
     (hαβ : (γ : H → K) = (α : H → K) + β) :
@@ -229,8 +233,9 @@ theorem structureConstant_eq_natCast_or_eq_neg_natCast
     α β γ hβ hγ hαβ ω.toLieHom (hx.map_root α) (hx.map_root β) (hx.map_root γ)
     (hx.toIsSl2System.chainTopCoeff_mul_killingForm_root_neg_eq α β γ hα hβ hγ hαβ)
 
-/-- **Root vectors from brackets.** If `γ = α + β` is a genuine root sum, then dividing the bracket
-`⁅x α, x β⁆` by `p + 1`, where `p = chainBotCoeff α β`, gives `x γ` up to sign. This is the step
+/-- *Root vectors from brackets.* If $`\gamma = \alpha + \beta` is a genuine root sum, then dividing
+the bracket {lean}`⁅x α, x β⁆` by $`p + 1`, where
+$`p = \operatorname{chainBotCoeff}(\alpha, \beta)`, gives {lean}`x γ` up to sign. This is the step
 that builds the root vectors of a Chevalley system out of those of the simple roots. -/
 theorem inv_smul_lie_eq_or_eq_neg
     (α β γ : Weight K H L) (hα : α.IsNonZero) (hβ : β.IsNonZero) (hγ : γ.IsNonZero)
@@ -244,7 +249,7 @@ theorem inv_smul_lie_eq_or_eq_neg
   · exact .inr (by rw [hN, mul_neg, inv_mul_cancel₀ hp, neg_one_smul])
 
 /-- The structure constant of a genuine root-sum bracket in a Chevalley system is the cast of an
-integer. The preceding theorem identifies that integer more precisely as `±(p + 1)`. -/
+integer. The preceding theorem identifies that integer more precisely as $`\pm(p + 1)`. -/
 theorem exists_int_structureConstant
     (α β γ : Weight K H L) (hγ : γ.IsNonZero)
     (hαβ : (γ : H → K) = (α : H → K) + β) :
@@ -278,14 +283,16 @@ theorem exists_int_lie_eq_smul
   refine ⟨z, ?_⟩
   rw [hx.toIsSl2System.lie_eq_structureConstant_smul α β γ hγ hαβ, hz]
 
-/-- **The integer structure constant of a Chevalley system**: the unique integer `N` with
-`⁅x α, x β⁆ = N • x γ` when the root `γ` is the sum of `α` and `β`.
+/-- *The integer structure constant of a Chevalley system*: the unique integer $`N` with
+$`[x(\alpha), x(\beta)] = N \cdot x(\gamma)` when the root {lean}`γ` is the sum of {lean}`α` and
+{lean}`β`.
 
 The rational structure constant of a merely normalised system is a scalar of the base field. The
 Chevalley normalization pins it to the image of an integer, and it is the integer, not its cast,
-that a construction in characteristic `p` needs. The public interface is
-`TauCeti.IsChevalleySystem.intStructureConstant_cast` and its uniqueness restatement
-`TauCeti.IsChevalleySystem.eq_intStructureConstant_iff`; consumers need not unfold this choice. -/
+that a construction in characteristic $`p` needs. The public interface is
+{forward}`TauCeti.IsChevalleySystem.intStructureConstant_cast` and its uniqueness restatement
+{forward}`TauCeti.IsChevalleySystem.eq_intStructureConstant_iff`; consumers need not unfold this
+choice. -/
 noncomputable def intStructureConstant
     (α β γ : Weight K H L) (hγ : γ.IsNonZero)
     (hαβ : (γ : H → K) = (α : H → K) + β) : ℤ :=
@@ -300,8 +307,8 @@ theorem intStructureConstant_cast
       hx.toIsSl2System.structureConstant α β γ hγ hαβ :=
   (Classical.choose_spec (hx.exists_int_structureConstant α β γ hγ hαβ)).symm
 
-/-- **The defining equation of the integer structure constant.** The coefficient is an integer
-acting by `ℤ`-scalar multiplication, which is what survives reduction to a base of arbitrary
+/-- *The defining equation of the integer structure constant.* The coefficient is an integer acting
+by $`\mathbb{Z}`-scalar multiplication, which is what survives reduction to a base of arbitrary
 characteristic. -/
 theorem lie_eq_intStructureConstant_zsmul
     (α β γ : Weight K H L) (hγ : γ.IsNonZero)
@@ -323,8 +330,8 @@ theorem eq_intStructureConstant_iff
   exact (hx.toIsSl2System.eq_structureConstant_iff α β γ hγ hαβ (z : K)).2
     (by rw [Int.cast_smul_eq_zsmul]; exact hz)
 
-/-- The integer structure constant of a genuine root-sum bracket is `±(p + 1)`, for `p` the
-root-string coefficient `chainBotCoeff α β`. -/
+/-- The integer structure constant of a genuine root-sum bracket is $`\pm(p + 1)`, for $`p` the
+root-string coefficient {lean}`chainBotCoeff α β`. -/
 theorem intStructureConstant_eq_natCast_or_eq_neg_natCast
     (α β γ : Weight K H L) (hα : α.IsNonZero) (hβ : β.IsNonZero) (hγ : γ.IsNonZero)
     (hαβ : (γ : H → K) = (α : H → K) + β) :

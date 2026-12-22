@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism.Diagonal.Basic
 public import Mathlib.LinearAlgebra.FixedSubmodule
 
+set_option doc.verso true
+
 /-!
 # Fixed diagonal matrices for the type-A graph automorphism
 

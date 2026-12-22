@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.Algebra.Lie.Symplectic.Transvection
 import TauCeti.Algebra.Lie.SkewAdjoint
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of a symplectic conjugating isometry
 

@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Algebra.Lie.Reductive.Enveloping.Center
 public import TauCeti.Algebra.Lie.UniversalEnveloping.ComplementaryIdeals.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PBW filtrations and the enveloping algebra of a reductive Lie algebra
 
-For a finite-dimensional reductive Lie algebra `L` over a field `K` of characteristic zero, the
-algebra equivalence `TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping K L :
-U(L) ≃ₐ[K] Sym(z(L)) ⊗[K] U([L, L])` carries the PBW filtration of `U(L)` exactly onto the total
-tensor filtration of the degree filtration of `Sym(z(L))` and the PBW filtration of `U([L, L])`,
-in both directions. This is the complementary-ideal compatibility
-`TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_envelopingEquivOfIsCompl` for the
+For a finite-dimensional reductive Lie algebra $`L` over a field $`K` of characteristic zero, the
+algebra equivalence
+$`U(L) \simeq_{K\text{-alg}} \operatorname{Sym}(z(L)) \otimes_K U([L, L])`
+carries the PBW filtration of $`U(L)` exactly onto the total tensor filtration of the degree
+filtration of $`\operatorname{Sym}(z(L))` and the PBW filtration of $`U([L, L])`, in both
+directions. This is the complementary-ideal compatibility
+{name}`TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_envelopingEquivOfIsCompl` for the
 central/derived splitting.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_reductiveEnveloping`: the image of PBW
-  degree `n` is total tensor degree `n`.
-* `TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_mem_tensorFiltration_iff` and
-  `TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_symm_mem_pbwFiltration_iff`: the forward
-  and inverse compatibilities, elementwise.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_reductiveEnveloping`: the image of
+  PBW degree $`n` is total tensor degree $`n`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_mem_tensorFiltration_iff` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_symm_mem_pbwFiltration_iff`: the
+  forward and inverse compatibilities, elementwise.
 -/
 
 public section
@@ -48,23 +52,24 @@ local notation "T" => tensorFiltration
   (TauCeti.Algebra.wordFiltration (SymmetricAlgebra.ι K (center K L)))
   (pbwFiltration K (derivedSeries K L 1))
 
-/-- `reductiveEnveloping` carries PBW degree `n` of `U(L)` exactly onto total degree `n` of
-`Sym(z(L)) ⊗[K] U([L, L])`. -/
+/-- {name}`reductiveEnveloping` carries PBW degree {lean}`n` of $`U(L)` exactly onto total degree
+{lean}`n` of $`\operatorname{Sym}(z(L)) \otimes_{K} U([L, L])`. -/
 theorem map_pbwFiltration_reductiveEnveloping (n : ℕ) :
     (pbwFiltration K L n).map (reductiveEnveloping K L).toAlgHom.toLinearMap = T n := by
   rw [reductiveEnveloping_def]
   exact map_pbwFiltration_envelopingEquivOfIsCompl K _ _ _ n
 
-/-- Forward compatibility: `reductiveEnveloping` sends PBW degree `n` into total tensor degree
-`n`, and an element whose image has total tensor degree `n` has PBW degree `n`. -/
+/-- Forward compatibility: {name}`reductiveEnveloping` sends PBW degree {lean}`n` into total tensor
+degree {lean}`n`, and an element whose image has total tensor degree {lean}`n` has PBW degree
+{lean}`n`. -/
 @[simp]
 theorem reductiveEnveloping_mem_tensorFiltration_iff {n : ℕ} {x : UL} :
     reductiveEnveloping K L x ∈ T n ↔ x ∈ pbwFiltration K L n := by
   rw [reductiveEnveloping_def]
   exact envelopingEquivOfIsCompl_mem_tensorFiltration_iff K _ _ _
 
-/-- Inverse compatibility: the inverse of `reductiveEnveloping` sends total tensor degree `n` into
-PBW degree `n`, and conversely. -/
+/-- Inverse compatibility: the inverse of {name}`reductiveEnveloping` sends total tensor degree
+{lean}`n` into PBW degree {lean}`n`, and conversely. -/
 @[simp]
 theorem reductiveEnveloping_symm_mem_pbwFiltration_iff {n : ℕ} {t : SZ ⊗[K] UD} :
     (reductiveEnveloping K L).symm t ∈ pbwFiltration K L n ↔ t ∈ T n := by

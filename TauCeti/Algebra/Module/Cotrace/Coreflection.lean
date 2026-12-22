@@ -15,6 +15,8 @@ public import TauCeti.CategoryTheory.ObjectProperty.Orthogonal
 import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Basic
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
 
+set_option doc.verso true
+
 /-!
 # Coreflection into the left orthogonal of an injective family
 

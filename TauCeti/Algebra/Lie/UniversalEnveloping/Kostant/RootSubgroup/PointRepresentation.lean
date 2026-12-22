@@ -7,38 +7,41 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kostant root subgroups as natural point representations
 
-The divided-power exponential attached to a nilpotent root-vector action gives a homomorphism
-from `𝔾ₐ(A)` to the automorphisms of `A ⊗[ℤ] M` for every commutative `ℤ`-algebra `A`.
-This file packages those homomorphisms and their value-ring naturality as a
-`HopfAlgebra.PointRepresentation`. The representation--comodule correspondence then recovers the
-coordinate-side polynomial coaction
+The divided-power exponential attached to a nilpotent root-vector action gives a homomorphism from
+$`\mathbb{G}_a(A)` to the automorphisms of $`A \otimes_{\mathbb{Z}} M` for every commutative
+$`\mathbb{Z}`-algebra $`A`. This file packages those homomorphisms and their value-ring naturality
+as a {name (full := TauCeti.HopfAlgebra.PointRepresentation)}`HopfAlgebra.PointRepresentation`. The
+representation--comodule correspondence then recovers the coordinate-side polynomial coaction
 
-```text
+```
 m ↦ ∑ₙ D⁽ⁿ⁾(m) ⊗ Xⁿ.
 ```
 
 Once integral PBW supplies a finite free admissible lattice, a basis turns this point
 representation into the natural matrix-valued map used to recover the root-subgroup scheme
-morphism `𝔾ₐ → GLₙ`.
+morphism $`\mathbb{G}_a \to \operatorname{GL}_n`.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPointRepresentation`: the natural point
-  representation of `𝔾ₐ` defined by the Kostant exponential.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupComodule`: the polynomial comodule
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPointRepresentation`: the natural
+  point representation of $`\mathbb{G}_a` defined by the Kostant exponential.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupComodule`: the polynomial comodule
   recovered from that natural action.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupComodule_coact`: the explicit
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupComodule_coact`: the explicit
   divided-power formula for its coaction.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -107,12 +110,12 @@ private theorem kostantRootSubgroupPointAction_naturality
   simpa only [AlgHom.mapValue_apply] using
     (map_kostantRootSubgroupPoints_algHom e h ρ M hM i hnil phi.hom f z).symm
 
-/-- The natural point representation of `𝔾ₐ` on a Kostant-stable integral module attached to a
-nilpotent root-vector action.
+/-- The natural point representation of $`\mathbb{G}_a` on a Kostant-stable integral module attached
+to a nilpotent root-vector action.
 
-Its component over a commutative ring `A` is the divided-power exponential homomorphism
-`kostantRootSubgroupPoints`; naturality is the compatibility of that polynomial action with maps
-of value rings. -/
+Its component over a commutative ring $`A` is the divided-power exponential homomorphism
+{name}`kostantRootSubgroupPoints`; naturality is the compatibility of that polynomial action with
+maps of value rings. -/
 noncomputable def kostantRootSubgroupPointRepresentation :
     HopfAlgebra.PointRepresentation
       (R := ℤ) (H := SymmetricAlgebra ℤ ℤ) (V := M) where
@@ -177,7 +180,7 @@ private theorem kostantRootSubgroupPointRepresentation_action_val
   rw [kostantRootSubgroupPointRepresentation_action]
   simp only [GrpCat.hom_ofHom]
 
-/-- The right `ℤ[X]`-comodule on a Kostant-stable integral module encoded by the natural
+/-- The right $`\mathbb{Z}[X]`-comodule on a Kostant-stable integral module encoded by the natural
 root-subgroup action. This is the coordinate-side form of the divided-power exponential. -/
 @[irreducible]
 noncomputable def kostantRootSubgroupComodule : Comodule ℤ (SymmetricAlgebra ℤ ℤ) M :=
@@ -185,7 +188,7 @@ noncomputable def kostantRootSubgroupComodule : Comodule ℤ (SymmetricAlgebra �
     (kostantRootSubgroupPointRepresentation e h ρ M hM i hnil)
 
 /-- The Kostant root-subgroup coaction is the finite divided-power polynomial
-`m ↦ ∑ₙ D⁽ⁿ⁾(m) ⊗ Xⁿ`. -/
+$`m \mapsto \sum_n D^{(n)}(m) \otimes X^n`. -/
 @[simp]
 theorem kostantRootSubgroupComodule_coact (m : M) :
     (kostantRootSubgroupComodule e h ρ M hM i hnil).coact m =

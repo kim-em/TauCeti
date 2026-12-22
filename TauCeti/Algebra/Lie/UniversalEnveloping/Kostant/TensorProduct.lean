@@ -10,12 +10,14 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Comultiplication
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Orbit
 public import TauCeti.Algebra.Lie.UniversalEnveloping.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Tensor products of Kostant-stable lattices
 
-If integral submodules `M` and `N` of rational Lie modules are stable under a Kostant form,
+If integral submodules $`M` and $`N` of rational Lie modules are stable under a Kostant form,
 the integral span of their pure tensors is stable under the diagonal action. We use native
-`Submodule.map₂` for this tensor lattice, not a second lattice structure. Stability follows
+{name}`Submodule.map₂` for this tensor lattice, not a second lattice structure. Stability follows
 from the integral coproduct, whose coefficients are integral before acting on either factor.
 
 Consequently the Kostant orbit of a tensor of lattice vectors lies in this tensor lattice.
@@ -26,11 +28,11 @@ asserted irreducible.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
-The coproduct action is `TauCeti.BialgebraModule.tensorAction`; its identification with the
-diagonal Lie action is `TauCeti.UniversalEnvelopingAlgebra.tensorAction_eq_representation`.
+The coproduct action is {name}`TauCeti.BialgebraModule.tensorAction`; its identification with the
+diagonal Lie action is {name}`TauCeti.UniversalEnvelopingAlgebra.tensorAction_eq_representation`.
 -/
 
 public section

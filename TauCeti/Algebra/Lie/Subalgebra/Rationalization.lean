@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Algebra.Lie.BaseChange
 public import TauCeti.Algebra.Module.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rationalizing integral Lie lattices
 
-Let `M` be a free full Lie lattice over a commutative ring `R` in a Lie algebra `L` over a
-commutative `R`-algebra `K`. The underlying submodule inclusion exhibits `L` as the scalar
-extension `K ⊗[R] M`. This file proves that the canonical rationalization equivalence respects
-the Lie bracket, giving
+Let $`M` be a free full Lie lattice over a commutative ring $`R` in a Lie algebra $`L` over a
+commutative $`R`-algebra $`K`. The underlying submodule inclusion exhibits $`L` as the scalar
+extension $`K \otimes_{R} M`. This file proves that the canonical rationalization equivalence
+respects the Lie bracket, giving
 
-```text
+```
 K ⊗[R] M ≃ₗ⁅K⁆ L.
 ```
 
@@ -27,13 +30,13 @@ rationalization construction.
 
 ## Main declaration
 
-* `LieSubalgebra.rationalizationEquiv`: the canonical Lie equivalence from the scalar
+* {forward}`LieSubalgebra.rationalizationEquiv`: the canonical Lie equivalence from the scalar
   extension of a free full Lie subalgebra to its ambient Lie algebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
 This is the generic-fibre step for the Chevalley integral form used in the pinned
 Chevalley--Demazure construction.
@@ -77,8 +80,8 @@ private theorem rationalizationEquiv_map_lie (M : LieSubalgebra R L)
 /-- The canonical rationalization of a free full integral Lie subalgebra, as a Lie algebra
 equivalence.
 
-The underlying linear equivalence is `Submodule.rationalizationEquiv`. The bracket on its
-source is Mathlib's scalar-extension bracket on `K ⊗[R] M`. -/
+The underlying linear equivalence is {name}`Submodule.rationalizationEquiv`. The bracket on its
+source is Mathlib's scalar-extension bracket on $`K \otimes_{R} M`. -/
 noncomputable def rationalizationEquiv (M : LieSubalgebra R L)
     [Module.Free R M] [M.toSubmodule.IsFullLattice K] :
     K ⊗[R] M ≃ₗ⁅K⁆ L where

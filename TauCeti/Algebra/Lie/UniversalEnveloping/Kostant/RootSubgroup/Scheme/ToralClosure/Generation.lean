@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Generated.Torus
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.GeneralLinearBaseChange
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # When the Kostant weight torus is scheme-theoretically redundant
@@ -31,25 +34,27 @@ subgroups needs.
 
 ## Main results
 
-* `kostantToralDefiningIdeal_eq_kostantGeneratedDefiningIdeal_of_universal_torus_mem_elementary`:
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal_eq_kostantGeneratedDefiningIdeal_of_universal_torus_mem_elementary)}`kostantToralDefiningIdeal_eq_kostantGeneratedDefiningIdeal_of_universal_torus_mem_elementary`:
   generation of the represented universal torus point implies equality of the two defining Hopf
   ideals.
-* `kostantToralGroupScheme_eq_kostantGeneratedGroupScheme_of_universal_torus_mem_elementary`:
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme_eq_kostantGeneratedGroupScheme_of_universal_torus_mem_elementary)}`kostantToralGroupScheme_eq_kostantGeneratedGroupScheme_of_universal_torus_mem_elementary`:
   under the same hypothesis, the root-generated and toral carriers are equal.
-* `kostantGeneratedToToral_eq_eqToHom_of_definingIdeal_eq`: equality of the defining ideals
-  identifies the canonical comparison with transport, and hence makes it an isomorphism.
-* `kostantGeneratedToToral_eq_eqToHom_of_universal_torus_mem_elementary`: the universal-point
-  specialization of this comparison.
-* `kostantToralBaseChangePresentationIdeal_eq_generated_of_universal_torus_mem_elementary`: under
-  the same hypothesis, the transported toral and root-generated presentations agree over every
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantGeneratedToToral_eq_eqToHom_of_definingIdeal_eq)}`kostantGeneratedToToral_eq_eqToHom_of_definingIdeal_eq`:
+  equality of the defining ideals identifies the canonical comparison with transport, and hence
+  makes it an isomorphism.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantGeneratedToToral_eq_eqToHom_of_universal_torus_mem_elementary)}`kostantGeneratedToToral_eq_eqToHom_of_universal_torus_mem_elementary`:
+  the universal-point specialization of this comparison.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangePresentationIdeal_eq_generated_of_universal_torus_mem_elementary)}`kostantToralBaseChangePresentationIdeal_eq_generated_of_universal_torus_mem_elementary`:
+  under the same hypothesis, the transported toral and root-generated presentations agree over every
   commutative ring.
-* `kostantToralGroupScheme_hom_ext_of_universal_torus_mem_elementary`: under the same hypothesis,
-  homomorphisms out of the toral carrier are determined by the root subgroups alone.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme_hom_ext_of_universal_torus_mem_elementary)}`kostantToralGroupScheme_hom_ext_of_universal_torus_mem_elementary`:
+  under the same hypothesis, homomorphisms out of the toral carrier are determined by the root
+  subgroups alone.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Section 3.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Section 1.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Section 3.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Section 1.4.
 -/
 
 public section
@@ -76,8 +81,9 @@ variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (wt : Fin n → κ → ℤ)
 
 /-- If the represented universal weight-torus point belongs to the elementary subgroup, then the
-root-generated defining ideal is killed by the weight-torus coordinate map. This is the `A = ℤ`
-case of `commonKernelHopfIdeal_toIdeal_le_ker_weightTorusBaseChangeCoordinateMap`, whose root
+root-generated defining ideal is killed by the weight-torus coordinate map. This is the
+$`A = \mathbb{Z}` case of
+{name}`commonKernelHopfIdeal_toIdeal_le_ker_weightTorusBaseChangeCoordinateMap`, whose root
 hypothesis the root-subgroup coordinate maps discharge. -/
 theorem kostantGeneratedDefiningIdeal_toIdeal_le_torus_ker_of_universal_torus_mem_elementary
     (huniv :
@@ -108,8 +114,8 @@ theorem kostantGeneratedDefiningIdeal_toIdeal_le_torus_ker_of_universal_torus_me
   exact commonKernelHopfIdeal_toIdeal_le_ker_weightTorusBaseChangeCoordinateMap
     e h ρ M hM hnil b wt ℤ _ hroot huniv
 
-/-- **A root-generated universal weight-torus point makes the torus scheme-theoretically
-redundant.** If the represented torus over its own coordinate ring belongs to the elementary
+/-- *A root-generated universal weight-torus point makes the torus scheme-theoretically
+redundant.* If the represented torus over its own coordinate ring belongs to the elementary
 subgroup, then adjoining the torus does not change the common-kernel defining Hopf ideal. -/
 theorem kostantToralDefiningIdeal_eq_kostantGeneratedDefiningIdeal_of_universal_torus_mem_elementary
     (huniv :
@@ -208,8 +214,8 @@ theorem isIso_kostantGeneratedToToral_of_universal_torus_mem_elementary
       e h ρ M hM hnil b wt huniv)
 
 /-- Generation of the universal weight-torus point makes the transported toral and root-generated
-presentations in `O(GLₙ/A)` equal, for every commutative ring `A`. This does not identify them
-with the common kernel of the root-subgroup maps formed anew over `A`. -/
+presentations in $`O(\operatorname{GL}_n/A)` equal, for every commutative ring {lean}`A`. This does
+not identify them with the common kernel of the root-subgroup maps formed anew over {lean}`A`. -/
 theorem kostantToralBaseChangePresentationIdeal_eq_generated_of_universal_torus_mem_elementary
     (huniv :
       let T := (DiagonalizableGroup.coordinateRing ℤ (SplitTorus.characterGroup κ)).obj
@@ -226,10 +232,10 @@ theorem kostantToralBaseChangePresentationIdeal_eq_generated_of_universal_torus_
     (kostantToralDefiningIdeal_eq_kostantGeneratedDefiningIdeal_of_universal_torus_mem_elementary
       e h ρ M hM hnil b wt huniv)
 
-/-- **A root-generated weight torus makes the torus hypothesis of rigidity redundant.** If the
+/-- *A root-generated weight torus makes the torus hypothesis of rigidity redundant.* If the
 represented universal weight-torus point belongs to the elementary subgroup, then two homomorphisms
 out of the toral carrier are equal as soon as they agree on every represented root subgroup, with no
-hypothesis on the weight torus. Compare `kostantToralGroupScheme_hom_ext`, where the torus
+hypothesis on the weight torus. Compare {name}`kostantToralGroupScheme_hom_ext`, where the torus
 restriction is a second hypothesis because the torus is in general an independent generator. -/
 theorem kostantToralGroupScheme_hom_ext_of_universal_torus_mem_elementary
     (huniv :

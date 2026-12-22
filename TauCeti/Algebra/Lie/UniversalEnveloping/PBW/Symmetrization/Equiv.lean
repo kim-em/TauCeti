@@ -8,28 +8,37 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Coalgebra
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Injective
 public import Mathlib.RingTheory.Coalgebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PBW symmetrization equivalence
 
-For an arbitrary Lie algebra `L` over a commutative `ℚ`-algebra `R`, the symmetrization
-`Sym_R(L) → U_R(L)` is a linear equivalence and an equivalence of coalgebras, and it is filtered:
-it carries the word-degree filtration of `Sym_R(L)` onto the PBW filtration of `U_R(L)`. Together
-with `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_injective` this is the
-Poincaré–Birkhoff–Witt theorem over `ℚ`-algebras in its symmetrization form, with no freeness or
-flatness assumption on `L`. The scalar ring and the Lie algebra may live in independent universes.
+For an arbitrary Lie algebra $`L` over a commutative $`\mathbb{Q}`-algebra $`R`, the symmetrization
+$`\operatorname{Sym}_R(L) \to U_R(L)` is a linear equivalence and an equivalence of coalgebras, and
+it is filtered: it carries the word-degree filtration of $`\operatorname{Sym}_R(L)` onto the PBW
+filtration of $`U_R(L)`. Together with
+{name}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_injective` this is the
+Poincaré–Birkhoff–Witt theorem over $`\mathbb{Q}`-algebras in its symmetrization form, with no
+freeness or flatness assumption on $`L`. The scalar ring and the Lie algebra may live in independent
+universes.
 
 ## Main definitions and results
 
-* `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationEquiv`: the linear equivalence.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationCoalgEquiv`: the coalgebra equivalence.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationEquiv_prod_ι`: the symmetrization formula.
-* `TauCeti.UniversalEnvelopingAlgebra.map_wordFiltration_pbwSymmetrizationEquiv`: filteredness.
-* `TauCeti.UniversalEnvelopingAlgebra.exists_pbwSymmetrizationEquiv`: the existence statement.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationEquiv`: the linear equivalence.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationCoalgEquiv`: the coalgebra
+  equivalence.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationEquiv_prod_ι`: the symmetrization
+  formula.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_wordFiltration_pbwSymmetrizationEquiv`:
+  filteredness.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.exists_pbwSymmetrizationEquiv`: the existence
+  statement.
 
 ## References
 
-* F. Petracci, *Universal representations of Lie algebras by coderivations*
+* F. Petracci, _Universal representations of Lie algebras by coderivations_
   (arXiv:math/0303020), Corollary 8.1.
 -/
 
@@ -48,21 +57,23 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 local notation "F" => TauCeti.Algebra.wordFiltration (SymmetricAlgebra.ι R L)
 
-/-- PBW symmetrization is bijective for every Lie algebra over a commutative `ℚ`-algebra. -/
+/-- PBW symmetrization is bijective for every Lie algebra over a commutative $`\mathbb{Q}`-algebra.
+-/
 theorem pbwSymmetrizationMap_bijective : Function.Bijective (pbwSymmetrizationMap R L) :=
   ⟨pbwSymmetrizationMap_injective R L, pbwSymmetrizationMap_surjective R L⟩
 
-/-- The **PBW symmetrization equivalence** `Sym_R(L) ≃ₗ[R] U_R(L)`. -/
+/-- The *PBW symmetrization equivalence*, the $`R`-linear equivalence
+$`\operatorname{Sym}_R(L) \simeq_R U_R(L)`. -/
 noncomputable def pbwSymmetrizationEquiv : SymmetricAlgebra R L ≃ₗ[R] U :=
   LinearEquiv.ofBijective (pbwSymmetrizationMap R L) (pbwSymmetrizationMap_bijective R L)
 
-/-- The underlying map of `pbwSymmetrizationEquiv` is `pbwSymmetrizationMap`. -/
+/-- The underlying map of {name}`pbwSymmetrizationEquiv` is {name}`pbwSymmetrizationMap`. -/
 @[simp]
 theorem pbwSymmetrizationEquiv_apply (p : SymmetricAlgebra R L) :
     pbwSymmetrizationEquiv R L p = pbwSymmetrizationMap R L p := (rfl)
 
-/-- The symmetrization equivalence sends a product of `d` elements to `1/d!` times the sum of their
-products in all orders. -/
+/-- The symmetrization equivalence sends a product of {lean}`d` elements to $`1/d!` times the sum of
+their products in all orders. -/
 theorem pbwSymmetrizationEquiv_prod_ι (d : ℕ) (x : Fin d → L) :
     pbwSymmetrizationEquiv R L (∏ j, SymmetricAlgebra.ι R L (x j)) =
       algebraMap ℚ R (d.factorial : ℚ)⁻¹ • ∑ σ : Equiv.Perm (Fin d),
@@ -78,14 +89,14 @@ noncomputable def pbwSymmetrizationCoalgEquiv : CoalgEquiv R (SymmetricAlgebra R
       rw [this]
       exact pbwSymmetrizationMap_bijective R L)
 
-/-- The underlying map of `pbwSymmetrizationCoalgEquiv` is `pbwSymmetrizationMap`. -/
+/-- The underlying map of {name}`pbwSymmetrizationCoalgEquiv` is {name}`pbwSymmetrizationMap`. -/
 @[simp]
 theorem pbwSymmetrizationCoalgEquiv_apply (p : SymmetricAlgebra R L) :
     pbwSymmetrizationCoalgEquiv R L p = pbwSymmetrizationMap R L p := by
   simp [pbwSymmetrizationCoalgEquiv]
 
-/-- An element of the symmetric algebra has word degree at most `k` exactly when its symmetrization
-has PBW degree at most `k`. -/
+/-- An element of the symmetric algebra has word degree at most {lean}`k` exactly when its
+symmetrization has PBW degree at most {lean}`k`. -/
 @[simp]
 theorem pbwSymmetrizationMap_mem_pbwFiltration_iff {k : ℕ} {p : SymmetricAlgebra R L} :
     pbwSymmetrizationMap R L p ∈ pbwFiltration R L k ↔ p ∈ F k := by
@@ -99,9 +110,10 @@ theorem map_wordFiltration_pbwSymmetrizationEquiv (k : ℕ) :
     (F k).map (pbwSymmetrizationEquiv R L).toLinearMap = pbwFiltration R L k :=
   map_wordFiltration_pbwSymmetrizationMap R L k
 
-/-- **Symmetrization PBW over commutative `ℚ`-algebras** (Petracci): for an arbitrary Lie algebra
-`L` over a commutative `ℚ`-algebra `R`, there is a linear equivalence `Sym_R(L) ≃ U_R(L)` sending a
-product of `d` elements to `1/d!` times the sum of their products in all orders. -/
+/-- *Symmetrization PBW over commutative $`\mathbb{Q}`-algebras* (Petracci): for an arbitrary Lie
+algebra {lean}`L` over a commutative $`\mathbb{Q}`-algebra {lean}`R`, there is a linear equivalence
+$`\operatorname{Sym}_R(L) \simeq U_R(L)` sending a product of $`d` elements to $`1/d!` times the sum
+of their products in all orders. -/
 theorem exists_pbwSymmetrizationEquiv :
     ∃ β : SymmetricAlgebra R L ≃ₗ[R] U,
       ∀ (d : ℕ) (x : Fin d → L),

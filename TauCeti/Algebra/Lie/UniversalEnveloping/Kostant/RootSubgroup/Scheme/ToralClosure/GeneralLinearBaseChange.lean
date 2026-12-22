@@ -13,83 +13,99 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.BaseChange
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.BaseChange
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The base-changed toral Kostant closure inside the general linear group
 
-The toral Kostant closure over `ℤ` is the closed subgroup scheme of `GLₙ` generated jointly by
-represented root subgroups and a represented split torus. Base change first presents it inside
-the scalar extension `A ⊗[ℤ] O(GLₙ/ℤ)`. This file transports that presentation across the
-canonical Hopf-algebra isomorphism
+The toral Kostant closure over $`\mathbb{Z}` is the closed subgroup scheme of $`\operatorname{GL}_n`
+generated jointly by represented root subgroups and a represented split torus. Base change first
+presents it inside the scalar extension $`A \otimes_{\mathbb{Z}} O(\operatorname{GL}_n/\mathbb{Z})`.
+This file transports that presentation across the canonical Hopf-algebra isomorphism
 
-```text
+```
 A ⊗[ℤ] O(GLₙ/ℤ) ≅ O(GLₙ/A),
 ```
 
-so the carrier is cut out directly inside `GLₙ` over `A`. The root-subgroup parameter algebra and
-the split-torus coordinate algebra are transported at the same time. Consequently the factored
-maps have target `O(𝔾ₐ/A)` and `O(T/A)`, rather than scalar extensions of the corresponding
-coordinate algebras over `ℤ`. The `Presentation` in the names records exactly this: these objects
-live in the coordinate algebras built directly over `A`, whereas the `kostantToralBaseChange*`
-family of `ToralClosure/BaseChange.lean` lives in the scalar extensions of the integral ones.
+so the carrier is cut out directly inside $`\operatorname{GL}_n` over $`A`. The root-subgroup
+parameter algebra and the split-torus coordinate algebra are transported at the same time.
+Consequently the factored maps have target $`O(\mathbb{G}_a/A)` and $`O(T/A)`, rather than scalar
+extensions of the corresponding coordinate algebras over $`\mathbb{Z}`. The {lit}`Presentation` in
+the names records exactly this: these objects live in the coordinate algebras built directly over
+$`A`, whereas {name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeIdeal`,
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeIso` and the related declarations
+of
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.BaseChange`
+live in the scalar extensions of the integral ones.
 
-Everything here is a transport of the integral data, not a fresh construction over `A`. The
+Everything here is a transport of the integral data, not a fresh construction over $`A`. The
 underlying bialgebra morphism of the transported split-torus map is identified with
-`GeneralLinear.weightTorusCoordinateBialgHom`, constructed directly over `A`; this formulation
-also covers value rings in a larger universe than the integral torus index. On the root-subgroup
-side no over-`A` construction exists yet.
+{name (full := TauCeti.GeneralLinear.weightTorusCoordinateBialgHom)}`GeneralLinear.weightTorusCoordinateBialgHom`,
+constructed directly over $`A`; this formulation also covers value rings in a larger universe than
+the integral torus index. On the root-subgroup side no over-$`A` construction exists yet.
 
 The transported ideal need not be the largest Hopf ideal killed by the root subgroups and torus
 after base change: new equations may appear over a non-flat base. The proved comparison therefore
-has the honest direction only. The closed subgroup generated over `A` by the transported root and
+has the honest direction only. The closed subgroup generated over $`A` by the transported root and
 torus maps lies in the base change of the integral toral carrier; equality is not asserted.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangePresentationIdeal`: the transported
-  defining ideal in `O(GLₙ/A)`.
-* `kostantToralBaseChangePresentationIso`: its quotient is the base change of the integral toral
-  coordinate ring.
-* `kostantRootSubgroupToralBaseChangePresentationCoordinateMap`: the factorization of the
-  base-changed root subgroup `kostantRootSubgroupGeneralLinearBaseChangeCoordinateMap` through the
-  transported toral carrier.
-* `kostantWeightTorusToralBaseChangePresentationCoordinateMap`: the factorization of the
-  transported weight-torus coordinate map through the transported carrier.
-* `kostantToralBaseChangePresentationIdeal_le_commonKernelHopfIdeal`: the generated-over-`A`
-  carrier is a closed subgroup of the transported integral carrier.
-* `kostantToralBaseChangePresentationIdeal_eq_generated_of_definingIdeal_eq`: equal integral
-  toral and root-generated defining ideals give equal transported presentations.
-* `kostantToralBaseChangePresentationIsoOfEq`,
-  `kostantRootSubgroupToralCoordinateMapOfEq` and `kostantWeightTorusToralCoordinateMapOfEq`:
-  the same identification and integral generator maps, read through a named spelling `J` of the
-  integral defining ideal. A carrier that names its own defining ideal specializes these rather
-  than replaying the equality transport.
-* `hopfSpec_map_kostantRootSubgroupToralCoordinateMapOfEq_op` and
-  `hopfSpec_map_kostantWeightTorusToralCoordinateMapOfEq_op`: those integral generator maps
-  represent the carrier's root-subgroup and weight-torus morphisms.
-* `pointsMulEquiv_kostantRootSubgroupToralCoordinateMapOfEq` and
-  `pointsMulEquiv_kostantWeightTorusToralCoordinateMapOfEq`: the corresponding integral maps on
-  points are the represented root-subgroup and weight-torus matrices.
-* `pointsMulEquiv_kostantRootSubgroupToralBaseChangeCoordinateMap` and
-  `pointsMulEquiv_kostantWeightTorusToralBaseChangeCoordinateMap`: the transported maps preserve
-  those matrices after base change.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangePresentationIdeal`: the
+  transported defining ideal in $`O(\operatorname{GL}_n/A)`.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangePresentationIso)}`kostantToralBaseChangePresentationIso`:
+  its quotient is the base change of the integral toral coordinate ring.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralBaseChangePresentationCoordinateMap)}`kostantRootSubgroupToralBaseChangePresentationCoordinateMap`:
+  the factorization of the base-changed root subgroup
+  {name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupGeneralLinearBaseChangeCoordinateMap)}`kostantRootSubgroupGeneralLinearBaseChangeCoordinateMap`
+  through the transported toral carrier.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToralBaseChangePresentationCoordinateMap)}`kostantWeightTorusToralBaseChangePresentationCoordinateMap`:
+  the factorization of the transported weight-torus coordinate map through the transported carrier.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangePresentationIdeal_le_commonKernelHopfIdeal)}`kostantToralBaseChangePresentationIdeal_le_commonKernelHopfIdeal`:
+  the generated-over-$`A` carrier is a closed subgroup of the transported integral carrier.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangePresentationIdeal_eq_generated_of_definingIdeal_eq)}`kostantToralBaseChangePresentationIdeal_eq_generated_of_definingIdeal_eq`:
+  equal integral toral and root-generated defining ideals give equal transported presentations.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangePresentationIsoOfEq)}`kostantToralBaseChangePresentationIsoOfEq`,
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralCoordinateMapOfEq)}`kostantRootSubgroupToralCoordinateMapOfEq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToralCoordinateMapOfEq)}`kostantWeightTorusToralCoordinateMapOfEq`:
+  the same identification and integral generator maps, read through a named spelling $`J` of the
+  integral defining ideal. A carrier that names its own defining ideal specializes these rather than
+  replaying the equality transport.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.hopfSpec_map_kostantRootSubgroupToralCoordinateMapOfEq_op)}`hopfSpec_map_kostantRootSubgroupToralCoordinateMapOfEq_op`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.hopfSpec_map_kostantWeightTorusToralCoordinateMapOfEq_op)}`hopfSpec_map_kostantWeightTorusToralCoordinateMapOfEq_op`:
+  those integral generator maps represent the carrier's root-subgroup and weight-torus morphisms.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.pointsMulEquiv_kostantRootSubgroupToralCoordinateMapOfEq)}`pointsMulEquiv_kostantRootSubgroupToralCoordinateMapOfEq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.pointsMulEquiv_kostantWeightTorusToralCoordinateMapOfEq)}`pointsMulEquiv_kostantWeightTorusToralCoordinateMapOfEq`:
+  the corresponding integral maps on points are the represented root-subgroup and weight-torus
+  matrices.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.pointsMulEquiv_kostantRootSubgroupToralBaseChangeCoordinateMap)}`pointsMulEquiv_kostantRootSubgroupToralBaseChangeCoordinateMap`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.pointsMulEquiv_kostantWeightTorusToralBaseChangeCoordinateMap)}`pointsMulEquiv_kostantWeightTorusToralBaseChangeCoordinateMap`:
+  the transported maps preserve those matrices after base change.
 
 ## References
 
 This is the base-change compatibility of the explicit Chevalley--Demazure construction; see
-R. W. Carter, *Simple Groups of Lie Type*, §4.4, and B. Conrad, *Reductive Group Schemes*, §1.
+R. W. Carter, _Simple Groups of Lie Type_, §4.4, and B. Conrad, _Reductive Group Schemes_, §1.
 
 The formal inputs are Tau Ceti's own coordinate base-change isomorphisms
-`GeneralLinear.coordinateHopfAlgebraBaseChangeIso`,
-`AdditiveGroup.coordinateHopfAlgebraBaseChangeIso`, and
-`DiagonalizableGroup.baseChangeCoordinateHopfAlgebraIso`, together with the Hopf-ideal quotient
-API of `CommHopfAlgCat` and the sibling
-`Kostant/RootSubgroup/Scheme/ToralClosure/BaseChange.lean`, whose declaration structure this file
-mirrors. The generic point-transport lemmas generalize the arguments in
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.BaseChange`. Mathlib supplies the lower-level
-inputs those isomorphisms rest on
-(`MvPolynomial.algebraTensorAlgEquiv`, `IsLocalization.Away.tensorProductEquivTMulRight`,
-`MonoidAlgebra.scalarTensorEquiv`) and the category `CommHopfAlgCat` itself.
+{name (full := TauCeti.GeneralLinear.coordinateHopfAlgebraBaseChangeIso)}`GeneralLinear.coordinateHopfAlgebraBaseChangeIso`,
+{name (full := TauCeti.AdditiveGroup.coordinateHopfAlgebraBaseChangeIso)}`AdditiveGroup.coordinateHopfAlgebraBaseChangeIso`,
+and
+{name (full := TauCeti.DiagonalizableGroup.baseChangeCoordinateHopfAlgebraIso)}`DiagonalizableGroup.baseChangeCoordinateHopfAlgebraIso`,
+together with the Hopf-ideal quotient API of {name}`CommHopfAlgCat` and the sibling
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.BaseChange`,
+whose declaration structure this file mirrors. The generic point-transport lemmas generalize the
+arguments in {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.BaseChange`. Mathlib
+supplies the lower-level inputs those isomorphisms rest on
+({name}`MvPolynomial.algebraTensorAlgEquiv`,
+{name}`IsLocalization.Away.tensorProductEquivTMulRight`, {name}`MonoidAlgebra.scalarTensorEquiv`)
+and the category {name}`CommHopfAlgCat` itself.
 -/
 
 public section
@@ -116,8 +132,8 @@ variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (wt : Fin n → κ → ℤ)
 variable (A : Type*) [CommRing A]
 
-/-- The Hopf ideal of `O(GLₙ/A)` presenting the base change of the toral Kostant closure: the
-inverse image of the base-changed defining ideal under the general-linear coordinate
+/-- The Hopf ideal of $`O(\operatorname{GL}_n/A)` presenting the base change of the toral Kostant
+closure: the inverse image of the base-changed defining ideal under the general-linear coordinate
 base-change isomorphism. -/
 noncomputable def kostantToralBaseChangePresentationIdeal :
     HopfIdeal A (GeneralLinear.coordinateHopfAlgebra A n) :=
@@ -126,7 +142,7 @@ noncomputable def kostantToralBaseChangePresentationIdeal :
     (ConcreteCategory.bijective_of_isIso
       (GeneralLinear.coordinateHopfAlgebraBaseChangeIso ℤ A n).symm.hom).2
 
-/-- Membership in the defining ideal over `A` is membership of the transported element in the
+/-- Membership in the defining ideal over {lean}`A` is membership of the transported element in the
 base-changed integral defining ideal. -/
 @[simp]
 theorem mem_kostantToralBaseChangePresentationIdeal_iff
@@ -137,7 +153,7 @@ theorem mem_kostantToralBaseChangePresentationIdeal_iff
   HopfIdeal.mem_comapOfSurjective
 
 /-- Transporting a pure tensor of a scalar and an integral defining equation produces an equation
-in the defining ideal over `A`. -/
+in the defining ideal over {lean}`A`. -/
 theorem map_tmul_mem_kostantToralBaseChangePresentationIdeal_of_mem (s : A)
     {y : GeneralLinear.coordinateHopfAlgebra ℤ n}
     (hy : y ∈ kostantToralDefiningIdeal e h ρ M hM hnil b wt) :
@@ -147,8 +163,8 @@ theorem map_tmul_mem_kostantToralBaseChangePresentationIdeal_of_mem (s : A)
     CommHopfAlgCat.inv_hom_apply, kostantToralBaseChangeIdeal_def]
   exact CommHopfAlgCat.tmul_mem_baseChangeHopfIdeal s hy
 
-/-- Transporting the presentation from the scalar extension of `O(GLₙ/ℤ)` to `O(GLₙ/A)` gives
-isomorphic quotient Hopf algebras. -/
+/-- Transporting the presentation from the scalar extension of $`O(\operatorname{GL}_n/\mathbb{Z})`
+to $`O(\operatorname{GL}_n/A)` gives isomorphic quotient Hopf algebras. -/
 private noncomputable def kostantToralBaseChangePresentationQuotientIso :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A n)
         (kostantToralBaseChangePresentationIdeal e h ρ M hM hnil b wt A) ≅
@@ -173,8 +189,8 @@ private theorem mkQuotient_comp_kostantToralBaseChangePresentationQuotientIso_ho
     (GeneralLinear.coordinateHopfAlgebraBaseChangeIso ℤ A n).symm
     (kostantToralBaseChangeIdeal e h ρ M hM hnil b wt A)
 
-/-- The toral carrier presented inside `GLₙ` over `A` is the base change of the toral carrier
-over `ℤ`. -/
+/-- The toral carrier presented inside $`\operatorname{GL}_n` over {lean}`A` is the base change of
+the toral carrier over $`\mathbb{Z}`. -/
 noncomputable def kostantToralBaseChangePresentationIso :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A n)
         (kostantToralBaseChangePresentationIdeal e h ρ M hM hnil b wt A) ≅
@@ -198,8 +214,8 @@ theorem mkQuotient_comp_kostantToralBaseChangePresentationIso_hom :
     mkQuotient_comp_kostantToralBaseChangePresentationQuotientIso_hom, Category.assoc,
     mkQuotient_comp_kostantToralBaseChangeIso_hom]
 
-/-- The transported base change of the `i`th root-subgroup coordinate map, factored through the
-transported toral carrier. -/
+/-- The transported base change of the {lean}`i`th root-subgroup coordinate map, factored through
+the transported toral carrier. -/
 noncomputable def kostantRootSubgroupToralBaseChangePresentationCoordinateMap (i : I) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A n)
         (kostantToralBaseChangePresentationIdeal e h ρ M hM hnil b wt A) ⟶
@@ -208,7 +224,7 @@ noncomputable def kostantRootSubgroupToralBaseChangePresentationCoordinateMap (i
     kostantRootSubgroupToralBaseChangeCoordinateMap e h ρ M hM hnil b wt A i ≫
     (AdditiveGroup.coordinateHopfAlgebraBaseChangeIso ℤ A).hom
 
-/-- The factored root-subgroup map recovers the transported base change of the `i`th integral
+/-- The factored root-subgroup map recovers the transported base change of the {lean}`i`th integral
 root-subgroup coordinate map. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_kostantRootSubgroupToralBaseChangePresentationCoordinateMap (i : I) :
@@ -234,7 +250,8 @@ noncomputable def kostantWeightTorusToralBaseChangePresentationCoordinateMap :
     (DiagonalizableGroup.baseChangeCoordinateHopfAlgebraIso ℤ A
       (SplitTorus.characterGroup κ)).hom
 
-/-- The factored weight-torus map recovers `GeneralLinear.weightTorusBaseChangeCoordinateMap`. -/
+/-- The factored weight-torus map recovers {name}`GeneralLinear.weightTorusBaseChangeCoordinateMap`.
+-/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_kostantWeightTorusToralBaseChangePresentationCoordinateMap :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra A n)
@@ -247,7 +264,7 @@ theorem mkQuotient_comp_kostantWeightTorusToralBaseChangePresentationCoordinateM
     mkQuotient_comp_kostantWeightTorusToralBaseChangeCoordinateMap,
     GeneralLinear.weightTorusBaseChangeCoordinateMap_def]
 
-/-- Every transported root-subgroup map kills the defining ideal over `A`. -/
+/-- Every transported root-subgroup map kills the defining ideal over {lean}`A`. -/
 theorem kostantToralBaseChangePresentationIdeal_toIdeal_le_root_ker (i : I) :
     (kostantToralBaseChangePresentationIdeal e h ρ M hM hnil b wt A).toIdeal ≤
       RingHom.ker
@@ -257,7 +274,7 @@ theorem kostantToralBaseChangePresentationIdeal_toIdeal_le_root_ker (i : I) :
     (mkQuotient_comp_kostantRootSubgroupToralBaseChangePresentationCoordinateMap
       e h ρ M hM hnil b wt A i)
 
-/-- The transported weight-torus map kills the defining ideal over `A`. -/
+/-- The transported weight-torus map kills the defining ideal over {lean}`A`. -/
 theorem kostantToralBaseChangePresentationIdeal_toIdeal_le_torus_ker :
     (kostantToralBaseChangePresentationIdeal e h ρ M hM hnil b wt A).toIdeal ≤
       RingHom.ker
@@ -267,8 +284,8 @@ theorem kostantToralBaseChangePresentationIdeal_toIdeal_le_torus_ker :
     (mkQuotient_comp_kostantWeightTorusToralBaseChangePresentationCoordinateMap
       e h ρ M hM hnil b wt A)
 
-/-- The closed subgroup of `GLₙ/A` generated by the transported root subgroups and split torus
-lies in the transported base change of the integral toral carrier.
+/-- The closed subgroup of $`\operatorname{GL}_n/A` generated by the transported root subgroups and
+split torus lies in the transported base change of the integral toral carrier.
 
 The reverse inclusion is deliberately not claimed: a Hopf ideal killed by all generators after
 base change need not descend to an integral Hopf ideal. -/
@@ -290,9 +307,10 @@ theorem kostantToralBaseChangePresentationIdeal_le_commonKernelHopfIdeal :
   · exact kostantToralBaseChangePresentationIdeal_toIdeal_le_torus_ker
       e h ρ M hM hnil b wt A
 
-/-- Equality of the integral toral and root-generated defining ideals makes the transported
-toral and root-generated presentations in `O(GLₙ/A)` equal, for every commutative ring `A`. This
-does not identify them with the common kernel of the root-subgroup maps formed anew over `A`. -/
+/-- Equality of the integral toral and root-generated defining ideals makes the transported toral
+and root-generated presentations in $`O(\operatorname{GL}_n/A)` equal, for every commutative ring
+{lean}`A`. This does not identify them with the common kernel of the root-subgroup maps formed anew
+over {lean}`A`. -/
 theorem kostantToralBaseChangePresentationIdeal_eq_generated_of_definingIdeal_eq
     (hideal : kostantToralDefiningIdeal e h ρ M hM hnil b wt =
       kostantGeneratedDefiningIdeal e h ρ M hM hnil b) :
@@ -306,15 +324,16 @@ theorem kostantToralBaseChangePresentationIdeal_eq_generated_of_definingIdeal_eq
 
 /-! ## Transport along a named spelling of the integral defining ideal
 
-A carrier constructed as a toral Kostant closure names its own integral defining ideal `J` and
-records the equality `J = kostantToralDefiningIdeal e h ρ M hM hnil b wt`. The declarations below
-re-express the base-change presentation and the two integral generator maps in terms of `J`, so a
-specialization does not replay the equality transport itself. -/
+A carrier constructed as a toral Kostant closure names its own integral defining ideal $`J` and
+records the equality
+$`J = \operatorname{kostantToralDefiningIdeal}(e, h, \rho, M, hM, hnil, b, wt)`. The declarations
+below re-express the base-change presentation and the two integral generator maps in terms of $`J`,
+so a specialization does not replay the equality transport itself. -/
 
 variable {J : HopfIdeal ℤ (GeneralLinear.coordinateHopfAlgebra ℤ n)}
 
 /-- The base-change identification of the toral carrier, with the integral quotient expressed
-using a named spelling `J` of the defining ideal. -/
+using a named spelling {lean}`J` of the defining ideal. -/
 noncomputable def kostantToralBaseChangePresentationIsoOfEq
     (hJ : J = kostantToralDefiningIdeal e h ρ M hM hnil b wt) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A n)
@@ -341,8 +360,8 @@ theorem mkQuotient_comp_kostantToralBaseChangePresentationIsoOfEq_hom
     Functor.mapIso_hom, eqToIso.hom, ← CommHopfAlgCat.baseChangeFunctor_map,
     ← Functor.map_comp, CommHopfAlgCat.mkQuotient_comp_eqToHom hJ]
 
-/-- The integral `i`th root-subgroup coordinate map, with source expressed using a named spelling
-`J` of the defining ideal. -/
+/-- The integral {lean}`i`th root-subgroup coordinate map, with source expressed using a named
+spelling {lean}`J` of the defining ideal. -/
 noncomputable def kostantRootSubgroupToralCoordinateMapOfEq
     (hJ : J = kostantToralDefiningIdeal e h ρ M hM hnil b wt) (i : I) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ n) J ⟶
@@ -388,8 +407,8 @@ theorem pointsMulEquiv_kostantRootSubgroupToralCoordinateMapOfEq
     GeneralLinear.pointsMulEquiv_apply]
   exact pointsMulEquiv_kostantRootSubgroupCoordinateMap e h ρ M hM i (hnil i) b _ q
 
-/-- The integral weight-torus coordinate map, with source expressed using a named spelling `J` of
-the defining ideal. -/
+/-- The integral weight-torus coordinate map, with source expressed using a named spelling {lean}`J`
+of the defining ideal. -/
 noncomputable def kostantWeightTorusToralCoordinateMapOfEq
     (hJ : J = kostantToralDefiningIdeal e h ρ M hM hnil b wt) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ n) J ⟶
@@ -430,8 +449,9 @@ theorem pointsMulEquiv_kostantWeightTorusToralCoordinateMapOfEq [Fintype κ]
     GeneralLinear.pointsMulEquiv_mapPointsFunctor_weightTorusCoordinateMap,
     kostantTorusMatrix_apply]
 
-/-- The spectrum of the integral factored `i`th root-subgroup coordinate map is the represented
-root-subgroup morphism into the toral carrier, transported to the named spelling `J`. -/
+/-- The spectrum of the integral factored {lean}`i`th root-subgroup coordinate map is the
+represented root-subgroup morphism into the toral carrier, transported to the named spelling
+{lean}`J`. -/
 -- Not a `simp` lemma: `simp` rewrites `hopfSpec` to `algSpec.mapGrp` composed with the
 -- Hopf-algebra/cogroup equivalence, so no equation whose sides mention `hopfSpec.map` has a
 -- left-hand side in `simp` normal form. The sibling `kostantRootSubgroupToToral_def` is stated
@@ -448,7 +468,7 @@ theorem hopfSpec_map_kostantRootSubgroupToralCoordinateMapOfEq_op
   simp [kostantRootSubgroupToralCoordinateMapOfEq, kostantRootSubgroupToToral_def]
 
 /-- The spectrum of the integral factored weight-torus coordinate map is the represented
-weight-torus morphism into the toral carrier, transported to the named spelling `J`. -/
+weight-torus morphism into the toral carrier, transported to the named spelling {lean}`J`. -/
 theorem hopfSpec_map_kostantWeightTorusToralCoordinateMapOfEq_op
     (hJ : J = kostantToralDefiningIdeal e h ρ M hM hnil b wt) :
     (AlgebraicGeometry.hopfSpec (CommRingCat.of ℤ)).map
@@ -460,8 +480,8 @@ theorem hopfSpec_map_kostantWeightTorusToralCoordinateMapOfEq_op
   subst hJ
   simp [kostantWeightTorusToralCoordinateMapOfEq, kostantWeightTorusToToral_def]
 
-/-- Under the transported identification, the factored `i`th root-subgroup map over `A` is the
-scalar extension of its integral coordinate map. -/
+/-- Under the transported identification, the factored {lean}`i`th root-subgroup map over {lean}`A`
+is the scalar extension of its integral coordinate map. -/
 @[reassoc (attr := simp)]
 theorem kostantToralBaseChangePresentationIsoOfEq_hom_comp_rootSubgroupBaseChangeMap
     (hJ : J = kostantToralDefiningIdeal e h ρ M hM hnil b wt) (i : I) :
@@ -507,7 +527,7 @@ theorem pointsMulEquiv_kostantRootSubgroupToralBaseChangeCoordinateMap (i : I)
   exact pointsMulEquiv_mapPointsFunctor_kostantRootSubgroupGeneralLinearBaseChangeCoordinateMap
     e h ρ M hM i (hnil i) b A B q
 
-/-- Under the transported identification, the factored weight-torus map over `A` is the scalar
+/-- Under the transported identification, the factored weight-torus map over {lean}`A` is the scalar
 extension of its integral coordinate map. -/
 -- The bialgebra equivalence is coerced by name: writing `↑` leaves the source of the coercion a
 -- metavariable, and the coordinate ring of the character group only matches the monoid algebra

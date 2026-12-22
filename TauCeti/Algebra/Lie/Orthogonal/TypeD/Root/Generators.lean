@@ -13,84 +13,102 @@ public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
 import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The numbered simple-root generators of the split type-D Lie algebra
 
-For `4 ≤ n`, this file puts the Chevalley generators of the split orthogonal Lie algebra
-`LieAlgebra.Orthogonal.typeD (Fin n) K`, numbered as in `CartanMatrix.D`, into explicit matrix
-form. In the hyperbolic basis, whose Gram matrix is
+For $`4 \le n`, this file puts the Chevalley generators of the split orthogonal Lie algebra
+{name}`LieAlgebra.Orthogonal.typeD` applied to $`\operatorname{Fin}(n)` and $`K`, numbered as in
+{name}`CartanMatrix.D`, into explicit matrix form. In the hyperbolic basis, whose Gram matrix is
 
-```text
+```
 [ 0  1 ]
 [ 1  0 ],
 ```
 
-Lean indexes both nodes and coordinates from zero. In the numbering of `CartanMatrix.D`, node `0`
-is the fork root `ε_{n-2} + ε_{n-1}` and a node `i.rev` with `i + 1 < n` is the chain root
-`εᵢ - εᵢ₊₁`; thus node `i` carries the Bourbaki-numbered root at zero-based index `i.rev`. The
-chain generator at node `i.rev` is
+Lean indexes both nodes and coordinates from zero. In the numbering of {name}`CartanMatrix.D`, node
+$`0` is the fork root $`\varepsilon_{n-2} + \varepsilon_{n-1}` and a node
+{forward_lean (ns := TauCeti.TypeDStd)}`(i : Fin n).rev` with $`i + 1 < n` is the chain root
+$`\varepsilon_i - \varepsilon_{i+1}`; thus node $`i` carries the Bourbaki-numbered root at
+zero-based index {forward_lean (ns := TauCeti.TypeDStd)}`(i : Fin n).rev`. The chain generator at
+node {forward_lean (ns := TauCeti.TypeDStd)}`(i : Fin n).rev` is
 
-```text
+```
 E_{i,i+1} - E_{\bar{i+1},\bar i},
 ```
 
-and the fork generator at node `0` is
+and the fork generator at node $`0` is
 
-```text
+```
 E_{n-2,\bar{n-1}} - E_{n-1,\bar{n-2}}.
 ```
 
 The lowering generators are their transposes. The resulting matrices lie in the split orthogonal
 Lie algebra and are square-zero in its standard representation. At each numbered node, the
-raising, lowering, and Cartan generators form an `sl₂` triple, providing the corresponding
-rank-one data for later type-`D` constructions.
+raising, lowering, and Cartan generators form an $`sl_2` triple, providing the corresponding
+rank-one data for later type-$`D` constructions.
 
-These are the carrier-specific numbered root vectors needed to feed the type-`D` spin lattice
-into Tau Ceti's existing Kostant-form and toral-closure machinery. Their images under the
+These are the carrier-specific numbered root vectors needed to feed the type-$`D` spin lattice into
+Tau Ceti's existing Kostant-form and toral-closure machinery. Their images under the
 even-polarization quadratic equivalence are computed by
-`SpinPolarizationData.typeDQuadraticEquiv_rootGenerator`.
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.TypeD.RootGenerators")}`TauCeti.SpinPolarizationData.typeDQuadraticEquiv_rootGenerator`.
 
-The equations `typeDBourbakiForkSwap_forkLeft` and `typeDBourbakiForkSwap_forkRight` describe
-the exchange of the two fork coordinates. The chain and fork raising matrices are differences of
-two matrix units, as stated in `raisingMatrix_eq_single_sub_single_of_chain` and
-`raisingMatrix_eq_single_sub_single_of_fork`. The equation `loweringMatrix_eq_transpose`
+The equations
+{forward (full := TauCeti.TypeDStd.typeDBourbakiForkSwap_forkLeft)}`typeDBourbakiForkSwap_forkLeft`
+and
+{forward (full := TauCeti.TypeDStd.typeDBourbakiForkSwap_forkRight)}`typeDBourbakiForkSwap_forkRight`
+describe the exchange of the two fork coordinates. The chain and fork raising matrices are
+differences of two matrix units, as stated in
+{forward (full := TauCeti.TypeDStd.raisingMatrix_eq_single_sub_single_of_chain)}`raisingMatrix_eq_single_sub_single_of_chain`
+and
+{forward (full := TauCeti.TypeDStd.raisingMatrix_eq_single_sub_single_of_fork)}`raisingMatrix_eq_single_sub_single_of_fork`.
+The equation
+{forward (full := TauCeti.TypeDStd.loweringMatrix_eq_transpose)}`loweringMatrix_eq_transpose`
 identifies each lowering matrix with the transpose of its raising matrix.
 
 ## Main definitions and results
 
-* `TauCeti.TypeDStd.raisingMatrix`: the explicit ambient raising matrix.
-* `TauCeti.TypeDStd.rootGenerator`: the raising and lowering generators in the type-`D` Lie
-  algebra.
-* `TauCeti.TypeDStd.cartanGenerator`: the diagonal Cartan generators, numbered as in
-  `CartanMatrix.D`.
-* `TauCeti.TypeDStd.rootGeneratorWeight`: the integral Cartan weights of the generators.
-* `TauCeti.TypeDStd.rootGeneratorWeight_inl_eq_root_simpleIndex` and
-  `TauCeti.TypeDStd.rootGeneratorWeight_inr_eq_neg_root_simpleIndex`: that weight is the
-  correspondingly numbered simple root of `TauCeti.DynkinType.simplyConnectedRootDatum` at
-  `TauCeti.DynkinType.D n`, respectively its negative.
-* `TauCeti.TypeDStd.lie_cartanGenerator_rootGenerator`: the Cartan action on the generators.
-* `TauCeti.TypeDStd.lie_rootGenerator_inl_inr`: the raising--lowering bracket relations.
-* `TauCeti.TypeDStd.isSl2Triple_rootGenerator`: the generators at every numbered node form an
-  `sl₂` triple.
-* `TauCeti.TypeDStd.lie_rootGenerator_inl_inl_of_cartan_eq_zero`: nonadjacent same-sign
+* {forward}`TauCeti.TypeDStd.raisingMatrix`: the explicit ambient raising matrix.
+* {forward}`TauCeti.TypeDStd.rootGenerator`: the raising and lowering generators in the type-$`D`
+  Lie algebra.
+* {forward}`TauCeti.TypeDStd.cartanGenerator`: the diagonal Cartan generators, numbered as in
+  {name}`CartanMatrix.D`.
+* {forward}`TauCeti.TypeDStd.rootGeneratorWeight`: the integral Cartan weights of the generators.
+* {forward}`TauCeti.TypeDStd.rootGeneratorWeight_inl_eq_root_simpleIndex` and
+  {forward}`TauCeti.TypeDStd.rootGeneratorWeight_inr_eq_neg_root_simpleIndex`: that weight is the
+  correspondingly numbered simple root of {name}`TauCeti.DynkinType.simplyConnectedRootDatum` at
+  {forward_lean}`TauCeti.DynkinType.D n`, respectively its negative.
+* {forward}`TauCeti.TypeDStd.lie_cartanGenerator_rootGenerator`: the Cartan action on the
+  generators.
+* {forward}`TauCeti.TypeDStd.lie_rootGenerator_inl_inr`: the raising--lowering bracket relations.
+* {forward}`TauCeti.TypeDStd.isSl2Triple_rootGenerator`: the generators at every numbered node form
+  an $`sl_2` triple.
+* {forward}`TauCeti.TypeDStd.lie_rootGenerator_inl_inl_of_cartan_eq_zero`: nonadjacent same-sign
   generators commute.
-* `TauCeti.TypeDStd.lie_rootGenerator_inl_lie_rootGenerator_inl`: the adjacent-node Serre
+* {forward}`TauCeti.TypeDStd.lie_rootGenerator_inl_lie_rootGenerator_inl`: the adjacent-node Serre
   relations, with a corresponding lowering-generator theorem.
-* `TauCeti.TypeDStd.val_rootGenerator_mul_self`: every numbered generator is square-zero in the
-  standard representation.
+* {forward}`TauCeti.TypeDStd.val_rootGenerator_mul_self`: every numbered generator is square-zero in
+  the standard representation.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§11, 25.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* The combined-generator interface adapts `LieAlgebra.Basis.rootGenerator`,
-  `LieAlgebra.Basis.rootGeneratorWeight`, and `LieAlgebra.Basis.lie_h_rootGenerator` from
-  `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Basis`.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§11, 25.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* The combined-generator interface adapts
+  {name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Basis")}`LieAlgebra.Basis.rootGenerator`,
+  {name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Basis")}`LieAlgebra.Basis.rootGeneratorWeight`,
+  and
+  {name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Basis")}`LieAlgebra.Basis.lie_h_rootGenerator`
+  from {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Basis`.
 * The two named-root identifications follow the formal template of
-  `TauCeti.SpStd.rootGeneratorWeight_inl_eq_root_simpleIndex` and its lowering counterpart in
-  `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.RootDatum`, specialized to type `D`.
+  {name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.RootDatum")}`TauCeti.SpStd.rootGeneratorWeight_inl_eq_root_simpleIndex`
+  and its lowering counterpart in
+  {module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.RootDatum`, specialized to type
+  $`D`.
 
 The numbered generators supply root data for the explicit Chevalley--Demazure construction
 of pinned ambient groups.
@@ -106,18 +124,18 @@ variable (n : ℕ) (hn : 4 ≤ n)
 
 /-! ## Explicit matrices -/
 
-/-- The penultimate coordinate in the standard type-`Dₙ` realization. -/
+/-- The penultimate coordinate in the standard type-$`D_n` realization. -/
 def forkLeft : Fin n := ⟨n - 2, by omega⟩
 
-/-- The terminal coordinate in the standard type-`Dₙ` realization. -/
+/-- The terminal coordinate in the standard type-$`D_n` realization. -/
 def forkRight : Fin n := ⟨n - 1, by omega⟩
 
-/-- The underlying index of `forkLeft`. -/
+/-- The underlying index of {name}`forkLeft`. -/
 @[simp]
 theorem forkLeft_val : (forkLeft n hn : ℕ) = n - 2 := by
   simp [forkLeft]
 
-/-- The underlying index of `forkRight`. -/
+/-- The underlying index of {name}`forkRight`. -/
 @[simp]
 theorem forkRight_val : (forkRight n hn : ℕ) = n - 1 := by
   simp [forkRight]
@@ -125,7 +143,7 @@ theorem forkRight_val : (forkRight n hn : ℕ) = n - 1 := by
 /-- The successor of a nonterminal simple-root index. -/
 def chainNext (i : Fin n) (hi : (i : ℕ) + 1 < n) : Fin n := ⟨(i : ℕ) + 1, hi⟩
 
-/-- The underlying index of `chainNext`. -/
+/-- The underlying index of {name}`chainNext`. -/
 @[simp]
 theorem chainNext_val (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     (chainNext n i hi : ℕ) = (i : ℕ) + 1 := by
@@ -184,11 +202,11 @@ private theorem forkBlock_transpose {K : Type*} [AddGroupWithOne K] :
   simpa only [forkBlock] using Matrix.transpose_single_sub_single (K := K)
     (forkLeft n hn) (forkRight n hn) (a := 1)
 
-/-- The ambient raising matrix for the Bourbaki-numbered simple root at zero-based index `i`,
-namely Bourbaki node `i + 1`, of type `Dₙ`.
+/-- The ambient raising matrix for the Bourbaki-numbered simple root at zero-based index {lean}`i`,
+namely Bourbaki node $`i + 1`, of type $`D_n`.
 
-For a chain index this is `E_{i,i+1} - E_{\bar{i+1},\bar i}`; at the fork index `n - 1` it is
-`E_{n-2,\bar{n-1}} - E_{n-1,\bar{n-2}}`. -/
+For a chain index this is $`E_{i,i+1} - E_{\bar{i+1},\bar i}`; at the fork index $`n - 1` it is
+$`E_{n-2,\bar{n-1}} - E_{n-1,\bar{n-2}}`. -/
 def bourbakiRaisingMatrix {K : Type*} [AddGroupWithOne K] (i : Fin n) :
     Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K :=
   if hi : (i : ℕ) + 1 < n then
@@ -197,16 +215,17 @@ def bourbakiRaisingMatrix {K : Type*} [AddGroupWithOne K] (i : Fin n) :
   else
     Matrix.fromBlocks 0 (forkBlock n hn) 0 0
 
-/-- The ambient raising matrix for the simple root at node `i` of type `Dₙ`, numbered as in
-`CartanMatrix.D`: the Bourbaki-numbered raising matrix at index `i.rev`.
+/-- The ambient raising matrix for the simple root at node {lean}`i` of type $`D_n`, numbered as in
+{name}`CartanMatrix.D`: the Bourbaki-numbered raising matrix at index {lean}`i.rev`.
 
-At a chain node `i.rev` with `i + 1 < n` this is `E_{i,i+1} - E_{\bar{i+1},\bar i}`; at the fork
-node `0` it is `E_{n-2,\bar{n-1}} - E_{n-1,\bar{n-2}}`. -/
+At a chain node {lean}`i.rev` with $`i + 1 < n` this is $`E_{i,i+1} - E_{\bar{i+1},\bar i}`; at the
+fork node $`0` it is $`E_{n-2,\bar{n-1}} - E_{n-1,\bar{n-2}}`. -/
 def raisingMatrix {K : Type*} [AddGroupWithOne K] (i : Fin n) :
     Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K :=
   bourbakiRaisingMatrix n hn i.rev
 
-/-- The raising matrix at node `i.rev` is the Bourbaki-numbered raising matrix at index `i`. -/
+/-- The raising matrix at node {lean}`i.rev` is the Bourbaki-numbered raising matrix at index
+{lean}`i`. -/
 theorem raisingMatrix_rev {K : Type*} [AddGroupWithOne K] (i : Fin n) :
     raisingMatrix (K := K) n hn i.rev = bourbakiRaisingMatrix n hn i := by
   rw [raisingMatrix, Fin.rev_rev]
@@ -220,7 +239,7 @@ def loweringMatrix {K : Type*} [AddGroupWithOne K] (i : Fin n) :
 theorem loweringMatrix_eq_transpose {K : Type*} [AddGroupWithOne K] (i : Fin n) :
     loweringMatrix (K := K) n hn i = (raisingMatrix n hn i).transpose := (rfl)
 
-/-- The raising matrix at a chain node: the block `E_{i,i+1}` and its negative transpose. -/
+/-- The raising matrix at a chain node: the block $`E_{i,i+1}` and its negative transpose. -/
 @[simp]
 theorem raisingMatrix_of_chain {K : Type*} [AddGroupWithOne K] {i : Fin n}
     (hi : (i : ℕ) + 1 < n) :
@@ -229,7 +248,7 @@ theorem raisingMatrix_of_chain {K : Type*} [AddGroupWithOne K] {i : Fin n}
       Matrix.fromBlocks A 0 0 (-A.transpose) := by
   simp [raisingMatrix_rev, bourbakiRaisingMatrix, hi]
 
-/-- The raising matrix at the fork node: the skew block `E_{n-2,n-1} - E_{n-1,n-2}` in the upper
+/-- The raising matrix at the fork node: the skew block $`E_{n-2,n-1} - E_{n-1,n-2}` in the upper
 right. -/
 @[simp]
 theorem raisingMatrix_of_fork {K : Type*} [AddGroupWithOne K] {i : Fin n}
@@ -259,8 +278,8 @@ theorem raisingMatrix_eq_single_sub_single_of_fork {K : Type*} [AddGroupWithOne 
   rw [raisingMatrix_of_fork n hn hi]
   ext (j | j) (k | k) <;> simp [Matrix.fromBlocks, Matrix.single_apply]
 
-/-- The lowering matrix at a chain node: the block `E_{i+1,i}` in the upper left and its negative
-transpose `-E_{i,i+1}` in the lower right. -/
+/-- The lowering matrix at a chain node: the block $`E_{i+1,i}` in the upper left and its negative
+transpose $`-E_{i,i+1}` in the lower right. -/
 @[simp]
 theorem loweringMatrix_of_chain {K : Type*} [AddGroupWithOne K] {i : Fin n}
     (hi : (i : ℕ) + 1 < n) :
@@ -270,7 +289,7 @@ theorem loweringMatrix_of_chain {K : Type*} [AddGroupWithOne K] {i : Fin n}
   rw [loweringMatrix, raisingMatrix_of_chain n hn hi, Matrix.fromBlocks_transpose]
   simp
 
-/-- The lowering matrix at the fork node: the negated skew block `E_{n-2,n-1} - E_{n-1,n-2}` in the
+/-- The lowering matrix at the fork node: the negated skew block $`E_{n-2,n-1} - E_{n-1,n-2}` in the
 lower left. -/
 @[simp]
 theorem loweringMatrix_of_fork {K : Type*} [AddGroupWithOne K] {i : Fin n}
@@ -287,8 +306,10 @@ theorem loweringMatrix_of_fork {K : Type*} [AddGroupWithOne K] {i : Fin n}
   rw [forkBlock_transpose]
   rfl
 
-/-- A chain raising matrix sends `bas (inl (i + 1))` to `bas (inl i)`, `bas (inr i)` to
-`-bas (inr (i + 1))`, and every other coordinate basis vector to `0`. -/
+/-- A chain raising matrix sends $`\operatorname{bas}(\operatorname{inl}(i + 1))` to
+{lean}`bas (Sum.inl i)`, {lean}`bas (Sum.inr i)` to
+$`-\operatorname{bas}(\operatorname{inr}(i + 1))`, and every other coordinate basis vector to $`0`.
+-/
 theorem toLinAlgEquiv_raisingMatrix_apply_basis_of_chain {K M : Type*} [CommRing K]
     [AddCommGroup M] [Module K M] (bas : Module.Basis (Fin n ⊕ Fin n) K M) {i : Fin n}
     (hi : (i : ℕ) + 1 < n) (c : Fin n ⊕ Fin n) :
@@ -300,8 +321,9 @@ theorem toLinAlgEquiv_raisingMatrix_apply_basis_of_chain {K M : Type*} [CommRing
     Module.Basis.toLinAlgEquiv_single_apply_basis]
   simp
 
-/-- The fork raising matrix sends `bas (inr forkRight)` to `bas (inl forkLeft)`,
-`bas (inr forkLeft)` to `-bas (inl forkRight)`, and every other coordinate basis vector to `0`. -/
+/-- The fork raising matrix sends {lean}`bas (Sum.inr (forkRight n hn))` to
+{lean}`bas (Sum.inl (forkLeft n hn))`, {lean}`bas (Sum.inr (forkLeft n hn))` to
+{lean}`-bas (Sum.inl (forkRight n hn))`, and every other coordinate basis vector to $`0`. -/
 theorem toLinAlgEquiv_raisingMatrix_apply_basis_of_fork {K M : Type*} [CommRing K]
     [AddCommGroup M] [Module K M] (bas : Module.Basis (Fin n ⊕ Fin n) K M) {i : Fin n}
     (hi : ¬(i : ℕ) + 1 < n) (c : Fin n ⊕ Fin n) :
@@ -313,8 +335,9 @@ theorem toLinAlgEquiv_raisingMatrix_apply_basis_of_fork {K M : Type*} [CommRing 
     Module.Basis.toLinAlgEquiv_single_apply_basis]
   simp
 
-/-- A chain lowering matrix sends `bas (inl i)` to `bas (inl (i + 1))`, `bas (inr (i + 1))` to
-`-bas (inr i)`, and every other coordinate basis vector to `0`. -/
+/-- A chain lowering matrix sends {lean}`bas (Sum.inl i)` to
+$`\operatorname{bas}(\operatorname{inl}(i + 1))`, $`\operatorname{bas}(\operatorname{inr}(i + 1))`
+to {lean}`-bas (Sum.inr i)`, and every other coordinate basis vector to $`0`. -/
 theorem toLinAlgEquiv_loweringMatrix_apply_basis_of_chain {K M : Type*} [CommRing K]
     [AddCommGroup M] [Module K M] (bas : Module.Basis (Fin n ⊕ Fin n) K M) {i : Fin n}
     (hi : (i : ℕ) + 1 < n) (c : Fin n ⊕ Fin n) :
@@ -330,8 +353,9 @@ theorem toLinAlgEquiv_loweringMatrix_apply_basis_of_chain {K M : Type*} [CommRin
     Module.Basis.toLinAlgEquiv_single_apply_basis]
   simp
 
-/-- The fork lowering matrix sends `bas (inl forkLeft)` to `bas (inr forkRight)`,
-`bas (inl forkRight)` to `-bas (inr forkLeft)`, and every other coordinate basis vector to `0`. -/
+/-- The fork lowering matrix sends {lean}`bas (Sum.inl (forkLeft n hn))` to
+{lean}`bas (Sum.inr (forkRight n hn))`, {lean}`bas (Sum.inl (forkRight n hn))` to
+{lean}`-bas (Sum.inr (forkLeft n hn))`, and every other coordinate basis vector to $`0`. -/
 theorem toLinAlgEquiv_loweringMatrix_apply_basis_of_fork {K M : Type*} [CommRing K]
     [AddCommGroup M] [Module K M] (bas : Module.Basis (Fin n ⊕ Fin n) K M) {i : Fin n}
     (hi : ¬(i : ℕ) + 1 < n) (c : Fin n ⊕ Fin n) :
@@ -347,7 +371,7 @@ theorem toLinAlgEquiv_loweringMatrix_apply_basis_of_fork {K M : Type*} [CommRing
     Module.Basis.toLinAlgEquiv_single_apply_basis]
   simp
 
-/-- The explicit raising matrix is skew-adjoint for the split type-`D` Gram matrix. -/
+/-- The explicit raising matrix is skew-adjoint for the split type-$`D` Gram matrix. -/
 theorem raisingMatrix_mem_typeD {K : Type*} [CommRing K] (i : Fin n) :
     raisingMatrix (K := K) n hn i ∈ LieAlgebra.Orthogonal.typeD (Fin n) K := by
   obtain ⟨i, rfl⟩ := Fin.rev_surjective i
@@ -358,7 +382,7 @@ theorem raisingMatrix_mem_typeD {K : Type*} [CommRing K] (i : Fin n) :
     exact Matrix.fromBlocks_mem_typeD_iff.mpr
       ⟨Matrix.transpose_single_sub_single _ _ _, by simp, by simp⟩
 
-/-- The transpose of an explicit raising matrix is again in the split type-`D` Lie algebra. -/
+/-- The transpose of an explicit raising matrix is again in the split type-$`D` Lie algebra. -/
 theorem loweringMatrix_mem_typeD {K : Type*} [CommRing K] (i : Fin n) :
     loweringMatrix (K := K) n hn i ∈ LieAlgebra.Orthogonal.typeD (Fin n) K := by
   obtain ⟨i, rfl⟩ := Fin.rev_surjective i
@@ -371,14 +395,14 @@ theorem loweringMatrix_mem_typeD {K : Type*} [CommRing K] (i : Fin n) :
       ⟨by simp, by rw [Matrix.transpose_neg, Matrix.transpose_single_sub_single], by simp⟩
 
 /-- The raising and lowering generators, indexed by two copies of the nodes numbered as in
-`CartanMatrix.D`. -/
+{name}`CartanMatrix.D`. -/
 def rootGenerator {K : Type*} [CommRing K] :
     Fin n ⊕ Fin n → LieAlgebra.Orthogonal.typeD (Fin n) K
   | .inl i => ⟨raisingMatrix n hn i, raisingMatrix_mem_typeD n hn i⟩
   | .inr i => ⟨loweringMatrix n hn i, loweringMatrix_mem_typeD n hn i⟩
 
-/-- The diagonal Cartan generator associated to the simple root at node `i`, numbered as in
-`CartanMatrix.D`. -/
+/-- The diagonal Cartan generator associated to the simple root at node {lean}`i`, numbered as in
+{name}`CartanMatrix.D`. -/
 def cartanGenerator {K : Type*} [CommRing K] (i : Fin n) :
     LieAlgebra.Orthogonal.typeD (Fin n) K :=
   ⟨typeDDiagonalMatrix (fun j => (DynkinType.typeDSimpleRoot n (by omega) i j : K)),
@@ -442,7 +466,7 @@ end CommRing
 /-! ## Cartan action -/
 
 /-- The integral weight of a raising or lowering generator on the numbered Cartan generators: the
-corresponding row of the type-`D` Cartan matrix for a raising generator and its negative for a
+corresponding row of the type-$`D` Cartan matrix for a raising generator and its negative for a
 lowering generator. -/
 def rootGeneratorWeight : Fin n ⊕ Fin n → Fin n → ℤ
   | .inl i => fun j => CartanMatrix.D n i j
@@ -470,13 +494,14 @@ theorem rootGeneratorWeight_ne_zero (k : Fin n ⊕ Fin n) :
 
 /-! ### The numbered generators sit at the named simple roots
 
-Neither identification below is a `simp` lemma. Their left-hand sides are already `simp`-normal:
-`rootGeneratorWeight_inl` and `rootGeneratorWeight_inr` rewrite an applied weight to an entry of
-`CartanMatrix.D n`, and orienting these identifications towards the datum would undo that. -/
+Neither identification below is a {tactic}`simp` lemma. Their left-hand sides are already
+{tactic}`simp`-normal: {forward}`rootGeneratorWeight_inl` and {forward}`rootGeneratorWeight_inr`
+rewrite an applied weight to an entry of {forward_lean}`CartanMatrix.D n`, and orienting these
+identifications towards the datum would undo that. -/
 
-/-- **The weight of the `i`-th raising generator is the `i`-th simple root of the uniform pinned
-type-`Dₙ` datum.** This is the dispatcher form consumed by a construction indexed by a Dynkin
-type rather than by an explicit orthogonal Lie algebra. -/
+/-- *The weight of the {lean}`i`-th raising generator is the {lean}`i`-th simple root of the uniform
+pinned type-$`D_n` datum.* This is the dispatcher form consumed by a construction indexed by a
+Dynkin type rather than by an explicit orthogonal Lie algebra. -/
 theorem rootGeneratorWeight_inl_eq_root_simpleIndex (i : Fin n) :
     rootGeneratorWeight n (.inl i) =
       ((DynkinType.D n).simplyConnectedRootDatum (DynkinType.valid_D.mpr hn)).root
@@ -489,8 +514,8 @@ theorem rootGeneratorWeight_inl_eq_root_simpleIndex (i : Fin n) :
   funext j
   rw [rootGeneratorWeight_inl]
 
-/-- **The weight of the `i`-th lowering generator is the negative of the `i`-th simple root of the
-uniform pinned type-`Dₙ` datum.** -/
+/-- *The weight of the {lean}`i`-th lowering generator is the negative of the {lean}`i`-th simple
+root of the uniform pinned type-$`D_n` datum.* -/
 theorem rootGeneratorWeight_inr_eq_neg_root_simpleIndex (i : Fin n) :
     rootGeneratorWeight n (.inr i) =
       -((DynkinType.D n).simplyConnectedRootDatum (DynkinType.valid_D.mpr hn)).root
@@ -596,7 +621,7 @@ private theorem lie_typeDDiagonalMatrix_loweringMatrix {K : Type*} [CommRing K]
     Matrix.transpose_apply, smul_eq_mul]
   linear_combination -h
 
-/-- The numbered Cartan generators act on the numbered root generators through the type-`D`
+/-- The numbered Cartan generators act on the numbered root generators through the type-$`D`
 Cartan matrix, with the opposite weight on lowering generators. -/
 @[simp]
 theorem lie_cartanGenerator_rootGenerator {K : Type*} [CommRing K]
@@ -863,7 +888,7 @@ private theorem lie_loweringMatrix_lie_loweringMatrix {K : Type*} [CommRing K]
     lie_skew (raisingMatrix n hn i) (⁅raisingMatrix n hn i, raisingMatrix n hn j⁆)]
   exact lie_raisingMatrix_lie_raisingMatrix n hn i j
 
-/-- Raising generators at nonadjacent type-`D` nodes commute. -/
+/-- Raising generators at nonadjacent type-$`D` nodes commute. -/
 @[simp]
 theorem lie_rootGenerator_inl_inl_of_cartan_eq_zero {K : Type*} [CommRing K]
     {i j : Fin n} (hij : CartanMatrix.D n i j = 0) :
@@ -875,7 +900,7 @@ theorem lie_rootGenerator_inl_inl_of_cartan_eq_zero {K : Type*} [CommRing K]
   change ⁅raisingMatrix n hn i, raisingMatrix n hn j⁆ = 0
   exact lie_raisingMatrix_raisingMatrix_of_cartan_eq_zero n hn i j hij
 
-/-- Lowering generators at nonadjacent type-`D` nodes commute. -/
+/-- Lowering generators at nonadjacent type-$`D` nodes commute. -/
 @[simp]
 theorem lie_rootGenerator_inr_inr_of_cartan_eq_zero {K : Type*} [CommRing K]
     {i j : Fin n} (hij : CartanMatrix.D n i j = 0) :
@@ -887,7 +912,7 @@ theorem lie_rootGenerator_inr_inr_of_cartan_eq_zero {K : Type*} [CommRing K]
   change ⁅loweringMatrix n hn i, loweringMatrix n hn j⁆ = 0
   exact lie_loweringMatrix_loweringMatrix_of_cartan_eq_zero n hn i j hij
 
-/-- The raising generators satisfy the simply-laced type-`D` adjacent-node Serre relation.
+/-- The raising generators satisfy the simply-laced type-$`D` adjacent-node Serre relation.
 The formula holds for every pair of nodes, including the nonadjacent and diagonal cases. -/
 @[simp]
 theorem lie_rootGenerator_inl_lie_rootGenerator_inl {K : Type*} [CommRing K]
@@ -902,7 +927,7 @@ theorem lie_rootGenerator_inl_lie_rootGenerator_inl {K : Type*} [CommRing K]
   change ⁅raisingMatrix n hn i, ⁅raisingMatrix n hn i, raisingMatrix n hn j⁆⁆ = 0
   exact lie_raisingMatrix_lie_raisingMatrix n hn i j
 
-/-- The lowering generators satisfy the simply-laced type-`D` adjacent-node Serre relation.
+/-- The lowering generators satisfy the simply-laced type-$`D` adjacent-node Serre relation.
 The formula holds for every pair of nodes, including the nonadjacent and diagonal cases. -/
 @[simp]
 theorem lie_rootGenerator_inr_lie_rootGenerator_inr {K : Type*} [CommRing K]
@@ -952,7 +977,7 @@ theorem lie_rootGenerator_inr_inl {K : Type*} [CommRing K] (i j : Fin n) :
         simp
       · simp [hij, Ne.symm hij]
 
-/-- **The numbered raising and lowering generators at a type-`D` node form an `sl₂` triple.** -/
+/-- *The numbered raising and lowering generators at a type-$`D` node form an $`sl_2` triple.* -/
 theorem isSl2Triple_rootGenerator {K : Type*} [CommRing K] [Nontrivial K]
     (i : Fin n) :
     _root_.IsSl2Triple (cartanGenerator (K := K) n hn i)
@@ -1001,7 +1026,7 @@ theorem loweringMatrix_mul_self {K : Type*} [Ring K] (i : Fin n) :
   · rw [loweringMatrix_of_fork n hn hi, Matrix.fromBlocks_multiply]
     simp
 
-/-- Every numbered type-`D` root generator squares to zero in the standard representation. -/
+/-- Every numbered type-$`D` root generator squares to zero in the standard representation. -/
 @[simp]
 theorem val_rootGenerator_mul_self {K : Type*} [CommRing K] (k : Fin n ⊕ Fin n) :
     (rootGenerator (K := K) n hn k : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K) *

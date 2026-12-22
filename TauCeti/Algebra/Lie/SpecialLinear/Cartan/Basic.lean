@@ -13,37 +13,43 @@ import TauCeti.Algebra.Lie.GeneralLinear.Basic
 import TauCeti.Algebra.Lie.SpecialLinear.ConjTranspose
 import TauCeti.Algebra.Regular.SMul
 import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative transpose on the special linear Lie algebra
 
-The special linear Lie algebra `sl n R` is stable under negative transpose. Restricting the matrix
-Lie automorphism `TauCeti.negTransposeLieEquiv` via `LieSubalgebra.restrictNegTranspose` gives the
-involutive automorphism `X ↦ -Xᵀ` (`LieAlgebra.SpecialLinear.cartanInvolution`) over every
-commutative ring. Its fixed vectors are the skew-symmetric trace-zero matrices
-(`LieAlgebra.SpecialLinear.mem_fixedSubalgebra_cartanInvolution_iff`, matching
-`LieAlgebra.Orthogonal.so n R` via
-`LieAlgebra.SpecialLinear.map_incl_fixedSubalgebra_cartanInvolution` whenever scaling by `2` is
-injective), and its `-1`-eigenspace consists of the symmetric trace-zero matrices
-(`LieAlgebra.SpecialLinear.mem_cartanP_cartanInvolution_iff`).
+The special linear Lie algebra $`\operatorname{sl}(n, R)` is stable under negative transpose.
+Restricting the matrix Lie automorphism {name}`TauCeti.negTransposeLieEquiv` via
+{name}`LieSubalgebra.restrictNegTranspose` gives the involutive automorphism $`X \mapsto -X^T`
+({forward}`LieAlgebra.SpecialLinear.cartanInvolution`) over every commutative ring. Its fixed
+vectors are the skew-symmetric trace-zero matrices
+({forward}`LieAlgebra.SpecialLinear.mem_fixedSubalgebra_cartanInvolution_iff`, matching
+{name}`LieAlgebra.Orthogonal.so` applied to $`n` and $`R` via
+{forward}`LieAlgebra.SpecialLinear.map_incl_fixedSubalgebra_cartanInvolution` whenever scaling by
+$`2` is injective), and its $`-1`-eigenspace consists of the symmetric trace-zero matrices
+({forward}`LieAlgebra.SpecialLinear.mem_cartanP_cartanInvolution_iff`).
 
 ## Main definitions
 
-* `LieAlgebra.SpecialLinear.cartanInvolution`: the negative-transpose involution `X ↦ -Xᵀ` on
-  `sl n R`.
+* {forward}`LieAlgebra.SpecialLinear.cartanInvolution`: the negative-transpose involution
+  $`X \mapsto -X^T` on $`\operatorname{sl}(n, R)`.
 
 ## Main results
 
-* `LieAlgebra.SpecialLinear.mem_fixedSubalgebra_cartanInvolution_iff`: fixed vectors are the
-  skew-symmetric matrices in `sl n R`.
-* `LieAlgebra.SpecialLinear.mem_cartanP_cartanInvolution_iff`: the `-1`-eigenspace `cartanP`
-  consists of the symmetric matrices in `sl n R`.
-* `LieAlgebra.SpecialLinear.map_incl_fixedSubalgebra_cartanInvolution`: when scaling by `2` is
-  regular on `R`, the fixed subalgebra maps onto `LieAlgebra.Orthogonal.so n R`.
+* {forward}`LieAlgebra.SpecialLinear.mem_fixedSubalgebra_cartanInvolution_iff`: fixed vectors are
+  the skew-symmetric matrices in $`\operatorname{sl}(n, R)`.
+* {forward}`LieAlgebra.SpecialLinear.mem_cartanP_cartanInvolution_iff`: the $`-1`-eigenspace
+  {name (full := LieEquiv.cartanP)}`cartanP` consists of the symmetric matrices in
+  $`\operatorname{sl}(n, R)`.
+* {forward}`LieAlgebra.SpecialLinear.map_incl_fixedSubalgebra_cartanInvolution`: when scaling by
+  $`2` is regular on $`R`, the fixed subalgebra maps onto {name}`LieAlgebra.Orthogonal.so` applied
+  to $`n` and $`R`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics 140,
   Birkhäuser, 2002, Chapter VI, §1–2.
 -/
 
@@ -59,56 +65,59 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (n R)
 
-/-- The involutive Lie automorphism `X ↦ -Xᵀ` of the special linear Lie algebra `sl n R`. -/
+/-- The involutive Lie automorphism $`X \mapsto -X^T` of the special linear Lie algebra
+{lean}`sl n R`. -/
 def cartanInvolution : sl n R ≃ₗ⁅R⁆ sl n R :=
   (sl n R).restrictNegTranspose fun _ ↦ transpose_mem_sl
 
 variable {n R}
 
-/-- The matrix value of `SpecialLinear.cartanInvolution` is negative transpose. -/
+/-- The matrix value of {name}`SpecialLinear.cartanInvolution` is negative transpose. -/
 @[simp]
 theorem coe_cartanInvolution (X : sl n R) :
     (cartanInvolution n R X : Matrix n n R) = -(X : Matrix n n R)ᵀ :=
   (sl n R).coe_restrictNegTranspose_apply _ X
 
-/-- Applying `SpecialLinear.cartanInvolution` twice returns the original matrix. -/
+/-- Applying {name}`SpecialLinear.cartanInvolution` twice returns the original matrix. -/
 @[simp]
 theorem cartanInvolution_cartanInvolution (X : sl n R) :
     cartanInvolution n R (cartanInvolution n R X) = X :=
   (sl n R).restrictNegTranspose_restrictNegTranspose _ X
 
-/-- `SpecialLinear.cartanInvolution` is its own inverse. -/
+/-- {name}`SpecialLinear.cartanInvolution` is its own inverse. -/
 @[simp]
 theorem cartanInvolution_symm : (cartanInvolution n R).symm = cartanInvolution n R :=
   (sl n R).restrictNegTranspose_symm _
 
-/-- Fixed vectors of `SpecialLinear.cartanInvolution` are the skew-symmetric trace-zero matrices. -/
+/-- Fixed vectors of {name}`SpecialLinear.cartanInvolution` are the skew-symmetric trace-zero
+matrices. -/
 @[simp]
 theorem cartanInvolution_eq_self_iff (X : sl n R) :
     cartanInvolution n R X = X ↔ (X : Matrix n n R)ᵀ = -(X : Matrix n n R) :=
   (sl n R).restrictNegTranspose_eq_self_iff _ X
 
-/-- Negated vectors of `SpecialLinear.cartanInvolution` are the symmetric trace-zero matrices. -/
+/-- Negated vectors of {name}`SpecialLinear.cartanInvolution` are the symmetric trace-zero matrices.
+-/
 @[simp]
 theorem cartanInvolution_eq_neg_iff (X : sl n R) :
     cartanInvolution n R X = -X ↔ (X : Matrix n n R)ᵀ = (X : Matrix n n R) :=
   (sl n R).restrictNegTranspose_eq_neg_iff _ X
 
-/-- Fixed vectors of `SpecialLinear.cartanInvolution` are the skew-symmetric matrices in
-`sl n R`. -/
+/-- Fixed vectors of {name}`SpecialLinear.cartanInvolution` are the skew-symmetric matrices in
+{lean}`sl n R`. -/
 theorem mem_fixedSubalgebra_cartanInvolution_iff (X : sl n R) :
     X ∈ (cartanInvolution n R).toLieHom.fixedSubalgebra ↔
       (X : Matrix n n R)ᵀ = -(X : Matrix n n R) := by
   rw [LieHom.mem_fixedSubalgebra, LieEquiv.coe_toLieHom, cartanInvolution_eq_self_iff]
 
-/-- The `-1`-eigenspace of `SpecialLinear.cartanInvolution` consists of the symmetric matrices in
-`sl n R`. -/
+/-- The $`-1`-eigenspace of {name}`SpecialLinear.cartanInvolution` consists of the symmetric
+matrices in {lean}`sl n R`. -/
 theorem mem_cartanP_cartanInvolution_iff (X : sl n R) :
     X ∈ (cartanInvolution n R).cartanP ↔ (X : Matrix n n R)ᵀ = (X : Matrix n n R) := by
   rw [LieEquiv.mem_cartanP, cartanInvolution_eq_neg_iff]
 
-/-- When scaling by `2` is injective on `R`, the fixed subalgebra of
-`SpecialLinear.cartanInvolution` embeds onto `LieAlgebra.Orthogonal.so n R`. -/
+/-- When scaling by $`2` is injective on {lean}`R`, the fixed subalgebra of
+{name}`SpecialLinear.cartanInvolution` embeds onto {lean}`LieAlgebra.Orthogonal.so n R`. -/
 theorem map_incl_fixedSubalgebra_cartanInvolution (h2 : IsSMulRegular R (2 : R)) :
     (cartanInvolution n R).toLieHom.fixedSubalgebra.map (sl n R).incl =
       LieAlgebra.Orthogonal.so n R := by

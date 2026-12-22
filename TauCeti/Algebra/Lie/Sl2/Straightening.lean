@@ -12,14 +12,17 @@ import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.Polynomial.Semiconj
 import TauCeti.RingTheory.Binomial
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one Kostant straightening
 
 This file proves the rank-one straightening formula for divided powers in an associative
-`ℚ`-algebra. If `H`, `E`, and `F` satisfy the `sl₂` commutator relations, then
+$`\mathbb{Q}`-algebra. If $`H`, $`E`, and $`F` satisfy the $`sl_2` commutator relations, then
 
-```text
+```
 E * F - F * E = H,   H * E - E * H = 2 • E,   H * F - F * H = -(2 • F),
 
 E⁽ᵐ⁾ F⁽ⁿ⁾ =
@@ -30,23 +33,25 @@ All coefficients are generalized binomial coefficients, so the formula is integr
 the individual divided powers are defined using rational factorial denominators. This is the
 rank-one normal-ordering relation needed for the integral PBW theorem for a Kostant form.
 
-The proof follows the usual induction on `m`. Moving one additional `E` through the lowering
-divided power produces two adjacent summands. `TauCeti.Ring.mul_weighted_choose_add_mul_choose`
-combines their Cartan coefficients without division.
+The proof follows the usual induction on $`m`. Moving one additional $`E` through the lowering
+divided power produces two adjacent summands.
+{name}`TauCeti.Ring.mul_weighted_choose_add_mul_choose` combines their Cartan coefficients without
+division.
 
 ## Main results
 
-* `TauCeti.Sl2.dividedPower_e_mul_dividedPower_f`: the rank-one Kostant straightening formula in an
-  arbitrary associative `ℚ`-algebra satisfying the three displayed commutator relations.
-* `LieHom.dividedPower_map_e_mul_dividedPower_map_f`: transport of the formula through an
+* {forward}`TauCeti.Sl2.dividedPower_e_mul_dividedPower_f`: the rank-one Kostant straightening
+  formula in an arbitrary associative $`\mathbb{Q}`-algebra satisfying the three displayed
+  commutator relations.
+* {forward}`LieHom.dividedPower_map_e_mul_dividedPower_map_f`: transport of the formula through an
   arbitrary Lie homomorphism, assuming only the three bracket relations.
-* `TauCeti.Sl2.dividedPower_ι_e_mul_dividedPower_ι_f`: its specialization to the canonical map
-  into a universal enveloping algebra, stated from the corresponding Lie-bracket relations.
+* {forward}`TauCeti.Sl2.dividedPower_ι_e_mul_dividedPower_ι_f`: its specialization to the canonical
+  map into a universal enveloping algebra, stated from the corresponding Lie-bracket relations.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -188,8 +193,8 @@ private theorem kept_add_raised_pred {H E F : A} (m n j : ℕ) (hj0 : 0 < j)
   simpa only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_assoc] using
     congrArg (fun c ↦ dividedPower (n - j) F * c * dividedPower (m + 1 - j) E) hcoef
 
-/-- Raising by `E` in the case where the raising degree limits the range of the straightening sum.
-The result is stated with the factor `m + 1` cleared. -/
+/-- Raising by {lean}`E` in the case where the raising degree limits the range of the straightening
+sum. The result is stated with the factor $`m + 1` cleared. -/
 private theorem e_mul_sum_straighteningSummand_of_lt {H E F : A}
     (hef : E * F - F * E = H) (hhe : H * E - E * H = 2 • E)
     (hhf : H * F - F * H = -(2 • F)) (m n : ℕ) (hmn : m < n) :
@@ -219,8 +224,8 @@ private theorem e_mul_sum_straighteningSummand_of_lt {H E F : A}
   exact e_mul_straighteningSummand_of_lt hef hhe hhf
     (Nat.le_of_lt_succ hkm) (by omega)
 
-/-- Raising by `E` in the case where the lowering degree limits the range of the straightening sum,
-retaining the last kept summand. The result is stated with the factor `m + 1` cleared. -/
+/-- Raising by {lean}`E` in the case where the lowering degree limits the range of the straightening
+sum, retaining the last kept summand. The result is stated with the factor $`m + 1` cleared. -/
 private theorem e_mul_sum_straighteningSummand_of_ge {H E F : A}
     (hef : E * F - F * E = H) (hhe : H * E - E * H = 2 • E)
     (hhf : H * F - F * H = -(2 • F)) (m n : ℕ) (hnm : n ≤ m) :
@@ -267,12 +272,13 @@ private theorem straightening_step {H E F : A}
   · exact e_mul_sum_straighteningSummand_of_lt hef hhe hhf m n hmn
   · exact e_mul_sum_straighteningSummand_of_ge hef hhe hhf m n (by omega)
 
-/-- **The rank-one Kostant straightening formula.** If `H`, `E`, and `F` satisfy the `sl₂`
-commutator relations in an associative `ℚ`-algebra, then the product of a raising divided power
-and a lowering divided power is an integral sum in PBW order `F`, `H`, `E`.
+/-- *The rank-one Kostant straightening formula.* If {lean}`H`, {lean}`E`, and {lean}`F` satisfy the
+$`sl_2` commutator relations in an associative $`\mathbb{Q}`-algebra, then the product of a raising
+divided power and a lowering divided power is an integral sum in PBW order {lean}`F`, {lean}`H`,
+{lean}`E`.
 
-The argument of the Cartan binomial is written as `H - (m + n) + 2 * k`; the natural numbers are
-coerced to the algebra, so this is the standard coefficient `(H - m - n + 2k choose k)`. -/
+The argument of the Cartan binomial is written as $`H - (m + n) + 2 \cdot k`; the natural numbers
+are coerced to the algebra, so this is the standard coefficient $`\binom{H - m - n + 2k}{k}`. -/
 theorem dividedPower_e_mul_dividedPower_f {H E F : A}
     (hef : E * F - F * E = H) (hhe : H * E - E * H = 2 • E)
     (hhf : H * F - F * H = -(2 • F)) (m n : ℕ) :
@@ -333,8 +339,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℚ L] {h e f : L}
 
-/-- The rank-one Kostant straightening formula in a universal enveloping algebra over `ℚ`,
-stated from the three `sl₂` Lie-bracket relations. -/
+/-- The rank-one Kostant straightening formula in a universal enveloping algebra over $`\mathbb{Q}`,
+stated from the three $`sl_2` Lie-bracket relations. -/
 theorem dividedPower_ι_e_mul_dividedPower_ι_f (hef : ⁅e, f⁆ = h) (hhe : ⁅h, e⁆ = 2 • e)
     (hhf : ⁅h, f⁆ = -(2 • f)) (m n : ℕ) :
     dividedPower m (ι ℚ e) * dividedPower n (ι ℚ f) =

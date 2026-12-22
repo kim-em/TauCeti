@@ -8,46 +8,50 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Basic
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.StandardComodule
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.WeightTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard comodule of the generated type-Bₙ₊₁ spin subgroup
 
-The subgroup of `GL_(2^(n+1))` generated directly over a commutative ring by the numbered
-type-`Bₙ₊₁` spin root subgroups and weight torus has a faithful standard comodule, its spin
-representation. Over any field this comodule is simple: the weight torus separates the `2^(n+1)`
-distinct spin weight lines, and the simple-root matrices connect them along the single Weyl orbit
-of spin weights.
+The subgroup of $`\operatorname{GL}_{2^{n+1}}` generated directly over a commutative ring by the
+numbered type-$`B_{n+1}` spin root subgroups and weight torus has a faithful standard comodule, its
+spin representation. Over any field this comodule is simple: the weight torus separates the
+$`2^{n+1}` distinct spin weight lines, and the simple-root matrices connect them along the single
+Weyl orbit of spin weights.
 
-This subgroup is not identified with the specialization of the integral spin carrier, which
-contains it. The two comodules share their weight decomposition and root matrices, so the
-simplicity criterion `TauCeti.TypeBSpinCarrier.isSimpleOrder_of_spinWeights_of_rootSubgroupPoints`
+This subgroup is not identified with the specialization of the integral spin carrier, which contains
+it. The two comodules share their weight decomposition and root matrices, so the simplicity
+criterion {name}`TauCeti.TypeBSpinCarrier.isSimpleOrder_of_spinWeights_of_rootSubgroupPoints`
 applies to both without repeating the weight-orbit argument.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.generatedWeightTorusCoordinateMap`: the weight torus factored through
-  the generated subgroup.
-* `TauCeti.TypeBSpinCarrier.generatedStandardComodule`: the standard comodule of the generated
-  subgroup on `R^(2^(n+1))`.
+* {forward}`TauCeti.TypeBSpinCarrier.generatedWeightTorusCoordinateMap`: the weight torus factored
+  through the generated subgroup.
+* {forward}`TauCeti.TypeBSpinCarrier.generatedStandardComodule`: the standard comodule of the
+  generated subgroup on $`R^{2^{n+1}}`.
 
 ## Main results
 
-* `TauCeti.TypeBSpinCarrier.isFaithful_generatedStandardComodule`: the standard comodule is
+* {forward}`TauCeti.TypeBSpinCarrier.isFaithful_generatedStandardComodule`: the standard comodule is
   faithful over every commutative ring.
-* `TauCeti.TypeBSpinCarrier.generatedRootSubgroupPoints_mulVec_mem`: its subcomodules are stable
-  under every numbered simple-root matrix.
-* `TauCeti.TypeBSpinCarrier.generatedTorusCorestrict_eq_ofWeights`: restricted to the weight
-  torus, it is the direct sum of the spin weight lines.
-* `TauCeti.TypeBSpinCarrier.instIsSimpleOrderGeneratedSubcomodule`: it is simple over every field.
+* {forward}`TauCeti.TypeBSpinCarrier.generatedRootSubgroupPoints_mulVec_mem`: its subcomodules are
+  stable under every numbered simple-root matrix.
+* {forward}`TauCeti.TypeBSpinCarrier.generatedTorusCorestrict_eq_ofWeights`: restricted to the
+  weight torus, it is the direct sum of the spin weight lines.
+* {forward}`TauCeti.TypeBSpinCarrier.instIsSimpleOrderGeneratedSubcomodule`: it is simple over every
+  field.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
-The construction follows the generated type-`E₆` minuscule subgroup in
-`TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule`.
+The construction follows the generated type-$`E_6` minuscule subgroup in
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule`.
 -/
 
 public section
@@ -61,7 +65,7 @@ universe u v
 
 variable (n : ℕ) (R : Type u) [CommRing R]
 
-/-- The weight torus factored through the subgroup generated over `R`. -/
+/-- The weight torus factored through the subgroup generated over {lean}`R`. -/
 noncomputable def generatedWeightTorusCoordinateMap :
     generatedCoordinateHopfAlgebra n R ⟶
       (DiagonalizableGroup.coordinateRing R (SplitTorus.characterGroup (Fin (n + 1)))).obj :=
@@ -124,7 +128,7 @@ theorem pointToGeneralLinear_mapDomain_generatedCoordinateLift_inl_eq_rootSubgro
     CommHopfAlgCat.Hom.mapPointsFunctor_app_apply] at hmatrix
   rw [hpoint, hmatrix, GeneralLinear.pointsMulEquiv_apply, BialgHom.mapDomain_apply]
 
-/-- The standard right comodule of the generated type-`Bₙ₊₁` spin subgroup on `R^(2^(n+1))`. -/
+/-- The standard right comodule of the generated type-$`B_{n+1}` spin subgroup on $`R^{2^{n+1}}`. -/
 @[instance_reducible]
 noncomputable def generatedStandardComodule :
     Comodule R (generatedCoordinateHopfAlgebra n R) (Fin (dimension n) → R) :=
@@ -132,7 +136,7 @@ noncomputable def generatedStandardComodule :
 
 attribute [local instance] generatedStandardComodule
 
-/-- The standard comodule of the generated type-`Bₙ₊₁` spin subgroup is faithful over every
+/-- The standard comodule of the generated type-$`B_{n+1}` spin subgroup is faithful over every
 commutative ring. -/
 theorem isFaithful_generatedStandardComodule :
     Comodule.IsFaithful (k := R) (H := generatedCoordinateHopfAlgebra n R)
@@ -167,7 +171,7 @@ theorem generatedTorusCorestrict_eq_ofWeights :
     generatedCoordinateMap_comp_generatedWeightTorusCoordinateMap,
     GeneralLinear.hom_weightTorusBaseChangeCoordinateMap]
 
-/-- The standard comodule of the generated type-`Bₙ₊₁` spin subgroup is simple over every field,
+/-- The standard comodule of the generated type-$`B_{n+1}` spin subgroup is simple over every field,
 including characteristic two. -/
 instance instIsSimpleOrderGeneratedSubcomodule (k : Type u) [Field k] :
     let _ := generatedStandardComodule n k

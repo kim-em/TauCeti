@@ -8,45 +8,48 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.GeneratorRelations
 import TauCeti.Algebra.Lie.Matrix.Single
 public import TauCeti.Algebra.Lie.Presentation.Serre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre relations in the standard split Lie algebra of type B
 
 The Bourbaki-numbered matrices in
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators` give explicit positive-root,
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators` give explicit positive-root,
 negative-root, and coroot generators for the standard integral split orthogonal Lie algebra of
-type `B`. This file proves the two families of Serre relations not supplied by the Cartan-action
+type $`B`. This file proves the two families of Serre relations not supplied by the Cartan-action
 computations:
 
 * positive and negative generators at distinct simple nodes commute;
 * the iterated adjoint actions between two positive generators, and between two negative
-  generators, vanish with the exponents prescribed by the type-`B` Cartan matrix.
+  generators, vanish with the exponents prescribed by the type-$`B` Cartan matrix.
 
-The ambient matrix relations hold over an arbitrary ring, using the adjoint action over `ℤ`.
-For a commutative coefficient ring, including in characteristic two, they restrict to the split
-orthogonal Lie algebra. Together with the Cartan-action relations, they package its generators as a
-`TauCeti.IsSerreSystem`, the input for mapping the integral Kostant form into the standard
-type-`B` representation.
+The ambient matrix relations hold over an arbitrary ring, using the adjoint action over
+$`\mathbb{Z}`. For a commutative coefficient ring, including in characteristic two, they restrict to
+the split orthogonal Lie algebra. Together with the Cartan-action relations, they package its
+generators as a {name}`TauCeti.IsSerreSystem`, the input for mapping the integral Kostant form into
+the standard type-$`B` representation.
 
 ## Main results
 
-* `TauCeti.typeBSimpleRootMatrix_lie_negative_of_ne`,
-  `TauCeti.ad_pow_lie_typeBSimpleRootMatrix_typeBSimpleRootMatrix`, and
-  `TauCeti.ad_pow_lie_typeBSimpleNegativeRootMatrix_typeBSimpleNegativeRootMatrix`: the ambient
-  matrix relations over an arbitrary ring.
-* `TauCeti.typeBSimpleRootGenerator_lie_negative_of_ne`: distinct positive and negative
+* {forward}`TauCeti.typeBSimpleRootMatrix_lie_negative_of_ne`,
+  {forward}`TauCeti.ad_pow_lie_typeBSimpleRootMatrix_typeBSimpleRootMatrix`, and
+  {forward}`TauCeti.ad_pow_lie_typeBSimpleNegativeRootMatrix_typeBSimpleNegativeRootMatrix`: the
+  ambient matrix relations over an arbitrary ring.
+* {forward}`TauCeti.typeBSimpleRootGenerator_lie_negative_of_ne`: distinct positive and negative
   simple-root generators commute.
-* `TauCeti.ad_pow_lie_typeBSimpleRootGenerator_typeBSimpleRootGenerator`: the higher positive
-  Serre relations.
-* `TauCeti.ad_pow_lie_typeBSimpleNegativeRootGenerator_typeBSimpleNegativeRootGenerator`: the
-  higher negative Serre relations.
-* `TauCeti.isSerreSystem_typeBSimpleRootGenerator`: the standard type-`B` generators form a Serre
-  system for the transposed type-`B` Cartan matrix.
+* {forward}`TauCeti.ad_pow_lie_typeBSimpleRootGenerator_typeBSimpleRootGenerator`: the higher
+  positive Serre relations.
+* {forward}`TauCeti.ad_pow_lie_typeBSimpleNegativeRootGenerator_typeBSimpleNegativeRootGenerator`:
+  the higher negative Serre relations.
+* {forward}`TauCeti.isSerreSystem_typeBSimpleRootGenerator`: the standard type-$`B` generators form
+  a Serre system for the transposed type-$`B` Cartan matrix.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, Appendix.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, Appendix.
 -/
 
 public section
@@ -343,7 +346,7 @@ theorem typeBSimpleRootGenerator_lie_negative_of_ne
       typeBSimpleRootMatrix_lie_negative_of_ne (K := K) i j hij
 
 /-- The higher Serre relation for the positive simple-root generators of the standard split
-type-`B` Lie algebra. -/
+type-$`B` Lie algebra. -/
 @[simp]
 theorem ad_pow_lie_typeBSimpleRootGenerator_typeBSimpleRootGenerator
     (i j : Fin (n + 1)) :
@@ -359,7 +362,7 @@ theorem ad_pow_lie_typeBSimpleRootGenerator_typeBSimpleRootGenerator
   exact ad_pow_lie_typeBSimpleRootMatrix_typeBSimpleRootMatrix i j
 
 /-- The higher Serre relation for the negative simple-root generators of the standard split
-type-`B` Lie algebra. -/
+type-$`B` Lie algebra. -/
 @[simp]
 theorem ad_pow_lie_typeBSimpleNegativeRootGenerator_typeBSimpleNegativeRootGenerator
     (i j : Fin (n + 1)) :
@@ -375,8 +378,8 @@ theorem ad_pow_lie_typeBSimpleNegativeRootGenerator_typeBSimpleNegativeRootGener
   rw [← ad_pow_apply_eq_ad_pow_apply ℤ K]
   exact ad_pow_lie_typeBSimpleNegativeRootMatrix_typeBSimpleNegativeRootMatrix i j
 
-/-- The standard type-`B` Chevalley generators satisfy the Serre relations for the transposed
-type-`B` Cartan matrix, in the convention used by `IsSerreSystem`. -/
+/-- The standard type-$`B` Chevalley generators satisfy the Serre relations for the transposed
+type-$`B` Cartan matrix, in the convention used by {name}`IsSerreSystem`. -/
 theorem isSerreSystem_typeBSimpleRootGenerator :
     IsSerreSystem K (CartanMatrix.B (n + 1))ᵀ
       (typeBSimpleCorootGenerator (K := K))

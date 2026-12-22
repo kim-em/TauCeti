@@ -10,10 +10,12 @@ public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 public import TauCeti.LinearAlgebra.Matrix.SkewAdjoint
 import TauCeti.Logic.Equiv.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # The native type-A fixed Lie algebra as skew-adjoint matrices
 
-When `r` is odd or `2` is a non-zero-divisor, the fixed Lie subalgebra of the native type-A graph
+When $`r` is odd or $`2` is a non-zero-divisor, the fixed Lie subalgebra of the native type-A graph
 automorphism is Lie equivalent to the matrices skew-adjoint for the inverse signed reversal form.
 Both maps retain the underlying matrix.
 -/

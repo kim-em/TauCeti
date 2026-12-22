@@ -15,87 +15,95 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.MatrixRepresentation
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.C.Datum
 import TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan
 import TauCeti.Algebra.Lie.Sl2.WeightString
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Type-C standard generators and full-weight lattice
 
-For positive rank `n + 1`, the symplectic Lie algebra `sp₂ₙ₊₂` acts on its standard module
-`(Fin (n + 1) ⊕ Fin (n + 1)) → ℚ`. This file records its Bourbaki-numbered simple Chevalley
-generators, their Serre relations, the standard integral lattice, and the standard weights. These
-data feed the Kostant toral-closure construction in
-`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Scheme`.
+For positive rank $`n + 1`, the symplectic Lie algebra $`sp_{2n+2}` acts on its standard module
+{forward_lean}`(Fin (n + 1) ⊕ Fin (n + 1)) → ℚ`. This file records its Bourbaki-numbered simple
+Chevalley generators, their Serre relations, the standard integral lattice, and the standard
+weights. These data feed the Kostant toral-closure construction in
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Scheme`.
 
-For a nonfinal node `i`, the raising generator is
+For a nonfinal node $`i`, the raising generator is
 
-```text
+```
 E_{i,i+1} - E_{-(i+1),-i},
 ```
 
-and the final raising generator is `E_{n,-n}`. The lowering generators are their transposed
+and the final raising generator is $`E_{n,-n}`. The lowering generators are their transposed
 counterparts. All of these square to zero in the standard representation. Their divided powers
-therefore preserve the coordinate `ℤ`-lattice, while the Cartan binomial operators preserve it
-because the coordinate vectors have integral weights.
+therefore preserve the coordinate $`\mathbb{Z}`-lattice, while the Cartan binomial operators
+preserve it because the coordinate vectors have integral weights.
 
-The weights of the upper coordinates are `ε_i` and those of the lower coordinates are `-ε_i`.
-In simple-coroot coordinates, the map
+The weights of the upper coordinates are $`\varepsilon_i` and those of the lower coordinates are
+$`-\varepsilon_i`. In simple-coroot coordinates, the map
 
-```text
+```
 (x₀, ..., xₙ) ↦ (x₀ - x₁, ..., xₙ₋₁ - xₙ, xₙ)
 ```
 
 is unimodular. Thus the standard weights generate the whole character lattice, unlike the roots
-of the adjoint carrier. This makes the rank-`n + 1` split torus a closed subgroup of the carrier.
+of the adjoint carrier. This makes the rank-$`n + 1` split torus a closed subgroup of the carrier.
 
 This file does not prove that the carrier is reductive or that its weight torus is maximal. Two
-related statements are proved in sibling files: the comparison with the symplectic group scheme
-over a commutative ring is `TauCeti.SpStd.baseChangeSymplecticIso`. Generation by the numbered root
-subgroups is `TauCeti.SpStd.groupScheme_eq_kostantGeneratedGroupScheme`. No finite or simple group
-is asserted here.
+related statements are proved in sibling files: the comparison with the symplectic group scheme over
+a commutative ring is
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic")}`TauCeti.SpStd.baseChangeSymplecticIso`.
+Generation by the numbered root subgroups is
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.ToralGeneration")}`TauCeti.SpStd.groupScheme_eq_kostantGeneratedGroupScheme`.
+No finite or simple group is asserted here.
 
 ## Main definitions
 
-* `TauCeti.SpStd.rootGenerator` and `TauCeti.SpStd.cartanGenerator`: the numbered type-`C`
-  Chevalley generators in the symplectic Lie algebra.
-* `TauCeti.SpStd.rep`: the standard representation, extended to the enveloping algebra.
-* `TauCeti.SpStd.weight` and `TauCeti.SpStd.rootGeneratorWeight`: the integral weights of the
-  standard coordinates and the root characters of the numbered generators.
-* `TauCeti.SpStd.lattice`, `TauCeti.SpStd.latticeBasis`, and `TauCeti.SpStd.basisWeight`: the
-  standard admissible lattice, its enumerated coordinate basis, and the weights of that basis.
-* `TauCeti.SpStd.rootSubgroupParam` and `TauCeti.SpStd.torusPoints`: the parametrized numbered
-  root subgroups and the split weight torus on points of a value algebra.
+* {forward}`TauCeti.SpStd.rootGenerator` and {forward}`TauCeti.SpStd.cartanGenerator`: the numbered
+  type-$`C` Chevalley generators in the symplectic Lie algebra.
+* {forward}`TauCeti.SpStd.rep`: the standard representation, extended to the enveloping algebra.
+* {forward}`TauCeti.SpStd.weight` and {forward}`TauCeti.SpStd.rootGeneratorWeight`: the integral
+  weights of the standard coordinates and the root characters of the numbered generators.
+* {forward}`TauCeti.SpStd.lattice`, {forward}`TauCeti.SpStd.latticeBasis`, and
+  {forward}`TauCeti.SpStd.basisWeight`: the standard admissible lattice, its enumerated coordinate
+  basis, and the weights of that basis.
+* {forward}`TauCeti.SpStd.rootSubgroupParam` and {forward}`TauCeti.SpStd.torusPoints`: the
+  parametrized numbered root subgroups and the split weight torus on points of a value algebra.
 
 ## Main results
 
-* `TauCeti.SpStd.isSl2Triple_rootGenerator`: the `sl₂` triple at each numbered index, from which
-  the higher Serre relations are read off.
-* `TauCeti.SpStd.isSerreSystem_rootGenerator`: the characteristic Chevalley--Serre relations of
-  the numbered generators.
-* `TauCeti.SpStd.lie_cartanGenerator_rootGenerator`: the numbered Cartan generators act on the
-  root generators through the rows of the type-`C` Cartan matrix.
-* `TauCeti.SpStd.rootGenerator_mul_self_eq_zero`, `TauCeti.SpStd.isNilpotent_rep_rootGenerator`
-  and `TauCeti.SpStd.nilpotencyClass_rep_rootGenerator`: each numbered root generator squares to
-  zero as a matrix, hence on the standard module, and has nilpotency class exactly two.
-* `TauCeti.SpStd.intCast_latticeBasis_repr`: the coordinate-basis coefficients of a lattice vector
-  are its rational coordinates.
-* `TauCeti.SpStd.rep_kostantForm_mem_lattice`: the Kostant `ℤ`-form preserves the standard lattice,
-  so the lattice is admissible.
-* `TauCeti.SpStd.span_range_weight_eq_top`: the weights of the standard module generate the full
-  character lattice.
-* `TauCeti.SpStd.torusPoints_conj_rootSubgroupParam`: the pointwise pinning equation.
+* {forward}`TauCeti.SpStd.isSl2Triple_rootGenerator`: the $`sl_2` triple at each numbered index,
+  from which the higher Serre relations are read off.
+* {forward}`TauCeti.SpStd.isSerreSystem_rootGenerator`: the characteristic Chevalley--Serre
+  relations of the numbered generators.
+* {forward}`TauCeti.SpStd.lie_cartanGenerator_rootGenerator`: the numbered Cartan generators act on
+  the root generators through the rows of the type-$`C` Cartan matrix.
+* {forward}`TauCeti.SpStd.rootGenerator_mul_self_eq_zero`,
+  {forward}`TauCeti.SpStd.isNilpotent_rep_rootGenerator` and
+  {forward}`TauCeti.SpStd.nilpotencyClass_rep_rootGenerator`: each numbered root generator squares
+  to zero as a matrix, hence on the standard module, and has nilpotency class exactly two.
+* {forward}`TauCeti.SpStd.intCast_latticeBasis_repr`: the coordinate-basis coefficients of a lattice
+  vector are its rational coordinates.
+* {forward}`TauCeti.SpStd.rep_kostantForm_mem_lattice`: the Kostant $`\mathbb{Z}`-form preserves the
+  standard lattice, so the lattice is admissible.
+* {forward}`TauCeti.SpStd.span_range_weight_eq_top`: the weights of the standard module generate the
+  full character lattice.
+* {forward}`TauCeti.SpStd.torusPoints_conj_rootSubgroupParam`: the pointwise pinning equation.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4, 7.1, and 11.3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27, and
-  *Linear Algebraic Groups*, §§26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4, 7.1, and 11.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27, and
+  _Linear Algebraic Groups_, §§26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
 
 The organization of the carrier API and its applications of the generic Kostant infrastructure
-follow the type-`A` standard-carrier implementation in
+follow the type-$`A` standard-carrier implementation in
 [TauCetiProject/TauCeti#4603](https://github.com/TauCetiProject/TauCeti/pull/4603), commits
-`998d5984` and `f4239801`; the symplectic matrices, doubled coordinate action, type-`C` weight
-calculation, and their proofs are specific to this file.
+[998d5984](https://github.com/TauCetiProject/TauCeti/commit/998d5984) and
+[f4239801](https://github.com/TauCetiProject/TauCeti/commit/f4239801); the symplectic matrices,
+doubled coordinate action, type-$`C` weight calculation, and their proofs are specific to this file.
 -/
 
 public section
@@ -121,7 +129,7 @@ private def shortNegativeBlock (i : Fin (n + 1)) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ :=
   single (Order.succ i) i 1
 
-/-- The matrix of the raising generator attached to a simple root of type `C_(n+1)`. -/
+/-- The matrix of the raising generator attached to a simple root of type $`C_{n+1}`. -/
 def positiveRootMatrix (i : Fin (n + 1)) :
     Matrix (Fin (n + 1) ⊕ Fin (n + 1)) (Fin (n + 1) ⊕ Fin (n + 1)) ℚ :=
   if i = Fin.last n then
@@ -129,7 +137,7 @@ def positiveRootMatrix (i : Fin (n + 1)) :
   else
     fromBlocks (shortPositiveBlock n i) 0 0 (-(shortPositiveBlock n i)ᵀ)
 
-/-- The matrix of the lowering generator attached to a simple root of type `C_(n+1)`. -/
+/-- The matrix of the lowering generator attached to a simple root of type $`C_{n+1}`. -/
 def negativeRootMatrix (i : Fin (n + 1)) :
     Matrix (Fin (n + 1) ⊕ Fin (n + 1)) (Fin (n + 1) ⊕ Fin (n + 1)) ℚ :=
   if i = Fin.last n then
@@ -149,8 +157,8 @@ theorem negativeRootMatrix_mem_sp (i : Fin (n + 1)) :
 
 /-! ## Weights and Cartan generators -/
 
-/-- The integral weight of a standard coordinate vector. Upper coordinates have weight `ε_a`
-and lower coordinates have weight `-ε_a`. -/
+/-- The integral weight of a standard coordinate vector. Upper coordinates have weight
+$`\varepsilon_a` and lower coordinates have weight $`-\varepsilon_a`. -/
 def weight (a : Fin (n + 1) ⊕ Fin (n + 1)) : Fin (n + 1) → ℤ :=
   let x := (Equiv.boolProdEquivSum (Fin (n + 1))).symm a
   DynkinType.TypeC.signedWeight (x.2, x.1)
@@ -165,7 +173,8 @@ def weight (a : Fin (n + 1) ⊕ Fin (n + 1)) : Fin (n + 1) → ℤ :=
   simp only [weight, Equiv.boolProdEquivSum_symm_apply, Sum.elim_inr,
     DynkinType.TypeC.signedWeight_true]
 
-/-- The diagonal matrix of the `i`-th simple coroot in the standard symplectic representation. -/
+/-- The diagonal matrix of the {lean}`i`-th simple coroot in the standard symplectic representation.
+-/
 def cartanGeneratorMatrix (i : Fin (n + 1)) :
     Matrix (Fin (n + 1) ⊕ Fin (n + 1)) (Fin (n + 1) ⊕ Fin (n + 1)) ℚ :=
   diagonal fun k => (weight n k i : ℚ)
@@ -184,7 +193,7 @@ theorem cartanGeneratorMatrix_mem_sp (i : Fin (n + 1)) :
   · simp
   · simp [hab, hab.symm]
 
-/-- The Bourbaki-numbered raising and lowering generators of `sp₂ₙ₊₂`. -/
+/-- The Bourbaki-numbered raising and lowering generators of $`sp_{2n+2}`. -/
 def rootGenerator : Fin (n + 1) ⊕ Fin (n + 1) → sp (Fin (n + 1)) ℚ
   | .inl i => ⟨positiveRootMatrix n i, positiveRootMatrix_mem_sp n i⟩
   | .inr i => ⟨negativeRootMatrix n i, negativeRootMatrix_mem_sp n i⟩
@@ -241,7 +250,7 @@ def rootSource : Fin (n + 1) ⊕ Fin (n + 1) → Fin (n + 1) ⊕ Fin (n + 1)
   | .inr i => .inl i
 
 /-- The target coordinate of a numbered root generator: the coordinate carrying the image of the
-basis vector at `rootSource`. -/
+basis vector at {name}`rootSource`. -/
 def rootTarget : Fin (n + 1) ⊕ Fin (n + 1) → Fin (n + 1) ⊕ Fin (n + 1)
   | .inl i => .inl i
   | .inr i => if i = Fin.last n then .inr i else .inl (Order.succ i)
@@ -272,7 +281,7 @@ def rootTarget : Fin (n + 1) ⊕ Fin (n + 1) → Fin (n + 1) ⊕ Fin (n + 1)
 def rootGeneratorWeight (k : Fin (n + 1) ⊕ Fin (n + 1)) (j : Fin (n + 1)) : ℤ :=
   weight n (rootTarget n k) j - weight n (rootSource n k) j
 
-/-- The roots of the raising generators are the rows of the type-`C` Cartan matrix. -/
+/-- The roots of the raising generators are the rows of the type-$`C` Cartan matrix. -/
 @[simp] theorem rootGeneratorWeight_inl (i j : Fin (n + 1)) :
     rootGeneratorWeight n (.inl i) j = CartanMatrix.C (n + 1) i j := by
   by_cases hi : i = Fin.last n
@@ -288,7 +297,7 @@ def rootGeneratorWeight (k : Fin (n + 1) ⊕ Fin (n + 1)) (j : Fin (n + 1)) : �
     split_ifs <;> omega
 
 /-- The weight difference across a raising generator is the corresponding simple root in the
-canonical simply connected type-`C` root datum. -/
+canonical simply connected type-$`C` root datum. -/
 theorem rootGeneratorWeight_inl_eq_root (i : Fin (n + 1)) :
     rootGeneratorWeight n (.inl i) =
       (DynkinType.typeCSimplyConnectedRootDatum (n + 1)).root
@@ -297,7 +306,7 @@ theorem rootGeneratorWeight_inl_eq_root (i : Fin (n + 1)) :
   funext j
   exact rootGeneratorWeight_inl n i j
 
-/-- The roots of the lowering generators are the negatives of the rows of the type-`C` Cartan
+/-- The roots of the lowering generators are the negatives of the rows of the type-$`C` Cartan
 matrix. -/
 @[simp] theorem rootGeneratorWeight_inr (i j : Fin (n + 1)) :
     rootGeneratorWeight n (.inr i) j = -CartanMatrix.C (n + 1) i j := by
@@ -450,7 +459,7 @@ private theorem lie_cartanGeneratorMatrix_negativeRootMatrix (i j : Fin (n + 1))
   rw [hswap, hpos, Int.cast_neg, neg_smul, transpose_smul]
 
 /-- The numbered Cartan generators act on the root generators through their recorded root
-characters, equivalently through the type-`C` Cartan matrix and its negatives. -/
+characters, equivalently through the type-$`C` Cartan matrix and its negatives. -/
 theorem lie_cartanGenerator_rootGenerator (k : Fin (n + 1) ⊕ Fin (n + 1))
     (j : Fin (n + 1)) :
     ⁅cartanGenerator n j, rootGenerator n k⁆ =
@@ -466,7 +475,7 @@ theorem lie_cartanGenerator_rootGenerator (k : Fin (n + 1) ⊕ Fin (n + 1))
         val_rootGenerator_inr]
       exact lie_cartanGeneratorMatrix_negativeRootMatrix n i j
 
-/-! ## The `sl₂` triples of the numbered generators -/
+/-! ## The $`sl_2` triples of the numbered generators -/
 
 private theorem lie_rootGenerator_inl_inr_of_ne (i j : Fin (n + 1)) (hij : i ≠ j) :
     ⁅rootGenerator n (.inl i), rootGenerator n (.inr j)⁆ = 0 := by
@@ -487,7 +496,7 @@ private theorem cartanGenerator_ne_zero (i : Fin (n + 1)) : cartanGenerator n i 
   simp at h
 
 /-- The numbered raising and lowering generators at a common index, together with the Cartan
-generator at that index, form an `sl₂` triple. -/
+generator at that index, form an $`sl_2` triple. -/
 theorem isSl2Triple_rootGenerator (i : Fin (n + 1)) :
     _root_.IsSl2Triple (cartanGenerator n i) (rootGenerator n (.inl i))
       (rootGenerator n (.inr i)) where
@@ -506,8 +515,8 @@ theorem isSl2Triple_rootGenerator (i : Fin (n + 1)) :
 
 /-! ## Serre relations and the square-zero action on the standard module -/
 
-/-- The standard type-`C` Chevalley generators satisfy the Serre relations for the transposed
-Cartan matrix, in the convention used by `IsSerreSystem`. -/
+/-- The standard type-$`C` Chevalley generators satisfy the Serre relations for the transposed
+Cartan matrix, in the convention used by {name}`IsSerreSystem`. -/
 theorem isSerreSystem_rootGenerator :
     IsSerreSystem ℚ (CartanMatrix.C (n + 1))ᵀ
       (cartanGenerator n)
@@ -589,7 +598,7 @@ def rootAction (k : Fin (n + 1) ⊕ Fin (n + 1))
   simp [rootAction, hi]
 
 /-- The standard action of a numbered root generator is the explicit coordinate operation
-`rootAction`. -/
+{name}`rootAction`. -/
 theorem rep_rootGenerator_apply (k : Fin (n + 1) ⊕ Fin (n + 1))
     (v : (Fin (n + 1) ⊕ Fin (n + 1)) → ℚ) :
     rep n (_root_.UniversalEnvelopingAlgebra.ι ℚ (rootGenerator n k)) v = rootAction n k v := by
@@ -662,7 +671,7 @@ theorem isCartanWeightVector_single (a : Fin (n + 1) ⊕ Fin (n + 1)) :
   rw [← Pi.single_smul']
   simp
 
-/-- The standard coordinate `ℤ`-lattice in the symplectic module. -/
+/-- The standard coordinate $`\mathbb{Z}`-lattice in the symplectic module. -/
 noncomputable def lattice : Submodule ℤ ((Fin (n + 1) ⊕ Fin (n + 1)) → ℚ) :=
   TauCeti.coordinateLattice (Fin (n + 1) ⊕ Fin (n + 1))
 
@@ -685,9 +694,9 @@ theorem single_mem_lattice (a : Fin (n + 1) ⊕ Fin (n + 1)) :
 /-- The coordinate basis of the standard lattice, enumerated by a finite interval as required by
 the matrix carrier construction.
 
-The carrier subtype and `ℤ`-module structure of a submodule are definitionally equal to those of
-its underlying additive subgroup, so the reindexed coordinate basis has the displayed target
-type. -/
+The carrier subtype and $`\mathbb{Z}`-module structure of a submodule are definitionally equal to
+those of its underlying additive subgroup, so the reindexed coordinate basis has the displayed
+target type. -/
 noncomputable def latticeBasis :
     Module.Basis (Fin ((n + 1) + (n + 1))) ℤ (lattice n).toAddSubgroup :=
   (TauCeti.coordinateLatticeBasis (Fin (n + 1) ⊕ Fin (n + 1))).reindex finSumFinEquiv
@@ -700,7 +709,8 @@ noncomputable def latticeBasis :
   exact TauCeti.coe_coordinateLatticeBasis (Fin (n + 1) ⊕ Fin (n + 1)) _
 
 /-- The coordinate-basis coefficients of a lattice vector are its rational coordinates: extending
-the `a`-th coefficient to `ℚ` recovers the coordinate at the standard index enumerated by `a`. -/
+the {lean}`a`-th coefficient to $`\mathbb{Q}` recovers the coordinate at the standard index
+enumerated by {lean}`a`. -/
 @[simp] theorem intCast_latticeBasis_repr (v : (lattice n).toAddSubgroup)
     (a : Fin ((n + 1) + (n + 1))) :
     (((latticeBasis n).repr v a : ℤ) : ℚ) =
@@ -743,9 +753,9 @@ theorem rep_rootGenerator_mem_lattice (k : Fin (n + 1) ⊕ Fin (n + 1))
 
 /-- The standard coordinate lattice is stable under the Kostant integral form. This theorem is
 stated in the form of the lattice-stability hypothesis of
-`TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme` and the other generic Kostant
-constructions, which take the lattice as an additive subgroup, so it is passed to them as
-`rep_kostantForm_mem_lattice n`. -/
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Basic")}`TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme`
+and the other generic Kostant constructions, which take the lattice as an additive subgroup, so it
+is passed to them as {lean}`rep_kostantForm_mem_lattice n`. -/
 theorem rep_kostantForm_mem_lattice :
     ∀ u ∈ TauCeti.UniversalEnvelopingAlgebra.kostantForm (rootGenerator n) (cartanGenerator n),
       ∀ v ∈ (lattice n).toAddSubgroup, rep n u v ∈ (lattice n).toAddSubgroup :=
@@ -839,10 +849,10 @@ noncomputable def torusPoints (A : CommAlgCat ℤ) :
   TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints (lattice n).toAddSubgroup
     (latticeBasis n) (basisWeight n) A
 
-/-- **The pointwise pinning equation of the type `C_(n+1)` carrier.** A torus point `s`
-conjugates the root-subgroup element of parameter `u` into the one of parameter `α_k(s) u`, where
-`α_k` is the `k`-th row of the type-`C` Cartan matrix on a raising generator and its negative on a
-lowering one. -/
+/-- *The pointwise pinning equation of the type $`C_{n+1}` carrier.* A torus point {lean}`s`
+conjugates the root-subgroup element of parameter {lean}`u` into the one of parameter
+$`\alpha_k(s) u`, where $`\alpha_k` is the {lean}`k`-th row of the type-$`C` Cartan matrix on a
+raising generator and its negative on a lowering one. -/
 theorem torusPoints_conj_rootSubgroupParam (k : Fin (n + 1) ⊕ Fin (n + 1))
     (A : CommAlgCat ℤ) (s : Fin (n + 1) → Aˣ) (u : Multiplicative A) :
     torusPoints n A s * rootSubgroupParam n k A u * (torusPoints n A s)⁻¹ =

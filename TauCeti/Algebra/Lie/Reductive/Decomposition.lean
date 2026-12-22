@@ -10,27 +10,33 @@ public import TauCeti.Algebra.Lie.Prod
 public import TauCeti.Algebra.Lie.Solvable.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Transport
 import TauCeti.LinearAlgebra.End.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Automorphism decomposition on `Z(L) ⊕ [L, L]`
+# Automorphism decomposition on $`Z(L) \oplus [L, L]`
 
-When the centre `Z(L)` and derived ideal `[L, L]` of a Lie algebra `L` are complementary,
-`LieEquiv.ofIsCompl` reconstructs an automorphism of `L` from automorphisms of `Z(L)` and `[L, L]`.
-This file records the restriction and uniqueness laws for that reconstruction, as well as the
-eigenspace splitting `LieEquiv.eigenspaceCenterDerivedEquiv` for an arbitrary scalar, independently
-of any Cartan-involution predicate.
+When the centre $`Z(L)` and derived ideal $`[L, L]` of a Lie algebra $`L` are complementary,
+{name}`LieEquiv.ofIsCompl` reconstructs an automorphism of $`L` from automorphisms of $`Z(L)` and
+$`[L, L]`. This file records the restriction and uniqueness laws for that reconstruction, as well as
+the eigenspace splitting {forward}`LieEquiv.eigenspaceCenterDerivedEquiv` for an arbitrary scalar,
+independently of any Cartan-involution predicate.
 
 ## Main results
 
-* `LieEquiv.centerCongr_ofIsCompl`: restricting `LieEquiv.ofIsCompl h θZ θD` to `Z(L)` recovers
-  `θZ`.
-* `LieEquiv.derivedSeriesCongr_ofIsCompl`: restricting `LieEquiv.ofIsCompl h θZ θD` to `[L, L]`
-  recovers `θD`.
-* `LieEquiv.eq_ofIsCompl_centerCongr_derivedSeriesCongr`: any automorphism of `L = Z(L) ⊕ [L, L]`
-  equals the reconstruction from its restrictions to `Z(L)` and `[L, L]`.
-* `LieEquiv.eigenspaceCenterDerivedEquiv`, `LieEquiv.coe_eigenspaceCenterDerivedEquiv_apply`:
-  addition identifies the product of the `μ`-eigenspaces on `Z(L)` and `[L, L]` with the
-  `μ`-eigenspace on `L`.
+* {forward}`LieEquiv.centerCongr_ofIsCompl`: restricting the equivalence
+  {forward}`LieEquiv.ofIsCompl` built from $`h`, $`\theta_Z` and $`\theta_D` to $`Z(L)` recovers
+  $`\theta_Z`.
+* {forward}`LieEquiv.derivedSeriesCongr_ofIsCompl`: restricting the equivalence
+  {forward}`LieEquiv.ofIsCompl` built from $`h`, $`\theta_Z` and $`\theta_D` to $`[L, L]` recovers
+  $`\theta_D`.
+* {forward}`LieEquiv.eq_ofIsCompl_centerCongr_derivedSeriesCongr`: any automorphism of
+  $`L = Z(L) \oplus [L, L]` equals the reconstruction from its restrictions to $`Z(L)` and
+  $`[L, L]`.
+* {forward}`LieEquiv.eigenspaceCenterDerivedEquiv`,
+  {forward}`LieEquiv.coe_eigenspaceCenterDerivedEquiv_apply`: addition identifies the product of the
+  $`\mu`-eigenspaces on $`Z(L)` and $`[L, L]` with the $`\mu`-eigenspace on $`L`.
 -/
 
 public section
@@ -41,7 +47,7 @@ namespace LieEquiv
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- Restricting `ofIsCompl` on `Z(L) ⊕ [L, L]` to the centre recovers `θZ`. -/
+/-- Restricting {name}`ofIsCompl` on $`Z(L) \oplus [L, L]` to the centre recovers {lean}`θZ`. -/
 @[simp]
 theorem centerCongr_ofIsCompl (h : IsCompl (center R L) (derivedSeries R L 1))
     (θZ : center R L ≃ₗ⁅R⁆ center R L) (θD : derivedSeries R L 1 ≃ₗ⁅R⁆ derivedSeries R L 1) :
@@ -49,7 +55,8 @@ theorem centerCongr_ofIsCompl (h : IsCompl (center R L) (derivedSeries R L 1))
   ext x
   simp
 
-/-- Restricting `ofIsCompl` on `Z(L) ⊕ [L, L]` to the derived ideal recovers `θD`. -/
+/-- Restricting {name}`ofIsCompl` on $`Z(L) \oplus [L, L]` to the derived ideal recovers {lean}`θD`.
+-/
 @[simp]
 theorem derivedSeriesCongr_ofIsCompl (h : IsCompl (center R L) (derivedSeries R L 1))
     (θZ : center R L ≃ₗ⁅R⁆ center R L) (θD : derivedSeries R L 1 ≃ₗ⁅R⁆ derivedSeries R L 1) :
@@ -57,8 +64,8 @@ theorem derivedSeriesCongr_ofIsCompl (h : IsCompl (center R L) (derivedSeries R 
   ext x
   simp
 
-/-- Any automorphism of `L = Z(L) ⊕ [L, L]` is determined by its restrictions to the centre and
-the derived ideal. -/
+/-- Any automorphism of $`L = Z(L) \oplus [L, L]` is determined by its restrictions to the centre
+and the derived ideal. -/
 theorem eq_ofIsCompl_centerCongr_derivedSeriesCongr (θ : L ≃ₗ⁅R⁆ L)
     (h : IsCompl (center R L) (derivedSeries R L 1)) :
     θ = ofIsCompl h θ.centerCongr (θ.derivedSeriesCongr 1) := by
@@ -67,8 +74,8 @@ theorem eq_ofIsCompl_centerCongr_derivedSeriesCongr (θ : L ≃ₗ⁅R⁆ L)
     (LieIdeal.prodEquivOfIsCompl (center R L) (derivedSeries R L 1) h).surjective x
   simp [map_add]
 
-/-- When `L = Z(L) ⊕ [L, L]`, addition identifies the product of the `μ`-eigenspaces of an
-automorphism restricted to `Z(L)` and `[L, L]` with its `μ`-eigenspace on `L`. -/
+/-- When $`L = Z(L) \oplus [L, L]`, addition identifies the product of the {lean}`μ`-eigenspaces of
+an automorphism restricted to $`Z(L)` and $`[L, L]` with its {lean}`μ`-eigenspace on {lean}`L`. -/
 noncomputable def eigenspaceCenterDerivedEquiv (θ : L ≃ₗ⁅R⁆ L)
     (h : IsCompl (center R L) (derivedSeries R L 1)) (μ : R) :
     (Module.End.eigenspace (θ.centerCongr.toLinearEquiv : Module.End R (center R L)) μ ×
@@ -89,7 +96,7 @@ noncomputable def eigenspaceCenterDerivedEquiv (θ : L ≃ₗ⁅R⁆ L)
     (LinearEquiv.ofEq _ _ (Module.End.eigenspace_prodMap fZ fD μ).symm)).trans
     (a.ofSubmodules _ _ hmap)
 
-/-- `eigenspaceCenterDerivedEquiv` acts by addition in `L`. -/
+/-- {name}`eigenspaceCenterDerivedEquiv` acts by addition in {lean}`L`. -/
 @[simp]
 theorem coe_eigenspaceCenterDerivedEquiv_apply (θ : L ≃ₗ⁅R⁆ L)
     (h : IsCompl (center R L) (derivedSeries R L 1)) (μ : R)

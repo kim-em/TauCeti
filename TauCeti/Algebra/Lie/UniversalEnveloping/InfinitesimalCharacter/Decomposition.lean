@@ -11,56 +11,61 @@ import Mathlib.LinearAlgebra.Eigenspace.Pi
 import TauCeti.Algebra.Algebra.Hom.Ker
 import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 import TauCeti.Order.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decomposition of a Lie module by generalized infinitesimal characters
 
-Let `M` be a module over a Lie algebra `L` over a commutative ring `R`, and let `Z = Z(U(L))` be the
-centre of the universal enveloping algebra. For a character `χ : Z →ₐ[R] R`, the generalized
-`χ`-eigenspace `M_χ` consists of the vectors killed by some power of `ker χ`
-(`TauCeti.UniversalEnvelopingAlgebra.generalizedCharacter`). This file is about the modules that are
-the sum of their generalized eigenspaces, `⨆ χ, M_χ = ⊤`. They are closed under quotients and sums.
+Let $`M` be a module over a Lie algebra $`L` over a commutative ring $`R`, and let $`Z = Z(U(L))` be
+the centre of the universal enveloping algebra. For a character $`\chi : Z \to_{R\text{-alg}} R` (an
+$`R`-algebra homomorphism), the generalized $`\chi`-eigenspace $`M_{\chi}` consists of the vectors
+killed by some power of $`\ker \chi`
+({name}`TauCeti.UniversalEnvelopingAlgebra.generalizedCharacter`). This file is about the modules
+that are the sum of their generalized eigenspaces, $`\bigsqcup_{\chi} M_{\chi} = \top`. They are
+closed under quotients and sums.
 
-If `R` is a domain and `M` has no `R`-torsion, then the `M_χ` are independent, so the sum is direct.
-A homomorphism of Lie modules restricts to the `χ`-parts. If `R` is a domain, passing to the
-`χ`-part preserves the exactness of `M → N → P` when `M` is the sum of its generalized eigenspaces
-and `N` has no `R`-torsion.
+If $`R` is a domain and $`M` has no $`R`-torsion, then the $`M_{\chi}` are independent, so the sum
+is direct. A homomorphism of Lie modules restricts to the $`\chi`-parts. If $`R` is a domain,
+passing to the $`\chi`-part preserves the exactness of $`M \to N \to P` when $`M` is the sum of its
+generalized eigenspaces and $`N` has no $`R`-torsion.
 
-Over a field, a vector lies in `⨆ χ, M_χ` exactly when a finite product of kernels of characters
-kills it. So over a field the modules with `⨆ χ, M_χ = ⊤` are also closed under submodules. An
-extension of two of them need not be of this kind, but it is if a finite product of kernels kills
-the submodule.
+Over a field, a vector lies in $`\bigsqcup_{\chi} M_{\chi}` exactly when a finite product of kernels
+of characters kills it. So over a field the modules with $`\bigsqcup_{\chi} M_{\chi} = \top` are
+also closed under submodules. An extension of two of them need not be of this kind, but it is if a
+finite product of kernels kills the submodule.
 
 ## Main definitions
 
-* `LieModuleHom.generalizedCharacterMap`: the restriction of a homomorphism of Lie modules to the
-  generalized `χ`-eigenspaces.
+* {forward}`LieModuleHom.generalizedCharacterMap`: the restriction of a homomorphism of Lie modules
+  to the generalized $`\chi`-eigenspaces.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.mem_generalizedCharacter_iff_mem_primaryComponent`: for a
-  `U(L)`-module structure compatible with the Lie action, `M_χ` is the `ker χ`-primary component of
-  `M` as a module over the centre.
-* `TauCeti.UniversalEnvelopingAlgebra.iSupIndep_generalizedCharacter`: over a domain, the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mem_generalizedCharacter_iff_mem_primaryComponent`:
+  for a $`U(L)`-module structure compatible with the Lie action, $`M_{\chi}` is the
+  $`\ker \chi`-primary component of $`M` as a module over the centre.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.iSupIndep_generalizedCharacter`: over a domain, the
   generalized eigenspaces of the centre in a torsion-free module are independent.
-* `TauCeti.UniversalEnvelopingAlgebra.isInternal_generalizedCharacter`: over a domain, if they span
-  a torsion-free module, it is their direct sum.
-* `LieModuleHom.generalizedCharacterMap_surjective`, `LieModuleHom.generalizedCharacterMap_exact`:
-  over a domain, on modules that are the sum of their generalized eigenspaces, passing to the
-  `χ`-part preserves surjections onto torsion-free modules and exact sequences whose middle term is
-  torsion-free.
-* `TauCeti.UniversalEnvelopingAlgebra.mem_iSup_generalizedCharacter_iff`: over a field, the vectors
-  in the sum of the generalized eigenspaces are those killed by a finite product of kernels of
-  characters.
-* `TauCeti.UniversalEnvelopingAlgebra.iSup_generalizedCharacter_eq_top_of_injective`,
-  `TauCeti.UniversalEnvelopingAlgebra.iSup_generalizedCharacter_eq_top_of_surjective`,
-  `TauCeti.UniversalEnvelopingAlgebra.iSup_generalizedCharacter_eq_top_of_iSup_range_eq_top`,
-  `TauCeti.UniversalEnvelopingAlgebra.iSup_generalizedCharacter_eq_top_of_exact`: closure under
-  submodules (over a field), quotients, sums and certain extensions.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isInternal_generalizedCharacter`: over a domain, if
+  they span a torsion-free module, it is their direct sum.
+* {forward}`LieModuleHom.generalizedCharacterMap_surjective`,
+  {forward}`LieModuleHom.generalizedCharacterMap_exact`: over a domain, on modules that are the sum
+  of their generalized eigenspaces, passing to the $`\chi`-part preserves surjections onto
+  torsion-free modules and exact sequences whose middle term is torsion-free.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mem_iSup_generalizedCharacter_iff`: over a field, the
+  vectors in the sum of the generalized eigenspaces are those killed by a finite product of kernels
+  of characters.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.iSup_generalizedCharacter_eq_top_of_injective`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.iSup_generalizedCharacter_eq_top_of_surjective`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.iSup_generalizedCharacter_eq_top_of_iSup_range_eq_top`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.iSup_generalizedCharacter_eq_top_of_exact`: closure
+  under submodules (over a field), quotients, sums and certain extensions.
 
 ## References
 
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   Chapter 1.
 -/
 
@@ -84,9 +89,10 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
 /-! ### Primary components -/
 
-/-- **A generalized eigenspace of the centre is a primary component.** For a `U(L)`-module structure
-on `M` compatible with the `R`-structure and with the Lie action, the generalized `χ`-eigenspace is
-the `ker χ`-primary component of `M` as a module over the centre. -/
+/-- *A generalized eigenspace of the centre is a primary component.* For a $`U(L)`-module structure
+on {lean}`M` compatible with the {lean}`R`-structure and with the Lie action, the generalized
+{lean}`χ`-eigenspace is the $`\ker \chi`-primary component of {lean}`M` as a module over the centre.
+-/
 theorem mem_generalizedCharacter_iff_mem_primaryComponent
     [Module (_root_.UniversalEnvelopingAlgebra R L) M]
     [IsScalarTower R (_root_.UniversalEnvelopingAlgebra R L) M]
@@ -103,8 +109,8 @@ section Independence
 
 variable [IsDomain R] [IsTorsionFree R M]
 
-/-- **Over a domain, the generalized eigenspaces of the centre in a torsion-free Lie module are
-independent.** -/
+/-- *Over a domain, the generalized eigenspaces of the centre in a torsion-free Lie module are
+independent.* -/
 theorem iSupIndep_generalizedCharacter :
     iSupIndep fun χ : Subalgebra.center R U →ₐ[R] R ↦ generalizedCharacter R L M χ := by
   rw [← LieSubmodule.iSupIndep_toSubmodule]
@@ -134,8 +140,8 @@ theorem isInternal_generalizedCharacter [DecidableEq (Subalgebra.center R U →�
     (LieSubmodule.iSupIndep_toSubmodule.mpr iSupIndep_generalizedCharacter)
     (LieSubmodule.iSup_toSubmodule_eq_top.mpr h)
 
-/-- Over a domain, a torsion-free generalized `χ`-finite module has no generalized eigenvectors for
-another character. -/
+/-- Over a domain, a torsion-free generalized {lean}`χ`-finite module has no generalized
+eigenvectors for another character. -/
 theorem IsGeneralizedCharacterFinite.generalizedCharacter_eq_bot
     {χ ψ : Subalgebra.center R U →ₐ[R] R} (h : IsGeneralizedCharacterFinite R L M χ)
     (hne : ψ ≠ χ) : generalizedCharacter R L M ψ = ⊥ := by
@@ -144,7 +150,8 @@ theorem IsGeneralizedCharacterFinite.generalizedCharacter_eq_bot
 
 end Independence
 
-/-- A generalized `χ`-finite module is the sum of the generalized eigenspaces of the centre. -/
+/-- A generalized {lean}`χ`-finite module is the sum of the generalized eigenspaces of the centre.
+-/
 theorem IsGeneralizedCharacterFinite.iSup_generalizedCharacter_eq_top
     {χ : Subalgebra.center R U →ₐ[R] R} (h : IsGeneralizedCharacterFinite R L M χ) :
     ⨆ ψ, generalizedCharacter R L M ψ = ⊤ :=
@@ -153,7 +160,7 @@ theorem IsGeneralizedCharacterFinite.iSup_generalizedCharacter_eq_top
 
 /-! ### Homomorphisms -/
 
-/-- The restriction of a homomorphism of Lie modules to the generalized `χ`-eigenspaces of the
+/-- The restriction of a homomorphism of Lie modules to the generalized {lean}`χ`-eigenspaces of the
 centre. -/
 noncomputable def _root_.LieModuleHom.generalizedCharacterMap (f : M →ₗ⁅R,L⁆ N)
     (χ : Subalgebra.center R U →ₐ[R] R) :
@@ -161,21 +168,23 @@ noncomputable def _root_.LieModuleHom.generalizedCharacterMap (f : M →ₗ⁅R,
   (f.comp (generalizedCharacter R L M χ).incl).codRestrict (generalizedCharacter R L N χ)
     fun m ↦ f.map_generalizedCharacter_le χ (LieSubmodule.mem_map_of_mem m.property)
 
-/-- The restriction of `f` to the generalized `χ`-eigenspaces of the centre sends `m` to `f m`. -/
+/-- The restriction of {lean}`f` to the generalized {lean}`χ`-eigenspaces of the centre sends
+{lean}`m` to {lean}`f m`. -/
 @[simp]
 theorem _root_.LieModuleHom.coe_generalizedCharacterMap_apply (f : M →ₗ⁅R,L⁆ N)
     (χ : Subalgebra.center R U →ₐ[R] R) (m : generalizedCharacter R L M χ) :
     (f.generalizedCharacterMap χ m : N) = f m :=
   (rfl)
 
-/-- The identity restricts to the identity on the generalized `χ`-eigenspace of the centre. -/
+/-- The identity restricts to the identity on the generalized {lean}`χ`-eigenspace of the centre. -/
 @[simp]
 theorem _root_.LieModuleHom.generalizedCharacterMap_id (χ : Subalgebra.center R U →ₐ[R] R) :
     (LieModuleHom.id : M →ₗ⁅R,L⁆ M).generalizedCharacterMap χ = LieModuleHom.id := by
   ext
   simp
 
-/-- Restriction to the generalized `χ`-eigenspaces of the centre is compatible with composition. -/
+/-- Restriction to the generalized {lean}`χ`-eigenspaces of the centre is compatible with
+composition. -/
 theorem _root_.LieModuleHom.generalizedCharacterMap_comp (g : N →ₗ⁅R,L⁆ P) (f : M →ₗ⁅R,L⁆ N)
     (χ : Subalgebra.center R U →ₐ[R] R) :
     (g.comp f).generalizedCharacterMap χ =
@@ -183,7 +192,8 @@ theorem _root_.LieModuleHom.generalizedCharacterMap_comp (g : N →ₗ⁅R,L⁆ 
   ext
   simp
 
-/-- An injective homomorphism is injective on the generalized `χ`-eigenspaces of the centre. -/
+/-- An injective homomorphism is injective on the generalized {lean}`χ`-eigenspaces of the centre.
+-/
 theorem _root_.LieModuleHom.generalizedCharacterMap_injective {f : M →ₗ⁅R,L⁆ N}
     (hf : Function.Injective f) (χ : Subalgebra.center R U →ₐ[R] R) :
     Function.Injective (f.generalizedCharacterMap χ) := by
@@ -191,8 +201,8 @@ theorem _root_.LieModuleHom.generalizedCharacterMap_injective {f : M →ₗ⁅R,
   refine Subtype.ext (hf ?_)
   simpa only [LieModuleHom.coe_generalizedCharacterMap_apply] using congrArg Subtype.val h
 
-/-- Over a domain, if `N` is torsion-free, the generalized `χ`-eigenvectors in the image of
-`⨆ ψ, M_ψ` are the images of the generalized `χ`-eigenvectors. -/
+/-- Over a domain, if {lean}`N` is torsion-free, the generalized {lean}`χ`-eigenvectors in the image
+of $`\bigsqcup_{\psi} M_{\psi}` are the images of the generalized {lean}`χ`-eigenvectors. -/
 theorem _root_.LieModuleHom.generalizedCharacter_inf_map_iSup [IsDomain R] [IsTorsionFree R N]
     (f : M →ₗ⁅R,L⁆ N) (χ : Subalgebra.center R U →ₐ[R] R) :
     generalizedCharacter R L N χ ⊓ (⨆ ψ, generalizedCharacter R L M ψ).map f =
@@ -200,9 +210,9 @@ theorem _root_.LieModuleHom.generalizedCharacter_inf_map_iSup [IsDomain R] [IsTo
   simpa only [LieSubmodule.map_iSup, iSup_iSup_eq_left] using
     iSupIndep_generalizedCharacter.iSup₂_inf_iSup_eq_iSup₂ f.map_generalizedCharacter_le (· = χ)
 
-/-- Let `R` be a domain, `M` the sum of its generalized eigenspaces for the centre and `N`
-torsion-free. A generalized `χ`-eigenvector in the image of a homomorphism `M → N` is the image of a
-generalized `χ`-eigenvector. -/
+/-- Let {lean}`R` be a domain, {lean}`M` the sum of its generalized eigenspaces for the centre and
+{lean}`N` torsion-free. A generalized {lean}`χ`-eigenvector in the image of a homomorphism
+$`M \to N` is the image of a generalized {lean}`χ`-eigenvector. -/
 theorem _root_.LieModuleHom.mem_range_generalizedCharacterMap_iff [IsDomain R] [IsTorsionFree R N]
     {f : M →ₗ⁅R,L⁆ N} (h : ⨆ ψ, generalizedCharacter R L M ψ = ⊤)
     {χ : Subalgebra.center R U →ₐ[R] R} {n : generalizedCharacter R L N χ} :
@@ -225,9 +235,9 @@ theorem _root_.LieModuleHom.generalizedCharacterMap_surjective [IsDomain R] [IsT
     (LieModuleHom.mem_range_generalizedCharacterMap_iff h).mpr <|
       (LieModuleHom.mem_range _ _).mpr (hf _)
 
-/-- **Taking the generalized `χ`-eigenspace of the centre is exact**: over a domain, if `M → N → P`
-is exact, `M` is the sum of its generalized eigenspaces and `N` is torsion-free, then
-`M_χ → N_χ → P_χ` is exact. -/
+/-- *Taking the generalized {lean}`χ`-eigenspace of the centre is exact*: over a domain, if
+$`M \to N \to P` is exact, {lean}`M` is the sum of its generalized eigenspaces and {lean}`N` is
+torsion-free, then $`M_{\chi} \to N_{\chi} \to P_{\chi}` is exact. -/
 theorem _root_.LieModuleHom.generalizedCharacterMap_exact [IsDomain R] [IsTorsionFree R N]
     {f : M →ₗ⁅R,L⁆ N} {g : N →ₗ⁅R,L⁆ P} (hfg : Function.Exact f g)
     (h : ⨆ ψ, generalizedCharacter R L M ψ = ⊤) (χ : Subalgebra.center R U →ₐ[R] R) :
@@ -261,8 +271,9 @@ theorem iSup_generalizedCharacter_eq_top_of_surjective {f : M →ₗ⁅R,L⁆ N}
 
 /-! ### Exact sequences and ideals of the centre -/
 
-/-- In an exact sequence `M → N → P` of Lie modules, let the ideal `I` of the centre kill `M` and
-let `J` kill the image of `n : N` in `P`. Then `I * J` kills `n`. -/
+/-- In an exact sequence $`M \to N \to P` of Lie modules, let the ideal {lean}`I` of the centre kill
+{lean}`M` and let {lean}`J` kill the image of $`n : N` in {lean}`P`. Then $`I \cdot J` kills
+{lean}`n`. -/
 theorem centralAction_apply_eq_zero_of_exact {f : M →ₗ⁅R,L⁆ N} {g : N →ₗ⁅R,L⁆ P}
     (hfg : Function.Exact f g) {I J : Ideal (Subalgebra.center R U)}
     (hM : ∀ z ∈ I, centralAction R L M z = 0) {n : N}
@@ -288,8 +299,8 @@ variable [Field K] [LieRing L] [LieAlgebra K L]
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra K L
 
-/-- **Over a field, a vector is a sum of generalized eigenvectors of the centre exactly when a
-finite product of kernels of characters kills it.** Repetitions are allowed in the product. -/
+/-- *Over a field, a vector is a sum of generalized eigenvectors of the centre exactly when a
+finite product of kernels of characters kills it.* Repetitions are allowed in the product. -/
 theorem mem_iSup_generalizedCharacter_iff {m : M} :
     m ∈ ⨆ χ, generalizedCharacter K L M χ ↔
       ∃ s : Multiset (Subalgebra.center K U →ₐ[K] K),
@@ -333,14 +344,14 @@ theorem iSup_generalizedCharacter_eq_top_of_injective {f : M →ₗ⁅K,L⁆ N}
   obtain ⟨s, hs⟩ := mem_iSup_generalizedCharacter_iff.mp (h ▸ LieSubmodule.mem_top (f m))
   exact ⟨s, fun z hz ↦ hf <| by rw [map_centralAction, hs z hz, map_zero]⟩
 
-/-- **Extensions of sums of generalized eigenspaces.** Let `M → N → P` be an exact sequence of Lie
-modules. If a finite product of kernels of characters of the centre kills `M`, and `P` is the sum of
-its generalized eigenspaces, then `N` is the sum of its own.
+/-- *Extensions of sums of generalized eigenspaces.* Let $`M \to N \to P` be an exact sequence of
+Lie modules. If a finite product of kernels of characters of the centre kills {lean}`M`, and
+{lean}`P` is the sum of its generalized eigenspaces, then {lean}`N` is the sum of its own.
 
-It is not enough that `M` is the sum of its generalized eigenspaces. Let an abelian Lie algebra with
-basis `x₁, x₂, …` act on the eventually constant sequences in `K`, with `xᵢ` the projection to the
-`i`-th coordinate. The finitely supported sequences and the quotient by them are sums of generalized
-eigenspaces, but the whole space is not. -/
+It is not enough that {lean}`M` is the sum of its generalized eigenspaces. Let an abelian Lie
+algebra with basis $`x_1, x_2, \ldots` act on the eventually constant sequences in {lean}`K`, with
+$`x_i` the projection to the $`i`-th coordinate. The finitely supported sequences and the quotient
+by them are sums of generalized eigenspaces, but the whole space is not. -/
 theorem iSup_generalizedCharacter_eq_top_of_exact {f : M →ₗ⁅K,L⁆ N} {g : N →ₗ⁅K,L⁆ P}
     (hfg : Function.Exact f g) (s : Multiset (Subalgebra.center K U →ₐ[K] K))
     (hM : ∀ z ∈ (s.map fun χ : Subalgebra.center K U →ₐ[K] K ↦

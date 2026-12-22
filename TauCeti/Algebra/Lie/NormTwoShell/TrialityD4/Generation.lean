@@ -9,53 +9,62 @@ public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Algebra.Lie.Basis.Base
 public import TauCeti.Algebra.Lie.NormTwoShell.TrialityD4.Folding
 public import TauCeti.Algebra.Lie.Subalgebra.LieSpan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bracket table and generation of the D₄ triality fixed Lie algebra
 
-Folding `CartanMatrix.D 4` along `TauCeti.trialityPermD4` equips the triality-fixed Lie subalgebra
-with the Serre comparison homomorphism `TauCeti.D4Triality.g2SerreLift A` from
-`Matrix.ToLieAlgebra A CartanMatrix.G₂` over any commutative ring `A`. Unlike the ambient simply
-laced shell Lie algebra, the integral fixed Lie subring is not generated over `ℤ` by its folded
-Chevalley frame alone: bracketing along the short root string introduces factors of `2` and `3`.
+Folding {lean}`CartanMatrix.D 4` along {name}`TauCeti.trialityPermD4` equips the triality-fixed Lie
+subalgebra with the Serre comparison homomorphism {name}`TauCeti.D4Triality.g2SerreLift` applied to
+$`A` from {forward_lean}`Matrix.ToLieAlgebra A CartanMatrix.G₂` over any commutative ring $`A`.
+Unlike the ambient simply laced shell Lie algebra, the integral fixed Lie subring is not generated
+over $`\mathbb{Z}` by its folded Chevalley frame alone: bracketing along the short root string
+introduces factors of $`2` and $`3`.
 
-Specifically, uniformly in `negative : Bool` (`false` for positive roots, `true` for negative
-roots), writing `xₒ := invariantRoot negative o` and denoting by `α₀` and `α₁` the short (index
-`0`) and long (index `1`) simple roots of `G₂`, the six signed root orbit sums satisfy:
+Specifically, uniformly in a flag $`\mathit{negative}` of type {name}`Bool` ({name}`false` for
+positive roots, {name}`true` for negative roots), writing
+$`x_o := \operatorname{invariantRoot}(\mathit{negative}, o)` and denoting by $`\alpha_0` and
+$`\alpha_1` the short (index $`0`) and long (index $`1`) simple roots of $`G_2`, the six signed root
+orbit sums satisfy:
 
-* `⁅x₀, x₁⁆ = x₂` (height `2`, short root `α₀ + α₁`),
-* `⁅x₀, x₂⁆ = -2 • x₃` (height `3`, short root `2α₀ + α₁`),
-* `⁅x₀, x₃⁆ = -3 • x₄` (height `4`, long root `3α₀ + α₁`),
-* `⁅x₁, x₄⁆ = -x₅` and `⁅x₂, x₃⁆ = -3 • x₅` (height `5`, highest long root `3α₀ + 2α₁`),
+* $`[x_0, x_1] = x_2` (height $`2`, short root $`\alpha_0 + \alpha_1`),
+* $`[x_0, x_2] = -2 x_3` (height $`3`, short root $`2\alpha_0 + \alpha_1`),
+* $`[x_0, x_3] = -3 x_4` (height $`4`, long root $`3\alpha_0 + \alpha_1`),
+* $`[x_1, x_4] = -x_5` and $`[x_2, x_3] = -3 x_5` (height $`5`, highest long root
+  $`3\alpha_0 + 2\alpha_1`),
 
-while for `k : Fin 2`, writing `E'ₖ := invariantRoot false (simpleOrbit k)`,
-`F'ₖ := invariantRoot true (simpleOrbit k)`, and `H'ₖ := invariantCartan k`, the relations
-`⁅E'₀, F'₀⁆ = H'₀` and `⁅E'₁, F'₁⁆ = H'₁` recover the two invariant Cartan basis vectors
-(`isSerreSystem_g2.lie_E_F_self`).
+while for $`k` of type {lean}`Fin 2`, writing
+$`E'_k := \operatorname{invariantRoot}(\mathrm{false}, \operatorname{simpleOrbit}(k))`,
+$`F'_k := \operatorname{invariantRoot}(\mathrm{true}, \operatorname{simpleOrbit}(k))`, and
+$`H'_k := \operatorname{invariantCartan}(k)`, the relations $`[E'_0, F'_0] = H'_0` and
+$`[E'_1, F'_1] = H'_1` recover the two invariant Cartan basis vectors
+({forward_lean (ns := TauCeti.D4Triality)}`isSerreSystem_g2.lie_E_F_self`).
 
-Combining these iterated Lie-word formulas with `2`- and `3`-divisibility invariants on the high
-root coordinates yields a sharp characterization over an arbitrary commutative ring `A`:
+Combining these iterated Lie-word formulas with $`2`- and $`3`-divisibility invariants on the high
+root coordinates yields a sharp characterization over an arbitrary commutative ring $`A`:
 
-* `TauCeti.D4Triality.foldedGenerators` and
-  `TauCeti.D4Triality.lieSpan_foldedGenerators_eq_top_iff`: the four folded raising and lowering
-  generators span the entire `14`-rank triality-fixed Lie subalgebra as an `A`-Lie algebra if and
-  only if `IsUnit (2 : A) ∧ IsUnit (3 : A)`.
-* `TauCeti.D4Triality.g2SerreLift_surjective_iff`: `g2SerreLift A` is surjective if and only if
-  `IsUnit (2 : A) ∧ IsUnit (3 : A)`.
-* `TauCeti.D4Triality.lieSpan_foldedGenerators_eq_top` and
-  `TauCeti.D4Triality.g2SerreLift_surjective`: typeclass specializations under
-  `[Invertible (2 : A)] [Invertible (3 : A)]`, which apply automatically over `ℚ` and every
-  characteristic-zero field.
-* `TauCeti.D4Triality.foldedCartanSubalgebra` and `TauCeti.D4Triality.foldedLieBasis`: the abelian
-  folded Cartan subalgebra and the resulting `LieAlgebra.Basis` with Cartan matrix
-  `TauCeti.DynkinType.G2.cartanMatrix` over any nontrivial commutative ring in which `2` and `3`
-  are invertible.
+* {forward}`TauCeti.D4Triality.foldedGenerators` and
+  {forward}`TauCeti.D4Triality.lieSpan_foldedGenerators_eq_top_iff`: the four folded raising and
+  lowering generators span the entire $`14`-rank triality-fixed Lie subalgebra as an $`A`-Lie
+  algebra if and only if {name}`IsUnit` holds for both $`2` and $`3` in $`A`.
+* {forward}`TauCeti.D4Triality.g2SerreLift_surjective_iff`: $`\operatorname{g2SerreLift}(A)` is
+  surjective if and only if {forward_lean}`IsUnit (2 : A) ∧ IsUnit (3 : A)`.
+* {forward}`TauCeti.D4Triality.lieSpan_foldedGenerators_eq_top` and
+  {forward}`TauCeti.D4Triality.g2SerreLift_surjective`: typeclass specializations under
+  {name}`Invertible` instances for $`2` and $`3` in $`A`, which apply automatically over
+  $`\mathbb{Q}` and every characteristic-zero field.
+* {forward}`TauCeti.D4Triality.foldedCartanSubalgebra` and
+  {forward}`TauCeti.D4Triality.foldedLieBasis`: the abelian folded Cartan subalgebra and the
+  resulting {name}`LieAlgebra.Basis` with Cartan matrix {lean}`TauCeti.DynkinType.G2.cartanMatrix`
+  over any nontrivial commutative ring in which $`2` and $`3` are invertible.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX.
-* R. Steinberg, *Lectures on Chevalley Groups*, Yale University, 1967, §10.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX.
+* R. Steinberg, _Lectures on Chevalley Groups_, Yale University, 1967, §10.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
 -/
 
 public section
@@ -189,8 +198,8 @@ private theorem lie_invariantRoot_eq_zsmul_of_lie_fixedBasis {negative : Bool}
 
 /-! ### Integral Chevalley-like bracket relations along the six root orbits -/
 
-/-- Bracketing the short simple orbit `0` with the long simple orbit `1` produces the height-`2`
-short orbit `2` with coefficient `1`. -/
+/-- Bracketing the short simple orbit $`0` with the long simple orbit $`1` produces the height-$`2`
+short orbit $`2` with coefficient $`1`. -/
 @[simp]
 theorem lie_fixedBasis_zero_one (negative : Bool) :
     ⁅fixedBasis (.inr (negative, 0)), fixedBasis (.inr (negative, 1))⁆ =
@@ -203,8 +212,8 @@ theorem lie_invariantRoot_zero_one (negative : Bool) :
   (lie_invariantRoot_eq_zsmul_of_lie_fixedBasis
     ((lie_fixedBasis_zero_one negative).trans (one_smul ℤ _).symm)).trans (one_smul ℤ _)
 
-/-- Bracketing the short simple orbit `0` with the height-`2` short orbit `2` produces `-2` times
-the height-`3` short orbit `3`. -/
+/-- Bracketing the short simple orbit $`0` with the height-$`2` short orbit $`2` produces $`-2`
+times the height-$`3` short orbit $`3`. -/
 @[simp]
 theorem lie_fixedBasis_zero_two (negative : Bool) :
     ⁅fixedBasis (.inr (negative, 0)), fixedBasis (.inr (negative, 2))⁆ =
@@ -217,8 +226,8 @@ theorem lie_invariantRoot_zero_two (negative : Bool) :
       -(2 : ℤ) • invariantRoot negative 3 :=
   lie_invariantRoot_eq_zsmul_of_lie_fixedBasis (lie_fixedBasis_zero_two negative)
 
-/-- Bracketing the short simple orbit `0` with the height-`3` short orbit `3` produces `-3` times
-the height-`4` long orbit `4`. -/
+/-- Bracketing the short simple orbit $`0` with the height-$`3` short orbit $`3` produces $`-3`
+times the height-$`4` long orbit $`4`. -/
 @[simp]
 theorem lie_fixedBasis_zero_three (negative : Bool) :
     ⁅fixedBasis (.inr (negative, 0)), fixedBasis (.inr (negative, 3))⁆ =
@@ -231,8 +240,9 @@ theorem lie_invariantRoot_zero_three (negative : Bool) :
       -(3 : ℤ) • invariantRoot negative 4 :=
   lie_invariantRoot_eq_zsmul_of_lie_fixedBasis (lie_fixedBasis_zero_three negative)
 
-/-- Bracketing the long simple orbit `1` with the height-`4` long orbit `4` (the extraspecial pair
-for the highest root `3α₀ + 2α₁`) produces `-1` times the highest long orbit `5`. -/
+/-- Bracketing the long simple orbit $`1` with the height-$`4` long orbit $`4` (the extraspecial
+pair for the highest root $`3\alpha_0 + 2\alpha_1`) produces $`-1` times the highest long orbit
+$`5`. -/
 @[simp]
 theorem lie_fixedBasis_one_four (negative : Bool) :
     ⁅fixedBasis (.inr (negative, 1)), fixedBasis (.inr (negative, 4))⁆ =
@@ -245,8 +255,8 @@ theorem lie_invariantRoot_one_four (negative : Bool) :
   (lie_invariantRoot_eq_zsmul_of_lie_fixedBasis
     ((lie_fixedBasis_one_four negative).trans (neg_one_smul ℤ _).symm)).trans (neg_one_smul ℤ _)
 
-/-- Bracketing the two intermediate short orbits `2` and `3` (a special, non-extraspecial pair for
-the highest root `3α₀ + 2α₁`) produces `-3` times the highest long orbit `5`. -/
+/-- Bracketing the two intermediate short orbits $`2` and $`3` (a special, non-extraspecial pair for
+the highest root $`3\alpha_0 + 2\alpha_1`) produces $`-3` times the highest long orbit $`5`. -/
 @[simp]
 theorem lie_fixedBasis_two_three (negative : Bool) :
     ⁅fixedBasis (.inr (negative, 2)), fixedBasis (.inr (negative, 3))⁆ =
@@ -259,13 +269,13 @@ theorem lie_invariantRoot_two_three (negative : Bool) :
       -(3 : ℤ) • invariantRoot negative 5 :=
   lie_invariantRoot_eq_zsmul_of_lie_fixedBasis (lie_fixedBasis_two_three negative)
 
-/-- Explicit iterated Lie-word expression for twice the height-`3` short orbit vector. -/
+/-- Explicit iterated Lie-word expression for twice the height-$`3` short orbit vector. -/
 theorem two_smul_invariantRoot_three (negative : Bool) :
     (2 : ℤ) • invariantRoot negative 3 =
       -⁅invariantRoot negative 0, ⁅invariantRoot negative 0, invariantRoot negative 1⁆⁆ := by
   rw [lie_invariantRoot_zero_one, lie_invariantRoot_zero_two, neg_smul, neg_neg]
 
-/-- Explicit iterated Lie-word expression for six times the height-`4` long orbit vector. -/
+/-- Explicit iterated Lie-word expression for six times the height-$`4` long orbit vector. -/
 theorem six_smul_invariantRoot_four (negative : Bool) :
     (6 : ℤ) • invariantRoot negative 4 =
       ⁅invariantRoot negative 0,
@@ -284,8 +294,8 @@ theorem six_smul_invariantRoot_five (negative : Bool) :
 
 /-! ### Divisibility obstructions and sharp generation over arbitrary commutative rings -/
 
-/-- The four folded `G₂` simple root vectors (`E'₀, E'₁, F'₀, F'₁`) in the scalar-extended `D₄`
-triality fixed Lie subalgebra. -/
+/-- The four folded $`G_2` simple root vectors ($`E'_0, E'_1, F'_0, F'_1`) in the scalar-extended
+$`D_4` triality fixed Lie subalgebra. -/
 noncomputable def foldedGenerators (A : Type*) [CommRing A] :
     Set (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra :=
   Set.range (fun k : Fin 2 ↦ fixedSubalgebraBaseChangeBasis A (.inr (false, simpleOrbit k))) ∪
@@ -298,8 +308,8 @@ theorem foldedGenerators_def (A : Type*) [CommRing A] :
           (fun k : Fin 2 ↦ fixedSubalgebraBaseChangeBasis A (.inr (true, simpleOrbit k))) :=
   (rfl)
 
-/-- Each folded raising (`negative = false`) and lowering (`negative = true`) simple root vector
-belongs to `foldedGenerators A`. -/
+/-- Each folded raising ({lean}`negative = false`) and lowering ({lean}`negative = true`) simple
+root vector belongs to {lean}`foldedGenerators A`. -/
 @[simp]
 theorem fixedSubalgebraBaseChangeBasis_simpleOrbit_mem_foldedGenerators
     (A : Type*) [CommRing A] (negative : Bool) (k : Fin 2) :
@@ -308,8 +318,8 @@ theorem fixedSubalgebraBaseChangeBasis_simpleOrbit_mem_foldedGenerators
   · exact Or.inl ⟨k, rfl⟩
   · exact Or.inr ⟨k, rfl⟩
 
-/-- An element of the triality-fixed Lie subalgebra belongs to `foldedGenerators A` if and only if
-it is one of the four folded raising or lowering simple root vectors. -/
+/-- An element of the triality-fixed Lie subalgebra belongs to {lean}`foldedGenerators A` if and
+only if it is one of the four folded raising or lowering simple root vectors. -/
 theorem mem_foldedGenerators_iff (A : Type*) [CommRing A]
     (x : (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra) :
     x ∈ foldedGenerators A ↔
@@ -469,9 +479,10 @@ private theorem mem_lieSpan_foldedGenerators_inr (A : Type*) [CommRing A]
   fin_cases o
   exacts [h0, h1, h2, h3, h4, h5]
 
-/-- **Sharp Lie-generation theorem for the `D₄` triality fixed Lie subalgebra.**
-Over any commutative ring `A`, the four folded `G₂` simple root vectors generate the entire
-`14`-rank triality-fixed Lie subalgebra if and only if both `2` and `3` are units in `A`. -/
+/-- *Sharp Lie-generation theorem for the $`D_4` triality fixed Lie subalgebra.* Over any
+commutative ring {lean}`A`, the four folded $`G_2` simple root vectors generate the entire
+$`14`-rank triality-fixed Lie subalgebra if and only if both $`2` and $`3` are units in {lean}`A`.
+-/
 theorem lieSpan_foldedGenerators_eq_top_iff (A : Type*) [CommRing A] :
     LieSubalgebra.lieSpan A (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra
         (foldedGenerators A) = ⊤ ↔
@@ -492,16 +503,17 @@ theorem lieSpan_foldedGenerators_eq_top_iff (A : Type*) [CommRing A] :
         (mem_lieSpan_foldedGenerators_inr A h2 h3 true _)
     · exact mem_lieSpan_foldedGenerators_inr A h2 h3 neg o
 
-/-- When `2` and `3` are invertible in `A` (in particular over `ℚ` or any characteristic-zero
-field), the folded `G₂` simple root vectors generate the entire triality-fixed Lie subalgebra. -/
+/-- When $`2` and $`3` are invertible in {lean}`A` (in particular over $`\mathbb{Q}` or any
+characteristic-zero field), the folded $`G_2` simple root vectors generate the entire triality-fixed
+Lie subalgebra. -/
 theorem lieSpan_foldedGenerators_eq_top (A : Type*) [CommRing A]
     [Invertible (2 : A)] [Invertible (3 : A)] :
     LieSubalgebra.lieSpan A (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra
       (foldedGenerators A) = ⊤ :=
   (lieSpan_foldedGenerators_eq_top_iff A).mpr ⟨isUnit_of_invertible _, isUnit_of_invertible _⟩
 
-/-- The image of `g2SerreLift A` is always the `A`-Lie subalgebra generated by
-`foldedGenerators A`. -/
+/-- The image of {lean}`g2SerreLift A` is always the {lean}`A`-Lie subalgebra generated by
+{lean}`foldedGenerators A`. -/
 theorem range_g2SerreLift (A : Type*) [CommRing A] :
     (g2SerreLift A).range =
       LieSubalgebra.lieSpan A (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra
@@ -510,26 +522,26 @@ theorem range_g2SerreLift (A : Type*) [CommRing A] :
     LieSubalgebra.map_lieSpan]
   simp [foldedGenerators_def, Set.image_union, ← Set.range_comp, Function.comp_def]
 
-/-- **Sharp surjectivity characterization for `g2SerreLift A`.**
-Over any commutative ring `A`, the folded `G₂` Serre comparison homomorphism `g2SerreLift A` onto
-the `D₄` triality fixed Lie subalgebra is surjective if and only if both `2` and `3` are units in
-`A`. -/
+/-- *Sharp surjectivity characterization for {lean}`g2SerreLift A`.* Over any commutative ring
+{lean}`A`, the folded $`G_2` Serre comparison homomorphism {lean}`g2SerreLift A` onto the $`D_4`
+triality fixed Lie subalgebra is surjective if and only if both $`2` and $`3` are units in
+{lean}`A`. -/
 theorem g2SerreLift_surjective_iff (A : Type*) [CommRing A] :
     Function.Surjective (g2SerreLift A) ↔ IsUnit (2 : A) ∧ IsUnit (3 : A) := by
   rw [← LieHom.range_eq_top, range_g2SerreLift, lieSpan_foldedGenerators_eq_top_iff]
 
-/-- When `2` and `3` are invertible in `A` (in particular over `ℚ` or any characteristic-zero
-field), `g2SerreLift A` maps `Matrix.ToLieAlgebra A CartanMatrix.G₂` surjectively onto the
-triality-fixed Lie subalgebra. -/
+/-- When $`2` and $`3` are invertible in {lean}`A` (in particular over $`\mathbb{Q}` or any
+characteristic-zero field), {lean}`g2SerreLift A` maps {lean}`Matrix.ToLieAlgebra A CartanMatrix.G₂`
+surjectively onto the triality-fixed Lie subalgebra. -/
 theorem g2SerreLift_surjective (A : Type*) [CommRing A]
     [Invertible (2 : A)] [Invertible (3 : A)] :
     Function.Surjective (g2SerreLift A) :=
   (g2SerreLift_surjective_iff A).mpr ⟨isUnit_of_invertible _, isUnit_of_invertible _⟩
 
-/-! ### Packaging as a `LieAlgebra.Basis` of type `G₂` -/
+/-! ### Packaging as a {name}`LieAlgebra.Basis` of type $`G_2` -/
 
-/-- The `A`-Lie subalgebra of the `D₄` triality fixed Lie subalgebra generated by the two folded
-Cartan basis elements. -/
+/-- The {lean}`A`-Lie subalgebra of the $`D_4` triality fixed Lie subalgebra generated by the two
+folded Cartan basis elements. -/
 noncomputable def foldedCartanSubalgebra (A : Type*) [CommRing A] :
     LieSubalgebra A (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra :=
   LieSubalgebra.lieSpan A _
@@ -541,7 +553,7 @@ theorem foldedCartanSubalgebra_def (A : Type*) [CommRing A] :
         (Set.range fun k : Fin 2 ↦ fixedSubalgebraBaseChangeBasis A (.inl k)) :=
   (rfl)
 
-/-- Both folded Cartan basis vectors belong to `foldedCartanSubalgebra A`. -/
+/-- Both folded Cartan basis vectors belong to {lean}`foldedCartanSubalgebra A`. -/
 @[simp]
 theorem fixedSubalgebraBaseChangeBasis_inl_mem_foldedCartanSubalgebra
     (A : Type*) [CommRing A] (k : Fin 2) :
@@ -555,8 +567,8 @@ instance instIsLieAbelianFoldedCartanSubalgebra (A : Type*) [CommRing A] :
   rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
   exact (isSerreSystem_g2FixedBaseChange A).lie_H_H i j
 
-/-- The underlying `A`-submodule of `foldedCartanSubalgebra A` is the `A`-linear span of the two
-folded Cartan basis vectors. -/
+/-- The underlying {lean}`A`-submodule of {lean}`foldedCartanSubalgebra A` is the {lean}`A`-linear
+span of the two folded Cartan basis vectors. -/
 theorem toSubmodule_foldedCartanSubalgebra (A : Type*) [CommRing A] :
     (foldedCartanSubalgebra A).toSubmodule =
       Submodule.span A
@@ -566,8 +578,8 @@ theorem toSubmodule_foldedCartanSubalgebra (A : Type*) [CommRing A] :
   rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
   exact (isSerreSystem_g2FixedBaseChange A).lie_H_H i j
 
-/-- An element of the triality-fixed Lie subalgebra belongs to `foldedCartanSubalgebra A` if and
-only if all twelve of its root-orbit coordinates vanish. -/
+/-- An element of the triality-fixed Lie subalgebra belongs to {lean}`foldedCartanSubalgebra A` if
+and only if all twelve of its root-orbit coordinates vanish. -/
 theorem mem_foldedCartanSubalgebra_iff (A : Type*) [CommRing A]
     (x : (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra) :
     x ∈ foldedCartanSubalgebra A ↔
@@ -591,15 +603,16 @@ theorem mem_foldedCartanSubalgebra_iff (A : Type*) [CommRing A]
     · exact ⟨k, rfl⟩
     · exact False.elim ((Finsupp.mem_support_iff.mp hidx) (hx negative o))
 
-/-- The two folded Cartan generators are linearly independent over every commutative ring `A`. -/
+/-- The two folded Cartan generators are linearly independent over every commutative ring {lean}`A`.
+-/
 theorem linearIndependent_foldedCartan (A : Type*) [CommRing A] :
     LinearIndependent A (fun k : Fin 2 ↦ fixedSubalgebraBaseChangeBasis A (.inl k)) :=
   (fixedSubalgebraBaseChangeBasis A).linearIndependent.comp Sum.inl Sum.inl_injective
 
-/-- **The folded Chevalley generators of the `D₄` triality fixed Lie subalgebra form a
-`LieAlgebra.Basis` of type `G₂`** with Cartan matrix `CartanMatrix.G₂ᵀ`
-(`= DynkinType.G2.cartanMatrix`, short root at `0`, long root at `1`) over any nontrivial
-commutative ring `A` in which `2` and `3` are invertible. -/
+/-- *The folded Chevalley generators of the $`D_4` triality fixed Lie subalgebra form a
+{name}`LieAlgebra.Basis` of type $`G_2`* with Cartan matrix {lean}`CartanMatrix.G₂ᵀ`
+(= {lean}`DynkinType.G2.cartanMatrix`, short root at $`0`, long root at $`1`) over any nontrivial
+commutative ring {lean}`A` in which $`2` and $`3` are invertible. -/
 noncomputable def foldedLieBasis (A : Type*) [CommRing A] [Nontrivial A]
     [Invertible (2 : A)] [Invertible (3 : A)] :
     LieAlgebra.Basis (Fin 2) (foldedCartanSubalgebra A) where

@@ -9,50 +9,63 @@ public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Algebra.Lie.Orthogonal.Basic
 public import TauCeti.Algebra.Lie.Symplectic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quaternionic unitary Lie algebra `𝔰𝔭(p, q)`
+# The quaternionic unitary Lie algebra $`\mathfrak{sp}(p, q)`
 
-Let `n = p + q` and let `D = LieAlgebra.Orthogonal.indefiniteDiagonal p q ℂ` be the diagonal
-matrix of signature `(p, q)`. On `ℂ^{2n}`, indexed by `(p ⊕ q) ⊕ (p ⊕ q)`, put
-`K = fromBlocks D 0 0 D` (`TauCeti.quaternionicUnitaryGram p q`), the Gram matrix of a Hermitian
-form of signature `(2p, 2q)`. The real Lie algebra `𝔰𝔭(p, q)`
-(`TauCeti.quaternionicUnitaryLieAlgebra p q`) is the set of complex matrices `X` in the complex
-symplectic Lie algebra `𝔰𝔭_{2n}(ℂ) = LieAlgebra.Symplectic.sp (p ⊕ q) ℂ` with `Xᴴ K = -(K X)`. It
-is a real, not a complex, Lie subalgebra of `𝔤𝔩_{2n}(ℂ)`; for `q` empty it is the compact
-symplectic Lie algebra `𝔰𝔭(n)`.
+Let $`n = p + q` and let $`D` = {name}`LieAlgebra.Orthogonal.indefiniteDiagonal` applied to $`p`,
+$`q` and $`\mathbb{C}` be the diagonal matrix of signature $`(p, q)`. On $`\mathbb{C}^{2n}`, indexed
+by $`(p \oplus q) \oplus (p \oplus q)`, put $`K = \operatorname{fromBlocks}(D, 0, 0, D)`
+({forward}`TauCeti.quaternionicUnitaryGram` of $`p` and $`q`), the Gram matrix of a Hermitian form
+of signature $`(2p, 2q)`. The real Lie algebra $`\mathfrak{sp}(p, q)`
+({forward}`TauCeti.quaternionicUnitaryLieAlgebra` of $`p` and $`q`) is the set of complex matrices
+$`X` in the complex symplectic Lie algebra $`\mathfrak{sp}_{2n}(\mathbb{C})`, that is
+{name}`LieAlgebra.Symplectic.sp` of $`p \oplus q` over $`\mathbb{C}` with
+$`X^{\mathsf{H}} K = -(K X)`. It is a real, not a complex, Lie subalgebra of
+$`\mathfrak{gl}_{2n}(\mathbb{C})`; for $`q` empty it is the compact symplectic Lie algebra
+$`\mathfrak{sp}(n)`.
 
-`𝔰𝔭(p, q)` is closed under conjugate transpose
-(`TauCeti.conjTranspose_mem_quaternionicUnitaryLieAlgebra`), and its centre is trivial
-(`TauCeti.center_quaternionicUnitaryLieAlgebra_eq_bot`). For the latter, conjugation by `K`
-preserves `𝔰𝔭_{2n}(ℂ)` because `K` commutes with the symplectic matrix `J` and is symmetric. So
-each `Y ∈ 𝔰𝔭_{2n}(ℂ)` is `2 Y = A - i B` with `A = Y - K Yᴴ K` and `B = i (Y + K Yᴴ K)` in
-`𝔰𝔭(p, q)`. A central element of `𝔰𝔭(p, q)` therefore commutes with all of `𝔰𝔭_{2n}(ℂ)`, so it is
-scalar (`Matrix.mem_range_scalar_of_commute_sp`), and a scalar symplectic matrix is zero
-(`Matrix.scalar_mem_sp_iff`).
+$`\mathfrak{sp}(p, q)` is closed under conjugate transpose
+({forward}`TauCeti.conjTranspose_mem_quaternionicUnitaryLieAlgebra`), and its centre is trivial
+({forward}`TauCeti.center_quaternionicUnitaryLieAlgebra_eq_bot`). For the latter, conjugation by
+$`K` preserves $`\mathfrak{sp}_{2n}(\mathbb{C})` because $`K` commutes with the symplectic matrix
+$`J` and is symmetric. So each $`Y \in \mathfrak{sp}_{2n}(\mathbb{C})` is $`2 Y = A - i B` with
+$`A = Y - K Y^{\mathsf{H}} K` and $`B = i (Y + K Y^{\mathsf{H}} K)` in $`\mathfrak{sp}(p, q)`. A
+central element of $`\mathfrak{sp}(p, q)` therefore commutes with all of
+$`\mathfrak{sp}_{2n}(\mathbb{C})`, so it is scalar ({name}`Matrix.mem_range_scalar_of_commute_sp`),
+and a scalar symplectic matrix is zero ({name}`Matrix.scalar_mem_sp_iff`).
 
 ## Main definitions
 
-* `TauCeti.quaternionicUnitaryGram p q`: the Hermitian Gram matrix `K = fromBlocks D 0 0 D`.
-* `TauCeti.quaternionicUnitaryLieAlgebra p q`: the real Lie algebra `𝔰𝔭(p, q)`.
-* `TauCeti.quaternionicUnitaryWeight`: the diagonal of `K`.
+* {forward}`TauCeti.quaternionicUnitaryGram` of $`p` and $`q`: the Hermitian Gram matrix
+  $`K = \operatorname{fromBlocks}(D, 0, 0, D)`.
+* {forward}`TauCeti.quaternionicUnitaryLieAlgebra` of $`p` and $`q`: the real Lie algebra
+  $`\mathfrak{sp}(p, q)`.
+* {forward}`TauCeti.quaternionicUnitaryWeight`: the diagonal of $`K`.
 
 ## Main results
 
-* `TauCeti.mem_quaternionicUnitaryLieAlgebra_iff_forall`: membership in `𝔰𝔭(p, q)` entrywise: the
-  blocks `B` and `C` of `X = [[A, B], [C, D]]` are symmetric, `D = -Aᵀ`, and
-  `conj X_(α, β) k_α = -k_β X_(β, α)` for the diagonal `k` of `K`.
-* `TauCeti.apply_eq_zero_of_mem_quaternionicUnitaryLieAlgebra_of_isHermitian`: the entries of a
-  Hermitian element of `𝔰𝔭(p, q)` between two indices of the same weight vanish.
-* `TauCeti.conjTranspose_mem_quaternionicUnitaryLieAlgebra`: `𝔰𝔭(p, q)` is closed under conjugate
-  transpose.
-* `TauCeti.center_quaternionicUnitaryLieAlgebra_eq_bot`: the centre of `𝔰𝔭(p, q)` is trivial.
+* {forward}`TauCeti.mem_quaternionicUnitaryLieAlgebra_iff_forall`: membership in
+  $`\mathfrak{sp}(p, q)` entrywise: the blocks $`B` and $`C` of $`X = [[A, B], [C, D]]` are
+  symmetric, $`D = -A^T`, and
+  $`\operatorname{conj}(X_{\alpha, \beta}, k_{\alpha}) = -k_{\beta}(X_{\beta, \alpha})` for the
+  diagonal $`k` of $`K`.
+* {forward}`TauCeti.apply_eq_zero_of_mem_quaternionicUnitaryLieAlgebra_of_isHermitian`: the entries
+  of a Hermitian element of $`\mathfrak{sp}(p, q)` between two indices of the same weight vanish.
+* {forward}`TauCeti.conjTranspose_mem_quaternionicUnitaryLieAlgebra`: $`\mathfrak{sp}(p, q)` is
+  closed under conjugate transpose.
+* {forward}`TauCeti.center_quaternionicUnitaryLieAlgebra_eq_bot`: the centre of
+  $`\mathfrak{sp}(p, q)` is trivial.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, Chapter I
-  (the real form `𝔰𝔭(p, q)` among the examples of semisimple Lie algebras, realized inside
-  `𝔰𝔭(n, ℂ)` through the Hermitian form of `diag(I_{p,q}, I_{p,q})`).
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, Chapter I (the real
+  form $`\mathfrak{sp}(p, q)` among the examples of semisimple Lie algebras, realized inside
+  $`\mathfrak{sp}(n, \mathbb{C})` through the Hermitian form of
+  $`\operatorname{diag}(I_{p,q}, I_{p,q})`).
 -/
 
 public section
@@ -65,14 +78,16 @@ namespace TauCeti
 
 variable (p q : Type*) [Fintype p] [Fintype q] [DecidableEq p] [DecidableEq q]
 
-/-- The Gram matrix `K = fromBlocks D 0 0 D` of the Hermitian form of signature `(2p, 2q)` on
-`ℂ^{2(p + q)}` preserved by `𝔰𝔭(p, q)`, for `D = diag(1, …, 1, -1, …, -1)` the indefinite
-diagonal matrix of signature `(p, q)`. -/
+/-- The Gram matrix $`K = \operatorname{fromBlocks}(D, 0, 0, D)` of the Hermitian form of signature
+$`(2p, 2q)` on $`\mathbb{C}^{2(p + q)}` preserved by $`\mathfrak{sp}(p, q)`, for
+$`D = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)` the indefinite diagonal matrix of signature
+$`(p, q)`. -/
 def quaternionicUnitaryGram : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ :=
   fromBlocks (indefiniteDiagonal p q ℂ) 0 0 (indefiniteDiagonal p q ℂ)
 
 omit [Fintype p] [Fintype q] in
-/-- `K = fromBlocks D 0 0 D` for `D` the indefinite diagonal matrix of signature `(p, q)`. -/
+/-- $`K = \operatorname{fromBlocks}(D, 0, 0, D)` for $`D` the indefinite diagonal matrix of
+signature $`(p, q)`. -/
 theorem quaternionicUnitaryGram_def :
     quaternionicUnitaryGram p q =
       fromBlocks (indefiniteDiagonal p q ℂ) 0 0 (indefiniteDiagonal p q ℂ) :=
@@ -80,21 +95,21 @@ theorem quaternionicUnitaryGram_def :
 
 variable {p q}
 
-/-- `K * K = 1`. -/
+/-- $`K \cdot K = 1`. -/
 @[simp]
 theorem quaternionicUnitaryGram_mul_quaternionicUnitaryGram :
     quaternionicUnitaryGram p q * quaternionicUnitaryGram p q = 1 := by
   simp [quaternionicUnitaryGram, fromBlocks_multiply, indefiniteDiagonal_mul_indefiniteDiagonal,
     ← fromBlocks_one]
 
-/-- `K * (K * M) = M`. -/
+/-- $`K \cdot (K \cdot M) = M`. -/
 @[simp]
 theorem quaternionicUnitaryGram_mul_quaternionicUnitaryGram_mul
     (M : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ) :
     quaternionicUnitaryGram p q * (quaternionicUnitaryGram p q * M) = M := by
   rw [← Matrix.mul_assoc, quaternionicUnitaryGram_mul_quaternionicUnitaryGram, Matrix.one_mul]
 
-/-- `M * K * K = M`. -/
+/-- $`M \cdot K \cdot K = M`. -/
 @[simp]
 theorem mul_quaternionicUnitaryGram_mul_quaternionicUnitaryGram
     (M : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ) :
@@ -102,7 +117,7 @@ theorem mul_quaternionicUnitaryGram_mul_quaternionicUnitaryGram
   rw [Matrix.mul_assoc, quaternionicUnitaryGram_mul_quaternionicUnitaryGram, Matrix.mul_one]
 
 omit [Fintype p] [Fintype q] in
-/-- `K` is Hermitian. -/
+/-- $`K` is Hermitian. -/
 @[simp]
 theorem conjTranspose_quaternionicUnitaryGram :
     (quaternionicUnitaryGram p q)ᴴ = quaternionicUnitaryGram p q := by
@@ -110,18 +125,18 @@ theorem conjTranspose_quaternionicUnitaryGram :
     (isHermitian_indefiniteDiagonal (p := p) (q := q) (R := ℂ)).eq]
 
 omit [Fintype p] [Fintype q] in
-/-- `K` is symmetric. -/
+/-- $`K` is symmetric. -/
 @[simp]
 theorem transpose_quaternionicUnitaryGram :
     (quaternionicUnitaryGram p q)ᵀ = quaternionicUnitaryGram p q := by
   simp [quaternionicUnitaryGram, indefiniteDiagonal]
 
-/-- `K` commutes with the standard symplectic matrix `J`. -/
+/-- $`K` commutes with the standard symplectic matrix {name}`J`. -/
 theorem commute_quaternionicUnitaryGram_J :
     Commute (quaternionicUnitaryGram p q) (J (p ⊕ q) ℂ) := by
   simp [Commute, SemiconjBy, quaternionicUnitaryGram, J, fromBlocks_multiply]
 
-/-- Conjugation by `K` preserves the complex symplectic Lie algebra. -/
+/-- Conjugation by $`K` preserves the complex symplectic Lie algebra. -/
 theorem quaternionicUnitaryGram_mul_mul_mem_sp
     {X : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ} (hX : X ∈ sp (p ⊕ q) ℂ) :
     quaternionicUnitaryGram p q * X * quaternionicUnitaryGram p q ∈ sp (p ⊕ q) ℂ := by
@@ -133,9 +148,10 @@ theorem quaternionicUnitaryGram_mul_mul_mem_sp
 
 variable (p q)
 
-/-- The **quaternionic unitary Lie algebra** `𝔰𝔭(p, q)`: the real Lie subalgebra of the complex
-matrices `X` in the complex symplectic Lie algebra `𝔰𝔭_{2(p + q)}(ℂ)` with `Xᴴ K = -(K X)`, for
-`K = TauCeti.quaternionicUnitaryGram p q` the Gram matrix of signature `(2p, 2q)`. -/
+/-- The *quaternionic unitary Lie algebra* $`\mathfrak{sp}(p, q)`: the real Lie subalgebra of the
+complex matrices $`X` in the complex symplectic Lie algebra $`\mathfrak{sp}_{2(p + q)}(\mathbb{C})`
+with $`X^{\mathsf{H}} K = -(K X)`, for $`K` = {lean}`TauCeti.quaternionicUnitaryGram p q` the Gram
+matrix of signature $`(2p, 2q)`. -/
 def quaternionicUnitaryLieAlgebra :
     LieSubalgebra ℝ (Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ) where
   carrier := {X | X ∈ sp (p ⊕ q) ℂ ∧
@@ -161,7 +177,8 @@ def quaternionicUnitaryLieAlgebra :
 
 variable {p q}
 
-/-- Membership in `𝔰𝔭(p, q)`: `X ∈ 𝔰𝔭_{2(p + q)}(ℂ)` and `Xᴴ K = -(K X)`. -/
+/-- Membership in $`\mathfrak{sp}(p, q)`: $`X \in \mathfrak{sp}_{2(p + q)}(\mathbb{C})` and
+$`X^{\mathsf{H}} K = -(K X)`. -/
 @[simp]
 theorem mem_quaternionicUnitaryLieAlgebra_iff
     {X : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ} :
@@ -169,7 +186,7 @@ theorem mem_quaternionicUnitaryLieAlgebra_iff
       Xᴴ * quaternionicUnitaryGram p q = -(quaternionicUnitaryGram p q * X) :=
   Iff.rfl
 
-/-- `𝔰𝔭(p, q)` is closed under conjugate transpose. -/
+/-- $`\mathfrak{sp}(p, q)` is closed under conjugate transpose. -/
 theorem conjTranspose_mem_quaternionicUnitaryLieAlgebra
     {X : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ}
     (hX : X ∈ quaternionicUnitaryLieAlgebra p q) : Xᴴ ∈ quaternionicUnitaryLieAlgebra p q := by
@@ -191,8 +208,8 @@ section Weight
 
 omit [Fintype p] [Fintype q] [DecidableEq p] [DecidableEq q]
 
-/-- The diagonal of the Gram matrix `K` of `𝔰𝔭(p, q)`: `1` on the indices from `p` and `-1` on
-those from `q`, in both copies of `p ⊕ q`. -/
+/-- The diagonal of the Gram matrix $`K` of $`\mathfrak{sp}(p, q)`: $`1` on the indices from
+{lean}`p` and $`-1` on those from {lean}`q`, in both copies of $`p \oplus q`. -/
 def quaternionicUnitaryWeight : (p ⊕ q) ⊕ (p ⊕ q) → ℂ :=
   Sum.elim (Sum.elim (fun _ ↦ 1) fun _ ↦ -1) (Sum.elim (fun _ ↦ 1) fun _ ↦ -1)
 
@@ -219,16 +236,17 @@ theorem quaternionicUnitaryWeight_inr_inr (a : q) :
 end Weight
 
 omit [Fintype p] [Fintype q] in
-/-- The Gram matrix `K` of `𝔰𝔭(p, q)` is diagonal. -/
+/-- The Gram matrix $`K` of $`\mathfrak{sp}(p, q)` is diagonal. -/
 theorem quaternionicUnitaryGram_eq_diagonal :
     quaternionicUnitaryGram p q = diagonal quaternionicUnitaryWeight := by
   rw [quaternionicUnitaryGram_def, indefiniteDiagonal, fromBlocks_diagonal]
   refine congrArg diagonal (funext fun α ↦ ?_)
   rcases α with (_ | _) | (_ | _) <;> simp
 
-/-- **Membership in `𝔰𝔭(p, q)`, entrywise**: the blocks `B` and `C` of `X = [[A, B], [C, D]]` are
-symmetric, `D = -Aᵀ`, and `conj X_(α, β) k_α = -k_β X_(β, α)` for the diagonal `k` of the Gram
-matrix `K`. -/
+/-- *Membership in $`\mathfrak{sp}(p, q)`, entrywise*: the blocks $`B` and $`C` of
+$`X = [[A, B], [C, D]]` are symmetric, $`D = -A^T`, and
+$`\operatorname{conj}(X_{\alpha, \beta}, k_{\alpha}) = -k_{\beta}(X_{\beta, \alpha})` for the
+diagonal $`k` of the Gram matrix $`K`. -/
 theorem mem_quaternionicUnitaryLieAlgebra_iff_forall
     {X : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ} :
     X ∈ quaternionicUnitaryLieAlgebra p q ↔
@@ -242,8 +260,8 @@ theorem mem_quaternionicUnitaryLieAlgebra_iff_forall
   simp only [← Matrix.ext_iff, Matrix.neg_apply, conjTranspose_apply, mul_diagonal, diagonal_mul]
   exact Iff.rfl.and (Iff.rfl.and (Iff.rfl.and ⟨fun h α β ↦ h β α, fun h β α ↦ h α β⟩))
 
-/-- A Hermitian element of `𝔰𝔭(p, q)` anticommutes with the Gram matrix `K`, so its entries
-between two indices of the same weight vanish. -/
+/-- A Hermitian element of $`\mathfrak{sp}(p, q)` anticommutes with the Gram matrix $`K`, so its
+entries between two indices of the same weight vanish. -/
 theorem apply_eq_zero_of_mem_quaternionicUnitaryLieAlgebra_of_isHermitian
     {X : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ}
     (hX : X ∈ quaternionicUnitaryLieAlgebra p q) (hXh : X.IsHermitian) (α β)
@@ -257,8 +275,8 @@ theorem apply_eq_zero_of_mem_quaternionicUnitaryLieAlgebra_of_isHermitian
       quaternionicUnitaryWeight_inr_inl, quaternionicUnitaryWeight_inr_inr, mul_eq_zero,
       add_self_eq_zero, neg_eq_zero, one_ne_zero, false_or] at h3 <;> exact h3
 
-/-- A matrix commuting with every element of `𝔰𝔭(p, q)` commutes with every element of the
-complex symplectic Lie algebra `𝔰𝔭_{2(p+q)}(ℂ)`. -/
+/-- A matrix commuting with every element of $`\mathfrak{sp}(p, q)` commutes with every element of
+the complex symplectic Lie algebra $`\mathfrak{sp}_{2(p+q)}(\mathbb{C})`. -/
 theorem commute_of_forall_mem_quaternionicUnitaryLieAlgebra
     {Z Y : Matrix ((p ⊕ q) ⊕ (p ⊕ q)) ((p ⊕ q) ⊕ (p ⊕ q)) ℂ}
     (hZ : ∀ X ∈ quaternionicUnitaryLieAlgebra p q, Commute Z X) (hY : Y ∈ sp (p ⊕ q) ℂ) :
@@ -294,7 +312,7 @@ theorem commute_of_forall_mem_quaternionicUnitaryLieAlgebra
 
 variable (p q)
 
-/-- The **centre of `𝔰𝔭(p, q)` is trivial**. -/
+/-- The *centre of $`\mathfrak{sp}(p, q)` is trivial*. -/
 theorem center_quaternionicUnitaryLieAlgebra_eq_bot :
     center ℝ (quaternionicUnitaryLieAlgebra p q) = ⊥ := by
   refine (LieSubmodule.eq_bot_iff _).mpr fun ⟨Z, hZq⟩ hZ ↦ ?_

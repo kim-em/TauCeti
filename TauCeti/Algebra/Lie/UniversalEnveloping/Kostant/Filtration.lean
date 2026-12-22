@@ -11,11 +11,13 @@ public import TauCeti.Algebra.Module.Rat
 public import Mathlib.RingTheory.Binomial
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+
 /-!
 # PBW leading terms of Cartan binomials
 
-The binomial generator `Ring.choose (ι h) n` has the same leading PBW term as the divided
-power `(ι h) ^ n / n!`. The difference has strictly smaller degree, with the preceding step
+The binomial generator $`\binom{\iota h}{n}` has the same leading PBW term as the divided
+power $`(\iota h)^n / n!`. The difference has strictly smaller degree, with the preceding step
 in degree zero taken to be bottom. This comparison persists in ordered products and between
 arbitrary filtered left and right factors. In particular it applies to the toral block of
 an ordered negative-root, toral, positive-root product.
@@ -27,8 +29,8 @@ monomials with PBW monomials.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§17 and 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§17 and 26.
 -/
 
 public section

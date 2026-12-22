@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Generators
 public import TauCeti.Algebra.Lie.Presentation.Serre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix realization of the type-D Serre presentation
 
-The standard split orthogonal Lie algebra has explicit numbered raising, lowering, and
-Cartan generators in `TauCeti.TypeDStd`. This file packages their bracket relations as a
-`TauCeti.IsSerreSystem` and names the resulting homomorphism from the type-`D` Serre presentation.
+The standard split orthogonal Lie algebra has explicit numbered raising, lowering, and Cartan
+generators in the TauCeti.TypeDStd namespace. This file packages their bracket relations as a
+{name}`TauCeti.IsSerreSystem` and names the resulting homomorphism from the type-$`D` Serre
+presentation.
 
 ## Main definitions and results
 
-* `TauCeti.TypeDStd.isSerreSystem_rootGenerator`: the standard matrix generators form a type-`D`
-  Serre system.
-* `TauCeti.TypeDStd.serreRepresentation`: the induced homomorphism from the type-`D` Serre
+* {forward}`TauCeti.TypeDStd.isSerreSystem_rootGenerator`: the standard matrix generators form a
+  type-$`D` Serre system.
+* {forward}`TauCeti.TypeDStd.serreRepresentation`: the induced homomorphism from the type-$`D` Serre
   presentation to the split orthogonal Lie algebra.
-* `TauCeti.TypeDStd.serreRepresentation_serreH`,
-  `TauCeti.TypeDStd.serreRepresentation_serreE`, and
-  `TauCeti.TypeDStd.serreRepresentation_serreF`: the images of the presented generators.
+* {forward}`TauCeti.TypeDStd.serreRepresentation_serreH`,
+  {forward}`TauCeti.TypeDStd.serreRepresentation_serreE`, and
+  {forward}`TauCeti.TypeDStd.serreRepresentation_serreF`: the images of the presented generators.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, Appendix.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, Appendix.
 -/
 
 public section
@@ -45,7 +49,7 @@ private theorem neg_typeDCartan_toNat_of_ne_zero_of_ne (i j : Fin n)
   · simp [h]
 
 /-- The higher Serre relation for the positive simple-root generators of the standard split
-type-`D` Lie algebra. -/
+type-$`D` Lie algebra. -/
 @[simp]
 theorem ad_pow_lie_rootGenerator_inl_rootGenerator_inl (i j : Fin n) :
     (_root_.LieAlgebra.ad K (LieAlgebra.Orthogonal.typeD (Fin n) K)
@@ -64,7 +68,7 @@ theorem ad_pow_lie_rootGenerator_inl_rootGenerator_inl (i j : Fin n) :
       exact lie_rootGenerator_inl_lie_rootGenerator_inl n hn i j
 
 /-- The higher Serre relation for the negative simple-root generators of the standard split
-type-`D` Lie algebra. -/
+type-$`D` Lie algebra. -/
 @[simp]
 theorem ad_pow_lie_rootGenerator_inr_rootGenerator_inr (i j : Fin n) :
     (_root_.LieAlgebra.ad K (LieAlgebra.Orthogonal.typeD (Fin n) K)
@@ -82,7 +86,7 @@ theorem ad_pow_lie_rootGenerator_inr_rootGenerator_inr (i j : Fin n) :
         _root_.LieAlgebra.ad_apply]
       exact lie_rootGenerator_inr_lie_rootGenerator_inr n hn i j
 
-/-- **The standard split type-`D` matrix generators satisfy the Serre relations.** -/
+/-- *The standard split type-$`D` matrix generators satisfy the Serre relations.* -/
 theorem isSerreSystem_rootGenerator :
     TauCeti.IsSerreSystem K (CartanMatrix.D n)
       (cartanGenerator (K := K) n hn)
@@ -104,7 +108,7 @@ theorem isSerreSystem_rootGenerator :
   ad_pow_lie_E_E := ad_pow_lie_rootGenerator_inl_rootGenerator_inl n hn
   ad_pow_lie_F_F := ad_pow_lie_rootGenerator_inr_rootGenerator_inr n hn
 
-/-- **The matrix realization of the type-`D` Serre presentation**, sending the presented Cartan,
+/-- *The matrix realization of the type-$`D` Serre presentation*, sending the presented Cartan,
 positive, and negative generators to the corresponding explicit split orthogonal matrices. -/
 noncomputable def serreRepresentation :
     Matrix.ToLieAlgebra K (CartanMatrix.D n) →ₗ⁅K⁆

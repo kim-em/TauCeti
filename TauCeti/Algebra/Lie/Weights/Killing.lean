@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.RootSystem.Base
 import TauCeti.Algebra.Lie.Weights.Basic
 -- Proof-only: a Killing Lie algebra is finite over the base ring.
 import TauCeti.Algebra.Lie.Killing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Killing pairings of root spaces
@@ -19,19 +22,21 @@ splitting Cartan subalgebra.
 
 ## Main results
 
-* `TauCeti.killingForm_ne_zero_of_mem_rootSpace`: nonzero vectors in opposite root spaces have
-  nonzero Killing pairing.
-* `TauCeti.root_add_zsmul_mem_range_iff`: `β + n • α` is a root of `rootSystem H` exactly when
-  the weight space of `n • α + β` is non-trivial.
-* `RootPairing.Base.mem_rootSpace_iff_forall_lie_coroot`: membership in a root space can be
+* {forward}`TauCeti.killingForm_ne_zero_of_mem_rootSpace`: nonzero vectors in opposite root spaces
+  have nonzero Killing pairing.
+* {forward}`TauCeti.root_add_zsmul_mem_range_iff`: $`\beta + n \cdot \alpha` is a root of
+  $`\operatorname{rootSystem}(H)` exactly when the weight space of $`n \cdot \alpha + \beta` is
+  non-trivial.
+* {forward}`RootPairing.Base.mem_rootSpace_iff_forall_lie_coroot`: membership in a root space can be
   checked on the simple coroots of a base.
-* `TauCeti.killingForm_eq_sum_root`: on the Cartan subalgebra, `κ(h, h') = ∑_γ γ(h) γ(h')`, and
-  `TauCeti.eq_zero_of_forall_root_apply_eq_zero`: the roots separate its points.
-* `TauCeti.rootSpace_neg_eq_bot_iff`: the roots are closed under negation, so a functional on the
-  Cartan subalgebra is a root exactly when its negative is.
-* `TauCeti.subsingleton_of_isEmpty_root`: without roots, `L` is trivial.
-* `TauCeti.lie_coroot_eq_smul_of_mem_rootSpace_neg`: a coroot `β^∨` acts on the root space of `-α`
-  as the scalar `-⟨α, β^∨⟩`.
+* {forward}`TauCeti.killingForm_eq_sum_root`: on the Cartan subalgebra,
+  $`\kappa(h, h') = \sum_{\gamma} \gamma(h) \gamma(h')`, and
+  {forward}`TauCeti.eq_zero_of_forall_root_apply_eq_zero`: the roots separate its points.
+* {forward}`TauCeti.rootSpace_neg_eq_bot_iff`: the roots are closed under negation, so a functional
+  on the Cartan subalgebra is a root exactly when its negative is.
+* {forward}`TauCeti.subsingleton_of_isEmpty_root`: without roots, $`L` is trivial.
+* {forward}`TauCeti.lie_coroot_eq_smul_of_mem_rootSpace_neg`: a coroot $`\beta^\vee` acts on the
+  root space of $`-\alpha` as the scalar $`-\langle \alpha, \beta^\vee \rangle`.
 -/
 
 public section
@@ -44,8 +49,9 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [LieAlgebra.IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [LieModule.IsTriangularizable K H L]
 
-/-- A root of the form `β + n • α` exists in the root system of a Killing Lie algebra exactly when
-the Lie weight space of `n • α + β` is nontrivial, for linearly independent roots `α, β`. -/
+/-- A root of the form $`\beta + n \cdot \alpha` exists in the root system of a Killing Lie algebra
+exactly when the Lie weight space of $`n \cdot \alpha + \beta` is nontrivial, for linearly
+independent roots $`\alpha, \beta`. -/
 theorem root_add_zsmul_mem_range_iff {α β : H.root}
     (hlin : LinearIndependent K ![(rootSystem H).root α, (rootSystem H).root β]) (n : ℤ) :
     (rootSystem H).root β + n • (rootSystem H).root α ∈ Set.range (rootSystem H).root ↔
@@ -89,8 +95,8 @@ theorem killingForm_ne_zero_of_mem_rootSpace {α : Weight K H L} (hα : α.IsNon
     (toSubmodule_rootSpace_eq_span (-α) hα.neg f hf₀ hf).le hy
   simp [hef]
 
-/-- **The Killing form on the Cartan subalgebra is the sum over the roots**:
-`κ(h, h') = ∑_γ γ(h) γ(h')`. -/
+/-- *The Killing form on the Cartan subalgebra is the sum over the roots*:
+$`\kappa(h, h') = \sum_{\gamma} \gamma(h) \gamma(h')`. -/
 theorem killingForm_eq_sum_root (h h' : H) :
     killingForm K L h h' = ∑ γ ∈ H.root, γ h * γ h' := by
   have := LinearMap.congr_fun₂ (restrict_killingForm_eq_sum (K := K) (L := L) (H := H)) h h'
@@ -100,7 +106,7 @@ theorem killingForm_eq_sum_root (h h' : H) :
     congrArg₂ (· * ·) (Weight.toLinear_apply K H L γ h) (Weight.toLinear_apply K H L γ h')
 
 omit [CharZero K] in
-/-- **The roots separate the points of the Cartan subalgebra**: a point on which every root
+/-- *The roots separate the points of the Cartan subalgebra*: a point on which every root
 vanishes is zero. -/
 theorem eq_zero_of_forall_root_apply_eq_zero {h : H} (hh : ∀ γ ∈ H.root, γ h = 0) : h = 0 := by
   -- `h` lies in the kernel of every weight: the zero weight vanishes, and the others are roots.
@@ -124,8 +130,8 @@ theorem rootSpace_neg_eq_bot_iff (χ : H → K) :
   exact not_iff_not.mp ⟨fun h ↦ neg_neg χ ▸ key (-χ) h, key χ⟩
 
 omit [CharZero K] in
-/-- **Without roots a Lie algebra with non-degenerate Killing form is trivial.** If there are no
-roots, `L` is its Cartan subalgebra, which is abelian, and an abelian Killing Lie algebra is
+/-- *Without roots a Lie algebra with non-degenerate Killing form is trivial.* If there are no
+roots, {lean}`L` is its Cartan subalgebra, which is abelian, and an abelian Killing Lie algebra is
 zero. -/
 theorem subsingleton_of_isEmpty_root [IsEmpty H.root] : Subsingleton L := by
   have hnz (α : Weight K H L) : ¬α.IsNonZero := fun hα ↦
@@ -138,8 +144,8 @@ theorem subsingleton_of_isEmpty_root [IsEmpty H.root] : Subsingleton L := by
     (H.incl.range_eq_top.mp (H.incl_range.trans hH)).isLieAbelian inferInstance
   exact subsingleton_of_isKilling_of_isLieAbelian K L
 
-/-- **A coroot acts on the root space of `-α` through the Cartan integer**: `β^∨` acts on
-`L₍₋α₎` as the scalar `-⟨α, β^∨⟩`. -/
+/-- *A coroot acts on the root space of $`-\alpha` through the Cartan integer*: $`\beta^\vee` acts
+on $`L_{(-}\alpha_)` as the scalar $`-\langle \alpha, \beta^\vee \rangle`. -/
 theorem lie_coroot_eq_smul_of_mem_rootSpace_neg {α : H.root} (β : H.root) {x : L}
     (hx : x ∈ rootSpace H ((-(α : Weight K H L) : Weight K H L) : H → K)) :
     ⁅((rootSystem H).coroot β : L), x⁆ = (-(rootSystem H).pairing α β) • x := by
@@ -157,7 +163,7 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [LieAlgebra.IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [LieModule.IsTriangularizable K H L]
 
-/-- **Membership in a root space can be checked on the simple coroots**, because they form a basis
+/-- *Membership in a root space can be checked on the simple coroots*, because they form a basis
 of the Cartan subalgebra. -/
 theorem mem_rootSpace_iff_forall_lie_coroot (b : (rootSystem H).Base) (χ : Module.Dual K H)
     {x : L} : x ∈ rootSpace H (χ : H → K) ↔

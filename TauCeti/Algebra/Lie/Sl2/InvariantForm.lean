@@ -10,52 +10,57 @@ public import Mathlib.Algebra.Lie.InvariantForm
 import TauCeti.Algebra.Regular.NatCast
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
 import Mathlib.Data.Nat.Factorial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms on the standard rank-one modules
 
-An invariant bilinear form on `TauCeti.Sl2Std K n` has reflection sign `(-1)^n` when
-`(n.factorial : K)` is regular. The result includes the zero form and degree zero and is stated
-over an arbitrary commutative ring, without a field or algebraic-closure assumption.
+An invariant bilinear form on {forward_lean}`TauCeti.Sl2Std K n` has reflection sign $`(-1)^n` when
+$`n!` (as an element of $`K`) is regular. The result includes the zero form and degree zero and is
+stated over an arbitrary commutative ring, without a field or algebraic-closure assumption.
 
-`LinearMap.BilinForm.descFactorial_mul_apply_sl2StdBasis_rev_of_lieInvariant` states
-`n.descFactorial i * B(vᵢ, vₙ₋ᵢ) = (-1)^i * i! * B(v₀, vₙ)`.
-`LinearMap.BilinForm.factorial_mul_apply_sl2StdBasis_rev_of_lieInvariant` gives the corresponding
-identity with `n!` on the left. Both hold without regularity hypotheses, including when factorials
-vanish.
-Under factorial regularity, the form vanishes away from the antidiagonal and satisfies
-`LinearMap.BilinForm.flip_eq_neg_one_pow_smul_of_lieInvariant_sl2Std`.
-Degree one includes characteristic two.
+{forward}`LinearMap.BilinForm.descFactorial_mul_apply_sl2StdBasis_rev_of_lieInvariant` states
+$`\operatorname{descFactorial}(n, i) \cdot B(v_i, v_{n-i}) = (-1)^i \cdot i! \cdot B(v_0, v_n)`.
+{forward}`LinearMap.BilinForm.factorial_mul_apply_sl2StdBasis_rev_of_lieInvariant` gives the
+corresponding identity with $`n!` on the left. Both hold without regularity hypotheses, including
+when factorials vanish. Under factorial regularity, the form vanishes away from the antidiagonal and
+satisfies {forward}`LinearMap.BilinForm.flip_eq_neg_one_pow_smul_of_lieInvariant_sl2Std`. Degree one
+includes characteristic two.
 
 The regularity hypothesis cannot be omitted in general: in characteristic three, the degree-five
 module has a nonzero symmetric invariant form, which fails the negative reflection sign.
 
-The second part constructs the invariant form. `TauCeti.Sl2Std.invariantForm` pairs `vᵢ` with
-`vₙ₋ᵢ` by `(-1)^i * i! * (n - i)!`, an integral normalisation defined over every commutative ring.
+The second part constructs the invariant form. {forward}`TauCeti.Sl2Std.invariantForm` pairs $`v_i`
+with $`v_{n-i}` by $`(-1)^i \cdot i! \cdot (n - i)!`, an integral normalisation defined over every
+commutative ring.
 
-* `TauCeti.Sl2Std.lieInvariant_invariantForm`: it is `sl₂`-invariant.
-* `TauCeti.Sl2Std.flip_invariantForm`: swapping its arguments multiplies it by `(-1)^n`, so it is
-  symmetric in even degree (`TauCeti.Sl2Std.isSymm_invariantForm`) and alternating in odd degree
-  (`TauCeti.Sl2Std.isAlt_invariantForm`), the latter also in characteristic two.
-* `TauCeti.Sl2Std.nondegenerate_invariantForm`: it is nondegenerate when `n!` is regular.
-* `TauCeti.Sl2Std.invariantForm_lower_pow_basis_zero`: on the `f`-string `wⱼ = fʲ v₀` it takes the
-  value `(-1)^j * (n!)^2` at `(wⱼ, wₙ₋ⱼ)`, so over a field of characteristic zero it is `(n!)^2`
-  times the form with `β(wⱼ, wₙ₋ⱼ) = (-1)^j`.
-* `TauCeti.Sl2Std.factorial_smul_eq_smul_invariantForm_of_lieInvariant`: when `n!` is regular,
-  every invariant form `B` satisfies `n! • B = B(v₀, vₙ) • invariantForm`. This is weaker than
-  being a multiple: over `ℤ` in degree three the invariant form with antidiagonal entries
-  `(3, -1, 1, -3)` is not an integer multiple of `invariantForm`.
-* `TauCeti.Sl2Std.exists_eq_smul_invariantForm_of_lieInvariant`: when `n!` is a unit, every
-  invariant form is a scalar multiple of it. Both proofs read off the entries above, with no
+* {forward}`TauCeti.Sl2Std.lieInvariant_invariantForm`: it is $`sl_2`-invariant.
+* {forward}`TauCeti.Sl2Std.flip_invariantForm`: swapping its arguments multiplies it by $`(-1)^n`,
+  so it is symmetric in even degree ({forward}`TauCeti.Sl2Std.isSymm_invariantForm`) and alternating
+  in odd degree ({forward}`TauCeti.Sl2Std.isAlt_invariantForm`), the latter also in characteristic
+  two.
+* {forward}`TauCeti.Sl2Std.nondegenerate_invariantForm`: it is nondegenerate when $`n!` is regular.
+* {forward}`TauCeti.Sl2Std.invariantForm_lower_pow_basis_zero`: on the $`f`-string $`w_j = f^j v_0`
+  it takes the value $`(-1)^j \cdot (n!)^2` at $`(w_j, w_{n-j})`, so over a field of characteristic
+  zero it is $`(n!)^2` times the form with $`\beta(w_j, w_{n-j}) = (-1)^j`.
+* {forward}`TauCeti.Sl2Std.factorial_smul_eq_smul_invariantForm_of_lieInvariant`: when $`n!` is
+  regular, every invariant form $`B` satisfies $`n! \bullet B = B(v_0, v_n) \bullet`
+  {forward}`TauCeti.Sl2Std.invariantForm`. This is weaker than being a multiple: over $`\mathbb{Z}`
+  in degree three the invariant form with antidiagonal entries $`(3, -1, 1, -3)` is not an integer
+  multiple of {forward (full := TauCeti.Sl2Std.invariantForm)}`invariantForm`.
+* {forward}`TauCeti.Sl2Std.exists_eq_smul_invariantForm_of_lieInvariant`: when $`n!` is a unit,
+  every invariant form is a scalar multiple of it. Both proofs read off the entries above, with no
   irreducibility or algebraic-closure hypothesis.
 
 ## References
 
-* P. Etingof, *Lie Groups and Lie Algebras*, Proposition 32.14: the rank-one sign in the
-  principal-`sl₂` proof of the invariant-form symmetry criterion.
-* A. Kirillov Jr., *Introduction to Lie Groups and Lie Algebras*, lecture notes, Stony Brook,
-  <https://www.math.stonybrook.edu/~kirillov/mat552/liegroups.pdf>, Theorem 5.6, equation (5.4),
-  p. 61: the action of `sl₂` on the `f`-string of a highest weight vector, used for the
+* P. Etingof, _Lie Groups and Lie Algebras_, Proposition 32.14: the rank-one sign in the
+  principal-$`sl_2` proof of the invariant-form symmetry criterion.
+* A. Kirillov Jr., _Introduction to Lie Groups and Lie Algebras_, lecture notes, Stony Brook,
+  {url}`https://www.math.stonybrook.edu/~kirillov/mat552/liegroups.pdf`, Theorem 5.6, equation
+  (5.4), p. 61: the action of $`sl_2` on the $`f`-string of a highest weight vector, used for the
   normalisation of the form.
 -/
 
@@ -71,8 +76,9 @@ variable {K : Type*} [CommRing K] {n : ℕ}
 
 include hB
 
-/-- For an invariant form, `n.descFactorial i * B(vᵢ, vₙ₋ᵢ) = (-1)^i * i! * B(v₀, vₙ)`
-over every commutative ring, without a characteristic or scalar-regularity hypothesis. -/
+/-- For an invariant form,
+$`\operatorname{descFactorial}(n, i) \cdot B(v_i, v_{n-i}) = (-1)^i \cdot i! \cdot B(v_0, v_n)` over
+every commutative ring, without a characteristic or scalar-regularity hypothesis. -/
 theorem descFactorial_mul_apply_sl2StdBasis_rev_of_lieInvariant (i : Fin (n + 1)) :
     (n.descFactorial (i : ℕ) : K) * B (basis K n i) (basis K n i.rev) =
       (-1 : K) ^ (i : ℕ) * ((i : ℕ).factorial : K) *
@@ -91,7 +97,7 @@ theorem descFactorial_mul_apply_sl2StdBasis_rev_of_lieInvariant (i : Fin (n + 1)
   simpa only [LinearMap.smul_apply, lower_pow_basis_rev,
     map_smul, smul_eq_mul, mul_assoc] using h
 
-/-- This computes `n!` times each antidiagonal entry of any invariant form.
+/-- This computes $`n!` times each antidiagonal entry of any invariant form.
 The identity remains valid when the factorial vanishes or is a zero divisor. -/
 theorem factorial_mul_apply_sl2StdBasis_rev_of_lieInvariant (i : Fin (n + 1)) :
     (n.factorial : K) * B (basis K n i) (basis K n i.rev) =
@@ -175,7 +181,7 @@ theorem apply_sl2StdBasis_eq_zero_of_lieInvariant (hreg : IsRegular (n.factorial
       rw [Nat.cast_sub (by omega : n ≤ (i : ℕ) + (j : ℕ)), Nat.cast_add]
       ring
 
-/-- An invariant bilinear form on `V(n)` has reflection sign `(-1)^n` under regularity of `n!`.
+/-- An invariant bilinear form on $`V(n)` has reflection sign $`(-1)^n` under regularity of $`n!`.
 The zero form and degree zero are included, without field or algebraic-closure hypotheses. -/
 theorem flip_eq_neg_one_pow_smul_of_lieInvariant_sl2Std (hreg : IsRegular (n.factorial : K)) :
     B.flip = (-1 : K) ^ n • B := by
@@ -217,20 +223,22 @@ end LinearMap.BilinForm
 
 /-! ### The explicit invariant form
 
-The form `TauCeti.Sl2Std.invariantForm` pairs `vᵢ` with `vₙ₋ᵢ` by `(-1)^i * i! * (n - i)!` and is
-zero elsewhere. All of its entries are integers, so it is defined over every commutative ring. -/
+The form {forward}`TauCeti.Sl2Std.invariantForm` pairs $`v_i` with $`v_{n-i}` by
+$`(-1)^i \cdot i! \cdot (n - i)!` and is zero elsewhere. All of its entries are integers, so it is
+defined over every commutative ring. -/
 
 namespace TauCeti.Sl2Std
 
 variable (K : Type*) [CommRing K] (n : ℕ)
 
-/-- **The explicit invariant form** `βₙ` on `V(n)`: in the coordinate basis it pairs `vᵢ` with
-`vₙ₋ᵢ` by `(-1)^i * i! * (n - i)!` and vanishes off the antidiagonal.
+/-- *The explicit invariant form* $`\beta_n` on $`V(n)`: in the coordinate basis it pairs $`v_i`
+with $`v_{n-i}` by $`(-1)^i \cdot i! \cdot (n - i)!` and vanishes off the antidiagonal.
 
-In the basis `wⱼ = fʲ v₀` of the `f`-string of the highest weight vector it takes the value
-`(-1)^j * (n!)^2` at `(wⱼ, wₙ₋ⱼ)` (`TauCeti.Sl2Std.invariantForm_lower_pow_basis_zero`), so when
-`n!` is invertible it is `(n!)^2` times the form normalised by `β(wⱼ, wₙ₋ⱼ) = (-1)^j`. The integral
-normalisation chosen here makes sense over every commutative ring. -/
+In the basis $`w_j = f^j v_0` of the $`f`-string of the highest weight vector it takes the value
+$`(-1)^j \cdot (n!)^2` at $`(w_j, w_{n-j})`
+({forward}`TauCeti.Sl2Std.invariantForm_lower_pow_basis_zero`), so when $`n!` is invertible it is
+$`(n!)^2` times the form normalised by $`\beta(w_j, w_{n-j}) = (-1)^j`. The integral normalisation
+chosen here makes sense over every commutative ring. -/
 noncomputable def invariantForm : LinearMap.BilinForm K (Sl2Std K n) :=
   LinearMap.mk₂ K
     (fun v w ↦ ∑ i : Fin (n + 1), (-1 : K) ^ (i : ℕ) * ((i : ℕ).factorial : K) *
@@ -254,8 +262,9 @@ theorem invariantForm_apply (v w : Sl2Std K n) :
       ((i : ℕ).factorial : K) * ((n - (i : ℕ)).factorial : K) * v i * w i.rev :=
   (rfl)
 
-/-- The explicit invariant form on two vectors of the coordinate basis indexed by `ℕ`: it pairs
-`vₐ` with `v_b` by `(-1)^a * a! * (n - a)!` when `a + b = n`, and vanishes otherwise. -/
+/-- The explicit invariant form on two vectors of the coordinate basis indexed by $`\mathbb{N}`: it
+pairs $`v_a` with $`v_b` by $`(-1)^a \cdot a! \cdot (n - a)!` when $`a + b = n`, and vanishes
+otherwise. -/
 @[simp]
 theorem invariantForm_basisVector (a b : ℕ) :
     invariantForm K n (basisVector K n a) (basisVector K n b) =
@@ -286,8 +295,8 @@ theorem invariantForm_basis (i j : Fin (n + 1)) :
   rw [← basisVector_eq_basis i.isLt, ← basisVector_eq_basis j.isLt]
   exact invariantForm_basisVector _ _
 
-/-- Two bilinear forms on `V(n)` agree once they agree on all pairs of coordinate basis vectors
-indexed by `ℕ` inside the weight string. -/
+/-- Two bilinear forms on $`V(n)` agree once they agree on all pairs of coordinate basis vectors
+indexed by $`\mathbb{N}` inside the weight string. -/
 private theorem bilinForm_ext_basisVector {B B' : LinearMap.BilinForm K (Sl2Std K n)}
     (h : ∀ a b, a ≤ n → b ≤ n →
       B (basisVector K n a) (basisVector K n b) = B' (basisVector K n a) (basisVector K n b)) :
@@ -296,8 +305,8 @@ private theorem bilinForm_ext_basisVector {B B' : LinearMap.BilinForm K (Sl2Std 
   rw [← basisVector_eq_basis i.isLt, ← basisVector_eq_basis j.isLt]
   exact h _ _ (Nat.le_of_lt_succ i.isLt) (Nat.le_of_lt_succ j.isLt)
 
-/-- An endomorphism `T` of `V(n)` is skew for a bilinear form once `B(T vₐ, v_b) = -B(vₐ, T v_b)`
-on the coordinate basis. -/
+/-- An endomorphism {lean}`T` of $`V(n)` is skew for a bilinear form once
+$`B(T v_a, v_b) = -B(v_a, T v_b)` on the coordinate basis. -/
 private theorem apply_apply_eq_neg_of_basisVector {B : LinearMap.BilinForm K (Sl2Std K n)}
     {T : Module.End K (Sl2Std K n)}
     (h : ∀ a b, a ≤ n → b ≤ n →
@@ -372,7 +381,7 @@ theorem invariantForm_diag_apply (v w : Sl2Std K n) :
     ring
   · simp
 
-/-- **The explicit form is `sl₂`-invariant**, over every commutative ring. -/
+/-- *The explicit form is $`sl_2`-invariant*, over every commutative ring. -/
 theorem lieInvariant_invariantForm :
     (invariantForm K n).lieInvariant (SpecialLinear.sl (Fin 2) K) := by
   intro x v w
@@ -392,7 +401,7 @@ theorem lieInvariant_invariantForm :
   | smul c x _ hx =>
     simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, hx, mul_neg]
 
-/-- **Reflection sign of the explicit form**: swapping the arguments multiplies it by `(-1)^n`,
+/-- *Reflection sign of the explicit form*: swapping the arguments multiplies it by $`(-1)^n`,
 over every commutative ring. -/
 theorem flip_invariantForm :
     (invariantForm K n).flip = (-1 : K) ^ n • invariantForm K n := by
@@ -436,7 +445,7 @@ theorem isAlt_invariantForm (hn : Odd n) : (invariantForm K n).IsAlt := by
     obtain ⟨k, rfl⟩ := hn
     omega
 
-/-- **The explicit invariant form is nondegenerate** when `n!` is regular, for instance over a
+/-- *The explicit invariant form is nondegenerate* when $`n!` is regular, for instance over a
 field of characteristic zero. -/
 theorem nondegenerate_invariantForm (hreg : IsRegular (n.factorial : K)) :
     (invariantForm K n).Nondegenerate := by
@@ -462,9 +471,9 @@ theorem nondegenerate_invariantForm (hreg : IsRegular (n.factorial : K)) :
   simpa only [LinearMap.BilinForm.flip_apply, LinearMap.smul_apply, smul_eq_mul, hw v,
     mul_zero] using h
 
-/-- **Normalisation along the `f`-string.** On the vectors `fʲ v₀` obtained by lowering the
-highest weight vector, the explicit form takes the value `(-1)^j * (n!)^2` at `(fʲ v₀, fᵏ v₀)` with
-`j + k = n`, and vanishes otherwise. -/
+/-- *Normalisation along the $`f`-string.* On the vectors $`f^j v_0` obtained by lowering the
+highest weight vector, the explicit form takes the value $`(-1)^j \cdot (n!)^2` at
+$`(f^j v_0, f^k v_0)` with $`j + k = n`, and vanishes otherwise. -/
 theorem invariantForm_lower_pow_basis_zero (j k : Fin (n + 1)) :
     invariantForm K n ((lower K n ^ (j : ℕ)) (basis K n 0)) ((lower K n ^ (k : ℕ)) (basis K n 0)) =
       if (j : ℕ) + (k : ℕ) = n then (-1 : K) ^ (j : ℕ) * (n.factorial : K) ^ 2 else 0 := by
@@ -482,8 +491,8 @@ theorem invariantForm_lower_pow_basis_zero (j k : Fin (n + 1)) :
       (n.descFactorial (j : ℕ) : K)) * hk + ((-1 : K) ^ (j : ℕ) * (n.factorial : K)) * hj
   · simp
 
-/-- **Uniqueness up to scale, over a ring.** When `n!` is regular, `n!` times any invariant form
-on `V(n)` is the explicit invariant form scaled by the entry `B(v₀, vₙ)`. -/
+/-- *Uniqueness up to scale, over a ring.* When $`n!` is regular, $`n!` times any invariant form
+on $`V(n)` is the explicit invariant form scaled by the entry $`B(v_0, v_n)`. -/
 theorem factorial_smul_eq_smul_invariantForm_of_lieInvariant
     {B : LinearMap.BilinForm K (Sl2Std K n)} (hB : B.lieInvariant (SpecialLinear.sl (Fin 2) K))
     (hreg : IsRegular (n.factorial : K)) :
@@ -497,7 +506,7 @@ theorem factorial_smul_eq_smul_invariantForm_of_lieInvariant
     ring
   · rw [B.apply_sl2StdBasis_eq_zero_of_lieInvariant hB hreg i j hij, mul_zero, mul_zero]
 
-/-- **Every invariant form on `V(n)` is a multiple of the explicit one** when `n!` is a unit, for
+/-- *Every invariant form on $`V(n)` is a multiple of the explicit one* when $`n!` is a unit, for
 instance over a field of characteristic zero. No irreducibility or algebraic closure is used. -/
 theorem exists_eq_smul_invariantForm_of_lieInvariant
     {B : LinearMap.BilinForm K (Sl2Std K n)} (hB : B.lieInvariant (SpecialLinear.sl (Fin 2) K))

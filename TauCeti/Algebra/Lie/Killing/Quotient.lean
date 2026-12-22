@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Algebra.Lie.Killing
 public import TauCeti.Algebra.Lie.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Killing quotients of supplements
 
-A Lie subalgebra `P` supplementing an ideal `I`, so that `I + P = L`, has quotient
-`P ⧸ (I ∩ P)` isomorphic to `L ⧸ I` by the first isomorphism theorem. Consequently the
-Killing property of `L ⧸ I` transfers to this quotient of `P`.
+A Lie subalgebra $`P` supplementing an ideal $`I`, so that $`I + P = L`, has quotient
+$`P / (I \cap P)` isomorphic to $`L / I` by the first isomorphism theorem. Consequently the
+Killing property of $`L / I` transfers to this quotient of $`P`.
 
 ## Main results
 
-* `LieIdeal.isKilling_quotient_comap_incl`: if `I + P = L` and `L ⧸ I` is Killing, so is
-  `P ⧸ (I ∩ P)`.
+* {forward}`LieIdeal.isKilling_quotient_comap_incl`: if $`I + P = L` and $`L / I` is Killing, so is
+  $`P / (I \cap P)`.
 -/
 
 public section
@@ -30,8 +33,8 @@ open LieAlgebra
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   (I : LieIdeal R L) {P : LieSubalgebra R L}
 
-/-- A Lie subalgebra `P` supplementing an ideal `I` with Killing quotient has Killing quotient by
-`I ∩ P`, since `P ⧸ (I ∩ P)` is isomorphic to `L ⧸ I`. -/
+/-- A Lie subalgebra {lean}`P` supplementing an ideal {lean}`I` with Killing quotient has Killing
+quotient by $`I \cap P`, since $`P / (I \cap P)` is isomorphic to $`L / I`. -/
 theorem isKilling_quotient_comap_incl [IsKilling R (L ⧸ I)]
     (hIP : Codisjoint I.toSubmodule P.toSubmodule) : IsKilling R (P ⧸ I.comap P.incl) := by
   rw [← I.ker_mkQ_comp_incl]

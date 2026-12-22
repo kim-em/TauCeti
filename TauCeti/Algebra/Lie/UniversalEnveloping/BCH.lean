@@ -9,41 +9,45 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.GradedComul
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Primitive
 public import TauCeti.RingTheory.Nilpotent.Exp.Ideal
 public import TauCeti.RingTheory.Nilpotent.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baker–Campbell–Hausdorff products in truncated enveloping algebras
 
-Let `L` be a Lie algebra with a grading by `ℕ`, and let `F` be the total-degree filtration of its
-enveloping algebra `U`. In the truncation `U ⧸ F (c + 1)` every Lie element `x` of positive
-degree has a nilpotent class, so the finite exponential `exp x` is defined. This file proves that
-the product of two such exponentials is again the exponential of a Lie element: for `x` and `y`
-in a positively graded rational Lie algebra there is `b` with `exp b = exp x * exp y` in
-`U ⧸ F (c + 1)`. Applied to the free Lie algebra on two generators, this is the existence of the
-Baker–Campbell–Hausdorff element of class `c`.
+Let $`L` be a Lie algebra with a grading by $`\mathbb{N}`, and let $`F` be the total-degree
+filtration of its enveloping algebra $`U`. In the truncation $`U / F (c + 1)` every Lie element $`x`
+of positive degree has a nilpotent class, so the finite exponential $`\exp x` is defined. This file
+proves that the product of two such exponentials is again the exponential of a Lie element: for $`x`
+and $`y` in a positively graded rational Lie algebra there is $`b` with
+$`\exp b = \exp x \cdot \exp y` in $`U / F (c + 1)`. Applied to the free Lie algebra on two
+generators, this is the existence of the Baker–Campbell–Hausdorff element of class $`c`.
 
-The proof is Friedrichs' criterion in truncated form. The comultiplication of `U` induces an
-algebra map from `U ⧸ F (c + 1)` to the quotient of `U ⊗ U` by the order-`(c + 1)` term of its
-total-degree filtration. It sends `exp x * exp y` to the product of its images under the two
-inclusions, which commute, so it sends the logarithm of `exp x * exp y` to the sum of the images
-of that logarithm under the two inclusions. A representative `u` of the logarithm therefore
-satisfies `Δ u = 1 ⊗ u + u ⊗ 1` modulo filtration order `c + 1`. Its homogeneous components of
-degree at most `c` are then primitive, hence Lie elements, because over a rational algebra
-primitive elements of an enveloping algebra are exactly the image of the Lie algebra.
+The proof is Friedrichs' criterion in truncated form. The comultiplication of $`U` induces an
+algebra map from $`U / F (c + 1)` to the quotient of $`U \otimes U` by the order-$`(c + 1)` term of
+its total-degree filtration. It sends $`\exp x \cdot \exp y` to the product of its images under the
+two inclusions, which commute, so it sends the logarithm of $`\exp x \cdot \exp y` to the sum of the
+images of that logarithm under the two inclusions. A representative $`u` of the logarithm therefore
+satisfies $`\Delta u = 1 \otimes u + u \otimes 1` modulo filtration order $`c + 1`. Its homogeneous
+components of degree at most $`c` are then primitive, hence Lie elements, because over a rational
+algebra primitive elements of an enveloping algebra are exactly the image of the Lie algebra.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.exists_ι_sub_mem_of_comul_sub_mem`: over a commutative
-  rational algebra, an element whose comultiplication agrees with `1 ⊗ u + u ⊗ 1` modulo
-  filtration order `k` agrees with a Lie element modulo filtration order `k`.
-* `TauCeti.UniversalEnvelopingAlgebra.exists_exp_ι_eq_exp_mul_exp`: in the truncated enveloping
-  algebra of a positively graded rational Lie algebra, a product of two exponentials of Lie
-  elements is the exponential of a Lie element.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.exists_ι_sub_mem_of_comul_sub_mem`: over a
+  commutative rational algebra, an element whose comultiplication agrees with
+  $`1 \otimes u + u \otimes 1` modulo filtration order $`k` agrees with a Lie element modulo
+  filtration order $`k`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.exists_exp_ι_eq_exp_mul_exp`: in the truncated
+  enveloping algebra of a positively graded rational Lie algebra, a product of two exponentials of
+  Lie elements is the exponential of a Lie element.
 
 ## References
 
-* K. O. Friedrichs, *Mathematical aspects of the quantum theory of fields V*, Comm. Pure Appl.
+* K. O. Friedrichs, _Mathematical aspects of the quantum theory of fields V_, Comm. Pure Appl.
   Math. 6 (1953).
-* C. Reutenauer, *Free Lie Algebras*, Oxford University Press (1993), §3.1, for the derivation
+* C. Reutenauer, _Free Lie Algebras_, Oxford University Press (1993), §3.1, for the derivation
   of the Baker–Campbell–Hausdorff formula from Friedrichs' criterion.
 -/
 
@@ -66,9 +70,10 @@ local notation "π" => _root_.GradedAlgebra.proj (homogeneousSubmodule ℒ)
 local notation "𝓕" => degreeFiltration ℒ (Nat.castAddMonoidHom ℤ)
   (fun n hn => absurd hn (not_lt.mpr (Int.natCast_nonneg n)))
 
-/-- **Truncated Friedrichs criterion.** Over a commutative rational algebra, if the
-comultiplication of `u` agrees with `1 ⊗ u + u ⊗ 1` modulo the order-`k` term of the total-degree
-filtration of `U ⊗ U`, then `u` agrees with a Lie element modulo filtration order `k`. -/
+/-- *Truncated Friedrichs criterion.* Over a commutative rational algebra, if the comultiplication
+of {lean}`u` agrees with $`1 \otimes u + u \otimes 1` modulo the order-{lean}`k` term of the
+total-degree filtration of $`U \otimes U`, then {lean}`u` agrees with a Lie element modulo
+filtration order {lean}`k`. -/
 theorem exists_ι_sub_mem_of_comul_sub_mem {u : U} {k : ℕ}
     (hu : Coalgebra.comul (R := R) u - (1 ⊗ₜ[R] u + u ⊗ₜ[R] 1) ∈
       ((𝓕).tensorProduct R 𝓕).ideal k) :
@@ -104,9 +109,11 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℚ L]
 local notation "U" => _root_.UniversalEnvelopingAlgebra ℚ L
 local notation "ι" => _root_.UniversalEnvelopingAlgebra.ι ℚ
 
-/-- Let `I` and `K` be two-sided ideals of `U` and `U ⊗ U` such that the comultiplication and
-both tensor inclusions send `I` into `K`. If `x` and `y` have nilpotent classes modulo `I` and `u`
-represents the logarithm of `exp x * exp y` modulo `I`, then `Δ u = 1 ⊗ u + u ⊗ 1` modulo `K`. -/
+/-- Let {lean}`I` and {lean}`K` be two-sided ideals of $`U` and $`U \otimes U` such that the
+comultiplication and both tensor inclusions send {lean}`I` into {lean}`K`. If {lean}`x` and
+{lean}`y` have nilpotent classes modulo {lean}`I` and {lean}`u` represents the logarithm of
+$`\exp x \cdot \exp y` modulo {lean}`I`, then $`\Delta u = 1 \otimes u + u \otimes 1` modulo
+{lean}`K`. -/
 private theorem comul_sub_mem_of_mk_eq_log (I : Ideal U) [I.IsTwoSided]
     (K : Ideal (U ⊗[ℚ] U)) [K.IsTwoSided] (hΔ : I ≤ K.comap (Bialgebra.comulAlgHom ℚ U))
     (hl : I ≤ K.comap (Algebra.TensorProduct.includeLeft : U →ₐ[ℚ] U ⊗[ℚ] U))
@@ -163,10 +170,10 @@ variable (ℒ : ℕ → Submodule ℚ L) [GradedLieAlgebra ℒ]
 local notation "𝓕" => degreeFiltration ℒ (Nat.castAddMonoidHom ℤ)
   (fun n hn => absurd hn (not_lt.mpr (Int.natCast_nonneg n)))
 
-/-- **Exponentials in a truncated enveloping algebra.** For a positively graded Lie algebra over
-`ℚ`, in the quotient of the enveloping algebra by the order-`(c + 1)` term of its total-degree
-filtration, a product of the exponentials of two Lie elements is the exponential of a Lie
-element. -/
+/-- *Exponentials in a truncated enveloping algebra.* For a positively graded Lie algebra over
+$`\mathbb{Q}`, in the quotient of the enveloping algebra by the order-$`(c + 1)` term of its
+total-degree filtration, a product of the exponentials of two Lie elements is the exponential of a
+Lie element. -/
 theorem exists_exp_ι_eq_exp_mul_exp (hpos : ℒ 0 = ⊥) (c : ℕ) (x y : L) :
     ∃ b : L, IsNilpotent.exp (Ideal.Quotient.mk ((𝓕).ideal (c + 1)) (ι b)) =
       IsNilpotent.exp (Ideal.Quotient.mk ((𝓕).ideal (c + 1)) (ι x)) *

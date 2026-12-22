@@ -10,104 +10,121 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Abelian
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Antipode
 public import TauCeti.Algebra.Lie.UniversalEnveloping.CenterEigenspace
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal characters and generalized infinitesimal characters
 
-Let `M` be a module over a Lie algebra `L` over a commutative ring `R`, and let
-`Z = Z(U(L))` be the centre of the universal enveloping algebra. The centre acts on `M` through
-the `R`-algebra homomorphism `TauCeti.UniversalEnvelopingAlgebra.centralAction`, by operators
-commuting with the Lie action. For an algebra character `χ : Z →ₐ[R] R`, the module **has
-infinitesimal character `χ`** (`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter`)
-when every `z ∈ Z` acts by the scalar `χ z`, that is when the centre eigenspace
-`TauCeti.UniversalEnvelopingAlgebra.centerEigenspace R L M χ` is everything. This predicate is
-preserved by homomorphisms of Lie modules: it passes to Lie submodules and quotients, and more
-generally along injective and surjective homomorphisms. The zero module has every infinitesimal
-character, so uniqueness of the infinitesimal character needs a nonzero module
-(`HasInfinitesimalCharacter.eq`, for a module without `R`-torsion).
+Let $`M` be a module over a Lie algebra $`L` over a commutative ring $`R`, and let $`Z = Z(U(L))` be
+the centre of the universal enveloping algebra. The centre acts on $`M` through the $`R`-algebra
+homomorphism {forward}`TauCeti.UniversalEnvelopingAlgebra.centralAction`, by operators commuting
+with the Lie action. For an algebra character $`\chi`, an $`R`-algebra homomorphism from $`Z` to
+$`R`, the module *has infinitesimal character $`\chi`*
+({forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter`) when every $`z \in Z` acts
+by the scalar $`\chi z`, that is when the centre eigenspace
+{name}`TauCeti.UniversalEnvelopingAlgebra.centerEigenspace` of $`M` for $`\chi` is everything. This
+predicate is preserved by homomorphisms of Lie modules: it passes to Lie submodules and quotients,
+and more generally along injective and surjective homomorphisms. The zero module has every
+infinitesimal character, so uniqueness of the infinitesimal character needs a nonzero module
+({forward (full := TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.eq)}`HasInfinitesimalCharacter.eq`,
+for a module without $`R`-torsion).
 
 Extensions of such modules need not have an infinitesimal character: the two-by-two Jordan block
-with eigenvalue `c` for the one-dimensional abelian Lie algebra is not scalar. What survives is
-**generalized `χ`-finiteness**: every vector is annihilated by some power of the ideal `ker χ` of
-`Z`. The vectors with this property form the Lie submodule
-`TauCeti.UniversalEnvelopingAlgebra.generalizedCharacter R L M χ`. The power is allowed to depend
-on the vector; asking for one power of `ker χ` that annihilates the whole module is a stronger,
-uniform condition (`TauCeti.UniversalEnvelopingAlgebra.isGeneralizedCharacterFinite_of_pow`).
-Generalized `χ`-finiteness passes to Lie submodules and quotients, and more generally along
-injective and surjective homomorphisms of Lie modules.
+with eigenvalue $`c` for the one-dimensional abelian Lie algebra is not scalar. What survives is
+*generalized $`\chi`-finiteness*: every vector is annihilated by some power of the ideal
+$`\ker \chi` of $`Z`. The vectors with this property form the Lie submodule
+{forward}`TauCeti.UniversalEnvelopingAlgebra.generalizedCharacter` of $`M` for $`\chi`. The power is
+allowed to depend on the vector; asking for one power of $`\ker \chi` that annihilates the whole
+module is a stronger, uniform condition
+({forward}`TauCeti.UniversalEnvelopingAlgebra.isGeneralizedCharacterFinite_of_pow`). Generalized
+$`\chi`-finiteness passes to Lie submodules and quotients, and more generally along injective and
+surjective homomorphisms of Lie modules.
 
-On the dual module the centre acts through the antipode, the principal anti-automorphism of
-`U(L)` extending `x ↦ -x` on `L`, which maps `Z` to itself and is an algebra automorphism there
-(`UniversalEnvelopingAlgebra.centerAntipode`). So the dual of a module with infinitesimal
-character `χ` has infinitesimal character
-`TauCeti.UniversalEnvelopingAlgebra.dualCharacter χ = χ ∘ antipode`, and the uniform annihilation
-by a power of `ker χ` dualizes in the same way. On a central element of degree one the dual
-character is the negative: on the central one-dimensional Lie algebra a scalar action `2`
-dualizes to `-2`.
+On the dual module the centre acts through the antipode, the principal anti-automorphism of $`U(L)`
+extending $`x \mapsto -x` on $`L`, which maps $`Z` to itself and is an algebra automorphism there
+({name}`UniversalEnvelopingAlgebra.centerAntipode`). So the dual of a module with infinitesimal
+character $`\chi` has infinitesimal character $`\chi \circ \operatorname{antipode}`
+({forward}`TauCeti.UniversalEnvelopingAlgebra.dualCharacter` of $`\chi`), and the uniform
+annihilation by a power of $`\ker \chi` dualizes in the same way. On a central element of degree
+one the dual character is the negative: on the central one-dimensional Lie algebra a scalar action
+$`2` dualizes to $`-2`.
 
-Every Lie algebra homomorphism `f : L → R` extends to `U(L)`, and restricting to the centre gives
-the character `TauCeti.UniversalEnvelopingAlgebra.liftCharacter f`, which takes the value `f y` on
-a central generator `ι y`. For an abelian Lie algebra every element of `U(L)` is central and every
-linear functional is a Lie algebra homomorphism, so every linear functional is the restriction to
-`L` of an infinitesimal character; for `gl₁` this says that every scalar is the value of an
-infinitesimal character on the generator.
+Every Lie algebra homomorphism $`f : L \to R` extends to $`U(L)`, and restricting to the centre
+gives the character {forward_lean}`TauCeti.UniversalEnvelopingAlgebra.liftCharacter f`, which takes
+the value $`f(y)` on a central generator $`\iota y`. For an abelian Lie algebra every element of
+$`U(L)` is central and every linear functional is a Lie algebra homomorphism, so every linear
+functional is the restriction to $`L` of an infinitesimal character; for $`gl_1` this says that
+every scalar is the value of an infinitesimal character on the generator.
 
-If `L` acts on `M` through a Lie algebra homomorphism `f : L → R`, that is `⁅y, m⁆ = f y • m`,
-then every `u ∈ U(L)` acts by the scalar `lift f u`
-(`LieHom.representation_apply_of_lie_eq_smul`, in
-`TauCeti/Algebra/Lie/UniversalEnveloping/Basic.lean`), so `M` has the infinitesimal
-character `liftCharacter R L f` extending `f`
-(`HasInfinitesimalCharacter.of_lie_eq_smul`); the trivial module is the case `f = 0`. The values
-of these characters on the trace-form Casimir of `gl n` are computed in
-`TauCeti/Algebra/Lie/GeneralLinear/InfinitesimalCharacter.lean`.
+If $`L` acts on $`M` through a Lie algebra homomorphism $`f : L \to R`, that is
+$`[y, m] = f(y) \cdot m`, then every $`u \in U(L)` acts by the scalar $`\operatorname{lift}(f)(u)`
+({name}`LieHom.representation_apply_of_lie_eq_smul`, in
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Basic`), so $`M` has the infinitesimal character
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.liftCharacter)}`liftCharacter` of $`R`, $`L`
+and $`f` extending $`f`
+({forward (full := TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.of_lie_eq_smul)}`HasInfinitesimalCharacter.of_lie_eq_smul`);
+the trivial module is the case $`f = 0`. The values of these characters on the trace-form Casimir of
+$`\operatorname{gl}(n)` are computed in
+{module -checked}`TauCeti.Algebra.Lie.GeneralLinear.InfinitesimalCharacter`.
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.centralAction`: the action of `Z(U(L))` on a Lie module.
-* `TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter`: every central element acts by
-  the scalar `χ z`.
-* `TauCeti.UniversalEnvelopingAlgebra.generalizedCharacter`: the Lie submodule of vectors
-  annihilated by some power of `ker χ`.
-* `TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite`: every vector is annihilated
-  by some power of `ker χ`.
-* `TauCeti.UniversalEnvelopingAlgebra.dualCharacter`: the character `χ ∘ antipode` of the dual
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centralAction`: the action of $`Z(U(L))` on a Lie
   module.
-* `TauCeti.UniversalEnvelopingAlgebra.liftCharacter`: the character of the centre of `U(L)`
-  extending a Lie algebra homomorphism `L → R`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter`: every central element
+  acts by the scalar $`\chi z`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.generalizedCharacter`: the Lie submodule of vectors
+  annihilated by some power of $`\ker \chi`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite`: every vector is
+  annihilated by some power of $`\ker \chi`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.dualCharacter`: the character
+  $`\chi \circ \operatorname{antipode}` of the dual module.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.liftCharacter`: the character of the centre of
+  $`U(L)` extending a Lie algebra homomorphism $`L \to R`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.hasInfinitesimalCharacter_iff`,
-  `TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.apply`: the defining property.
-* `TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.ker_le_annihilator`: for a
-  compatible `U(L)`-module structure, the ideal `ker χ` of the centre acts by zero.
-* `TauCeti.UniversalEnvelopingAlgebra.hasInfinitesimalCharacter_iff_centerEigenspace_eq_top`.
-* `TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.of_injective`, `.of_surjective`,
-  `.lieSubmodule`, `.quotient`: invariance under homomorphisms of Lie modules.
-* `TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.eq`: uniqueness for a nonzero
-  torsion-free module.
-* `TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.dual`: the dual of a module with
-  infinitesimal character `χ` has infinitesimal character `dualCharacter χ`.
-* `TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.of_lie_eq_smul`,
-  `TauCeti.UniversalEnvelopingAlgebra.hasInfinitesimalCharacter_of_isTrivial`: modules on which
-  `L` acts through a character.
-* `TauCeti.UniversalEnvelopingAlgebra.centerEigenspace_le_generalizedCharacter`: an infinitesimal
-  character is a generalized one.
-* `TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite.of_injective`,
-  `TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite.of_surjective`,
-  `TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite.lieSubmodule`, `.quotient` and
-  `.subquotient`: closure under subquotients.
-* `TauCeti.UniversalEnvelopingAlgebra.centerEigenspace_dual_eq_top`: the dual of a module with
-  infinitesimal character `χ` has infinitesimal character `dualCharacter χ`.
-* `TauCeti.UniversalEnvelopingAlgebra.centralAction_dual_eq_zero_of_mem_pow`: uniform
-  annihilation by a power of `ker χ` dualizes.
-* `TauCeti.UniversalEnvelopingAlgebra.dualCharacter_ι`: on a central element of degree one the
-  dual character is the negative.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.hasInfinitesimalCharacter_iff`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.apply`: the defining
+  property.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.ker_le_annihilator`: for a
+  compatible $`U(L)`-module structure, the ideal $`\ker \chi` of the centre acts by zero.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.hasInfinitesimalCharacter_iff_centerEigenspace_eq_top`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.of_injective`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.of_surjective`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.lieSubmodule`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.quotient`: invariance under
+  homomorphisms of Lie modules.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.eq`: uniqueness for a
+  nonzero torsion-free module.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.dual`: the dual of a module
+  with infinitesimal character $`\chi` has infinitesimal character
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.dualCharacter)}`dualCharacter` of $`\chi`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.HasInfinitesimalCharacter.of_lie_eq_smul`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.hasInfinitesimalCharacter_of_isTrivial`: modules on
+  which $`L` acts through a character.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerEigenspace_le_generalizedCharacter`: an
+  infinitesimal character is a generalized one.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite.of_injective`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite.of_surjective`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite.lieSubmodule`,
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite.quotient` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.IsGeneralizedCharacterFinite.subquotient`: closure
+  under subquotients.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerEigenspace_dual_eq_top`: the dual of a module
+  with infinitesimal character $`\chi` has infinitesimal character
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.dualCharacter)}`dualCharacter` of $`\chi`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centralAction_dual_eq_zero_of_mem_pow`: uniform
+  annihilation by a power of $`\ker \chi` dualizes.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.dualCharacter_ι`: on a central element of degree one
+  the dual character is the negative.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
-  Math. **199** (2014), §4.1.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
+  Math. *199* (2014), §4.1.
 -/
 
 public section
@@ -127,7 +144,7 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
 /-! ### The action of the centre -/
 
-/-- The action of the centre `Z(U(L))` of the enveloping algebra on a Lie module, as an algebra
+/-- The action of the centre $`Z(U(L))` of the enveloping algebra on a Lie module, as an algebra
 homomorphism to the endomorphisms of the module. -/
 noncomputable def centralAction : Subalgebra.center R U →ₐ[R] End R M :=
   (representation R L M).comp (Subalgebra.center R U).val
@@ -152,8 +169,8 @@ theorem map_centralAction (f : M →ₗ⁅R,L⁆ N) (z : Subalgebra.center R U) 
 /-! ### Generalized characters -/
 
 variable (R L M) in
-/-- The **generalized `χ`-eigenspace** of the centre: the Lie submodule of vectors annihilated by
-some power of the ideal `ker χ` of `Z(U(L))`. The power may depend on the vector. -/
+/-- The *generalized {lean}`χ`-eigenspace* of the centre: the Lie submodule of vectors annihilated
+by some power of the ideal $`\ker \chi` of $`Z(U(L))`. The power may depend on the vector. -/
 noncomputable def generalizedCharacter (χ : Subalgebra.center R U →ₐ[R] R) :
     LieSubmodule R L M where
   carrier :=
@@ -172,7 +189,7 @@ noncomputable def generalizedCharacter (χ : Subalgebra.center R U →ₐ[R] R) 
     rintro y m ⟨n, h⟩
     exact ⟨n, fun z hz => by rw [centralAction_lie, h z hz, lie_zero]⟩
 
-/-- A vector lies in the generalized `χ`-eigenspace exactly when some power of `ker χ`
+/-- A vector lies in the generalized {lean}`χ`-eigenspace exactly when some power of $`\ker \chi`
 annihilates it. -/
 @[simp]
 theorem mem_generalizedCharacter {χ : Subalgebra.center R U →ₐ[R] R} {m : M} :
@@ -181,8 +198,8 @@ theorem mem_generalizedCharacter {χ : Subalgebra.center R U →ₐ[R] R} {m : M
         centralAction R L M z m = 0 :=
   Iff.rfl
 
-/-- **An infinitesimal character is a generalized character**: an eigenvector of the centre for
-`χ` is annihilated by `ker χ` itself. -/
+/-- *An infinitesimal character is a generalized character*: an eigenvector of the centre for
+{lean}`χ` is annihilated by $`\ker \chi` itself. -/
 theorem centerEigenspace_le_generalizedCharacter (χ : Subalgebra.center R U →ₐ[R] R) :
     centerEigenspace R L M χ ≤ generalizedCharacter R L M χ := by
   intro m hm
@@ -190,8 +207,8 @@ theorem centerEigenspace_le_generalizedCharacter (χ : Subalgebra.center R U →
   rw [pow_one, RingHom.mem_ker, RingHom.coe_coe] at hz
   rw [centralAction_apply, mem_centerEigenspace.mp hm z, hz, zero_smul]
 
-/-- A homomorphism of Lie modules carries the generalized `χ`-eigenspace into the generalized
-`χ`-eigenspace. -/
+/-- A homomorphism of Lie modules carries the generalized {lean}`χ`-eigenspace into the generalized
+{lean}`χ`-eigenspace. -/
 theorem _root_.LieModuleHom.map_generalizedCharacter_le (f : M →ₗ⁅R,L⁆ N)
     (χ : Subalgebra.center R U →ₐ[R] R) :
     (generalizedCharacter R L M χ).map f ≤ generalizedCharacter R L N χ := by
@@ -201,14 +218,14 @@ theorem _root_.LieModuleHom.map_generalizedCharacter_le (f : M →ₗ⁅R,L⁆ N
   rw [LieModuleHom.coe_toLinearMap, ← map_centralAction, h z hz, map_zero]
 
 variable (R L M) in
-/-- **Generalized `χ`-finiteness**: every vector of the Lie module is annihilated by some power
-of the ideal `ker χ` of `Z(U(L))`. The power may depend on the vector, as for a direct sum of
+/-- *Generalized {lean}`χ`-finiteness*: every vector of the Lie module is annihilated by some power
+of the ideal $`\ker \chi` of $`Z(U(L))`. The power may depend on the vector, as for a direct sum of
 Jordan blocks of unbounded size. -/
 def IsGeneralizedCharacterFinite (χ : Subalgebra.center R U →ₐ[R] R) : Prop :=
   ∀ m : M, ∃ n : ℕ, ∀ z ∈ RingHom.ker (χ : Subalgebra.center R U →+* R) ^ n,
     centralAction R L M z m = 0
 
-/-- A module is generalized `χ`-finite exactly when its generalized `χ`-eigenspace is
+/-- A module is generalized {lean}`χ`-finite exactly when its generalized {lean}`χ`-eigenspace is
 everything. -/
 theorem isGeneralizedCharacterFinite_iff_generalizedCharacter_eq_top
     {χ : Subalgebra.center R U →ₐ[R] R} :
@@ -216,15 +233,15 @@ theorem isGeneralizedCharacterFinite_iff_generalizedCharacter_eq_top
   rw [eq_top_iff]
   exact ⟨fun h m _ => h m, fun h m => h (LieSubmodule.mem_top m)⟩
 
-/-- A module with infinitesimal character `χ` is generalized `χ`-finite. -/
+/-- A module with infinitesimal character {lean}`χ` is generalized {lean}`χ`-finite. -/
 theorem isGeneralizedCharacterFinite_of_centerEigenspace_eq_top
     {χ : Subalgebra.center R U →ₐ[R] R} (h : centerEigenspace R L M χ = ⊤) :
     IsGeneralizedCharacterFinite R L M χ := by
   rw [isGeneralizedCharacterFinite_iff_generalizedCharacter_eq_top, eq_top_iff, ← h]
   exact centerEigenspace_le_generalizedCharacter χ
 
-/-- **Uniform annihilation implies generalized `χ`-finiteness**: if one power of `ker χ`
-annihilates the whole module, every vector is annihilated by a power of `ker χ`. -/
+/-- *Uniform annihilation implies generalized {lean}`χ`-finiteness*: if one power of $`\ker \chi`
+annihilates the whole module, every vector is annihilated by a power of $`\ker \chi`. -/
 theorem isGeneralizedCharacterFinite_of_pow {χ : Subalgebra.center R U →ₐ[R] R} (n : ℕ)
     (h : ∀ z ∈ RingHom.ker (χ : Subalgebra.center R U →+* R) ^ n, centralAction R L M z = 0) :
     IsGeneralizedCharacterFinite R L M χ :=
@@ -232,7 +249,7 @@ theorem isGeneralizedCharacterFinite_of_pow {χ : Subalgebra.center R U →ₐ[R
 
 namespace IsGeneralizedCharacterFinite
 
-/-- Generalized `χ`-finiteness passes along an injective homomorphism of Lie modules, in
+/-- Generalized {lean}`χ`-finiteness passes along an injective homomorphism of Lie modules, in
 particular to Lie submodules. -/
 theorem of_injective {χ : Subalgebra.center R U →ₐ[R] R}
     (h : IsGeneralizedCharacterFinite R L M χ) (f : N →ₗ⁅R,L⁆ M)
@@ -241,7 +258,7 @@ theorem of_injective {χ : Subalgebra.center R U →ₐ[R] R}
   obtain ⟨n, hn⟩ := h (f m)
   exact ⟨n, fun z hz => hf <| by rw [map_centralAction, hn z hz, map_zero]⟩
 
-/-- Generalized `χ`-finiteness passes along a surjective homomorphism of Lie modules, in
+/-- Generalized {lean}`χ`-finiteness passes along a surjective homomorphism of Lie modules, in
 particular to quotients. -/
 theorem of_surjective {χ : Subalgebra.center R U →ₐ[R] R}
     (h : IsGeneralizedCharacterFinite R L M χ) (f : M →ₗ⁅R,L⁆ N)
@@ -251,21 +268,21 @@ theorem of_surjective {χ : Subalgebra.center R U →ₐ[R] R}
   obtain ⟨n, hn⟩ := h m
   exact ⟨n, fun z hz => by rw [← map_centralAction, hn z hz, map_zero]⟩
 
-/-- A Lie submodule of a generalized `χ`-finite module is generalized `χ`-finite. -/
+/-- A Lie submodule of a generalized {lean}`χ`-finite module is generalized {lean}`χ`-finite. -/
 theorem lieSubmodule {χ : Subalgebra.center R U →ₐ[R] R}
     (h : IsGeneralizedCharacterFinite R L M χ) (P : LieSubmodule R L M) :
     IsGeneralizedCharacterFinite R L P χ :=
   h.of_injective P.incl Subtype.val_injective
 
-/-- A quotient of a generalized `χ`-finite module by a Lie submodule is generalized
-`χ`-finite. -/
+/-- A quotient of a generalized {lean}`χ`-finite module by a Lie submodule is generalized
+{lean}`χ`-finite. -/
 theorem quotient {χ : Subalgebra.center R U →ₐ[R] R}
     (h : IsGeneralizedCharacterFinite R L M χ) (P : LieSubmodule R L M) :
     IsGeneralizedCharacterFinite R L (M ⧸ P) χ :=
   h.of_surjective (LieSubmodule.Quotient.mk' P) (LieSubmodule.Quotient.surjective_mk' P)
 
-/-- A subquotient `P / Q` of a generalized `χ`-finite module, for Lie submodules `Q ≤ P`,
-presented as a quotient of `P`, is generalized `χ`-finite. -/
+/-- A subquotient $`P / Q` of a generalized {lean}`χ`-finite module, for Lie submodules $`Q \le P`,
+presented as a quotient of {lean}`P`, is generalized {lean}`χ`-finite. -/
 theorem subquotient {χ : Subalgebra.center R U →ₐ[R] R}
     (h : IsGeneralizedCharacterFinite R L M χ) (P : LieSubmodule R L M)
     (Q : LieSubmodule R L P) : IsGeneralizedCharacterFinite R L (P ⧸ Q) χ :=
@@ -275,8 +292,9 @@ end IsGeneralizedCharacterFinite
 
 /-! ### The dual character -/
 
-/-- The **dual character** `χ ∘ antipode` of a character of the centre of `U(L)`: the centre acts
-on the dual of a module with infinitesimal character `χ` through it. -/
+/-- The *dual character* $`\chi \circ \operatorname{antipode}` of a character of the centre of
+$`U(L)`: the centre acts on the dual of a module with infinitesimal character {lean}`χ` through it.
+-/
 noncomputable def dualCharacter (χ : Subalgebra.center R U →ₐ[R] R) :
     Subalgebra.center R U →ₐ[R] R :=
   χ.comp (_root_.UniversalEnvelopingAlgebra.centerAntipode R).toAlgHom
@@ -292,8 +310,8 @@ theorem dualCharacter_dualCharacter (χ : Subalgebra.center R U →ₐ[R] R) :
     dualCharacter (dualCharacter χ) = χ :=
   AlgHom.ext fun z => by simp
 
-/-- **The dual character negates central elements of degree one.** On the central
-one-dimensional Lie algebra a scalar action `2` dualizes to `-2`. -/
+/-- *The dual character negates central elements of degree one.* On the central
+one-dimensional Lie algebra a scalar action $`2` dualizes to $`-2`. -/
 theorem dualCharacter_ι (χ : Subalgebra.center R U →ₐ[R] R) {y : L}
     (hy : _root_.UniversalEnvelopingAlgebra.ι R y ∈ Subalgebra.center R U) :
     dualCharacter χ ⟨_, hy⟩ = -χ ⟨_, hy⟩ := by
@@ -310,8 +328,8 @@ theorem centralAction_dual_apply (z : Subalgebra.center R U) (φ : Dual R M) (m 
     hopfAlgebraStructAntipode_eq_antipode, centralAction_apply,
     _root_.UniversalEnvelopingAlgebra.coe_centerAntipode]
 
-/-- **The dual of a module with infinitesimal character `χ` has infinitesimal character
-`dualCharacter χ`.** -/
+/-- *The dual of a module with infinitesimal character {lean}`χ` has infinitesimal character
+{lean}`dualCharacter χ`.* -/
 theorem centerEigenspace_dual_eq_top {χ : Subalgebra.center R U →ₐ[R] R}
     (h : centerEigenspace R L M χ = ⊤) :
     centerEigenspace R L (Dual R M) (dualCharacter χ) = ⊤ := by
@@ -321,9 +339,10 @@ theorem centerEigenspace_dual_eq_top {χ : Subalgebra.center R U →ₐ[R] R}
   rw [← centralAction_apply, centralAction_dual_apply, centralAction_apply, h, map_smul,
     dualCharacter_apply, LinearMap.smul_apply]
 
-/-- **Uniform annihilation by a power of `ker χ` dualizes**: if `(ker χ)ⁿ` annihilates `M`, then
-`(ker (dualCharacter χ))ⁿ` annihilates the dual module. Generalized `χ`-finiteness with a power
-depending on the vector does not dualize in this way, since a functional sees every vector. -/
+/-- *Uniform annihilation by a power of $`\ker \chi` dualizes*: if $`(\ker \chi)^n` annihilates
+{lean}`M`, then $`(\ker(\operatorname{dualCharacter}(\chi)))^n` annihilates the dual module.
+Generalized {lean}`χ`-finiteness with a power depending on the vector does not dualize in this way,
+since a functional sees every vector. -/
 theorem centralAction_dual_eq_zero_of_mem_pow {χ : Subalgebra.center R U →ₐ[R] R} {n : ℕ}
     (h : ∀ z ∈ RingHom.ker (χ : Subalgebra.center R U →+* R) ^ n, centralAction R L M z = 0)
     {z : Subalgebra.center R U}
@@ -354,37 +373,37 @@ section LiftCharacter
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R L) in
-/-- The **infinitesimal character extending a Lie algebra homomorphism** `f : L → R`: the algebra
-homomorphism `U(L) → R` extending `f`, restricted to the centre. -/
+/-- The *infinitesimal character extending a Lie algebra homomorphism* $`f : L \to R`: the algebra
+homomorphism $`U(L) \to R` extending {lean}`f`, restricted to the centre. -/
 noncomputable def liftCharacter (f : LieAlgebra.LieCharacter R L) :
     Subalgebra.center R U →ₐ[R] R :=
   (_root_.UniversalEnvelopingAlgebra.lift R f).comp (Subalgebra.center R U).val
 
-/-- The character extending a Lie algebra homomorphism `f` is the lift of `f` to `U(L)`, evaluated
-on the centre. -/
+/-- The character extending a Lie algebra homomorphism {lean}`f` is the lift of {lean}`f` to
+$`U(L)`, evaluated on the centre. -/
 @[simp]
 theorem liftCharacter_apply (f : LieAlgebra.LieCharacter R L) (z : Subalgebra.center R U) :
     liftCharacter R L f z = _root_.UniversalEnvelopingAlgebra.lift R f (z : U) :=
   (rfl)
 
-/-- The character extending a Lie algebra homomorphism `f` takes the value `f y` on a central
-generator `ι y`. -/
+/-- The character extending a Lie algebra homomorphism {lean}`f` takes the value {lean}`f y` on a
+central generator $`\iota y`. -/
 theorem liftCharacter_ι (f : LieAlgebra.LieCharacter R L) {y : L}
     (hy : _root_.UniversalEnvelopingAlgebra.ι R y ∈ Subalgebra.center R U) :
     liftCharacter R L f ⟨_, hy⟩ = f y := by
   rw [liftCharacter, AlgHom.comp_apply, Subalgebra.coe_val,
     _root_.UniversalEnvelopingAlgebra.lift_ι_apply]
 
-/-- The Lie character of an abelian Lie algebra built from a linear functional `ψ` takes the
-values of `ψ`. -/
+/-- The Lie character of an abelian Lie algebra built from a linear functional {lean}`ψ` takes the
+values of {lean}`ψ`. -/
 theorem _root_.LieAlgebra.lieCharacterEquivLinearDual_symm_apply_apply [IsLieAbelian L]
     (ψ : Dual R L) (x : L) : LieAlgebra.lieCharacterEquivLinearDual.symm ψ x = ψ x :=
   (rfl)
 
-/-- **Every linear functional on an abelian Lie algebra is the restriction of an infinitesimal
-character**: the character extending `f`, read as a Lie algebra homomorphism, takes the value
-`f y` on every generator. For `gl₁` it shows that every scalar is the value of an infinitesimal
-character on the generator. -/
+/-- *Every linear functional on an abelian Lie algebra is the restriction of an infinitesimal
+character*: the character extending {lean}`f`, read as a Lie algebra homomorphism, takes the value
+{lean}`f y` on every generator. For $`gl_1` it shows that every scalar is the value of an
+infinitesimal character on the generator. -/
 theorem liftCharacter_lieCharacterEquivLinearDual_symm_ι [IsLieAbelian L] (f : Dual R L)
     (y : L) :
     liftCharacter R L (LieAlgebra.lieCharacterEquivLinearDual.symm f)
@@ -396,26 +415,28 @@ end LiftCharacter
 /-! ### Modules with an infinitesimal character -/
 
 variable (R L M) in
-/-- A Lie module **has infinitesimal character** `χ` when every element `z` of the centre of the
-universal enveloping algebra acts by the scalar `χ z`. -/
+/-- A Lie module *has infinitesimal character* {lean}`χ` when every element $`z` of the centre of
+the universal enveloping algebra acts by the scalar $`\chi z`. -/
 def HasInfinitesimalCharacter (χ : Subalgebra.center R U →ₐ[R] R) : Prop :=
   ∀ (z : Subalgebra.center R U) (m : M), centralAction R L M z m = χ z • m
 
-/-- The defining property of a module with infinitesimal character `χ`. -/
+/-- The defining property of a module with infinitesimal character {lean}`χ`. -/
 theorem hasInfinitesimalCharacter_iff {χ : Subalgebra.center R U →ₐ[R] R} :
     HasInfinitesimalCharacter R L M χ ↔
       ∀ (z : Subalgebra.center R U) (m : M), centralAction R L M z m = χ z • m :=
   Iff.rfl
 
-/-- A central element acts on a module with infinitesimal character `χ` by the scalar `χ z`. -/
+/-- A central element acts on a module with infinitesimal character {lean}`χ` by the scalar
+{lean}`χ z`. -/
 theorem HasInfinitesimalCharacter.apply {χ : Subalgebra.center R U →ₐ[R] R}
     (h : HasInfinitesimalCharacter R L M χ) (z : Subalgebra.center R U) (m : M) :
     centralAction R L M z m = χ z • m :=
   hasInfinitesimalCharacter_iff.mp h z m
 
-/-- **The kernel of an infinitesimal character kills the module.** For a `U(L)`-module structure on
-`M` compatible with the `R`-structure and with the Lie action, if `M` has infinitesimal character
-`χ`, then `ker χ` lies in the annihilator of `M` as a module over the centre. -/
+/-- *The kernel of an infinitesimal character kills the module.* For a $`U(L)`-module structure on
+{lean}`M` compatible with the {lean}`R`-structure and with the Lie action, if {lean}`M` has
+infinitesimal character {lean}`χ`, then $`\ker \chi` lies in the annihilator of {lean}`M` as a
+module over the centre. -/
 theorem HasInfinitesimalCharacter.ker_le_annihilator
     [Module (_root_.UniversalEnvelopingAlgebra R L) M]
     [IsScalarTower R (_root_.UniversalEnvelopingAlgebra R L) M]
@@ -428,8 +449,8 @@ theorem HasInfinitesimalCharacter.ker_le_annihilator
     rw [Subalgebra.smul_def, ← representation_apply_eq_smul hcompat, ← centralAction_apply,
       h.apply, hz, zero_smul]
 
-/-- A module has infinitesimal character `χ` if and only if its centre eigenspace for `χ` is the
-whole module. -/
+/-- A module has infinitesimal character {lean}`χ` if and only if its centre eigenspace for
+{lean}`χ` is the whole module. -/
 theorem hasInfinitesimalCharacter_iff_centerEigenspace_eq_top
     {χ : Subalgebra.center R U →ₐ[R] R} :
     HasInfinitesimalCharacter R L M χ ↔ centerEigenspace R L M χ = ⊤ := by
@@ -443,7 +464,7 @@ theorem hasInfinitesimalCharacter_of_subsingleton [Subsingleton M]
 
 namespace HasInfinitesimalCharacter
 
-/-- **Uniqueness of the infinitesimal character** of a nonzero torsion-free module. -/
+/-- *Uniqueness of the infinitesimal character* of a nonzero torsion-free module. -/
 theorem eq {χ : Subalgebra.center R U →ₐ[R] R}
     [IsDomain R] [Module.IsTorsionFree R M] [Nontrivial M] {χ' : Subalgebra.center R U →ₐ[R] R}
     (h : HasInfinitesimalCharacter R L M χ) (h' : HasInfinitesimalCharacter R L M χ') :
@@ -487,16 +508,17 @@ theorem quotient {χ : Subalgebra.center R U →ₐ[R] R}
     HasInfinitesimalCharacter R L (M ⧸ N') χ :=
   h.of_surjective (LieSubmodule.Quotient.mk' N') (LieSubmodule.Quotient.surjective_mk' N')
 
-/-- The dual of a module with infinitesimal character `χ` has infinitesimal character
-`dualCharacter χ`. -/
+/-- The dual of a module with infinitesimal character {lean}`χ` has infinitesimal character
+{lean}`dualCharacter χ`. -/
 theorem dual {χ : Subalgebra.center R U →ₐ[R] R}
     (h : HasInfinitesimalCharacter R L M χ) :
     HasInfinitesimalCharacter R L (Dual R M) (dualCharacter χ) :=
   hasInfinitesimalCharacter_iff_centerEigenspace_eq_top.mpr
     (centerEigenspace_dual_eq_top (hasInfinitesimalCharacter_iff_centerEigenspace_eq_top.mp h))
 
-/-- **A module on which `L` acts through a character `f` has infinitesimal character
-`liftCharacter R L f`.** A central element `z` acts by the scalar `liftCharacter R L f z`. -/
+/-- *A module on which {lean}`L` acts through a character {lean}`f` has infinitesimal character
+{lean}`liftCharacter R L f`.* A central element {lean}`z` acts by the scalar
+{lean}`liftCharacter R L f z`. -/
 theorem of_lie_eq_smul (f : LieAlgebra.LieCharacter R L)
     (hf : ∀ (y : L) (m : M), ⁅y, m⁆ = f y • m) :
     HasInfinitesimalCharacter R L M (liftCharacter R L f) :=
@@ -506,7 +528,7 @@ theorem of_lie_eq_smul (f : LieAlgebra.LieCharacter R L)
 
 end HasInfinitesimalCharacter
 
-/-- **The trivial module has infinitesimal character `liftCharacter R L 0`.** -/
+/-- *The trivial module has infinitesimal character {lean}`liftCharacter R L 0`.* -/
 theorem hasInfinitesimalCharacter_of_isTrivial [LieModule.IsTrivial L M] :
     HasInfinitesimalCharacter R L M (liftCharacter R L 0) :=
   HasInfinitesimalCharacter.of_lie_eq_smul 0 fun y m ↦ by simp [trivial_lie_zero]

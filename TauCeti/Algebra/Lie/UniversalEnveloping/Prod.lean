@@ -9,14 +9,17 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.Algebra.Lie.TensorProduct
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal enveloping algebras of products
 
 The universal enveloping algebra of a product of Lie algebras is the tensor product of their
-universal enveloping algebras. The equivalence sends a canonical generator `(x, y)` to
-`ι(x) ⊗ 1 + 1 ⊗ ι(y)`. Its inverse sends a pure tensor to the product of the two canonical
-inclusions.
+universal enveloping algebras. The equivalence sends a canonical generator $`(x, y)` to
+$`\iota(x) \otimes 1 + 1 \otimes \iota(y)`. Its inverse sends a pure tensor to the product of the
+two canonical inclusions.
 
 This construction uses only the universal properties of enveloping algebras and tensor products;
 it does not require a Poincare--Birkhoff--Witt theorem or any freeness hypothesis.
@@ -24,29 +27,34 @@ The componentwise product representation preserves products of stable lattices.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor`: the algebra equivalence
-  `U(L × M) ≃ₐ[R] U(L) ⊗[R] U(M)`.
-* `TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_ι`: its value on a canonical generator.
-* `TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_map_inl` and `prodEquivTensor_map_inr`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor`: the algebra equivalence
+  $`U(L \times M) \simeq_{R\text{-alg}} U(L) \otimes_R U(M)`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_ι`: its value on a canonical
+  generator.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_map_inl` and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_map_inr)}`prodEquivTensor_map_inr`:
   its values on the canonical factor inclusions.
-* `TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_naturality`: compatibility with maps of
-  both Lie-algebra factors.
-* `TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_symm_tmul`: the inverse on a pure tensor.
-* `AlgHom.prodRepresentation`: the componentwise product of two representations of
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_naturality`: compatibility with maps
+  of both Lie-algebra factors.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor_symm_tmul`: the inverse on a pure
+  tensor.
+* {forward}`AlgHom.prodRepresentation`: the componentwise product of two representations of
   the same enveloping algebra, with stability of product lattices.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2, no. 2, Proposition 2, for the
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2, no. 2, Proposition 2, for the
   enveloping algebra of a product and its tensor-product description.
 * Mathlib's product-equivalence proof architecture in
-  `Mathlib.LinearAlgebra.CliffordAlgebra.Prod`, adapted here to ordinary tensor products and
-  universal enveloping algebras.
-* The tensor-lift, commuting-factor induction, and inverse-composition proof pattern of an
-  earlier Tau Ceti proof of `TauCeti.MonoidAlgebra.prodTensorBialgEquiv`, adapted here to
-  universal enveloping algebras.
-* Mathlib's `UniversalEnvelopingAlgebra.lift` in `Mathlib.Algebra.Lie.UniversalEnveloping`.
-* Mathlib's `Algebra.TensorProduct.lift` in `Mathlib.RingTheory.TensorProduct.Maps`.
+  {module -checked}`Mathlib.LinearAlgebra.CliffordAlgebra.Prod`, adapted here to ordinary tensor
+  products and universal enveloping algebras.
+* The tensor-lift, commuting-factor induction, and inverse-composition proof pattern of an earlier
+  Tau Ceti proof of
+  {name (scope := "TauCeti.Algebra.Bialgebra.MonoidAlgebra.Product")}`TauCeti.MonoidAlgebra.prodTensorBialgEquiv`,
+  adapted here to universal enveloping algebras.
+* Mathlib's {name}`UniversalEnvelopingAlgebra.lift` in
+  {module}`Mathlib.Algebra.Lie.UniversalEnveloping`.
+* Mathlib's {name}`Algebra.TensorProduct.lift` in {module}`Mathlib.RingTheory.TensorProduct.Maps`.
 -/
 
 public section
@@ -165,16 +173,17 @@ noncomputable def prodEquivTensor : UP ≃ₐ[R] UL ⊗[R] UM :=
   AlgEquiv.ofAlgHom (toTensor R L M) (fromTensor R L M)
     (toTensor_comp_fromTensor R L M) (fromTensor_comp_toTensor R L M)
 
-/-- The product-to-tensor equivalence sends a canonical generator `x` to
-`ι(x.1) ⊗ 1 + 1 ⊗ ι(x.2)`. -/
+/-- The product-to-tensor equivalence sends a canonical generator {lean}`x` to
+$`\iota(x_1) \otimes 1 + 1 \otimes \iota(x_2)`. -/
 theorem prodEquivTensor_ι (x : L × M) :
     prodEquivTensor R L M (_root_.UniversalEnvelopingAlgebra.ι R x) =
       (_root_.UniversalEnvelopingAlgebra.ι R x.1) ⊗ₜ[R] (1 : UM) +
         (1 : UL) ⊗ₜ[R] (_root_.UniversalEnvelopingAlgebra.ι R x.2) := by
   rw [prodEquivTensor, AlgEquiv.ofAlgHom_apply, toTensor_ι]
 
-/-- The `simp`-normal form of `prodEquivTensor_ι`, stated for the canonical generators as `simp`
-writes them: `ι R x` unfolds to `mkAlgHom R L (TensorAlgebra.ι R x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`prodEquivTensor_ι`, stated for the canonical generators
+as {tactic}`simp` writes them: $`\iota R x` unfolds to
+{lean}`_root_.UniversalEnvelopingAlgebra.mkAlgHom R (L × M) (TensorAlgebra.ι R x)`. -/
 @[simp]
 theorem prodEquivTensor_ι' (x : L × M) :
     prodEquivTensor R L M
@@ -270,7 +279,7 @@ theorem prodRepresentation_apply_mem_of_mem
 
 /-- A product representation preserves a product lattice if both factors preserve their
 respective lattices under every enveloping-algebra element. This specializes
-`prodRepresentation_apply_mem_of_mem` to the full enveloping algebra, accepting the usual
+{name}`prodRepresentation_apply_mem_of_mem` to the full enveloping algebra, accepting the usual
 unrestricted stability hypotheses directly. -/
 theorem prodRepresentation_apply_mem
     (ρ : _root_.UniversalEnvelopingAlgebra ℚ L →ₐ[ℚ] Module.End ℚ V)

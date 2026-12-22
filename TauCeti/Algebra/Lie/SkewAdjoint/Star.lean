@@ -7,16 +7,21 @@ module
 
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Star.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie subalgebra of skew-adjoint elements of a star algebra
 
-In an associative `R`-algebra `A` with a star operation, for which `star` is trivial on `R`, the
-skew-adjoint elements `star X = -X` are closed under the commutator bracket
-`⁅X, Y⁆ = X Y - Y X`: `star ⁅X, Y⁆ = ⁅star Y, star X⁆ = ⁅Y, X⁆ = -⁅X, Y⁆`. So they form a Lie
-subalgebra of `A`, `TauCeti.skewAdjoint.lieSubalgebra R A`, with underlying submodule
-`skewAdjoint.submodule R A` (`TauCeti.skewAdjoint.toSubmodule_lieSubalgebra`). For
-`A = Matrix ι ι ℂ` over `R = ℝ` this is the unitary Lie algebra of skew-Hermitian matrices.
+In an associative $`R`-algebra $`A` with a star operation, for which {name}`star` is trivial on
+$`R`, the skew-adjoint elements {forward_lean}`star X = -X` are closed under the commutator bracket
+$`[X, Y] = XY - YX`:
+$`\operatorname{star}([X, Y]) = [\operatorname{star}(Y), \operatorname{star}(X)] = [Y, X] = -[X, Y]`.
+So they form a Lie subalgebra of $`A`, {forward_lean}`TauCeti.skewAdjoint.lieSubalgebra R A`,
+with underlying submodule {name}`skewAdjoint.submodule` of $`R` and $`A`
+({forward}`TauCeti.skewAdjoint.toSubmodule_lieSubalgebra`). For {forward_lean}`A = Matrix ι ι ℂ`
+over $`R = \mathbb{R}` this is the unitary Lie algebra of skew-Hermitian matrices.
 -/
 
 public section
@@ -28,8 +33,8 @@ namespace TauCeti.skewAdjoint
 variable (R A : Type*) [CommRing R] [StarMul R] [TrivialStar R] [Ring A] [StarRing A]
   [Algebra R A] [StarModule R A]
 
-/-- The **Lie subalgebra of skew-adjoint elements** `star X = -X` of a star algebra `A`, for the
-commutator bracket. -/
+/-- The *Lie subalgebra of skew-adjoint elements* {forward_lean}`star X = -X` of a star algebra
+{lean}`A`, for the commutator bracket. -/
 def lieSubalgebra : LieSubalgebra R A :=
   { skewAdjoint.submodule R A with
     lie_mem' := fun {X Y} hX hY => skewAdjoint.mem_iff.mpr <| by

@@ -7,51 +7,63 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 public import TauCeti.Algebra.WordFiltration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PBW filtration of a universal enveloping algebra
 
 This file constructs the Poincaré--Birkhoff--Witt filtration: the increasing filtration of
-`UniversalEnvelopingAlgebra R L` by word length in the image of the canonical Lie map
-`UniversalEnvelopingAlgebra.ι R`.
+$`U(L)` by word length in the image of the canonical Lie map
+{name}`UniversalEnvelopingAlgebra.ι` over $`R`.
 
 The defining relation
 
-```text
+```
 ι(x) * ι(y) = ι(y) * ι(x) + ι([x,y])
 ```
 
 replaces a degree-two commutator by a degree-one term. Thus word length gives a filtration, not a
 grading. In the associated graded this degree drop makes the leading symbols commute; the comparison
-with `SymmetricAlgebra R L` is not treated here.
+with $`\operatorname{Sym}_R(L)` is not treated here.
 
-Nothing in the construction is special to the enveloping algebra: `pbwFiltration` and
-`pbwFiltrationPrevious` are `TauCeti.Algebra.wordFiltration` and
-`TauCeti.Algebra.wordFiltrationPrevious` of `TauCeti/Algebra/WordFiltration/Basic.lean`,
-specialized to `UniversalEnvelopingAlgebra.ι R`, exactly as `CliffordAlgebra.filtration` is that
-same construction for `CliffordAlgebra.ι`. What is special to `U(L)` is the exhaustivity, which
-comes from the tensor-algebra presentation.
+Nothing in the construction is special to the enveloping algebra:
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.pbwFiltration)}`pbwFiltration` and
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.pbwFiltrationPrevious)}`pbwFiltrationPrevious`
+are {name}`TauCeti.Algebra.wordFiltration` and {name}`TauCeti.Algebra.wordFiltrationPrevious` of
+{module}`TauCeti.Algebra.WordFiltration.Basic`, specialized to {name}`UniversalEnvelopingAlgebra.ι`
+over $`R`, exactly as
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Filtration")}`CliffordAlgebra.filtration` is
+that same construction for
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Basic")}`CliffordAlgebra.ι`. What is special
+to $`U(L)` is the exhaustivity, which comes from the tensor-algebra presentation.
 
 ## Main definitions and results
 
-* `TauCeti.UniversalEnvelopingAlgebra.pbwFiltration`: words of length at most `k` in the range of
-  `UniversalEnvelopingAlgebra.ι R`.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwFiltration_eq_pow`: its defining equation as the power of
-  the scalar-and-generator submodule.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwFiltration_mul`: multiplication adds degrees.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwFiltration_zero` and
-  `TauCeti.UniversalEnvelopingAlgebra.pbwFiltration_one`: the scalar and generator steps.
-* `TauCeti.UniversalEnvelopingAlgebra.adjoin_image_ι_eq_top`: the image of any Lie generating set
-  generates `U(L)` as an `R`-algebra.
-* `TauCeti.UniversalEnvelopingAlgebra.iSup_pbwFiltration_eq_top`: the filtration is exhaustive.
-* `TauCeti.UniversalEnvelopingAlgebra.exists_mem_pbwFiltration`: exhaustivity read elementwise.
-* `TauCeti.UniversalEnvelopingAlgebra.instIsRingFiltration`: the bundled `IsRingFiltration`
-  structure on `pbwFiltration`, with `pbwFiltrationPrevious` as its preceding-step family.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwFiltration`: words of length at most $`k` in the
+  range of {name}`UniversalEnvelopingAlgebra.ι` over $`R`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwFiltration_eq_pow`: its defining equation as the
+  power of the scalar-and-generator submodule.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwFiltration_mul`: multiplication adds degrees.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwFiltration_zero` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwFiltration_one`: the scalar and generator steps.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.adjoin_image_ι_eq_top`: the image of any Lie
+  generating set generates $`U(L)` as an $`R`-algebra.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.iSup_pbwFiltration_eq_top`: the filtration is
+  exhaustive.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.exists_mem_pbwFiltration`: exhaustivity read
+  elementwise.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.instIsRingFiltration`: the bundled
+  {name}`IsRingFiltration` structure on
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.pbwFiltration)}`pbwFiltration`, with
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.pbwFiltrationPrevious)}`pbwFiltrationPrevious`
+  as its preceding-step family.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section
@@ -67,11 +79,11 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
-/-- The PBW filtration on `U(L)`: its `k`-th step is spanned by products of at most `k` canonical
-Lie generators.
+/-- The PBW filtration on $`U(L)`: its {lean}`k`-th step is spanned by products of at most {lean}`k`
+canonical Lie generators.
 
-This is `TauCeti.Algebra.wordFiltration` specialized to `UniversalEnvelopingAlgebra.ι R`; the
-shared API is in `TauCeti/Algebra/WordFiltration/Basic.lean`. -/
+This is {name}`TauCeti.Algebra.wordFiltration` specialized to {name}`UniversalEnvelopingAlgebra.ι`
+over $`R`; the shared API is in {module}`TauCeti.Algebra.WordFiltration.Basic`. -/
 def pbwFiltration (k : ℕ) : Submodule R U :=
   TauCeti.Algebra.wordFiltration (_root_.UniversalEnvelopingAlgebra.ι R).toLinearMap k
 
@@ -81,15 +93,16 @@ theorem pbwFiltration_def (k : ℕ) :
       TauCeti.Algebra.wordFiltration
         (_root_.UniversalEnvelopingAlgebra.ι R).toLinearMap k := (rfl)
 
-/-- PBW filtration degree `k` is the `k`-th power of the scalars and canonical Lie generators. -/
+/-- PBW filtration degree {lean}`k` is the {lean}`k`-th power of the scalars and canonical Lie
+generators. -/
 theorem pbwFiltration_eq_pow (k : ℕ) :
     pbwFiltration R L k =
       (1 ⊔ LinearMap.range (_root_.UniversalEnvelopingAlgebra.ι R).toLinearMap) ^ k :=
   TauCeti.Algebra.wordFiltration_eq_pow _ k
 
-/-- The step preceding degree `k` in the PBW filtration, that is
-`TauCeti.Algebra.wordFiltrationPrevious` specialized to `UniversalEnvelopingAlgebra.ι R`, with
-bottom in degree zero. -/
+/-- The step preceding degree $`k` in the PBW filtration, that is
+{name}`TauCeti.Algebra.wordFiltrationPrevious` specialized to {name}`UniversalEnvelopingAlgebra.ι`
+over $`R`, with bottom in degree zero. -/
 def pbwFiltrationPrevious : ℕ → Submodule R U :=
   TauCeti.Algebra.wordFiltrationPrevious (_root_.UniversalEnvelopingAlgebra.ι R).toLinearMap
 
@@ -119,15 +132,15 @@ theorem pbwFiltrationPrevious_le (k : ℕ) :
 theorem pbwFiltrationPrevious_mono : Monotone (pbwFiltrationPrevious R L) :=
   TauCeti.Algebra.wordFiltrationPrevious_mono _
 
-/-- A word of at most `k` canonical Lie generators lies in PBW filtration degree `k`. -/
+/-- A word of at most {lean}`k` canonical Lie generators lies in PBW filtration degree {lean}`k`. -/
 theorem prod_map_ι_mem_pbwFiltration {k : ℕ} {l : List L} (hl : l.length ≤ k) :
     (l.map ⇑(_root_.UniversalEnvelopingAlgebra.ι R)).prod ∈ pbwFiltration R L k := by
   -- The generic lemma is about the underlying linear map, so name the coercion explicitly.
   rw [← LieHom.coe_toLinearMap]
   exact TauCeti.Algebra.prod_map_mem_wordFiltration _ hl
 
-/-- A submodule contains the `k`-th PBW filtration step exactly when it contains every word of
-length at most `k` in the canonical Lie generators. -/
+/-- A submodule contains the {lean}`k`-th PBW filtration step exactly when it contains every word of
+length at most {lean}`k` in the canonical Lie generators. -/
 theorem pbwFiltration_le_iff {k : ℕ} {p : Submodule R U} :
     pbwFiltration R L k ≤ p ↔
       ∀ l : List L, l.length ≤ k → (l.map ⇑(_root_.UniversalEnvelopingAlgebra.ι R)).prod ∈ p := by
@@ -143,7 +156,7 @@ theorem pbwFiltration_mono : Monotone (pbwFiltration R L) :=
 theorem pbwFiltration_zero : pbwFiltration R L 0 = 1 :=
   TauCeti.Algebra.wordFiltration_zero _
 
-/-- The empty word puts `1` in every PBW filtration step. -/
+/-- The empty word puts $`1` in every PBW filtration step. -/
 theorem one_mem_pbwFiltration (k : ℕ) : (1 : U) ∈ pbwFiltration R L k :=
   TauCeti.Algebra.one_mem_wordFiltration _ k
 
@@ -164,12 +177,12 @@ theorem pow_mem_pbwFiltration {i : ℕ} {a : U} (ha : a ∈ pbwFiltration R L i)
   rw [pbwFiltration_def] at ha ⊢
   simpa only [smul_eq_mul] using SetLike.pow_mem_graded n ha
 
-/-- The `n`-th power of an element in PBW degree one has PBW degree at most `n`. -/
+/-- The {lean}`n`-th power of an element in PBW degree one has PBW degree at most {lean}`n`. -/
 theorem pow_mem_pbwFiltration_of_mem_one {a : U} (ha : a ∈ pbwFiltration R L 1) (n : ℕ) :
     a ^ n ∈ pbwFiltration R L n := by
   simpa only [mul_one] using pow_mem_pbwFiltration R L ha n
 
-/-- The `n`-th power of a canonical Lie generator has PBW degree at most `n`. -/
+/-- The {lean}`n`-th power of a canonical Lie generator has PBW degree at most {lean}`n`. -/
 theorem ι_pow_mem_pbwFiltration (x : L) (n : ℕ) :
     (_root_.UniversalEnvelopingAlgebra.ι R x) ^ n ∈ pbwFiltration R L n :=
   pow_mem_pbwFiltration_of_mem_one R L (ι_mem_pbwFiltration_one R L x) n
@@ -216,14 +229,14 @@ theorem prod_map_sub_prod_map_mem_pbwFiltrationPrevious {α : Type*} (l : List �
     (l.map f).prod - (l.map g).prod ∈ pbwFiltrationPrevious R L (l.map n).sum :=
   TauCeti.Algebra.prod_map_sub_prod_map_mem_wordFiltrationPrevious _ l hf hfg
 
-/-- Iterating `pbwFiltration_mul`: the `n`-th submodule power of the `i`-th step is the `i * n`-th
-step. -/
+/-- Iterating {name}`pbwFiltration_mul`: the {lean}`n`-th submodule power of the {lean}`i`-th step
+is the $`i \cdot n`-th step. -/
 theorem pbwFiltration_pow (i n : ℕ) :
     pbwFiltration R L i ^ n = pbwFiltration R L (i * n) :=
   TauCeti.Algebra.wordFiltration_pow _ i n
 
-/-- The `k`-th PBW filtration step is the supremum of the powers of the canonical generator range
-of degree at most `k`. -/
+/-- The {lean}`k`-th PBW filtration step is the supremum of the powers of the canonical generator
+range of degree at most {lean}`k`. -/
 theorem pbwFiltration_eq_iSup_pow (k : ℕ) :
     pbwFiltration R L k =
       ⨆ i : {i : ℕ // i ≤ k},
@@ -243,11 +256,12 @@ theorem pbwFiltration_one :
     pbwFiltration R L 1 = 1 ⊔ LinearMap.range (_root_.UniversalEnvelopingAlgebra.ι R).toLinearMap :=
   TauCeti.Algebra.wordFiltration_one _
 
-/-- **A Lie generating set generates the enveloping algebra.** If `S` generates `L` as a Lie
-algebra, then the image of `S` under the canonical map generates `U(L)` as an `R`-algebra.
+/-- *A Lie generating set generates the enveloping algebra.* If {lean}`S` generates {lean}`L` as a
+Lie algebra, then the image of {lean}`S` under the canonical map generates $`U(L)` as an
+{lean}`R`-algebra.
 
 Only the associative subalgebra generated by the image is involved, so no linear independence or
-finiteness of `S` is needed. -/
+finiteness of {lean}`S` is needed. -/
 theorem adjoin_image_ι_eq_top {S : Set L} (hS : LieSubalgebra.lieSpan R L S = ⊤) :
     _root_.Algebra.adjoin R (⇑(_root_.UniversalEnvelopingAlgebra.ι R) '' S) =
       (⊤ : Subalgebra R U) := by
@@ -263,7 +277,7 @@ theorem adjoin_image_ι_eq_top {S : Set L} (hS : LieSubalgebra.lieSpan R L S = �
   rintro _ ⟨x, rfl⟩
   exact (LieSubalgebra.mem_comap _ _).1 (hle (LieSubalgebra.mem_top x))
 
-/-- **The PBW filtration is exhaustive.** The canonical generators generate `U(L)` as an algebra,
+/-- *The PBW filtration is exhaustive.* The canonical generators generate $`U(L)` as an algebra,
 so every element is a combination of words of some finite length. -/
 theorem iSup_pbwFiltration_eq_top : ⨆ k, pbwFiltration R L k = ⊤ := by
   have h : ⨆ k, pbwFiltration R L k =
@@ -272,8 +286,8 @@ theorem iSup_pbwFiltration_eq_top : ⨆ k, pbwFiltration R L k = ⊤ := by
     TauCeti.Algebra.iSup_wordFiltration_eq_adjoin _
   rw [h, LieHom.coe_toLinearMap, adjoin_range_ι, _root_.Algebra.top_toSubmodule]
 
-/-- **Every element of the enveloping algebra lies in some PBW filtration step**, the elementwise
-form of `TauCeti.UniversalEnvelopingAlgebra.iSup_pbwFiltration_eq_top`. -/
+/-- *Every element of the enveloping algebra lies in some PBW filtration step*, the elementwise
+form of {name}`TauCeti.UniversalEnvelopingAlgebra.iSup_pbwFiltration_eq_top`. -/
 theorem exists_mem_pbwFiltration (a : U) : ∃ k, a ∈ pbwFiltration R L k :=
   TauCeti.Algebra.exists_mem_wordFiltration_of_iSup_eq_top _ (iSup_pbwFiltration_eq_top R L) a
 

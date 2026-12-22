@@ -6,46 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.StructureConstant.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Opposite structure constants multiply to `-(p + 1)²`
+# Opposite structure constants multiply to $`-(p + 1)^2`
 
-Let `x` be an `IsSl2System` in a finite-dimensional Lie algebra with non-degenerate Killing form
-over a field of characteristic zero, so that `⁅x α, x (-α)⁆ = α∨`, and let `γ = α + β` be a root.
-Writing
+Let $`x` be an {name (full := TauCeti.IsSl2System)}`IsSl2System` in a finite-dimensional Lie algebra
+with non-degenerate Killing form over a field of characteristic zero, so that
+$`[x(\alpha), x(-\alpha)] = \alpha^\vee`, and let $`\gamma = \alpha + \beta` be a root. Writing
 
-```text
+```
 ⁅x α, x β⁆ = N(α, β) x γ,
 ```
 
 this file proves the identity
 
-```text
+```
 N(α, β) * N(-α, -β) = -(p + 1)²,      p = chainBotCoeff α β.
 ```
 
-Nothing beyond the normalisation `⁅x α, x (-α)⁆ = α∨` is assumed: no Chevalley involution, and no
-integrality of the constants. The proof combines the root-string product formula, the cyclic
-Killing-form symmetry applied to the triple `(γ, -α, β)`, and the invariant root-length ratio.
+Nothing beyond the normalisation $`[x(\alpha), x(-\alpha)] = \alpha^\vee` is assumed: no Chevalley
+involution, and no integrality of the constants. The proof combines the root-string product formula,
+the cyclic Killing-form symmetry applied to the triple $`(\gamma, -\alpha, \beta)`, and the
+invariant root-length ratio.
 
-The identity is exactly the rescaling invariant of a normalised system. Replacing `x` by
-`c α • x α` with `c α * c (-α) = 1` multiplies `N(α, β)` by `c α * c β / c γ` and `N(-α, -β)` by
-its inverse, so the product is the same for every normalised system, and the two constants
-determine each other. The consequence recorded here is that the Chevalley-involution symmetry
-`N(-α, -β) = -N(α, β)` holds precisely when `N(α, β)` is one of the Chevalley integers `±(p + 1)`.
-That equivalence turns the compatibility with a Chevalley involution, which is data, into a
-property of the structure constants alone.
+The identity is exactly the rescaling invariant of a normalised system. Replacing $`x` by
+$`c \alpha \cdot x \alpha` with $`c(\alpha) \cdot c(-\alpha) = 1` multiplies $`N(\alpha, \beta)` by
+$`c(\alpha) \cdot c(\beta) / c(\gamma)` and $`N(-\alpha, -\beta)` by its inverse, so the product is
+the same for every normalised system, and the two constants determine each other. The consequence
+recorded here is that the Chevalley-involution symmetry $`N(-\alpha, -\beta) = -N(\alpha, \beta)`
+holds precisely when $`N(\alpha, \beta)` is one of the Chevalley integers $`\pm(p + 1)`. That
+equivalence turns the compatibility with a Chevalley involution, which is data, into a property of
+the structure constants alone.
 
 ## Main results
 
-* `TauCeti.IsSl2System.structureConstant_mul_structureConstant_neg_neg`: the product identity.
-* `TauCeti.IsSl2System.structureConstant_neg_neg_eq_neg_iff`: the Chevalley-involution symmetry
-  holds exactly when the constant is `±(p + 1)`.
+* {forward}`TauCeti.IsSl2System.structureConstant_mul_structureConstant_neg_neg`: the product
+  identity.
+* {forward}`TauCeti.IsSl2System.structureConstant_neg_neg_eq_neg_iff`: the Chevalley-involution
+  symmetry holds exactly when the constant is $`\pm(p + 1)`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
 -/
 
 public section
@@ -68,21 +74,22 @@ variable {x : Weight K H L → L} (hx : IsSl2System x)
 
 include hx hα hβ hγ hαβ
 
-/-- **Opposite structure constants multiply to `-(p + 1)²`.** For a normalised root-vector system
-and a root `γ = α + β`,
+/-- *Opposite structure constants multiply to $`-(p + 1)^2`.* For a normalised root-vector system
+and a root $`\gamma = \alpha + \beta`,
 
-```text
+```
 N(α, β) * N(-α, -β) = -(p + 1)²,
 ```
 
-where `p = chainBotCoeff α β`. No compatibility with a Chevalley involution is assumed: the
-identity holds for every normalised system, and is invariant under the rescalings that relate two
-of them.
+where $`p = \operatorname{chainBotCoeff}(\alpha, \beta)`. No compatibility with a Chevalley
+involution is assumed: the identity holds for every normalised system, and is invariant under the
+rescalings that relate two of them.
 
-The proof multiplies the root-string product formula `N(α, β) N(-α, γ) = q (p + 1)` by the cyclic
-Killing-form symmetry of the triple `(γ, -α, β)`, which rewrites `N(-α, γ)` in terms of
-`N(-α, -β)`, and then cancels `q` against the invariant root-length ratio
-`q B(x β, x (-β)) = (p + 1) B(x γ, x (-γ))`. -/
+The proof multiplies the root-string product formula
+$`N(\alpha, \beta) N(-\alpha, \gamma) = q (p + 1)` by the cyclic Killing-form symmetry of the triple
+$`(\gamma, -\alpha, \beta)`, which rewrites $`N(-\alpha, \gamma)` in terms of $`N(-\alpha, -\beta)`,
+and then cancels $`q` against the invariant root-length ratio
+$`q B(x \beta, x (-\beta)) = (p + 1) B(x \gamma, x (-\gamma))`. -/
 theorem structureConstant_mul_structureConstant_neg_neg :
     hx.structureConstant α β γ hγ hαβ *
         hx.structureConstant (-α) (-β) (-γ) hγ.neg (by
@@ -118,9 +125,10 @@ theorem structureConstant_mul_structureConstant_neg_neg :
         rw [hlen]
     _ = -(((chainBotCoeff α β + 1 : ℕ) : K) ^ 2) * killingForm K L (x γ) (x (-γ)) := by ring
 
-/-- **The Chevalley-involution symmetry is integrality.** For a normalised root-vector system and
-a root `γ = α + β`, the structure constants at `(α, β)` and `(-α, -β)` are negatives of each other
-exactly when the constant at `(α, β)` is one of the Chevalley integers `±(p + 1)`.
+/-- *The Chevalley-involution symmetry is integrality.* For a normalised root-vector system and a
+root $`\gamma = \alpha + \beta`, the structure constants at $`(\alpha, \beta)` and
+$`(-\alpha, -\beta)` are negatives of each other exactly when the constant at $`(\alpha, \beta)` is
+one of the Chevalley integers $`\pm(p + 1)`.
 
 The forward direction is the reason a Chevalley system has integral structure constants; the
 reverse direction is what lets a Chevalley involution be built from an integrally normalised

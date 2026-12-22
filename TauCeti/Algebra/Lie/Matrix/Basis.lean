@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie modules in coordinates
 
-Let a Lie algebra `L` act on a free module `M` through `ρ : L → End M`, and on the coordinate space
-`n → R` through matrices `g : L → gl n R`, acting by multiplication on vectors
-(`Matrix.lie_apply`). If `g x` is the matrix of `ρ x` in a basis `B` of `M` for every `x`, then
-taking coordinates in `B` intertwines the two actions. `TauCeti.lieModuleEquivOfToMatrix` packages
-this as an equivalence of Lie modules; it is how a representation given by explicit matrices is
-identified with a pulled-back standard module.
+Let a Lie algebra $`L` act on a free module $`M` through $`\rho : L \to \operatorname{End} M`, and
+on the coordinate space $`n \to R` through matrices $`g : L \to gl n R`, acting by multiplication on
+vectors ({name}`Matrix.lie_apply`). If $`g(x)` is the matrix of $`\rho x` in a basis $`B` of $`M`
+for every $`x`, then taking coordinates in $`B` intertwines the two actions.
+{forward}`TauCeti.lieModuleEquivOfToMatrix` packages this as an equivalence of Lie modules; it is
+how a representation given by explicit matrices is identified with a pulled-back standard module.
 
 ## Main definitions
 
-* `TauCeti.lieModuleEquivOfToMatrix`: taking coordinates in `B`, as an equivalence of Lie modules
-  from `M`, acted on through `ρ`, to `n → R`, acted on through `g`.
+* {forward}`TauCeti.lieModuleEquivOfToMatrix`: taking coordinates in $`B`, as an equivalence of Lie
+  modules from $`M`, acted on through $`\rho`, to $`n \to R`, acted on through $`g`.
 -/
 
 public section
@@ -34,9 +37,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {R L M n : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]
   [Fintype n] [DecidableEq n]
 
-/-- **Coordinates in a basis as an equivalence of Lie modules.** Let `L` act on `M` through `ρ`,
-and on `n → R` through the matrices `g`. If `g x` is the matrix of `ρ x` in a basis `B` of `M` for
-every `x`, then taking coordinates in `B` is an equivalence of Lie modules. -/
+/-- *Coordinates in a basis as an equivalence of Lie modules.* Let {lean}`L` act on {lean}`M`
+through {lean}`ρ`, and on $`n \to R` through the matrices {lean}`g`. If $`g(x)` is the matrix of
+$`\rho x` in a basis {lean}`B` of {lean}`M` for every $`x`, then taking coordinates in {lean}`B` is
+an equivalence of Lie modules. -/
 noncomputable def lieModuleEquivOfToMatrix (ρ : L →ₗ⁅R⁆ Module.End R M)
     (g : L →ₗ⁅R⁆ Matrix n n R) (B : Basis n R M)
     (hg : ∀ x, g x = LinearMap.toMatrix B B (ρ x)) :
@@ -51,7 +55,7 @@ noncomputable def lieModuleEquivOfToMatrix (ρ : L →ₗ⁅R⁆ Module.End R M)
         AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap, hg,
         Basis.equivFun_apply, LinearMap.toMatrix_mulVec_repr] }
 
-/-- The Lie module equivalence `lieModuleEquivOfToMatrix` takes coordinates in `B`. -/
+/-- The Lie module equivalence {name}`lieModuleEquivOfToMatrix` takes coordinates in {lean}`B`. -/
 @[simp]
 theorem lieModuleEquivOfToMatrix_apply (ρ : L →ₗ⁅R⁆ Module.End R M)
     (g : L →ₗ⁅R⁆ Matrix n n R) (B : Basis n R M)
@@ -61,8 +65,8 @@ theorem lieModuleEquivOfToMatrix_apply (ρ : L →ₗ⁅R⁆ Module.End R M)
     lieModuleEquivOfToMatrix ρ g B hg s = B.equivFun s :=
   (rfl)
 
-/-- The inverse of the Lie module equivalence `lieModuleEquivOfToMatrix` reconstructs a vector
-from its coordinates in `B`. -/
+/-- The inverse of the Lie module equivalence {name}`lieModuleEquivOfToMatrix` reconstructs a vector
+from its coordinates in {lean}`B`. -/
 @[simp]
 theorem lieModuleEquivOfToMatrix_symm_apply (ρ : L →ₗ⁅R⁆ Module.End R M)
     (g : L →ₗ⁅R⁆ Matrix n n R) (B : Basis n R M)

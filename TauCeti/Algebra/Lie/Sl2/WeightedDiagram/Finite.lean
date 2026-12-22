@@ -8,28 +8,34 @@ module
 public import TauCeti.Algebra.Lie.Sl2.WeightedDiagram.Basic
 import Mathlib.Data.Set.Card
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many dominant neutral elements
 
-Fix a splitting Cartan subalgebra `H` in a finite-dimensional Lie algebra with nondegenerate
-Killing form over a field of characteristic zero, and a base `b` of its root system.
-The dominant neutral elements in `H` are the elements occurring as `h` in a nonzero
-`sl₂` triple for which all simple roots take natural-number values.
+Fix a splitting Cartan subalgebra $`H` in a finite-dimensional Lie algebra with nondegenerate
+Killing form over a field of characteristic zero, and a base $`b` of its root system.
+The dominant neutral elements in $`H` are the elements occurring as $`h` in a nonzero
+$`sl_2` triple for which all simple roots take natural-number values.
 
-`weightedDynkinDiagram` encodes such an element by a function `b.support → Fin 3`.
-The encoding is injective: the simple roots form a basis of the dual of `H`, so their
-values determine the element, and it never takes the zero value `0` because `0` is not a
-dominant neutral element (`weightedDynkinDiagram_ne_zero`). Consequently there are at most
-`3 ^ finrank K H - 1` dominant neutral elements (`ncard_dominantNeutralElements_add_one_le`,
-`ncard_dominantNeutralElements_le`). This does not assert that every labeling is realized by a
-triple, or that equal labels classify nilpotent orbits.
+{forward (full := RootPairing.Base.weightedDynkinDiagram)}`weightedDynkinDiagram` encodes such an
+element by a function $`\operatorname{support}(b) \to \operatorname{Fin}(3)`. The encoding is
+injective: the simple roots form a basis of the dual of $`H`, so their values determine the element,
+and it never takes the zero value $`0` because $`0` is not a dominant neutral element
+({forward (full := RootPairing.Base.weightedDynkinDiagram_ne_zero)}`weightedDynkinDiagram_ne_zero`).
+Consequently there are at most $`3^{\operatorname{finrank}(K, H)} - 1` dominant neutral elements
+({forward (full := RootPairing.Base.ncard_dominantNeutralElements_add_one_le)}`ncard_dominantNeutralElements_add_one_le`,
+{forward (full := RootPairing.Base.ncard_dominantNeutralElements_le)}`ncard_dominantNeutralElements_le`).
+This does not assert that every labeling is realized by a triple, or that equal labels classify
+nilpotent orbits.
 
-The zero element is excluded by the native nonzero `IsSl2Triple` convention.
+The zero element is excluded by the native nonzero {name}`IsSl2Triple` convention.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*,
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_,
   Van Nostrand Reinhold, 1993, §3.5.
 -/
 
@@ -44,7 +50,7 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   (b : (rootSystem H).Base)
 
-/-- The neutral elements of nonzero `sl₂` triples lying in `H` and dominant for `b`.
+/-- The neutral elements of nonzero $`sl_2` triples lying in {lean}`H` and dominant for {lean}`b`.
 Dominance means that every simple root takes a natural-number value. -/
 def dominantNeutralElements : Set H :=
   {h | (∃ e f : L, IsSl2Triple (h : L) e f) ∧
@@ -57,7 +63,7 @@ theorem mem_dominantNeutralElements_iff (h : H) :
       (∃ e f : L, IsSl2Triple (h : L) e f) ∧
         ∀ i ∈ b.support, ∃ n : ℕ, (i : Weight K H L) h = n := (Iff.rfl)
 
-/-- Zero is not the neutral element of a native nonzero `sl₂` triple. -/
+/-- Zero is not the neutral element of a native nonzero $`sl_2` triple. -/
 -- Simplify before the general membership rule expands the proposition inside the negation.
 @[simp↓]
 theorem zero_notMem_dominantNeutralElements : (0 : H) ∉ dominantNeutralElements b := by
@@ -123,7 +129,7 @@ theorem finite_dominantNeutralElements : (dominantNeutralElements b).Finite :=
   Set.toFinite _
 
 /-- Since every dominant neutral element has a nonzero weighted Dynkin diagram, adding the zero
-diagram stays within `3 ^ finrank K H`. -/
+diagram stays within {lean}`3 ^ finrank K H`. -/
 theorem ncard_dominantNeutralElements_add_one_le :
     (dominantNeutralElements b).ncard + 1 ≤ 3 ^ finrank K H := by
   have hinj : Function.Injective

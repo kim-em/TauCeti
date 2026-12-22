@@ -8,29 +8,32 @@ module
 public import TauCeti.Algebra.Lie.BaseChange.Hom
 public import TauCeti.Algebra.Lie.NormTwoShell.FixedBasis
 public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of the pinned shell fixed lattice
 
-For a pinned diagram action on the signed shell Lie algebra, the canonical map from the
-scalar extension of its integral fixed lattice into the scalar-extended fixed module is always
-injective. It is surjective exactly when there are no negative root cycles or the coefficient
-ring has no `2`-torsion. Thus it is an equivalence over every ring without `2`-torsion, without
-requiring flatness over `ℤ`. When negative cycles occur, the criterion also detects the extra
-fixed vectors in characteristic two.
+For a pinned diagram action on the signed shell Lie algebra, the canonical map from the scalar
+extension of its integral fixed lattice into the scalar-extended fixed module is always injective.
+It is surjective exactly when there are no negative root cycles or the coefficient ring has no
+$`2`-torsion. Thus it is an equivalence over every ring without $`2`-torsion, without requiring
+flatness over $`\mathbb{Z}`. When negative cycles occur, the criterion also detects the extra fixed
+vectors in characteristic two.
 
-The comparison is the existing `LinearMap.fixedSubmoduleBaseChange`, not an independently
+The comparison is the existing {name}`LinearMap.fixedSubmoduleBaseChange`, not an independently
 chosen map. The signed-permutation description of the Cartan/root basis identifies the obstruction
-via `Module.Basis.fixedSubmoduleBaseChange_signedPerm_surjective_iff`: the Cartan cycles all have
-positive signs, so only root cycles contribute. When `B` is positive definite with even diagonal,
-`IsBaseChange.lieEquiv` upgrades this linear equivalence to the `A`-Lie algebra isomorphism
-`Matrix.ShellLieAlgebra.fixedSubalgebraBaseChangeLieEquiv` induced by the canonical `ℤ`-Lie map
-`Matrix.ShellLieAlgebra.toFixedSubalgebraBaseChange`. This compares the actual integral fixed
-lattice, not a normalized folded Chevalley lattice.
+via {name}`Module.Basis.fixedSubmoduleBaseChange_signedPerm_surjective_iff`: the Cartan cycles all
+have positive signs, so only root cycles contribute. When $`B` is positive definite with even
+diagonal, {name}`IsBaseChange.lieEquiv` upgrades this linear equivalence to the $`A`-Lie algebra
+isomorphism {forward}`Matrix.ShellLieAlgebra.fixedSubalgebraBaseChangeLieEquiv` induced by the
+canonical $`\mathbb{Z}`-Lie map {forward}`Matrix.ShellLieAlgebra.toFixedSubalgebraBaseChange`. This
+compares the actual integral fixed lattice, not a normalized folded Chevalley lattice.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §§7.8–7.9.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §§7.8–7.9.
 -/
 
 public section
@@ -56,7 +59,7 @@ theorem fixedSubmoduleBaseChange_injective :
     (reindex σ hσ).toLinearMap (reindex_basis σ hσ) A
 
 /-- Negative root cycles are the only obstruction to surjectivity of scalar extension of
-the integral fixed lattice: each such cycle contributes the coefficient ring's `2`-torsion. -/
+the integral fixed lattice: each such cycle contributes the coefficient ring's $`2`-torsion. -/
 theorem fixedSubmoduleBaseChange_surjective_iff :
     Function.Surjective ((reindex σ hσ).toLinearMap.fixedSubmoduleBaseChange A) ↔
       IsEmpty {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //
@@ -68,7 +71,7 @@ theorem fixedSubmoduleBaseChange_surjective_iff :
     (Sum.map Quotient.out Quotient.out) (existsUnique_sameCycle_basis σ hσ) A]
   exact or_congr_left (negativeCycleEquiv σ hσ).isEmpty_congr
 
-/-- If there are no negative root cycles or the coefficient ring has no `2`-torsion, the
+/-- If there are no negative root cycles or the coefficient ring has no $`2`-torsion, the
 actual scalar-extension comparison for the integral fixed lattice is an equivalence. -/
 noncomputable def fixedSubmoduleBaseChangeEquiv
     (hA : IsEmpty {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //
@@ -96,16 +99,16 @@ section FixedSubalgebra
 variable (A : Type*) [CommRing A] [Fact B.PosDef] [Fact (∀ i, Even (B i i))]
 
 /-- The underlying submodule of the integral fixed Lie subalgebra of
-`reindexLieEquiv σ hσ Fact.out Fact.out` is the fixed submodule of `reindex σ hσ`. -/
+{lean}`reindexLieEquiv σ hσ Fact.out Fact.out` is the fixed submodule of {lean}`reindex σ hσ`. -/
 theorem toSubmodule_fixedSubalgebra_reindexLieEquiv :
     (reindexLieEquiv σ hσ Fact.out Fact.out).toLieHom.fixedSubalgebra.toSubmodule =
       (reindex σ hσ).toLinearMap.fixedSubmodule := by
   rw [LieHom.fixedSubalgebra_toSubmodule]
   exact congrArg LinearMap.fixedSubmodule (LinearMap.ext (reindexLieEquiv_apply σ hσ _ _))
 
-/-- After extension of scalars to `A`, the underlying submodule of the fixed Lie subalgebra of
-`LieEquiv.baseChange A (reindexLieEquiv σ hσ Fact.out Fact.out)` is the fixed submodule of
-`(reindex σ hσ).toLinearMap.baseChange A`. -/
+/-- After extension of scalars to {lean}`A`, the underlying submodule of the fixed Lie subalgebra of
+{lean}`LieEquiv.baseChange A (reindexLieEquiv σ hσ Fact.out Fact.out)` is the fixed submodule of
+{lean}`(reindex σ hσ).toLinearMap.baseChange A`. -/
 theorem toSubmodule_fixedSubalgebra_baseChange_reindexLieEquiv :
     (LieEquiv.baseChange A
         (reindexLieEquiv σ hσ Fact.out Fact.out)).toLieHom.fixedSubalgebra.toSubmodule =
@@ -115,9 +118,9 @@ theorem toSubmodule_fixedSubalgebra_baseChange_reindexLieEquiv :
     (f.baseChange A).fixedSubmodule) ?_
   exact LinearMap.ext (reindexLieEquiv_apply σ hσ _ _)
 
-/-- Canonical scalar-extension `ℤ`-Lie homomorphism from the integral fixed Lie subring of
-`reindexLieEquiv σ hσ Fact.out Fact.out` to the fixed Lie subalgebra after scalar extension to
-`A`, sending `v` to `1 ⊗ₜ[ℤ] v`. -/
+/-- Canonical scalar-extension $`\mathbb{Z}`-Lie homomorphism from the integral fixed Lie subring of
+{lean}`reindexLieEquiv σ hσ Fact.out Fact.out` to the fixed Lie subalgebra after scalar extension to
+{lean}`A`, sending $`v` to $`1 \otimes_{\mathbb{Z}} v`. -/
 noncomputable def toFixedSubalgebraBaseChange :
     (reindexLieEquiv σ hσ Fact.out Fact.out).toLieHom.fixedSubalgebra →ₗ⁅ℤ⁆
       (LieEquiv.baseChange A
@@ -151,9 +154,9 @@ private noncomputable def fixedSubalgebraBaseChangeLinearEquiv
       (LinearEquiv.ofEq _ _
         (toSubmodule_fixedSubalgebra_baseChange_reindexLieEquiv σ hσ A).symm))
 
-/-- Whenever there are no negative root cycles or `A` has no `2`-torsion,
-`toFixedSubalgebraBaseChange` exhibits the fixed Lie subalgebra after scalar extension as the base
-change of the integral fixed Lie subring. -/
+/-- Whenever there are no negative root cycles or {lean}`A` has no $`2`-torsion,
+{name}`toFixedSubalgebraBaseChange` exhibits the fixed Lie subalgebra after scalar extension as the
+base change of the integral fixed Lie subring. -/
 theorem isBaseChange_toFixedSubalgebraBaseChange
     (hA : IsEmpty {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //
       monodromy σ hσ C = -1} ∨ Submodule.torsionBy A A 2 = ⊥) :
@@ -165,9 +168,9 @@ theorem isBaseChange_toFixedSubalgebraBaseChange
   rw [LinearEquiv.coe_ofEq_apply]
   simp
 
-/-- If there are no negative root cycles or the coefficient ring `A` has no `2`-torsion, the
-scalar extension of the integral fixed Lie subring is canonically isomorphic as an `A`-Lie algebra
-to the fixed Lie subalgebra of the scalar-extended pinned diagram action. -/
+/-- If there are no negative root cycles or the coefficient ring {lean}`A` has no $`2`-torsion, the
+scalar extension of the integral fixed Lie subring is canonically isomorphic as an {lean}`A`-Lie
+algebra to the fixed Lie subalgebra of the scalar-extended pinned diagram action. -/
 noncomputable def fixedSubalgebraBaseChangeLieEquiv
     (hA : IsEmpty {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //
       monodromy σ hσ C = -1} ∨ Submodule.torsionBy A A 2 = ⊥) :

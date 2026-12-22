@@ -11,6 +11,8 @@ import TauCeti.Algebra.Lie.Presentation.Serre.Braid
 import TauCeti.Algebra.Lie.Presentation.Serre.SingleBond
 import Mathlib.Algebra.Ring.Action.ConjAct
 
+set_option doc.verso true
+
 /-!
 # Triple-bond Weyl normalization and braid relations for Serre systems
 
@@ -23,22 +25,22 @@ an admissible lattice and extended to any value ring.
 
 These are rational operator identities. They impose no faithfulness or nonvanishing on the
 Serre system and divide by six only in the rational algebra, not in a value ring of positive
-characteristic. The matrix convention is `⁅H i, E j⁆ = CM i j • E j`.
+characteristic. The matrix convention is $`[H(i), E(j)] = \operatorname{CM}(i, j) \cdot E(j)`.
 
-The formulas use the root-string calculations in
-`TauCeti.Algebra.Lie.Sl2.Weyl.WeightThree`, as the double-bond formulas use `WeightTwo`.
-The braid proof follows the double-bond proof in
-`TauCeti.Algebra.Lie.Presentation.Serre.DoubleBond`: conjugation by the five-letter word
-`a b a b a` fixes the raising generator at the node of `b`, and
-`TauCeti.IsSerreSystem.weylUnit_braid_of_conj_E_eq` gives the braid relation from this.
-Writing `v₁, v₂, v₃` for the iterated raising brackets of `E i` by `E j`, the raising
-generator passes through `⁅E i, E j⁆`, `v₂ / 2`, `v₂ / 2`, `v₁` and back to `E j`, using the
-string coefficients `3, 4, 3` of lowering along the four-element string.
+The formulas use the root-string calculations in {module}`TauCeti.Algebra.Lie.Sl2.Weyl.WeightThree`,
+as the double-bond formulas use {module -checked}`TauCeti.Algebra.Lie.Sl2.Weyl.WeightTwo`. The braid
+proof follows the double-bond proof in
+{module -checked}`TauCeti.Algebra.Lie.Presentation.Serre.DoubleBond`: conjugation by the five-letter
+word $`a b a b a` fixes the raising generator at the node of $`b`, and
+{name}`TauCeti.IsSerreSystem.weylUnit_braid_of_conj_E_eq` gives the braid relation from this.
+Writing $`v_1, v_2, v_3` for the iterated raising brackets of $`E(i)` by $`E(j)`, the raising
+generator passes through $`[E(i), E(j)]`, $`v_2 / 2`, $`v_2 / 2`, $`v_1` and back to $`E(j)`, using
+the string coefficients $`3, 4, 3` of lowering along the four-element string.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
 -/
 
 public section
@@ -83,8 +85,8 @@ theorem weylUnit_conj_F_of_cartan_eq_neg_three (hs : IsSerreSystem ℚ CM H E F)
   have hne : i ≠ j := ne_of_apply_ne (CM i) (by omega)
   exact ht.weylUnit_conj_of_weight_three hE hF hweight (hs.lie_E_F_of_ne i j hne)
 
-/-- Lowering the iterated raising brackets of `E i` at a directed Cartan entry minus three:
-the coefficients along the four-element string are `3, 4, 3`, and the last two are recorded. -/
+/-- Lowering the iterated raising brackets of {lean}`E i` at a directed Cartan entry minus three:
+the coefficients along the four-element string are $`3, 4, 3`, and the last two are recorded. -/
 private theorem lie_F_lie_E_string_of_cartan_eq_neg_three (hs : IsSerreSystem ℚ CM H E F)
     {i j : B} (hjj : CM j j = 2) (hji : CM j i = -3) (hj : H j ≠ 0) :
     ⁅F j, ⁅E j, ⁅E j, E i⁆⁆⁆ = (4 : ℚ) • ⁅E j, E i⁆ ∧
@@ -99,8 +101,8 @@ private theorem lie_F_lie_E_string_of_cartan_eq_neg_three (hs : IsSerreSystem �
   · convert tj.lie_f_pow_succ_toEnd_e hyh hyf 2 using 1 <;>
       norm_num [pow_succ', mul_apply_eq_comp]
 
-/-- At a triple bond, conjugation by the five-letter word `a b a b a` in the Weyl units `a` at
-`i` and `b` at `j` fixes the raising generator at `j`. -/
+/-- At a triple bond, conjugation by the five-letter word $`a b a b a` in the Weyl units $`a` at
+{lean}`i` and $`b` at {lean}`j` fixes the raising generator at {lean}`j`. -/
 private theorem weylUnit_conj_five_E_of_tripleBond (hs : IsSerreSystem ℚ CM H E F)
     {i j : B} (hii : CM i i = 2) (hjj : CM j j = 2)
     (hij : CM i j = -1) (hji : CM j i = -3)

@@ -13,23 +13,27 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Map
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Powers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of PBW symmetrization
 
-The symmetrization `Sym_R(L) → U_R(L)` of a Lie algebra over a commutative `ℚ`-algebra `R` is
-injective, without any freeness or flatness hypothesis on `L`. Together with surjectivity, this
-makes symmetrization a linear equivalence `Sym_R(L) ≃ₗ[R] U_R(L)`. The ideal comparison for Lie
-ideals (`TauCeti.UniversalEnvelopingAlgebra.envelopingIdeal_le_map_symmetrization`) is what lets
+The symmetrization $`\operatorname{Sym}_R(L) \to U_R(L)` of a Lie algebra over a commutative
+$`\mathbb{Q}`-algebra $`R` is injective, without any freeness or flatness hypothesis on $`L`.
+Together with surjectivity, this makes symmetrization a linear equivalence
+$`\operatorname{Sym}_R(L) \simeq_{R} U_R(L)`. The ideal comparison for Lie ideals
+({name}`TauCeti.UniversalEnvelopingAlgebra.envelopingIdeal_le_map_symmetrization`) is what lets
 injectivity pass from Lie algebras that are free as modules to arbitrary ones.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_injective`: the general case.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_injective`: the general case.
 
 ## References
 
-* F. Petracci, *Universal representations of Lie algebras by coderivations*
+* F. Petracci, _Universal representations of Lie algebras by coderivations_
   (arXiv:math/0303020), §8. The statement is Corollary 8.1 there; the proof below instead reduces to
   the free case through a free cover of the Lie algebra.
 -/
@@ -50,9 +54,9 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 local notation "𝒮" => homogeneousSubmodule R L
 local notation "F" => TauCeti.Algebra.wordFiltration (SymmetricAlgebra.ι R L)
 
-/-- If every graded component `Sym^n(L) → gr_n U(L)` of the PBW map is injective, then an element
-of the symmetric algebra which lies in word-filtration step `k` and symmetrizes to zero lies in
-the preceding step. -/
+/-- If every graded component $`\operatorname{Sym}^n(L) \to gr_n U(L)` of the PBW map is injective,
+then an element of the symmetric algebra which lies in word-filtration step {lean}`k` and
+symmetrizes to zero lies in the preceding step. -/
 private theorem mem_wordFiltrationPrevious_of_pbwSymmetrizationMap_eq_zero
     (h : ∀ n, Function.Injective (pbwHomogeneousComponentMap R L n))
     {k : ℕ} {p : SymmetricAlgebra R L} (hp : p ∈ F k)
@@ -104,8 +108,8 @@ private theorem pbwSymmetrizationMap_injective_of_free [Module.Free R L] :
     Function.Injective (pbwSymmetrizationMap R L) :=
   pbwSymmetrizationMap_injective_of_forall R L (pbwHomogeneousComponentMap_injective R L)
 
-/-- **PBW symmetrization is injective for every Lie algebra over a commutative `ℚ`-algebra**,
-without any freeness or flatness assumption. -/
+/-- *PBW symmetrization is injective for every Lie algebra over a commutative
+$`\mathbb{Q}`-algebra*, without any freeness or flatness assumption. -/
 theorem pbwSymmetrizationMap_injective : Function.Injective (pbwSymmetrizationMap R L) := by
   -- Reduce to the free case along a surjection `π : F → L` from a Lie algebra free as a module:
   -- if the symmetrization of `a` vanishes, a lift `p` of `a` to `Sym(F)` symmetrizes into the

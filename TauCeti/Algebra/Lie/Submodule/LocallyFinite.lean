@@ -11,62 +11,65 @@ public import Mathlib.RingTheory.Finiteness.Bilinear
 
 import Mathlib.RingTheory.Noetherian.Basic
 import TauCeti.Algebra.Lie.Submodule.Atom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally nilpotent and locally finite vectors of a Lie module
 
-Let `L` be a Lie algebra over a commutative ring `R` and let `M` be an `L`-module. Two
-finiteness conditions on a vector of `M` are collected here, both of them conditions that hold on a
+Let $`L` be a Lie algebra over a commutative ring $`R` and let $`M` be an $`L`-module. Two
+finiteness conditions on a vector of $`M` are collected here, both of them conditions that hold on a
 Lie submodule and are therefore either vacuous or universal on an irreducible module.
 
-* `x : L` acts **locally nilpotently** at `m` when `x^k` annihilates `m` for some `k`. The set of
-  such `m` is the generalized `0`-eigenspace of the action of `x`, and it is a Lie submodule as
-  soon as `ad x` acts locally nilpotently on `L`: this is Mathlib's
-  `LieModule.lie_mem_maxGenEigenspace_toEnd` at the eigenvalue `0 + 0`.
-* A set `S ⊆ L` acts **locally finitely** at `m` when `m` lies in a finitely generated
-  `R`-submodule of `M` stable under bracketing with every element of `S`. The set of such `m` is a
-  Lie submodule whenever `L` itself is a finite `R`-module: if `N` is finitely generated and
-  `S`-stable then so is `N + ⁅L, N⁆`, and the latter contains `⁅y, m⁆` for every `y : L`.
+* $`x : L` acts *locally nilpotently* at $`m` when $`x^k` annihilates $`m` for some $`k`. The set of
+  such $`m` is the generalized $`0`-eigenspace of the action of $`x`, and it is a Lie submodule as
+  soon as $`\operatorname{ad}(x)` acts locally nilpotently on $`L`: this is Mathlib's
+  {name}`LieModule.lie_mem_maxGenEigenspace_toEnd` at the eigenvalue $`0 + 0`.
+* A set $`S \subseteq L` acts *locally finitely* at $`m` when $`m` lies in a finitely generated
+  $`R`-submodule of $`M` stable under bracketing with every element of $`S`. The set of such $`m` is
+  a Lie submodule whenever $`L` itself is a finite $`R`-module: if $`N` is finitely generated and
+  $`S`-stable then so is $`N + [L, N]`, and the latter contains $`[y, m]` for every $`y : L`.
 
 Both statements are the mechanism behind an "integrability" argument: an irreducible module
-containing a *single* vector with the finiteness property has the property everywhere. The
+containing a _single_ vector with the finiteness property has the property everywhere. The
 motivating instance is the highest weight vector of an irreducible highest weight module, which is
 annihilated by a power of each simple root vector; see
-`TauCeti/Algebra/Lie/HighestWeight/Integrable.lean`.
+{module -checked}`TauCeti.Algebra.Lie.HighestWeight.Integrable`.
 
 ## Main definitions
 
-* `TauCeti.locallyNilpotentSubmodule`: the vectors annihilated by a power of a fixed element whose
-  adjoint action is locally nilpotent, as a Lie submodule.
-* `TauCeti.locallyFiniteSubmodule`: the vectors lying in a finitely generated subspace stable under
-  a fixed set of elements, as a Lie submodule.
+* {forward}`TauCeti.locallyNilpotentSubmodule`: the vectors annihilated by a power of a fixed
+  element whose adjoint action is locally nilpotent, as a Lie submodule.
+* {forward}`TauCeti.locallyFiniteSubmodule`: the vectors lying in a finitely generated subspace
+  stable under a fixed set of elements, as a Lie submodule.
 
 ## Main results
 
-* `TauCeti.exists_pow_toEnd_eq_zero_of_isIrreducible`: on an irreducible module, an element whose
-  adjoint action is locally nilpotent and which is locally nilpotent at one nonzero vector is
+* {forward}`TauCeti.exists_pow_toEnd_eq_zero_of_isIrreducible`: on an irreducible module, an element
+  whose adjoint action is locally nilpotent and which is locally nilpotent at one nonzero vector is
   locally nilpotent everywhere.
-* `TauCeti.exists_pow_toEnd_eq_zero_of_lieSpan_singleton_eq_top`: the same on a cyclic module,
-  from a power of the element annihilating the generator.
-* `TauCeti.locallyFiniteSubmodule_span`: only the span of `S` matters, so the condition may be
-  stated against a generating set and consumed against the subalgebra it generates.
-* `TauCeti.locallyFiniteSubmodule_eq_top_of_isIrreducible`: on an irreducible module, a set that
-  acts locally finitely at one nonzero vector acts locally finitely everywhere.
+* {forward}`TauCeti.exists_pow_toEnd_eq_zero_of_lieSpan_singleton_eq_top`: the same on a cyclic
+  module, from a power of the element annihilating the generator.
+* {forward}`TauCeti.locallyFiniteSubmodule_span`: only the span of $`S` matters, so the condition
+  may be stated against a generating set and consumed against the subalgebra it generates.
+* {forward}`TauCeti.locallyFiniteSubmodule_eq_top_of_isIrreducible`: on an irreducible module, a set
+  that acts locally finitely at one nonzero vector acts locally finitely everywhere.
 
 ## Implementation notes
 
-The underlying subspace of `TauCeti.locallyNilpotentSubmodule` is Mathlib's
-`Module.End.maxGenEigenspace` of the action of `x` at the eigenvalue `0`, which Mathlib itself
-promotes to a Lie submodule only as `LieModule.genWeightSpaceOf`, under the hypothesis that `L` is
-a *nilpotent* Lie algebra. That hypothesis fails for the semisimple Lie algebras this file is
-written for, and the local nilpotence of `ad x` replaces it: it is what makes every element of `L`
-lie in the generalized `0`-eigenspace of `ad x`, which is all the argument of `genWeightSpaceOf`
-ever uses.
+The underlying subspace of {forward}`TauCeti.locallyNilpotentSubmodule` is Mathlib's
+{name}`Module.End.maxGenEigenspace` of the action of $`x` at the eigenvalue $`0`, which Mathlib
+itself promotes to a Lie submodule only as {name}`LieModule.genWeightSpaceOf`, under the hypothesis
+that $`L` is a _nilpotent_ Lie algebra. That hypothesis fails for the semisimple Lie algebras this
+file is written for, and the local nilpotence of $`\operatorname{ad}(x)` replaces it: it is what
+makes every element of $`L` lie in the generalized $`0`-eigenspace of $`\operatorname{ad}(x)`, which
+is all the argument of {name (full := LieModule.genWeightSpaceOf)}`genWeightSpaceOf` ever uses.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §21.2.
-* V. G. Kac, *Infinite Dimensional Lie Algebras*, 3rd ed., §3.6.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §21.2.
+* V. G. Kac, _Infinite Dimensional Lie Algebras_, 3rd ed., §3.6.
 -/
 
 public section
@@ -84,11 +87,12 @@ variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 /-! ### Locally nilpotent vectors -/
 
 variable (R M) in
-/-- The vectors of `M` annihilated by some power of the action of `x`, as a Lie submodule.
+/-- The vectors of {lean}`M` annihilated by some power of the action of {lean}`x`, as a Lie
+submodule.
 
-The underlying subspace is the generalized `0`-eigenspace of `x` acting on `M`; it is stable under
-all of `L` because `ad x` is assumed locally nilpotent, so that every element of `L` lies in the
-generalized `0`-eigenspace of `ad x`. -/
+The underlying subspace is the generalized $`0`-eigenspace of {lean}`x` acting on {lean}`M`; it is
+stable under all of {lean}`L` because {forward_lean}`ad x` is assumed locally nilpotent, so that
+every element of {lean}`L` lies in the generalized $`0`-eigenspace of {forward_lean}`ad x`. -/
 def locallyNilpotentSubmodule (x : L)
     (hx : ∀ y : L, ∃ k : ℕ, ((ad R L x) ^ k) y = 0) : LieSubmodule R L M where
   __ := (toEnd R L M x).maxGenEigenspace 0
@@ -114,9 +118,9 @@ theorem exists_pow_toEnd_eq_zero_of_lieSpan_singleton_eq_top {x : L}
       (mem_locallyNilpotentSubmodule.mpr ⟨k₀, hk₀⟩) hgen
   exact mem_locallyNilpotentSubmodule.mp (htop ▸ LieSubmodule.mem_top m)
 
-/-- **Local nilpotence spreads over an irreducible module.** If `ad x` is locally nilpotent and
-some nonzero vector of an irreducible module `M` is annihilated by a power of `x`, then every
-vector of `M` is. -/
+/-- *Local nilpotence spreads over an irreducible module.* If {forward_lean}`ad x` is locally
+nilpotent and some nonzero vector of an irreducible module {lean}`M` is annihilated by a power of
+{lean}`x`, then every vector of {lean}`M` is. -/
 theorem exists_pow_toEnd_eq_zero_of_isIrreducible [LieModule.IsIrreducible R L M] {x : L}
     (hx : ∀ y : L, ∃ k : ℕ, ((ad R L x) ^ k) y = 0) {m₀ : M} (hm₀ : m₀ ≠ 0) {k₀ : ℕ}
     (hk₀ : ((toEnd R L M x) ^ k₀) m₀ = 0) (m : M) :
@@ -127,12 +131,12 @@ theorem exists_pow_toEnd_eq_zero_of_isIrreducible [LieModule.IsIrreducible R L M
 /-! ### Locally finite vectors -/
 
 variable (R M) in
-/-- The vectors of `M` lying in some finitely generated `R`-submodule stable under bracketing with
-every element of `S`, as a Lie submodule of `M`.
+/-- The vectors of {lean}`M` lying in some finitely generated {lean}`R`-submodule stable under
+bracketing with every element of {lean}`S`, as a Lie submodule of {lean}`M`.
 
-Stability under all of `L` uses that `L` is a finite `R`-module: if `N` is finitely generated and
-`S`-stable, then `N + ⁅L, N⁆` is again finitely generated and `S`-stable, and it contains `⁅y, m⁆`
-for every `y : L` and `m ∈ N`. -/
+Stability under all of {lean}`L` uses that {lean}`L` is a finite {lean}`R`-module: if $`N` is
+finitely generated and {lean}`S`-stable, then $`N + [L, N]` is again finitely generated and
+{lean}`S`-stable, and it contains $`[y, m]` for every $`y : L` and $`m \in N`. -/
 def locallyFiniteSubmodule [Module.Finite R L] (S : Set L) : LieSubmodule R L M where
   carrier := {m | ∃ N : Submodule R M, N.FG ∧ (∀ x ∈ S, ∀ u ∈ N, ⁅x, u⁆ ∈ N) ∧ m ∈ N}
   zero_mem' := ⟨⊥, Submodule.fg_bot, by simp, Submodule.zero_mem ⊥⟩
@@ -173,8 +177,9 @@ theorem mem_locallyFiniteSubmodule [Module.Finite R L] {S : Set L} {m : M} :
       ∃ N : Submodule R M, N.FG ∧ (∀ x ∈ S, ∀ u ∈ N, ⁅x, u⁆ ∈ N) ∧ m ∈ N :=
   Iff.rfl
 
-/-- Only the span of `S` matters: a subspace stable under `S` is stable under the `R`-submodule
-that `S` generates, the stability condition being linear in the bracketing element. -/
+/-- Only the span of {lean}`S` matters: a subspace stable under {lean}`S` is stable under the
+{lean}`R`-submodule that {lean}`S` generates, the stability condition being linear in the bracketing
+element. -/
 @[simp]
 theorem locallyFiniteSubmodule_span [Module.Finite R L] (S : Set L) :
     locallyFiniteSubmodule R M (Submodule.span R S : Set L) = locallyFiniteSubmodule R M S := by
@@ -214,8 +219,8 @@ theorem comap_locallyFiniteSubmodule_le [Module.Finite R L] [IsNoetherianRing R]
 
 end Map
 
-/-- **Local finiteness spreads over an irreducible module.** If some nonzero vector of an
-irreducible module lies in a finitely generated `S`-stable subspace, then every vector does. -/
+/-- *Local finiteness spreads over an irreducible module.* If some nonzero vector of an irreducible
+module lies in a finitely generated {lean}`S`-stable subspace, then every vector does. -/
 theorem locallyFiniteSubmodule_eq_top_of_isIrreducible [Module.Finite R L]
     [LieModule.IsIrreducible R L M] {S : Set L} {N₀ : Submodule R M} (hfg₀ : N₀.FG)
     (hst₀ : ∀ x ∈ S, ∀ u ∈ N₀, ⁅x, u⁆ ∈ N₀) {m₀ : M} (hm₀ : m₀ ≠ 0) (hmem₀ : m₀ ∈ N₀) :

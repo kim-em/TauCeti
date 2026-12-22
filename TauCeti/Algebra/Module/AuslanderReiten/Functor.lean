@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Module.AuslanderReiten.StableMorphism
 public import TauCeti.Algebra.Module.AuslanderReiten.FinitePresentation
 public import TauCeti.Algebra.Module.Projective.FinitePresentation
 public import TauCeti.Algebra.Category.ModuleCat.ProjectiveStable.FinitelyPresented
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable transpose functor
@@ -19,19 +22,20 @@ at each module constructs this functor; changing the presentations gives a natur
 The comparison maps are the stable transposes of the identity maps of the presented modules.
 
 The objects and morphisms here form a full subcategory of the existing projective stable
-quotient of `ModuleCat`. In particular, the quotient kills maps factoring through arbitrary
+quotient of {name}`ModuleCat`. In particular, the quotient kills maps factoring through arbitrary
 projectives. No Noetherian, commutativity, or minimality hypothesis is needed.
 
 ## Main definitions
 
-* `TauCeti.stableTransposeFunctor`: the functor attached to a family of presentations.
-* `TauCeti.stableTransposeFunctorIso`: natural independence of that family.
-* `TauCeti.FinitelyPresentedStableModule.presentation` and `TauCeti.stableTranspose`: the chosen
-  finite projective presentations and the functor they define.
+* {forward}`TauCeti.stableTransposeFunctor`: the functor attached to a family of presentations.
+* {forward}`TauCeti.stableTransposeFunctorIso`: natural independence of that family.
+* {forward}`TauCeti.FinitelyPresentedStableModule.presentation` and
+  {forward}`TauCeti.stableTranspose`: the chosen finite projective presentations and the functor
+  they define.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Section 2.1.
 -/
 
 public section
@@ -225,7 +229,7 @@ theorem stableTransposeFunctorIso_symm :
   exact ((Iso.hom_comp_eq_id _).1 h).symm
 
 /-- The finite projective presentation of a finitely presented stable module chosen by
-`TauCeti.stableTranspose`. -/
+{forward}`TauCeti.stableTranspose`. -/
 noncomputable abbrev FinitelyPresentedStableModule.presentation
     (M : FinitelyPresentedStableModule.{u, max u v} A) : FiniteProjectivePresentation M.obj.as :=
   letI := M.property
@@ -234,8 +238,8 @@ noncomputable abbrev FinitelyPresentedStableModule.presentation
 variable (A)
 
 /-- The Auslander–Bridger transpose on finitely presented stable modules, using chosen finite
-projective presentations (`TauCeti.FinitelyPresentedStableModule.presentation`). The result is
-independent of the choices by `TauCeti.stableTransposeFunctorIso`. -/
+projective presentations ({name}`TauCeti.FinitelyPresentedStableModule.presentation`). The result is
+independent of the choices by {name}`TauCeti.stableTransposeFunctorIso`. -/
 noncomputable def stableTranspose :
     FinitelyPresentedStableModule.{u, max u v} A ⥤
       (FinitelyPresentedStableModule.{u, max u v} Aᵐᵒᵖ)ᵒᵖ :=

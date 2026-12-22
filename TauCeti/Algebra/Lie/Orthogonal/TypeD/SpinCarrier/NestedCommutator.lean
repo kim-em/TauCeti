@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.IntegralMatrix
 public import TauCeti.LinearAlgebra.Matrix.UnipotentCommutator
 
+set_option doc.verso true
+
 /-!
 # Adjacent-root nested commutators in the full type-D spin carrier
 
 At adjacent nodes, the numbered root subgroups satisfy
-`⁅⁅xᵢ(t), xⱼ(s)⁆, x₋ⱼ(r)⁆ = xᵢ(t * s * r)` and the corresponding negative-root identity.
+$`[[x_i(t), x_j(s)], x_{-j}(r)] = x_i(t s r)` and the corresponding negative-root identity.
 These are identities in the full-weight spin carrier over every commutative ring, including
 characteristic two. They supply adjacent-root calculus for the numbered root parametrizations;
 no identification with an independently pinned group scheme is asserted.
@@ -23,12 +25,12 @@ by two in the value ring.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 
 The group-identity argument follows
-`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`; the integral spin-matrix transport uses
-the invariant exterior lattice rather than a fixed minuscule matrix table.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`; the integral spin-matrix
+transport uses the invariant exterior lattice rather than a fixed minuscule matrix table.
 -/
 
 public section

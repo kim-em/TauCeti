@@ -15,107 +15,123 @@ import TauCeti.Algebra.Lie.Subalgebra.Complement
 import TauCeti.Algebra.Lie.Submodule.Finrank
 import TauCeti.Algebra.Lie.Weights.Basic
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nilradicals and the Borel subalgebra of a positive system
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, and let `H` be a splitting Cartan subalgebra, so that
-`LieAlgebra.IsKilling.rootSystem H` is the root system of `L` relative to `H`. A base `b` of that
-root system singles out the positive roots, and this file builds the three subalgebras the base
-determines: the positive nilradical `n⁺ = ⨁_{α > 0} Lα`, the negative nilradical
-`n⁻ = ⨁_{α < 0} Lα`, and the Borel subalgebra `𝔟 = H + n⁺`.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, and let $`H` be a splitting Cartan subalgebra, so that
+{name}`LieAlgebra.IsKilling.rootSystem` of $`H` is the root system of $`L` relative to $`H`. A base
+$`b` of that root system singles out the positive roots, and this file builds the three subalgebras
+the base determines: the positive nilradical $`n^+ = \bigoplus_{\alpha > 0} L_\alpha`, the negative
+nilradical $`n^- = \bigoplus_{\alpha < 0} L_\alpha`, and the Borel subalgebra
+$`\mathfrak{b} = H + n^+`.
 
-Everything rests on one observation, isolated as `TauCeti.rootSpaceSubalgebra`: a special closed
-set `S` of roots spans a Lie subalgebra, because `⁅Lα, Lβ⁆ ≤ L(α + β)`. Being closed under sums is
-what puts the bracket back in the span when `α + β` is a root, and containing no opposite pair is
-what rules out `α + β = 0`, whose weight space is the Cartan subalgebra rather than a root space.
-The positive roots and the negative roots are two such sets, by the additivity of the height
-function.
+Everything rests on one observation, isolated as {forward}`TauCeti.rootSpaceSubalgebra`: a special
+closed set $`S` of roots spans a Lie subalgebra, because
+$`[L_\alpha, L_\beta] \le L_{\alpha + \beta}`. Being closed under sums is what puts the bracket back
+in the span when $`\alpha + \beta` is a root, and containing no opposite pair is what rules out
+$`\alpha + \beta = 0`, whose weight space is the Cartan subalgebra rather than a root space. The
+positive roots and the negative roots are two such sets, by the additivity of the height function.
 
 ## Main definitions
 
-* `TauCeti.rootSpaceSpan H S`: the `H`-submodule of `L` spanned by the root spaces indexed by a set
-  `S` of roots, the instance of `TauCeti.genWeightSpaceSpan` at `M = L`.
-* `TauCeti.IsSpecialClosedRootSet H S`: `S` is stable under those sums of its members that are
-  again roots, and contains no root together with its negative.
-* `TauCeti.rootSpaceSubalgebra H S hS`: the span of a special closed set of roots, as a Lie
-  subalgebra.
-* `TauCeti.positiveNilradical H b`, `TauCeti.negativeNilradical H b`: the nilradicals `n⁺` and `n⁻`
-  of the positive system determined by a base `b`.
-* `TauCeti.borelSubalgebra H b`: the Borel subalgebra `𝔟 = H + n⁺`.
-* `TauCeti.negativeNilradicalBasis H b`: a basis of `n⁻` indexed by the positive roots, whose
-  vector of index `α` is a root vector of weight `-α`.
-* `TauCeti.borelCharacter H b lam`: the character `h + n ↦ lam h` of `𝔟`, for a linear form `lam`
-  on `H`.
+* {forward}`TauCeti.rootSpaceSpan` of $`H` and $`S`: the $`H`-submodule of $`L` spanned by the root
+  spaces indexed by a set $`S` of roots, the instance of {name}`TauCeti.genWeightSpaceSpan` at
+  $`M = L`.
+* {forward}`TauCeti.IsSpecialClosedRootSet` of $`H` and $`S`: $`S` is stable under those sums of its
+  members that are again roots, and contains no root together with its negative.
+* {forward}`TauCeti.rootSpaceSubalgebra` of $`H`, $`S` and a proof $`hS`: the span of a special
+  closed set of roots, as a Lie subalgebra.
+* {forward}`TauCeti.positiveNilradical` of $`H` and $`b`, {forward}`TauCeti.negativeNilradical` of
+  $`H` and $`b`: the nilradicals $`n^+` and $`n^-` of the positive system determined by a base $`b`.
+* {forward}`TauCeti.borelSubalgebra` of $`H` and $`b`: the Borel subalgebra
+  $`\mathfrak{b} = H + n^+`.
+* {forward}`TauCeti.negativeNilradicalBasis` of $`H` and $`b`: a basis of $`n^-` indexed by the
+  positive roots, whose vector of index $`\alpha` is a root vector of weight $`-\alpha`.
+* {forward}`TauCeti.borelCharacter` of $`H`, $`b` and $`\mathrm{lam}`: the character
+  $`h + n \mapsto \mathrm{lam}(h)` of $`\mathfrak{b}`, for a linear form $`\mathrm{lam}` on $`H`.
 
 ## Main results
 
-* `TauCeti.rootSpaceSpan_le_iff` and `TauCeti.rootSpaceSubalgebra_le_iff` are the universal property
-  of the span: it is contained in a given submodule, resp. Lie subalgebra, exactly when each of the
-  root spaces it is spanned by is. `TauCeti.positiveNilradical_le_iff` and
-  `TauCeti.negativeNilradical_le_iff` are its two specialisations to the nilradicals.
-* `TauCeti.mem_positiveNilradical_of_mem_rootSpace` and
-  `TauCeti.mem_negativeNilradical_of_mem_rootSpace` say the nilradicals contain the root spaces
-  they are built from.
-* `TauCeti.lie_mem_rootSpaceSpan`: the span of a set `S` of roots is stable under the bracket with
-  the span of the weight spaces at a set `T` of weights when the root spaces at the sums of
-  members of `T` and of `S` lie in the span of `S`.
-* `TauCeti.finrank_rootSpaceSpan`: the span of the root spaces of a set `S` of roots has
-  dimension `#S`.
-* `TauCeti.rootSpace_add_le_rootSpaceSpan_of_forall`: the root space at a nonzero sum `γ + δ` of
-  two roots lies in the span of the root spaces of `S` when every root equal to `γ + δ` is in `S`.
-* `TauCeti.neg_mem_posRoots_of_mem_negRoots` and `TauCeti.neg_mem_negRoots_of_mem_posRoots` say
-  that negation exchanges negative and positive roots.
-* `TauCeti.killingForm_eq_zero_of_mem_posRoots`: positive root spaces are Killing-orthogonal.
-* `TauCeti.exists_nat_root_apply_of_mem_posRoots` and
-  `TauCeti.exists_nat_root_apply_eq_neg_of_mem_negRoots`: an element of `H` on which every simple
-  root takes a natural value takes a natural value on every positive root, and the negative of a
-  natural value on every negative root.
-* `TauCeti.sum_root_eq_sum_posRootsFinset` splits a sum over all roots into its positive-root
-  terms and their negatives.
-* `TauCeti.inv_four_smul_sum_weight_eq_inv_two_smul_sum_posRoots` regroups `(1 / 4)` times a sum
-  over all weights of `chi h • c chi`, for an odd function `c` of the weight, as `(1 / 2)` times
-  the sum over the positive roots.
-* `TauCeti.borelSubalgebra_eq_sup`: the Borel subalgebra is the join `H ⊔ n⁺`.
-* `TauCeti.le_borelSubalgebra` and `TauCeti.positiveNilradical_le_borelSubalgebra` are the two
-  inclusions `H ≤ 𝔟` and `n⁺ ≤ 𝔟`.
-* `TauCeti.lie_mem_positiveNilradical_of_mem_borelSubalgebra`: `⁅𝔟, n⁺⁆ ≤ n⁺`, so `n⁺` is a Lie
-  ideal of `𝔟`.
-* `TauCeti.lie_mem_positiveNilradical_of_mem_borelSubalgebra_of_mem_borelSubalgebra`:
-  `⁅𝔟, 𝔟⁆ ≤ n⁺`, since the Cartan subalgebra is abelian.
-* `TauCeti.negativeNilradical_sup_borelSubalgebra_eq_top`: the triangular decomposition
-  `L = n⁻ + (H + n⁺)`, as an equality of submodules.
-* `TauCeti.exists_mem_negativeNilradical_add_mem_borelSubalgebra`: the corresponding elementwise
-  decomposition.
-* `TauCeti.disjoint_negativeNilradical_borelSubalgebra` and
-  `TauCeti.isCompl_negativeNilradical_borelSubalgebra`: `n⁻ ∩ 𝔟 = 0`, so `L = n⁻ ⊕ 𝔟`.
-* `TauCeti.disjoint_cartan_positiveNilradical`: `H ∩ n⁺ = 0`, so `𝔟 = H ⊕ n⁺`.
-* `TauCeti.negativeNilradicalBasis_mem_rootSpace` and `TauCeti.lie_negativeNilradicalBasis`: the
-  basis vector of index `α` lies in `L_{-α}`, so the Cartan subalgebra acts on it through `-α`.
-* `TauCeti.borelCharacter_apply_of_mem_cartan` and
-  `TauCeti.borelCharacter_apply_of_mem_positiveNilradical`: the character of weight `lam` is `lam`
-  on `H` and vanishes on `n⁺`.
+* {forward}`TauCeti.rootSpaceSpan_le_iff` and {forward}`TauCeti.rootSpaceSubalgebra_le_iff` are the
+  universal property of the span: it is contained in a given submodule, resp. Lie subalgebra,
+  exactly when each of the root spaces it is spanned by is.
+  {forward}`TauCeti.positiveNilradical_le_iff` and {forward}`TauCeti.negativeNilradical_le_iff` are
+  its two specialisations to the nilradicals.
+* {forward}`TauCeti.mem_positiveNilradical_of_mem_rootSpace` and
+  {forward}`TauCeti.mem_negativeNilradical_of_mem_rootSpace` say the nilradicals contain the root
+  spaces they are built from.
+* {forward}`TauCeti.lie_mem_rootSpaceSpan`: the span of a set $`S` of roots is stable under the
+  bracket with the span of the weight spaces at a set $`T` of weights when the root spaces at the
+  sums of members of $`T` and of $`S` lie in the span of $`S`.
+* {forward}`TauCeti.finrank_rootSpaceSpan`: the span of the root spaces of a set $`S` of roots has
+  dimension $`\# S`.
+* {forward}`TauCeti.rootSpace_add_le_rootSpaceSpan_of_forall`: the root space at a nonzero sum
+  $`\gamma + \delta` of two roots lies in the span of the root spaces of $`S` when every root equal
+  to $`\gamma + \delta` is in $`S`.
+* {forward}`TauCeti.neg_mem_posRoots_of_mem_negRoots` and
+  {forward}`TauCeti.neg_mem_negRoots_of_mem_posRoots` say that negation exchanges negative and
+  positive roots.
+* {forward}`TauCeti.killingForm_eq_zero_of_mem_posRoots`: positive root spaces are
+  Killing-orthogonal.
+* {forward}`TauCeti.exists_nat_root_apply_of_mem_posRoots` and
+  {forward}`TauCeti.exists_nat_root_apply_eq_neg_of_mem_negRoots`: an element of $`H` on which every
+  simple root takes a natural value takes a natural value on every positive root, and the negative
+  of a natural value on every negative root.
+* {forward}`TauCeti.sum_root_eq_sum_posRootsFinset` splits a sum over all roots into its
+  positive-root terms and their negatives.
+* {forward}`TauCeti.inv_four_smul_sum_weight_eq_inv_two_smul_sum_posRoots` regroups $`(1 / 4)` times
+  a sum over all weights of $`\chi(h) \cdot c(\chi)`, for an odd function $`c` of the weight, as
+  $`(1 / 2)` times the sum over the positive roots.
+* {forward}`TauCeti.borelSubalgebra_eq_sup`: the Borel subalgebra is the join $`H \sqcup n^+`.
+* {forward}`TauCeti.le_borelSubalgebra` and {forward}`TauCeti.positiveNilradical_le_borelSubalgebra`
+  are the two inclusions $`H \le \mathfrak{b}` and $`n^+ \le \mathfrak{b}`.
+* {forward}`TauCeti.lie_mem_positiveNilradical_of_mem_borelSubalgebra`:
+  $`[\mathfrak{b}, n^+] \le n^+`, so $`n^+` is a Lie ideal of $`\mathfrak{b}`.
+* {forward}`TauCeti.lie_mem_positiveNilradical_of_mem_borelSubalgebra_of_mem_borelSubalgebra`:
+  $`[\mathfrak{b}, \mathfrak{b}] \le n^+`, since the Cartan subalgebra is abelian.
+* {forward}`TauCeti.negativeNilradical_sup_borelSubalgebra_eq_top`: the triangular decomposition
+  $`L = n^- + (H + n^+)`, as an equality of submodules.
+* {forward}`TauCeti.exists_mem_negativeNilradical_add_mem_borelSubalgebra`: the corresponding
+  elementwise decomposition.
+* {forward}`TauCeti.disjoint_negativeNilradical_borelSubalgebra` and
+  {forward}`TauCeti.isCompl_negativeNilradical_borelSubalgebra`: $`n^- \cap \mathfrak{b} = 0`, so
+  $`L = n^- \oplus \mathfrak{b}`.
+* {forward}`TauCeti.disjoint_cartan_positiveNilradical`: $`H \cap n^+ = 0`, so
+  $`\mathfrak{b} = H \oplus n^+`.
+* {forward}`TauCeti.negativeNilradicalBasis_mem_rootSpace` and
+  {forward}`TauCeti.lie_negativeNilradicalBasis`: the basis vector of index $`\alpha` lies in
+  $`L_{-\alpha}`, so the Cartan subalgebra acts on it through $`-\alpha`.
+* {forward}`TauCeti.borelCharacter_apply_of_mem_cartan` and
+  {forward}`TauCeti.borelCharacter_apply_of_mem_positiveNilradical`: the character of weight
+  $`\mathrm{lam}` is $`\mathrm{lam}` on $`H` and vanishes on $`n^+`.
 
 ## Implementation notes
 
-The nilradicals are built through `TauCeti.rootSpaceSpan`, which is valued in `LieSubmodule K H L`
-rather than in `Submodule K L`: the root spaces are `H`-submodules by construction, so this records
-for free that `⁅H, n⁺⁆ ≤ n⁺`, which is exactly what makes `H + n⁺` a subalgebra. Only the carrier
-of a Lie subalgebra is a plain submodule, so the passage to `Submodule K L` happens at the last
-moment, in `TauCeti.rootSpaceSubalgebra` and `TauCeti.borelSubalgebra`.
+The nilradicals are built through {forward}`TauCeti.rootSpaceSpan`, which is valued in
+{name}`LieSubmodule` (of $`L` over $`K` and $`H`) rather than in {name}`Submodule` (of $`L` over
+$`K`): the root spaces are $`H`-submodules by construction, so this records for free that
+$`[H, n^+] \le n^+`, which is exactly what makes $`H + n^+` a subalgebra. Only the carrier of a Lie
+subalgebra is a plain submodule, so the passage to {name}`Submodule` (of $`L` over $`K`) happens at
+the last moment, in {forward}`TauCeti.rootSpaceSubalgebra` and {forward}`TauCeti.borelSubalgebra`.
 
-The root space product `⁅Lα, Lβ⁆ ≤ L(α + β)` enters the file only through
-`TauCeti.lie_mem_rootSpaceSpan`; everything else about the bracket is derived from that lemma.
+The root space product $`[L_\alpha, L_\beta] \le L_{\alpha + \beta}` enters the file only through
+{forward}`TauCeti.lie_mem_rootSpaceSpan`; everything else about the bracket is derived from that
+lemma.
 
-The two nilradicals are *not* obtained from one another by a symmetry of the base, Mathlib's
-`RootPairing.Base` having no negation; instead both are instances of `TauCeti.rootSpaceSubalgebra`,
-the negative case running the positive one through root negation, in the form of the self
-reflection `P.reflectionPerm i i`.
+The two nilradicals are _not_ obtained from one another by a symmetry of the base, Mathlib's
+{name}`RootPairing.Base` having no negation; instead both are instances of
+{forward}`TauCeti.rootSpaceSubalgebra`, the negative case running the positive one through root
+negation, in the form of the self reflection {name}`RootPairing.reflectionPerm` of $`P` applied to
+$`i` and $`i`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §10.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §10.1.
 -/
 
 public section
@@ -133,19 +149,20 @@ section RootSpaceSpan
 variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
 
-/-- The `H`-submodule of `L` spanned by the root spaces indexed by a set `S` of roots: the weight
-spaces of `L` itself at the weights the members of `S` name. -/
+/-- The {lean}`H`-submodule of {lean}`L` spanned by the root spaces indexed by a set {lean}`S` of
+roots: the weight spaces of {lean}`L` itself at the weights the members of {lean}`S` name. -/
 def rootSpaceSpan (S : Set H.root) : LieSubmodule K H L :=
   genWeightSpaceSpan H L ((fun α : H.root => (α : H → K)) '' S)
 
 variable {H}
 
-/-- A root space indexed by a member of `S` lies in the span of `S`. -/
+/-- A root space indexed by a member of {lean}`S` lies in the span of {lean}`S`. -/
 theorem rootSpace_le_rootSpaceSpan {S : Set H.root} {α : H.root} (hα : α ∈ S) :
     rootSpace H (α : H → K) ≤ rootSpaceSpan H S :=
   genWeightSpace_le_genWeightSpaceSpan (Set.mem_image_of_mem _ hα)
 
-/-- The span of the root spaces indexed by `S`, written as the supremum of those root spaces. -/
+/-- The span of the root spaces indexed by {lean}`S`, written as the supremum of those root spaces.
+-/
 theorem rootSpaceSpan_eq_iSup (S : Set H.root) :
     rootSpaceSpan H S = ⨆ α : S, rootSpace H ((α : H.root) : H → K) := by
   refine le_antisymm (genWeightSpaceSpan_le_iff.mpr ?_) (iSup_le fun α => ?_)
@@ -158,17 +175,17 @@ theorem rootSpaceSpan_mono {S T : Set H.root} (h : S ⊆ T) :
     rootSpaceSpan H S ≤ rootSpaceSpan H T :=
   genWeightSpaceSpan_mono (Set.image_mono h)
 
-/-- The span of the root spaces indexed by `S` is contained in an `H`-submodule exactly when each
-of the root spaces it is spanned by is. -/
+/-- The span of the root spaces indexed by {lean}`S` is contained in an {lean}`H`-submodule exactly
+when each of the root spaces it is spanned by is. -/
 theorem rootSpaceSpan_le_iff {S : Set H.root} {N : LieSubmodule K H L} :
     rootSpaceSpan H S ≤ N ↔ ∀ α ∈ S, rootSpace H (α : H → K) ≤ N :=
   ⟨fun h _ hα => (rootSpace_le_rootSpaceSpan hα).trans h,
     fun h => genWeightSpaceSpan_le_iff.mpr (by rintro _ ⟨α, hα, rfl⟩; exact h α hα)⟩
 
-/-- The span of the root spaces indexed by `S` is stable under the bracket with the span of the
-weight spaces at a set `T` of weights, as soon as the root space at the sum of any member of `T`
-and any member of `S` lies back inside it. Taking for `T` the weights of `S` itself, the span of
-`S` is closed under the bracket. -/
+/-- The span of the root spaces indexed by {lean}`S` is stable under the bracket with the span of
+the weight spaces at a set {lean}`T` of weights, as soon as the root space at the sum of any member
+of {lean}`T` and any member of {lean}`S` lies back inside it. Taking for {lean}`T` the weights of
+{lean}`S` itself, the span of {lean}`S` is closed under the bracket. -/
 theorem lie_mem_rootSpaceSpan {T : Set (H → K)} {S : Set H.root}
     (hS : ∀ χ ∈ T, ∀ β ∈ S, rootSpace H (χ + (β : H → K)) ≤ rootSpaceSpan H S)
     {x y : L} (hx : x ∈ genWeightSpaceSpan H L T) (hy : y ∈ rootSpaceSpan H S) :
@@ -192,22 +209,22 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
 variable (H) in
-/-- A set `S` of roots is **special closed** when it is *closed*, that is stable under those sums
-of its members that are again roots, and moreover contains no root together with its negative.
+/-- A set {lean}`S` of roots is *special closed* when it is _closed_, that is stable under those
+sums of its members that are again roots, and moreover contains no root together with its negative.
 
-The second condition is what the first one alone does not give: without it the sum `α + (-α) = 0`
-would contribute the zero weight space, which is the Cartan subalgebra and not a root space, and
-the span of `S` would not be closed under the bracket. -/
+The second condition is what the first one alone does not give: without it the sum
+$`\alpha + (-\alpha) = 0` would contribute the zero weight space, which is the Cartan subalgebra and
+not a root space, and the span of {lean}`S` would not be closed under the bracket. -/
 structure IsSpecialClosedRootSet (S : Set H.root) : Prop where
-  /-- A root that is the sum of two members of `S` is again a member of `S`. -/
+  /-- A root that is the sum of two members of {lean}`S` is again a member of {lean}`S`. -/
   add_mem : ∀ α ∈ S, ∀ β ∈ S, ∀ k : H.root,
     (IsKilling.rootSystem H).root k =
       (IsKilling.rootSystem H).root α + (IsKilling.rootSystem H).root β → k ∈ S
-  /-- No member of `S` has its negative in `S`. -/
+  /-- No member of {lean}`S` has its negative in {lean}`S`. -/
   reflectionPerm_self_notMem : ∀ α ∈ S, (IsKilling.rootSystem H).reflectionPerm α α ∉ S
 
 variable (H) in
-/-- **The span of the root spaces of a set of roots has dimension the number of roots in it**,
+/-- *The span of the root spaces of a set of roots has dimension the number of roots in it*,
 each root space being a line and distinct root spaces being independent. -/
 theorem finrank_rootSpaceSpan (S : Set H.root) : finrank K (rootSpaceSpan H S) = S.ncard := by
   classical
@@ -225,8 +242,9 @@ theorem finrank_rootSpaceSpan (S : Set H.root) : finrank K (rootSpaceSpan H S) =
       rw [Finset.sum_const, Finset.card_univ, smul_eq_mul, mul_one, ← Nat.card_coe_set_eq,
         Nat.card_eq_fintype_card]
 
-/-- The root space at a sum `γ + δ` of two roots lies in the span of the root spaces of a set `S`
-of roots as soon as `γ + δ` is nonzero and every root equal to `γ + δ` lies in `S`. -/
+/-- The root space at a sum $`\gamma + \delta` of two roots lies in the span of the root spaces of a
+set {lean}`S` of roots as soon as $`\gamma + \delta` is nonzero and every root equal to
+$`\gamma + \delta` lies in {lean}`S`. -/
 theorem rootSpace_add_le_rootSpaceSpan_of_forall {S : Set H.root} {γ δ : H.root}
     (h0 : (IsKilling.rootSystem H).root γ + (IsKilling.rootSystem H).root δ ≠ 0)
     (hS : ∀ k : H.root, (IsKilling.rootSystem H).root k =
@@ -288,7 +306,7 @@ theorem killingForm_eq_zero_of_mem_posRoots {α β : H.root}
     (hβα ▸ neg_mem_negRoots_of_mem_posRoots b hα)
 
 variable {b} in
-/-- **A dominant element takes natural values on the positive roots**, not only on the simple ones,
+/-- *A dominant element takes natural values on the positive roots*, not only on the simple ones,
 since a positive root is a natural combination of the simple roots. -/
 theorem exists_nat_root_apply_of_mem_posRoots {x : H}
     (hx : ∀ j ∈ b.support, ∃ n : ℕ, (j : Weight K H L) x = n) {i : H.root}
@@ -309,7 +327,7 @@ theorem exists_nat_root_apply_of_mem_posRoots {x : H}
   rw [hg j hj, nsmul_eq_mul, Nat.cast_mul]
 
 variable {b} in
-/-- **A dominant element takes nonpositive integer values on the negative roots**: the negative of
+/-- *A dominant element takes nonpositive integer values on the negative roots*: the negative of
 a negative root is a positive root. -/
 theorem exists_nat_root_apply_eq_neg_of_mem_negRoots {x : H}
     (hx : ∀ j ∈ b.support, ∃ n : ℕ, (j : Weight K H L) x = n) {i : H.root}
@@ -349,9 +367,9 @@ theorem sum_root_eq_sum_posRootsFinset {A : Type*} [AddCommMonoid A] (f : H.root
       fun hi ↦ by simpa using neg_mem_negRoots_of_mem_posRoots b hi⟩
   rw [← hunion, Finset.sum_union hdisj, hswap, Finset.sum_add_distrib]
 
-/-- Regrouping a weighted sum over all weights, for an odd function `c` of the weight, as a sum
-over the positive roots: the weights outside the roots contribute zero, and the terms at a root and
-its negative agree. -/
+/-- Regrouping a weighted sum over all weights, for an odd function {lean}`c` of the weight, as a
+sum over the positive roots: the weights outside the roots contribute zero, and the terms at a root
+and its negative agree. -/
 theorem inv_four_smul_sum_weight_eq_inv_two_smul_sum_posRoots
     {A : Type*} [AddCommGroup A] [Module K A] (c : Weight K H L → A)
     (hcneg : ∀ chi : Weight K H L, c (-chi) = -c chi)
@@ -415,8 +433,8 @@ theorem isSpecialClosedRootSet_negRoots :
   reflectionPerm_self_notMem _ hα := reflectionPerm_self_notMem_negRoots _ b hα
 
 variable (H) in
-/-- The span of the root spaces indexed by a special closed set `S` of roots, as a Lie subalgebra
-of `L`. -/
+/-- The span of the root spaces indexed by a special closed set {lean}`S` of roots, as a Lie
+subalgebra of {lean}`L`. -/
 def rootSpaceSubalgebra (S : Set H.root) (hS : IsSpecialClosedRootSet H S) : LieSubalgebra K L where
   __ := (rootSpaceSpan H S : Submodule K L)
   lie_mem' hx hy :=
@@ -428,15 +446,15 @@ theorem mem_rootSpaceSubalgebra {S : Set H.root} (hS : IsSpecialClosedRootSet H 
     x ∈ rootSpaceSubalgebra H S hS ↔ x ∈ rootSpaceSpan H S :=
   Iff.rfl
 
-/-- The carrier of the Lie subalgebra spanned by a special closed set `S` of roots is the span of
-the root spaces indexed by `S`; the bracket-closure the definition supplies costs the carrier
-nothing. -/
+/-- The carrier of the Lie subalgebra spanned by a special closed set {lean}`S` of roots is the span
+of the root spaces indexed by {lean}`S`; the bracket-closure the definition supplies costs the
+carrier nothing. -/
 theorem rootSpaceSubalgebra_toSubmodule {S : Set H.root} (hS : IsSpecialClosedRootSet H S) :
     (rootSpaceSubalgebra H S hS : Submodule K L) = (rootSpaceSpan H S : Submodule K L) :=
   SetLike.ext fun _ => Iff.rfl
 
-/-- The Lie subalgebra spanned by a special closed set `S` of roots is contained in a Lie
-subalgebra `K'` exactly when each of the root spaces indexed by `S` is. -/
+/-- The Lie subalgebra spanned by a special closed set {lean}`S` of roots is contained in a Lie
+subalgebra {lean}`K'` exactly when each of the root spaces indexed by {lean}`S` is. -/
 theorem rootSpaceSubalgebra_le_iff {S : Set H.root} (hS : IsSpecialClosedRootSet H S)
     {K' : LieSubalgebra K L} :
     rootSpaceSubalgebra H S hS ≤ K' ↔ ∀ α ∈ S, ∀ x ∈ rootSpace H (α : H → K), x ∈ K' := by
@@ -449,11 +467,13 @@ theorem rootSpaceSubalgebra_le_iff {S : Set H.root} (hS : IsSpecialClosedRootSet
 
 variable (H)
 
-/-- The **positive nilradical** `n⁺ = ⨁_{α > 0} Lα` of the positive system determined by `b`. -/
+/-- The *positive nilradical* $`n^+ = \bigoplus_{\alpha > 0} L_\alpha` of the positive system
+determined by {lean}`b`. -/
 noncomputable def positiveNilradical : LieSubalgebra K L :=
   rootSpaceSubalgebra H _ (isSpecialClosedRootSet_posRoots b)
 
-/-- The **negative nilradical** `n⁻ = ⨁_{α < 0} Lα` of the positive system determined by `b`. -/
+/-- The *negative nilradical* $`n^- = \bigoplus_{\alpha < 0} L_\alpha` of the positive system
+determined by {lean}`b`. -/
 noncomputable def negativeNilradical : LieSubalgebra K L :=
   rootSpaceSubalgebra H _ (isSpecialClosedRootSet_negRoots b)
 
@@ -479,25 +499,25 @@ theorem mem_negativeNilradical_of_mem_rootSpace {α : H.root}
     (hx : x ∈ rootSpace H (α : H → K)) : x ∈ negativeNilradical H b :=
   rootSpace_le_rootSpaceSpan (S := negRoots (IsKilling.rootSystem H) b) hα hx
 
-/-- The positive nilradical is contained in a Lie subalgebra `K'` exactly when the root space of
-every positive root is. -/
+/-- The positive nilradical is contained in a Lie subalgebra {lean}`K'` exactly when the root space
+of every positive root is. -/
 theorem positiveNilradical_le_iff {K' : LieSubalgebra K L} :
     positiveNilradical H b ≤ K' ↔
       ∀ α ∈ posRoots (IsKilling.rootSystem H) b, ∀ x ∈ rootSpace H (α : H → K), x ∈ K' :=
   rootSpaceSubalgebra_le_iff (isSpecialClosedRootSet_posRoots b)
 
-/-- The negative nilradical is contained in a Lie subalgebra `K'` exactly when the root space of
-every negative root is. -/
+/-- The negative nilradical is contained in a Lie subalgebra {lean}`K'` exactly when the root space
+of every negative root is. -/
 theorem negativeNilradical_le_iff {K' : LieSubalgebra K L} :
     negativeNilradical H b ≤ K' ↔
       ∀ α ∈ negRoots (IsKilling.rootSystem H) b, ∀ x ∈ rootSpace H (α : H → K), x ∈ K' :=
   rootSpaceSubalgebra_le_iff (isSpecialClosedRootSet_negRoots b)
 
 variable {H b} in
-/-- **The positive eigenspaces of a dominant element lie in the positive nilradical.** If every
-simple root takes a natural value at `x : H`, then a generalized eigenvector of `ad x` whose
-eigenvalue is a nonzero natural number lies in `n⁺`. Such a vector is a sum of root vectors for
-roots taking that value at `x`, and a root taking a positive value at a dominant element is
+/-- *The positive eigenspaces of a dominant element lie in the positive nilradical.* If every simple
+root takes a natural value at $`x : H`, then a generalized eigenvector of {forward_lean}`ad x` whose
+eigenvalue is a nonzero natural number lies in $`n^+`. Such a vector is a sum of root vectors for
+roots taking that value at {lean}`x`, and a root taking a positive value at a dominant element is
 positive. -/
 theorem mem_positiveNilradical_of_mem_genWeightSpaceOf {x : H}
     (hx : ∀ j ∈ b.support, ∃ n : ℕ, (j : Weight K H L) x = n) {n : ℕ} (hn : n ≠ 0) {y : L}
@@ -524,19 +544,19 @@ theorem mem_positiveNilradical_of_mem_genWeightSpaceOf {x : H}
     omega
   exact rootSpace_le_rootSpaceSpan (α := jχ) hposχ
 
-/-- The **Borel subalgebra** `𝔟 = H + n⁺` of the positive system determined by `b`.
+/-- The *Borel subalgebra* $`\mathfrak{b} = H + n^+` of the positive system determined by {lean}`b`.
 
-It is a subalgebra because `H` is one, because `⁅H, n⁺⁆ ≤ n⁺` — the root spaces being
-`H`-submodules — and because `n⁺` is one. -/
+It is a subalgebra because {lean}`H` is one, because $`[H, n^+] \le n^+` — the root spaces being
+{lean}`H`-submodules — and because $`n^+` is one. -/
 noncomputable def borelSubalgebra : LieSubalgebra K L where
   __ := (H : Submodule K L) ⊔ (positiveNilradical H b : Submodule K L)
   lie_mem' hx hy := Submodule.mem_sup_right
     ((positiveNilradical H b).lie_mem_of_mem_sup_of_mem_sup H (fun x hx _ hy ↦
       LieSubmodule.lie_mem _ (x := (⟨x, hx⟩ : H)) hy) hx hy)
 
-/-- The carrier of the Borel subalgebra is the submodule sum `H + n⁺`; no closure is needed. This
-is the concrete description the construction supplies, `TauCeti.mem_borelSubalgebra` being the
-canonical membership criterion. -/
+/-- The carrier of the Borel subalgebra is the submodule sum $`H + n^+`; no closure is needed. This
+is the concrete description the construction supplies, {forward}`TauCeti.mem_borelSubalgebra` being
+the canonical membership criterion. -/
 theorem borelSubalgebra_toSubmodule :
     (borelSubalgebra H b : Submodule K L)
       = (H : Submodule K L) ⊔ (positiveNilradical H b : Submodule K L) :=
@@ -551,9 +571,9 @@ theorem positiveNilradical_le_borelSubalgebra :
     positiveNilradical H b ≤ borelSubalgebra H b :=
   fun _ hx => Submodule.mem_sup_right hx
 
-/-- The Borel subalgebra is the join `H ⊔ n⁺` of the Cartan subalgebra and the positive nilradical
-in the lattice of Lie subalgebras: no closure is needed, the submodule sum `H + n⁺` being already
-a Lie subalgebra. -/
+/-- The Borel subalgebra is the join $`H \sqcup n^+` of the Cartan subalgebra and the positive
+nilradical in the lattice of Lie subalgebras: no closure is needed, the submodule sum $`H + n^+`
+being already a Lie subalgebra. -/
 theorem borelSubalgebra_eq_sup : borelSubalgebra H b = H ⊔ positiveNilradical H b := by
   refine le_antisymm (fun x hx => ?_)
     (sup_le (le_borelSubalgebra H b) (positiveNilradical_le_borelSubalgebra H b))
@@ -566,7 +586,8 @@ theorem mem_borelSubalgebra (x : L) :
     x ∈ borelSubalgebra H b ↔ x ∈ H ⊔ positiveNilradical H b := by
   rw [borelSubalgebra_eq_sup]
 
-/-- The positive nilradical is a Lie ideal of the Borel subalgebra: `⁅𝔟, n⁺⁆ ≤ n⁺`. -/
+/-- The positive nilradical is a Lie ideal of the Borel subalgebra: $`[\mathfrak{b}, n^+] \le n^+`.
+-/
 theorem lie_mem_positiveNilradical_of_mem_borelSubalgebra {x y : L}
     (hx : x ∈ borelSubalgebra H b) (hy : y ∈ positiveNilradical H b) :
     ⁅x, y⁆ ∈ positiveNilradical H b := by
@@ -577,7 +598,7 @@ theorem lie_mem_positiveNilradical_of_mem_borelSubalgebra {x y : L}
     ((positiveNilradical H b).lie_mem hm hy)
 
 /-- The bracket of two elements of the Borel subalgebra lies in the positive nilradical:
-`⁅𝔟, 𝔟⁆ ≤ n⁺`, the Cartan subalgebra being abelian. -/
+$`[\mathfrak{b}, \mathfrak{b}] \le n^+`, the Cartan subalgebra being abelian. -/
 theorem lie_mem_positiveNilradical_of_mem_borelSubalgebra_of_mem_borelSubalgebra
     {x y : L} (hx : x ∈ borelSubalgebra H b) (hy : y ∈ borelSubalgebra H b) :
     ⁅x, y⁆ ∈ positiveNilradical H b := by
@@ -587,8 +608,8 @@ theorem lie_mem_positiveNilradical_of_mem_borelSubalgebra_of_mem_borelSubalgebra
 
 /-! ### The triangular decomposition -/
 
-/-- Every root space lies in `n⁻ + 𝔟`: a positive root contributes to the Borel subalgebra and a
-negative one to the negative nilradical. -/
+/-- Every root space lies in $`n^- + \mathfrak{b}`: a positive root contributes to the Borel
+subalgebra and a negative one to the negative nilradical. -/
 private theorem rootSpace_le_negativeNilradical_sup_borelSubalgebra (α : H.root) :
     (rootSpace H (α : H → K) : Submodule K L) ≤
       (negativeNilradical H b : Submodule K L) ⊔ (borelSubalgebra H b : Submodule K L) := by
@@ -599,9 +620,9 @@ private theorem rootSpace_le_negativeNilradical_sup_borelSubalgebra (α : H.root
   · exact Submodule.mem_sup_left (mem_negativeNilradical_of_mem_rootSpace H b
       ((not_mem_posRoots_iff_mem_negRoots _ b α).mp hα) hx)
 
-/-- **The triangular decomposition** `L = n⁻ + (H + n⁺)`: the negative nilradical and the Borel
-subalgebra together span `L`. This is the spanning half of `L = n⁻ ⊕ H ⊕ n⁺`, and it is exactly
-what the root space decomposition of `L` supplies. -/
+/-- *The triangular decomposition* $`L = n^- + (H + n^+)`: the negative nilradical and the Borel
+subalgebra together span {lean}`L`. This is the spanning half of $`L = n^- \oplus H \oplus n^+`, and
+it is exactly what the root space decomposition of {lean}`L` supplies. -/
 @[simp]
 theorem negativeNilradical_sup_borelSubalgebra_eq_top :
     (negativeNilradical H b : Submodule K L) ⊔ (borelSubalgebra H b : Submodule K L) = ⊤ := by
@@ -620,17 +641,17 @@ theorem negativeNilradical_sup_borelSubalgebra_eq_top :
         H.coe_toLieSubmodule
   simpa using htop
 
-/-- **The triangular decomposition, as a splitting of an element of `L`**: every `x : L` is the sum
-of an element of the negative nilradical and an element of the Borel subalgebra. -/
+/-- *The triangular decomposition, as a splitting of an element of {lean}`L`*: every $`x : L` is the
+sum of an element of the negative nilradical and an element of the Borel subalgebra. -/
 theorem exists_mem_negativeNilradical_add_mem_borelSubalgebra (x : L) :
     ∃ g ∈ negativeNilradical H b, ∃ y ∈ borelSubalgebra H b, g + y = x := by
   refine Submodule.mem_sup.mp ?_
   rw [negativeNilradical_sup_borelSubalgebra_eq_top]
   trivial
 
-/-- **The negative nilradical meets the Borel subalgebra trivially**: `n⁻` is spanned by the root
-spaces of the negative roots and `𝔟` by the root space of the zero weight together with those of
-the positive roots, and the weight spaces of `L` are independent. -/
+/-- *The negative nilradical meets the Borel subalgebra trivially*: $`n^-` is spanned by the root
+spaces of the negative roots and $`\mathfrak{b}` by the root space of the zero weight together with
+those of the positive roots, and the weight spaces of {lean}`L` are independent. -/
 theorem disjoint_negativeNilradical_borelSubalgebra :
     Disjoint (negativeNilradical H b : Submodule K L) (borelSubalgebra H b : Submodule K L) := by
   set S := (fun α : H.root ↦ (α : H → K)) '' negRoots (IsKilling.rootSystem H) b
@@ -656,8 +677,8 @@ theorem disjoint_negativeNilradical_borelSubalgebra :
   rw [borelSubalgebra_toSubmodule]
   exact hdisj
 
-/-- **The triangular decomposition, as a direct sum** `L = n⁻ ⊕ 𝔟`: the negative nilradical and the
-Borel subalgebra are complementary submodules of `L`. -/
+/-- *The triangular decomposition, as a direct sum* $`L = n^- \oplus \mathfrak{b}`: the negative
+nilradical and the Borel subalgebra are complementary submodules of {lean}`L`. -/
 theorem isCompl_negativeNilradical_borelSubalgebra :
     IsCompl (negativeNilradical H b : Submodule K L) (borelSubalgebra H b : Submodule K L) :=
   ⟨disjoint_negativeNilradical_borelSubalgebra H b,
@@ -675,12 +696,12 @@ variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
   [IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- A nonzero vector of the root space `L_{-α}`, for a root `α`. -/
+/-- A nonzero vector of the root space $`L_{-\alpha}`, for a root $`\alpha`. -/
 private theorem exists_ne_zero_mem_rootSpace_neg (i : H.root) :
     ∃ x ∈ rootSpace H (-((i : Weight K H L) : H → K)), x ≠ 0 :=
   Weight.exists_ne_zero (R := K) (L := H) (M := L) (-i).val
 
-/-- The chosen root vector of weight `-α`, for a root `α`. -/
+/-- The chosen root vector of weight $`-\alpha`, for a root $`\alpha`. -/
 private noncomputable def negRootVector (i : H.root) : L :=
   (exists_ne_zero_mem_rootSpace_neg i).choose
 
@@ -698,15 +719,15 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   (b : (IsKilling.rootSystem H).Base)
 
-/-- The root vector of weight `-α`, for a positive root `α`, as an element of the negative
-nilradical. -/
+/-- The root vector of weight $`-\alpha`, for a positive root $`\alpha`, as an element of the
+negative nilradical. -/
 private noncomputable def negRootVectorNilradical (i : posRoots (IsKilling.rootSystem H) b) :
     negativeNilradical H b :=
   ⟨negRootVector (i : H.root), mem_negativeNilradical_of_mem_rootSpace H b
     (neg_mem_negRoots_of_mem_posRoots b i.property) (negRootVector_mem_rootSpace (i : H.root))⟩
 
-/-- The root vectors of weights `-α`, for `α` ranging over the positive roots, are linearly
-independent: they are nonzero vectors of independent root spaces. -/
+/-- The root vectors of weights $`-\alpha`, for $`\alpha` ranging over the positive roots, are
+linearly independent: they are nonzero vectors of independent root spaces. -/
 private theorem linearIndependent_negRootVectorNilradical :
     LinearIndependent K (negRootVectorNilradical b) := by
   refine LinearIndependent.of_comp (negativeNilradical H b).toSubmodule.subtype ?_
@@ -736,8 +757,8 @@ private theorem rootSpace_le_span_negRootVector (i : H.root) :
   rw [Submodule.mem_span_singleton]
   exact ⟨c, by simpa using congrArg Subtype.val hc⟩
 
-/-- The root vectors of weights `-α`, for `α` ranging over the positive roots, span the negative
-nilradical: it is the sum of the root spaces of the negative roots, and each is a line. -/
+/-- The root vectors of weights $`-\alpha`, for $`\alpha` ranging over the positive roots, span the
+negative nilradical: it is the sum of the root spaces of the negative roots, and each is a line. -/
 private theorem span_range_negRootVectorNilradical :
     ⊤ ≤ Submodule.span K (Set.range (negRootVectorNilradical b)) := by
   rintro ⟨x, hx⟩ -
@@ -759,22 +780,22 @@ private theorem span_range_negRootVectorNilradical :
   exact hy
 
 variable (H) in
-/-- **A basis of the negative nilradical made of root vectors**: it is indexed by the positive
-roots, and the vector of index `α` lies in the root space `L_{-α}`
-(`TauCeti.negativeNilradicalBasis_mem_rootSpace`). Root spaces are lines, so this property
+/-- *A basis of the negative nilradical made of root vectors*: it is indexed by the positive
+roots, and the vector of index $`\alpha` lies in the root space $`L_{-\alpha}`
+({forward}`TauCeti.negativeNilradicalBasis_mem_rootSpace`). Root spaces are lines, so this property
 determines the basis up to rescaling each of its vectors. -/
 noncomputable def negativeNilradicalBasis :
     Basis (posRoots (IsKilling.rootSystem H) b) K (negativeNilradical H b) :=
   Basis.mk (linearIndependent_negRootVectorNilradical b) (span_range_negRootVectorNilradical b)
 
-/-- The basis vector of index `α` lies in the root space `L_{-α}`. -/
+/-- The basis vector of index $`\alpha` lies in the root space $`L_{-\alpha}`. -/
 theorem negativeNilradicalBasis_mem_rootSpace (i : posRoots (IsKilling.rootSystem H) b) :
     (negativeNilradicalBasis H b i : L) ∈
       rootSpace H (-(((i : H.root) : Weight K H L) : H → K)) := by
   rw [negativeNilradicalBasis, Basis.mk_apply]
   exact negRootVector_mem_rootSpace (i : H.root)
 
-/-- The Cartan subalgebra acts on the basis vector of index `α` through `-α`. -/
+/-- The Cartan subalgebra acts on the basis vector of index $`\alpha` through $`-\alpha`. -/
 theorem lie_negativeNilradicalBasis (i : posRoots (IsKilling.rootSystem H) b) (h : H) :
     ⁅(h : L), (negativeNilradicalBasis H b i : L)⁆ =
       -(IsKilling.rootSystem H).root i h • (negativeNilradicalBasis H b i : L) := by
@@ -793,7 +814,7 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   (H : LieSubalgebra K L) [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   (b : (IsKilling.rootSystem H).Base)
 
-/-- **The Cartan subalgebra meets the positive nilradical trivially**: `H` is the root space of
+/-- *The Cartan subalgebra meets the positive nilradical trivially*: {lean}`H` is the root space of
 the zero weight, and the root spaces are independent. -/
 theorem disjoint_cartan_positiveNilradical :
     Disjoint (H : Submodule K L) (positiveNilradical H b : Submodule K L) := by
@@ -813,8 +834,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (lam : Dual K H)
 
-/-- The partial linear map on `L` with domain `H + n⁺`, equal to `lam` on `H` and to `0` on
-`n⁺`. -/
+/-- The partial linear map on {lean}`L` with domain $`H + n^+`, equal to {lean}`lam` on {lean}`H`
+and to $`0` on $`n^+`. -/
 private noncomputable def borelPMap : L →ₗ.[K] K :=
   LinearPMap.sup ⟨(H : Submodule K L), lam⟩ ⟨(positiveNilradical H b : Submodule K L), 0⟩
     (LinearPMap.sup_h_of_disjoint _ _ (disjoint_cartan_positiveNilradical H b))
@@ -825,10 +846,11 @@ private theorem borelPMap_apply (x : (borelPMap H b lam).domain) (h : H)
   (LinearPMap.sup_apply _ (f := ⟨(H : Submodule K L), lam⟩)
     (g := ⟨(positiveNilradical H b : Submodule K L), 0⟩) h n x hx).trans (by simp)
 
-/-- The **character of the Borel subalgebra of weight `lam`**: the linear form `h + n ↦ lam h` on
-`𝔟 = H + n⁺`. It is a Lie algebra homomorphism to `K` because `⁅𝔟, 𝔟⁆ ≤ n⁺`, and it is the
-character of the one-dimensional `𝔟`-module `K_lam` from which the Verma module of weight `lam`
-is induced. -/
+/-- The *character of the Borel subalgebra of weight {lean}`lam`*: the linear form
+$`h + n \mapsto \mathrm{lam}(h)` on $`\mathfrak{b} = H + n^+`. It is a Lie algebra homomorphism to
+{lean}`K` because $`[\mathfrak{b}, \mathfrak{b}] \le n^+`, and it is the character of the
+one-dimensional $`\mathfrak{b}`-module $`K_{\mathrm{lam}}` from which the Verma module of weight
+{lean}`lam` is induced. -/
 noncomputable def borelCharacter : LieCharacter K (borelSubalgebra H b) where
   toLinearMap := (borelPMap H b lam).toFun ∘ₗ
     (LinearEquiv.ofEq _ _ (borelSubalgebra_toSubmodule H b)).toLinearMap
@@ -843,14 +865,14 @@ private theorem borelCharacter_eq_borelPMap (x : borelSubalgebra H b) :
     borelCharacter H b lam x = borelPMap H b lam ⟨x, x.property⟩ :=
   (rfl)
 
-/-- The character of weight `lam` restricts to `lam` on the Cartan subalgebra. -/
+/-- The character of weight {lean}`lam` restricts to {lean}`lam` on the Cartan subalgebra. -/
 @[simp]
 theorem borelCharacter_apply_of_mem_cartan {x : borelSubalgebra H b} (hx : (x : L) ∈ H) :
     borelCharacter H b lam x = lam ⟨x, hx⟩ := by
   rw [borelCharacter_eq_borelPMap]
   exact borelPMap_apply H b lam _ ⟨x, hx⟩ 0 (add_zero _)
 
-/-- The character of weight `lam` vanishes on the positive nilradical. -/
+/-- The character of weight {lean}`lam` vanishes on the positive nilradical. -/
 @[simp]
 theorem borelCharacter_apply_of_mem_positiveNilradical {x : borelSubalgebra H b}
     (hx : (x : L) ∈ positiveNilradical H b) : borelCharacter H b lam x = 0 := by

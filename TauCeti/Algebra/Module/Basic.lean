@@ -11,34 +11,41 @@ public import Mathlib.Algebra.Regular.SMul
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Affine combinations `u • x + (1 - u) • y` in a module
+# Affine combinations $`u \cdot x + (1 - u) \cdot y` in a module
 
-If `u` is `M`-regular (for instance a unit of the scalar ring), then `x = u • y + (1 - u) • x`
-holds exactly when `x = y`: the equation says `u • x = u • y`. Such equations arise as module
-relations whose two sides share a term, for example the relation of an under-strand at a crossing
-of a link diagram whose incoming arc is also its outgoing arc.
+If $`u` is $`M`-regular (for instance a unit of the scalar ring), then
+$`x = u \cdot y + (1 - u) \cdot x` holds exactly when $`x = y`: the equation says
+$`u \cdot x = u \cdot y`. Such equations arise as module relations whose two sides share a term, for
+example the relation of an under-strand at a crossing of a link diagram whose incoming arc is also
+its outgoing arc.
 
-The braid relation `TauCeti.smul_add_one_sub_smul_braid_relation` compares two ways of crossing
-three values pairwise by affine combinations. It is the self-distributivity of the Alexander
-quandle, and gives the invariance of the Alexander module of a link diagram under the third
-Reidemeister move.
+The braid relation {forward}`TauCeti.smul_add_one_sub_smul_braid_relation` compares two ways of
+crossing three values pairwise by affine combinations. It is the self-distributivity of the
+Alexander quandle, and gives the invariance of the Alexander module of a link diagram under the
+third Reidemeister move.
 
-When `2` is invertible in the scalars, the midpoint `2⁻¹ • (x + y)` plus and minus the half
-difference `2⁻¹ • (x - y)` recover `x` and `y`
-(`TauCeti.inv_two_smul_add_add_inv_two_smul_sub`, `TauCeti.inv_two_smul_add_sub_inv_two_smul_sub`),
-and the midpoint `2⁻¹ • (x + x)` of `x` and itself is `x` (`TauCeti.inv_two_smul_add_self`).
+When $`2` is invertible in the scalars, the midpoint $`2^{-1} \cdot (x + y)` plus and minus the half
+difference $`2^{-1} \cdot (x - y)` recover $`x` and $`y`
+({forward}`TauCeti.inv_two_smul_add_add_inv_two_smul_sub`,
+{forward}`TauCeti.inv_two_smul_add_sub_inv_two_smul_sub`), and the midpoint $`2^{-1} \cdot (x + x)`
+of $`x` and itself is $`x` ({forward}`TauCeti.inv_two_smul_add_self`).
 
-Over a field, a vanishing combination `s • a + t • b = 0` with `t ≠ 0` solves for `b` as the
-multiple `-(s / t) • a` of `a` (`TauCeti.eq_neg_div_smul_of_smul_add_smul_eq_zero`).
+Over a field, a vanishing combination $`s \cdot a + t \cdot b = 0` with $`t \ne 0` solves for $`b`
+as the multiple $`-(s / t) \cdot a` of $`a`
+({forward}`TauCeti.eq_neg_div_smul_of_smul_add_smul_eq_zero`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `u` is `M`-regular, then `x = u • y + (1 - u) • x` holds exactly when `x = y`. -/
+/-- If {lean}`u` is {lean}`M`-regular, then $`x = u \cdot y + (1 - u) \cdot x` holds exactly when
+$`x = y`. -/
 @[simp]
 theorem _root_.IsSMulRegular.eq_smul_add_one_sub_smul_iff {R M : Type*} [Ring R]
     [AddCommGroup M] [Module R M] {u : R} (hu : IsSMulRegular M u) {x y : M} :
@@ -50,14 +57,15 @@ theorem _root_.IsSMulRegular.eq_smul_add_one_sub_smul_iff {R M : Type*} [Ring R]
   · rintro rfl
     rw [add_sub_cancel]
 
-/-- **The braid relation for affine combinations.** Three strands enter a triangle with values
-`a`, `b`, `c` and cross pairwise; at a crossing of two strands with entering values `x` and `y`,
-they leave with `p • x + (1 - p) • y` and `q • y + (1 - q) • x`, where `p = 1` or `q = 1` according
-to which strand is over. Passing the crossings in the order first–second, first–third,
-second–third (with intermediate values `x₁`, `y₁`, `z₁`) or in the opposite order (with
-intermediate values `x₁'`, `y₁'`, `z₁'`) gives the same three leaving values, as soon as the
-strand on top acts on the other two by the same weight, up to inversion when it is read from
-opposite sides. This is the self-distributivity of the Alexander quandle. -/
+/-- *The braid relation for affine combinations.* Three strands enter a triangle with values
+{lean}`a`, {lean}`b`, {lean}`c` and cross pairwise; at a crossing of two strands with entering
+values $`x` and $`y`, they leave with $`p \cdot x + (1 - p) \cdot y` and
+$`q \cdot y + (1 - q) \cdot x`, where $`p = 1` or $`q = 1` according to which strand is over.
+Passing the crossings in the order first–second, first–third, second–third (with intermediate values
+{lean}`x₁`, {lean}`y₁`, {lean}`z₁`) or in the opposite order (with intermediate values {lean}`x₁'`,
+{lean}`y₁'`, {lean}`z₁'`) gives the same three leaving values, as soon as the strand on top acts on
+the other two by the same weight, up to inversion when it is read from opposite sides. This is the
+self-distributivity of the Alexander quandle. -/
 theorem smul_add_one_sub_smul_braid_relation {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] {p₀ q₀ p₁ q₁ p₂ q₂ : R}
     (h : (p₀ = 1 ∧ p₁ = 1 ∧ q₀ = q₁ ∧ (p₂ = 1 ∨ q₂ = 1)) ∨
@@ -84,27 +92,27 @@ section Midpoint
 
 variable {R M : Type*} [DivisionSemiring R] [NeZero (2 : R)]
 
-/-- Halving `x + x` gives `x`: the midpoint of `x` and `x` is `x`. -/
+/-- Halving $`x + x` gives {lean}`x`: the midpoint of {lean}`x` and {lean}`x` is {lean}`x`. -/
 theorem inv_two_smul_add_self [AddCommMonoid M] [Module R M] (x : M) :
     (2⁻¹ : R) • (x + x) = x := by
   rw [← two_smul R x, inv_smul_smul₀ two_ne_zero]
 
 variable [AddCommGroup M] [Module R M]
 
-/-- The midpoint of `x` and `y` plus their half difference is `x`. -/
+/-- The midpoint of {lean}`x` and {lean}`y` plus their half difference is {lean}`x`. -/
 theorem inv_two_smul_add_add_inv_two_smul_sub (x y : M) :
     (2⁻¹ : R) • (x + y) + (2⁻¹ : R) • (x - y) = x := by
   rw [← smul_add, add_add_sub_cancel, ← two_smul R x, inv_smul_smul₀ two_ne_zero]
 
-/-- The midpoint of `x` and `y` minus their half difference is `y`. -/
+/-- The midpoint of {lean}`x` and {lean}`y` minus their half difference is {lean}`y`. -/
 theorem inv_two_smul_add_sub_inv_two_smul_sub (x y : M) :
     (2⁻¹ : R) • (x + y) - (2⁻¹ : R) • (x - y) = y := by
   rw [← smul_sub, add_sub_sub_cancel, ← two_smul R y, inv_smul_smul₀ two_ne_zero]
 
 end Midpoint
 
-/-- Over a field, a vanishing combination `s • a + t • b = 0` with `t ≠ 0` expresses `b` as the
-multiple `-(s / t) • a` of `a`. -/
+/-- Over a field, a vanishing combination $`s \cdot a + t \cdot b = 0` with $`t \ne 0` expresses
+{lean}`b` as the multiple $`-(s / t) \cdot a` of {lean}`a`. -/
 theorem eq_neg_div_smul_of_smul_add_smul_eq_zero {K M : Type*} [Field K] [AddCommGroup M]
     [Module K M] {s t : K} (ht : t ≠ 0) {a b : M} (h : s • a + t • b = 0) :
     b = -(s / t) • a := by

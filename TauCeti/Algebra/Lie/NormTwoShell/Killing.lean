@@ -7,64 +7,76 @@ module
 
 public import TauCeti.Algebra.Lie.Killing.BaseChange
 public import TauCeti.Algebra.Lie.NormTwoShell.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Killing form of the signed shell Lie algebra
 
-Let `B : Matrix I I ℤ` be positive definite with even diagonal, with pairing
-`⟪a, b⟫ = a ⬝ᵥ B *ᵥ b` on `Q = I → ℤ`, and let `Φ = B.normTwoShell` be its finite set of vectors of
-norm two. The signed shell Lie algebra `Matrix.ShellLieAlgebra B` is free of finite rank over `ℤ`,
-with integral basis the Cartan vectors `H_(αᵢ)` and the root vectors `x_a`, `a ∈ Φ`, so its Killing
-form `κ(x, y) = tr (ad x ∘ ad y)` is the trace form of a finite free module. Finiteness of `Φ`,
-automatic for positive definite `B` (`Matrix.PosDef.finite_normTwoShell`), is taken as an instance
-argument only by the Cartan formula, whose statement sums over `Φ`; the other results derive it from
-positive definiteness. This file computes `κ` on that basis:
+Let $`B` in {name}`Matrix` $`I\ I\ \mathbb{Z}` be positive definite with even diagonal, with pairing
+$`\langle\!\langle a, b \rangle\!\rangle = a \cdot (B b)` on $`Q = I \to \mathbb{Z}`, and let
+$`\Phi` = {name}`Matrix.normTwoShell` of $`B` be its finite set of vectors of norm two. The signed
+shell Lie algebra {name}`Matrix.ShellLieAlgebra` of $`B` is free of finite rank over $`\mathbb{Z}`,
+with integral basis the Cartan vectors $`H_{\alpha_i}` and the root vectors $`x_a`, $`a \in \Phi`,
+so its Killing form $`\kappa(x, y) = tr(ad(x) \circ ad(y))` is the trace form of a finite free
+module. Finiteness of $`\Phi`, automatic for positive definite $`B`
+({name}`Matrix.PosDef.finite_normTwoShell`), is taken as an instance argument only by the Cartan
+formula, whose statement sums over $`\Phi`; the other results derive it from positive definiteness.
+This file computes $`\kappa` on that basis:
 
-* `κ(H_h, H_k) = ∑_(a ∈ Φ) ⟪h, a⟫ ⟪k, a⟫`, since `ad H_h ∘ ad H_k` kills the Cartan vectors and
-  scales `x_a` by `⟪h, a⟫ ⟪k, a⟫`;
-* `κ(H_h, x_a) = 0`;
-* `κ(x_a, x_b) = 0` unless `a + b = 0`;
-* `2 κ(x_a, x_(-a)) = ε(a, -a) κ(H_a, H_a)`, where `ε` is the ordered sign of the bracket
-  `⁅x_a, x_(-a)⁆ = ε(a, -a) H_a`.
+* $`\kappa(H_h, H_k) = \sum_{a \in \Phi} \langle\!\langle h, a \rangle\!\rangle \langle\!\langle k, a \rangle\!\rangle`,
+  since $`ad H_h \circ ad H_k` kills the Cartan vectors and scales $`x_a` by
+  $`\langle\!\langle h, a \rangle\!\rangle \langle\!\langle k, a \rangle\!\rangle`;
+* $`\kappa(H_h, x_a) = 0`;
+* $`\kappa(x_a, x_b) = 0` unless $`a + b = 0`;
+* $`2 \kappa(x_a, x_{-a}) = \varepsilon(a, -a) \kappa(H_a, H_a)`, where $`\varepsilon` is the
+  ordered sign of the bracket $`[x_a, x_{-a}] = \varepsilon(a, -a) H_a`.
 
-All but the first follow from the invariance `κ(⁅x, y⁆, z) = κ(x, ⁅y, z⁆)` and the weights of the
-basis vectors, with no division by `2`: for instance `2 κ(H_h, x_a) = κ(H_h, ⁅H_a, x_a⁆)`
-`= κ(⁅H_h, H_a⁆, x_a) = 0`, and `ℤ` is torsion free. Since `⟪a, a⟫ = 2`, the Cartan value
-`κ(H_a, H_a)` is at least `4`, so each opposite pairing `κ(x_a, x_(-a))` is nonzero.
+All but the first follow from the invariance $`\kappa([x, y], z) = \kappa(x, [y, z])` and the
+weights of the basis vectors, with no division by $`2`: for instance
+$`2 \kappa(H_h, x_a) = \kappa(H_h, [H_a, x_a])` $`= \kappa([H_h, H_a], x_a) = 0`, and $`\mathbb{Z}`
+is torsion free. Since $`\langle\!\langle a, a \rangle\!\rangle = 2`, the Cartan value
+$`\kappa(H_a, H_a)` is at least $`4`, so each opposite pairing $`\kappa(x_a, x_{-a})` is nonzero.
 
-When `Φ` spans `Q`, for instance when the diagonal entries of `B` are `2` and `B` is the Cartan
-matrix of a simply laced Dynkin diagram, the restriction of `κ` to the Cartan vectors is positive
-definite: `κ(H_h, H_h) = ∑_(a ∈ Φ) ⟪h, a⟫²` vanishes only if `⟪h, -⟫` vanishes on `Φ`, hence on
-`Q`, hence `⟪h, h⟫ = 0`. Together with the nonzero opposite pairings this shows that `κ` is
-nondegenerate over `ℤ`: `Matrix.ShellLieAlgebra B` is a Killing Lie algebra over `ℤ`
-(`Matrix.ShellLieAlgebra.isKilling`). Nondegeneracy over `ℤ` does not make `κ` unimodular: for
-`A₁` the Gram matrix of `κ` on the basis `H, x_α, x_(-α)` has determinant `-128`. It does pass to
-every scalar extension to an integral domain of characteristic zero, in particular to `ℚ`
-(`Matrix.ShellLieAlgebra.isKilling_baseChange`), since the Killing form of the scalar extension is
-the scalar extension of `κ`; over a field this makes the scalar extension semisimple
-(`LieAlgebra.IsKilling.instSemisimple`).
+When $`\Phi` spans $`Q`, for instance when the diagonal entries of $`B` are $`2` and $`B` is the
+Cartan matrix of a simply laced Dynkin diagram, the restriction of $`\kappa` to the Cartan vectors
+is positive definite:
+$`\kappa(H_h, H_h) = \sum_{a \in \Phi} \langle\!\langle h, a \rangle\!\rangle^2` vanishes only if
+$`\langle\!\langle h, - \rangle\!\rangle` vanishes on $`\Phi`, hence on $`Q`, hence
+$`\langle\!\langle h, h \rangle\!\rangle = 0`. Together with the nonzero opposite pairings this
+shows that $`\kappa` is nondegenerate over $`\mathbb{Z}`: {name}`Matrix.ShellLieAlgebra` of $`B` is
+a Killing Lie algebra over $`\mathbb{Z}` ({forward}`Matrix.ShellLieAlgebra.isKilling`).
+Nondegeneracy over $`\mathbb{Z}` does not make $`\kappa` unimodular: for $`A_1` the Gram matrix of
+$`\kappa` on the basis $`H, x_{\alpha}, x_{-\alpha}` has determinant $`-128`. It does pass to every
+scalar extension to an integral domain of characteristic zero, in particular to $`\mathbb{Q}`
+({forward}`Matrix.ShellLieAlgebra.isKilling_baseChange`), since the Killing form of the scalar
+extension is the scalar extension of $`\kappa`; over a field this makes the scalar extension
+semisimple ({name}`LieAlgebra.IsKilling.instSemisimple`).
 
 ## Main results
 
-* `Matrix.ShellLieAlgebra.killingForm_cartan_cartan`: `κ(H_h, H_k) = ∑_(a ∈ Φ) ⟪h, a⟫ ⟪k, a⟫`.
-* `Matrix.ShellLieAlgebra.killingForm_cartan_root_eq_zero`: `κ(H_h, x_a) = 0`.
-* `Matrix.ShellLieAlgebra.killingForm_root_root_eq_zero_of_add_ne_zero`: `κ(x_a, x_b) = 0` for
-  `a + b ≠ 0`.
-* `Matrix.ShellLieAlgebra.two_mul_killingForm_root_root_of_add_eq_zero`: the opposite pairing
-  `2 κ(x_a, x_b) = ε(a, b) κ(H_a, H_a)` for `a + b = 0`.
-* `Matrix.ShellLieAlgebra.killingForm_root_root_ne_zero_of_add_eq_zero`: the opposite pairings are
-  nonzero.
-* `Matrix.ShellLieAlgebra.killingForm_cartan_self_pos`: positive definiteness on the Cartan
+* {forward}`Matrix.ShellLieAlgebra.killingForm_cartan_cartan`:
+  $`\kappa(H_h, H_k) = \sum_{a \in \Phi} \langle\!\langle h, a \rangle\!\rangle \langle\!\langle k, a \rangle\!\rangle`.
+* {forward}`Matrix.ShellLieAlgebra.killingForm_cartan_root_eq_zero`: $`\kappa(H_h, x_a) = 0`.
+* {forward}`Matrix.ShellLieAlgebra.killingForm_root_root_eq_zero_of_add_ne_zero`:
+  $`\kappa(x_a, x_b) = 0` for $`a + b \ne 0`.
+* {forward}`Matrix.ShellLieAlgebra.two_mul_killingForm_root_root_of_add_eq_zero`: the opposite
+  pairing $`2 \kappa(x_a, x_b) = \varepsilon(a, b) \kappa(H_a, H_a)` for $`a + b = 0`.
+* {forward}`Matrix.ShellLieAlgebra.killingForm_root_root_ne_zero_of_add_eq_zero`: the opposite
+  pairings are nonzero.
+* {forward}`Matrix.ShellLieAlgebra.killingForm_cartan_self_pos`: positive definiteness on the Cartan
   vectors when the shell spans.
-* `Matrix.ShellLieAlgebra.isKilling`: the Killing form is nondegenerate when the shell spans.
-* `Matrix.ShellLieAlgebra.isKilling_baseChange`: so is that of its scalar extension to an integral
-  domain of characteristic zero.
+* {forward}`Matrix.ShellLieAlgebra.isKilling`: the Killing form is nondegenerate when the shell
+  spans.
+* {forward}`Matrix.ShellLieAlgebra.isKilling_baseChange`: so is that of its scalar extension to an
+  integral domain of characteristic zero.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §2.2 and §7.8.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §8.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §8.2.
 -/
 
 public section
@@ -75,8 +87,10 @@ open LieAlgebra _root_.Module TensorProduct
 
 variable {I : Type*} [Fintype I] [LinearOrder I] {B : Matrix I I ℤ}
 
-/-- **The Killing form on Cartan vectors** of the signed shell Lie algebra of a positive definite
-`B` with even diagonal: `κ(H_h, H_k) = ∑_(a ∈ Φ) ⟪h, a⟫ ⟪k, a⟫`. -/
+/-- *The Killing form on Cartan vectors* of the signed shell Lie algebra of a positive definite
+{lean}`B` with even diagonal:
+$`\kappa(H_h, H_k) = \sum_{a \in \Phi} \langle\!\langle h, a \rangle\!\rangle \langle\!\langle k, a \rangle\!\rangle`.
+-/
 theorem killingForm_cartan_cartan [Fintype B.normTwoShell] (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) (h k : I → ℤ) :
     letI := lieRing hB hev
@@ -88,7 +102,7 @@ theorem killingForm_cartan_cartan [Fintype B.normTwoShell] (hB : B.PosDef)
     Fintype.sum_sum_type]
   simp [LinearMap.toMatrix_apply, mul_comm]
 
-/-- **Cartan vectors are Killing orthogonal to root vectors**: `κ(H_h, x_a) = 0`. -/
+/-- *Cartan vectors are Killing orthogonal to root vectors*: $`\kappa(H_h, x_a) = 0`. -/
 @[simp]
 theorem killingForm_cartan_root_eq_zero (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) (h : I → ℤ) (a : B.normTwoShell) :
@@ -103,7 +117,7 @@ theorem killingForm_cartan_root_eq_zero (hB : B.PosDef)
   simp only [map_zero, LinearMap.zero_apply, map_smul, smul_eq_mul] at key
   omega
 
-/-- **Root vectors are Killing orthogonal to Cartan vectors**: `κ(x_a, H_h) = 0`. -/
+/-- *Root vectors are Killing orthogonal to Cartan vectors*: $`\kappa(x_a, H_h) = 0`. -/
 @[simp]
 theorem killingForm_root_cartan_eq_zero (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) (a : B.normTwoShell) (h : I → ℤ) :
@@ -112,8 +126,8 @@ theorem killingForm_root_cartan_eq_zero (hB : B.PosDef)
   let _ := lieRing hB hev
   rw [LieModule.traceForm_comm, killingForm_cartan_root_eq_zero]
 
-/-- **Root vectors of non-opposite roots are Killing orthogonal**: `κ(x_a, x_b) = 0` for
-`a + b ≠ 0`. -/
+/-- *Root vectors of non-opposite roots are Killing orthogonal*: $`\kappa(x_a, x_b) = 0` for
+$`a + b \ne 0`. -/
 @[simp]
 theorem killingForm_root_root_eq_zero_of_add_ne_zero (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) {a b : B.normTwoShell} (hab : (a : I → ℤ) + b ≠ 0) :
@@ -136,8 +150,9 @@ theorem killingForm_root_root_eq_zero_of_add_ne_zero (hB : B.PosDef)
   rw [hcab]
   linear_combination key
 
-/-- **The opposite Killing pairing**: for `a + b = 0`, `2 κ(x_a, x_b) = ε(a, b) κ(H_a, H_a)`,
-where `⁅x_a, x_b⁆ = ε(a, b) H_a`. -/
+/-- *The opposite Killing pairing*: for $`a + b = 0`,
+$`2 \kappa(x_a, x_b) = \varepsilon(a, b) \kappa(H_a, H_a)`, where
+$`[x_a, x_b] = \varepsilon(a, b) H_a`. -/
 theorem two_mul_killingForm_root_root_of_add_eq_zero (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) {a b : B.normTwoShell} (hab : (a : I → ℤ) + b = 0) :
     letI := lieRing hB hev
@@ -155,8 +170,9 @@ theorem two_mul_killingForm_root_root_of_add_eq_zero (hB : B.PosDef)
     smul_eq_mul] at key
   exact key.symm
 
-/-- The Killing form of a Cartan vector of a norm-two vector with itself is at least `4`: the
-term `⟪a, a⟫² = 4` occurs in `κ(H_a, H_a) = ∑_(b ∈ Φ) ⟪a, b⟫²`. -/
+/-- The Killing form of a Cartan vector of a norm-two vector with itself is at least $`4`: the term
+$`\langle\!\langle a, a \rangle\!\rangle^2 = 4` occurs in
+$`\kappa(H_a, H_a) = \sum_{b \in \Phi} \langle\!\langle a, b \rangle\!\rangle^2`. -/
 private theorem four_le_killingForm_cartan_root_self (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) (a : B.normTwoShell) :
     letI := lieRing hB hev
@@ -170,7 +186,7 @@ private theorem four_le_killingForm_cartan_root_self (hB : B.PosDef)
     mul_self_nonneg ((a : I → ℤ) ⬝ᵥ B *ᵥ (b : I → ℤ))
   omega
 
-/-- **The opposite Killing pairings are nonzero**: `κ(x_a, x_b) ≠ 0` for `a + b = 0`. -/
+/-- *The opposite Killing pairings are nonzero*: $`\kappa(x_a, x_b) \ne 0` for $`a + b = 0`. -/
 theorem killingForm_root_root_ne_zero_of_add_eq_zero (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) {a b : B.normTwoShell} (hab : (a : I → ℤ) + b = 0) :
     letI := lieRing hB hev
@@ -182,8 +198,8 @@ theorem killingForm_root_root_ne_zero_of_add_eq_zero (hB : B.PosDef)
   rw [h0, mul_zero, eq_comm, mul_eq_zero] at key
   exact key.elim (Units.ne_zero _) (by omega)
 
-/-- **The Killing form is positive definite on the Cartan vectors** when the norm-two shell spans
-the lattice: `κ(H_h, H_h) > 0` for `h ≠ 0`. -/
+/-- *The Killing form is positive definite on the Cartan vectors* when the norm-two shell spans
+the lattice: $`\kappa(H_h, H_h) > 0` for $`h \ne 0`. -/
 theorem killingForm_cartan_self_pos (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) (hspan : Submodule.span ℤ B.normTwoShell = ⊤) {h : I → ℤ}
     (hh : h ≠ 0) :
@@ -205,9 +221,9 @@ theorem killingForm_cartan_self_pos (hB : B.PosDef)
   by_contra hne
   exact (hB.dotProduct_mulVec_pos hne).ne' (by simpa using hhh)
 
-/-- **The signed shell Lie algebra is a Killing Lie algebra over `ℤ`** when its norm-two shell
-spans the lattice, for instance for the Cartan matrix of a simply laced Dynkin diagram: its Killing
-form is nondegenerate. -/
+/-- *The signed shell Lie algebra is a Killing Lie algebra over $`\mathbb{Z}`* when its norm-two
+shell spans the lattice, for instance for the Cartan matrix of a simply laced Dynkin diagram: its
+Killing form is nondegenerate. -/
 theorem isKilling (hB : B.PosDef) (hev : ∀ i, Even (B i i))
     (hspan : Submodule.span ℤ B.normTwoShell = ⊤) :
     letI := lieRing hB hev
@@ -246,10 +262,10 @@ theorem isKilling (hB : B.PosDef) (hev : ∀ i, Even (B i i))
   rw [← hcart, hx'] at this
   exact this.false
 
-/-- **The signed shell Lie algebra is Killing over any integral domain of characteristic zero**,
-in particular over `ℚ`, when its norm-two shell spans the lattice: the Killing form of the scalar
-extension is the scalar extension of the integral Killing form, which is nondegenerate by
-`Matrix.ShellLieAlgebra.isKilling`. -/
+/-- *The signed shell Lie algebra is Killing over any integral domain of characteristic zero*, in
+particular over $`\mathbb{Q}`, when its norm-two shell spans the lattice: the Killing form of the
+scalar extension is the scalar extension of the integral Killing form, which is nondegenerate by
+{name}`Matrix.ShellLieAlgebra.isKilling`. -/
 theorem isKilling_baseChange (A : Type*) [CommRing A] [IsDomain A] [CharZero A]
     (hB : B.PosDef) (hev : ∀ i, Even (B i i))
     (hspan : Submodule.span ℤ B.normTwoShell = ⊤) :

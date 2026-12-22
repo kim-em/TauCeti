@@ -10,13 +10,15 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
 import TauCeti.Algebra.Module.Injective.PrincipalIdealRing
 
+set_option doc.verso true
+
 /-!
 # Self-injectivity of truncated discrete valuation rings
 
-For a discrete valuation ring `R` with maximal ideal `𝔪`, the quotient `R ⧸ 𝔪 ^ k` is injective
-as a module over itself for every natural number `k`. This is the self-injectivity used in
-Hansen–Kaletha–Weinstein, *On the Kottwitz conjecture for local shtuka spaces*,
-Forum Math. Pi 10 (2022), Lemma B.1.1.
+For a discrete valuation ring $`R` with maximal ideal $`\mathfrak{m}`, the quotient
+$`R / \mathfrak{m}^k` is injective as a module over itself for every natural number $`k`. This is
+the self-injectivity used in Hansen–Kaletha–Weinstein, _On the Kottwitz conjecture for local shtuka
+spaces_, Forum Math. Pi 10 (2022), Lemma B.1.1.
 -/
 
 public section

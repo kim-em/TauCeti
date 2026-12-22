@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Basis
 public import TauCeti.Algebra.Lie.Presentation.Serre.Injective
 import TauCeti.Algebra.Lie.Orthogonal.TypeB.Killing
 
+set_option doc.verso true
+
 /-!
 # The Serre presentation of the split odd orthogonal Lie algebra
 
@@ -17,13 +19,14 @@ presentation of the transposed type-B Cartan matrix with the split odd orthogona
 The comparison and its inverse preserve Cartan, raising and lowering generators, including in
 rank one. No validity condition on a Dynkin type is needed.
 
-The construction specializes `LieAlgebra.Basis.serreLiftEquiv` to `TauCeti.typeBLieBasis`, using
-`TauCeti.isKilling_typeB` and `TauCeti.isSerreSystem_typeBSimpleRootGenerator`.
+The construction specializes {name}`LieAlgebra.Basis.serreLiftEquiv` to
+{name}`TauCeti.typeBLieBasis`, using {name}`TauCeti.isKilling_typeB` and
+{name}`TauCeti.isSerreSystem_typeBSimpleRootGenerator`.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4–6, Plate II.
-* [J.P. Serre, *Complex Semisimple Lie Algebras*][serre1965], chapter VI, appendix.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4–6, Plate II.
+* {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_], chapter VI, appendix.
 -/
 
 public section

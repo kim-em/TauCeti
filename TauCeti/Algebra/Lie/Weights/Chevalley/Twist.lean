@@ -8,84 +8,88 @@ module
 public import TauCeti.Algebra.Lie.Weights.Automorphism
 public import TauCeti.Algebra.Lie.Weights.Chevalley.System
 public import TauCeti.Algebra.Lie.Weights.StructureConstant.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling a normalised system against an automorphism inverting the Cartan subalgebra
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, let `H` be a splitting Cartan subalgebra, and let `ω` be a Lie automorphism of
-`L` acting by `-1` on `H`. Such an `ω` inverts every weight, so it carries the root space of `α`
-onto the root space of `-α`; since those spaces are lines, a normalised family `x` of root vectors
-is scaled by `ω`:
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, let $`H` be a splitting Cartan subalgebra, and let $`\omega` be a Lie
+automorphism of $`L` acting by $`-1` on $`H`. Such an $`\omega` inverts every weight, so it carries
+the root space of $`\alpha` onto the root space of $`-\alpha`; since those spaces are lines, a
+normalised family $`x` of root vectors is scaled by $`\omega`:
 
-```text
-ω (x α) = c α • x (-α).
-```
+$$`\omega(x(\alpha)) = c(\alpha) \cdot x(-\alpha).`
 
-A **Chevalley system** is the special case `c ≡ -1`, which is what
-`TauCeti.IsSl2System.isChevalleyNormalized_iff_exists_isChevalleySystem` shows to be the same thing
-as having the Chevalley integers `±(p + 1)` as structure constants. The family in hand need not
-satisfy `c ≡ -1`, and this file is about what has to be true for a rescaling of it to.
+A *Chevalley system* is the special case $`c \equiv -1`, which is what
+{name (scope := "TauCeti.Algebra.Lie.Weights.Chevalley.Involution")}`TauCeti.IsSl2System.isChevalleyNormalized_iff_exists_isChevalleySystem`
+shows to be the same thing as having the Chevalley integers $`\pm(p + 1)` as structure constants.
+The family in hand need not satisfy $`c \equiv -1`, and this file is about what has to be true for a
+rescaling of it to.
 
 Two facts govern the scalars, and both are proved here.
 
-*They are almost multiplicative.* Applying `ω` to `⁅x α, x β⁆ = N(α, β) • x γ` for `γ = α + β`
-gives
+_They are almost multiplicative._ Applying $`\omega` to
+$`[x(\alpha), x(\beta)] = N(\alpha, \beta) \cdot x(\gamma)` for $`\gamma = \alpha + \beta` gives
 
-```text
+```
 c γ * N(α, β) = c α * c β * N(-α, -β),
 ```
 
-and multiplying by `N(α, β)` turns the right-hand factor into the invariant
-`N(α, β) N(-α, -β) = -(p + 1)²` of
-`TauCeti.IsSl2System.structureConstant_mul_structureConstant_neg_neg`. So `-c γ` differs from
-`(-c α) (-c β)` by the square `((p + 1) / N(α, β))²`, and the integrality of
-`N(α, β)` is *exactly* the equation `c γ = -(c α * c β)`. In particular the square class of `-c α`
-is multiplicative along root sums, which is the induction step of a reduction to the simple
-roots.
+and multiplying by $`N(\alpha, \beta)` turns the right-hand factor into the invariant
+$`N(\alpha, \beta) N(-\alpha, -\beta) = -(p + 1)^2` of
+{name}`TauCeti.IsSl2System.structureConstant_mul_structureConstant_neg_neg`. So $`-c \gamma` differs
+from $`(-c \alpha) (-c \beta)` by the square $`((p + 1) / N(\alpha, \beta))^2`, and the integrality
+of $`N(\alpha, \beta)` is _exactly_ the equation $`c(\gamma) = -(c(\alpha) \cdot c(\beta))`. In
+particular the square class of $`-c \alpha` is multiplicative along root sums, which is the
+induction step of a reduction to the simple roots.
 
-*Square roots of them rescale the family.* Rescaling `x α` to `s α • x α` preserves the
-normalisation exactly when `s α * s (-α) = 1`, and it multiplies `c α` by `s α ^ 2`. So `c α` can be
-moved to `-1` precisely when `-c α` is a square, and choosing one root out of each opposite pair
-with `TauCeti.exists_rootPairRepresentatives` makes the rescaling factors used at `α` and `-α`
-inverse to each other. This is
-`TauCeti.IsSl2System.exists_isChevalleySystem_of_forall_exists_sq`.
+_Square roots of them rescale the family._ Rescaling $`x \alpha` to $`s \alpha \cdot x \alpha`
+preserves the normalisation exactly when $`s(\alpha) \cdot s(-\alpha) = 1`, and it multiplies
+$`c \alpha` by $`s \alpha^2`. So $`c \alpha` can be moved to $`-1` precisely when $`-c \alpha` is a
+square, and choosing one root out of each opposite pair with
+{name}`TauCeti.exists_rootPairRepresentatives` makes the rescaling factors used at $`\alpha` and
+$`-\alpha` inverse to each other. This is
+{forward}`TauCeti.IsSl2System.exists_isChevalleySystem_of_forall_exists_sq`.
 
-Together these reduce the existence of a Chevalley system for a given `ω` to the statement that
-`-c α` is a square at every root, and make that statement multiplicative along root sums. Two
-things are deliberately left out. The automorphism `ω` is an input and is not produced here; and no
-induction over root heights is carried out, so the reduction of the square condition from all roots
-to a base is available as a step and is not taken. Carter builds a Chevalley basis by a different
-route, a sign recursion over the extraspecial pairs enumerated in
-`TauCeti/LinearAlgebra/RootSystem/ExtraspecialPair.lean`; going through an automorphism is the
-route Bourbaki's definition of a Chevalley system suggests, and it is the one available when the
-Chevalley involution is already visible on a presentation of `L`.
+Together these reduce the existence of a Chevalley system for a given $`\omega` to the statement
+that $`-c \alpha` is a square at every root, and make that statement multiplicative along root sums.
+Two things are deliberately left out. The automorphism $`\omega` is an input and is not produced
+here; and no induction over root heights is carried out, so the reduction of the square condition
+from all roots to a base is available as a step and is not taken. Carter builds a Chevalley basis by
+a different route, a sign recursion over the extraspecial pairs enumerated in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.ExtraspecialPair`; going through an automorphism
+is the route Bourbaki's definition of a Chevalley system suggests, and it is the one available when
+the Chevalley involution is already visible on a presentation of $`L`.
 
 ## Main results
 
-* `TauCeti.IsSl2System.ne_zero_of_map_eq_smul_neg`: a scalar by which the automorphism moves a root
-  vector is nonzero.
-* `TauCeti.IsSl2System.mul_eq_one_of_map_eq_smul_neg`: the scalars at `α` and `-α` are inverse.
-* `TauCeti.IsSl2System.mul_structureConstant_eq_of_map_eq_smul_neg`: the multiplicativity relation
-  along a root sum.
-* `TauCeti.IsSl2System.structureConstant_eq_natCast_or_eq_neg_natCast_iff_of_map_eq_smul_neg`: a
-  structure constant is a Chevalley integer exactly when the scalars multiply up to the expected
+* {forward}`TauCeti.IsSl2System.ne_zero_of_map_eq_smul_neg`: a scalar by which the automorphism
+  moves a root vector is nonzero.
+* {forward}`TauCeti.IsSl2System.mul_eq_one_of_map_eq_smul_neg`: the scalars at $`\alpha` and
+  $`-\alpha` are inverse.
+* {name}`TauCeti.IsSl2System.mul_structureConstant_eq_of_map_eq_smul_neg`: the multiplicativity
+  relation along a root sum.
+* {forward}`TauCeti.IsSl2System.structureConstant_eq_natCast_or_eq_neg_natCast_iff_of_map_eq_smul_neg`:
+  a structure constant is a Chevalley integer exactly when the scalars multiply up to the expected
   sign.
-* `TauCeti.IsSl2System.neg_eq_mul_sq_of_map_eq_smul_neg` and
-  `TauCeti.IsSl2System.isSquare_neg_of_map_eq_smul_neg`: the square class of `-c α` is
-  multiplicative along root sums.
-* `TauCeti.IsSl2System.exists_sq_map_eq_smul_neg_of_isSquare`: the bridge from that square-class
-  statement to a square-root form of the root-vector equation.
-* `TauCeti.IsSl2System.exists_isChevalleySystem_of_forall_exists_sq`: if every `-c α` is a square,
-  the family rescales to a Chevalley system for `ω`.
-* `TauCeti.exists_isChevalleySystem_of_isAlgClosed`: over an algebraically closed field every `-c α`
-  is a square, so every automorphism inverting `H` carries a Chevalley system.
+* {forward}`TauCeti.IsSl2System.neg_eq_mul_sq_of_map_eq_smul_neg` and
+  {forward}`TauCeti.IsSl2System.isSquare_neg_of_map_eq_smul_neg`: the square class of $`-c \alpha`
+  is multiplicative along root sums.
+* {forward}`TauCeti.IsSl2System.exists_sq_map_eq_smul_neg_of_isSquare`: the bridge from that
+  square-class statement to a square-root form of the root-vector equation.
+* {forward}`TauCeti.IsSl2System.exists_isChevalleySystem_of_forall_exists_sq`: if every $`-c \alpha`
+  is a square, the family rescales to a Chevalley system for $`\omega`.
+* {forward}`TauCeti.exists_isChevalleySystem_of_isAlgClosed`: over an algebraically closed field
+  every $`-c \alpha` is a square, so every automorphism inverting $`H` carries a Chevalley system.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter VIII, §2, no. 4.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.1--4.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter VIII, §2, no. 4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.1--4.2.
 -/
 
 public section
@@ -118,9 +122,9 @@ theorem ne_zero_of_map_eq_smul_neg {α : Weight K H L} (hα : α.IsNonZero) {c :
   exact hx.ne_zero α hα (by simpa using congrArg ω.symm hc)
 
 include hω in
-/-- **The scalars at `α` and `-α` are inverse to one another.** This is the constraint the
-normalisation `⁅x α, x (-α)⁆ = α^∨` imposes on an opposite pair; the constraints coming from a
-root sum are recorded separately below. -/
+/-- *The scalars at {lean}`α` and $`-\alpha` are inverse to one another.* This is the constraint the
+normalisation $`[x(\alpha), x(-\alpha)] = \alpha^\vee` imposes on an opposite pair; the constraints
+coming from a root sum are recorded separately below. -/
 theorem mul_eq_one_of_map_eq_smul_neg {α : Weight K H L} (hα : α.IsNonZero) {c d : K}
     (hc : ω (x α) = c • x (-α)) (hd : ω (x (-α)) = d • x α) : c * d = 1 := by
   refine hx.mul_eq_one_of_map_eq_smul ω
@@ -128,13 +132,14 @@ theorem mul_eq_one_of_map_eq_smul_neg {α : Weight K H L} (hα : α.IsNonZero) {
   · rwa [weightPerm_eq_neg ω hω]
   · rwa [weightPerm_eq_neg ω hω, neg_neg]
 
-/-- **Integrality of a structure constant is multiplicativity of the scalars.** The structure
-constant at `(α, β)` is one of the Chevalley integers `±(p + 1)` exactly when the scalar at
-`γ = α + β` is the negative of the product of the scalars at `α` and `β`.
+/-- *Integrality of a structure constant is multiplicativity of the scalars.* The structure constant
+at $`(\alpha, \beta)` is one of the Chevalley integers $`\pm(p + 1)` exactly when the scalar at
+$`\gamma = \alpha + \beta` is the negative of the product of the scalars at {lean}`α` and {lean}`β`.
 
-Taking every scalar to be `-1`, which is what a Chevalley system does, makes the right-hand
+Taking every scalar to be $`-1`, which is what a Chevalley system does, makes the right-hand
 condition hold at every root sum; this is the mechanism behind
-`TauCeti.IsSl2System.isChevalleyNormalized_iff_exists_isChevalleySystem`. -/
+{name (scope := "TauCeti.Algebra.Lie.Weights.Chevalley.Involution")}`TauCeti.IsSl2System.isChevalleyNormalized_iff_exists_isChevalleySystem`.
+-/
 theorem structureConstant_eq_natCast_or_eq_neg_natCast_iff_of_map_eq_smul_neg
     (α β γ : Weight K H L) (hα : α.IsNonZero) (hβ : β.IsNonZero) (hγ : γ.IsNonZero)
     (hαβ : (γ : H → K) = (α : H → K) + β) {a b c : K}
@@ -154,7 +159,7 @@ theorem structureConstant_eq_natCast_or_eq_neg_natCast_iff_of_map_eq_smul_neg
   · rw [← h₁, h]
     ring
 
-/-- **The square class of the negated scalar is multiplicative along a root sum.** The correcting
+/-- *The square class of the negated scalar is multiplicative along a root sum.* The correcting
 factor is the square of the ratio between the root-string coefficient and the structure constant. -/
 theorem neg_eq_mul_sq_of_map_eq_smul_neg (e : L →ₗ⁅K⁆ L) (α β γ : Weight K H L) (hα : α.IsNonZero)
     (hβ : β.IsNonZero) (hγ : γ.IsNonZero) (hαβ : (γ : H → K) = (α : H → K) + β) {a b c : K}
@@ -167,10 +172,11 @@ theorem neg_eq_mul_sq_of_map_eq_smul_neg (e : L →ₗ⁅K⁆ L) (α β γ : Wei
   field_simp
   linear_combination -(hx.structureConstant α β γ hγ hαβ * h₁ + a * b * h₂)
 
-/-- **If the negated scalars at `α` and `β` are squares, so is the one at `α + β`.** Iterating this
-along a decomposition of a positive root into simple roots would reduce the square condition of
-`TauCeti.IsSl2System.exists_isChevalleySystem_of_forall_exists_sq` to the simple roots; that
-induction is not carried out here. -/
+/-- *If the negated scalars at {lean}`α` and {lean}`β` are squares, so is the one at
+$`\alpha + \beta`.* Iterating this along a decomposition of a positive root into simple roots would
+reduce the square condition of
+{forward}`TauCeti.IsSl2System.exists_isChevalleySystem_of_forall_exists_sq` to the simple roots;
+that induction is not carried out here. -/
 theorem isSquare_neg_of_map_eq_smul_neg (e : L →ₗ⁅K⁆ L) (α β γ : Weight K H L) (hα : α.IsNonZero)
     (hβ : β.IsNonZero) (hγ : γ.IsNonZero) (hαβ : (γ : H → K) = (α : H → K) + β) {a b c : K}
     (ha : e (x α) = a • x (-α)) (hb : e (x β) = b • x (-β)) (hc : e (x γ) = c • x (-γ))
@@ -191,15 +197,16 @@ theorem exists_sq_map_eq_smul_neg_of_isSquare {α : Weight K H L} {c : K}
   simpa using congrArg Neg.neg ht
 
 include hω in
-/-- **A normalised family rescales to a Chevalley system when the negated scalars are squares.**
-Writing `ω (x α) = c α • x (-α)`, the hypothesis is that `-c α` is a square at every root; the
-conclusion is a normalised family `y` with `ω (y α) = -y (-α)`, that is, a Chevalley system for the
-given automorphism.
+/-- *A normalised family rescales to a Chevalley system when the negated scalars are squares.*
+Writing $`\omega(x(\alpha)) = c(\alpha) \cdot x(-\alpha)`, the hypothesis is that $`-c \alpha` is a
+square at every root; the conclusion is a normalised family $`y` with
+$`\omega(y(\alpha)) = -y(-\alpha)`, that is, a Chevalley system for the given automorphism.
 
-The constraint `c α * c (-α) = 1` forces the chosen square roots to satisfy
-`t α ^ 2 * t (-α) ^ 2 = 1`. Choosing one root from each opposite pair with
-`TauCeti.exists_rootPairRepresentatives` then makes the rescaling factors used at `α` and `-α`
-inverse, which keeps the normalisation `⁅y α, y (-α)⁆ = α^∨` intact. -/
+The constraint $`c(\alpha) \cdot c(-\alpha) = 1` forces the chosen square roots to satisfy
+$`t(\alpha)^2 \cdot t(-\alpha)^2 = 1`. Choosing one root from each opposite pair with
+{name}`TauCeti.exists_rootPairRepresentatives` then makes the rescaling factors used at $`\alpha`
+and $`-\alpha` inverse, which keeps the normalisation $`[y(\alpha), y(-\alpha)] = \alpha^\vee`
+intact. -/
 theorem exists_isChevalleySystem_of_forall_exists_sq
     (hsq : ∀ α : Weight K H L, α.IsNonZero → ∃ t : K, ω (x α) = -(t ^ 2) • x (-α)) :
     ∃ y : Weight K H L → L, IsChevalleySystem ω y := by
@@ -256,10 +263,10 @@ theorem exists_isChevalleySystem_of_forall_exists_sq
 end IsSl2System
 
 variable {ω} in
-/-- **Chevalley systems over an algebraically closed field.** A Lie automorphism acting by `-1`
-on a splitting Cartan subalgebra carries a Chevalley system: the scalars `c α` with
-`ω (x α) = c α • x (-α)` of any normalised family have square roots of `-c α`, by which the family
-rescales. -/
+/-- *Chevalley systems over an algebraically closed field.* A Lie automorphism acting by $`-1` on a
+splitting Cartan subalgebra carries a Chevalley system: the scalars $`c \alpha` with
+$`\omega(x(\alpha)) = c(\alpha) \cdot x(-\alpha)` of any normalised family have square roots of
+$`-c \alpha`, by which the family rescales. -/
 theorem exists_isChevalleySystem_of_isAlgClosed [IsAlgClosed K] (hω : ∀ y ∈ H, ω y = -y) :
     ∃ x : Weight K H L → L, IsChevalleySystem ω x := by
   obtain ⟨x, hx⟩ := exists_isSl2System K H (L := L)

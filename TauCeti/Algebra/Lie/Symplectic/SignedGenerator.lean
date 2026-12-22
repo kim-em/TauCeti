@@ -8,68 +8,83 @@ module
 public import TauCeti.Algebra.Lie.Matrix.Single
 public import TauCeti.Algebra.Lie.Symplectic.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Molev's signed generators of the symplectic Lie algebra
 
-Molev's construction of Gelfand-Tsetlin bases for `sp₂ᵣ` indexes the coordinates of the
-standard module by the signed integers `-r, …, -1, 1, …, r` and works with the generators
-`F_ij = E_ij - sgn(i) sgn(j) E_(-j,-i)`. This file translates that convention into the native
-coordinates of `LieAlgebra.Symplectic.sp`, on `(l ⊕ l) → R` with form `Matrix.J`, and proves the
-facts about the generators that the construction relies on.
+Molev's construction of Gelfand-Tsetlin bases for $`sp_{2r}` indexes the coordinates of the standard
+module by the signed integers $`-r, \ldots, -1, 1, \ldots, r` and works with the generators
+$`F_{ij} = E_{ij} - \operatorname{sgn}(i) \operatorname{sgn}(j) E_{-j,-i}`. This file translates
+that convention into the native coordinates of {name}`LieAlgebra.Symplectic.sp`, on
+$`(l \oplus l) \to R` with form {name}`Matrix.J`, and proves the facts about the generators that the
+construction relies on.
 
-On native coordinates, `Sum.swap` plays the role of `i ↦ -i`, and the sign of a coordinate is
-`-1` on the `e`-coordinates `inl i` and `1` on the `f`-coordinates `inr i`
-(`TauCeti.Symplectic.coordSign`). With these, `F_ab = E_ab - sgn(a) sgn(b) E_(b', a')`
-makes sense for any index type `l` and is `TauCeti.LieAlgebra.Symplectic.spGenerator R a b`. It lies
-in `sp l R`, satisfies `F_(b', a') = -sgn(a) sgn(b) F_ab`, and the generators satisfy Molev's
-commutation relations
+On native coordinates, {name}`Sum.swap` plays the role of $`i \mapsto -i`, and the sign of a
+coordinate is $`-1` on the $`e`-coordinates $`\operatorname{inl}(i)` and $`1` on the
+$`f`-coordinates $`\operatorname{inr}(i)` ({name}`TauCeti.Symplectic.coordSign`). With these,
+$`F_{ab} = E_{ab} - \operatorname{sgn}(a) \operatorname{sgn}(b) E_{b', a'}` makes sense for any
+index type $`l` and is {forward}`TauCeti.LieAlgebra.Symplectic.spGenerator` applied to $`R`, $`a`
+and $`b`. It lies in $`\operatorname{sp}(l, R)`, satisfies
+$`F_{b', a'} = -\operatorname{sgn}(a) \operatorname{sgn}(b) F_{ab}`, and the generators satisfy
+Molev's commutation relations
 
-`⁅F_ab, F_cd⁆ = δ_bc F_ad - δ_ad F_cb - θ_ab δ_(c, a') F_(b', d) + θ_ab δ_(d, b') F_(c, a')`,
+$`[F_{ab}, F_{cd}] = \delta_{bc} F_{ad} - \delta_{ad} F_{cb} - \theta_{ab} \delta_{c, a'} F_{b', d} + \theta_{ab} \delta_{d, b'} F_{c, a'}`,
 
-with `θ_ab = sgn(a) sgn(b)`. The proof writes `F_ab = E_ab + J E_abᵀ J` as the symmetrization of a
-matrix unit under the involution `X ↦ J Xᵀ J`, whose fixed points form `sp l R`. In particular the
-diagonal generators `F_aa = E_aa - E_(a', a')` are diagonal matrices and `ad F_aa` multiplies each
-`F_cd` by the scalar `δ_ca - δ_da - δ_(c, a') + δ_(d, a')`. The form itself reads `J a b = sgn(a)`
-when `b = a'` and `0` otherwise (`Matrix.J_apply_eq_ite`).
+with $`\theta_{ab} = \operatorname{sgn}(a) \operatorname{sgn}(b)`. The proof writes
+$`F_{ab} = E_{ab} + J E_{ab}^T J` as the symmetrization of a matrix unit under the involution
+$`X \mapsto J X^T J`, whose fixed points form $`\operatorname{sp}(l, R)`. In particular the diagonal
+generators $`F_{aa} = E_{aa} - E_{a', a'}` are diagonal matrices and $`\operatorname{ad} F_{aa}`
+multiplies each $`F_{cd}` by the scalar
+$`\delta_{ca} - \delta_{da} - \delta_{c, a'} + \delta_{d, a'}`. The form itself reads
+$`J(a, b) = \operatorname{sgn}(a)` when $`b = a'` and $`0` otherwise
+({name}`Matrix.J_apply_eq_ite`).
 
-For `l = Fin r`, the signed label `TauCeti.LieAlgebra.Symplectic.signedIndex` identifies the
-signed index `-i` with `e_(r + 1 - i)` and `+i` with `f_(r + 1 - i)`, that is `inl k ↦ k - r`
-and `inr k ↦ r - k`. It is a bijection onto the nonzero integers of absolute value at most `r`,
-sends `Sum.swap` to negation and `coordSign` to the sign, and lists the native coordinates in the
-order `e₁, …, e_r, f_r, …, f₁`. The signed indices `∓r` are the first hyperbolic plane `e₁, f₁`,
-and on the remaining coordinates the rank `r` labels are the rank `r - 1` labels moved past that
-plane by `Fin.succ`. In this order Molev's raising generators `F_ij` with `i < j` are strictly
-upper triangular, and the diagonal generator at the signed index `i > 0` is
-`E_(f_(r+1-i), f_(r+1-i)) - E_(e_(r+1-i), e_(r+1-i))`.
+For {forward_lean}`l = Fin r`, the signed label {forward}`TauCeti.LieAlgebra.Symplectic.signedIndex`
+identifies the signed index $`-i` with $`e_{r + 1 - i}` and $`+i` with $`f_{r + 1 - i}`, that is
+$`\operatorname{inl}(k) \mapsto k - r` and $`\operatorname{inr}(k) \mapsto r - k`. It is a bijection
+onto the nonzero integers of absolute value at most $`r`, sends {name}`Sum.swap` to negation and
+{name (full := TauCeti.Symplectic.coordSign)}`coordSign` to the sign, and lists the native
+coordinates in the order $`e_1, \ldots, e_r, f_r, \ldots, f_1`. The signed indices $`\mp r` are the
+first hyperbolic plane $`e_1, f_1`, and on the remaining coordinates the rank $`r` labels are the
+rank $`r - 1` labels moved past that plane by {name}`Fin.succ`. In this order Molev's raising
+generators $`F_{ij}` with $`i < j` are strictly upper triangular, and the diagonal generator at the
+signed index $`i > 0` is $`E_{f_{r+1-i}, f_{r+1-i}} - E_{e_{r+1-i}, e_{r+1-i}}`.
 
 ## Main definitions
 
-* `TauCeti.LieAlgebra.Symplectic.spGenerator`: the generator `F_ab` in native coordinates.
-* `TauCeti.LieAlgebra.Symplectic.signedIndex`: Molev's signed label of a native coordinate.
+* {forward}`TauCeti.LieAlgebra.Symplectic.spGenerator`: the generator $`F_{ab}` in native
+  coordinates.
+* {forward}`TauCeti.LieAlgebra.Symplectic.signedIndex`: Molev's signed label of a native coordinate.
 
 ## Main results
 
-* `TauCeti.LieAlgebra.Symplectic.spGenerator_mem_sp`: the generators lie in `sp l R`.
-* `TauCeti.LieAlgebra.Symplectic.spGenerator_swap_swap`: `F_(b', a') = -θ_ab F_ab`.
-* `TauCeti.LieAlgebra.Symplectic.spGenerator_eq_add_J_mul_transpose_mul_J`:
-  `F_ab = E_ab + J E_abᵀ J`.
-* `TauCeti.LieAlgebra.Symplectic.lie_spGenerator_spGenerator`: Molev's commutation relations.
-* `TauCeti.LieAlgebra.Symplectic.lie_spGenerator_self`: the weight of `F_cd` under `F_aa`.
-* `TauCeti.LieAlgebra.Symplectic.submatrix_spGenerator_map`: the generators are compatible with
-  injections of the index types.
-* `TauCeti.LieAlgebra.Symplectic.range_signedIndex`: the signed labels are exactly the nonzero
-  integers of absolute value at most `r`.
-* `TauCeti.LieAlgebra.Symplectic.spGenerator_eq_single_sub_single`: in signed indices,
-  `F_ij = E_ij - sgn(i) sgn(j) E_(-j, -i)`.
-* `TauCeti.LieAlgebra.Symplectic.signedIndex_map_succ`: the signed labels are compatible with the
-  inclusion of the last `r` hyperbolic planes in the first `r + 1`.
-* `TauCeti.LieAlgebra.Symplectic.spGenerator_apply_eq_zero_of_signedIndex_le`: generators `F_ij`
-  with `i < j` are strictly upper triangular in the signed order.
+* {forward}`TauCeti.LieAlgebra.Symplectic.spGenerator_mem_sp`: the generators lie in
+  $`\operatorname{sp}(l, R)`.
+* {forward}`TauCeti.LieAlgebra.Symplectic.spGenerator_swap_swap`:
+  $`F_{b', a'} = -\theta_{ab} F_{ab}`.
+* {forward}`TauCeti.LieAlgebra.Symplectic.spGenerator_eq_add_J_mul_transpose_mul_J`:
+  $`F_{ab} = E_{ab} + J E_{ab}^T J`.
+* {forward}`TauCeti.LieAlgebra.Symplectic.lie_spGenerator_spGenerator`: Molev's commutation
+  relations.
+* {forward}`TauCeti.LieAlgebra.Symplectic.lie_spGenerator_self`: the weight of $`F_{cd}` under
+  $`F_{aa}`.
+* {forward}`TauCeti.LieAlgebra.Symplectic.submatrix_spGenerator_map`: the generators are compatible
+  with injections of the index types.
+* {forward}`TauCeti.LieAlgebra.Symplectic.range_signedIndex`: the signed labels are exactly the
+  nonzero integers of absolute value at most $`r`.
+* {forward}`TauCeti.LieAlgebra.Symplectic.spGenerator_eq_single_sub_single`: in signed indices,
+  $`F_{ij} = E_{ij} - \operatorname{sgn}(i) \operatorname{sgn}(j) E_{-j, -i}`.
+* {forward}`TauCeti.LieAlgebra.Symplectic.signedIndex_map_succ`: the signed labels are compatible
+  with the inclusion of the last $`r` hyperbolic planes in the first $`r + 1`.
+* {forward}`TauCeti.LieAlgebra.Symplectic.spGenerator_apply_eq_zero_of_signedIndex_le`: generators
+  $`F_{ij}` with $`i < j` are strictly upper triangular in the signed order.
 
 ## References
 
-* A. I. Molev, *Gelfand-Tsetlin bases for classical Lie algebras*, in *Handbook of Algebra*,
+* A. I. Molev, _Gelfand-Tsetlin bases for classical Lie algebras_, in _Handbook of Algebra_,
   Vol. 4, Elsevier (2006); arXiv:math/0211289, §3.1.
 -/
 
@@ -79,7 +94,7 @@ open Matrix LieAlgebra.Symplectic TauCeti.Symplectic
 
 namespace TauCeti.LieAlgebra.Symplectic
 
-/-! ### The generators `F_ab` -/
+/-! ### The generators $`F_{ab}` -/
 
 section Generator
 
@@ -87,9 +102,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {l : Type*} [DecidableEq l] {R : Type*} [CommRing R]
 
-/-- **Molev's generator `F_ab = E_ab - sgn(a) sgn(b) E_(b', a')`** of the symplectic Lie algebra,
-in native coordinates: `b'` and `a'` are the coordinates paired with `b` and `a`, and the signs are
-those of `TauCeti.Symplectic.coordSign`. -/
+/-- *Molev's generator $`F_{ab} = E_{ab} - \operatorname{sgn}(a) \operatorname{sgn}(b) E_{b', a'}`*
+of the symplectic Lie algebra, in native coordinates: $`b'` and $`a'` are the coordinates paired
+with {lean}`b` and {lean}`a`, and the signs are those of {name}`TauCeti.Symplectic.coordSign`. -/
 def spGenerator (R : Type*) [CommRing R] (a b : l ⊕ l) : Matrix (l ⊕ l) (l ⊕ l) R :=
   single a b 1 - single b.swap a.swap ((coordSign a * coordSign b : ℤ) : R)
 
@@ -98,7 +113,7 @@ theorem spGenerator_def (a b : l ⊕ l) :
       single a b (1 : R) - single b.swap a.swap ((coordSign a * coordSign b : ℤ) : R) :=
   (rfl)
 
-/-- **The generators are symplectic**: `F_ab ∈ sp l R`. -/
+/-- *The generators are symplectic*: $`F_{ab} \in \operatorname{sp}(l, R)`. -/
 theorem spGenerator_mem_sp [Fintype l] (a b : l ⊕ l) :
     spGenerator R a b ∈ sp l R := by
   rw [mem_symplecticLieAlgebra_iff]
@@ -109,8 +124,9 @@ theorem spGenerator_mem_sp [Fintype l] (a b : l ⊕ l) :
       and_false] <;>
     grind
 
-/-- **The relation `F_(b', a') = -θ_ab F_ab`** between the generators at two pairs of indices
-exchanged by `i ↦ -i`, with `θ_ab = sgn(a) sgn(b)`. -/
+/-- *The relation $`F_{b', a'} = -\theta_{ab} F_{ab}`* between the generators at two pairs of
+indices exchanged by $`i \mapsto -i`, with
+$`\theta_{ab} = \operatorname{sgn}(a) \operatorname{sgn}(b)`. -/
 theorem spGenerator_swap_swap (a b : l ⊕ l) :
     spGenerator R b.swap a.swap =
       -(((coordSign a * coordSign b : ℤ) : R) • spGenerator R a b) := by
@@ -118,27 +134,28 @@ theorem spGenerator_swap_swap (a b : l ⊕ l) :
     simp [spGenerator, sub_eq_add_neg, ← single_neg]
 
 /-- A diagonal generator is the difference of the diagonal matrix units at a pair of paired
-coordinates: `F_aa = E_aa - E_(a', a')`. -/
+coordinates: $`F_{aa} = E_{aa} - E_{a', a'}`. -/
 theorem spGenerator_self (a : l ⊕ l) :
     spGenerator R a a = single a a (1 : R) - single a.swap a.swap 1 := by
   simp [spGenerator, coordSign_mul_self]
 
 /-- On a pair of paired coordinates, the generator is twice a long root vector:
-`F_(a, a') = 2 E_(a, a')`. In characteristic two it vanishes, although `E_(a, a')` is
+$`F_{a, a'} = 2 E_{a, a'}`. In characteristic two it vanishes, although $`E_{a, a'}` is
 symplectic. -/
 theorem spGenerator_swap_right (a : l ⊕ l) :
     spGenerator R a a.swap = single a a.swap (2 : R) := by
   rcases a with i | i <;>
     simp [spGenerator, sub_eq_add_neg, ← single_neg, ← single_add, one_add_one_eq_two]
 
-/-- **A generator is a symmetrization**: `F_ab = E_ab + J E_abᵀ J`. -/
+/-- *A generator is a symmetrization*: $`F_{ab} = E_{ab} + J E_{ab}^T J`. -/
 theorem spGenerator_eq_add_J_mul_transpose_mul_J [Fintype l] (a b : l ⊕ l) :
     spGenerator R a b = single a b 1 + J l R * (single a b (1 : R))ᵀ * J l R := by
   rw [J_mul_transpose_single_mul_J, smul_single, smul_eq_mul, mul_one, spGenerator,
     sub_eq_add_neg]
 
-/-- The symmetrization `LieAlgebra.Symplectic.symmetrize` followed by the inclusion of `sp l R`,
-as a linear map of matrices; it sends the matrix unit `E_ab` to the generator `F_ab`. -/
+/-- The symmetrization {name}`LieAlgebra.Symplectic.symmetrize` followed by the inclusion of
+{lean}`sp l R`, as a linear map of matrices; it sends the matrix unit $`E_{ab}` to the generator
+$`F_{ab}`. -/
 private noncomputable def symmetrizeJ [Fintype l] :
     Matrix (l ⊕ l) (l ⊕ l) R →ₗ[R] Matrix (l ⊕ l) (l ⊕ l) R :=
   (sp l R).incl.toLinearMap ∘ₗ symmetrize
@@ -156,11 +173,11 @@ private theorem lie_symmetrizeJ_symmetrizeJ [Fintype l] (X Y : Matrix (l ⊕ l) 
   simp only [symmetrizeJ, LinearMap.comp_apply, LieHom.coe_toLinearMap, ← LieHom.map_lie,
     lie_symmetrize_symmetrize, jConj_apply]
 
-/-- **Molev's commutation relations** for the generators of the symplectic Lie algebra:
+/-- *Molev's commutation relations* for the generators of the symplectic Lie algebra:
 
-`⁅F_ab, F_cd⁆ = δ_bc F_ad - δ_ad F_cb - θ_ab δ_(c, a') F_(b', d) + θ_ab δ_(d, b') F_(c, a')`,
+$`[F_{ab}, F_{cd}] = \delta_{bc} F_{ad} - \delta_{ad} F_{cb} - \theta_{ab} \delta_{c, a'} F_{b', d} + \theta_{ab} \delta_{d, b'} F_{c, a'}`,
 
-with `θ_ab = sgn(a) sgn(b)`. -/
+with $`\theta_{ab} = \operatorname{sgn}(a) \operatorname{sgn}(b)`. -/
 theorem lie_spGenerator_spGenerator [Fintype l] (a b c d : l ⊕ l) :
     ⁅spGenerator R a b, spGenerator R c d⁆ =
       (if b = c then spGenerator R a d else 0) - (if d = a then spGenerator R c b else 0) -
@@ -203,8 +220,9 @@ theorem lie_spGenerator_spGenerator [Fintype l] (a b c d : l ⊕ l) :
   rw [hd, hc]
   abel
 
-/-- **The diagonal generators act on each generator by a weight**: `ad F_aa` multiplies `F_cd` by
-the scalar `δ_ca - δ_da - δ_(c, a') + δ_(d, a')`. -/
+/-- *The diagonal generators act on each generator by a weight*: $`\operatorname{ad} F_{aa}`
+multiplies $`F_{cd}` by the scalar $`\delta_{ca} - \delta_{da} - \delta_{c, a'} + \delta_{d, a'}`.
+-/
 theorem lie_spGenerator_self [Fintype l] (a c d : l ⊕ l) :
     ⁅spGenerator R a a, spGenerator R c d⁆ =
       ((if c = a then 1 else 0) - (if d = a then 1 else 0) - (if c = a.swap then 1 else 0) +
@@ -241,10 +259,10 @@ section SignedIndex
 
 variable {r : ℕ}
 
-/-- **Molev's signed label of a native coordinate** of the standard symplectic space of rank `r`:
-the `e`-coordinate `e_(k + 1) = inl k` has label `k - r` and the `f`-coordinate
-`f_(k + 1) = inr k` has label `r - k`. Equivalently, the signed index `-i` is `e_(r + 1 - i)` and
-`+i` is `f_(r + 1 - i)`. -/
+/-- *Molev's signed label of a native coordinate* of the standard symplectic space of rank
+{lean}`r`: the $`e`-coordinate $`e_{k + 1} = \operatorname{inl}(k)` has label $`k - r` and the
+$`f`-coordinate $`f_{k + 1} = \operatorname{inr}(k)` has label $`r - k`. Equivalently, the signed
+index $`-i` is $`e_{r + 1 - i}` and $`+i` is $`f_{r + 1 - i}`. -/
 def signedIndex : Fin r ⊕ Fin r → ℤ :=
   Sum.elim (fun k => (k : ℤ) - r) fun k => r - k
 
@@ -263,7 +281,7 @@ theorem signedIndex_injective : Function.Injective (signedIndex (r := r)) := by
   · omega
   · exact congrArg Sum.inr (Fin.ext (by omega))
 
-/-- **The signed labels are the signed indices** `-r, …, -1, 1, …, r`. -/
+/-- *The signed labels are the signed indices* $`-r, \ldots, -1, 1, \ldots, r`. -/
 theorem range_signedIndex :
     Set.range (signedIndex (r := r)) = {i : ℤ | i ≠ 0 ∧ |i| ≤ r} := by
   ext i
@@ -291,31 +309,33 @@ theorem sign_signedIndex (a : Fin r ⊕ Fin r) : (signedIndex a).sign = coordSig
   · rw [coordSign_inr]
     exact Int.sign_eq_one_of_pos (by simp; omega)
 
-/-- In Molev's signed indices, the generator `F_ij` is `E_ij - sgn(i) sgn(j) E_(-j, -i)`. -/
+/-- In Molev's signed indices, the generator $`F_{ij}` is
+$`E_{ij} - \operatorname{sgn}(i) \operatorname{sgn}(j) E_{-j, -i}`. -/
 theorem spGenerator_eq_single_sub_single {R : Type*} [CommRing R] (a b : Fin r ⊕ Fin r) :
     spGenerator R a b =
       single a b (1 : R) -
         single b.swap a.swap (((signedIndex a).sign * (signedIndex b).sign : ℤ) : R) := by
   simp [spGenerator_def]
 
-/-- The signed indices `-(r + 1)` and `r + 1` of rank `r + 1` are the coordinates `e₁` and `f₁`
-of the first hyperbolic plane. -/
+/-- The signed indices $`-(r + 1)` and $`r + 1` of rank $`r + 1` are the coordinates $`e_1` and
+$`f_1` of the first hyperbolic plane. -/
 theorem signedIndex_inl_zero : signedIndex (Sum.inl 0 : Fin (r + 1) ⊕ Fin (r + 1)) = -(r + 1) := by
   simp
 
-/-- See `TauCeti.LieAlgebra.Symplectic.signedIndex_inl_zero`. -/
+/-- See {name}`TauCeti.LieAlgebra.Symplectic.signedIndex_inl_zero`. -/
 theorem signedIndex_inr_zero : signedIndex (Sum.inr 0 : Fin (r + 1) ⊕ Fin (r + 1)) = r + 1 := by
   simp
 
-/-- **Removing the signed indices `±(r + 1)`**: the rank `r` signed labels, moved past the first
-hyperbolic plane by `Fin.succ`, are the rank `r + 1` signed labels. -/
+/-- *Removing the signed indices $`\pm(r + 1)`*: the rank {lean}`r` signed labels, moved past the
+first hyperbolic plane by {name}`Fin.succ`, are the rank $`r + 1` signed labels. -/
 @[simp]
 theorem signedIndex_map_succ (a : Fin r ⊕ Fin r) :
     signedIndex (Sum.map Fin.succ Fin.succ a) = signedIndex a := by
   cases a <;> simp
 
-/-- **The generators `F_ij` with `i < j` are strictly upper triangular** in the signed order: their
-entry at `(c, d)` vanishes unless the signed index of `c` is smaller than that of `d`. -/
+/-- *The generators $`F_{ij}` with $`i < j` are strictly upper triangular* in the signed order:
+their entry at $`(c, d)` vanishes unless the signed index of {lean}`c` is smaller than that of
+{lean}`d`. -/
 theorem spGenerator_apply_eq_zero_of_signedIndex_le {R : Type*} [CommRing R]
     {a b : Fin r ⊕ Fin r} (hab : signedIndex a < signedIndex b) {c d : Fin r ⊕ Fin r}
     (hdc : signedIndex d ≤ signedIndex c) :

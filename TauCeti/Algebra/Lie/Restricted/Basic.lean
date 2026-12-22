@@ -10,82 +10,103 @@ public import Mathlib.Algebra.Lie.Subalgebra
 public import TauCeti.Algebra.Lie.Basic
 public import TauCeti.Algebra.Lie.Restricted.Jacobson
 import TauCeti.Algebra.Lie.AdjointAction.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted Lie algebras
 
-A *restricted Lie algebra* (Jacobson 1941), or *`p`-Lie algebra*, is a Lie algebra `L` over a
-commutative ring `R` together with a `p`-map `x ↦ x^[p]` which behaves like the `p`-th power in an
-associative algebra of characteristic `p`:
+A _restricted Lie algebra_ (Jacobson 1941), or _$`p`-Lie algebra_, is a Lie algebra $`L` over a
+commutative ring $`R` together with a $`p`-map $`x \mapsto x^p` which behaves like the $`p`-th power
+in an associative algebra of characteristic $`p`:
 
-* it is `p`-homogeneous, `(c • x)^[p] = c ^ p • x^[p]`;
-* its adjoint action is the `p`-th power of that of `x`, `ad (x^[p]) = (ad x) ^ p`;
-* it satisfies Jacobson's formula, `(x + y)^[p] = x^[p] + y^[p] + Λ_p(x, y)`, where `Λ_p` is
-  Jacobson's Lie polynomial `TauCeti.LieAlgebra.jacobson`.
+* it is $`p`-homogeneous, $`(c \cdot x)^p = c^p \cdot x^p`;
+* its adjoint action is the $`p`-th power of that of $`x`, $`ad (x^p) = (ad x)^p`;
+* it satisfies Jacobson's formula, $`(x + y)^p = x^p + y^p + \Lambda_p(x, y)`, where $`\Lambda_p` is
+  Jacobson's Lie polynomial {name}`TauCeti.LieAlgebra.jacobson`.
 
-Additivity is not the right axiom: in `2 × 2` matrices over `ZMod p` for an odd prime `p`, the
-Frobenius is not additive (`TauCeti.LieAlgebra.jacobson_single_single`), and the Lie term `Λ_p` is
-what corrects it. Moreover, the `p`-map is genuine data rather than a property: on an abelian Lie
-algebra `R` of prime characteristic `p` with `1 ≠ 0`, `pMap = 0` (`ofAbelianZero`) and
-`pMap x = x ^ p` (`ofAssociativeAlgebra`) are two distinct restricted structures on the same Lie
-algebra.
+Additivity is not the right axiom: in $`2 \times 2` matrices over {forward_lean}`ZMod p` for an odd
+prime $`p`, the Frobenius is not additive ({name}`TauCeti.LieAlgebra.jacobson_single_single`), and
+the Lie term $`\Lambda_p` is what corrects it. Moreover, the $`p`-map is genuine data rather than a
+property: on an abelian Lie algebra $`R` of prime characteristic $`p` with $`1 \ne 0`,
+$`\operatorname{pMap} = 0`
+({forward (full := TauCeti.RestrictedLieAlgebra.ofAbelianZero)}`ofAbelianZero`) and
+$`\operatorname{pMap}(x) = x^p`
+({forward (full := TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra)}`ofAssociativeAlgebra`) are
+two distinct restricted structures on the same Lie algebra.
 
-The basic example is an associative `R`-algebra `A` of exponential characteristic `p` with
-`x^[p] = x ^ p` (`TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra`), in particular
-`Module.End R M` whenever `[ExpChar (Module.End R M) p]` holds. Separately, for any `R`-module
-`M` (including trivial modules and modules over mixed-characteristic base rings `R`) annihilated
-pointwise by a prime `p`, `TauCeti.RestrictedLieAlgebra.ofModuleEnd` constructs the restricted
-structure `f ↦ f ^ p` on `Module.End R M`, agreeing with `ofAssociativeAlgebra` when
-`[ExpChar (Module.End R M) p]` holds (`ofModuleEnd_eq_ofAssociativeAlgebra`). Since the
-commutator Lie ring of `A` is only a local instance, these structures are definitions rather than
-instances. A Lie subalgebra of a restricted Lie algebra which is closed under the `p`-map
-inherits a restricted structure (`LieSubalgebra.restrictedLieAlgebra`, bundled as
-`TauCeti.RestrictedLieSubalgebra`), and so does the source of any injective Lie algebra morphism
-compatible with given `p`-maps (`Function.Injective.restrictedLieAlgebra`). The derivations of a
-commutative algebra of exponential characteristic `p` form a restricted Lie algebra under
-`D ↦ D^[p]`; that instance is in `TauCeti.RingTheory.Derivation.PPow`.
+The basic example is an associative $`R`-algebra $`A` of exponential characteristic $`p` with
+$`x^p = x^p` ({forward}`TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra`), in particular
+$`\operatorname{End}_R(M)` whenever $`\operatorname{ExpChar}(\operatorname{End}_R(M), p)` holds.
+Separately, for any $`R`-module $`M` (including trivial modules and modules over
+mixed-characteristic base rings $`R`) annihilated pointwise by a prime $`p`,
+{forward}`TauCeti.RestrictedLieAlgebra.ofModuleEnd` constructs the restricted structure
+$`f \mapsto f^p` on $`\operatorname{End}_R(M)`, agreeing with
+{forward (full := TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra)}`ofAssociativeAlgebra` when
+$`\operatorname{ExpChar}(\operatorname{End}_R(M), p)` holds
+({forward (full := TauCeti.RestrictedLieAlgebra.ofModuleEnd_eq_ofAssociativeAlgebra)}`ofModuleEnd_eq_ofAssociativeAlgebra`).
+Since the commutator Lie ring of $`A` is only a local instance, these structures are definitions
+rather than instances. A Lie subalgebra of a restricted Lie algebra which is closed under the
+$`p`-map inherits a restricted structure ({forward}`LieSubalgebra.restrictedLieAlgebra`, bundled as
+{forward}`TauCeti.RestrictedLieSubalgebra`), and so does the source of any injective Lie algebra
+morphism compatible with given $`p`-maps ({forward}`Function.Injective.restrictedLieAlgebra`). The
+derivations of a commutative algebra of exponential characteristic $`p` form a restricted Lie
+algebra under $`D \mapsto D^p`; that instance is in
+{module -checked}`TauCeti.RingTheory.Derivation.PPow`.
 
 ## Main definitions
 
-* `TauCeti.RestrictedLieAlgebra R L p`: a Lie algebra with a `p`-map `RestrictedLieAlgebra.pMap`.
-* `TauCeti.RestrictedLieHom R L L' p`: a Lie algebra morphism commuting with the `p`-maps.
-* `TauCeti.RestrictedLieHom.id`, `TauCeti.RestrictedLieHom.comp`: identity and composition.
-* `TauCeti.RestrictedLieHom.ad`: `LieAlgebra.ad R L` as a restricted morphism into
-  `ofAssociativeAlgebra`, assuming `[ExpChar (Module.End R L) p]`.
-* `TauCeti.RestrictedLieSubalgebra R L p`: a bundled Lie subalgebra closed under `pMap`, with
-  induced restricted structure, partial order with `⊤`, `⊥`, and `⊓`, `RestrictedLieHom.range`,
-  and `RestrictedLieHom.rangeRestrict`.
-* `TauCeti.RestrictedLieIdeal R L p`: a bundled Lie ideal closed under `pMap`, with induced
-  restricted structure, partial order with `⊤`, `⊥`, and `⊓`, and `RestrictedLieHom.ker`.
-* `TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra`: the restricted structure `a ↦ a ^ p` on an
-  associative algebra of exponential characteristic `p`.
-* `TauCeti.RestrictedLieAlgebra.ofModuleEnd`: the restricted structure `f ↦ f ^ p` on
-  `Module.End R M` when prime `p` annihilates `M` pointwise.
-* `TauCeti.RestrictedLieAlgebra.ofAbelianZero`: the zero `p`-map on an abelian Lie algebra for
-  `p ≠ 0`.
-* `AlgHom.toRestrictedLieHom`: an algebra morphism is a morphism of these restricted structures.
-* `Function.Injective.restrictedLieAlgebra`: the restricted structure pulled back along an
+* {forward}`TauCeti.RestrictedLieAlgebra` applied to $`R`, $`L`, $`p`: a Lie algebra with a $`p`-map
+  {forward (full := TauCeti.RestrictedLieAlgebra.pMap)}`RestrictedLieAlgebra.pMap`.
+* {forward}`TauCeti.RestrictedLieHom` applied to $`R`, $`L`, $`L'`, $`p`: a Lie algebra morphism
+  commuting with the $`p`-maps.
+* {forward}`TauCeti.RestrictedLieHom.id`, {forward}`TauCeti.RestrictedLieHom.comp`: identity and
+  composition.
+* {forward}`TauCeti.RestrictedLieHom.ad`: {name}`LieAlgebra.ad` applied to $`R` and $`L` as a
+  restricted morphism into
+  {forward (full := TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra)}`ofAssociativeAlgebra`,
+  assuming $`\operatorname{ExpChar}(\operatorname{End}_R(L), p)`.
+* {forward}`TauCeti.RestrictedLieSubalgebra` applied to $`R`, $`L`, $`p`: a bundled Lie subalgebra
+  closed under {forward (full := TauCeti.RestrictedLieAlgebra.pMap)}`pMap`, with induced restricted
+  structure, partial order with $`\top`, $`\bot`, and $`\sqcap`,
+  {forward (full := TauCeti.RestrictedLieHom.range)}`RestrictedLieHom.range`, and
+  {forward (full := TauCeti.RestrictedLieHom.rangeRestrict)}`RestrictedLieHom.rangeRestrict`.
+* {forward}`TauCeti.RestrictedLieIdeal` applied to $`R`, $`L`, $`p`: a bundled Lie ideal closed
+  under {forward (full := TauCeti.RestrictedLieAlgebra.pMap)}`pMap`, with induced restricted
+  structure, partial order with $`\top`, $`\bot`, and $`\sqcap`, and
+  {forward (full := TauCeti.RestrictedLieHom.ker)}`RestrictedLieHom.ker`.
+* {forward}`TauCeti.RestrictedLieAlgebra.ofAssociativeAlgebra`: the restricted structure
+  $`a \mapsto a^p` on an associative algebra of exponential characteristic $`p`.
+* {forward}`TauCeti.RestrictedLieAlgebra.ofModuleEnd`: the restricted structure $`f \mapsto f^p` on
+  $`\operatorname{End}_R(M)` when prime $`p` annihilates $`M` pointwise.
+* {forward}`TauCeti.RestrictedLieAlgebra.ofAbelianZero`: the zero $`p`-map on an abelian Lie algebra
+  for $`p \ne 0`.
+* {forward}`AlgHom.toRestrictedLieHom`: an algebra morphism is a morphism of these restricted
+  structures.
+* {forward}`Function.Injective.restrictedLieAlgebra`: the restricted structure pulled back along an
   injective Lie algebra morphism.
-* `LieSubalgebra.restrictedLieAlgebra`: the restricted structure on a Lie subalgebra closed under
-  the `p`-map.
+* {forward}`LieSubalgebra.restrictedLieAlgebra`: the restricted structure on a Lie subalgebra closed
+  under the $`p`-map.
 
 ## Main statements
 
-* `TauCeti.RestrictedLieAlgebra.subsingleton_of_eq_zero`: for `p = 0` the axioms force `L` to be
-  trivial.
-* `TauCeti.RestrictedLieAlgebra.pMap_add_of_lie_eq_zero`: the `p`-map is additive on commuting
-  elements.
-* `TauCeti.RestrictedLieAlgebra.pMap_sum_of_lie_eq_zero`: the `p`-map commutes with finite sums of
-  pairwise commuting elements.
-* `TauCeti.RestrictedLieHom.pMap_mem_ker`, `TauCeti.RestrictedLieHom.ker_eq_bot`: the kernel of
-  a restricted morphism is a restricted ideal, and is trivial iff the morphism is injective.
+* {forward}`TauCeti.RestrictedLieAlgebra.subsingleton_of_eq_zero`: for $`p = 0` the axioms force
+  $`L` to be trivial.
+* {forward}`TauCeti.RestrictedLieAlgebra.pMap_add_of_lie_eq_zero`: the $`p`-map is additive on
+  commuting elements.
+* {forward}`TauCeti.RestrictedLieAlgebra.pMap_sum_of_lie_eq_zero`: the $`p`-map commutes with finite
+  sums of pairwise commuting elements.
+* {forward}`TauCeti.RestrictedLieHom.pMap_mem_ker`, {forward}`TauCeti.RestrictedLieHom.ker_eq_bot`:
+  the kernel of a restricted morphism is a restricted ideal, and is trivial iff the morphism is
+  injective.
 
 ## References
 
-* N. Jacobson, *Restricted Lie algebras of characteristic p*, Trans. Amer. Math. Soc. **50**
+* N. Jacobson, _Restricted Lie algebras of characteristic p_, Trans. Amer. Math. Soc. *50*
   (1941), 15–25.
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter V, §7.
-* H. Strade, R. Farnsteiner, *Modular Lie Algebras and their Representations*, Marcel Dekker
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter V, §7.
+* H. Strade, R. Farnsteiner, _Modular Lie Algebras and their Representations_, Marcel Dekker
   (1988), Chapter 2.
 -/
 
@@ -95,24 +116,25 @@ open TauCeti.LieAlgebra
 
 namespace TauCeti
 
-/-- A **restricted Lie algebra** (Jacobson): a Lie algebra `L` over `R` with a `p`-map
-`pMap R p : L → L` which is `p`-homogeneous, whose adjoint action is the `p`-th power of the adjoint
-action, and which satisfies Jacobson's formula
-`pMap R p (x + y) = pMap R p x + pMap R p y + Λ_p(x, y)`. -/
+/-- A *restricted Lie algebra* (Jacobson): a Lie algebra {lean}`L` over {lean}`R` with a
+{lean}`p`-map $`\operatorname{pMap}(R, p) : L \to L` which is {lean}`p`-homogeneous, whose adjoint
+action is the {lean}`p`-th power of the adjoint action, and which satisfies Jacobson's formula
+$`\operatorname{pMap}(R, p, x + y) = \operatorname{pMap}(R, p, x) + \operatorname{pMap}(R, p, y) + \Lambda_p(x, y)`.
+-/
 class RestrictedLieAlgebra (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] (p : ℕ) where
-  /-- The `p`-map `x ↦ x^[p]`. -/
+  /-- The {lean}`p`-map $`x \mapsto x^p`. -/
   pMap : L → L
-  /-- The `p`-map is `p`-homogeneous. -/
+  /-- The {lean}`p`-map is {lean}`p`-homogeneous. -/
   pMap_smul (c : R) (x : L) : pMap (c • x) = c ^ p • pMap x
-  /-- The adjoint action of `x^[p]` is the `p`-th power of the adjoint action of `x`. -/
+  /-- The adjoint action of $`x^p` is the {lean}`p`-th power of the adjoint action of {lean}`x`. -/
   ad_pMap (x : L) : LieAlgebra.ad R L (pMap x) = LieAlgebra.ad R L x ^ p
-  /-- **Jacobson's formula** for the `p`-map. -/
+  /-- *Jacobson's formula* for the {lean}`p`-map. -/
   pMap_add (x y : L) : pMap (x + y) = pMap x + pMap y + jacobson p x y
 
 namespace RestrictedLieAlgebra
 
 /-- Two restricted Lie algebra structures on the same Lie algebra are equal if and only if their
-`p`-maps agree pointwise. -/
+{lean}`p`-maps agree pointwise. -/
 @[ext]
 theorem ext {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {p : ℕ}
     {i j : RestrictedLieAlgebra R L p} (h : ∀ x, i.pMap x = j.pMap x) : i = j := by
@@ -126,12 +148,13 @@ section Basic
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {p : ℕ}
   [RestrictedLieAlgebra R L p]
 
-/-- The bracket with `x^[p]` is the `p`-fold iterated bracket with `x`. -/
+/-- The bracket with $`x^p` is the {lean}`p`-fold iterated bracket with {lean}`x`. -/
 theorem pMap_lie (x y : L) : ⁅pMap R p x, y⁆ = (LieAlgebra.ad R L x ^ p) y := by
   rw [← ad_pMap, LieAlgebra.ad_apply]
 
-/-- For `p = 0` the axioms force `L` to be trivial: `ad (x^[0]) = 1`, so `⁅x^[0], y⁆ = y` for all
-`y`, which for `y = x^[0]` gives `x^[0] = 0` and then `y = ⁅0, y⁆ = 0`. -/
+/-- For $`p = 0` the axioms force {lean}`L` to be trivial: $`\operatorname{ad}(x^{[0]}) = 1`, so
+$`[x^{[0]}, y] = y` for all $`y`, which for {forward_lean}`y = x^[0]` gives $`x^{[0]} = 0` and then
+$`y = [0, y] = 0`. -/
 theorem subsingleton_of_eq_zero (R : Type*) [CommRing R] [LieAlgebra R L]
     [RestrictedLieAlgebra R L p] (hp : p = 0) : Subsingleton L := by
   subst hp
@@ -139,7 +162,7 @@ theorem subsingleton_of_eq_zero (R : Type*) [CommRing R] [LieAlgebra R L]
   have h0 : pMap R 0 (0 : L) = 0 := by simpa using (h 0 (pMap R 0 0)).symm
   exact ⟨fun y z ↦ by rw [← h 0 y, ← h 0 z, h0, zero_lie, zero_lie]⟩
 
-/-- The `p`-map sends `0` to `0`. -/
+/-- The {lean}`p`-map sends $`0` to $`0`. -/
 @[simp]
 theorem pMap_zero : pMap R p (0 : L) = 0 := by
   rcases eq_or_ne p 0 with hp | hp
@@ -147,7 +170,7 @@ theorem pMap_zero : pMap R p (0 : L) = 0 := by
     exact Subsingleton.elim _ _
   · simpa [zero_pow hp] using pMap_smul (R := R) (p := p) (0 : R) (0 : L)
 
-/-- If `x` commutes with `y`, so does `x^[p]`, since `ad (x^[p]) = (ad x) ^ p`. -/
+/-- If {lean}`x` commutes with {lean}`y`, so does $`x^p`, since $`ad (x^p) = (ad x)^p`. -/
 theorem pMap_lie_eq_zero_of_lie_eq_zero {x y : L} (h : ⁅x, y⁆ = 0) : ⁅pMap R p x, y⁆ = 0 := by
   rcases eq_or_ne p 0 with hp | hp
   · have := subsingleton_of_eq_zero (L := L) R hp
@@ -155,39 +178,40 @@ theorem pMap_lie_eq_zero_of_lie_eq_zero {x y : L} (h : ⁅x, y⁆ = 0) : ⁅pMap
   · obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp
     simp [pMap_lie, pow_succ, h]
 
-/-- `x^[p]` commutes with `x`. -/
+/-- $`x^p` commutes with {lean}`x`. -/
 @[simp]
 theorem pMap_lie_self (x : L) : ⁅pMap R p x, x⁆ = 0 :=
   pMap_lie_eq_zero_of_lie_eq_zero (lie_self x)
 
-/-- `(-x)^[p] = (-1) ^ p • x^[p]`. -/
+/-- $`(-x)^p = (-1)^p \cdot x^p`. -/
 theorem pMap_neg (x : L) : pMap R p (-x) = (-1 : R) ^ p • pMap R p x := by
   rw [← pMap_smul, neg_one_smul]
 
-/-- For odd `p`, `(-x)^[p] = -x^[p]`. -/
+/-- For odd {lean}`p`, $`(-x)^p = -x^p`. -/
 theorem pMap_neg_of_odd (hp : Odd p) (x : L) : pMap R p (-x) = -pMap R p x := by
   rw [pMap_neg, hp.neg_one_pow, neg_one_smul]
 
-/-- For even `p`, `(-x)^[p] = x^[p]`. -/
+/-- For even {lean}`p`, $`(-x)^p = x^p`. -/
 theorem pMap_neg_of_even (hp : Even p) (x : L) : pMap R p (-x) = pMap R p x := by
   rw [pMap_neg, hp.neg_one_pow, one_smul]
 
-/-- The `p`-map is additive on commuting elements, where Jacobson's correction term vanishes. -/
+/-- The {lean}`p`-map is additive on commuting elements, where Jacobson's correction term vanishes.
+-/
 theorem pMap_add_of_lie_eq_zero {x y : L} (h : ⁅x, y⁆ = 0) :
     pMap R p (x + y) = pMap R p x + pMap R p y := by
   rw [pMap_add, jacobson_eq_zero_of_lie_eq_zero p h, add_zero]
 
-/-- On commuting elements `x, y`, `(x - y)^[p] = x^[p] + (-1) ^ p • y^[p]`. -/
+/-- On commuting elements $`x, y`, $`(x - y)^p = x^p + (-1)^p \cdot y^p`. -/
 theorem pMap_sub_of_lie_eq_zero {x y : L} (h : ⁅x, y⁆ = 0) :
     pMap R p (x - y) = pMap R p x + (-1 : R) ^ p • pMap R p y := by
   rw [sub_eq_add_neg, pMap_add_of_lie_eq_zero (by rw [lie_neg, h, neg_zero]), pMap_neg]
 
-/-- In an abelian restricted Lie algebra, `pMap` is additive. -/
+/-- In an abelian restricted Lie algebra, {name}`pMap` is additive. -/
 theorem pMap_add_of_isLieAbelian [IsLieAbelian L] (x y : L) :
     pMap R p (x + y) = pMap R p x + pMap R p y :=
   pMap_add_of_lie_eq_zero (trivial_lie_zero L L x y)
 
-/-- On a finite family of pairwise commuting elements, `pMap` commutes with the finite sum. -/
+/-- On a finite family of pairwise commuting elements, {name}`pMap` commutes with the finite sum. -/
 theorem pMap_sum_of_lie_eq_zero {ι : Type*} {s : Finset ι} {f : ι → L}
     (h : (s : Set ι).Pairwise fun i j ↦ ⁅f i, f j⁆ = 0) :
     pMap R p (∑ i ∈ s, f i) = ∑ i ∈ s, pMap R p (f i) := by
@@ -202,14 +226,14 @@ theorem pMap_sum_of_lie_eq_zero {ι : Type*} {s : Finset ι} {f : ι → L}
       exact Finset.sum_eq_zero fun i hi ↦ (h'.2 i hi (ne_of_mem_of_not_mem hi ha).symm).1
     rw [Finset.sum_insert ha, pMap_add_of_lie_eq_zero hcomm, ih h'.1, Finset.sum_insert ha]
 
-/-- In an abelian restricted Lie algebra, `pMap` commutes with finite sums. -/
+/-- In an abelian restricted Lie algebra, {name}`pMap` commutes with finite sums. -/
 theorem pMap_sum_of_isLieAbelian [IsLieAbelian L] {ι : Type*} (s : Finset ι) (f : ι → L) :
     pMap R p (∑ i ∈ s, f i) = ∑ i ∈ s, pMap R p (f i) :=
   pMap_sum_of_lie_eq_zero fun _ _ _ _ _ ↦ trivial_lie_zero L L _ _
 
 end Basic
 
-/-- The trivial (zero) restricted Lie algebra structure on an abelian Lie algebra for `p ≠ 0`. -/
+/-- The trivial (zero) restricted Lie algebra structure on an abelian Lie algebra for $`p \ne 0`. -/
 @[instance_reducible]
 def ofAbelianZero (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
     [IsLieAbelian L] (p : ℕ) (hp : p ≠ 0) : RestrictedLieAlgebra R L p where
@@ -223,7 +247,7 @@ def ofAbelianZero (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
   pMap_add x y := by
     rw [add_zero, jacobson_eq_zero_of_lie_eq_zero p (trivial_lie_zero L L x y), add_zero]
 
-/-- The `p`-map of `ofAbelianZero` is the zero map. -/
+/-- The {lean}`p`-map of {name}`ofAbelianZero` is the zero map. -/
 @[simp]
 theorem ofAbelianZero_pMap (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
     [IsLieAbelian L] (p : ℕ) (hp : p ≠ 0) (x : L) :
@@ -238,11 +262,12 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (R A : Type*) [CommRing R] [Ring A] [Algebra R A] (p : ℕ) [ExpChar A p]
 
-/-- An associative `R`-algebra `A` of exponential characteristic `p`, with the commutator bracket,
-is a restricted Lie algebra under `a ↦ a ^ p`: the adjoint action is compatible by
-`TauCeti.LieAlgebra.ad_pow_expChar_pow` and Jacobson's formula is
-`TauCeti.LieAlgebra.add_pow_eq_jacobson`. This applies in particular to `Module.End R M`. It is
-not an instance because the commutator Lie ring `LieRing.ofAssociativeRing` is not one. -/
+/-- An associative {lean}`R`-algebra {lean}`A` of exponential characteristic {lean}`p`, with the
+commutator bracket, is a restricted Lie algebra under $`a \mapsto a^p`: the adjoint action is
+compatible by {name}`TauCeti.LieAlgebra.ad_pow_expChar_pow` and Jacobson's formula is
+{name}`TauCeti.LieAlgebra.add_pow_eq_jacobson`. This applies in particular to
+$`\operatorname{End}_R(M)`. It is not an instance because the commutator Lie ring
+{name}`LieRing.ofAssociativeRing` is not one. -/
 abbrev ofAssociativeAlgebra : RestrictedLieAlgebra R A p where
   pMap a := a ^ p
   pMap_smul c a := smul_pow c a p
@@ -251,16 +276,17 @@ abbrev ofAssociativeAlgebra : RestrictedLieAlgebra R A p where
 
 variable {R A p}
 
-/-- The `p`-map of `ofAssociativeAlgebra` is the `p`-th power. -/
+/-- The {lean}`p`-map of {name}`ofAssociativeAlgebra` is the {lean}`p`-th power. -/
 @[simp]
 theorem pMap_ofAssociativeAlgebra (a : A) :
     letI := ofAssociativeAlgebra R A p
     pMap R p a = a ^ p :=
   (rfl)
 
-/-- The restricted Lie algebra structure `f ↦ f ^ p` on `Module.End R M` for prime `p`, whenever
-`p` annihilates `M` pointwise (`∀ m : M, p • m = 0`). Valid for every such `R`-module `M`,
-including trivial modules and modules over mixed-characteristic base rings `R`. -/
+/-- The restricted Lie algebra structure $`f \mapsto f^p` on {lean}`Module.End R M` for prime
+{lean}`p`, whenever {lean}`p` annihilates {lean}`M` pointwise ({lean}`∀ m : M, p • m = 0`). Valid
+for every such {lean}`R`-module {lean}`M`, including trivial modules and modules over
+mixed-characteristic base rings {lean}`R`. -/
 @[instance_reducible]
 def ofModuleEnd (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
     (p : ℕ) [Fact p.Prime] (hM : ∀ m : M, p • m = 0) :
@@ -282,15 +308,15 @@ def ofModuleEnd (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
     ad_pMap := hfields.1
     pMap_add := hfields.2 }
 
-/-- The `p`-map of `ofModuleEnd` is the ordinary `p`-th power `f ↦ f ^ p`. -/
+/-- The {lean}`p`-map of {name}`ofModuleEnd` is the ordinary {lean}`p`-th power $`f \mapsto f^p`. -/
 @[simp]
 theorem ofModuleEnd_pMap (R M : Type*) [CommRing R] [AddCommGroup M]
     [Module R M] (p : ℕ) [Fact p.Prime] (hM : ∀ m : M, p • m = 0) (f : Module.End R M) :
     (ofModuleEnd R M p hM).pMap f = f ^ p :=
   (rfl)
 
-/-- When `Module.End R M` has exponential characteristic `p`, `ofModuleEnd` agrees with
-`ofAssociativeAlgebra`. -/
+/-- When {lean}`Module.End R M` has exponential characteristic {lean}`p`, {name}`ofModuleEnd` agrees
+with {name}`ofAssociativeAlgebra`. -/
 theorem ofModuleEnd_eq_ofAssociativeAlgebra (R M : Type*) [CommRing R] [AddCommGroup M]
     [Module R M] (p : ℕ) [Fact p.Prime] (hM : ∀ m : M, p • m = 0)
     [ExpChar (Module.End R M) p] :
@@ -305,12 +331,12 @@ open RestrictedLieAlgebra
 
 /-! ### Morphisms -/
 
-/-- A **morphism of restricted Lie algebras**: a Lie algebra morphism commuting with the
-`p`-maps. -/
+/-- A *morphism of restricted Lie algebras*: a Lie algebra morphism commuting with the
+{lean}`p`-maps. -/
 structure RestrictedLieHom (R L L' : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
     [LieRing L'] [LieAlgebra R L'] (p : ℕ) [RestrictedLieAlgebra R L p]
     [RestrictedLieAlgebra R L' p] extends L →ₗ⁅R⁆ L' where
-  /-- The morphism commutes with the `p`-maps. -/
+  /-- The morphism commutes with the {lean}`p`-maps. -/
   map_pMap' (x : L) : toFun (pMap R p x) = pMap R p (toFun x)
 
 namespace RestrictedLieHom
@@ -336,7 +362,7 @@ instance : LinearMapClass (RestrictedLieHom R L L' p) R L L' where
 theorem coe_toLieHom (f : RestrictedLieHom R L L' p) : ⇑f.toLieHom = f :=
   (rfl)
 
-/-- Evaluating the underlying Lie algebra morphism agrees with evaluating `f`. -/
+/-- Evaluating the underlying Lie algebra morphism agrees with evaluating {lean}`f`. -/
 @[simp]
 theorem toLieHom_apply (f : RestrictedLieHom R L L' p) (x : L) : f.toLieHom x = f x :=
   (rfl)
@@ -346,7 +372,7 @@ theorem toLieHom_apply (f : RestrictedLieHom R L L' p) (x : L) : f.toLieHom x = 
 theorem coe_mk (f : L →ₗ⁅R⁆ L') (h) : ⇑(⟨f, h⟩ : RestrictedLieHom R L L' p) = f :=
   (rfl)
 
-/-- The underlying Lie algebra morphism of `⟨f, h⟩` is `f`. -/
+/-- The underlying Lie algebra morphism of $`\langle f, h\rangle` is {lean}`f`. -/
 @[simp]
 theorem toLieHom_mk (f : L →ₗ⁅R⁆ L') (h) :
     (⟨f, h⟩ : RestrictedLieHom R L L' p).toLieHom = f :=
@@ -363,7 +389,7 @@ theorem mk_coe (f : RestrictedLieHom R L L' p) (h) :
 theorem map_lie (f : RestrictedLieHom R L L' p) (x y : L) : f ⁅x, y⁆ = ⁅f x, f y⁆ :=
   f.toLieHom.map_lie x y
 
-/-- A restricted morphism commutes with the `p`-maps. -/
+/-- A restricted morphism commutes with the {lean}`p`-maps. -/
 @[simp]
 theorem map_pMap (f : RestrictedLieHom R L L' p) (x : L) : f (pMap R p x) = pMap R p (f x) :=
   f.map_pMap' x
@@ -430,7 +456,7 @@ theorem comp_assoc {L''' : Type*} [LieRing L'''] [LieAlgebra R L''']
     (h.comp g).comp f = h.comp (g.comp f) :=
   ext fun _ ↦ rfl
 
-/-- The kernel of a restricted morphism, a Lie ideal, is closed under the `p`-map: it is a
+/-- The kernel of a restricted morphism, a Lie ideal, is closed under the {lean}`p`-map: it is a
 restricted ideal. -/
 theorem pMap_mem_ker (f : RestrictedLieHom R L L' p) {x : L} (hx : x ∈ f.toLieHom.ker) :
     pMap R p x ∈ f.toLieHom.ker := by
@@ -440,9 +466,9 @@ section Adjoint
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The adjoint representation `LieAlgebra.ad R L : L →ₗ⁅R⁆ Module.End R L` of a restricted Lie
-algebra, as a morphism of restricted Lie algebras into `ofAssociativeAlgebra`, assuming
-`[ExpChar (Module.End R L) p]`. -/
+/-- The adjoint representation {lean}`LieAlgebra.ad R L : L →ₗ⁅R⁆ Module.End R L` of a restricted
+Lie algebra, as a morphism of restricted Lie algebras into {name}`ofAssociativeAlgebra`, assuming
+{lean}`[ExpChar (Module.End R L) p]`. -/
 def ad (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] (p : ℕ)
     [RestrictedLieAlgebra R L p] [ExpChar (Module.End R L) p] :
     letI := ofAssociativeAlgebra R (Module.End R L) p
@@ -478,8 +504,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {R A B : Type*} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
 
-/-- An algebra morphism preserves `p`-th powers, so it is a morphism of the restricted Lie
-algebras `RestrictedLieAlgebra.ofAssociativeAlgebra`. -/
+/-- An algebra morphism preserves {lean}`p`-th powers, so it is a morphism of the restricted Lie
+algebras {name}`RestrictedLieAlgebra.ofAssociativeAlgebra`. -/
 def AlgHom.toRestrictedLieHom (f : A →ₐ[R] B) (p : ℕ) [ExpChar A p] [ExpChar B p] :
     letI := ofAssociativeAlgebra R A p
     letI := ofAssociativeAlgebra R B p
@@ -503,9 +529,9 @@ section Injective
 variable {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L']
   [LieAlgebra R L'] {p : ℕ} [RestrictedLieAlgebra R L p]
 
-/-- **Pulling back a restricted structure.** If `f : L' → L` is an injective Lie algebra morphism
-into a restricted Lie algebra and `q : L' → L'` satisfies `f (q x) = pMap R p (f x)`, then `q` is
-a `p`-map on `L'`. -/
+/-- *Pulling back a restricted structure.* If $`f : L' \to L` is an injective Lie algebra morphism
+into a restricted Lie algebra and $`q : L' \to L'` satisfies
+$`f(q(x)) = \operatorname{pMap}(R, p, f(x))`, then {lean}`q` is a {lean}`p`-map on {lean}`L'`. -/
 protected abbrev Function.Injective.restrictedLieAlgebra {f : L' →ₗ⁅R⁆ L}
     (hf : Function.Injective f) (q : L' → L') (hq : ∀ x, f (q x) = pMap R p (f x)) :
     RestrictedLieAlgebra R L' p where
@@ -514,7 +540,7 @@ protected abbrev Function.Injective.restrictedLieAlgebra {f : L' →ₗ⁅R⁆ L
   ad_pMap x := LinearMap.ext fun y ↦ hf <| by simp [hq, pMap_lie, LieHom.map_ad_pow]
   pMap_add x y := hf <| by simp [hq, pMap_add, LieHom.map_jacobson]
 
-/-- The `p`-map pulled back along `f` is `q`. -/
+/-- The {lean}`p`-map pulled back along {lean}`f` is {lean}`q`. -/
 @[simp]
 theorem Function.Injective.pMap_restrictedLieAlgebra {f : L' →ₗ⁅R⁆ L}
     (hf : Function.Injective f) (q : L' → L') (hq : ∀ x, f (q x) = pMap R p (f x)) (x : L') :
@@ -522,7 +548,7 @@ theorem Function.Injective.pMap_restrictedLieAlgebra {f : L' →ₗ⁅R⁆ L}
     pMap R p x = q x :=
   (rfl)
 
-/-- `f` is a restricted morphism for the restricted structure pulled back along it. -/
+/-- {lean}`f` is a restricted morphism for the restricted structure pulled back along it. -/
 def Function.Injective.restrictedLieHom {f : L' →ₗ⁅R⁆ L} (hf : Function.Injective f) (q : L' → L')
     (hq : ∀ x, f (q x) = pMap R p (f x)) :
     letI := hf.restrictedLieAlgebra q hq
@@ -544,14 +570,14 @@ namespace LieSubalgebra
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {p : ℕ}
   [RestrictedLieAlgebra R L p]
 
-/-- A Lie subalgebra closed under the `p`-map is a restricted Lie algebra, with the induced
-`p`-map. -/
+/-- A Lie subalgebra closed under the {lean}`p`-map is a restricted Lie algebra, with the induced
+{lean}`p`-map. -/
 abbrev restrictedLieAlgebra (K : LieSubalgebra R L) (hK : ∀ x ∈ K, pMap R p x ∈ K) :
     RestrictedLieAlgebra R K p :=
   (K.coe_incl ▸ Subtype.val_injective : Function.Injective K.incl).restrictedLieAlgebra
     (fun x ↦ ⟨pMap R p x, hK x x.property⟩) fun _ ↦ rfl
 
-/-- The induced `p`-map on a Lie subalgebra is the restriction of the `p`-map. -/
+/-- The induced {lean}`p`-map on a Lie subalgebra is the restriction of the {lean}`p`-map. -/
 @[simp]
 theorem coe_pMap (K : LieSubalgebra R L) (hK : ∀ x ∈ K, pMap R p x ∈ K) (x : K) :
     letI := K.restrictedLieAlgebra hK
@@ -564,11 +590,11 @@ namespace TauCeti
 
 section Subalgebra
 
-/-- A restricted Lie subalgebra of a restricted Lie algebra `L`: a Lie subalgebra closed under
-the `p`-map `RestrictedLieAlgebra.pMap`. -/
+/-- A restricted Lie subalgebra of a restricted Lie algebra {lean}`L`: a Lie subalgebra closed under
+the {lean}`p`-map {name}`RestrictedLieAlgebra.pMap`. -/
 structure RestrictedLieSubalgebra (R L : Type*) [CommRing R] [LieRing L]
     [LieAlgebra R L] (p : ℕ) [RestrictedLieAlgebra R L p] extends LieSubalgebra R L where
-  /-- Closure under `pMap`. -/
+  /-- Closure under {name}`pMap`. -/
   pMap_mem' {x : L} : x ∈ carrier → RestrictedLieAlgebra.pMap R p x ∈ carrier
 
 namespace RestrictedLieSubalgebra
@@ -606,7 +632,7 @@ theorem coe_toLieSubalgebra (S : RestrictedLieSubalgebra R L p) :
     (S.toLieSubalgebra : Set L) = S :=
   (rfl)
 
-/-- A restricted Lie subalgebra is closed under `RestrictedLieAlgebra.pMap`. -/
+/-- A restricted Lie subalgebra is closed under {name}`RestrictedLieAlgebra.pMap`. -/
 theorem pMap_mem (S : RestrictedLieSubalgebra R L p) {x : L} (hx : x ∈ S) :
     RestrictedLieAlgebra.pMap R p x ∈ S :=
   S.pMap_mem' hx
@@ -652,13 +678,13 @@ instance instRestrictedLieAlgebra (S : RestrictedLieSubalgebra R L p) :
     RestrictedLieAlgebra R S p :=
   S.toLieSubalgebra.restrictedLieAlgebra fun _ hx ↦ S.pMap_mem hx
 
-/-- The `p`-map on a restricted Lie subalgebra coerces to the ambient `p`-map. -/
+/-- The {lean}`p`-map on a restricted Lie subalgebra coerces to the ambient {lean}`p`-map. -/
 @[simp]
 theorem coe_pMap (S : RestrictedLieSubalgebra R L p) (x : S) :
     ((RestrictedLieAlgebra.pMap R p x : S) : L) = RestrictedLieAlgebra.pMap R p (x : L) :=
   (rfl)
 
-/-- The canonical inclusion `S → L` of a restricted Lie subalgebra as a restricted morphism. -/
+/-- The canonical inclusion $`S \to L` of a restricted Lie subalgebra as a restricted morphism. -/
 def incl (S : RestrictedLieSubalgebra R L p) : RestrictedLieHom R S L p where
   toLieHom := S.toLieSubalgebra.incl
   map_pMap' _ := rfl
@@ -771,7 +797,7 @@ theorem RestrictedLieHom.mem_range {R L L' : Type*} [CommRing R] [LieRing L] [Li
     y ∈ f.range ↔ ∃ x : L, f x = y :=
   Iff.rfl
 
-/-- Any image `f x` lies in `f.range`. -/
+/-- Any image {lean}`f x` lies in {lean}`f.range`. -/
 theorem RestrictedLieHom.mem_range_self {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
     [LieRing L'] [LieAlgebra R L'] {p : ℕ} [RestrictedLieAlgebra R L p]
     [RestrictedLieAlgebra R L' p] (f : RestrictedLieHom R L L' p) (x : L) :
@@ -786,8 +812,8 @@ def RestrictedLieHom.rangeRestrict {R L L' : Type*} [CommRing R] [LieRing L] [Li
   toLieHom := f.toLieHom.rangeRestrict
   map_pMap' x := Subtype.ext (f.map_pMap x)
 
-/-- The underlying Lie algebra morphism of `f.rangeRestrict` composes with the range inclusion
-to give `f.toLieHom`. -/
+/-- The underlying Lie algebra morphism of {lean}`f.rangeRestrict` composes with the range inclusion
+to give {lean}`f.toLieHom`. -/
 theorem RestrictedLieHom.incl_toLieHom_comp_rangeRestrict {R L L' : Type*} [CommRing R]
     [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L'] {p : ℕ}
     [RestrictedLieAlgebra R L p] [RestrictedLieAlgebra R L' p] (f : RestrictedLieHom R L L' p) :
@@ -824,13 +850,13 @@ end Subalgebra
 
 section Ideal
 
-/-- A restricted Lie ideal of a restricted Lie algebra `L`: a Lie ideal closed under the `p`-map
-`RestrictedLieAlgebra.pMap`. -/
+/-- A restricted Lie ideal of a restricted Lie algebra {lean}`L`: a Lie ideal closed under the
+{lean}`p`-map {name}`RestrictedLieAlgebra.pMap`. -/
 structure RestrictedLieIdeal (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
     (p : ℕ) [RestrictedLieAlgebra R L p] where
   /-- The underlying Lie ideal. -/
   toLieIdeal : LieIdeal R L
-  /-- Closure under `pMap`. -/
+  /-- Closure under {name}`pMap`. -/
   pMap_mem' {x : L} : x ∈ toLieIdeal → RestrictedLieAlgebra.pMap R p x ∈ toLieIdeal
 
 namespace RestrictedLieIdeal
@@ -867,7 +893,7 @@ theorem mem_toLieIdeal {I : RestrictedLieIdeal R L p} {x : L} :
 theorem coe_toLieIdeal (I : RestrictedLieIdeal R L p) : (I.toLieIdeal : Set L) = I :=
   (rfl)
 
-/-- A restricted Lie ideal is closed under `RestrictedLieAlgebra.pMap`. -/
+/-- A restricted Lie ideal is closed under {name}`RestrictedLieAlgebra.pMap`. -/
 theorem pMap_mem (I : RestrictedLieIdeal R L p) {x : L} (hx : x ∈ I) :
     RestrictedLieAlgebra.pMap R p x ∈ I :=
   I.pMap_mem' hx
@@ -933,13 +959,13 @@ instance instRestrictedLieAlgebra (I : RestrictedLieIdeal R L p) :
     RestrictedLieAlgebra R I p :=
   I.toLieIdeal.toLieSubalgebra.restrictedLieAlgebra fun _ hx ↦ I.pMap_mem hx
 
-/-- The `p`-map on a restricted Lie ideal coerces to the ambient `p`-map. -/
+/-- The {lean}`p`-map on a restricted Lie ideal coerces to the ambient {lean}`p`-map. -/
 @[simp]
 theorem coe_pMap (I : RestrictedLieIdeal R L p) (x : I) :
     ((RestrictedLieAlgebra.pMap R p x : I) : L) = RestrictedLieAlgebra.pMap R p (x : L) :=
   (rfl)
 
-/-- The canonical inclusion `I → L` of a restricted Lie ideal as a restricted morphism. -/
+/-- The canonical inclusion $`I \to L` of a restricted Lie ideal as a restricted morphism. -/
 def incl (I : RestrictedLieIdeal R L p) : RestrictedLieHom R I L p where
   toLieHom := I.toLieIdeal.incl
   map_pMap' _ := rfl

@@ -12,43 +12,48 @@ import TauCeti.Algebra.Lie.Basic
 import TauCeti.Algebra.Lie.Reductive.Basic
 import TauCeti.Algebra.Lie.Solvable.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reductivity criterion for forms closed under adjoints
 
-Let `L` be a finite-dimensional Lie algebra over a field `F` and `B` a reflexive bilinear form on
-`L` with anisotropic diagonal (over `ℝ`, an inner product). Suppose that the adjoint of every
-`ad x` for `B` is again an inner derivation: for every `x` there is `x'` with
-`B ⁅x', y⁆ z = B y ⁅x, z⁆` for all `y` and `z`. An invariant form satisfies this with `x' = -x`,
-but the hypothesis is weaker. The form `⟪X, Y⟫ = tr(X Yᵀ)` on a Lie algebra of real matrices
-closed under transposition satisfies it with `x' = xᵀ` and is in general not invariant, for
-instance on `𝔤𝔩_n(ℝ)`.
+Let $`L` be a finite-dimensional Lie algebra over a field $`F` and $`B` a reflexive bilinear form on
+$`L` with anisotropic diagonal (over $`\mathbb{R}`, an inner product). Suppose that the adjoint of
+every $`\operatorname{ad}(x)` for $`B` is again an inner derivation: for every $`x` there is $`x'`
+with $`B([x', y], z) = B(y, [x, z])` for all $`y` and $`z`. An invariant form satisfies this with
+$`x' = -x`, but the hypothesis is weaker. The form
+$`\langle X, Y \rangle = \operatorname{tr}(X Y^T)` on a Lie algebra of real matrices closed under
+transposition satisfies it with $`x' = x^T` and is in general not invariant, for instance on
+$`\mathfrak{gl}_n(\mathbb{R})`.
 
-Under these hypotheses `L` is reductive: the orthogonal complement of an ideal is a complementary
-ideal (`LieSubmodule.isCompl_orthogonalOfAdjointClosed`), so every abelian ideal is central
-(`LinearMap.BilinForm.le_center_of_isLieAbelian_of_adjointClosed`). The orthogonal complement of
-the derived ideal is the centre, whence the orthogonal direct sum
+Under these hypotheses $`L` is reductive: the orthogonal complement of an ideal is a complementary
+ideal ({name}`LieSubmodule.isCompl_orthogonalOfAdjointClosed`), so every abelian ideal is central
+({forward}`LinearMap.BilinForm.le_center_of_isLieAbelian_of_adjointClosed`). The orthogonal
+complement of the derived ideal is the centre, whence the orthogonal direct sum
 
-`L = 𝔷(L) ⊕ ⁅L, L⁆`
+$`L = \mathfrak{z}(L) \oplus [L, L]`
 
-(`LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_adjointClosed`). The restriction of `B`
-to `⁅L, L⁆` has the same properties, and the centre of `⁅L, L⁆` is zero, so `⁅L, L⁆` has no nonzero
-abelian ideals: it has trivial radical, and in characteristic zero it is semisimple.
+({forward}`LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_adjointClosed`). The restriction
+of $`B` to $`[L, L]` has the same properties, and the centre of $`[L, L]` is zero, so $`[L, L]` has
+no nonzero abelian ideals: it has trivial radical, and in characteristic zero it is semisimple.
 
 ## Main results
 
-* `LinearMap.BilinForm.orthogonalOfAdjointClosed_derivedSeries_one_eq_center`: for a reflexive
-  right-separating form, the orthogonal complement of `⁅L, L⁆` is the centre.
-* `LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_adjointClosed`: `L = 𝔷(L) ⊕ ⁅L, L⁆`.
-* `LinearMap.BilinForm.hasTrivialRadical_derivedSeries_one_of_adjointClosed`: `⁅L, L⁆` has
+* {forward}`LinearMap.BilinForm.orthogonalOfAdjointClosed_derivedSeries_one_eq_center`: for a
+  reflexive right-separating form, the orthogonal complement of $`[L, L]` is the centre.
+* {forward}`LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_adjointClosed`:
+  $`L = \mathfrak{z}(L) \oplus [L, L]`.
+* {forward}`LinearMap.BilinForm.hasTrivialRadical_derivedSeries_one_of_adjointClosed`: $`[L, L]` has
   trivial radical.
-* `LinearMap.BilinForm.hasCentralRadical_of_adjointClosed`: `L` is reductive.
-* `LinearMap.BilinForm.isSemisimple_derivedSeries_one_of_adjointClosed`: in characteristic zero,
-  `⁅L, L⁆` is semisimple.
+* {forward}`LinearMap.BilinForm.hasCentralRadical_of_adjointClosed`: $`L` is reductive.
+* {forward}`LinearMap.BilinForm.isSemisimple_derivedSeries_one_of_adjointClosed`: in characteristic
+  zero, $`[L, L]` is semisimple.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Progress in Mathematics 140,
   Birkhäuser, 2002, Chapter I, §8 (real Lie algebras of matrices closed under conjugate transpose
   are reductive) and Chapter VII, §2.
 -/
@@ -65,8 +70,9 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] (B : LinearMap.
   (hAdj : ∀ x : L, ∃ x' : L, LinearMap.IsAdjointPair B B
     (LieModule.toEnd R L L x') (LieModule.toEnd R L L x))
 
-/-- For a reflexive right-separating form for which the adjoint of every `ad x` is some `ad x'`,
-the orthogonal complement of the derived ideal `⁅L, L⁆` is the centre. -/
+/-- For a reflexive right-separating form for which the adjoint of every {forward_lean}`ad x` is
+some {forward_lean}`ad x'`, the orthogonal complement of the derived ideal $`[L, L]` is the centre.
+-/
 theorem orthogonalOfAdjointClosed_derivedSeries_one_eq_center (hrefl : B.IsRefl)
     (hB : B.SeparatingRight) :
     (derivedSeries R L 1).orthogonalOfAdjointClosed B hAdj = center R L := by
@@ -93,9 +99,9 @@ section Field
 
 variable {F L : Type*} [Field F] [LieRing L] [LieAlgebra F L]
 
-/-- The restriction of `B` to an ideal `J` spanning `L` together with the centre again has its
-adjoints of inner derivations among the inner derivations: the component in `J` of `x'` has the
-same adjoint action as `x'`. -/
+/-- The restriction of {lean}`B` to an ideal {lean}`J` spanning {lean}`L` together with the centre
+again has its adjoints of inner derivations among the inner derivations: the component in {lean}`J`
+of $`x'` has the same adjoint action as $`x'`. -/
 private theorem exists_isAdjointPair_compl₁₂_incl {B : LinearMap.BilinForm F L}
     (hAdj : ∀ x : L, ∃ x' : L, LinearMap.IsAdjointPair B B
       (LieModule.toEnd F L L x') (LieModule.toEnd F L L x))
@@ -120,8 +126,8 @@ variable [FiniteDimensional F L]
     (LieModule.toEnd F L L x') (LieModule.toEnd F L L x))
 include hrefl hani hAdj
 
-/-- For a reflexive anisotropic form for which the adjoint of every `ad x` is some `ad x'`, every
-abelian ideal is central. -/
+/-- For a reflexive anisotropic form for which the adjoint of every {forward_lean}`ad x` is some
+{forward_lean}`ad x'`, every abelian ideal is central. -/
 theorem le_center_of_isLieAbelian_of_adjointClosed (I : LieIdeal F L) [IsLieAbelian I] :
     I ≤ center F L := by
   have hc := I.isCompl_orthogonalOfAdjointClosed hAdj hrefl hani
@@ -138,16 +144,16 @@ theorem le_center_of_isLieAbelian_of_adjointClosed (I : LieIdeal F L) [IsLieAbel
     ← LieSubmodule.mem_bot (R := F) (L := L), ← hc.disjoint.eq_bot]
   exact hbx
 
-/-- **`L = 𝔷(L) ⊕ ⁅L, L⁆`** for a reflexive anisotropic form for which the adjoint of every `ad x`
-is some `ad x'`. -/
+/-- *$`L = \mathfrak{z}(L) \oplus [L, L]`* for a reflexive anisotropic form for which the adjoint of
+every {forward_lean}`ad x` is some {forward_lean}`ad x'`. -/
 theorem isCompl_center_derivedSeries_one_of_adjointClosed :
     IsCompl (center F L) (derivedSeries F L 1) := by
   have h := (derivedSeries F L 1).isCompl_orthogonalOfAdjointClosed hAdj hrefl hani
   rwa [B.orthogonalOfAdjointClosed_derivedSeries_one_eq_center hAdj hrefl
     (B.nondegenerate_of_anisotropic hani).2, isCompl_comm] at h
 
-/-- For a reflexive anisotropic form for which the adjoint of every `ad x` is some `ad x'`, the
-derived ideal `⁅L, L⁆` has trivial radical. -/
+/-- For a reflexive anisotropic form for which the adjoint of every {forward_lean}`ad x` is some
+{forward_lean}`ad x'`, the derived ideal $`[L, L]` has trivial radical. -/
 theorem hasTrivialRadical_derivedSeries_one_of_adjointClosed :
     HasTrivialRadical F (derivedSeries F L 1) := by
   set D := derivedSeries F L 1
@@ -161,15 +167,16 @@ theorem hasTrivialRadical_derivedSeries_one_of_adjointClosed :
     (exists_isAdjointPair_compl₁₂_incl hAdj D hc.codisjoint) I
   rwa [D.center_eq_bot_of_isCompl_center hc, le_bot_iff] at hle
 
-/-- **The reductivity criterion**: a finite-dimensional Lie algebra with a reflexive anisotropic
-form for which the adjoint of every `ad x` is some `ad x'` is reductive, its radical being its
-centre. -/
+/-- *The reductivity criterion*: a finite-dimensional Lie algebra with a reflexive anisotropic form
+for which the adjoint of every {forward_lean}`ad x` is some {forward_lean}`ad x'` is reductive, its
+radical being its centre. -/
 theorem hasCentralRadical_of_adjointClosed : HasCentralRadical F L := by
   have := B.hasTrivialRadical_derivedSeries_one_of_adjointClosed hrefl hani hAdj
   exact TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries F L
 
-/-- In characteristic zero, the derived ideal `⁅L, L⁆` of a finite-dimensional Lie algebra with a
-reflexive anisotropic form for which the adjoint of every `ad x` is some `ad x'` is semisimple. -/
+/-- In characteristic zero, the derived ideal $`[L, L]` of a finite-dimensional Lie algebra with a
+reflexive anisotropic form for which the adjoint of every {forward_lean}`ad x` is some
+{forward_lean}`ad x'` is semisimple. -/
 theorem isSemisimple_derivedSeries_one_of_adjointClosed [CharZero F] :
     IsSemisimple F (derivedSeries F L 1) := by
   have := B.hasTrivialRadical_derivedSeries_one_of_adjointClosed hrefl hani hAdj

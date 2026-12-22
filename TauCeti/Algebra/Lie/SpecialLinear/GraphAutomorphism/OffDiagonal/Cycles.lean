@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism.OffDiagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit off-diagonal cycles of the type-A graph automorphism
@@ -17,22 +20,24 @@ This supplies the concrete finite family needed for signed fixed-module coordina
 
 ## Main definitions
 
-* `TauCeti.TypeAOffDiagonalCycle`: the representatives, the positions with index sum at most the
-  rank, with `TauCeti.typeAOffDiagonalCyclePredLength` one less than the cycle length.
-* `TauCeti.typeAOffDiagonalCycleEquiv`: the enumeration of all off-diagonal positions by cycle
-  and position in the cycle. Its inverse is computed by
-  `TauCeti.typeAOffDiagonalCycleEquiv_symm_apply_of_le` and
-  `TauCeti.typeAOffDiagonalCycleEquiv_symm_apply_of_gt`.
-* `TauCeti.typeAOffDiagonalCycleSign`: the integral arrow signs along a cycle.
+* {forward}`TauCeti.TypeAOffDiagonalCycle`: the representatives, the positions with index sum at
+  most the rank, with {forward}`TauCeti.typeAOffDiagonalCyclePredLength` one less than the cycle
+  length.
+* {forward}`TauCeti.typeAOffDiagonalCycleEquiv`: the enumeration of all off-diagonal positions by
+  cycle and position in the cycle. Its inverse is computed by
+  {forward}`TauCeti.typeAOffDiagonalCycleEquiv_symm_apply_of_le` and
+  {forward}`TauCeti.typeAOffDiagonalCycleEquiv_symm_apply_of_gt`.
+* {forward}`TauCeti.typeAOffDiagonalCycleSign`: the integral arrow signs along a cycle.
 
 ## Main results
 
-* `TauCeti.typeAOffDiagonalCycleEquiv_finRotate`: the cyclic successor in a cycle is the reversed
-  exchange `TauCeti.finDistinctPairsRevSwap`.
-* `TauCeti.prod_typeAOffDiagonalCycleSign`, `TauCeti.prod_typeAOffDiagonalCycleSign_eq_one_iff`
-  and `TauCeti.prod_typeAOffDiagonalCycleSign_eq_neg_one_iff`: the sign product of a cycle is `1`
-  on two-element cycles and `(-1) ^ (r + 1)` on singletons, so it is `-1` exactly on antidiagonal
-  singletons in even rank.
+* {forward}`TauCeti.typeAOffDiagonalCycleEquiv_finRotate`: the cyclic successor in a cycle is the
+  reversed exchange {name}`TauCeti.finDistinctPairsRevSwap`.
+* {forward}`TauCeti.prod_typeAOffDiagonalCycleSign`,
+  {forward}`TauCeti.prod_typeAOffDiagonalCycleSign_eq_one_iff` and
+  {forward}`TauCeti.prod_typeAOffDiagonalCycleSign_eq_neg_one_iff`: the sign product of a cycle is
+  $`1` on two-element cycles and $`(-1)^{r + 1}` on singletons, so it is $`-1` exactly on
+  antidiagonal singletons in even rank.
 -/
 
 public section

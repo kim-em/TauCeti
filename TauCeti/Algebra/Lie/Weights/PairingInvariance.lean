@@ -11,18 +11,24 @@ public import Mathlib.LinearAlgebra.RootSystem.Base
 
 import TauCeti.LinearAlgebra.RootSystem.BaseChange.CorootSpan
 import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing invariance between an integral root datum and a Killing root system
 
-For a finite-dimensional characteristic-zero Killing Lie algebra `L` with splitting Cartan
-subalgebra `H`, this file transports root relations from `P : RootPairing ι ℤ X Y` along a bijection
-`e : ι ≃ H.root` matching integer Cartan pairings to weights, coroots, and root spaces on `H`.
+For a finite-dimensional characteristic-zero Killing Lie algebra $`L` with splitting Cartan
+subalgebra $`H`, this file transports root relations from $`P`, a {name}`RootPairing` indexed by
+$`\iota` over $`\mathbb{Z}` with weight space $`X` and coweight space $`Y` along a bijection $`e`,
+an equivalence from $`\iota` to {name}`LieSubalgebra.root` of $`H` matching integer Cartan pairings
+to weights, coroots, and root spaces on $`H`.
 
-It also defines the toral map `RootPairing.cartanOfSimpleRoots` from the scalar-extended
-cocharacters `K ⊗[ℤ] Y` to `H`, specified by evaluation against the simple roots of a base, and
-shows that it is compatible with all roots and coroots. Its kernel is the common kernel of the
-roots, and it is determined by its root evaluations, so it does not depend on the base.
+It also defines the toral map {forward}`RootPairing.cartanOfSimpleRoots` from the scalar-extended
+cocharacters $`K \otimes_{\mathbb{Z}} Y` to $`H`, specified by evaluation against the simple roots
+of a base, and shows that it is compatible with all roots and coroots. Its kernel is the common
+kernel of the roots, and it is determined by its root evaluations, so it does not depend on the
+base.
 -/
 
 public section
@@ -41,19 +47,21 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
 
 include he
 
-/-- A Cartan-matching `e : ι ≃ H.root` identifies coroot evaluations of weights with `P.pairing`. -/
+/-- A Cartan-matching {lean}`e : ι ≃ H.root` identifies coroot evaluations of weights with
+{lean}`P.pairing`. -/
 theorem coe_root_coroot_eq_pairing (i j : ι) :
     (e i : Weight K H L) (coroot (e j : Weight K H L)) = (P.pairing i j : K) := by
   rw [← rootSystem_pairing_apply, ← (rootSystem H).algebraMap_pairingIn ℤ, he, eq_intCast]
 
-/-- A Cartan-matching `e : ι ≃ H.root` intertwines self-reflection with negation of roots. -/
+/-- A Cartan-matching {lean}`e : ι ≃ H.root` intertwines self-reflection with negation of roots. -/
 theorem map_reflectionPerm_self_eq_neg (a : ι) : e (P.reflectionPerm a a) = -e a :=
   let _ : Finite ι := Finite.of_equiv _ e.symm
   (RootPairing.map_reflectionPerm_of_pairingIn e
     (RootPairing.pairingIn_eq_of_pairingIn_eq_pairing he) a a).trans
     (rootSystem_reflectionPerm_self_eq_neg (e a))
 
-/-- A Cartan-matching `e : ι ≃ H.root` carries root sums in `P` to weight sums on `H`. -/
+/-- A Cartan-matching {lean}`e : ι ≃ H.root` carries root sums in {lean}`P` to weight sums on
+{lean}`H`. -/
 theorem coe_weight_eq_add_of_root_eq_add {i j k : ι} (hk : P.root k = P.root i + P.root j) :
     ((e k : Weight K H L) : H → K) = ((e i : Weight K H L) : H → K) + (e j : Weight K H L) := by
   let _ : Finite ι := Finite.of_equiv _ e.symm
@@ -61,7 +69,8 @@ theorem coe_weight_eq_add_of_root_eq_add {i j k : ι} (hk : P.root k = P.root i 
     (RootPairing.pairingIn_eq_of_pairingIn_eq_pairing he) k i j).mpr hk
   ext z; simpa [rootSystem_root_apply, Weight.toLinear_apply] using DFunLike.congr_fun hkH z
 
-/-- A Cartan-matching `e : ι ≃ H.root` carries opposite roots in `P` to opposite weights on `H`. -/
+/-- A Cartan-matching {lean}`e : ι ≃ H.root` carries opposite roots in {lean}`P` to opposite weights
+on {lean}`H`. -/
 theorem weight_eq_neg_of_root_add_eq_zero {i j : ι} (h0 : P.root i + P.root j = 0) :
     (e j : Weight K H L) = -(e i : Weight K H L) := by
   let _ : Finite ι := Finite.of_equiv _ e.symm
@@ -71,7 +80,7 @@ theorem weight_eq_neg_of_root_add_eq_zero {i j : ι} (h0 : P.root i + P.root j =
   exact eq_neg_of_add_eq_zero_right
     (by simpa [rootSystem_root_apply, Weight.toLinear_apply] using DFunLike.congr_fun hH z)
 
-/-- Non-root nonzero sums in `P` correspond to trivial root spaces on `H`. -/
+/-- Non-root nonzero sums in {lean}`P` correspond to trivial root spaces on {lean}`H`. -/
 theorem rootSpace_add_eq_bot_of_notMem {i j : ι}
     (hnot : P.root i + P.root j ∉ range P.root) (hne : P.root i + P.root j ≠ 0) :
     rootSpace H (((e i : Weight K H L) : H → K) + (e j : Weight K H L)) = ⊥ := by
@@ -86,7 +95,8 @@ theorem rootSpace_add_eq_bot_of_notMem {i j : ι}
     ⟨⟨χ, by simpa [LieSubalgebra.root] using hχ⟩,
       by ext z; simp [χ, rootSystem_root_apply, Weight.toLinear_apply]⟩
 
-/-- Any `γ : Y →ₗ[ℤ] H` intertwining root evaluations along `e` maps `P.coroot` to `coroot`. -/
+/-- Any {lean}`γ : Y →ₗ[ℤ] H` intertwining root evaluations along {lean}`e` maps {lean}`P.coroot` to
+{name}`coroot`. -/
 theorem map_coroot_eq_rootSystem_coroot (γ : Y →ₗ[ℤ] H)
     (hγ_pair : ∀ y i, (e i : Weight K H L) (γ y) = (P.toLinearMap (P.root i) y : K)) (i : ι) :
     γ (P.coroot i) = (rootSystem H).coroot (e i) := by
@@ -122,13 +132,13 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
 
 /-- The toral map to the splitting Cartan, specified by evaluation against the simple roots.
 For a pairing-preserving root bijection, its kernel is the common kernel of all roots
-(`RootPairing.ker_cartanOfSimpleRoots`). -/
+({forward}`RootPairing.ker_cartanOfSimpleRoots`). -/
 noncomputable def cartanOfSimpleRoots : K ⊗[ℤ] Y →ₗ[K] H :=
   (Module.evalEquiv K H).symm.toLinearMap.comp <|
     (b.toWeightBasis.constr K).toLinearMap.comp
       (LinearMap.pi fun i : b.support ↦ (P.root' (e.symm i)).baseChange K)
 
-/-- A simple root evaluates on the toral map as the corresponding root of `P`. -/
+/-- A simple root evaluates on the toral map as the corresponding root of {lean}`P`. -/
 @[simp] theorem weight_cartanOfSimpleRoots_simple (i : b.support) (y : K ⊗[ℤ] Y) :
     (i : Weight K H L) (P.cartanOfSimpleRoots e b y) = (P.root' (e.symm i)).baseChange K y := by
   have h := b.toWeightBasis.constr_basis K
@@ -198,7 +208,7 @@ theorem ker_cartanOfSimpleRoots :
   rw [← P.weight_cartanOfSimpleRoots e he b, hy, map_zero]
 
 /-- The toral map is determined by its simple-root evaluations: any linear map to the splitting
-Cartan that evaluates against each simple root as the corresponding root of `P` is the toral
+Cartan that evaluates against each simple root as the corresponding root of {lean}`P` is the toral
 map. -/
 theorem eq_cartanOfSimpleRoots_of_weight (g : K ⊗[ℤ] Y →ₗ[K] H)
     (hg : ∀ (i : b.support) y, (i : Weight K H L) (g y) = (P.root' (e.symm i)).baseChange K y) :

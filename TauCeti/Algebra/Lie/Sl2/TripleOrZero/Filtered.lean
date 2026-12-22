@@ -8,17 +8,21 @@ module
 public import TauCeti.Algebra.Lie.Sl2.TripleOrZero.WeightFiltration
 public import TauCeti.Algebra.Category.LieModuleCat.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Filtration.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight filtrations as filtered modules
 
-The increasing weight filtration of an element `h` of a Lie algebra defines a
-`CategoryTheory.FilteredObject` of `ModuleCat K`, indexed by `ℤ`. Its underlying module is `M`,
-its step at `i` is `TauCeti.weightFiltration K h M i`, and its transition maps are inclusions.
-The functor `TauCeti.weightFiltrationFunctor` sends Lie module maps to their restrictions on
-these steps. In particular, it sends isomorphisms of Lie modules to filtered isomorphisms.
+The increasing weight filtration of an element $`h` of a Lie algebra defines a
+{name}`CategoryTheory.FilteredObject` of {name}`ModuleCat` over $`K`, indexed by $`\mathbb{Z}`. Its
+underlying module is $`M`, its step at $`i` is $`\operatorname{weightFiltration}(K, h, M, i)`, and
+its transition maps are inclusions. The functor {forward}`TauCeti.weightFiltrationFunctor` sends Lie
+module maps to their restrictions on these steps. In particular, it sends isomorphisms of Lie
+modules to filtered isomorphisms.
 
-For the neutral element of a zero-inclusive `sl₂` triple on a finite-dimensional module in
+For the neutral element of a zero-inclusive $`sl_2` triple on a finite-dimensional module in
 characteristic zero, this filtered object has zero steps sufficiently far to the left and full
 steps sufficiently far to the right. It is therefore separated and exhaustive. The construction
 uses the increasing convention of Ciubotaru–Harris, with no reversal of the integer index.
@@ -42,12 +46,12 @@ section CommRing
 variable (K : Type u) {L : Type v} [CommRing K] [LieRing L] [LieAlgebra K L] (h : L)
   (M : Type w) [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
 
-/-- The increasing weight filtration of `h` on `M`, bundled as a filtered module. -/
+/-- The increasing weight filtration of {lean}`h` on {lean}`M`, bundled as a filtered module. -/
 noncomputable abbrev weightFilteredModule : FilteredObject (ModuleCat.{w} K) ℤ :=
   FilteredObject.ofSubmodules (weightFiltration K h M)
     fun _ _ f ↦ weightFiltration_mono (leOfHom f)
 
-/-- The underlying module of the weight-filtered module is `M`. -/
+/-- The underlying module of the weight-filtered module is {lean}`M`. -/
 @[simp]
 theorem weightFilteredModule_X : (weightFilteredModule K h M).X = ModuleCat.of K M :=
   (rfl)

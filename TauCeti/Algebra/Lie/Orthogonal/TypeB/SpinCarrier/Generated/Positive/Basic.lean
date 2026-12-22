@@ -10,12 +10,15 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Smooth
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Connected
 public import TauCeti.Algebra.AlgebraicGroup.Connected.Generated
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.CommonKernel.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive subgroup of the generated type-B spin carrier
 
 The positive numbered root subgroups and the weight torus generate a closed subgroup of the
-generated type-`Bₙ₊₁` spin carrier. Its coordinate algebra is the quotient by the largest Hopf
+generated type-$`B_{n+1}` spin carrier. Its coordinate algebra is the quotient by the largest Hopf
 ideal killed by those coordinate maps. Over any field this positive subgroup is smooth and
 geometrically connected. The restriction from the full generated carrier is surjective, and
 the positive root and torus maps factor through it.
@@ -25,20 +28,21 @@ pinning of the generated spin carrier.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.Generated.Positive.definingIdeal`: the ambient defining ideal of the
-  positive subgroup.
-* `TauCeti.TypeBSpinCarrier.Generated.Positive.carrierDefiningIdeal`: its defining ideal inside
-  the full generated carrier.
-* `TauCeti.TypeBSpinCarrier.Generated.Positive.smooth_coordinateHopfAlgebra`: smoothness over
-  every field.
-* `TauCeti.TypeBSpinCarrier.Generated.Positive.geometricallyConnected_coordinateHopfAlgebra`:
+* {forward}`TauCeti.TypeBSpinCarrier.Generated.Positive.definingIdeal`: the ambient defining ideal
+  of the positive subgroup.
+* {forward}`TauCeti.TypeBSpinCarrier.Generated.Positive.carrierDefiningIdeal`: its defining ideal
+  inside the full generated carrier.
+* {forward}`TauCeti.TypeBSpinCarrier.Generated.Positive.smooth_coordinateHopfAlgebra`: smoothness
+  over every field.
+* {forward}`TauCeti.TypeBSpinCarrier.Generated.Positive.geometricallyConnected_coordinateHopfAlgebra`:
   geometric connectedness over every field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.h and Chapter 17.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–28.
-* Related formalization: `TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.Basic`.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h and Chapter 17.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–28.
+* Related formalization:
+  {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.Positive.Basic`.
 -/
 
 public section

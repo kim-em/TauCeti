@@ -8,38 +8,41 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Elementary.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root subgroups on points of the toral Kostant closure
 
 The toral Kostant closure has a coordinate Hopf algebra obtained by quotienting the coordinate
-algebra of `GLₙ`, and each represented root subgroup factors through this quotient. This file
-records the resulting map on algebra-valued points. Thus, for every commutative ring `A` and root
-index `i`, it supplies the intrinsic homomorphism
+algebra of $`\operatorname{GL}_n`, and each represented root subgroup factors through this quotient.
+This file records the resulting map on algebra-valued points. Thus, for every commutative ring $`A`
+and root index $`i`, it supplies the intrinsic homomorphism
 
-```text
+```
 𝔾ₐ(A) → kostantToralGroupScheme(A).
 ```
 
 Composing this homomorphism with the quotient-points inclusion recovers the matrix-valued root
-subgroup. The construction is natural in `A`; in particular, iterated Frobenius raises its root
+subgroup. The construction is natural in $`A`; in particular, iterated Frobenius raises its root
 parameter to the corresponding prime-power exponent.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralPoints`: the intrinsic root-subgroup
-  homomorphism on algebra-valued points of the toral closure.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralParam`: the same homomorphism with
-  its parameter read directly in the value ring.
-* `TauCeti.UniversalEnvelopingAlgebra.mapPoints_kostantRootSubgroupToralParam`: base-change
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralPoints`: the intrinsic
+  root-subgroup homomorphism on algebra-valued points of the toral closure.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralParam`: the same homomorphism
+  with its parameter read directly in the value ring.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapPoints_kostantRootSubgroupToralParam`: base-change
   naturality of the parametrized root subgroup.
-* `mapPoints_iterateFrobeniusValueHom_kostantRootSubgroupToralParam`:
-  iterated Frobenius raises the root parameter to its `p ^ m`-th power.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.mapPoints_iterateFrobeniusValueHom_kostantRootSubgroupToralParam)}`mapPoints_iterateFrobeniusValueHom_kostantRootSubgroupToralParam`:
+  iterated Frobenius raises the root parameter to its $`p^m`-th power.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
 -/
 
 public section
@@ -65,11 +68,11 @@ variable (hnil : ∀ i, IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι �
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (wt : Fin n → κ → ℤ)
 
-/-- The `i`th represented root subgroup on algebra-valued points of the toral Kostant closure.
+/-- The {lean}`i`th represented root subgroup on algebra-valued points of the toral Kostant closure.
 
-Its coordinate morphism is `kostantRootSubgroupToralCoordinateMap`; contravariance of the functor
-of points turns that morphism into a homomorphism from the additive-group points to the intrinsic
-points of the quotient coordinate Hopf algebra. -/
+Its coordinate morphism is {name}`kostantRootSubgroupToralCoordinateMap`; contravariance of the
+functor of points turns that morphism into a homomorphism from the additive-group points to the
+intrinsic points of the quotient coordinate Hopf algebra. -/
 noncomputable def kostantRootSubgroupToralPoints (i : I) (A : CommAlgCat.{v} ℤ) :
     HopfAlgebra.points
         (R := ℤ) (H := AdditiveGroup.coordinateHopfAlgebra ℤ) A →*
@@ -119,9 +122,9 @@ theorem quotientPointsHom_kostantRootSubgroupToralPoints (i : I) (A : CommAlgCat
 /-- In general-linear coordinates, the intrinsic root point is the divided-power exponential
 matrix of the represented Kostant root subgroup.
 
-This is not a simp lemma because `GeneralLinear.pointsMulEquiv_apply` first normalizes its
-left-hand side to `GeneralLinear.pointToGeneralLinear`; use it explicitly when that matrix form is
-needed. -/
+This is not a simp lemma because {name}`GeneralLinear.pointsMulEquiv_apply` first normalizes its
+left-hand side to {name}`GeneralLinear.pointToGeneralLinear`; use it explicitly when that matrix
+form is needed. -/
 theorem pointsMulEquiv_quotientPointsHom_kostantRootSubgroupToralPoints
     (i : I) (A : Type v) [CommRing A]
     (q : HopfAlgebra.points
@@ -138,7 +141,7 @@ theorem pointsMulEquiv_quotientPointsHom_kostantRootSubgroupToralPoints
     e h ρ M hM i (hnil i) b A q
 
 /-- The intrinsic toral-closure root subgroup with its parameter read in the value ring through
-the canonical identification `𝔾ₐ(A) ≃ A⁺`. -/
+the canonical identification $`\mathbb{G}_a(A) \simeq A^+`. -/
 noncomputable def kostantRootSubgroupToralParam (i : I) (A : CommAlgCat.{v} ℤ) :
     Multiplicative A →*
       HopfAlgebra.points
@@ -149,7 +152,7 @@ noncomputable def kostantRootSubgroupToralParam (i : I) (A : CommAlgCat.{v} ℤ)
     (AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm.toMonoidHom
 
 /-- The parametrized intrinsic root subgroup is the point map evaluated on the corresponding
-point of `𝔾ₐ`. -/
+point of $`\mathbb{G}_a`. -/
 @[simp]
 theorem kostantRootSubgroupToralParam_apply (i : I) (A : CommAlgCat.{v} ℤ)
     (t : Multiplicative A) :
@@ -172,8 +175,8 @@ theorem mapPoints_kostantRootSubgroupToralPoints
   exact CommHopfAlgCat.Hom.mapPointsFunctor_naturality_apply
     (kostantRootSubgroupToralCoordinateMap e h ρ M hM hnil b wt i) φ q
 
-/-- Base change sends the intrinsic root element with parameter `t` to the root element whose
-parameter is the image of `t`. -/
+/-- Base change sends the intrinsic root element with parameter {lean}`t` to the root element whose
+parameter is the image of {lean}`t`. -/
 @[simp]
 theorem mapPoints_kostantRootSubgroupToralParam
     (i : I) {A B : CommAlgCat.{v} ℤ} (φ : A ⟶ B) (t : Multiplicative A) :
@@ -187,9 +190,9 @@ theorem mapPoints_kostantRootSubgroupToralParam
   exact AdditiveGroup.mapValue_gaPointsMulEquiv_symm_apply φ.hom t
 
 /-- Iterated Frobenius preserves each intrinsic root subgroup and raises its parameter to the
-`p ^ m`-th power. Over an algebraic closure of `𝔽_p`, this is the root-subgroup compatibility of
-the standard `q`-power Frobenius. The general simp lemma
-`mapPoints_kostantRootSubgroupToralParam` already normalizes this specialization. -/
+$`p^m`-th power. Over an algebraic closure of $`\mathbb{F}_p`, this is the root-subgroup
+compatibility of the standard $`q`-power Frobenius. The general simp lemma
+{name}`mapPoints_kostantRootSubgroupToralParam` already normalizes this specialization. -/
 theorem mapPoints_iterateFrobeniusValueHom_kostantRootSubgroupToralParam
     (i : I) (p m : ℕ) (A : CommAlgCat.{v} ℤ) [ExpChar A p]
     (t : Multiplicative A) :

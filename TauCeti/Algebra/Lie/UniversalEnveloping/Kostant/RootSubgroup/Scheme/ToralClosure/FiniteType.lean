@@ -9,6 +9,9 @@ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.BaseChange
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The toral Kostant carrier as a finite-type group scheme
@@ -17,34 +20,35 @@ The toral Kostant closure is presented as a quotient of the coordinate Hopf alge
 linear group. This file records the finite-type structure of that quotient and of all its base
 changes. In particular, it supplies the carrier as a finite-type commutative Hopf algebra.
 
-For a commutative ring `A`, the specialized carrier is kept in the same presentation used by
-`kostantToralBaseChangeIdeal`: first base-change the ambient general-linear coordinate algebra,
-then quotient by the base-changed toral ideal. The finite-type version of
-`kostantToralBaseChangeIso` identifies this presentation with the base change of the quotient over
-`ℤ`. Its spectrum is therefore a locally finite-type closed subgroup scheme of the base-changed
-general-linear group scheme.
+For a commutative ring $`A`, the specialized carrier is kept in the same presentation used by
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeIdeal`: first base-change the
+ambient general-linear coordinate algebra, then quotient by the base-changed toral ideal. The
+finite-type version of {name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeIso`
+identifies this presentation with the base change of the quotient over $`\mathbb{Z}`. Its spectrum
+is therefore a locally finite-type closed subgroup scheme of the base-changed general-linear group
+scheme.
 
 No smoothness, flatness, or reductivity is asserted here.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralFiniteTypeCoordinateHopfAlgebra`: the generic
-  toral carrier bundled as a finite-type commutative Hopf algebra over `ℤ`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralFiniteTypeSpecialization`: the corresponding
-  specialized quotient over a commutative ring.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralFiniteTypeBaseChangeIso`: the finite-type
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralFiniteTypeCoordinateHopfAlgebra`: the
+  generic toral carrier bundled as a finite-type commutative Hopf algebra over $`\mathbb{Z}`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralFiniteTypeSpecialization`: the
+  corresponding specialized quotient over a commutative ring.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralFiniteTypeBaseChangeIso`: the finite-type
   identification between the base change of the generic carrier and the specialization.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeGroupScheme`: the specialized affine
-  group scheme, locally of finite type over its base.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeGroupSchemeι`: its closed immersion
-  into the base-changed general-linear group scheme.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeGroupSchemePullbackIso`: its
-  identification with the scheme-theoretic base change of the toral group scheme over `ℤ`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeGroupScheme`: the specialized
+  affine group scheme, locally of finite type over its base.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeGroupSchemeι`: its closed
+  immersion into the base-changed general-linear group scheme.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeGroupSchemePullbackIso`: its
+  identification with the scheme-theoretic base change of the toral group scheme over $`\mathbb{Z}`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* B. Conrad, *Reductive Group Schemes*, §1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* B. Conrad, _Reductive Group Schemes_, §1.
 -/
 
 public section
@@ -70,10 +74,10 @@ variable (hnil : ∀ i, IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι �
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (wt : Fin n → κ → ℤ)
 
-/-! ## The finite-type carrier over `ℤ` -/
+/-! ## The finite-type carrier over $`\mathbb{Z}` -/
 
 /-- The coordinate Hopf algebra of the toral Kostant closure, bundled with its finite-type
-property. It is a quotient of the finite-type coordinate Hopf algebra of `GLₙ`. -/
+property. It is a quotient of the finite-type coordinate Hopf algebra of $`\operatorname{GL}_n`. -/
 noncomputable def kostantToralFiniteTypeCoordinateHopfAlgebra :
     FiniteTypeCommHopfAlgCat ℤ :=
   FiniteTypeCommHopfAlgCat.quotient
@@ -124,7 +128,7 @@ theorem kostantToralFiniteTypeSpecialization_obj :
   (rfl)
 
 /-- The base change of the generic toral carrier is canonically the specialized finite-type
-carrier. This is `kostantToralBaseChangeIso` lifted to the finite-type full subcategory. -/
+carrier. This is {name}`kostantToralBaseChangeIso` lifted to the finite-type full subcategory. -/
 noncomputable def kostantToralFiniteTypeBaseChangeIso :
     FiniteTypeCommHopfAlgCat.baseChange (K := A)
         (kostantToralFiniteTypeCoordinateHopfAlgebra e h ρ M hM hnil b wt) ≅
@@ -166,9 +170,9 @@ instance locallyOfFiniteType_kostantToralBaseChangeGroupScheme :
     (kostantToralBaseChangeIdeal e h ρ M hM hnil b wt A)
 
 /-- The closed-subgroup inclusion of the specialized toral carrier into the base-changed
-general-linear group scheme. Unfolding this abbreviation exposes `CommHopfAlgCat.quotientSpecι`,
-so instance search finds `CommHopfAlgCat.isClosedImmersion_quotientSpecι` for its underlying
-scheme morphism. -/
+general-linear group scheme. Unfolding this abbreviation exposes
+{name}`CommHopfAlgCat.quotientSpecι`, so instance search finds
+{name}`CommHopfAlgCat.isClosedImmersion_quotientSpecι` for its underlying scheme morphism. -/
 noncomputable abbrev kostantToralBaseChangeGroupSchemeι :
     kostantToralBaseChangeGroupScheme e h ρ M hM hnil b wt A ⟶
       (hopfSpec (CommRingCat.of A)).obj
@@ -184,18 +188,19 @@ section Pullback
 
 variable (A : Type) [CommRing A]
 
-/-- **The specialized toral group scheme is the base change of the toral group scheme over
-`ℤ`.**
+/-- *The specialized toral group scheme is the base change of the toral group scheme over
+$`\mathbb{Z}`.*
 
-`AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso` identifies the pullback of a Hopf spectrum along
-`Spec A ⟶ Spec ℤ` with the Hopf spectrum of the scalar extension of its coordinate Hopf algebra,
-and `kostantToralBaseChangeIso`, whose finite-type form is
-`kostantToralFiniteTypeBaseChangeIso`, identifies that scalar extension with the specialized
-quotient presentation. Smoothness, flatness or reductivity of the specialized carrier may
-therefore be transported along this isomorphism.
+{name}`AffineGroupSchemeCat.hopfSpecBaseChangeGrpIso` identifies the pullback of a Hopf spectrum
+along $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} \mathbb{Z}` with the Hopf spectrum
+of the scalar extension of its coordinate Hopf algebra, and {name}`kostantToralBaseChangeIso`, whose
+finite-type form is {name}`kostantToralFiniteTypeBaseChangeIso`, identifies that scalar extension
+with the specialized quotient presentation. Smoothness, flatness or reductivity of the specialized
+carrier may therefore be transported along this isomorphism.
 
-The base ring is a `Type` because the Hopf-spectrum base-change comparison requires the two base
-rings to lie in the same universe, and the carrier being specialized lives over `ℤ`. -/
+The base ring is a {lean}`Type` because the Hopf-spectrum base-change comparison requires the two
+base rings to lie in the same universe, and the carrier being specialized lives over $`\mathbb{Z}`.
+-/
 noncomputable def kostantToralBaseChangeGroupSchemePullbackIso :
     (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap ℤ A)))).mapGrp.obj
         (kostantToralGroupScheme e h ρ M hM hnil b wt) ≅

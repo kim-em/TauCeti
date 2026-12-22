@@ -10,57 +10,64 @@ public import TauCeti.Algebra.Lie.Weights.Borel
 public import TauCeti.Algebra.Lie.Weights.Diagonalizable
 public import TauCeti.Algebra.Lie.Weights.Killing
 import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projections attached to the weight-space decomposition
 
-A finite-dimensional triangularizable module `M` over a nilpotent Lie algebra `L` is the internal
-direct sum of its generalized weight spaces (`TauCeti.isInternal_genWeightSpace`). This file names
-the associated family of projections `TauCeti.genWeightSpaceProjection`, one for each weight, and
-records the three facts that characterise it: each projection lands in its weight space, it is the
-identity there and kills the other weight spaces, and the whole family sums to the identity.
+A finite-dimensional triangularizable module $`M` over a nilpotent Lie algebra $`L` is the internal
+direct sum of its generalized weight spaces ({name}`TauCeti.isInternal_genWeightSpace`). This file
+names the associated family of projections {forward}`TauCeti.genWeightSpaceProjection`, one for each
+weight, and records the three facts that characterise it: each projection lands in its weight space,
+it is the identity there and kills the other weight spaces, and the whole family sums to the
+identity.
 
-The last section specialises to the root-space decomposition of a Lie algebra `L` with
-non-degenerate Killing form over its Cartan subalgebra `H`, where the projections acquire two
+The last section specialises to the root-space decomposition of a Lie algebra $`L` with
+non-degenerate Killing form over its Cartan subalgebra $`H`, where the projections acquire two
 further properties that the decomposition alone does not give. Root spaces are Killing-orthogonal
-unless the two weights are opposite, so the Killing-adjoint of the projection onto the `χ`-root
-space is the projection onto the `-χ` one; and each projection has trace the dimension of its root
-space, which for a root is `1`.
+unless the two weights are opposite, so the Killing-adjoint of the projection onto the $`\chi`-root
+space is the projection onto the $`-\chi` one; and each projection has trace the dimension of its
+root space, which for a root is $`1`.
 
 ## Main definitions
 
-* `TauCeti.genWeightSpaceProjection`: the projection of `M` onto the generalized weight space of a
-  weight, along the sum of the other weight spaces.
+* {forward}`TauCeti.genWeightSpaceProjection`: the projection of $`M` onto the generalized weight
+  space of a weight, along the sum of the other weight spaces.
 
 ## Main results
 
-* `TauCeti.sum_genWeightSpaceProjection_apply`: the projections sum to the identity.
-* `TauCeti.killingForm_genWeightSpaceProjection`: `κ (π_χ x) y = κ x (π_{-χ} y)`, so `π_χ` and
-  `π_{-χ}` are Killing-adjoint; `TauCeti.isAdjointPair_genWeightSpaceProjection` says the same in
-  the `LinearMap.IsAdjointPair` form.
-* `TauCeti.trace_genWeightSpaceProjection`: the trace of a projection is the dimension of the
-  weight space it projects onto.
-* `TauCeti.sum_killingForm_genWeightSpaceProjection_eq_one`: the opposite projections of a basis and
-  its Killing-dual basis pair to `1` in total, at a nonzero weight.
-* `TauCeti.mem_rootSpaceSpan_iff`: an element lies in the span `TauCeti.rootSpaceSpan` of the root
-  spaces of a set `S` of roots exactly when its components along the root-space decomposition
-  vanish outside `S`.
+* {forward}`TauCeti.sum_genWeightSpaceProjection_apply`: the projections sum to the identity.
+* {forward}`TauCeti.killingForm_genWeightSpaceProjection`:
+  $`\kappa(\pi_{\chi}(x), y) = \kappa(x, \pi_{-\chi}(y))`, so $`\pi_{\chi}` and $`\pi_{-\chi}` are
+  Killing-adjoint; {forward}`TauCeti.isAdjointPair_genWeightSpaceProjection` says the same in the
+  {name}`LinearMap.IsAdjointPair` form.
+* {forward}`TauCeti.trace_genWeightSpaceProjection`: the trace of a projection is the dimension of
+  the weight space it projects onto.
+* {forward}`TauCeti.sum_killingForm_genWeightSpaceProjection_eq_one`: the opposite projections of a
+  basis and its Killing-dual basis pair to $`1` in total, at a nonzero weight.
+* {forward}`TauCeti.mem_rootSpaceSpan_iff`: an element lies in the span
+  {name}`TauCeti.rootSpaceSpan` of the root spaces of a set $`S` of roots exactly when its
+  components along the root-space decomposition vanish outside $`S`.
 
 ## Implementation notes
 
-The projection specializes `TauCeti.internalProjection` to the internal decomposition by
+The projection specializes {name}`TauCeti.internalProjection` to the internal decomposition by
 generalized weight spaces. Its characteristic equations and sum formula therefore share the
 generic internal-summand projection API, while the trace computation uses
-`LinearMap.trace_eq_sum_trace_restrict`.
+{name}`LinearMap.trace_eq_sum_trace_restrict`.
 
-`DirectSum` needs a `DecidableEq (Weight K L M)`. The projection is noncomputable in any case, so
-that choice is made classically inside the definition instead of being carried as a hypothesis:
-the API is stated without any decidability assumption.
+{name}`DirectSum` needs a a {name}`DecidableEq` instance on {name}`LieModule.Weight` for $`K`, $`L`
+and $`M`. The projection is noncomputable in any case, so that choice is made classically inside the
+definition instead of being carried as a hypothesis: the API is stated without any decidability
+assumption.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §8.1 (the
-  root-space decomposition) and §8.2 (the Killing form pairs `Lα` with `L_{-α}` alone).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §8.1 (the
+  root-space decomposition) and §8.2 (the Killing form pairs $`L_{\alpha}` with $`L_{-\alpha}`
+  alone).
 -/
 
 public section
@@ -80,7 +87,7 @@ variable (K : Type u) (L : Type v) (M : Type w) [Field K] [LieRing L] [LieAlgebr
   [FiniteDimensional K M] [LieModule.IsTriangularizable K L M]
 
 open scoped Classical in
-/-- **The projection onto a generalized weight space** along the sum of the other weight spaces,
+/-- *The projection onto a generalized weight space* along the sum of the other weight spaces,
 for a finite-dimensional triangularizable module. -/
 noncomputable def genWeightSpaceProjection (χ : Weight K L M) : M →ₗ[K] M :=
   (genWeightSpace M (χ : L → K)).toSubmodule.subtype ∘ₗ
@@ -109,8 +116,9 @@ theorem genWeightSpaceProjection_apply_of_mem {χ : Weight K L M} {m : M}
 
 /-- A projection kills every other weight space.
 
-Not `@[simp]`: the weight `ψ` occurs only in the hypotheses, so `simp` could not instantiate it.
-The `simp`-usable consequence is `TauCeti.genWeightSpaceProjection_apply_apply_of_ne`. -/
+Not {attr}`@[simp]`: the weight {lean}`ψ` occurs only in the hypotheses, so {tactic}`simp` could not
+instantiate it. The {tactic}`simp`-usable consequence is
+{forward}`TauCeti.genWeightSpaceProjection_apply_apply_of_ne`. -/
 theorem genWeightSpaceProjection_apply_of_mem_of_ne {χ ψ : Weight K L M} (h : ψ ≠ χ) {m : M}
     (hm : m ∈ genWeightSpace M (ψ : L → K)) : genWeightSpaceProjection K L M χ m = 0 := by
   classical
@@ -134,7 +142,7 @@ theorem genWeightSpaceProjection_apply_apply_of_ne {χ ψ : Weight K L M} (h : �
     genWeightSpaceProjection K L M χ (genWeightSpaceProjection K L M ψ m) = 0 :=
   genWeightSpaceProjection_apply_of_mem_of_ne h (genWeightSpaceProjection_apply_mem ψ m)
 
-/-- **The projections sum to the identity**: this is the weight-space decomposition, read on a
+/-- *The projections sum to the identity*: this is the weight-space decomposition, read on a
 single vector. -/
 theorem sum_genWeightSpaceProjection_apply (m : M) :
     ∑ χ : Weight K L M, genWeightSpaceProjection K L M χ m = m := by
@@ -154,7 +162,7 @@ theorem mapsTo_genWeightSpaceProjection (χ ψ : Weight K L M) :
   · simpa [genWeightSpaceProjection_apply_of_mem hm] using hm
   · simp [genWeightSpaceProjection_apply_of_mem_of_ne h hm]
 
-/-- **The trace of a projection is the dimension of the weight space it projects onto.** -/
+/-- *The trace of a projection is the dimension of the weight space it projects onto.* -/
 theorem trace_genWeightSpaceProjection (χ : Weight K L M) :
     LinearMap.trace K M (genWeightSpaceProjection K L M χ) =
       finrank K (genWeightSpace M (χ : L → K)) := by
@@ -197,9 +205,9 @@ private theorem weight_add_ne_zero {χ ψ : Weight K H L} (h : χ ≠ -ψ) :
     simp only [Pi.add_apply, Pi.zero_apply] at this
     simpa using eq_neg_of_add_eq_zero_left this
 
-/-- **The root-space projections are Killing-adjoint in opposite pairs.** Root spaces pair to zero
+/-- *The root-space projections are Killing-adjoint in opposite pairs.* Root spaces pair to zero
 under the Killing form unless their weights are opposite, so pushing the projection onto the
-`χ`-root space across the form turns it into the projection onto the `-χ`-root space. -/
+{lean}`χ`-root space across the form turns it into the projection onto the $`-\chi`-root space. -/
 theorem killingForm_genWeightSpaceProjection (χ : Weight K H L) (x y : L) :
     killingForm K L (genWeightSpaceProjection K H L χ x) y =
       killingForm K L x (genWeightSpaceProjection K H L (-χ) y) := by
@@ -221,16 +229,16 @@ theorem killingForm_genWeightSpaceProjection (χ : Weight K H L) (x y : L) :
     (genWeightSpaceProjection_apply_mem ψ x) (genWeightSpaceProjection_apply_mem (-χ) y)
     (weight_add_ne_zero H fun hc ↦ h (by rwa [neg_neg] at hc))
 
-/-- **Opposite root-space projections are a Killing-adjoint pair.** This is the
-`LinearMap.IsAdjointPair` form of `TauCeti.killingForm_genWeightSpaceProjection`, which is what
-the Killing-dual-basis lemmas consume. -/
+/-- *Opposite root-space projections are a Killing-adjoint pair.* This is the
+{name}`LinearMap.IsAdjointPair` form of {name}`TauCeti.killingForm_genWeightSpaceProjection`, which
+is what the Killing-dual-basis lemmas consume. -/
 theorem isAdjointPair_genWeightSpaceProjection (χ : Weight K H L) :
     LinearMap.IsAdjointPair (killingForm K L) (killingForm K L)
       (genWeightSpaceProjection K H L (-χ)) (genWeightSpaceProjection K H L χ) := fun x y ↦ by
   rw [killingForm_genWeightSpaceProjection H (-χ) x y, neg_neg]
 
-/-- **A root-space projection has trace one.** The root spaces at nonzero weights are lines
-(`LieAlgebra.IsKilling.finrank_rootSpace_eq_one`). -/
+/-- *A root-space projection has trace one.* The root spaces at nonzero weights are lines
+({name}`LieAlgebra.IsKilling.finrank_rootSpace_eq_one`). -/
 theorem trace_genWeightSpaceProjection_eq_one [CharZero K] {χ : Weight K H L}
     (hχ : χ.IsNonZero) : LinearMap.trace K L (genWeightSpaceProjection K H L χ) = 1 := by
   rw [trace_genWeightSpaceProjection, finrank_rootSpace_eq_one χ hχ, Nat.cast_one]
@@ -259,9 +267,9 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   [FiniteDimensional K L] {H : LieSubalgebra K L} [H.IsCartanSubalgebra]
   [LieModule.IsTriangularizable K H L]
 
-/-- **Membership in a span of root spaces, through the root-space decomposition.** An element lies
-in the span of the root spaces of `S` exactly when each of its nonzero components along the
-root-space decomposition is attached to a member of `S`. -/
+/-- *Membership in a span of root spaces, through the root-space decomposition.* An element lies
+in the span of the root spaces of {lean}`S` exactly when each of its nonzero components along the
+root-space decomposition is attached to a member of {lean}`S`. -/
 theorem mem_rootSpaceSpan_iff {S : Set H.root} {z : L} :
     z ∈ rootSpaceSpan H S ↔ ∀ χ : Weight K H L, genWeightSpaceProjection K H L χ z ≠ 0 →
       ∃ k ∈ S, (k : Weight K H L) = χ := by

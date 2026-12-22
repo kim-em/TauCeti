@@ -9,13 +9,15 @@ public import TauCeti.Algebra.Lie.Symplectic.Transvection
 import TauCeti.Algebra.Lie.SkewAdjoint
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Extremal elements of the symplectic Lie algebra
 
 Over a field of characteristic different from two, the nonzero extremal elements of the Lie
 algebra of a nondegenerate alternating form are precisely the nonzero scalar multiples of its
-transvection generators. An element `X` is extremal if `[X,[X,Y]]` is proportional to `X`
-for every `Y`. A Lie equivalence therefore carries each such rank-one line to another.
+transvection generators. An element $`X` is extremal if $`[X,[X,Y]]` is proportional to $`X`
+for every $`Y`. A Lie equivalence therefore carries each such rank-one line to another.
 Both results hold in arbitrary dimension.
 -/
 

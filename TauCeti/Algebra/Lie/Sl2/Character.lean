@@ -8,37 +8,41 @@ module
 public import TauCeti.Algebra.Lie.HighestWeight.Weyl.Inversion
 public import TauCeti.Algebra.Lie.Sl2.DiagonalCartan
 public import TauCeti.Algebra.Lie.Weights.Diagonalizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An `sl₂`-module is determined by the eigenspaces of `h`
+# An $`sl_2`-module is determined by the eigenspaces of $`h`
 
-For `L = sl (Fin 2) K` with the diagonal Cartan `H = TauCeti.slTwoDiagonalCartan K`, spanned by
-`h = E₀₀ - E₁₁`, a linear form on `H` is determined by its value `t` at `h`
-(`TauCeti.slTwoWeight t`), and on a finite-dimensional module the weight space of `slTwoWeight t`
-is the eigenspace of the action of `h` at `t`. So the formal character of a finite-dimensional
-`sl₂`-module records exactly the dimensions of the eigenspaces of `h`, and the general theorem that
-the formal character determines a finite-dimensional module
-(`TauCeti.nonempty_lieModuleEquiv_iff_formalCharacter_eq`) reads, for `sl₂`: two
+For $`L` = {forward_lean (ns := LieAlgebra.SpecialLinear)}`sl (Fin 2) K` with the diagonal Cartan
+$`H` = {forward_lean}`TauCeti.slTwoDiagonalCartan K`, spanned by $`h = E_{00} - E_{11}`, a linear
+form on $`H` is determined by its value $`t` at $`h` ({name}`TauCeti.slTwoWeight` of $`t`), and on a
+finite-dimensional module the weight space of $`\operatorname{slTwoWeight}(t)` is the eigenspace of
+the action of $`h` at $`t`. So the formal character of a finite-dimensional $`sl_2`-module records
+exactly the dimensions of the eigenspaces of $`h`, and the general theorem that the formal character
+determines a finite-dimensional module
+({name}`TauCeti.nonempty_lieModuleEquiv_iff_formalCharacter_eq`) reads, for $`sl_2`: two
 finite-dimensional modules over an algebraically closed field of characteristic zero are equivalent
-exactly when the eigenspaces of `h` have the same dimensions.
+exactly when the eigenspaces of $`h` have the same dimensions.
 
-This is the form in which a module restricted to `sl₂` along a triple is recognised from the
+This is the form in which a module restricted to $`sl_2` along a triple is recognised from the
 dimensions of the eigenspaces of the neutral element, without decomposing it into standard modules
 by hand.
 
 ## Main results
 
-* `TauCeti.genWeightSpace_slTwoWeight`: the weight space of `slTwoWeight t` is the eigenspace of
-  `h` at `t`.
-* `TauCeti.formalCharacter_coeff_slTwoWeight`: the coefficient of the formal character at
-  `slTwoWeight t` is the dimension of that eigenspace.
-* `TauCeti.nonempty_lieModuleEquiv_iff_finrank_eigenspace_eq_slFinTwo`: two
-  finite-dimensional `sl₂`-modules are equivalent exactly when the eigenspaces of `h` have equal
+* {forward}`TauCeti.genWeightSpace_slTwoWeight`: the weight space of
+  $`\operatorname{slTwoWeight}(t)` is the eigenspace of $`h` at $`t`.
+* {forward}`TauCeti.formalCharacter_coeff_slTwoWeight`: the coefficient of the formal character at
+  $`\operatorname{slTwoWeight}(t)` is the dimension of that eigenspace.
+* {forward}`TauCeti.nonempty_lieModuleEquiv_iff_finrank_eigenspace_eq_slFinTwo`: two
+  finite-dimensional $`sl_2`-modules are equivalent exactly when the eigenspaces of $`h` have equal
   dimensions.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §7.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §7.2.
 -/
 
 public section
@@ -51,9 +55,9 @@ variable {K : Type*} [Field K] [CharZero K]
   {M : Type*} [AddCommGroup M] [Module K M] [LieRingModule (SpecialLinear.sl (Fin 2) K) M]
   [LieModule K (SpecialLinear.sl (Fin 2) K) M] [FiniteDimensional K M]
 
-/-- **Weight spaces of `sl₂` are eigenspaces of `h`.** On a finite-dimensional
-`sl (Fin 2) K`-module, the weight space of the diagonal Cartan at `slTwoWeight t` is the eigenspace
-of `h = E₀₀ - E₁₁` at `t`. -/
+/-- *Weight spaces of $`sl_2` are eigenspaces of $`h`.* On a finite-dimensional
+{lean}`SpecialLinear.sl (Fin 2) K`-module, the weight space of the diagonal Cartan at
+{lean}`slTwoWeight t` is the eigenspace of $`h = E_{00} - E_{11}` at {lean}`t`. -/
 theorem genWeightSpace_slTwoWeight (t : K) :
     (genWeightSpace M (slTwoWeight t : slTwoDiagonalCartan K → K)).toSubmodule =
       (toEnd K (SpecialLinear.sl (Fin 2) K) M
@@ -66,17 +70,17 @@ theorem genWeightSpace_slTwoWeight (t : K) :
   · rw [eq_smul_slTwoCartanGenerator x]
     simp [smul_lie, coe_slTwoCartanGenerator, H, slTwoWeight_slTwoCartanGenerator, smul_smul]
 
-/-- **The character of an `sl₂`-module in the coordinate of `h`.** The coefficient of the formal
-character of a finite-dimensional `sl (Fin 2) K`-module at `slTwoWeight t` is the dimension of the
-eigenspace of `h = E₀₀ - E₁₁` at `t`. -/
+/-- *The character of an $`sl_2`-module in the coordinate of $`h`.* The coefficient of the formal
+character of a finite-dimensional {lean}`SpecialLinear.sl (Fin 2) K`-module at {lean}`slTwoWeight t`
+is the dimension of the eigenspace of $`h = E_{00} - E_{11}` at {lean}`t`. -/
 theorem formalCharacter_coeff_slTwoWeight (t : K) :
     (formalCharacter K (slTwoDiagonalCartan K) M).coeff (slTwoWeight t) =
       (finrank K ((toEnd K (SpecialLinear.sl (Fin 2) K) M
         (SpecialLinear.singleSubSingle (0 : Fin 2) 1 1)).eigenspace t) : ℤ) := by
   rw [formalCharacter_coeff, ← genWeightSpace_slTwoWeight, LieSubmodule.finrank_toSubmodule]
 
-/-- Multiplying an `sl₂` formal character by the Weyl denominator takes the difference
-of the eigenspace dimensions at `t` and `t + 2`. -/
+/-- Multiplying an $`sl_2` formal character by the Weyl denominator takes the difference
+of the eigenspace dimensions at {lean}`t` and $`t + 2`. -/
 theorem coeff_formalCharacter_mul_weylDenominator_slTwoWeight (t : K) :
     (formalCharacter K (slTwoDiagonalCartan K) M *
         weylDenominator (IsKilling.rootSystem (slTwoDiagonalCartan K))
@@ -90,10 +94,10 @@ theorem coeff_formalCharacter_mul_weylDenominator_slTwoWeight (t : K) :
     ← slTwoWeight_sub, sub_neg_eq_add, formalCharacter_coeff_slTwoWeight,
     formalCharacter_coeff_slTwoWeight, mul_one]
 
-/-- **An `sl₂`-module is determined by the eigenspaces of `h`.** Two finite-dimensional
-`sl (Fin 2) K`-modules over an algebraically closed field of characteristic zero are equivalent
-exactly when, for every scalar `t`, the eigenspaces of `h = E₀₀ - E₁₁` at `t` have the same
-dimension. -/
+/-- *An $`sl_2`-module is determined by the eigenspaces of $`h`.* Two finite-dimensional
+{lean}`SpecialLinear.sl (Fin 2) K`-modules over an algebraically closed field of characteristic zero
+are equivalent exactly when, for every scalar $`t`, the eigenspaces of $`h = E_{00} - E_{11}` at
+$`t` have the same dimension. -/
 theorem nonempty_lieModuleEquiv_iff_finrank_eigenspace_eq_slFinTwo [IsAlgClosed K]
     {N : Type*} [AddCommGroup N] [Module K N] [LieRingModule (SpecialLinear.sl (Fin 2) K) N]
     [LieModule K (SpecialLinear.sl (Fin 2) K) N] [FiniteDimensional K N] :

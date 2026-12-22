@@ -10,27 +10,37 @@ public import TauCeti.LinearAlgebra.Dual.FiniteProjective
 public import TauCeti.LinearAlgebra.Dual.Opposite.Basic
 public import TauCeti.Algebra.Module.AuslanderReiten.Morphism
 public import Mathlib.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual right presentations
 
-Dualizing a finite projective right presentation with values in the regular module `A`
+Dualizing a finite projective right presentation with values in the regular module $`A`
 gives a finite projective left presentation of its cokernel. The cokernel is finitely
 presented over an arbitrary ring.
 
-The `A`-valued dual makes the inverse Auslander–Bridger transpose an actual left `A`-module,
-without transporting a module over the double opposite. `rightTransposePresentation` retains
-the presenting projectives and maps so that the canonical recovery is available to the stable
-equivalence. `rightTransposeEquiv` compares the two codomain conventions semilinearly along
-the canonical equivalence from `A` to its double opposite.
+The $`A`-valued dual makes the inverse Auslander–Bridger transpose an actual left $`A`-module,
+without transporting a module over the double opposite.
+{forward (full := TauCeti.FiniteProjectivePresentation.rightTransposePresentation)}`rightTransposePresentation`
+retains the presenting projectives and maps so that the canonical recovery is available to the
+stable equivalence.
+{forward (full := TauCeti.FiniteProjectivePresentation.rightTransposeEquiv)}`rightTransposeEquiv`
+compares the two codomain conventions semilinearly along the canonical equivalence from $`A` to its
+double opposite.
 
-`rightTransposeMap` sends a morphism of presenting short complexes to a map of right transposes
-in the reverse direction. The representative formula and the identity and composition laws are
-`rightTransposeMap_mk`, `rightTransposeMap_id` and `rightTransposeMap_comp`.
+{forward (full := TauCeti.FiniteProjectivePresentation.rightTransposeMap)}`rightTransposeMap` sends
+a morphism of presenting short complexes to a map of right transposes in the reverse direction. The
+representative formula and the identity and composition laws are
+{forward (full := TauCeti.FiniteProjectivePresentation.rightTransposeMap_mk)}`rightTransposeMap_mk`,
+{forward (full := TauCeti.FiniteProjectivePresentation.rightTransposeMap_id)}`rightTransposeMap_id`
+and
+{forward (full := TauCeti.FiniteProjectivePresentation.rightTransposeMap_comp)}`rightTransposeMap_comp`.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Section 2.1.
 -/
 
 public section
@@ -47,13 +57,13 @@ open CategoryTheory
 
 variable {N : ModuleCat.{v} Aᵐᵒᵖ}
 
-/-- The transpose of a right presentation, with duals valued in `A` so that the result is
-an actual left `A`-module rather than a module over the double opposite. -/
+/-- The transpose of a right presentation, with duals valued in {lean}`A` so that the result is
+an actual left {lean}`A`-module rather than a module over the double opposite. -/
 noncomputable abbrev rightTranspose (Q : FiniteProjectivePresentation N) : ModuleCat.{max u v} A :=
   ModuleCat.of A ((Q.P₁ →ₗ[Aᵐᵒᵖ] A) ⧸ LinearMap.range (Q.p.lcomp A A))
 
-/-- Changing functional values from `A` to `Aᵐᵒᵖ` identifies the right transpose with the
-ordinary transpose over `Aᵐᵒᵖ`, with scalars transported to the double opposite. -/
+/-- Changing functional values from {lean}`A` to $`A^{mop}` identifies the right transpose with the
+ordinary transpose over $`A^{mop}`, with scalars transported to the double opposite. -/
 noncomputable def rightTransposeEquiv (Q : FiniteProjectivePresentation N) :
     ((Q.P₁ →ₗ[Aᵐᵒᵖ] A) ⧸ LinearMap.range (Q.p.lcomp A A))
       ≃ₛₗ[RingHomClass.toRingHom (RingEquiv.opOp A)]
@@ -62,7 +72,8 @@ noncomputable def rightTransposeEquiv (Q : FiniteProjectivePresentation N) :
     ((Submodule.map_symm_eq_iff (opDualCodomainEquiv A Q.P₁)).mpr
       (map_range_opDualCodomainEquiv A Q.p))).symm
 
-/-- Right-transpose transport applies `op` to the values of a functional representative. -/
+/-- Right-transpose transport applies $`\operatorname{op}` to the values of a functional
+representative. -/
 @[simp]
 theorem rightTransposeEquiv_mk (Q : FiniteProjectivePresentation N)
     (φ : Q.P₁ →ₗ[Aᵐᵒᵖ] A) :

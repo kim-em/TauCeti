@@ -7,49 +7,56 @@ module
 
 public import TauCeti.Algebra.Lie.Conjugate
 public import TauCeti.Algebra.Lie.Presentation.Serre.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate-linear Chevalley involution of a Serre presentation
 
-Over a commutative ring `R` with an involution `star` (complex conjugation for `R = ℂ`), the Lie
-algebra `Matrix.ToLieAlgebra R CM` presented by Serre's relations carries a *conjugate-linear*
-involution `τ` with `τ Hᵢ = -Hᵢ`, `τ Eᵢ = -Fᵢ`, `τ Fᵢ = -Eᵢ`, preserving brackets and satisfying
-`τ (c • x) = star c • τ x`. For a complex semisimple Lie algebra this is the conjugation whose
-fixed points form the compact real form (Knapp, Section VI.1;
-Helgason, Chapter III, Section 6).
+Over a commutative ring $`R` with an involution {name}`star` (complex conjugation for
+$`R = \mathbb{C}`), the Lie algebra {name}`Matrix.ToLieAlgebra` (for $`R` and $`CM`) presented by
+Serre's relations carries a _conjugate-linear_ involution $`\tau` with $`\tau H_i = -H_i`,
+$`\tau E_i = -F_i`, $`\tau F_i = -E_i`, preserving brackets and satisfying
+$`\tau(c \cdot x) = \operatorname{star}(c) \cdot \tau(x)`. For a complex semisimple Lie algebra this
+is the conjugation whose fixed points form the compact real form (Knapp, Section VI.1; Helgason,
+Chapter III, Section 6).
 
-It is constructed through the universal property of the presentation, applied to the *conjugate*
-Lie algebra `TauCeti.ConjLieAlgebra` of `Matrix.ToLieAlgebra R CM`: the same Lie ring, with `c`
-acting as `star c`. Serre's relations have integer coefficients, so the signed exchange
-`Hᵢ ↦ -Hᵢ`, `Eᵢ ↦ -Fᵢ`, `Fᵢ ↦ -Eᵢ` of the generators is still a Serre system there, and the
-`R`-linear homomorphism it induces into the conjugate algebra is a conjugate-linear map of
-`Matrix.ToLieAlgebra R CM` to itself.
+It is constructed through the universal property of the presentation, applied to the _conjugate_ Lie
+algebra {name}`TauCeti.ConjLieAlgebra` of {name}`Matrix.ToLieAlgebra` (for $`R` and $`CM`): the same
+Lie ring, with $`c` acting as $`\operatorname{star}(c)`. Serre's relations have integer
+coefficients, so the signed exchange $`H_i \mapsto -H_i`, $`E_i \mapsto -F_i`, $`F_i \mapsto -E_i`
+of the generators is still a Serre system there, and the $`R`-linear homomorphism it induces into
+the conjugate algebra is a conjugate-linear map of {name}`Matrix.ToLieAlgebra` (for $`R` and $`CM`)
+to itself.
 
-Unlike `TauCeti.serreChevalleyInvolution`, which is `R`-linear, `τ` conjugates the scalars. For
-`R = ℂ` this is what makes `(x, y) ↦ -B(x, τ y)` Hermitian, and the fixed set of `τ` a real form
-rather than a complex subalgebra. When `star` is trivial, as for `ℤ`, `ℚ` or `ℝ`, `τ` is the
-Chevalley involution (`TauCeti.serreCompactInvolution_eq_serreChevalleyInvolution`).
+Unlike {name}`TauCeti.serreChevalleyInvolution`, which is $`R`-linear, $`\tau` conjugates the
+scalars. For $`R = \mathbb{C}` this is what makes $`(x, y) \mapsto -B(x, \tau y)` Hermitian, and the
+fixed set of $`\tau` a real form rather than a complex subalgebra. When {name}`star` is trivial, as
+for $`\mathbb{Z}`, $`\mathbb{Q}` or $`\mathbb{R}`, $`\tau` is the Chevalley involution
+({forward}`TauCeti.serreCompactInvolution_eq_serreChevalleyInvolution`).
 
 ## Main definitions
 
-* `TauCeti.serreCompactInvolution`: the conjugate-linear involution `τ` of
-  `Matrix.ToLieAlgebra R CM`.
+* {forward}`TauCeti.serreCompactInvolution`: the conjugate-linear involution $`\tau` of
+  {name}`Matrix.ToLieAlgebra` (for $`R` and $`CM`).
 
 ## Main results
 
-* `TauCeti.IsSerreSystem.toConj`: a Serre system is a Serre system in the conjugate Lie algebra.
-* `TauCeti.serreCompactInvolution_serreH` and its companions: the values on the generators.
-* `TauCeti.serreCompactInvolution_lie`: `τ` preserves brackets.
-* `TauCeti.serreCompactInvolution_serreCompactInvolution`: `τ ∘ τ = id`.
-* `TauCeti.eq_serreCompactInvolution`: `τ` is the unique bracket-preserving conjugate-linear map
-  with these values on the generators.
-* `TauCeti.serreCompactInvolution_eq_serreChevalleyInvolution`: for a trivial star, `τ` is the
-  Chevalley involution.
+* {forward}`TauCeti.IsSerreSystem.toConj`: a Serre system is a Serre system in the conjugate Lie
+  algebra.
+* {forward}`TauCeti.serreCompactInvolution_serreH` and its companions: the values on the generators.
+* {forward}`TauCeti.serreCompactInvolution_lie`: $`\tau` preserves brackets.
+* {forward}`TauCeti.serreCompactInvolution_serreCompactInvolution`: $`\tau \circ \tau = id`.
+* {forward}`TauCeti.eq_serreCompactInvolution`: $`\tau` is the unique bracket-preserving
+  conjugate-linear map with these values on the generators.
+* {forward}`TauCeti.serreCompactInvolution_eq_serreChevalleyInvolution`: for a trivial star, $`\tau`
+  is the Chevalley involution.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, Section VI.1.
-* S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Academic Press, 1978,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, Section VI.1.
+* S. Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Academic Press, 1978,
   Chapter III, Section 6.
 -/
 
@@ -62,9 +69,9 @@ variable {B : Type*} (R : Type*) [CommRing R] [StarRing R] (CM : Matrix B B ℤ)
 open ConjLieAlgebra
 
 variable {R CM} in
-/-- A Serre system in `L` is a Serre system in the conjugate Lie algebra: Serre's relations have
-integer coefficients, so they pass through the `ℤ`-linear identification
-`TauCeti.ConjLieAlgebra.toConj`. -/
+/-- A Serre system in {lean}`L` is a Serre system in the conjugate Lie algebra: Serre's relations
+have integer coefficients, so they pass through the $`\mathbb{Z}`-linear identification
+{name}`TauCeti.ConjLieAlgebra.toConj`. -/
 theorem IsSerreSystem.toConj {L : Type*} [LieRing L] [LieAlgebra R L] {H E F : B → L}
     (h : IsSerreSystem R CM H E F) :
     IsSerreSystem R CM (toConj ∘ H) (toConj ∘ E) (toConj ∘ F) :=
@@ -73,14 +80,16 @@ theorem IsSerreSystem.toConj {L : Type*} [LieRing L] [LieAlgebra R L] {H E F : B
 variable [DecidableEq B]
 
 variable {R} in
-/-- The homomorphism into the conjugate algebra inducing `TauCeti.serreCompactInvolution`. -/
+/-- The homomorphism into the conjugate algebra inducing {forward}`TauCeti.serreCompactInvolution`.
+-/
 private noncomputable def serreCompactHom :
     Matrix.ToLieAlgebra R CM →ₗ⁅R⁆ ConjLieAlgebra (Matrix.ToLieAlgebra R CM) :=
   serreLift (isSerreSystem_serre R CM).neg_swap.toConj
 
-/-- The **conjugate-linear Chevalley involution** `τ` of `Matrix.ToLieAlgebra R CM`: the
-bracket-preserving map with `τ (c • x) = star c • τ x` and `Hᵢ ↦ -Hᵢ`, `Eᵢ ↦ -Fᵢ`, `Fᵢ ↦ -Eᵢ`.
-For `R = ℂ` and a Cartan matrix `CM`, its fixed points are the compact real form. -/
+/-- The *conjugate-linear Chevalley involution* $`\tau` of {lean}`Matrix.ToLieAlgebra R CM`: the
+bracket-preserving map with $`\tau(c \cdot x) = \operatorname{star}(c) \cdot \tau(x)` and
+$`H_i \mapsto -H_i`, $`E_i \mapsto -F_i`, $`F_i \mapsto -E_i`. For $`R = \mathbb{C}` and a Cartan
+matrix {lean}`CM`, its fixed points are the compact real form. -/
 noncomputable def serreCompactInvolution :
     Matrix.ToLieAlgebra R CM →ₛₗ[starRingEnd R] Matrix.ToLieAlgebra R CM :=
   semilinearOfLieHom (serreCompactHom CM)
@@ -92,7 +101,7 @@ private theorem serreCompactInvolution_apply (x : Matrix.ToLieAlgebra R CM) :
   rfl
 
 variable (R CM) in
-/-- `τ` sends `Hᵢ` to `-Hᵢ`. -/
+/-- $`\tau` sends $`H_i` to $`-H_i`. -/
 @[simp]
 theorem serreCompactInvolution_serreH (i : B) :
     serreCompactInvolution R CM (serreH R CM i) = -serreH R CM i := by
@@ -100,7 +109,7 @@ theorem serreCompactInvolution_serreH (i : B) :
     LieEquiv.symm_apply_apply]
 
 variable (R CM) in
-/-- `τ` sends `Eᵢ` to `-Fᵢ`. -/
+/-- $`\tau` sends $`E_i` to $`-F_i`. -/
 @[simp]
 theorem serreCompactInvolution_serreE (i : B) :
     serreCompactInvolution R CM (serreE R CM i) = -serreF R CM i := by
@@ -108,22 +117,23 @@ theorem serreCompactInvolution_serreE (i : B) :
     LieEquiv.symm_apply_apply]
 
 variable (R CM) in
-/-- `τ` sends `Fᵢ` to `-Eᵢ`. -/
+/-- $`\tau` sends $`F_i` to $`-E_i`. -/
 @[simp]
 theorem serreCompactInvolution_serreF (i : B) :
     serreCompactInvolution R CM (serreF R CM i) = -serreE R CM i := by
   rw [serreCompactInvolution_apply, serreCompactHom, serreLift_serreF, Function.comp_apply,
     LieEquiv.symm_apply_apply]
 
-/-- `τ` preserves brackets. -/
+/-- $`\tau` preserves brackets. -/
 @[simp]
 theorem serreCompactInvolution_lie (x y : Matrix.ToLieAlgebra R CM) :
     serreCompactInvolution R CM ⁅x, y⁆ =
       ⁅serreCompactInvolution R CM x, serreCompactInvolution R CM y⁆ :=
   semilinearOfLieHom_lie (serreCompactHom CM) x y
 
-/-- `τ` is the unique bracket-preserving conjugate-linear map of `Matrix.ToLieAlgebra R CM` sending
-`Eᵢ` to `-Fᵢ` and `Fᵢ` to `-Eᵢ`; its value `-Hᵢ` on `Hᵢ = ⁅Eᵢ, Fᵢ⁆` is then forced. -/
+/-- $`\tau` is the unique bracket-preserving conjugate-linear map of
+{lean}`Matrix.ToLieAlgebra R CM` sending $`E_i` to $`-F_i` and $`F_i` to $`-E_i`; its value $`-H_i`
+on $`H_i = [E_i, F_i]` is then forced. -/
 theorem eq_serreCompactInvolution
     {f : Matrix.ToLieAlgebra R CM →ₛₗ[starRingEnd R] Matrix.ToLieAlgebra R CM}
     (hf : ∀ x y, f ⁅x, y⁆ = ⁅f x, f y⁆)
@@ -135,7 +145,7 @@ theorem eq_serreCompactInvolution
       fun i => by rw [lieHomOfSemilinear_apply, hF, Function.comp_apply]
   rw [serreCompactInvolution, ← h, semilinearOfLieHom_lieHomOfSemilinear]
 
-/-- Applying `τ` twice returns the original element. -/
+/-- Applying $`\tau` twice returns the original element. -/
 @[simp]
 theorem serreCompactInvolution_serreCompactInvolution (x : Matrix.ToLieAlgebra R CM) :
     serreCompactInvolution R CM (serreCompactInvolution R CM x) = x := by
@@ -148,12 +158,13 @@ theorem serreCompactInvolution_serreCompactInvolution (x : Matrix.ToLieAlgebra R
   exact DFunLike.congr_fun h x
 
 variable (R CM) in
-/-- `τ` is an involution. -/
+/-- $`\tau` is an involution. -/
 theorem serreCompactInvolution_involutive :
     Function.Involutive (serreCompactInvolution R CM) :=
   serreCompactInvolution_serreCompactInvolution
 
-/-- For a trivial star, as on `ℤ`, `ℚ` or `ℝ`, `τ` is the Chevalley involution. -/
+/-- For a trivial star, as on $`\mathbb{Z}`, $`\mathbb{Q}` or $`\mathbb{R}`, $`\tau` is the
+Chevalley involution. -/
 theorem serreCompactInvolution_eq_serreChevalleyInvolution [TrivialStar R]
     (x : Matrix.ToLieAlgebra R CM) :
     serreCompactInvolution R CM x = serreChevalleyInvolution R CM x := by

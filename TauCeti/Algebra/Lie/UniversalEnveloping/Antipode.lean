@@ -12,12 +12,15 @@ public import Mathlib.RingTheory.Binomial
 public import TauCeti.Algebra.Module.Rat
 public import TauCeti.Algebra.Polynomial.Smeval.Basic
 public import TauCeti.RingTheory.DividedPowers.Associative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antipode of a universal enveloping algebra
 
 The universal enveloping algebra of a Lie algebra has a canonical algebra homomorphism to its
-opposite algebra, determined by sending every Lie generator `x` to `-x`. After identifying the
+opposite algebra, determined by sending every Lie generator $`x` to $`-x`. After identifying the
 underlying modules of an algebra and its opposite, this is the usual antipode. It fixes scalars,
 reverses products, and is an involution.
 
@@ -27,32 +30,33 @@ property of the enveloping algebra is used here.
 
 ## Main definitions
 
-* `UniversalEnvelopingAlgebra.antipodeOp`: the algebra homomorphism from an enveloping
+* {forward}`UniversalEnvelopingAlgebra.antipodeOp`: the algebra homomorphism from an enveloping
   algebra to its opposite.
-* `UniversalEnvelopingAlgebra.antipode`: the same map as a linear endomorphism.
-* `UniversalEnvelopingAlgebra.antipodeComap`: the preimage of a subring under the
+* {forward}`UniversalEnvelopingAlgebra.antipode`: the same map as a linear endomorphism.
+* {forward}`UniversalEnvelopingAlgebra.antipodeComap`: the preimage of a subring under the
   antipode, again a subring.
-* `UniversalEnvelopingAlgebra.antipodeEquiv`: the resulting algebra equivalence with the
+* {forward}`UniversalEnvelopingAlgebra.antipodeEquiv`: the resulting algebra equivalence with the
   opposite algebra.
-* `UniversalEnvelopingAlgebra.centerAntipode`: the antipode restricted to the centre, an
+* {forward}`UniversalEnvelopingAlgebra.centerAntipode`: the antipode restricted to the centre, an
   involutive algebra automorphism of the commutative centre.
 
 ## Main results
 
-* `UniversalEnvelopingAlgebra.antipode_ι`: the antipode negates each canonical Lie
+* {forward}`UniversalEnvelopingAlgebra.antipode_ι`: the antipode negates each canonical Lie
   generator.
-* `UniversalEnvelopingAlgebra.antipode_mul_antidistrib`: the antipode reverses
+* {forward}`UniversalEnvelopingAlgebra.antipode_mul_antidistrib`: the antipode reverses
   multiplication.
-* `UniversalEnvelopingAlgebra.antipode_antipode`: the antipode is involutive.
-* `UniversalEnvelopingAlgebra.antipode_mem_center`: the antipode maps the centre into itself.
-* `UniversalEnvelopingAlgebra.antipode_dividedPower` and
-  `UniversalEnvelopingAlgebra.antipode_ringChoose`: over `ℚ`, the antipode passes through a
-  divided power and through a generalized binomial coefficient.
+* {forward}`UniversalEnvelopingAlgebra.antipode_antipode`: the antipode is involutive.
+* {forward}`UniversalEnvelopingAlgebra.antipode_mem_center`: the antipode maps the centre into
+  itself.
+* {forward}`UniversalEnvelopingAlgebra.antipode_dividedPower` and
+  {forward}`UniversalEnvelopingAlgebra.antipode_ringChoose`: over $`\mathbb{Q}`, the antipode passes
+  through a divided power and through a generalized binomial coefficient.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -66,8 +70,8 @@ variable {L : Type v} [LieRing L] [LieAlgebra R L]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The canonical Lie homomorphism from `L` to the opposite of its universal enveloping algebra,
-sending `x` to the opposite of `-ι R x`.
+/-- The canonical Lie homomorphism from {lean}`L` to the opposite of its universal enveloping
+algebra, sending $`x` to the opposite of $`-\iota R x`.
 
 The minus sign compensates for the fact that the commutator bracket changes sign in the opposite
 algebra. -/
@@ -91,8 +95,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- The canonical algebra homomorphism from a universal enveloping algebra to its opposite.
 
-It is uniquely determined by sending `ι R x` to `op (-ι R x)`. Viewing the codomain as the
-opposite algebra makes the usual antimultiplicativity of the antipode ordinary multiplicativity. -/
+It is uniquely determined by sending $`\iota R x` to $`op(-\iota(R, x))`. Viewing the codomain as
+the opposite algebra makes the usual antimultiplicativity of the antipode ordinary multiplicativity.
+-/
 noncomputable def antipodeOp :
     UniversalEnvelopingAlgebra R L →ₐ[R]
       (UniversalEnvelopingAlgebra R L)ᵐᵒᵖ :=
@@ -105,8 +110,8 @@ theorem antipodeOp_ι (x : L) :
   rw [antipodeOp, UniversalEnvelopingAlgebra.lift_ι_apply]
   simp [TauCeti.UniversalEnvelopingAlgebra.opNegι]
 
-/-- The `simp`-normal form of `antipodeOp_ι`, stated for the canonical generators as `simp`
-writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`antipodeOp_ι`, stated for the canonical generators as
+{tactic}`simp` writes them. -/
 @[simp]
 theorem antipodeOp_mkAlgHom_ι (x : L) :
     antipodeOp R
@@ -143,8 +148,8 @@ theorem antipode_ι (x : L) :
   rw [antipode_apply, antipodeOp_ι]
   exact MulOpposite.unop_op _
 
-/-- The `simp`-normal form of `antipode_ι`, stated for the canonical generators as `simp` writes
-them. -/
+/-- The {tactic}`simp`-normal form of {name}`antipode_ι`, stated for the canonical generators as
+{tactic}`simp` writes them. -/
 @[simp]
 theorem antipode_mkAlgHom_ι (x : L) :
     antipode R
@@ -209,13 +214,13 @@ noncomputable def antipodeEquiv :
   AlgEquiv.ofAlgHom (antipodeOp R) (AlgHom.opComm (antipodeOp R))
     (antipodeOp_comp_opComm_antipodeOp R) (opComm_antipodeOp_comp_antipodeOp R)
 
-/-- The algebra homomorphism underlying `antipodeEquiv` is `antipodeOp`. -/
+/-- The algebra homomorphism underlying {name}`antipodeEquiv` is {name}`antipodeOp`. -/
 @[simp]
 theorem antipodeEquiv_toAlgHom :
     (antipodeEquiv (L := L) R).toAlgHom = antipodeOp (L := L) R := by
   rw [antipodeEquiv, AlgEquiv.toAlgHom_ofAlgHom]
 
-/-- The opposite-algebra equivalence agrees with `antipodeOp` on every element. -/
+/-- The opposite-algebra equivalence agrees with {name}`antipodeOp` on every element. -/
 @[simp]
 theorem antipodeEquiv_apply (a : UniversalEnvelopingAlgebra R L) :
     antipodeEquiv (L := L) R a = antipodeOp R a := by
@@ -227,7 +232,7 @@ theorem antipodeEquiv_ι (x : L) :
       MulOpposite.op (-UniversalEnvelopingAlgebra.ι R x) := by
   rw [antipodeEquiv_apply, antipodeOp_ι]
 
-/-- The inverse of `antipodeEquiv` is the opposite transform of `antipodeOp`. -/
+/-- The inverse of {name}`antipodeEquiv` is the opposite transform of {name}`antipodeOp`. -/
 @[simp]
 theorem antipodeEquiv_symm_toAlgHom :
     (antipodeEquiv (L := L) R).symm.toAlgHom = AlgHom.opComm (antipodeOp R) := by
@@ -250,13 +255,13 @@ theorem antipode_antipode (a : UniversalEnvelopingAlgebra R L) :
 
 /-- The preimage of a subring under the antipode.
 
-Antimultiplicativity is no obstruction: it is the preimage of the opposite subring `Subring.op S`
-under the genuine ring homomorphism `antipodeOp`. -/
+Antimultiplicativity is no obstruction: it is the preimage of the opposite subring
+{lean}`Subring.op S` under the genuine ring homomorphism {name}`antipodeOp`. -/
 noncomputable def antipodeComap (S : Subring (UniversalEnvelopingAlgebra R L)) :
     Subring (UniversalEnvelopingAlgebra R L) :=
   (Subring.op S).comap (antipodeOp R).toRingHom
 
-/-- An element lies in `antipodeComap R S` exactly when its antipode lies in `S`. -/
+/-- An element lies in {lean}`antipodeComap R S` exactly when its antipode lies in {lean}`S`. -/
 @[simp]
 theorem mem_antipodeComap {S : Subring (UniversalEnvelopingAlgebra R L)}
     {a : UniversalEnvelopingAlgebra R L} :
@@ -266,7 +271,7 @@ theorem mem_antipodeComap {S : Subring (UniversalEnvelopingAlgebra R L)}
 theorem antipode_bijective : Function.Bijective (antipode (L := L) R) :=
   Function.Involutive.bijective (fun a => antipode_antipode R a)
 
-/-- The antipode maps the centre of `U(L)` into itself. -/
+/-- The antipode maps the centre of $`U(L)` into itself. -/
 theorem antipode_mem_center {z : UniversalEnvelopingAlgebra R L}
     (hz : z ∈ Subalgebra.center R (UniversalEnvelopingAlgebra R L)) :
     antipode R z ∈ Subalgebra.center R (UniversalEnvelopingAlgebra R L) := by
@@ -275,7 +280,7 @@ theorem antipode_mem_center {z : UniversalEnvelopingAlgebra R L}
   obtain ⟨b, rfl⟩ := (antipode_bijective (L := L) R).2 a
   rw [← antipode_mul_antidistrib, ← antipode_mul_antidistrib, Subalgebra.mem_center_iff.mp hz b]
 
-/-- The antipode restricted to the centre of `U(L)`, an involutive algebra automorphism: the
+/-- The antipode restricted to the centre of $`U(L)`, an involutive algebra automorphism: the
 antipode reverses products, which on the commutative centre is no change. -/
 noncomputable def centerAntipode :
     Subalgebra.center R (UniversalEnvelopingAlgebra R L) ≃ₐ[R]

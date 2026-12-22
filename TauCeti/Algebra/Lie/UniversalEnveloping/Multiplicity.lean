@@ -10,56 +10,59 @@ public import TauCeti.Algebra.Lie.Multiplicity
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Isotypic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 public import TauCeti.RingTheory.Semisimple.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicity of an irreducible Lie module, through the enveloping algebra
 
-`LieModule.isotypicMultiplicity` of `TauCeti/Algebra/Lie/Multiplicity.lean` is defined and computed
-without the universal enveloping algebra, in the same way as the Lie isotypy interface of
-`TauCeti/Algebra/Lie/Isotypic.lean`. This file connects it to the ring-level multiplicity theory of
-`TauCeti/RingTheory/Semisimple/Multiplicity.lean` across the enveloping-algebra dictionary, so that
-the two are one theory rather than two parallel ones: the general invariant is the finrank of the
-space of `U(L)`-linear maps `S → M`, and over an algebraically closed field, for a finite
-decomposition of `M` into simple `U(L)`-modules and a finite-dimensional simple `S`, it is the
-number of factors isomorphic to `S`.
+{name}`LieModule.isotypicMultiplicity` of {module}`TauCeti.Algebra.Lie.Multiplicity` is defined and
+computed without the universal enveloping algebra, in the same way as the Lie isotypy interface of
+{module}`TauCeti.Algebra.Lie.Isotypic`. This file connects it to the ring-level multiplicity theory
+of {module}`TauCeti.RingTheory.Semisimple.Multiplicity` across the enveloping-algebra dictionary, so
+that the two are one theory rather than two parallel ones: the general invariant is the finrank of
+the space of $`U(L)`-linear maps $`S \to M`, and over an algebraically closed field, for a finite
+decomposition of $`M` into simple $`U(L)`-modules and a finite-dimensional simple $`S`, it is the
+number of factors isomorphic to $`S`.
 
-The translation is `TauCeti.UniversalEnvelopingAlgebra.lieModuleHomEquiv`: a morphism of Lie
-modules is exactly a `U(L)`-linear map, `R`-linearly in the morphism, so the two morphism spaces
+The translation is {name}`TauCeti.UniversalEnvelopingAlgebra.lieModuleHomEquiv`: a morphism of Lie
+modules is exactly a $`U(L)`-linear map, $`R`-linearly in the morphism, so the two morphism spaces
 have the same finrank.
 
 ## Main results
 
-* `LieModule.isotypicMultiplicity_eq_finrank_linearMap_of_ι_smul`: the invariant is the
-  finrank of the space of `U(L)`-linear maps.
-* `LieModule.isotypicMultiplicity_eq_natCard_of_linearEquiv_pi`: for a finite decomposition of `M`
-  into simple `U(L)`-modules, the multiplicity is the ring-level count of
-  `TauCeti.finrank_linearMap_eq_natCard_of_linearEquiv_pi`.
-* `LieModule.nonempty_lieModuleEquiv_isotypicComponent`: **an isotypic component is a finite
-  power of its irreducible type, with exponent its multiplicity**;
-  `LieModule.nonempty_lieModuleEquiv_of_isotypicComponent_eq_top` and
-  `LieModule.nonempty_lieModuleEquiv_of_isIsotypicOfType` give the corresponding decomposition
-  of the whole module.
-* `LieModule.finrank_isotypicComponent`: **the dimension of an isotypic component is the
-  multiplicity times the dimension of its type**;
-  `LieModule.finrank_of_isotypicComponent_eq_top`: for a module its own isotypic component, that
-  dimension count is the dimension of the module; and
-  `LieModule.finrank_of_isIsotypicOfType`: the same for a completely reducible module which is
-  itself isotypic.
+* {forward}`LieModule.isotypicMultiplicity_eq_finrank_linearMap_of_ι_smul`: the invariant is the
+  finrank of the space of $`U(L)`-linear maps.
+* {forward}`LieModule.isotypicMultiplicity_eq_natCard_of_linearEquiv_pi`: for a finite decomposition
+  of $`M` into simple $`U(L)`-modules, the multiplicity is the ring-level count of
+  {name}`TauCeti.finrank_linearMap_eq_natCard_of_linearEquiv_pi`.
+* {forward}`LieModule.nonempty_lieModuleEquiv_isotypicComponent`: *an isotypic component is a finite
+  power of its irreducible type, with exponent its multiplicity*;
+  {forward}`LieModule.nonempty_lieModuleEquiv_of_isotypicComponent_eq_top` and
+  {forward}`LieModule.nonempty_lieModuleEquiv_of_isIsotypicOfType` give the corresponding
+  decomposition of the whole module.
+* {forward}`LieModule.finrank_isotypicComponent`: *the dimension of an isotypic component is the
+  multiplicity times the dimension of its type*;
+  {forward}`LieModule.finrank_of_isotypicComponent_eq_top`: for a module its own isotypic component,
+  that dimension count is the dimension of the module; and
+  {forward}`LieModule.finrank_of_isIsotypicOfType`: the same for a completely reducible module which
+  is itself isotypic.
 
 ## The structure of an isotypic component
 
-The structural equivalence and its numerical consequence are statements of Lie module theory
-alone — no enveloping algebra occurs in them — but their proofs run through the dictionary, which
-is why they live here rather than in `TauCeti/Algebra/Lie/Multiplicity.lean`: the isotypic
-component is carried to Mathlib's `isotypicComponent` over `U(L)` by
-`LieModule.lieSubmoduleOrderIso_isotypicComponent`, where
-`TauCeti.nonempty_linearEquiv_isotypicComponent` identifies it with the appropriate power of its
-type and `TauCeti.finrank_isotypicComponent` computes its dimension. Finite-dimensionality of `M` is
-the one hypothesis those statements need: an irreducible `S` that is not finite-dimensional has
-multiplicity `0` and trivial component in a finite-dimensional `M`, so the dictionary is only
-used when `S` is finite-dimensional. Complete reducibility of `M` is not needed either, an
-isotypic component being a sum of copies of `S` in any case. It is needed only to deduce that an
-isotypic module is exhausted by this component.
+The structural equivalence and its numerical consequence are statements of Lie module theory alone —
+no enveloping algebra occurs in them — but their proofs run through the dictionary, which is why
+they live here rather than in {module}`TauCeti.Algebra.Lie.Multiplicity`: the isotypic component is
+carried to Mathlib's {name}`isotypicComponent` over $`U(L)` by
+{name}`LieModule.lieSubmoduleOrderIso_isotypicComponent`, where
+{name}`TauCeti.nonempty_linearEquiv_isotypicComponent` identifies it with the appropriate power of
+its type and {name}`TauCeti.finrank_isotypicComponent` computes its dimension. Finite-dimensionality
+of $`M` is the one hypothesis those statements need: an irreducible $`S` that is not
+finite-dimensional has multiplicity $`0` and trivial component in a finite-dimensional $`M`, so the
+dictionary is only used when $`S` is finite-dimensional. Complete reducibility of $`M` is not needed
+either, an isotypic component being a sum of copies of $`S` in any case. It is needed only to deduce
+that an isotypic module is exhausted by this component.
 -/
 
 public section
@@ -83,9 +86,9 @@ variable [IsScalarTower R (_root_.UniversalEnvelopingAlgebra R L) M]
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
-/-- **The invariant is the finrank of an enveloping-algebra morphism space.** For compatible
-`U(L)`-actions, `LieModule.isotypicMultiplicity R L M S` is the finrank of the space of
-`U(L)`-linear maps `S → M`. -/
+/-- *The invariant is the finrank of an enveloping-algebra morphism space.* For compatible
+$`U(L)`-actions, {lean}`LieModule.isotypicMultiplicity R L M S` is the finrank of the space of
+$`U(L)`-linear maps $`S \to M`. -/
 theorem isotypicMultiplicity_eq_finrank_linearMap_of_ι_smul
     (hM : ∀ (x : L) (m : M), ι R x • m = ⁅x, m⁆)
     (S : Type w₁) [AddCommGroup S] [Module R S] [LieRingModule L S]
@@ -106,13 +109,12 @@ variable [IsScalarTower K (_root_.UniversalEnvelopingAlgebra K L) M]
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra K L
 
-/-- **The multiplicity is the ring-level multiplicity.** If a compatible `U(L)`-module `M` is a
-finite product of simple `U(L)`-modules, the multiplicity of a simple, finite-dimensional `S`
-counts the factors isomorphic to `S`. This is
-`TauCeti.finrank_linearMap_eq_natCard_of_linearEquiv_pi` read through the enveloping-algebra
-dictionary, so the Lie-level count of
-`LieModule.isotypicMultiplicity_eq_ncard_of_isInternal` and the ring-level one compute the same
-number. -/
+/-- *The multiplicity is the ring-level multiplicity.* If a compatible $`U(L)`-module {lean}`M` is a
+finite product of simple $`U(L)`-modules, the multiplicity of a simple, finite-dimensional {lean}`S`
+counts the factors isomorphic to {lean}`S`. This is
+{name}`TauCeti.finrank_linearMap_eq_natCard_of_linearEquiv_pi` read through the enveloping-algebra
+dictionary, so the Lie-level count of {name}`LieModule.isotypicMultiplicity_eq_ncard_of_isInternal`
+and the ring-level one compute the same number. -/
 theorem isotypicMultiplicity_eq_natCard_of_linearEquiv_pi
     (hM : ∀ (x : L) (m : M), ι K x • m = ⁅x, m⁆)
     (S : Type w₁) [AddCommGroup S] [Module K S] [LieRingModule L S]
@@ -140,15 +142,15 @@ open Module (finrank)
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra K L
 
-/-- **An isotypic component is the power of its irreducible type counted by its multiplicity.**
-For a finite-dimensional Lie module `M` over an algebraically closed field and an
-irreducible `S`, its `S`-isotypic component is Lie-equivalent to
-the direct sum of `isotypicMultiplicity K L M S` copies of `S`.
+/-- *An isotypic component is the power of its irreducible type counted by its multiplicity.*
+For a finite-dimensional Lie module {lean}`M` over an algebraically closed field and an
+irreducible {lean}`S`, its {lean}`S`-isotypic component is Lie-equivalent to
+the direct sum of {lean}`isotypicMultiplicity K L M S` copies of {lean}`S`.
 
-The equivalence is obtained from the corresponding ring-level result for `U(L)`: the submodule
+The equivalence is obtained from the corresponding ring-level result for $`U(L)`: the submodule
 dictionary identifies the two isotypic components, the homomorphism dictionary identifies their
-multiplicities, and the equivalence dictionary transports the resulting `U(L)`-linear
-equivalence back to Lie modules. Complete reducibility of `M` is not required. -/
+multiplicities, and the equivalence dictionary transports the resulting $`U(L)`-linear
+equivalence back to Lie modules. Complete reducibility of {lean}`M` is not required. -/
 theorem nonempty_lieModuleEquiv_isotypicComponent
     (S : Type w₁) [AddCommGroup S] [Module K S] [LieRingModule L S]
     [LieModule K L S] [IsIrreducible K L S] :
@@ -187,9 +189,10 @@ theorem nonempty_lieModuleEquiv_isotypicComponent
       ((lieSubmoduleLinearEquiv hM (isotypicComponent K L M S)).trans e |>.trans
         (DFinsupp.linearEquivFunOnFintype (R := U)).symm)⟩
 
-/-- **A module exhausted by an isotypic component is the corresponding power of its type.**
-If the `S`-isotypic component is all of `M`, then `M` is Lie-equivalent to the direct sum of
-`isotypicMultiplicity K L M S` copies of `S`. No complete reducibility hypothesis is needed. -/
+/-- *A module exhausted by an isotypic component is the corresponding power of its type.* If the
+{lean}`S`-isotypic component is all of {lean}`M`, then {lean}`M` is Lie-equivalent to the direct sum
+of {lean}`isotypicMultiplicity K L M S` copies of {lean}`S`. No complete reducibility hypothesis is
+needed. -/
 theorem nonempty_lieModuleEquiv_of_isotypicComponent_eq_top
     (S : Type w₁) [AddCommGroup S] [Module K S] [LieRingModule L S]
     [LieModule K L S] [IsIrreducible K L S]
@@ -199,9 +202,10 @@ theorem nonempty_lieModuleEquiv_of_isotypicComponent_eq_top
   rw [h] at e
   exact ⟨(LieModuleEquiv.ofTop K L M).symm.trans e⟩
 
-/-- **A completely reducible isotypic module is the power of its irreducible type counted by its
-multiplicity.** If every irreducible Lie submodule of `M` is equivalent to `S`, then `M` is
-Lie-equivalent to the direct sum of `isotypicMultiplicity K L M S` copies of `S`. -/
+/-- *A completely reducible isotypic module is the power of its irreducible type counted by its
+multiplicity.* If every irreducible Lie submodule of {lean}`M` is equivalent to {lean}`S`, then
+{lean}`M` is Lie-equivalent to the direct sum of {lean}`isotypicMultiplicity K L M S` copies of
+{lean}`S`. -/
 theorem nonempty_lieModuleEquiv_of_isIsotypicOfType
     (S : Type w₁) [AddCommGroup S] [Module K S] [LieRingModule L S]
     [LieModule K L S] [IsIrreducible K L S]
@@ -210,15 +214,14 @@ theorem nonempty_lieModuleEquiv_of_isIsotypicOfType
   nonempty_lieModuleEquiv_of_isotypicComponent_eq_top (K := K) (L := L) S
     ((isotypicComponent_eq_top_iff S).mpr h)
 
-/-- **The dimension of an isotypic component is the multiplicity times the dimension of its
-type.** For a finite-dimensional Lie module `M` over an algebraically closed field and an
-irreducible `S`, the `S`-isotypic component of `M`
-(`LieModule.isotypicComponent`) has dimension `m · dim S`, where `m` is the multiplicity
-`LieModule.isotypicMultiplicity`.
+/-- *The dimension of an isotypic component is the multiplicity times the dimension of its type.*
+For a finite-dimensional Lie module {lean}`M` over an algebraically closed field and an irreducible
+{lean}`S`, the {lean}`S`-isotypic component of {lean}`M` ({name}`LieModule.isotypicComponent`) has
+dimension $`m \cdot \dim S`, where $`m` is the multiplicity {name}`LieModule.isotypicMultiplicity`.
 
-This is the counted form of the statement that the isotypic component is `S^{⊕ m}`; nothing is
-assumed about `M` beyond finite-dimensionality, since the isotypic component is a sum of copies
-of `S` whether or not `M` itself is completely reducible. -/
+This is the counted form of the statement that the isotypic component is $`S^{\oplus m}`; nothing is
+assumed about {lean}`M` beyond finite-dimensionality, since the isotypic component is a sum of
+copies of {lean}`S` whether or not {lean}`M` itself is completely reducible. -/
 theorem finrank_isotypicComponent (S : Type w₁) [AddCommGroup S] [Module K S] [LieRingModule L S]
     [LieModule K L S] [IsIrreducible K L S] :
     finrank K (isotypicComponent K L M S) = isotypicMultiplicity K L M S * finrank K S := by
@@ -232,10 +235,10 @@ theorem finrank_isotypicComponent (S : Type w₁) [AddCommGroup S] [Module K S] 
   rw [e.toLinearEquiv.finrank_eq, Module.finrank_directSum]
   simp
 
-/-- **A module exhausted by an isotypic component has dimension the multiplicity times the
-dimension of its type.** This is the numerical content of `M ≅ S^{⊕ m}`, and it needs nothing of
-`M` beyond finite-dimensionality: the whole hypothesis is that the `S`-isotypic component is all
-of `M`. -/
+/-- *A module exhausted by an isotypic component has dimension the multiplicity times the dimension
+of its type.* This is the numerical content of $`M \cong S^{\oplus m}`, and it needs nothing of
+{lean}`M` beyond finite-dimensionality: the whole hypothesis is that the {lean}`S`-isotypic
+component is all of {lean}`M`. -/
 theorem finrank_of_isotypicComponent_eq_top (S : Type w₁) [AddCommGroup S] [Module K S]
     [LieRingModule L S] [LieModule K L S] [IsIrreducible K L S]
     (h : isotypicComponent K L M S = ⊤) :
@@ -243,11 +246,12 @@ theorem finrank_of_isotypicComponent_eq_top (S : Type w₁) [AddCommGroup S] [Mo
   rw [← finrank_isotypicComponent (M := M) S, h]
   exact (LieModuleEquiv.ofTop K L M).toLinearEquiv.finrank_eq.symm
 
-/-- **An isotypic module has dimension the multiplicity times the dimension of its type.** This is
-the form a decomposition argument consumes: having checked that every irreducible Lie submodule of
-a completely reducible `M` is equivalent to `S`, the dimension of `M` is `m · dim S` with `m` the
-multiplicity. Complete reducibility enters only to turn the isotypy hypothesis into the
-component-exhausts-`M` hypothesis of `LieModule.finrank_of_isotypicComponent_eq_top`. -/
+/-- *An isotypic module has dimension the multiplicity times the dimension of its type.* This is the
+form a decomposition argument consumes: having checked that every irreducible Lie submodule of a
+completely reducible {lean}`M` is equivalent to {lean}`S`, the dimension of {lean}`M` is
+$`m \cdot \dim S` with $`m` the multiplicity. Complete reducibility enters only to turn the isotypy
+hypothesis into the component-exhausts-{lean}`M` hypothesis of
+{name}`LieModule.finrank_of_isotypicComponent_eq_top`. -/
 theorem finrank_of_isIsotypicOfType (S : Type w₁) [AddCommGroup S] [Module K S]
     [LieRingModule L S] [LieModule K L S] [IsIrreducible K L S]
     [ComplementedLattice (LieSubmodule K L M)] (h : IsIsotypicOfType K L M S) :

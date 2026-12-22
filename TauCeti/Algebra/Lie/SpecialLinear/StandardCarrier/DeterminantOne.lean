@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Scheme
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type A full-weight carrier has determinant one
 
-The standard Chevalley generators of `sl_{r+1}` act as matrix units, so their divided-power
-exponentials are transvections.  The product of the weights of the standard representation is the
-trivial character.  Consequently every generator used to define `TauCeti.SlStd.groupScheme r`
-has determinant one, and the carrier is a closed subgroup scheme of `SL_{r+1}`.
+The standard Chevalley generators of $`sl_{r+1}` act as matrix units, so their divided-power
+exponentials are transvections. The product of the weights of the standard representation is the
+trivial character. Consequently every generator used to define
+{forward_lean}`TauCeti.SlStd.groupScheme r` has determinant one, and the carrier is a closed
+subgroup scheme of $`\operatorname{SL}_{r+1}`.
 
-This is the determinant-one half of identifying the full-weight type `A_r` carrier with the
+This is the determinant-one half of identifying the full-weight type $`A_r` carrier with the
 special linear group scheme.  The reverse inclusion, which requires a generation theorem, is not
 asserted here.
 
 ## Main declarations
 
-* `TauCeti.SlStd.kostantRootSubgroupMatrix_eq_transvection`: the represented type-A root
+* {forward}`TauCeti.SlStd.kostantRootSubgroupMatrix_eq_transvection`: the represented type-A root
   subgroups are the standard elementary transvections.
-* `TauCeti.SlStd.specialLinearDefiningHopfIdeal_le_kostantToralDefiningIdeal`: the
+* {forward}`TauCeti.SlStd.specialLinearDefiningHopfIdeal_le_kostantToralDefiningIdeal`: the
   determinant-one equation belongs to the carrier's defining Hopf ideal.
-* `TauCeti.SlStd.det_eq_one_of_mem_points`: every matrix point of the carrier has determinant one.
-* `TauCeti.SlStd.toSpecialLinear`: the canonical closed immersion from the carrier to
-  `SL_{r+1}`.
-* `TauCeti.SlStd.toSpecialLinear_comp_groupSchemeι`: composing with `SL_{r+1} → GL_{r+1}`
-  recovers the carrier inclusion.
+* {forward}`TauCeti.SlStd.det_eq_one_of_mem_points`: every matrix point of the carrier has
+  determinant one.
+* {forward}`TauCeti.SlStd.toSpecialLinear`: the canonical closed immersion from the carrier to
+  $`\operatorname{SL}_{r+1}`.
+* {forward}`TauCeti.SlStd.toSpecialLinear_comp_groupSchemeι`: composing with
+  $`\operatorname{SL}_{r+1} \to \operatorname{GL}_{r+1}` recovers the carrier inclusion.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 
 public section
@@ -126,9 +131,9 @@ private theorem rootCoordinateMap_determinantGroupLike (k : Fin r ⊕ Fin r) :
       rw [hmatrix, ← Matrix.GeneralLinearGroup.val_det_apply,
         TauCeti.det_transvectionUnit, Units.val_one]
 
-/-- **The determinant-one equation belongs to the defining Hopf ideal of the full-weight type
-`A_r` carrier.** Equivalently, every represented root subgroup and the represented weight torus
-factor through `SL_{r+1}`. -/
+/-- *The determinant-one equation belongs to the defining Hopf ideal of the full-weight type
+$`A_r` carrier.* Equivalently, every represented root subgroup and the represented weight torus
+factor through $`\operatorname{SL}_{r+1}`. -/
 theorem specialLinearDefiningHopfIdeal_le_kostantToralDefiningIdeal :
     SpecialLinear.definingHopfIdeal ℤ (r + 1) ≤
       TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal (rootGenerator r)
@@ -144,7 +149,7 @@ theorem specialLinearDefiningHopfIdeal_le_kostantToralDefiningIdeal :
       (GeneralLinear.weightTorusCoordinateMap_determinantGroupLike (R := ℤ) (weight r)
         (sum_weight_eq_zero r))
 
-/-- Every matrix-valued point of the full-weight type `A_r` carrier has determinant one. -/
+/-- Every matrix-valued point of the full-weight type $`A_r` carrier has determinant one. -/
 theorem det_eq_one_of_mem_points {A : Type*} [CommRing A]
     {g : Matrix.GeneralLinearGroup (Fin (r + 1)) A} (hg : g ∈ points r A) :
     Matrix.GeneralLinearGroup.det g = 1 := by
@@ -180,15 +185,16 @@ theorem det_eq_one_of_mem_points {A : Type*} [CommRing A]
       (GeneralLinear.point_apply_determinantGroupLike ℤ (r + 1) p).symm
     _ = 1 := hpdet
 
-/-- The canonical morphism from the full-weight type `A_r` carrier to `SL_{r+1}`, induced by the
-containment of defining Hopf ideals. -/
+/-- The canonical morphism from the full-weight type $`A_r` carrier to $`\operatorname{SL}_{r+1}`,
+induced by the containment of defining Hopf ideals. -/
 noncomputable def toSpecialLinear : groupScheme r ⟶ SpecialLinear.groupScheme ℤ (r + 1) :=
   CommHopfAlgCat.quotientSpecMapOfLe
       (GeneralLinear.coordinateHopfAlgebra ℤ (r + 1))
       (specialLinearDefiningHopfIdeal_le_kostantToralDefiningIdeal r) ≫
     eqToHom (SpecialLinear.groupScheme_def ℤ (r + 1)).symm
 
-/-- The canonical morphism from the type `A_r` carrier to `SL_{r+1}` is a closed immersion. -/
+/-- The canonical morphism from the type $`A_r` carrier to $`\operatorname{SL}_{r+1}` is a closed
+immersion. -/
 instance isClosedImmersion_toSpecialLinear :
     IsClosedImmersion (toSpecialLinear r).hom.hom.left := by
   rw [toSpecialLinear, CommHopfAlgCat.quotientSpecMapOfLe_def]
@@ -198,8 +204,8 @@ instance isClosedImmersion_toSpecialLinear :
       (specialLinearDefiningHopfIdeal_le_kostantToralDefiningIdeal r))).2
   exact CommHopfAlgCat.quotientMapOfLe_surjective _ _
 
-/-- Including the type `A_r` carrier into `SL_{r+1}` and then into `GL_{r+1}` recovers its
-original ambient closed immersion. -/
+/-- Including the type $`A_r` carrier into $`\operatorname{SL}_{r+1}` and then into
+$`\operatorname{GL}_{r+1}` recovers its original ambient closed immersion. -/
 @[simp]
 theorem toSpecialLinear_comp_groupSchemeι :
     toSpecialLinear r ≫ SpecialLinear.groupSchemeι ℤ (r + 1) = carrierι r := by

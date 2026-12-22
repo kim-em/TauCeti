@@ -8,14 +8,18 @@ module
 public import TauCeti.Algebra.Module.AuslanderReiten.Translate
 public import TauCeti.Algebra.Module.Nakayama.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander–Reiten translate as a kernel
 
-For an arrow `f : P₁ → P₀`, dualizing the quotient defining its transpose gives the exact
-sequence `0 → D Tr(f) → ν(P₁) → ν(P₀)`, where `ν(P) = D Hom_A(P, A)` is the Nakayama module.
-`LinearMap.auslanderReitenTranslateEquivKerNakayama` identifies the translate with this kernel,
-with forward and inverse evaluation formulas.
+For an arrow $`f : P_1 \to P_0`, dualizing the quotient defining its transpose gives the exact
+sequence $`0 \to D \operatorname{Tr}(f) \to \nu(P_1) \to \nu(P_0)`, where
+$`\nu(P) = D \operatorname{Hom}_A(P, A)` is the Nakayama module.
+{forward}`LinearMap.auslanderReitenTranslateEquivKerNakayama` identifies the translate with this
+kernel, with forward and inverse evaluation formulas.
 
 When the arrow belongs to a finite projective presentation over an algebra over a field,
 both Nakayama modules are injective. Thus this sequence gives an injective copresentation of
@@ -24,12 +28,12 @@ No minimality, exactness, or projectivity is needed for the kernel identificatio
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 
 The exactness proof uses Mathlib's
-`LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective` and
-`LinearMap.ker_dualMap_eq_dualAnnihilator_range`, applied to the transpose quotient.
+{name}`LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective` and
+{name}`LinearMap.ker_dualMap_eq_dualAnnihilator_range`, applied to the transpose quotient.
 -/
 
 public section
@@ -44,7 +48,7 @@ variable {k : Type u} {A : Type v} [CommRing k] [Ring A] [Algebra k A]
   {P₀ : Type w} {P₁ : Type z} [AddCommGroup P₀] [Module A P₀]
   [AddCommGroup P₁] [Module A P₁]
 
-/-- The canonical embedding of `D Tr(f)` into `ν(P₁)`, obtained by dualizing the
+/-- The canonical embedding of $`D\operatorname{Tr}(f)` into $`\nu(P_1)`, obtained by dualizing the
 quotient onto the transpose. -/
 def auslanderReitenTranslateToNakayama (f : P₁ →ₗ[A] P₀) :
     AuslanderReitenTranslate k k f →ₗ[A] NakayamaModule k A P₁ where
@@ -77,7 +81,7 @@ theorem auslanderReitenTranslateToNakayama_injective (f : P₁ →ₗ[A] P₀) :
     LinearMap.coe_restrictScalars] using
     congrArg (fun χ ↦ NakayamaModule.equivDual k A P₁ χ ψ) h
 
-/-- The image of the translate in `ν(P₁)` is exactly the kernel of `ν(f)`. -/
+/-- The image of the translate in $`\nu(P_1)` is exactly the kernel of $`\nu(f)`. -/
 theorem exact_auslanderReitenTranslateToNakayama_nakayamaMap (f : P₁ →ₗ[A] P₀) :
     Function.Exact (auslanderReitenTranslateToNakayama (k := k) f) f.nakayamaMap := by
   let q := (AuslanderReitenTranspose.mk f).restrictScalars k
@@ -107,7 +111,8 @@ theorem exact_auslanderReitenTranslateToNakayama_nakayamaMap (f : P₁ →ₗ[A]
     simpa only [LinearMap.lcomp_apply', map_zero] using
       congrArg (MatlisDual.equivLinearMap k k _ χ) (AuslanderReitenTranspose.mk_lcomp f ψ)
 
-/-- The canonical algebra-linear identification of `D Tr(f)` with the kernel of `ν(f)`. -/
+/-- The canonical algebra-linear identification of $`D\operatorname{Tr}(f)` with the kernel of
+$`\nu(f)`. -/
 noncomputable def auslanderReitenTranslateEquivKerNakayama (f : P₁ →ₗ[A] P₀) :
     AuslanderReitenTranslate k k f ≃ₗ[A] LinearMap.ker (f.nakayamaMap (k := k)) :=
   LinearEquiv.ofBijective

@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.HopfAlgebra
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Antipode
 
+set_option doc.verso true
+
 /-!
 # The order filtration of a Kostant integral form
 
 Intersecting the rational PBW filtration with a Kostant integral form gives an exhaustive
 multiplicative filtration by integral submodules. The integral Hopf antipode preserves order;
-on order `n` its leading action is multiplication by `(-1)^n`.
+on order $`n` its leading action is multiplication by $`(-1)^n`.
 
 This is the inherited order filtration, not the word filtration in the divided-power generators
 (which would put every divided power in degree one). No integral PBW basis, freeness of the
@@ -23,8 +25,8 @@ also retains any central toral directions supplied among the Cartan vectors.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26–27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26–27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -39,13 +41,13 @@ attribute [local instance] TauCeti.moduleNNRat
 local notation "U" => _root_.UniversalEnvelopingAlgebra ℚ L
 local notation "K" => kostantForm e h
 
-/-- The elements of a Kostant integral form of rational PBW order at most `n`. -/
+/-- The elements of a Kostant integral form of rational PBW order at most {lean}`n`. -/
 noncomputable def kostantFiltration (n : ℕ) : Submodule ℤ K :=
   ((pbwFiltration ℚ L n).restrictScalars ℤ).comap
     (kostantForm e h).subtype.toIntAlgHom.toLinearMap
 
-/-- An integral element has order at most `n` exactly when its rational image has PBW degree
-at most `n`. -/
+/-- An integral element has order at most {lean}`n` exactly when its rational image has PBW degree
+at most {lean}`n`. -/
 @[simp]
 theorem mem_kostantFiltration {n : ℕ} {a : K} :
     a ∈ kostantFiltration e h n ↔ (a : U) ∈ pbwFiltration ℚ L n :=
@@ -114,8 +116,8 @@ theorem antipode_mem_kostantFiltration_iff (a : K) (n : ℕ) :
   rw [mem_kostantFiltration, mem_kostantFiltration, coe_antipode_kostantForm,
     antipode_mem_pbwFiltration_iff]
 
-/-- On integral order `n + 1`, the antipode has leading sign `(-1)^(n + 1)`; the difference
-has order at most `n`. In particular this is an integral lower-order error, not just a
+/-- On integral order $`n + 1`, the antipode has leading sign $`(-1)^{n + 1}`; the difference
+has order at most {lean}`n`. In particular this is an integral lower-order error, not just a
 rational congruence. -/
 theorem antipode_sub_neg_one_pow_smul_mem_kostantFiltration {n : ℕ} {a : K}
     (ha : a ∈ kostantFiltration e h (n + 1)) :

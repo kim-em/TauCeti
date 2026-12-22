@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Connected
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive subgroup generated over a field in the type-Dₙ spin carrier
 
-For `4 ≤ n`, the `n` positive numbered simple-root subgroups and the rank-`n` weight torus of the
-full-weight type-`Dₙ` spin carrier generate a closed subgroup of the generated spin group. Its
-coordinate algebra is the quotient of the coordinate algebra of `GL_(2^n)` by the largest Hopf
-ideal killed by those `n + 1` coordinate maps. Over any field this positive subgroup is smooth and
-geometrically connected. Restriction of the generated spin group's coordinates to it is
-surjective, and the positive root and torus maps factor through it.
+For $`4 \le n`, the $`n` positive numbered simple-root subgroups and the rank-$`n` weight torus of
+the full-weight type-$`D_n` spin carrier generate a closed subgroup of the generated spin group. Its
+coordinate algebra is the quotient of the coordinate algebra of $`\operatorname{GL}_{2^n}` by the
+largest Hopf ideal killed by those $`n + 1` coordinate maps. Over any field this positive subgroup
+is smooth and geometrically connected. Restriction of the generated spin group's coordinates to it
+is surjective, and the positive root and torus maps factor through it.
 
 This construction generates the subgroup over the chosen ground ring. It is not identified with
 the specialization of an integral positive subgroup, or with a Borel subgroup of the pinned simply
-connected group scheme of type `Dₙ`.
+connected group scheme of type $`D_n`.
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.definingIdeal`: the common kernel of the positive
-  root and weight-torus coordinate maps in the coordinate algebra of `GL_(2^n)`.
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.carrierDefiningIdeal`: the same subgroup as a
-  closed subgroup of the generated spin group.
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.smooth_coordinateHopfAlgebra` and
-  `TauCeti.TypeDSpinCarrier.Generated.Positive.geometricallyConnected_coordinateHopfAlgebra`:
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.definingIdeal`: the common kernel of the
+  positive root and weight-torus coordinate maps in the coordinate algebra of
+  $`\operatorname{GL}_{2^n}`.
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.carrierDefiningIdeal`: the same subgroup as
+  a closed subgroup of the generated spin group.
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.smooth_coordinateHopfAlgebra` and
+  {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.geometricallyConnected_coordinateHopfAlgebra`:
   smoothness and geometric connectedness over every field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.h and Chapter 17.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–28.
-* The construction follows `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.Basic`.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h and Chapter 17.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–28.
+* The construction follows
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.Basic`.
 -/
 
 public section
@@ -62,7 +67,7 @@ abbrev generatorIndex : Fin n ⊕ Unit → (Fin n ⊕ Fin n) ⊕ Unit
 abbrev generatorCodomain (j : Fin n ⊕ Unit) : CommHopfAlgCat A :=
   generatorCoordinateAlgebra n A (generatorIndex n j)
 
-/-- The positive root and weight-torus coordinate maps into `GL_(2^n)`. -/
+/-- The positive root and weight-torus coordinate maps into $`\operatorname{GL}_{2^n}`. -/
 def generator (j : Fin n ⊕ Unit) :
     GeneralLinear.coordinateHopfAlgebra A (dimension n) ⟶ generatorCodomain n A j :=
   generatorCoordinateMap n hn A (generatorIndex n j)
@@ -75,9 +80,10 @@ theorem generator_inl (i : Fin n) :
 theorem generator_inr : generator n hn A (.inr ()) = generatorCoordinateMap n hn A (.inr ()) :=
   (rfl)
 
-/-- The largest Hopf ideal in the `GL_(2^n)` coordinate algebra killed by the positive numbered
-root coordinate maps and the weight-torus coordinate map. It defines the smallest closed subgroup
-containing those roots and the torus, as characterized by `le_definingIdeal_iff`. -/
+/-- The largest Hopf ideal in the $`\operatorname{GL}_{2^n}` coordinate algebra killed by the
+positive numbered root coordinate maps and the weight-torus coordinate map. It defines the smallest
+closed subgroup containing those roots and the torus, as characterized by
+{forward}`le_definingIdeal_iff`. -/
 abbrev definingIdeal : HopfIdeal A (GeneralLinear.coordinateHopfAlgebra A (dimension n)) :=
   CommHopfAlgCat.commonKernelHopfIdeal (generator n hn A)
 
@@ -105,7 +111,8 @@ theorem generatedDefiningIdeal_le : generatedDefiningIdeal n hn A ≤ definingId
       (le_generatedDefiningIdeal_iff n hn A _).mp le_rfl (.inr ())⟩
 
 /-- The coordinate Hopf algebra of the positive subgroup generated over the ground ring. It is the
-quotient of the `GL_(2^n)` coordinate algebra by the common-kernel ideal `definingIdeal`. -/
+quotient of the $`\operatorname{GL}_{2^n}` coordinate algebra by the common-kernel ideal
+{name}`definingIdeal`. -/
 abbrev coordinateHopfAlgebra : CommHopfAlgCat A :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (dimension n))
     (definingIdeal n hn A)

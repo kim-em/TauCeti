@@ -8,29 +8,31 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.DiagonalCartan
 import TauCeti.Algebra.Lie.GeneralLinear.RootSpace
 
+set_option doc.verso true
+
 /-!
 # Root-space coordinates for the split odd orthogonal Lie algebra
 
-The standard coordinates of the split type-B module have weights `0`, `εᵢ`, and `-εᵢ`.
-An ambient matrix entry therefore has weight equal to its row weight minus its column weight.
-This file characterizes generalized root-space membership by those entry weights. These computations
-are the coordinate input for classifying the roots and matching them to the abstract type-B root
-datum.
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.AllGenerators` locates all five standard root-generator
-families in their root spaces.
+The standard coordinates of the split type-B module have weights $`0`, $`\varepsilon_i`, and
+$`-\varepsilon_i`. An ambient matrix entry therefore has weight equal to its row weight minus its
+column weight. This file characterizes generalized root-space membership by those entry weights.
+These computations are the coordinate input for classifying the roots and matching them to the
+abstract type-B root datum.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.AllGenerators` locates all five standard
+root-generator families in their root spaces.
 
 Generalized root spaces are honest simultaneous eigenspaces over a reduced ring. Over a domain,
 a root vector is supported exactly on entries of the requested weight. Neither statement
 requires characteristic zero or invertibility of two.
 
 The diagonal-operator argument follows the existing type-D construction in
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Space`, reusing the ambient diagonal action from
-`TauCeti.Algebra.Lie.GeneralLinear.RootSpace`.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Space`, reusing the ambient diagonal
+action from {module}`TauCeti.Algebra.Lie.GeneralLinear.RootSpace`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8, 12.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8, 12.
 -/
 
 public section
@@ -44,7 +46,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {K ι : Type*} [CommRing K] [DecidableEq ι] [Fintype ι]
 
 /-- The coordinate weight in the split odd orthogonal module: zero in the middle, followed by
-`εᵢ` and `-εᵢ` on the paired isotropic summands. -/
+$`\varepsilon_i` and $`-\varepsilon_i` on the paired isotropic summands. -/
 noncomputable def typeBCoordinateWeight (a : Unit ⊕ ι ⊕ ι) :
     Module.Dual K (typeBDiagonalCartan K ι) :=
   match a with
@@ -56,11 +58,11 @@ noncomputable def typeBCoordinateWeight (a : Unit ⊕ ι ⊕ ι) :
 @[simp] theorem typeBCoordinateWeight_inl (i : Unit) :
     typeBCoordinateWeight (K := K) (ι := ι) (.inl i) = 0 := (rfl)
 
-/-- The first isotropic summand has coordinate weights `εᵢ`. -/
+/-- The first isotropic summand has coordinate weights $`\varepsilon_i`. -/
 @[simp] theorem typeBCoordinateWeight_inr_inl (i : ι) :
     typeBCoordinateWeight (K := K) (.inr (.inl i)) = typeBEpsilon i := (rfl)
 
-/-- The second isotropic summand has coordinate weights `-εᵢ`. -/
+/-- The second isotropic summand has coordinate weights $`-\varepsilon_i`. -/
 @[simp] theorem typeBCoordinateWeight_inr_inr (i : ι) :
     typeBCoordinateWeight (K := K) (.inr (.inr i)) = -typeBEpsilon i := (rfl)
 
@@ -82,45 +84,45 @@ noncomputable def typeBMatrixWeight (a b : Unit ⊕ ι ⊕ ι) :
 theorem typeBMatrixWeight_def (a b : Unit ⊕ ι ⊕ ι) :
     typeBMatrixWeight (K := K) a b = typeBCoordinateWeight a - typeBCoordinateWeight b := (rfl)
 
-/-- The middle-to-positive entry has weight `-εⱼ`. -/
+/-- The middle-to-positive entry has weight $`-\varepsilon_j`. -/
 @[simp] theorem typeBMatrixWeight_inl_inr_inl (u : Unit) (j : ι) :
     typeBMatrixWeight (K := K) (.inl u) (.inr (.inl j)) = -typeBEpsilon j := by
   simp [typeBMatrixWeight]
 
-/-- The middle-to-negative entry has weight `εⱼ`. -/
+/-- The middle-to-negative entry has weight $`\varepsilon_j`. -/
 @[simp] theorem typeBMatrixWeight_inl_inr_inr (u : Unit) (j : ι) :
     typeBMatrixWeight (K := K) (.inl u) (.inr (.inr j)) = typeBEpsilon j := by
   simp [typeBMatrixWeight]
 
-/-- The positive-to-middle entry has weight `εᵢ`. -/
+/-- The positive-to-middle entry has weight $`\varepsilon_i`. -/
 @[simp] theorem typeBMatrixWeight_inr_inl_inl (i : ι) (u : Unit) :
     typeBMatrixWeight (K := K) (.inr (.inl i)) (.inl u) = typeBEpsilon i := by
   simp [typeBMatrixWeight]
 
-/-- The positive-to-positive entry has weight `εᵢ - εⱼ`. -/
+/-- The positive-to-positive entry has weight $`\varepsilon_i - \varepsilon_j`. -/
 @[simp] theorem typeBMatrixWeight_inr_inl_inr_inl (i j : ι) :
     typeBMatrixWeight (K := K) (.inr (.inl i)) (.inr (.inl j)) =
       typeBEpsilon i - typeBEpsilon j := by
   simp [typeBMatrixWeight]
 
-/-- The positive-to-negative entry has weight `εᵢ + εⱼ`. -/
+/-- The positive-to-negative entry has weight $`\varepsilon_i + \varepsilon_j`. -/
 @[simp] theorem typeBMatrixWeight_inr_inl_inr_inr (i j : ι) :
     typeBMatrixWeight (K := K) (.inr (.inl i)) (.inr (.inr j)) =
       typeBEpsilon i + typeBEpsilon j := by
   simp [typeBMatrixWeight]
 
-/-- The negative-to-middle entry has weight `-εᵢ`. -/
+/-- The negative-to-middle entry has weight $`-\varepsilon_i`. -/
 @[simp] theorem typeBMatrixWeight_inr_inr_inl (i : ι) (u : Unit) :
     typeBMatrixWeight (K := K) (.inr (.inr i)) (.inl u) = -typeBEpsilon i := by
   simp [typeBMatrixWeight]
 
-/-- The negative-to-positive entry has weight `-(εᵢ + εⱼ)`. -/
+/-- The negative-to-positive entry has weight $`-(\varepsilon_i + \varepsilon_j)`. -/
 @[simp] theorem typeBMatrixWeight_inr_inr_inr_inl (i j : ι) :
     typeBMatrixWeight (K := K) (.inr (.inr i)) (.inr (.inl j)) =
       -(typeBEpsilon i + typeBEpsilon j) := by
   simp [typeBMatrixWeight, sub_eq_add_neg, add_comm]
 
-/-- The negative-to-negative entry has weight `εⱼ - εᵢ`. -/
+/-- The negative-to-negative entry has weight $`\varepsilon_j - \varepsilon_i`. -/
 @[simp] theorem typeBMatrixWeight_inr_inr_inr_inr (i j : ι) :
     typeBMatrixWeight (K := K) (.inr (.inr i)) (.inr (.inr j)) =
       typeBEpsilon j - typeBEpsilon i := by
@@ -192,7 +194,7 @@ theorem rootSpace_typeBDiagonalCartan_eq_weightSpace
   exact Subtype.ext hA
 
 /-- The diagonal Cartan acts on each ambient matrix entry through its signed coordinate-difference
-weight. The matrix need not itself lie in the type-`B` subalgebra. -/
+weight. The matrix need not itself lie in the type-$`B` subalgebra. -/
 @[simp]
 theorem typeBDiagonalCartan_lie_apply (A : typeBDiagonalCartan K ι)
     (X : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) (a b : Unit ⊕ ι ⊕ ι) :
@@ -240,7 +242,8 @@ theorem rootSpace_typeBDiagonalCartan_apply_eq_zero_of_isRegular
       ev_apply] using hk
   exact (isRegular_iff_eq_zero_of_mul.mp (hreg.pow k)).1 _ hab
 
-/-- A type-`B` matrix supported on entries of weight `χ` belongs to the `χ` root space. -/
+/-- A type-$`B` matrix supported on entries of weight {lean}`χ` belongs to the {lean}`χ` root space.
+-/
 theorem mem_rootSpace_typeBDiagonalCartan_of_forall
     {χ : Module.Dual K (typeBDiagonalCartan K ι)}
     {X : LieAlgebra.Orthogonal.typeB ι K}
@@ -259,8 +262,8 @@ theorem mem_rootSpace_typeBDiagonalCartan_of_forall
   · rw [congrArg (fun f : Module.Dual K (typeBDiagonalCartan K ι) => f A) hab]
   · rw [h a b hab, mul_zero, mul_zero]
 
-/-- Over a domain, a matrix in the split type-`B` Lie algebra belongs to the root space of `χ`
-exactly when all entries whose signed coordinate difference is not `χ` vanish. -/
+/-- Over a domain, a matrix in the split type-$`B` Lie algebra belongs to the root space of
+{lean}`χ` exactly when all entries whose signed coordinate difference is not {lean}`χ` vanish. -/
 @[simp]
 theorem mem_rootSpace_typeBDiagonalCartan_iff
     [IsDomain K]

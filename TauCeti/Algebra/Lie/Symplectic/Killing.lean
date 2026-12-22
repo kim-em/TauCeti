@@ -17,60 +17,70 @@ import TauCeti.Algebra.Lie.SkewAdjoint
 import TauCeti.Algebra.Lie.SkewAdjoint.BaseChange
 import TauCeti.Algebra.Lie.SkewAdjoint.Killing
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Killing form of the symplectic Lie algebra
 
-The standard module `l ⊕ l → K` of the symplectic Lie algebra `LieAlgebra.Symplectic.sp l K` is
-irreducible over every field, as soon as `l` is nonempty. In characteristic zero it follows that
-`sp l K` has trivial radical, so by Cartan's criterion its Killing form is nondegenerate. Over an
-algebraically closed field the standard module is faithful, trace-free and irreducible, and
-`LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful` applies; over an arbitrary field of
-characteristic zero, `sp l K` becomes the symplectic Lie algebra of an algebraic closure after
-extension of scalars (`TauCeti.skewAdjointMatricesLieSubalgebraBaseChangeEquiv`), and triviality
-of the radical descends (`LieAlgebra.hasTrivialRadical_baseChange_iff`). This descent follows the
-orthogonal case, `TauCeti.hasTrivialRadical_so` in `TauCeti/Algebra/Lie/Orthogonal/Killing.lean`.
+The standard module $`l \oplus l \to K` of the symplectic Lie algebra $`\operatorname{sp}(l, K)`
+({name}`LieAlgebra.Symplectic.sp`) is irreducible over every field, as soon as $`l` is nonempty. In
+characteristic zero it follows that $`\operatorname{sp}(l, K)` has trivial radical, so by Cartan's
+criterion its Killing form is nondegenerate. Over an algebraically closed field the standard module
+is faithful, trace-free and irreducible, and
+{name}`LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful` applies; over an arbitrary field
+of characteristic zero, $`\operatorname{sp}(l, K)` becomes the symplectic Lie algebra of an
+algebraic closure after extension of scalars
+({name}`TauCeti.skewAdjointMatricesLieSubalgebraBaseChangeEquiv`), and triviality of the radical
+descends ({name}`LieAlgebra.hasTrivialRadical_baseChange_iff`). This descent follows the orthogonal
+case, {name (scope := "TauCeti.Algebra.Lie.Orthogonal.Killing")}`TauCeti.hasTrivialRadical_so` in
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.Killing`.
 
-The irreducibility argument uses the elements `v ↦ ω(a, v) a` and `v ↦ ω(a, v) b + ω(b, v) a`
-of `sp l K`, where `ω(x, y) = x ⬝ᵥ (J *ᵥ y)` is the standard alternating form. Given a nonzero
-`v`, choose `a` with `ω(a, v) = 1`. The first element sends `v` to `a`, and the second, for
-`b = w`, sends `v` to `w` plus a multiple of `a`, so a Lie submodule containing `v` contains every
-vector.
+The irreducibility argument uses the elements $`v \mapsto \omega(a, v) a` and
+$`v \mapsto \omega(a, v) b + \omega(b, v) a` of $`\operatorname{sp}(l, K)`, where
+$`\omega(x, y) = x \cdot (J y)` is the standard alternating form. Given a nonzero $`v`, choose $`a`
+with $`\omega(a, v) = 1`. The first element sends $`v` to $`a`, and the second, for $`b = w`, sends
+$`v` to $`w` plus a multiple of $`a`, so a Lie submodule containing $`v` contains every vector.
 
-The Killing form itself is explicit. For `n = card l`, so that `sp l K ⊆ gl (2 n) K`, it is
+The Killing form itself is explicit. For $`n = \operatorname{card} l`, so that
+$`sp l K \subseteq gl (2 n) K`, it is
 
-`κ(X, Y) = (2 n + 2) trace (X * Y)`
+$`\kappa(X, Y) = (2 n + 2) \operatorname{trace}(X Y)`
 
-over every field of characteristic other than two. Since `Jᵀ = -J`, this is the case `ε = -1` of
-the Killing form `(m - 2 ε) trace (X * Y)` of the Lie algebra of `m × m` matrices skew-adjoint for
-an invertible `J` with `Jᵀ = ε • J` (`TauCeti.killingForm_skewAdjointMatricesLieSubalgebra_apply`).
+over every field of characteristic other than two. Since $`J^T = -J`, this is the case
+$`\varepsilon = -1` of the Killing form $`(m - 2 \varepsilon) \operatorname{trace}(X Y)` of the Lie
+algebra of $`m \times m` matrices skew-adjoint for an invertible $`J` with
+$`J^T = \varepsilon \cdot J` ({name}`TauCeti.killingForm_skewAdjointMatricesLieSubalgebra_apply`).
 
-Composed with the involution `θ X = -Xᵀ` (`LieAlgebra.Symplectic.cartanInvolution`), this gives
-`-κ(X, θ X) = (2 n + 2) trace (X * Xᵀ)`, the sum of the squares of the entries of `X` times
-`2 n + 2`. Over an ordered field it is positive for every nonzero `X`: the symmetric form
-`(X, Y) ↦ -κ(X, θ Y)` is positive definite, so `θ` is a Cartan involution of the real symplectic
-Lie algebra.
+Composed with the involution $`\theta X = -X^T` ({name}`LieAlgebra.Symplectic.cartanInvolution`),
+this gives $`-\kappa(X, \theta X) = (2 n + 2) \operatorname{trace}(X X^T)`, the sum of the squares
+of the entries of $`X` times $`2 n + 2`. Over an ordered field it is positive for every nonzero
+$`X`: the symmetric form $`(X, Y) \mapsto -\kappa(X, \theta Y)` is positive definite, so $`\theta`
+is a Cartan involution of the real symplectic Lie algebra.
 
 ## Main results
 
-* `TauCeti.isIrreducible_sp_standard`: the standard module of `sp l K` is irreducible.
-* `TauCeti.hasTrivialRadical_sp`: `sp l K` has trivial radical over every field of characteristic
-  zero; in particular its Killing form is nondegenerate.
-* `LinearMap.BilinForm.IsAlt.hasTrivialRadical_skewAdjointLieSubalgebra`: the same for the Lie
-  algebra of skew-adjoint endomorphisms of any nondegenerate alternating form.
-* `LieAlgebra.Symplectic.killingForm_apply`: `κ(X, Y) = (2 n + 2) trace (X * Y)` on `sp l K`.
-* `LieAlgebra.Symplectic.killingForm_cartanInvolution_apply`:
-  `κ(X, θ Y) = -((2 n + 2) trace (X * Yᵀ))`.
-* `LieAlgebra.Symplectic.killingForm_cartanInvolution_self_neg`: `κ(X, θ X) < 0` for nonzero `X`
-  over an ordered field.
-* `LieAlgebra.Symplectic.isCartanInvolution_cartanInvolution`: `θ` is a Cartan involution
-  (`LieEquiv.IsCartanInvolution`) over an ordered field.
+* {forward}`TauCeti.isIrreducible_sp_standard`: the standard module of $`\operatorname{sp}(l, K)` is
+  irreducible.
+* {forward}`TauCeti.hasTrivialRadical_sp`: $`\operatorname{sp}(l, K)` has trivial radical over every
+  field of characteristic zero; in particular its Killing form is nondegenerate.
+* {forward}`LinearMap.BilinForm.IsAlt.hasTrivialRadical_skewAdjointLieSubalgebra`: the same for the
+  Lie algebra of skew-adjoint endomorphisms of any nondegenerate alternating form.
+* {forward}`LieAlgebra.Symplectic.killingForm_apply`:
+  $`\kappa(X, Y) = (2 n + 2) \operatorname{trace}(X Y)` on $`\operatorname{sp}(l, K)`.
+* {forward}`LieAlgebra.Symplectic.killingForm_cartanInvolution_apply`:
+  $`\kappa(X, \theta Y) = -((2 n + 2) \operatorname{trace}(X Y^T))`.
+* {forward}`LieAlgebra.Symplectic.killingForm_cartanInvolution_self_neg`: $`\kappa(X, \theta X) < 0`
+  for nonzero $`X` over an ordered field.
+* {forward}`LieAlgebra.Symplectic.isCartanInvolution_cartanInvolution`: $`\theta` is a Cartan
+  involution ({name}`LieEquiv.IsCartanInvolution`) over an ordered field.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory*, Lecture 16 (the symplectic Lie algebras).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§1.2, 5 and 19.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* W. Fulton and J. Harris, _Representation Theory_, Lecture 16 (the symplectic Lie algebras).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§1.2, 5 and 19.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Chapter I (the Killing forms of the classical Lie algebras) and
   Chapter VI, Section 1 (Cartan involutions).
 -/
@@ -90,8 +100,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The rank-one symplectic matrix `v ↦ ω(a, v) a` attached to a vector, where `ω` is the
-standard alternating form. -/
+/-- The rank-one symplectic matrix $`v \mapsto \omega(a, v) a` attached to a vector, where $`\omega`
+is the standard alternating form. -/
 private def rankOneMatrix (a : l ⊕ l → R) : Matrix (l ⊕ l) (l ⊕ l) R :=
   vecMulVec a (a ᵥ* J l R)
 
@@ -103,8 +113,8 @@ private theorem rankOneMatrix_mulVec (a v : l ⊕ l → R) :
     rankOneMatrix a *ᵥ v = ((a ᵥ* J l R) ⬝ᵥ v) • a := by
   simp [rankOneMatrix, vecMulVec_mulVec]
 
-/-- The symplectic matrix `v ↦ ω(a, v) b + ω(b, v) a` attached to two vectors, where `ω` is the
-standard alternating form. -/
+/-- The symplectic matrix $`v \mapsto \omega(a, v) b + \omega(b, v) a` attached to two vectors,
+where $`\omega` is the standard alternating form. -/
 private def symmetricMatrix (a b : l ⊕ l → R) : Matrix (l ⊕ l) (l ⊕ l) R :=
   vecMulVec b (a ᵥ* J l R) + vecMulVec a (b ᵥ* J l R)
 
@@ -125,7 +135,7 @@ section Field
 
 variable {K : Type*} [Field K] [Nonempty l]
 
-/-- **The standard module of the symplectic Lie algebra is irreducible** over every field, for a
+/-- *The standard module of the symplectic Lie algebra is irreducible* over every field, for a
 nonempty index type. -/
 instance isIrreducible_sp_standard :
     IsIrreducible K (Symplectic.sp l K) (l ⊕ l → K) := by
@@ -157,7 +167,7 @@ section CharZero
 
 variable (K : Type*) [Field K] [CharZero K]
 
-/-- **The symplectic Lie algebra has trivial radical** over every field of characteristic zero.
+/-- *The symplectic Lie algebra has trivial radical* over every field of characteristic zero.
 By Cartan's criterion its Killing form is then nondegenerate. -/
 instance hasTrivialRadical_sp : HasTrivialRadical K (Symplectic.sp l K) := by
   let A := AlgebraicClosure K
@@ -176,9 +186,10 @@ instance hasTrivialRadical_sp : HasTrivialRadical K (Symplectic.sp l K) := by
   exact (hasTrivialRadical_baseChange_iff K (Symplectic.sp l K) A).mp this
 
 variable {K} in
-/-- **The skew-adjoint endomorphisms of a nondegenerate alternating form have trivial radical**
-over every field of characteristic zero: a basis in which the form has matrix `J` identifies their
-Lie algebra with `sp (Fin m) K`. By Cartan's criterion its Killing form is then nondegenerate. -/
+/-- *The skew-adjoint endomorphisms of a nondegenerate alternating form have trivial radical* over
+every field of characteristic zero: a basis in which the form has matrix $`J` identifies their Lie
+algebra with $`\operatorname{sp}(\operatorname{Fin}(m), K)` ({name}`LieAlgebra.Symplectic.sp`). By
+Cartan's criterion its Killing form is then nondegenerate. -/
 theorem _root_.LinearMap.BilinForm.IsAlt.hasTrivialRadical_skewAdjointLieSubalgebra {V : Type*}
     [AddCommGroup V] [Module K V] [FiniteDimensional K V] {B : LinearMap.BilinForm K V}
     (hB : B.IsAlt) (hnd : B.Nondegenerate) : HasTrivialRadical K (skewAdjointLieSubalgebra B) := by
@@ -204,9 +215,9 @@ section Field
 
 variable {K : Type*} [Field K] [NeZero (2 : K)]
 
-/-- **The Killing form of the symplectic Lie algebra**: for `n = card l`, so that
-`sp l K ⊆ gl (2 n) K`, it is `κ(X, Y) = (2 n + 2) trace (X * Y)`, over every field of
-characteristic other than two. -/
+/-- *The Killing form of the symplectic Lie algebra*: for $`n = \operatorname{card} l`, so that
+$`sp l K \subseteq gl (2 n) K`, it is $`\kappa(X, Y) = (2 n + 2) \operatorname{trace}(X Y)`, over
+every field of characteristic other than two. -/
 theorem killingForm_apply (X Y : sp l K) :
     killingForm K (sp l K) X Y =
       (2 * Fintype.card l + 2) * ((X : Matrix (l ⊕ l) (l ⊕ l) K) * Y).trace := by
@@ -218,16 +229,16 @@ theorem killingForm_apply (X Y : sp l K) :
   push_cast
   ring
 
-/-- The Killing form of `sp l K` twisted by the involution `θ Y = -Yᵀ`:
-`κ(X, θ Y) = -((2 n + 2) trace (X * Yᵀ))`. -/
+/-- The Killing form of {lean}`sp l K` twisted by the involution $`\theta Y = -Y^T`:
+$`\kappa(X, \theta Y) = -((2 n + 2) \operatorname{trace}(X Y^T))`. -/
 theorem killingForm_cartanInvolution_apply (X Y : sp l K) :
     killingForm K (sp l K) X (cartanInvolution l K Y) =
       -((2 * Fintype.card l + 2) *
         ((X : Matrix (l ⊕ l) (l ⊕ l) K) * (Y : Matrix (l ⊕ l) (l ⊕ l) K)ᵀ).trace) := by
   rw [killingForm_apply, coe_cartanInvolution, mul_neg, trace_neg, mul_neg]
 
-/-- **The Cartan metric of `sp l K`**: the twisted Killing form `-κ(X, θ Y)` of the involution
-`θ Y = -Yᵀ` is `(2 n + 2) trace (X * Yᵀ)`. -/
+/-- *The Cartan metric of {lean}`sp l K`*: the twisted Killing form $`-\kappa(X, \theta Y)` of the
+involution $`\theta Y = -Y^T` is $`(2 n + 2) \operatorname{trace}(X Y^T)`. -/
 theorem twistedKillingForm_cartanInvolution_apply (X Y : sp l K) :
     (cartanInvolution l K).twistedKillingForm X Y =
       (2 * Fintype.card l + 2) *
@@ -236,8 +247,9 @@ theorem twistedKillingForm_cartanInvolution_apply (X Y : sp l K) :
 
 end Field
 
-/-- Over an ordered field, `κ(X, θ X) < 0` for every nonzero `X ∈ sp l K`, where `θ X = -Xᵀ`,
-since `-κ(X, θ X)` is `2 n + 2` times the sum of the squares of the entries of `X`. -/
+/-- Over an ordered field, $`\kappa(X, \theta X) < 0` for every nonzero $`X \in sp l K`, where
+$`\theta X = -X^T`, since $`-\kappa(X, \theta X)` is $`2 n + 2` times the sum of the squares of the
+entries of {lean}`X`. -/
 theorem killingForm_cartanInvolution_self_neg {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {X : sp l K} (hX : X ≠ 0) :
     killingForm K (sp l K) X (cartanInvolution l K X) < 0 := by
@@ -246,7 +258,7 @@ theorem killingForm_cartanInvolution_self_neg {K : Type*} [Field K] [LinearOrder
     Matrix.trace_mul_transpose_pos (fun h ↦ hX (Subtype.ext h))
   positivity
 
-/-- **`θ X = -Xᵀ` is a Cartan involution of `sp l K`** over an ordered field. -/
+/-- *$`\theta X = -X^T` is a Cartan involution of {lean}`sp l K`* over an ordered field. -/
 theorem isCartanInvolution_cartanInvolution {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] : (cartanInvolution l K).IsCartanInvolution :=
   LieEquiv.isCartanInvolution_iff.mpr

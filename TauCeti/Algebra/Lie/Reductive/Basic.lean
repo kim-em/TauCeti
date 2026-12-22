@@ -25,135 +25,149 @@ import TauCeti.Algebra.Lie.AdjointAction.Basic
 import TauCeti.Algebra.Lie.Killing.Basic
 import TauCeti.Algebra.Lie.Perfect
 import TauCeti.Algebra.Lie.SemiDirect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductive Lie algebras: the structure theorem
 
-A finite-dimensional Lie algebra `L` over a field of characteristic zero is **reductive** when its
-solvable radical is its centre, Mathlib's `LieAlgebra.HasCentralRadical`. This file proves that a
-reductive Lie algebra is spanned by its centre and its derived ideal,
+A finite-dimensional Lie algebra $`L` over a field of characteristic zero is *reductive* when its
+solvable radical is its centre, Mathlib's {name}`LieAlgebra.HasCentralRadical`. This file proves
+that a reductive Lie algebra is spanned by its centre and its derived ideal,
 
-`center K L ⊔ ⁅L, L⁆ = ⊤`  (`TauCeti.sup_center_derivedSeries_eq_top`),
+$`\operatorname{center}(K, L) \sqcup [L, L] = \top`
+({forward}`TauCeti.sup_center_derivedSeries_eq_top`),
 
 and draws the consequences the representation theory of a reductive Lie algebra runs on: the
 derived ideal is perfect, equivariance of a linear map may be tested on the centre and on the
-derived ideal, and a finite-dimensional irreducible module over `L` stays irreducible over the
-derived ideal (`TauCeti.isIrreducible_restrict_derivedSeries`).
+derived ideal, and a finite-dimensional irreducible module over $`L` stays irreducible over the
+derived ideal ({forward}`TauCeti.isIrreducible_restrict_derivedSeries`).
 
-It also proves the converse criterion. If the derived ideal `⁅L, L⁆` has **no nonzero solvable
-ideals** (`LieAlgebra.HasTrivialRadical`, which a semisimple Lie algebra has) then `L` is
-reductive (`TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries`) and every solvable
-ideal, the centre among them, meets `⁅L, L⁆` only in `⊥`
-(`TauCeti.inf_derivedSeries_eq_bot_of_isSolvable`). That much is elementary and much cheaper than
-the spanning half: it holds over any commutative ring and needs no Killing form, no
+It also proves the converse criterion. If the derived ideal $`[L, L]` has *no nonzero solvable
+ideals* ({name}`LieAlgebra.HasTrivialRadical`, which a semisimple Lie algebra has) then $`L` is
+reductive ({forward}`TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries`) and every
+solvable ideal, the centre among them, meets $`[L, L]` only in $`\bot`
+({forward}`TauCeti.inf_derivedSeries_eq_bot_of_isSolvable`). That much is elementary and much
+cheaper than the spanning half: it holds over any commutative ring and needs no Killing form, no
 characteristic-zero hypothesis, no finite dimension and no Noetherian hypothesis.
 
 Over a field of characteristic zero and in finite dimension, where the spanning half is available,
 the two combine into a direct sum
 
-`L = Z(L) ⊕ ⁅L, L⁆`
+$`L = Z(L) \oplus [L, L]`
 
-(`TauCeti.isCompl_center_derivedSeries_of_hasTrivialRadical_derivedSeries`), which therefore
-carries those hypotheses even though the criterion itself does not.
+({forward}`TauCeti.isCompl_center_derivedSeries_of_hasTrivialRadical_derivedSeries`), which
+therefore carries those hypotheses even though the criterion itself does not.
 
 Conversely, a reductive Lie algebra is that direct sum, and its derived ideal is semisimple
-(`TauCeti.isCompl_center_derivedSeries` and `TauCeti.isKilling_derivedSeries`). Together with the
-criterion this is the **structure theorem for reductive Lie algebras**
-(`TauCeti.hasCentralRadical_iff_isCompl_center_derivedSeries`): in characteristic zero and finite
-dimension, `L` is reductive exactly when `L = Z(L) ⊕ ⁅L, L⁆` with `⁅L, L⁆` semisimple.
+({forward}`TauCeti.isCompl_center_derivedSeries` and {forward}`TauCeti.isKilling_derivedSeries`).
+Together with the criterion this is the *structure theorem for reductive Lie algebras*
+({forward}`TauCeti.hasCentralRadical_iff_isCompl_center_derivedSeries`): in characteristic zero and
+finite dimension, $`L` is reductive exactly when $`L = Z(L) \oplus [L, L]` with $`[L, L]`
+semisimple.
 
 ## The argument for the criterion
 
-For a solvable ideal `J` the bracket `⁅L, J⁆` lies in `J`, because that is an ideal, and in
-`⁅L, L⁆`, because every bracket does. The intersection `J ⊓ ⁅L, L⁆` is a solvable ideal of `L`
-inside `⁅L, L⁆`, hence — read as an ideal of the Lie algebra `⁅L, L⁆` through `LieIdeal.restrict`
-of `TauCeti/Algebra/Lie/Solvable.lean` — a solvable ideal of an algebra with trivial radical, so
-it vanishes. An element of `J` therefore brackets to zero against everything: it is central. The
-radical is the supremum of the solvable ideals, so it is central too — that is reductivity, and no
-finiteness hypothesis is needed because the radical itself never has to be solvable. The centre is
-one of those solvable ideals, so it meets `⁅L, L⁆` trivially, which is directness of the sum.
+For a solvable ideal $`J` the bracket $`[L, J]` lies in $`J`, because that is an ideal, and in
+$`[L, L]`, because every bracket does. The intersection $`J \sqcap [L, L]` is a solvable ideal of
+$`L` inside $`[L, L]`, hence — read as an ideal of the Lie algebra $`[L, L]` through
+{name}`LieIdeal.restrict` of {module}`TauCeti.Algebra.Lie.Solvable.Basic` — a solvable ideal of
+an algebra with trivial radical, so it vanishes. An element of $`J` therefore brackets to zero
+against everything: it is central. The radical is the supremum of the solvable ideals, so it is
+central too — that is reductivity, and no finiteness hypothesis is needed because the radical
+itself never has to be solvable. The centre is one of those solvable ideals, so it meets $`[L, L]`
+trivially, which is directness of the sum.
 
 ## The argument for the spanning half
 
-Everything comes from the Killing form `κ` and its orthogonal complements
-(`LieIdeal.killingCompl`). Cartan's criterion, in the form
-`LieAlgebra.killingCompl_top_le_radical`, says that the radical of `κ` is contained in the solvable
-radical; for a reductive `L` that radical is the centre, and the reverse inclusion is immediate
-because a central element has vanishing adjoint action. So the radical of `κ` is the centre
-(`TauCeti.killingCompl_top_eq_center`).
+Everything comes from the Killing form $`\kappa` and its orthogonal complements
+({name}`LieIdeal.killingCompl`). Cartan's criterion, in the form
+{name}`LieAlgebra.killingCompl_top_le_radical`, says that the radical of $`\kappa` is contained in
+the solvable radical; for a reductive $`L` that radical is the centre, and the reverse inclusion is
+immediate because a central element has vanishing adjoint action. So the radical of $`\kappa` is the
+centre ({forward}`TauCeti.killingCompl_top_eq_center`).
 
-The derived ideal has the *same* orthogonal complement
-(`TauCeti.killingCompl_derivedSeries_eq_center`). Indeed the invariance `κ ⁅x, y⁆ z = κ x ⁅y, z⁆`
-turns "`x` is orthogonal to every bracket" into "`⁅y, x⁆` is orthogonal to everything", that is
-into `⁅y, x⁆ ∈ center K L` for every `y`. The elements with that property are the normalizer of the
-centre, an ideal whose derived ideal is central and therefore abelian: it is a solvable ideal, so
-reductivity puts it back inside the centre. This is `TauCeti.normalizer_center_eq_center`.
+The derived ideal has the _same_ orthogonal complement
+({forward}`TauCeti.killingCompl_derivedSeries_eq_center`). Indeed the invariance
+$`\kappa([x, y], z) = \kappa(x, [y, z])` turns "$`x` is orthogonal to every bracket" into "$`[y, x]`
+is orthogonal to everything", that is into $`[y, x] \in \operatorname{center}(K, L)` for every $`y`.
+The elements with that property are the normalizer of the centre, an ideal whose derived ideal is
+central and therefore abelian: it is a solvable ideal, so reductivity puts it back inside the
+centre. This is {forward}`TauCeti.normalizer_center_eq_center`.
 
-Two subspaces of a finite-dimensional space with the same orthogonal complement for a symmetric
-form need not be equal — but they are if both contain the radical of the form, and the dimension
-formula `LinearMap.BilinForm.finrank_add_finrank_orthogonal` makes that precise. Applied to
-`center K L ⊔ ⁅L, L⁆`, whose orthogonal complement is the centre by the two computations above and
-which contains the centre for trivial reasons, it forces that ideal to be everything.
+Two subspaces of a finite-dimensional space with the same orthogonal complement for a symmetric form
+need not be equal — but they are if both contain the radical of the form, and the dimension formula
+{name}`LinearMap.BilinForm.finrank_add_finrank_orthogonal` makes that precise. Applied to
+$`\operatorname{center}(K, L) \sqcup [L, L]`, whose orthogonal complement is the centre by the two
+computations above and which contains the centre for trivial reasons, it forces that ideal to be
+everything.
 
 ## The argument for the direct sum
 
-The centre is the solvable radical, so `L ⧸ Z(L)` has trivial radical and is Killing by Cartan's
-criterion (`TauCeti.isKilling_quotient_center`). Weyl's theorem for the adjoint action of
-`L ⧸ Z(L)` then complements the centre by an ideal `J` (`LieIdeal.exists_isCompl_of_le_center`).
-A bracket `⁅x, z + j⁆` with `z` central and `j ∈ J` equals `⁅x, j⁆ ∈ J`, so `⁅L, L⁆ ≤ J` and the
-derived ideal meets the centre trivially. This is the one place where complete reducibility enters;
-the elementary Killing-form argument above gives only the span. Being a complement of the centre,
-the derived ideal is isomorphic to `L ⧸ Z(L)`, hence Killing and semisimple.
+The centre is the solvable radical, so $`L / Z(L)` has trivial radical and is Killing by Cartan's
+criterion ({forward}`TauCeti.isKilling_quotient_center`). Weyl's theorem for the adjoint action of
+$`L / Z(L)` then complements the centre by an ideal $`J`
+({name}`LieIdeal.exists_isCompl_of_le_center`). A bracket $`[x, z + j]` with $`z` central and
+$`j \in J` equals $`[x, j] \in J`, so $`[L, L] \le J` and the derived ideal meets the centre
+trivially. This is the one place where complete reducibility enters; the elementary Killing-form
+argument above gives only the span. Being a complement of the centre, the derived ideal is
+isomorphic to $`L / Z(L)`, hence Killing and semisimple.
 
 ## Main results
 
-* `TauCeti.normalizer_center_eq_center`: over a reductive Lie algebra the centre is its own
+* {forward}`TauCeti.normalizer_center_eq_center`: over a reductive Lie algebra the centre is its own
   normalizer, because the normalizer is a solvable ideal
-  (`TauCeti.isSolvable_normalizer_center`).
-* `TauCeti.killingCompl_top_eq_center` and `TauCeti.killingCompl_derivedSeries_eq_center`: the
-  radical of the Killing form and the orthogonal complement of the derived ideal are both the
-  centre.
-* `TauCeti.sup_center_derivedSeries_eq_top`: **the centre and the derived ideal span**,
-  `center K L ⊔ ⁅L, L⁆ = ⊤`, with `TauCeti.exists_mem_center_add_mem_derivedSeries` its
-  elementwise form, and `TauCeti.isNilpotent_ad_iff_exists_mem_center_add`: the `ad`-nilpotent
-  elements are the sums of a central element and an `ad`-nilpotent element of the derived ideal.
-* `TauCeti.lie_derivedSeries_derivedSeries_eq_self`: **the derived ideal is perfect.**
-* `TauCeti.map_lie_of_forall_center_of_forall_derivedSeries` and
-  `TauCeti.lieModuleEquivOfCenterOfDerivedSeries`: a linear map equivariant for the centre and for
-  the derived ideal is equivariant for `L`, so a derived-ideal equivalence between modules on which
-  the centre acts by the same scalars is an `L`-equivalence.
-* `TauCeti.isIrreducible_restrict_derivedSeries`: **a finite-dimensional irreducible module over a
-  reductive Lie algebra restricts to an irreducible module over the derived ideal**, over an
-  algebraically closed field; `TauCeti.isIrreducible_restrict_derivedSeries_of_lie_eq_smul` drops
-  both hypotheses when the centre scales a nonzero vector.
-* `TauCeti.inf_derivedSeries_eq_bot_of_isSolvable` and `TauCeti.le_center_of_isSolvable`: when
-  the derived ideal has trivial radical, **every solvable ideal is central**, meeting the derived
-  ideal only in `⊥`.
-* `TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries`: **a Lie algebra whose derived
-  ideal has trivial radical is reductive**, with
-  `TauCeti.radical_le_center_of_hasTrivialRadical_derivedSeries` the inclusion it rests on.
-* `TauCeti.isCompl_center_derivedSeries_of_hasTrivialRadical_derivedSeries` and
-  `TauCeti.isCompl_center_derivedSeries_of_isKilling_derivedSeries`: **such a Lie algebra
-  is the direct sum of its centre and its derived ideal**, over a field of characteristic zero and
-  in finite dimension, or over an arbitrary field when `[L, L]` is Killing with no ambient
+  ({forward}`TauCeti.isSolvable_normalizer_center`).
+* {forward}`TauCeti.killingCompl_top_eq_center` and
+  {forward}`TauCeti.killingCompl_derivedSeries_eq_center`: the radical of the Killing form and the
+  orthogonal complement of the derived ideal are both the centre.
+* {forward}`TauCeti.sup_center_derivedSeries_eq_top`: *the centre and the derived ideal span*,
+  $`\operatorname{center}(K, L) \sqcup [L, L] = \top`, with
+  {forward}`TauCeti.exists_mem_center_add_mem_derivedSeries` its elementwise form, and
+  {forward}`TauCeti.isNilpotent_ad_iff_exists_mem_center_add`: the
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent elements are the sums of a central element and an
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent element of the derived ideal.
+* {forward}`TauCeti.lie_derivedSeries_derivedSeries_eq_self`: *the derived ideal is perfect.*
+* {forward}`TauCeti.map_lie_of_forall_center_of_forall_derivedSeries` and
+  {forward}`TauCeti.lieModuleEquivOfCenterOfDerivedSeries`: a linear map equivariant for the centre
+  and for the derived ideal is equivariant for $`L`, so a derived-ideal equivalence between modules
+  on which the centre acts by the same scalars is an $`L`-equivalence.
+* {forward}`TauCeti.isIrreducible_restrict_derivedSeries`: *a finite-dimensional irreducible module
+  over a reductive Lie algebra restricts to an irreducible module over the derived ideal*, over an
+  algebraically closed field; {forward}`TauCeti.isIrreducible_restrict_derivedSeries_of_lie_eq_smul`
+  drops both hypotheses when the centre scales a nonzero vector.
+* {forward}`TauCeti.inf_derivedSeries_eq_bot_of_isSolvable` and
+  {forward}`TauCeti.le_center_of_isSolvable`: when the derived ideal has trivial radical, *every
+  solvable ideal is central*, meeting the derived ideal only in $`\bot`.
+* {forward}`TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries`: *a Lie algebra whose
+  derived ideal has trivial radical is reductive*, with
+  {forward}`TauCeti.radical_le_center_of_hasTrivialRadical_derivedSeries` the inclusion it rests on.
+* {forward}`TauCeti.isCompl_center_derivedSeries_of_hasTrivialRadical_derivedSeries` and
+  {forward}`TauCeti.isCompl_center_derivedSeries_of_isKilling_derivedSeries`: *such a Lie algebra
+  is the direct sum of its centre and its derived ideal*, over a field of characteristic zero and
+  in finite dimension, or over an arbitrary field when $`[L, L]` is Killing with no ambient
   finite-dimensionality assumption.
-* `TauCeti.center_inf_derivedSeries_eq_bot` and `TauCeti.isCompl_center_derivedSeries`: **a
-  reductive Lie algebra is the direct sum of its centre and its derived ideal.**
-* `TauCeti.isKilling_quotient_center` and `TauCeti.isKilling_derivedSeries`: the quotient by the
-  centre and the derived ideal of a reductive Lie algebra are Killing, hence semisimple.
-* `TauCeti.hasCentralRadical_iff_isCompl_center_derivedSeries`: **the structure theorem**, `L` is
-  reductive if and only if `L = Z(L) ⊕ ⁅L, L⁆` with `⁅L, L⁆` semisimple.
-* `TauCeti.centerDerivedEquiv`: the resulting splitting `L ≃ₗ⁅K⁆ z(L) × [L, L]`, natural for Lie
-  maps sending the centre into the centre (`TauCeti.centerDerivedEquiv_map`), and its second
-  component, the projection `TauCeti.derivedSeriesProj : L → [L, L]` along the centre, with
-  kernel the centre (`TauCeti.ker_derivedSeriesProj`).
-* `TauCeti.isCartanSubalgebra_comap_derivedSeriesProj`: for a Cartan subalgebra `H` of `[L, L]`,
-  its preimage `z(L) ⊕ H` under the projection is a Cartan subalgebra of `L`.
+* {forward}`TauCeti.center_inf_derivedSeries_eq_bot` and
+  {forward}`TauCeti.isCompl_center_derivedSeries`: *a reductive Lie algebra is the direct sum of its
+  centre and its derived ideal.*
+* {forward}`TauCeti.isKilling_quotient_center` and {forward}`TauCeti.isKilling_derivedSeries`: the
+  quotient by the centre and the derived ideal of a reductive Lie algebra are Killing, hence
+  semisimple.
+* {forward}`TauCeti.hasCentralRadical_iff_isCompl_center_derivedSeries`: *the structure theorem*,
+  $`L` is reductive if and only if $`L = Z(L) \oplus [L, L]` with $`[L, L]` semisimple.
+* {forward}`TauCeti.centerDerivedEquiv`: the resulting splitting
+  $`L \simeq_{K\text{-Lie}} z(L) \times [L, L]`, natural for Lie maps sending the centre into the
+  centre ({forward}`TauCeti.centerDerivedEquiv_map`), and its second component, the projection
+  {forward}`TauCeti.derivedSeriesProj` $`\colon L \to [L, L]` along the centre, with kernel the
+  centre ({forward}`TauCeti.ker_derivedSeriesProj`).
+* {forward}`TauCeti.isCartanSubalgebra_comap_derivedSeriesProj`: for a Cartan subalgebra $`H` of
+  $`[L, L]`, its preimage $`z(L) \oplus H` under the projection is a Cartan subalgebra of $`L`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §6.4.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §5 and §6.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §6.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §5 and §6.
 -/
 
 public section
@@ -170,8 +184,8 @@ section Normalizer
 
 variable (K : Type u) (L : Type v) [CommRing K] [LieRing L] [LieAlgebra K L]
 
-/-- The elements `x` for which `⁅y, x⁆` is central for every `y` — that is, the normalizer of the
-centre — form a **solvable** ideal: its derived ideal is central, hence abelian. -/
+/-- The elements $`x` for which $`[y, x]` is central for every $`y` — that is, the normalizer of the
+centre — form a *solvable* ideal: its derived ideal is central, hence abelian. -/
 theorem isSolvable_normalizer_center :
     LieAlgebra.IsSolvable ((LieAlgebra.center K L).normalizer) := by
   have hle : ⁅(LieAlgebra.center K L).normalizer, (LieAlgebra.center K L).normalizer⁆ ≤
@@ -190,8 +204,9 @@ theorem isSolvable_normalizer_center :
 
 variable [LieAlgebra.HasCentralRadical K L]
 
-/-- **Over a reductive Lie algebra the centre is its own normalizer.** The normalizer is a solvable
-ideal by `TauCeti.isSolvable_normalizer_center`, hence lies in the radical, which is the centre. -/
+/-- *Over a reductive Lie algebra the centre is its own normalizer.* The normalizer is a solvable
+ideal by {name}`TauCeti.isSolvable_normalizer_center`, hence lies in the radical, which is the
+centre. -/
 theorem normalizer_center_eq_center :
     (LieAlgebra.center K L).normalizer = LieAlgebra.center K L := by
   refine le_antisymm ?_ (LieSubmodule.le_normalizer _)
@@ -199,8 +214,8 @@ theorem normalizer_center_eq_center :
     le_sSup (isSolvable_normalizer_center K L)
   rwa [LieAlgebra.radical_eq_center] at h
 
-/-- A convenient elementwise form of `TauCeti.normalizer_center_eq_center`: over a reductive Lie
-algebra, if every bracket `⁅y, x⁆` is central, then `x` itself is central. -/
+/-- A convenient elementwise form of {name}`TauCeti.normalizer_center_eq_center`: over a reductive
+Lie algebra, if every bracket $`[y, x]` is central, then {lean}`x` itself is central. -/
 theorem mem_center_of_forall_lie_mem_center {x : L}
     (h : ∀ y : L, ⁅y, x⁆ ∈ LieAlgebra.center K L) : x ∈ LieAlgebra.center K L :=
   normalizer_center_eq_center K L ▸ (LieSubmodule.mem_normalizer _ x).2 h
@@ -214,7 +229,7 @@ section KillingComplDerivedSeries
 variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
 
 /-- An element orthogonal to the derived ideal brackets into the radical of the Killing form: this
-is the invariance `κ ⁅x, y⁆ z = κ x ⁅y, z⁆` read from right to left. -/
+is the invariance $`\kappa([x, y], z) = \kappa(x, [y, z])` read from right to left. -/
 theorem lie_mem_killingCompl_top_of_mem_killingCompl_derivedSeries {x : L}
     (hx : x ∈ LieIdeal.killingCompl K L (derivedSeries K L 1)) (y : L) :
     ⁅y, x⁆ ∈ LieIdeal.killingCompl K L ⊤ := by
@@ -231,9 +246,9 @@ section KillingCompl
 variable (K : Type u) (L : Type v) [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [LieAlgebra.HasCentralRadical K L]
 
-/-- **For a reductive Lie algebra the radical of the Killing form is the centre.** One inclusion is
-Cartan's criterion `LieAlgebra.killingCompl_top_le_radical` together with reductivity; the other
-holds because a central element acts by zero. -/
+/-- *For a reductive Lie algebra the radical of the Killing form is the centre.* One inclusion is
+Cartan's criterion {name}`LieAlgebra.killingCompl_top_le_radical` together with reductivity; the
+other holds because a central element acts by zero. -/
 theorem killingCompl_top_eq_center :
     LieIdeal.killingCompl K L ⊤ = LieAlgebra.center K L := by
   refine le_antisymm ?_ fun z hz ↦ ?_
@@ -242,10 +257,10 @@ theorem killingCompl_top_eq_center :
     rw [LieModule.traceForm_comm, killingForm_apply_apply, LieAlgebra.ad_eq_zero_iff.mpr hz]
     simp
 
-/-- **The derived ideal of a reductive Lie algebra has the centre as its orthogonal complement.**
+/-- *The derived ideal of a reductive Lie algebra has the centre as its orthogonal complement.*
 Nothing beyond the radical of the Killing form is orthogonal to the derived ideal: an element
 orthogonal to it normalizes the centre by
-`TauCeti.lie_mem_killingCompl_top_of_mem_killingCompl_derivedSeries`, hence is central. -/
+{name}`TauCeti.lie_mem_killingCompl_top_of_mem_killingCompl_derivedSeries`, hence is central. -/
 theorem killingCompl_derivedSeries_eq_center :
     LieIdeal.killingCompl K L (derivedSeries K L 1) = LieAlgebra.center K L := by
   refine le_antisymm (fun x hx ↦ ?_) ?_
@@ -256,10 +271,10 @@ theorem killingCompl_derivedSeries_eq_center :
     exact fun _ hx ↦ (LieIdeal.mem_killingCompl K L _).2 fun y _ ↦
       (LieIdeal.mem_killingCompl K L ⊤).1 hx y (LieSubmodule.mem_top y)
 
-/-- The orthogonal complement of the centre together with the derived ideal is again the centre:
-it is squeezed between the complements of the derived ideal and of the whole algebra, which
-`TauCeti.killingCompl_derivedSeries_eq_center` and `TauCeti.killingCompl_top_eq_center` identify
-with one another. -/
+/-- The orthogonal complement of the centre together with the derived ideal is again the centre: it
+is squeezed between the complements of the derived ideal and of the whole algebra, which
+{name}`TauCeti.killingCompl_derivedSeries_eq_center` and {name}`TauCeti.killingCompl_top_eq_center`
+identify with one another. -/
 theorem killingCompl_sup_center_derivedSeries_eq_center :
     LieIdeal.killingCompl K L (LieAlgebra.center K L ⊔ derivedSeries K L 1)
       = LieAlgebra.center K L := by
@@ -280,11 +295,12 @@ section Span
 variable (K : Type u) (L : Type v) [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [LieAlgebra.HasCentralRadical K L]
 
-/-- **The centre and the derived ideal of a reductive Lie algebra span it**: `L = Z(L) + ⁅L, L⁆`.
+/-- *The centre and the derived ideal of a reductive Lie algebra span it*: $`L = Z(L) + [L, L]`.
 
-The ideal `center K L ⊔ ⁅L, L⁆` and the whole algebra have the same orthogonal complement for the
-Killing form, namely the centre, and both contain the radical of that form. The dimension formula
-`LinearMap.BilinForm.finrank_add_finrank_orthogonal` then equates their dimensions. -/
+The ideal $`\operatorname{center}(K, L) \sqcup [L, L]` and the whole algebra have the same
+orthogonal complement for the Killing form, namely the centre, and both contain the radical of that
+form. The dimension formula {name}`LinearMap.BilinForm.finrank_add_finrank_orthogonal` then equates
+their dimensions. -/
 theorem sup_center_derivedSeries_eq_top :
     LieAlgebra.center K L ⊔ derivedSeries K L 1 = (⊤ : LieIdeal K L) := by
   have hrefl : (killingForm K L).IsRefl := (LieModule.traceForm_isSymm K L L).isRefl
@@ -312,10 +328,11 @@ theorem exists_mem_center_add_mem_derivedSeries (x : L) :
   exists_mem_center_add_mem_derivedSeries_of_sup_eq_top (sup_center_derivedSeries_eq_top K L) x
 
 variable {K L} in
-/-- **The `ad`-nilpotent elements of a reductive Lie algebra.** In a finite-dimensional reductive
-Lie algebra over a field of characteristic zero, `ad x` is nilpotent exactly when `x = z + y` with
-`z` central and `y` an `ad`-nilpotent element of the derived ideal. The central coordinate `z` is
-arbitrary, since adding a central element does not change the adjoint action. -/
+/-- *The {name}`ad`-nilpotent elements of a reductive Lie algebra.* In a finite-dimensional
+reductive Lie algebra over a field of characteristic zero, {forward_lean}`ad x` is nilpotent exactly
+when $`x = z + y` with $`z` central and $`y` an {name}`ad`-nilpotent element of the derived ideal.
+The central coordinate $`z` is arbitrary, since adding a central element does not change the adjoint
+action. -/
 theorem isNilpotent_ad_iff_exists_mem_center_add {x : L} :
     IsNilpotent (LieAlgebra.ad K L x) ↔
       ∃ z ∈ LieAlgebra.center K L, ∃ y ∈ derivedSeries K L 1,
@@ -325,9 +342,9 @@ theorem isNilpotent_ad_iff_exists_mem_center_add {x : L} :
   obtain ⟨z, hz, y, hyD, rfl⟩ := exists_mem_center_add_mem_derivedSeries K L x
   exact ⟨z, hz, y, hyD, (LieAlgebra.isNilpotent_ad_add_iff_of_mem_center_left hz y).mp hx, rfl⟩
 
-/-- **The derived ideal of a reductive Lie algebra is perfect**: `⁅⁅L, L⁆, ⁅L, L⁆⁆ = ⁅L, L⁆`. This
+/-- *The derived ideal of a reductive Lie algebra is perfect*: $`[[L, L], [L, L]] = [L, L]`. This
 holds in any Lie algebra spanned by its centre and its derived ideal
-(`TauCeti.lie_derivedSeries_derivedSeries_eq_self_of_sup_eq_top`). -/
+({name}`TauCeti.lie_derivedSeries_derivedSeries_eq_self_of_sup_eq_top`). -/
 theorem lie_derivedSeries_derivedSeries_eq_self :
     ⁅derivedSeries K L 1, derivedSeries K L 1⁆ = derivedSeries K L 1 :=
   lie_derivedSeries_derivedSeries_eq_self_of_sup_eq_top (sup_center_derivedSeries_eq_top K L)
@@ -341,12 +358,13 @@ section Criterion
 variable (K : Type u) (L : Type v) [CommRing K] [LieRing L] [LieAlgebra K L]
   [LieAlgebra.HasTrivialRadical K (derivedSeries K L 1)]
 
-/-- **A solvable ideal meets the derived ideal trivially** when the derived ideal has no nonzero
-solvable ideals. The intersection is a solvable ideal of `L` lying inside `⁅L, L⁆`, so it is an
-ideal of `⁅L, L⁆` (`LieIdeal.restrict`) that `LieAlgebra.HasTrivialRadical` kills.
+/-- *A solvable ideal meets the derived ideal trivially* when the derived ideal has no nonzero
+solvable ideals. The intersection is a solvable ideal of {lean}`L` lying inside $`[L, L]`, so it is
+an ideal of $`[L, L]` ({name}`LieIdeal.restrict`) that {name}`LieAlgebra.HasTrivialRadical` kills.
 
-The derived ideal is spelled `⁅⊤, ⊤⁆` rather than `derivedSeries K L 1` so that the left-hand
-side is in simp-normal form; the two are definitionally equal. -/
+The derived ideal is spelled {lean}`⁅(⊤ : LieIdeal K L), (⊤ : LieIdeal K L)⁆` rather than
+{lean}`derivedSeries K L 1` so that the left-hand side is in simp-normal form; the two are
+definitionally equal. -/
 @[simp]
 theorem inf_derivedSeries_eq_bot_of_isSolvable (J : LieIdeal K L) [LieAlgebra.IsSolvable ↥J] :
     J ⊓ ⁅(⊤ : LieIdeal K L), (⊤ : LieIdeal K L)⁆ = ⊥ := by
@@ -358,12 +376,12 @@ theorem inf_derivedSeries_eq_bot_of_isSolvable (J : LieIdeal K L) [LieAlgebra.Is
     LieAlgebra.le_solvable_ideal_solvable inf_le_left inferInstance
   exact LieIdeal.eq_bot_of_le_of_isSolvable inf_le_right
 
-/-- **Every solvable ideal is central** when the derived ideal has no nonzero solvable ideals.
+/-- *Every solvable ideal is central* when the derived ideal has no nonzero solvable ideals.
 
-The bracket `⁅L, J⁆` lands in `J`, because that is an ideal, and in `⁅L, L⁆`, because every
-bracket does; so it lands in their intersection, which is `⊥` by
-`TauCeti.inf_derivedSeries_eq_bot_of_isSolvable`. An element of `J` therefore has vanishing
-bracket with everything, which is membership in the centre. -/
+The bracket $`[L, J]` lands in {lean}`J`, because that is an ideal, and in $`[L, L]`, because every
+bracket does; so it lands in their intersection, which is $`\bot` by
+{name}`TauCeti.inf_derivedSeries_eq_bot_of_isSolvable`. An element of {lean}`J` therefore has
+vanishing bracket with everything, which is membership in the centre. -/
 theorem le_center_of_isSolvable (J : LieIdeal K L) [LieAlgebra.IsSolvable ↥J] :
     J ≤ LieAlgebra.center K L := by
   have hle : ⁅(⊤ : LieIdeal K L), J⁆ ≤ ⊥ := by
@@ -375,24 +393,24 @@ theorem le_center_of_isSolvable (J : LieIdeal K L) [LieAlgebra.IsSolvable ↥J] 
     hle (LieSubmodule.lie_mem_lie (LieSubmodule.mem_top y) hx)
   rwa [LieSubmodule.mem_bot] at hxy
 
-/-- **The radical of a Lie algebra whose derived ideal has trivial radical is central.**
+/-- *The radical of a Lie algebra whose derived ideal has trivial radical is central.*
 
-The radical is the supremum of the solvable ideals, and `TauCeti.le_center_of_isSolvable` puts
+The radical is the supremum of the solvable ideals, and {name}`TauCeti.le_center_of_isSolvable` puts
 each of them inside the centre.  Passing through the supremum this way avoids any finiteness
 hypothesis: the radical itself never has to be solvable. -/
 theorem radical_le_center_of_hasTrivialRadical_derivedSeries :
     LieAlgebra.radical K L ≤ LieAlgebra.center K L :=
   sSup_le fun J hJ => @le_center_of_isSolvable K L _ _ _ _ J hJ
 
-/-- **A Lie algebra whose derived ideal has trivial radical is reductive.**
+/-- *A Lie algebra whose derived ideal has trivial radical is reductive.*
 
-This is the converse direction of the structure theorem for reductive Lie algebras, and it needs
-no field of characteristic zero, no finite dimension and no Noetherian hypothesis. Nor does it
-need the centre and the derived ideal to be complementary: triviality of the radical of `⁅L, L⁆`
-alone forces `radical K L = center K L`. Complementarity is a further consequence, but only over
-a field of characteristic zero and in finite dimension, where the spanning half
-`TauCeti.sup_center_derivedSeries_eq_top` is available
-(`TauCeti.isCompl_center_derivedSeries_of_hasTrivialRadical_derivedSeries`). -/
+This is the converse direction of the structure theorem for reductive Lie algebras, and it needs no
+field of characteristic zero, no finite dimension and no Noetherian hypothesis. Nor does it need the
+centre and the derived ideal to be complementary: triviality of the radical of $`[L, L]` alone
+forces {lean}`radical K L = center K L`. Complementarity is a further consequence, but only over a
+field of characteristic zero and in finite dimension, where the spanning half
+{name}`TauCeti.sup_center_derivedSeries_eq_top` is available
+({forward}`TauCeti.isCompl_center_derivedSeries_of_hasTrivialRadical_derivedSeries`). -/
 theorem hasCentralRadical_of_hasTrivialRadical_derivedSeries :
     LieAlgebra.HasCentralRadical K L :=
   LieAlgebra.hasCentralRadical_of_radical_le K L
@@ -405,13 +423,13 @@ section Complement
 variable (K : Type u) (L : Type v) [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [LieAlgebra.HasTrivialRadical K (derivedSeries K L 1)]
 
-/-- **A Lie algebra whose derived ideal has trivial radical is the direct sum of its centre and
-that ideal**: `L = Z(L) ⊕ ⁅L, L⁆`, over a field of characteristic zero and in finite dimension.
+/-- *A Lie algebra whose derived ideal has trivial radical is the direct sum of its centre and
+that ideal*: $`L = Z(L) \oplus [L, L]`, over a field of characteristic zero and in finite dimension.
 
-Reductivity comes from `TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries`, which needs
-neither hypothesis; the sum comes from `TauCeti.sup_center_derivedSeries_eq_top`, which is where
-both of them are spent; and the directness comes from
-`TauCeti.inf_derivedSeries_eq_bot_of_isSolvable` applied to the centre, which is abelian and
+Reductivity comes from {name}`TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries`, which
+needs neither hypothesis; the sum comes from {name}`TauCeti.sup_center_derivedSeries_eq_top`, which
+is where both of them are spent; and the directness comes from
+{name}`TauCeti.inf_derivedSeries_eq_bot_of_isSolvable` applied to the centre, which is abelian and
 therefore a solvable ideal. -/
 theorem isCompl_center_derivedSeries_of_hasTrivialRadical_derivedSeries :
     IsCompl (LieAlgebra.center K L) (derivedSeries K L 1) := by
@@ -423,10 +441,10 @@ end Complement
 
 section KillingComplement
 
-/-- **A Lie algebra whose derived ideal is Killing is the direct sum of its centre and its derived
-ideal**, over any field `K` and with no finite-dimensionality assumption on `L`: nondegeneracy of
-the Killing form of `[L, L]` makes `[L, L]` finite-dimensional and forces every derivation of
-`[L, L]` to be inner (`LieDerivation.IsKilling.exists_eq_ad`). -/
+/-- *A Lie algebra whose derived ideal is Killing is the direct sum of its centre and its derived
+ideal*, over any field {lean}`K` and with no finite-dimensionality assumption on {lean}`L`:
+nondegeneracy of the Killing form of $`[L, L]` makes $`[L, L]` finite-dimensional and forces every
+derivation of $`[L, L]` to be inner ({name}`LieDerivation.IsKilling.exists_eq_ad`). -/
 theorem isCompl_center_derivedSeries_of_isKilling_derivedSeries
     (K : Type u) (L : Type v) [Field K] [LieRing L] [LieAlgebra K L]
     [LieAlgebra.IsKilling K (derivedSeries K L 1)] :
@@ -485,19 +503,20 @@ section Reductive
 variable [LieAlgebra.HasCentralRadical K L]
 
 variable {K L} in
-/-- **The quotient of a reductive Lie algebra by its centre has nondegenerate Killing form.** The
+/-- *The quotient of a reductive Lie algebra by its centre has nondegenerate Killing form.* The
 centre is the solvable radical, the quotient by the radical has trivial radical
-(`LieAlgebra.hasTrivialRadical_quotient_radical`), and Cartan's criterion
-`LieAlgebra.HasTrivialRadical.instIsKilling` makes it Killing. -/
+({name}`LieAlgebra.hasTrivialRadical_quotient_radical`), and Cartan's criterion
+{name}`LieAlgebra.HasTrivialRadical.instIsKilling` makes it Killing. -/
 instance isKilling_quotient_center : LieAlgebra.IsKilling K (L ⧸ LieAlgebra.center K L) := by
   rw [← LieAlgebra.radical_eq_center]
   infer_instance
 
-/-- **The centre of a reductive Lie algebra meets its derived ideal trivially.**
+/-- *The centre of a reductive Lie algebra meets its derived ideal trivially.*
 
-Weyl's theorem complements the centre by an ideal `J` (`LieIdeal.exists_isCompl_of_le_center`,
-which applies because `L ⧸ Z(L)` is Killing). A bracket `⁅x, z + j⁆` with `z` central and `j ∈ J`
-is `⁅x, j⁆ ∈ J`, so the derived ideal lies in `J`, which meets the centre only in `⊥`. -/
+Weyl's theorem complements the centre by an ideal $`J`
+({name}`LieIdeal.exists_isCompl_of_le_center`, which applies because $`L / Z(L)` is Killing). A
+bracket $`[x, z + j]` with $`z` central and $`j \in J` is $`[x, j] \in J`, so the derived ideal lies
+in $`J`, which meets the centre only in $`\bot`. -/
 theorem center_inf_derivedSeries_eq_bot :
     LieAlgebra.center K L ⊓ derivedSeries K L 1 = ⊥ := by
   obtain ⟨J, hJ⟩ := (LieAlgebra.center K L).exists_isCompl_of_le_center le_rfl
@@ -507,19 +526,19 @@ theorem center_inf_derivedSeries_eq_bot :
     exact LieSubmodule.lie_le_right _ _
   exact le_bot_iff.1 ((inf_le_inf_left _ hD).trans hJ.inf_eq_bot.le)
 
-/-- **A reductive Lie algebra is the direct sum of its centre and its derived ideal**:
-`L = Z(L) ⊕ ⁅L, L⁆`. The two span by `TauCeti.sup_center_derivedSeries_eq_top` and meet trivially
-by `TauCeti.center_inf_derivedSeries_eq_bot`. -/
+/-- *A reductive Lie algebra is the direct sum of its centre and its derived ideal*:
+$`L = Z(L) \oplus [L, L]`. The two span by {name}`TauCeti.sup_center_derivedSeries_eq_top` and meet
+trivially by {name}`TauCeti.center_inf_derivedSeries_eq_bot`. -/
 theorem isCompl_center_derivedSeries :
     IsCompl (LieAlgebra.center K L) (derivedSeries K L 1) :=
   ⟨disjoint_iff.2 (center_inf_derivedSeries_eq_bot K L),
     codisjoint_iff.2 (sup_center_derivedSeries_eq_top K L)⟩
 
 variable {K L} in
-/-- **The derived ideal of a reductive Lie algebra has nondegenerate Killing form**, and is
-therefore semisimple (`LieAlgebra.IsKilling.instSemisimple`). Being a complement of the centre, it
-is isomorphic to `L ⧸ Z(L)` (`LieIdeal.quotientEquivOfIsCompl`), which is Killing by
-`TauCeti.isKilling_quotient_center`. -/
+/-- *The derived ideal of a reductive Lie algebra has nondegenerate Killing form*, and is therefore
+semisimple ({name}`LieAlgebra.IsKilling.instSemisimple`). Being a complement of the centre, it is
+isomorphic to $`L / Z(L)` ({name}`LieIdeal.quotientEquivOfIsCompl`), which is Killing by
+{name}`TauCeti.isKilling_quotient_center`. -/
 instance isKilling_derivedSeries : LieAlgebra.IsKilling K (derivedSeries K L 1) :=
   LieAlgebra.isKilling_of_equiv <|
     (LieAlgebra.center K L).quotientEquivOfIsCompl (derivedSeries K L 1).toLieSubalgebra <| by
@@ -528,14 +547,14 @@ instance isKilling_derivedSeries : LieAlgebra.IsKilling K (derivedSeries K L 1) 
 
 end Reductive
 
-/-- **The structure theorem for reductive Lie algebras.** Over a field of characteristic zero, a
+/-- *The structure theorem for reductive Lie algebras.* Over a field of characteristic zero, a
 finite-dimensional Lie algebra is reductive (its solvable radical is its centre) if and only if it
 is the direct sum of its centre and its derived ideal, with the derived ideal semisimple.
 
 The reverse implication only uses the second conjunct: semisimplicity of the derived ideal alone
-implies reductivity, through `TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries`, and
-hence the first conjunct. The first conjunct alone is not enough: the semidirect product
-`sl₂ ⋉ K²` with the standard module has trivial centre and is its own derived ideal, so it
+implies reductivity, through {name}`TauCeti.hasCentralRadical_of_hasTrivialRadical_derivedSeries`,
+and hence the first conjunct. The first conjunct alone is not enough: the semidirect product
+$`sl_2 \ltimes K^2` with the standard module has trivial centre and is its own derived ideal, so it
 satisfies the first conjunct without being reductive. -/
 theorem hasCentralRadical_iff_isCompl_center_derivedSeries :
     LieAlgebra.HasCentralRadical K L ↔
@@ -553,14 +572,14 @@ section Splitting
 variable (K : Type u) (L : Type v) [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [LieAlgebra.HasCentralRadical K L]
 
-/-- The central/derived splitting `L ≃ z(L) × [L, L]` of a finite-dimensional reductive Lie
-algebra over a field of characteristic zero: the inverse of addition
-(`LieIdeal.prodEquivOfIsCompl`) for the complementary ideals of
-`TauCeti.isCompl_center_derivedSeries`. -/
+/-- The central/derived splitting $`L \simeq z(L) \times [L, L]` of a finite-dimensional reductive
+Lie algebra over a field of characteristic zero: the inverse of addition
+({name}`LieIdeal.prodEquivOfIsCompl`) for the complementary ideals of
+{name}`TauCeti.isCompl_center_derivedSeries`. -/
 noncomputable def centerDerivedEquiv : L ≃ₗ⁅K⁆ (center K L) × derivedSeries K L 1 :=
   (LieIdeal.prodEquivOfIsCompl _ _ (isCompl_center_derivedSeries K L)).symm
 
-/-- The definition of `centerDerivedEquiv`, for use outside this module. -/
+/-- The definition of {name}`centerDerivedEquiv`, for use outside this module. -/
 theorem centerDerivedEquiv_def :
     centerDerivedEquiv K L =
       (LieIdeal.prodEquivOfIsCompl _ _ (isCompl_center_derivedSeries K L)).symm :=
@@ -584,7 +603,7 @@ theorem centerDerivedEquiv_derivedSeries (d : derivedSeries K L 1) :
   LieIdeal.prodEquivOfIsCompl_symm_apply_right _ _ _ d
 
 /-- The projection of a reductive Lie algebra onto its derived ideal along the centre: the second
-component of the central/derived splitting `TauCeti.centerDerivedEquiv`. -/
+component of the central/derived splitting {name}`TauCeti.centerDerivedEquiv`. -/
 noncomputable def derivedSeriesProj : L →ₗ⁅K⁆ derivedSeries K L 1 :=
   (LieHom.snd K (center K L) (derivedSeries K L 1)).comp (centerDerivedEquiv K L).toLieHom
 
@@ -623,13 +642,13 @@ theorem ker_derivedSeriesProj : (derivedSeriesProj K L).ker = center K L := by
   exact (centerDerivedEquiv K L x).1.property
 
 variable {K L} in
-/-- An element of the derived ideal lies in `z(L) ⊕ S` exactly when it lies in `S`. -/
+/-- An element of the derived ideal lies in $`z(L) \oplus S` exactly when it lies in {lean}`S`. -/
 theorem coe_mem_comap_derivedSeriesProj_iff {S : LieSubalgebra K (derivedSeries K L 1)}
     {d : derivedSeries K L 1} : (d : L) ∈ S.comap (derivedSeriesProj K L) ↔ d ∈ S := by
   simp
 
-/-- **`z(L) ⊕ H` is a Cartan subalgebra of `L`** for every Cartan subalgebra `H` of the derived
-ideal `[L, L]`. -/
+/-- *$`z(L) \oplus H` is a Cartan subalgebra of {lean}`L`* for every Cartan subalgebra {lean}`H` of
+the derived ideal $`[L, L]`. -/
 instance isCartanSubalgebra_comap_derivedSeriesProj (H : LieSubalgebra K (derivedSeries K L 1))
     [H.IsCartanSubalgebra] : (H.comap (derivedSeriesProj K L)).IsCartanSubalgebra where
   nilpotent :=
@@ -677,10 +696,10 @@ section Equiv
 variable {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule L M]
 variable {N : Type w'} [AddCommGroup N] [Module K N] [LieRingModule L N]
 
-/-- **Equivariance is tested on the centre and on the derived ideal.** A linear map between
-`L`-modules commuting with the action of every central element and of every element of `⁅L, L⁆`
-commutes with the action of `L`, because those two ideals span
-(`TauCeti.sup_center_derivedSeries_eq_top`). -/
+/-- *Equivariance is tested on the centre and on the derived ideal.* A linear map between
+{lean}`L`-modules commuting with the action of every central element and of every element of
+$`[L, L]` commutes with the action of {lean}`L`, because those two ideals span
+({name}`TauCeti.sup_center_derivedSeries_eq_top`). -/
 theorem map_lie_of_forall_center_of_forall_derivedSeries (f : M →ₗ[K] N)
     (hZ : ∀ z ∈ LieAlgebra.center K L, ∀ m : M, f ⁅z, m⁆ = ⁅z, f m⁆)
     (hD : ∀ d ∈ derivedSeries K L 1, ∀ m : M, f ⁅d, m⁆ = ⁅d, f m⁆) (x : L) (m : M) :
@@ -689,9 +708,9 @@ theorem map_lie_of_forall_center_of_forall_derivedSeries (f : M →ₗ[K] N)
   rw [add_lie, map_add, hZ z hz, hD d hd, add_lie]
 
 /-- A linear equivalence which is equivariant for the derived ideal and for the centre is an
-equivalence of `L`-modules. This is the dictionary through which the representation theory of the
-derived ideal — the semisimple part — reaches `L`: the centre contributes only the scalars recorded
-by `TauCeti.centralWeight`. -/
+equivalence of {lean}`L`-modules. This is the dictionary through which the representation theory of
+the derived ideal — the semisimple part — reaches {lean}`L`: the centre contributes only the scalars
+recorded by {name}`TauCeti.centralWeight`. -/
 def lieModuleEquivOfCenterOfDerivedSeries (e : M ≃ₗ[K] N)
     (hZ : ∀ z ∈ LieAlgebra.center K L, ∀ m : M, e ⁅z, m⁆ = ⁅z, e m⁆)
     (hD : ∀ d ∈ derivedSeries K L 1, ∀ m : M, e ⁅d, m⁆ = ⁅d, e m⁆) :
@@ -716,10 +735,10 @@ theorem lieModuleEquivOfCenterOfDerivedSeries_symm_apply (e : M ≃ₗ[K] N)
 
 end Equiv
 
-/-- **The semisimple part acts irreducibly when the centre scales a vector.** An irreducible module
+/-- *The semisimple part acts irreducibly when the centre scales a vector.* An irreducible module
 over a reductive Lie algebra restricts to an irreducible module over the derived ideal as soon as
 every central element scales some fixed nonzero vector. The centre then acts by scalars on the whole
-module (`TauCeti.forall_lie_eq_smul_of_lie_eq_smul`), so no algebraic closedness or finite
+module ({name}`TauCeti.forall_lie_eq_smul_of_lie_eq_smul`), so no algebraic closedness or finite
 dimension is needed. -/
 theorem isIrreducible_restrict_derivedSeries_of_lie_eq_smul {M : Type w} [AddCommGroup M]
     [Module K M] [LieRingModule L M] [LieModule K L M] [LieModule.IsIrreducible K L M] {v : M}
@@ -735,15 +754,16 @@ theorem isIrreducible_restrict_derivedSeries_of_lie_eq_smul {M : Type w} [AddCom
 variable (M : Type w) [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   [IsAlgClosed K] [FiniteDimensional K M] [LieModule.IsIrreducible K L M]
 
-/-- **The semisimple part acts irreducibly.** A finite-dimensional irreducible module over a
+/-- *The semisimple part acts irreducibly.* A finite-dimensional irreducible module over a
 reductive Lie algebra, over an algebraically closed field, restricts to an irreducible module over
 the derived ideal.
 
-The centre acts by scalars (`TauCeti.exists_centralWeight_of_isIrreducible`), so every subspace of
-`M` is stable under it; since the centre and the derived ideal span, a submodule for the derived
-ideal is already a submodule for `L`. Algebraic closedness is essential and not a convenience: over
-`ℝ` the one-dimensional abelian Lie algebra acting on `ℝ²` by the rotation generator is
-irreducible, is its own centre, and has zero derived ideal.
+The centre acts by scalars ({name}`TauCeti.exists_centralWeight_of_isIrreducible`), so every
+subspace of {lean}`M` is stable under it; since the centre and the derived ideal span, a submodule
+for the derived ideal is already a submodule for {lean}`L`. Algebraic closedness is essential and
+not a convenience: over $`\mathbb{R}` the one-dimensional abelian Lie algebra acting on
+$`\mathbb{R}^2` by the rotation generator is irreducible, is its own centre, and has zero derived
+ideal.
 
 Together with the central weight, this shows that every finite-dimensional irreducible determines
 an irreducible restricted module and a functional on the centre; reconstruction and uniqueness are

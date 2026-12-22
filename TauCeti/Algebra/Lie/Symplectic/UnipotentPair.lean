@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.FixedSubmodule
 import TauCeti.Algebra.Lie.Subalgebra.Goursat
 import TauCeti.Algebra.Lie.Symplectic.Automorphism.Realization
 
+set_option doc.verso true
+
 /-!
 # Unipotent pairs with unequal fixed-space dimensions
 
@@ -27,7 +29,7 @@ stable under conjugation by the pair.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   §2.7, Lemma 2.12 (the two-factor argument).
 -/
 
@@ -42,7 +44,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   {B : LinearMap.BilinForm K V}
 
-/-- **The unbalanced unipotent pair criterion.** Over a field of characteristic different from
+/-- *The unbalanced unipotent pair criterion.* Over a field of characteristic different from
 two, a Lie subalgebra of the square of a symplectic Lie algebra surjecting onto both factors
 is the full product if it is stable
 under conjugation by a pair of unipotent linear automorphisms with fixed spaces of different

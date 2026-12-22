@@ -9,109 +9,119 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.PointsFunctor
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.NumberedSymmetry
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.GraphAutomorphism
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph automorphism of the full-weight type-D spin carrier
 
-For `4 ≤ n`, `TauCeti.TypeDSpinCarrier.groupScheme` is the explicit full-weight Chevalley carrier
-of type `Dₙ`, cut out inside `GL_(2^n)` over `ℤ` by the split spin representation and its exterior
-coordinate lattice. The Dynkin diagram `Dₙ` carries the involution exchanging its two fork nodes,
-`TauCeti.graphPermD`, and this file equips the carrier with the automorphism realizing it.
+For $`4 \le n`, {name}`TauCeti.TypeDSpinCarrier.groupScheme` is the explicit full-weight Chevalley
+carrier of type $`D_n`, cut out inside $`\operatorname{GL}_{2^n}` over $`\mathbb{Z}` by the split
+spin representation and its exterior coordinate lattice. The Dynkin diagram $`D_n` carries the
+involution exchanging its two fork nodes, {name}`TauCeti.graphPermD`, and this file equips the
+carrier with the automorphism realizing it.
 
 The datum the construction consumes is a lattice-preserving linear automorphism of the spin module
 which intertwines the numbered Serre generators along that node exchange, acts monomially on the
 chosen coordinate basis, and permutes the weights compatibly.
-`TauCeti/RepresentationTheory/Spin/Polarization/TypeD/GraphAutomorphism.lean` already supplies the
-first two: the graph operator, creation at the final coordinate minus annihilation at it, is the
-spin action of a Clifford generator of a vector of norm `-1`, it preserves the coordinate lattice
-in both directions, and it intertwines the numbered generators. What this file adds is the
-remaining coordinate bookkeeping, and then the descent.
+{module}`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.GraphAutomorphism` already supplies
+the first two: the graph operator, creation at the final coordinate minus annihilation at it, is the
+spin action of a Clifford generator of a vector of norm $`-1`, it preserves the coordinate lattice
+in both directions, and it intertwines the numbered generators. What this file adds is the remaining
+coordinate bookkeeping, and then the descent.
 
-On the exterior basis vector indexed by a sign set `s` the graph operator acts by a single
-coordinate move: it creates the final coordinate when `s` misses it and annihilates it when `s`
+On the exterior basis vector indexed by a sign set $`s` the graph operator acts by a single
+coordinate move: it creates the final coordinate when $`s` misses it and annihilates it when $`s`
 carries it, in both cases up to the shuffle sign that moves that coordinate to the front. So the
-basis is permuted by the final-sign toggle `TauCeti.DynkinType.typeDSpinGraphPerm` and rescaled by
-a sign, which is `TauCeti.TypeDSpinCarrier.graphBasisScale`. That toggle exchanges the two fork
-coordinates of every spin weight, which is the weight compatibility. Both hypotheses in hand, the
-numbered-symmetry construction of a Kostant toral closure descends the operator to
-`TauCeti.TypeDSpinCarrier.graphAut`, an automorphism `γ` of the carrier with
+basis is permuted by the final-sign toggle {name}`TauCeti.DynkinType.typeDSpinGraphPerm` and
+rescaled by a sign, which is {forward}`TauCeti.TypeDSpinCarrier.graphBasisScale`. That toggle
+exchanges the two fork coordinates of every spin weight, which is the weight compatibility. Both
+hypotheses in hand, the numbered-symmetry construction of a Kostant toral closure descends the
+operator to {forward}`TauCeti.TypeDSpinCarrier.graphAut`, an automorphism $`\gamma` of the carrier
+with
 
-```text
+```
 γ (x_i(u)) = x_{σ i}(u),
 ```
 
-on every numbered raising and lowering root subgroup, `σ` the fork exchange, and with
-`γ ^ 2 = 1`. Those equations characterize `γ`: the numbered root subgroups generate the carrier,
-so no other endomorphism of it renumbers them that way.
+on every numbered raising and lowering root subgroup, $`\sigma` the fork exchange, and with
+$`\gamma^2 = 1`. Those equations characterize $`\gamma`: the numbered root subgroups generate the
+carrier, so no other endomorphism of it renumbers them that way.
 
-The graph operator itself squares to `-1`, so the signed permutation matrix
-`TauCeti.TypeDSpinCarrier.graphAutMatrix` squares to the scalar `-1`: the two signs at a
-graph-exchanged pair of coordinates multiply to `-1`, which is
-`TauCeti.TypeDSpinCarrier.graphBasisScale_graphBasisPerm_mul`. The automorphism of the carrier is
-conjugation by that matrix, and `-1` is central, so conjugating twice is the identity whatever the
-value ring.
+The graph operator itself squares to $`-1`, so the signed permutation matrix
+{forward}`TauCeti.TypeDSpinCarrier.graphAutMatrix` squares to the scalar $`-1`: the two signs at a
+graph-exchanged pair of coordinates multiply to $`-1`, which is
+{forward}`TauCeti.TypeDSpinCarrier.graphBasisScale_graphBasisPerm_mul`. The automorphism of the
+carrier is conjugation by that matrix, and $`-1` is central, so conjugating twice is the identity
+whatever the value ring.
 
 Nothing here asserts that the carrier is reductive, that its weight torus is maximal, that it is
 the spin group scheme or the pinned simply connected Chevalley--Demazure group scheme of type
-`Dₙ`, or that any group mentioned is finite, perfect, or simple.
+$`D_n`, or that any group mentioned is finite, perfect, or simple.
 
-What this feeds is the graph-twisted family `²Dₙ(q)`, whose Steinberg endomorphism is `γ ∘ Frob_q`
-for the `γ` built here and the `q`-power Frobenius of
-`TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Frobenius.lean`, on the very carrier
-`TauCeti/GroupTheory/SpecificGroups/CFSG/TypeD/Basic.lean` attaches to the three families on a
-type-`D` diagram. The type-`A` counterpart of this construction is
-`TauCeti/Algebra/Lie/SpecialLinear/StandardCarrier/GraphAutomorphism.lean`, and the counterpart on
-the Geck carrier is
-`TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/GeckLattice/GraphAutomorphism.lean`.
+What this feeds is the graph-twisted family $`{}^2D_n(q)`, whose Steinberg endomorphism is
+$`\gamma \circ \operatorname{Frob}_q` for the $`\gamma` built here and the $`q`-power Frobenius of
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Frobenius`, on the very carrier
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.TypeD.Basic` attaches to the three
+families on a type-$`D` diagram. The type-$`A` counterpart of this construction is
+{module -checked}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.GraphAutomorphism`, and the
+counterpart on the Geck carrier is
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.GraphAutomorphism`.
 
 ## Main definitions
 
-* `TauCeti.TypeDSpinCarrier.graphRootPerm`: the fork exchange on the numbered root generators.
-* `TauCeti.TypeDSpinCarrier.graphBasisPerm` and `TauCeti.TypeDSpinCarrier.graphBasisScale`: the
-  permutation and the signs by which the graph operator acts on the spin coordinate basis.
-* `TauCeti.TypeDSpinCarrier.graphAut`: the graph automorphism of the type-`Dₙ` spin carrier.
-* `TauCeti.TypeDSpinCarrier.graphAutMatrix` and `TauCeti.TypeDSpinCarrier.graphAutPoints`: the
-  signed permutation matrix of the coordinate involution, and conjugation by it on the
-  matrix-valued points of the carrier.
+* {forward}`TauCeti.TypeDSpinCarrier.graphRootPerm`: the fork exchange on the numbered root
+  generators.
+* {forward}`TauCeti.TypeDSpinCarrier.graphBasisPerm` and
+  {forward}`TauCeti.TypeDSpinCarrier.graphBasisScale`: the permutation and the signs by which the
+  graph operator acts on the spin coordinate basis.
+* {forward}`TauCeti.TypeDSpinCarrier.graphAut`: the graph automorphism of the type-$`D_n` spin
+  carrier.
+* {forward}`TauCeti.TypeDSpinCarrier.graphAutMatrix` and
+  {forward}`TauCeti.TypeDSpinCarrier.graphAutPoints`: the signed permutation matrix of the
+  coordinate involution, and conjugation by it on the matrix-valued points of the carrier.
 
 ## Main results
 
-* `TauCeti.TypeDSpinCarrier.graphOperator_latticeBasis`: the graph operator acts monomially on the
-  spin coordinate basis.
-* `TauCeti.TypeDSpinCarrier.basisWeight_graphBasisPerm`: the coordinate involution is equivariant
-  for the fork exchange of the nodes on the spin weights.
-* `TauCeti.TypeDSpinCarrier.rootSubgroup_comp_graphAut_hom` and
-  `TauCeti.TypeDSpinCarrier.graphAutPoints_rootSubgroupPoints`: the pinning equation
-  `γ (x_i(u)) = x_{σ i}(u)`, on the carrier and on its matrix-valued points.
-* `TauCeti.TypeDSpinCarrier.weightTorus_comp_graphAut_hom` and
-  `TauCeti.TypeDSpinCarrier.graphAutPoints_weightTorusPoints`: the graph automorphism relabels the
-  coordinates of the represented spin weight torus by the fork exchange.
-* `TauCeti.TypeDSpinCarrier.eq_graphAut_hom_of_rootSubgroup` and
-  `TauCeti.TypeDSpinCarrier.eq_graphAut_of_rootSubgroup`: that pinning equation determines the
-  graph automorphism, among endomorphisms and among automorphisms of the carrier.
-* `TauCeti.TypeDSpinCarrier.schemePointsMulEquiv_graphAut_comp_carrierι`: on every algebra-valued
-  point of the carrier, the automorphism of the carrier is the conjugation that the automorphism on
-  points performs, so the two are the same action.
-* `TauCeti.TypeDSpinCarrier.graphAut_sq`,
-  `TauCeti.TypeDSpinCarrier.graphAut_hom_comp_self` and
-  `TauCeti.TypeDSpinCarrier.graphAutPoints_apply_apply`: the order relation `γ ^ 2 = 1`, in the
-  automorphism group of the carrier, as a composition of scheme morphisms, and on points.
-* `TauCeti.TypeDSpinCarrier.graphAutMatrix_mul_self`: the matrix implementing it squares to `-1`.
-* `TauCeti.TypeDSpinCarrier.map_comp_graphAutPoints`: the automorphism on points is natural
+* {forward}`TauCeti.TypeDSpinCarrier.graphOperator_latticeBasis`: the graph operator acts monomially
+  on the spin coordinate basis.
+* {forward}`TauCeti.TypeDSpinCarrier.basisWeight_graphBasisPerm`: the coordinate involution is
+  equivariant for the fork exchange of the nodes on the spin weights.
+* {forward}`TauCeti.TypeDSpinCarrier.rootSubgroup_comp_graphAut_hom` and
+  {forward}`TauCeti.TypeDSpinCarrier.graphAutPoints_rootSubgroupPoints`: the pinning equation
+  $`\gamma (x_i(u)) = x_{\sigma i}(u)`, on the carrier and on its matrix-valued points.
+* {forward}`TauCeti.TypeDSpinCarrier.weightTorus_comp_graphAut_hom` and
+  {forward}`TauCeti.TypeDSpinCarrier.graphAutPoints_weightTorusPoints`: the graph automorphism
+  relabels the coordinates of the represented spin weight torus by the fork exchange.
+* {forward}`TauCeti.TypeDSpinCarrier.eq_graphAut_hom_of_rootSubgroup` and
+  {forward}`TauCeti.TypeDSpinCarrier.eq_graphAut_of_rootSubgroup`: that pinning equation determines
+  the graph automorphism, among endomorphisms and among automorphisms of the carrier.
+* {forward}`TauCeti.TypeDSpinCarrier.schemePointsMulEquiv_graphAut_comp_carrierι`: on every
+  algebra-valued point of the carrier, the automorphism of the carrier is the conjugation that the
+  automorphism on points performs, so the two are the same action.
+* {forward}`TauCeti.TypeDSpinCarrier.graphAut_sq`,
+  {forward}`TauCeti.TypeDSpinCarrier.graphAut_hom_comp_self` and
+  {forward}`TauCeti.TypeDSpinCarrier.graphAutPoints_apply_apply`: the order relation
+  $`\gamma^2 = 1`, in the automorphism group of the carrier, as a composition of scheme morphisms,
+  and on points.
+* {forward}`TauCeti.TypeDSpinCarrier.graphAutMatrix_mul_self`: the matrix implementing it squares to
+  $`-1`.
+* {forward}`TauCeti.TypeDSpinCarrier.map_comp_graphAutPoints`: the automorphism on points is natural
   in the value ring, so in particular it commutes with the Frobenius of
-  `TauCeti/Algebra/Lie/Orthogonal/TypeD/SpinCarrier/Frobenius.lean`.
+  {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Frobenius`.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II, for the spinor model and the
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II, for the spinor model and the
   action of the Clifford generators on it.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2, for the graph automorphism of `Dₙ` and the
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2, for the graph automorphism of $`D_n` and the
   twisted family it defines.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15, for
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15, for
   the graph-twisted Steinberg endomorphisms.
-* J. E. Humphreys, *Linear Algebraic Groups*, §27.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV, for the numbering of the
-  `Dₙ` diagram whose last two nodes the symmetry exchanges.
+* J. E. Humphreys, _Linear Algebraic Groups_, §27.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV, for the numbering of the
+  $`D_n` diagram whose last two nodes the symmetry exchanges.
 -/
 
 public section
@@ -135,8 +145,8 @@ variable (n : ℕ)
 /-! ## The fork exchange on the numbered generators and on the coordinate basis -/
 
 /-- The final-index swap on the numbered root generators: the permutation
-`TauCeti.graphPermD`, acting the same way on the raising and on the lowering half of the numbering.
-For `4 ≤ n`, this is the exchange of the two fork nodes of the type-`Dₙ` diagram. -/
+{name}`TauCeti.graphPermD`, acting the same way on the raising and on the lowering half of the
+numbering. For $`4 \le n`, this is the exchange of the two fork nodes of the type-$`D_n` diagram. -/
 def graphRootPerm (hn : 2 ≤ n) : Equiv.Perm (Fin n ⊕ Fin n) :=
   Equiv.sumCongr (graphPermD n (by omega)) (graphPermD n (by omega))
 
@@ -163,8 +173,8 @@ theorem graphRootPerm_inr (hn : 2 ≤ n) (i : Fin n) :
     graphRootPerm n hn (.inr i) = .inr (graphPermD n (by omega) i) := by
   rw [graphRootPerm_apply, Sum.map_inr]
 
-/-- **The final-index swap on the numbered root generators is an involution.** For `4 ≤ n`,
-this matches the involutivity of the fork exchange on the type-`Dₙ` diagram. -/
+/-- *The final-index swap on the numbered root generators is an involution.* For $`4 \le n`,
+this matches the involutivity of the fork exchange on the type-$`D_n` diagram. -/
 @[simp]
 theorem graphRootPerm_apply_apply (hn : 2 ≤ n) (k : Fin n ⊕ Fin n) :
     graphRootPerm n hn (graphRootPerm n hn k) = k := by
@@ -174,7 +184,7 @@ theorem graphRootPerm_apply_apply (hn : 2 ≤ n) (k : Fin n ⊕ Fin n) :
   | inr j => rw [Sum.map_inr, Sum.map_inr, graphPermD_apply_apply]
 
 /-- The involution of the spin coordinate basis that toggles the final sign of the sign set
-indexing a basis vector. For `4 ≤ n`, it realizes the fork exchange of type `Dₙ`. -/
+indexing a basis vector. For $`4 \le n`, it realizes the fork exchange of type $`D_n`. -/
 def graphBasisPerm (hn : 1 ≤ n) : Equiv.Perm (Fin (dimension n)) :=
   (Fintype.equivFin (Finset (Fin n))).permCongr (DynkinType.typeDSpinGraphPerm n (by omega))
 
@@ -185,15 +195,15 @@ theorem signSet_graphBasisPerm (hn : 1 ≤ n) (i : Fin (dimension n)) :
       DynkinType.typeDSpinGraphPerm n (by omega) (signSet n i) := by
   rw [graphBasisPerm, signSet, signSet, Equiv.permCongr_apply, Equiv.symm_apply_apply]
 
-/-- **The graph operator of the split type-`Dₙ` spin module**: creation at the final coordinate
+/-- *The graph operator of the split type-$`D_n` spin module*: creation at the final coordinate
 minus annihilation at it, the spin action of the Clifford generator of
-`TauCeti.SpinPolarizationData.typeDGraphVector`. -/
+{name}`TauCeti.SpinPolarizationData.typeDGraphVector`. -/
 abbrev graphOperator (hn : 2 ≤ n) :
     ExteriorAlgebra ℚ (polarization n).W ≃ₗ[ℚ] ExteriorAlgebra ℚ (polarization n).W :=
   (polarization n).typeDGraphOperator (polarizationBasis n) (by omega)
 
-/-- **The scaling coefficient by which the graph operator acts on a spin coordinate basis
-vector.** It is a sign: the shuffle sign that moves the final coordinate to the front, negated on
+/-- *The scaling coefficient by which the graph operator acts on a spin coordinate basis
+vector.* It is a sign: the shuffle sign that moves the final coordinate to the front, negated on
 the basis vectors whose sign set already carries that coordinate, where the annihilating half of
 the graph operator acts. -/
 def graphBasisScale (hn : 1 ≤ n) (i : Fin (dimension n)) : ℤ :=
@@ -203,9 +213,9 @@ def graphBasisScale (hn : 1 ≤ n) (i : Fin (dimension n)) : ℤ :=
     (TauCeti.ExteriorAlgebra.basisEraseSign (⟨n - 1, by omega⟩ : Fin n)
       (insert (⟨n - 1, by omega⟩ : Fin n) (signSet n i)) : ℤ)
 
-/-- **The graph operator acts monomially on the spin coordinate basis**: it carries the basis
-vector at `i` to a sign times the one at `TauCeti.TypeDSpinCarrier.graphBasisPerm i`. This is the
-hypothesis under which a numbered symmetry descends to the Kostant toral closure. -/
+/-- *The graph operator acts monomially on the spin coordinate basis*: it carries the basis vector
+at {lean}`i` to a sign times the one at {lean}`TauCeti.TypeDSpinCarrier.graphBasisPerm i`. This is
+the hypothesis under which a numbered symmetry descends to the Kostant toral closure. -/
 theorem graphOperator_latticeBasis (hn : 2 ≤ n) (i : Fin (dimension n)) :
     graphOperator n hn ((latticeBasis n i : (lattice n).toAddSubgroup) :
         ExteriorAlgebra ℚ (polarization n).W) =
@@ -219,7 +229,7 @@ theorem graphOperator_latticeBasis (hn : 2 ≤ n) (i : Fin (dimension n)) :
   · rw [ite_eq_right hs, DynkinType.typeDSpinGraphPerm_of_notMem n (by omega) hs]
     exact (polarization n).typeDGraphOperator_basis_of_notMem (polarizationBasis n) (by omega) hs
 
-/-- **The final-sign toggle is an involution of the coordinate basis**, matching the involutivity
+/-- *The final-sign toggle is an involution of the coordinate basis*, matching the involutivity
 of the fork exchange on the diagram. -/
 @[simp]
 theorem graphBasisPerm_apply_apply (hn : 1 ≤ n) (i : Fin (dimension n)) :
@@ -228,8 +238,8 @@ theorem graphBasisPerm_apply_apply (hn : 1 ≤ n) (i : Fin (dimension n)) :
   rw [← signSet, ← signSet, signSet_graphBasisPerm, signSet_graphBasisPerm,
     DynkinType.typeDSpinGraphPerm_apply_apply]
 
-/-- **The two signs at a graph-exchanged pair of basis vectors multiply to `-1`**, which is the
-coordinate reading of the graph operator squaring to `-1`. -/
+/-- *The two signs at a graph-exchanged pair of basis vectors multiply to $`-1`*, which is the
+coordinate reading of the graph operator squaring to $`-1`. -/
 @[simp]
 theorem graphBasisScale_graphBasisPerm_mul (hn : 1 ≤ n) (i : Fin (dimension n)) :
     graphBasisScale n hn (graphBasisPerm n hn i) * graphBasisScale n hn i = -1 := by
@@ -246,8 +256,8 @@ theorem graphBasisScale_graphBasisPerm_mul (hn : 1 ≤ n) (i : Fin (dimension n)
 
 /-! ## The weight compatibility -/
 
-/-- **The final-sign toggle of the spin weights is equivariant for the final-index swap.** For
-`4 ≤ n`, the latter is the exchange of the two fork nodes in the type-`Dₙ` diagram. This is the
+/-- *The final-sign toggle of the spin weights is equivariant for the final-index swap.* For
+$`4 \le n`, the latter is the exchange of the two fork nodes in the type-$`D_n` diagram. This is the
 compatibility between the coordinate involution and the diagram symmetry that lets the graph
 operator descend to the carrier. -/
 theorem basisWeight_graphBasisPerm (hn : 2 ≤ n) (i : Fin (dimension n)) (k : Fin n) :
@@ -262,7 +272,7 @@ theorem basisWeight_graphBasisPerm (hn : 2 ≤ n) (i : Fin (dimension n)) (k : F
 variable (hn : 4 ≤ n)
 
 /-- The graph operator intertwines the represented numbered root generators along the fork
-exchange, stated through `UniversalEnvelopingAlgebra.ι` as the numbered Kostant symmetry
+exchange, stated through {name}`UniversalEnvelopingAlgebra.ι` as the numbered Kostant symmetry
 construction takes that hypothesis. -/
 private theorem graphOperator_rep_rootGenerator :
     ∀ (k : Fin n ⊕ Fin n) (x : ExteriorAlgebra ℚ (polarization n).W),
@@ -280,7 +290,7 @@ private theorem graphOperator_rep_rootGenerator :
 /-- The graph operator preserves the spin coordinate lattice in both directions, phrased as
 membership of the underlying additive subgroup, which is the shape the numbered-symmetry
 construction takes its lattice hypothesis in. The content is
-`TauCeti.SpinPolarizationData.typeDGraphOperator_mem_integralLattice_iff`. -/
+{name}`TauCeti.SpinPolarizationData.typeDGraphOperator_mem_integralLattice_iff`. -/
 private theorem graphOperator_mem_lattice_iff :
     ∀ x : ExteriorAlgebra ℚ (polarization n).W,
       graphOperator n (by omega) x ∈ (lattice n).toAddSubgroup ↔ x ∈ (lattice n).toAddSubgroup :=
@@ -318,13 +328,13 @@ private def toralGraphAut :
     (graphRootPerm n (by omega)).surjective
     (graphPermD n (by omega)) (basisWeight_of_repr_ne_zero n hn)
 
-/-- **The graph automorphism of the type-`Dₙ` spin carrier**: the automorphism realizing the fork
-exchange of the two fork nodes `0` and `1`. It renumbers the pinned root subgroups by that exchange
-without changing their parameters, and relabels the coordinates of the represented spin weight
-torus.
+/-- *The graph automorphism of the type-$`D_n` spin carrier*: the automorphism realizing the fork
+exchange of the two fork nodes $`0` and $`1`. It renumbers the pinned root subgroups by that
+exchange without changing their parameters, and relabels the coordinates of the represented spin
+weight torus.
 
 Nothing here asserts that the carrier is reductive, that its weight torus is maximal, or that the
-carrier is the pinned simply connected Chevalley--Demazure group scheme of type `Dₙ`. -/
+carrier is the pinned simply connected Chevalley--Demazure group scheme of type $`D_n`. -/
 def graphAut : Aut (groupScheme n hn) :=
   Aut.autMulEquivOfIso (eqToIso (groupScheme_eq_kostantToralGroupScheme n hn).symm)
     (toralGraphAut n hn)
@@ -335,9 +345,10 @@ private theorem graphAut_hom :
         eqToHom (groupScheme_eq_kostantToralGroupScheme n hn).symm := by
   simp [graphAut]
 
-/-- **The graph automorphism renumbers every pinned raising and lowering root subgroup by the fork
-exchange, without changing its additive parameter.** This is the equation `γ (x_α(t)) = x_{γ α}(t)`
-that pins a graph automorphism, on the type-`Dₙ` spin carrier. -/
+/-- *The graph automorphism renumbers every pinned raising and lowering root subgroup by the fork
+exchange, without changing its additive parameter.* This is the equation
+$`\gamma (x_{\alpha}(t)) = x_{\gamma \alpha}(t)` that pins a graph automorphism, on the type-$`D_n`
+spin carrier. -/
 @[reassoc (attr := simp)]
 theorem rootSubgroup_comp_graphAut_hom (k : Fin n ⊕ Fin n) :
     rootSubgroup n hn k ≫ (graphAut n hn).asIso.hom =
@@ -357,9 +368,9 @@ theorem rootSubgroup_comp_graphAut_inv (k : Fin n ⊕ Fin n) :
   rw [← rootSubgroup_comp_graphAut_hom n hn k, Category.assoc,
     (graphAut n hn).asIso.hom_inv_id, Category.comp_id]
 
-/-- **The graph automorphism relabels the coordinates of the represented spin weight torus** by
+/-- *The graph automorphism relabels the coordinates of the represented spin weight torus* by
 the fork exchange. Nothing here asserts that this morphism is an immersion, so this is an equation
-of morphisms and not a statement that `γ` normalizes a subgroup scheme. -/
+of morphisms and not a statement that $`\gamma` normalizes a subgroup scheme. -/
 @[reassoc (attr := simp)]
 theorem weightTorus_comp_graphAut_hom :
     weightTorus n hn ≫ (graphAut n hn).asIso.hom =
@@ -370,7 +381,7 @@ theorem weightTorus_comp_graphAut_hom :
   congr 2
   rw [inv_eq_iff_mul_eq_one, ← pow_two, graphPermD_sq]
 
-/-- **The graph automorphism of the type-`Dₙ` spin carrier is an involution**, matching the order
+/-- *The graph automorphism of the type-$`D_n` spin carrier is an involution*, matching the order
 of the fork exchange of the diagram. -/
 @[simp]
 theorem graphAut_sq : graphAut n hn ^ 2 = 1 := by
@@ -382,8 +393,8 @@ theorem graphAut_sq : graphAut n hn ^ 2 = 1 := by
       hrootIter (graphPermD_sq n (by omega))
   rw [graphAut, ← map_pow, htoral, map_one]
 
-/-- **The graph automorphism composed with itself is the identity** on the carrier: the
-morphism-level reading of `TauCeti.TypeDSpinCarrier.graphAut_sq`, in the shape a consumer
+/-- *The graph automorphism composed with itself is the identity* on the carrier: the
+morphism-level reading of {name}`TauCeti.TypeDSpinCarrier.graphAut_sq`, in the shape a consumer
 composing scheme morphisms works in. -/
 @[reassoc (attr := simp)]
 theorem graphAut_hom_comp_self :
@@ -394,7 +405,7 @@ theorem graphAut_hom_comp_self :
   -- forward legs of the two sides are already the two sides of the goal.
   exact congrArg (fun γ : Aut (groupScheme n hn) => γ.asIso.hom) h
 
-/-- **The fork exchange has exactly one realization on the carrier.** An endomorphism of the
+/-- *The fork exchange has exactly one realization on the carrier.* An endomorphism of the
 carrier carrying each numbered raising and lowering root subgroup to the one at the exchanged
 node, with the same additive parameter, is the graph automorphism. The numbered root subgroups
 generate the carrier, so these equations leave nothing free; in particular no condition on the
@@ -407,8 +418,8 @@ theorem eq_graphAut_hom_of_rootSubgroup (φ : groupScheme n hn ⟶ groupScheme n
   refine groupScheme_hom_ext_of_rootSubgroup n hn _ _ fun k => ?_
   rw [← Category.assoc, ← Category.assoc, hroot k, rootSubgroup_comp_graphAut_hom]
 
-/-- **The graph automorphism is the unique automorphism of the carrier exchanging the two fork
-root subgroups and fixing the others.** -/
+/-- *The graph automorphism is the unique automorphism of the carrier exchanging the two fork
+root subgroups and fixing the others.* -/
 theorem eq_graphAut_of_rootSubgroup (γ : Aut (groupScheme n hn))
     (hroot : ∀ k, rootSubgroup n hn k ≫ γ.asIso.hom =
       rootSubgroup n hn (graphRootPerm n (by omega) k)) :
@@ -423,17 +434,17 @@ theorem graphAut_inv : (graphAut n hn).asIso.inv = (graphAut n hn).asIso.hom := 
 
 /-! ## The graph automorphism on matrix-valued points -/
 
-/-- **The matrix of the spin coordinate involution** over a value ring: the signed permutation
-matrix of `TauCeti.TypeDSpinCarrier.graphBasisPerm`, with the signs of
-`TauCeti.TypeDSpinCarrier.graphBasisScale`. Conjugation by it is the action on matrix-valued
+/-- *The matrix of the spin coordinate involution* over a value ring: the signed permutation
+matrix of {name}`TauCeti.TypeDSpinCarrier.graphBasisPerm`, with the signs of
+{name}`TauCeti.TypeDSpinCarrier.graphBasisScale`. Conjugation by it is the action on matrix-valued
 points of the graph automorphism of the carrier. -/
 def graphAutMatrix (A : Type v) [CommRing A] :
     Matrix.GeneralLinearGroup (Fin (dimension n)) A :=
   kostantNumberedSymmetryMatrix (lattice n).toAddSubgroup (latticeBasis n)
     (graphOperator n (by omega)) (graphOperator_mem_lattice_iff n hn) A
 
-/-- The entries of the graph matrix: the `j`-th column carries the sign at `j` in the row
-`graphBasisPerm j` and vanishes elsewhere. -/
+/-- The entries of the graph matrix: the {lean}`j`-th column carries the sign at {lean}`j` in the
+row {lean}`graphBasisPerm j` and vanishes elsewhere. -/
 theorem coe_graphAutMatrix_apply (A : Type v) [CommRing A] (i j : Fin (dimension n)) :
     (graphAutMatrix n hn A : Matrix (Fin (dimension n)) (Fin (dimension n)) A) i j =
       if i = graphBasisPerm n (by omega) j then
@@ -445,8 +456,8 @@ theorem coe_graphAutMatrix_apply (A : Type v) [CommRing A] (i j : Fin (dimension
     (graphBasisPerm n (by omega)) (graphBasisScale n (by omega))
     (graphOperator_latticeBasis n (by omega)) A i j
 
-/-- **The graph matrix squares to the scalar `-1`.** Its two signs at a graph-exchanged pair of
-coordinates multiply to `-1`, and `-1` is central, so conjugation by it is nonetheless an
+/-- *The graph matrix squares to the scalar $`-1`.* Its two signs at a graph-exchanged pair of
+coordinates multiply to $`-1`, and $`-1` is central, so conjugation by it is nonetheless an
 involution. -/
 @[simp]
 theorem graphAutMatrix_mul_self (A : Type v) [CommRing A] :
@@ -473,7 +484,7 @@ theorem map_graphAutMatrix {A : Type v} {B : Type v'} [CommRing A] [CommRing B] 
     Matrix.GeneralLinearGroup.map f (graphAutMatrix n hn A) = graphAutMatrix n hn B :=
   map_kostantNumberedSymmetryMatrix _ _ _ _ f
 
-/-- **The graph matrix normalizes the matrix-valued points of the carrier.** -/
+/-- *The graph matrix normalizes the matrix-valued points of the carrier.* -/
 theorem map_points_conj_graphAutMatrix (A : Type v) [CommRing A] :
     (points n hn A).map
         ((MulAut.conj (graphAutMatrix n hn A) :
@@ -499,7 +510,7 @@ private def graphAutNormalizer (A : Type v) [CommRing A] :
   ⟨graphAutMatrix n hn A, Subgroup.mem_normalizer_iff_map_conj_eq.mpr
     (map_points_conj_graphAutMatrix n hn A)⟩
 
-/-- **The graph automorphism on the matrix-valued points of the type-`Dₙ` spin carrier**:
+/-- *The graph automorphism on the matrix-valued points of the type-$`D_n` spin carrier*:
 conjugation by the graph matrix. It renumbers the pinned root subgroups by the fork exchange
 without changing their parameters, and relabels the coordinates of a spin weight-torus point. -/
 def graphAutPoints (A : Type v) [CommRing A] : MulAut (points n hn A) :=
@@ -519,12 +530,13 @@ theorem coe_graphAutPoints_symm (A : Type v) [CommRing A] (g : points n hn A) :
       (graphAutMatrix n hn A)⁻¹ * g * graphAutMatrix n hn A :=
   (rfl)
 
-/-- **The graph automorphism on points is the map the graph automorphism of the carrier induces.**
-On every algebra-valued point of the carrier, composing with
-`TauCeti.TypeDSpinCarrier.graphAut` and including into `GL_(2^n)` conjugates the point's matrix by
-`TauCeti.TypeDSpinCarrier.graphAutMatrix`, which is what `TauCeti.TypeDSpinCarrier.graphAutPoints`
-does by `TauCeti.TypeDSpinCarrier.coe_graphAutPoints`. So the automorphism of the carrier and the
-one on its matrix-valued points are the same action. -/
+/-- *The graph automorphism on points is the map the graph automorphism of the carrier induces.* On
+every algebra-valued point of the carrier, composing with {name}`TauCeti.TypeDSpinCarrier.graphAut`
+and including into $`\operatorname{GL}_{2^n}` conjugates the point's matrix by
+{name}`TauCeti.TypeDSpinCarrier.graphAutMatrix`, which is what
+{name}`TauCeti.TypeDSpinCarrier.graphAutPoints` does by
+{name}`TauCeti.TypeDSpinCarrier.coe_graphAutPoints`. So the automorphism of the carrier and the one
+on its matrix-valued points are the same action. -/
 theorem schemePointsMulEquiv_graphAut_comp_carrierι (A : Type) [CommRing A]
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶ (groupScheme n hn).X) :
     GeneralLinear.schemePointsMulEquiv (dimension n) A
@@ -555,9 +567,10 @@ theorem schemePointsMulEquiv_graphAut_comp_carrierι (A : Type) [CommRing A]
       (graphPermD n (by omega)) (basisWeight_of_repr_ne_zero n hn) A
       (p ≫ (eqToHom (groupScheme_eq_kostantToralGroupScheme n hn)).hom.hom)
 
-/-- **The graph automorphism renumbers the pinned root subgroups on matrix-valued points**,
-without changing their additive parameter. This is the equation `γ (x_α(t)) = x_{γ α}(t)` that
-pins a graph automorphism, read on the points of the carrier. -/
+/-- *The graph automorphism renumbers the pinned root subgroups on matrix-valued points*, without
+changing their additive parameter. This is the equation
+$`\gamma (x_{\alpha}(t)) = x_{\gamma \alpha}(t)` that pins a graph automorphism, read on the points
+of the carrier. -/
 @[simp]
 theorem graphAutPoints_rootSubgroupPoints (A : Type v) [CommRing A] (k : Fin n ⊕ Fin n)
     (u : Multiplicative A) :
@@ -572,7 +585,7 @@ theorem graphAutPoints_rootSubgroupPoints (A : Type v) [CommRing A] (k : Fin n �
     (latticeBasis n) ⇑(graphRootPerm n (by omega)) (graphOperator n (by omega))
     (graphOperator_mem_lattice_iff n hn) (graphOperator_rep_rootGenerator n hn) A k _
 
-/-- **The graph automorphism relabels the coordinates of a spin weight-torus point** by the fork
+/-- *The graph automorphism relabels the coordinates of a spin weight-torus point* by the fork
 exchange of the fork nodes. The signs of the graph matrix cancel from the conjugation, so only
 the coordinate permutation survives. -/
 @[simp]
@@ -603,8 +616,8 @@ theorem graphAutPoints_weightTorusPoints (A : Type v) [CommRing A] (s : Fin n �
       (graphOperator_latticeBasis n (by omega)) A]
   exact congrArg Matrix.GeneralLinearGroup.diagonal (funext hchar)
 
-/-- **The graph automorphism on points is an involution.** The graph matrix squares to the central
-scalar `-1`, so conjugating twice is the identity even where that scalar is not `1`. -/
+/-- *The graph automorphism on points is an involution.* The graph matrix squares to the central
+scalar $`-1`, so conjugating twice is the identity even where that scalar is not $`1`. -/
 @[simp]
 theorem graphAutPoints_apply_apply (A : Type v) [CommRing A] (g : points n hn A) :
     graphAutPoints n hn A (graphAutPoints n hn A g) = g := by
@@ -618,7 +631,7 @@ theorem graphAutPoints_apply_apply (A : Type v) [CommRing A] (g : points n hn A)
   rw [hgroup, graphAutMatrix_mul_self, inv_neg, inv_one, neg_one_mul, mul_neg, mul_one,
     neg_neg]
 
-/-- **The graph automorphism on points is natural in the value ring.** In particular it commutes
+/-- *The graph automorphism on points is natural in the value ring.* In particular it commutes
 with the Frobenius endomorphism of the points of the carrier. -/
 theorem map_comp_graphAutPoints {A : Type v} {B : Type v'} [CommRing A] [CommRing B]
     (f : A →+* B) :

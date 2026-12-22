@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism.OffDiagonal.Cycles
 public import TauCeti.LinearAlgebra.WeightedCycle.Family.Signed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed off-diagonal matrices for the type-A graph automorphism
 
 The actual zero-diagonal fixed submodule has one scalar coordinate on each positive
-cycle and one `2`-torsion coordinate on each negative cycle. The coordinates read native
+cycle and one $`2`-torsion coordinate on each negative cycle. The coordinates read native
 matrix entries. In particular, negative singleton cycles are retained in characteristic two.
 
 ## Main definitions
 
-* `TauCeti.typeASpecialLinearFixedOffDiagonal`: the zero-diagonal matrices fixed by the graph
-  automorphism, with defining equation `TauCeti.typeASpecialLinearFixedOffDiagonal_def`.
-* `TauCeti.typeASpecialLinearFixedOffDiagonalEquiv`: its coordinates, one scalar on each
-  positive cycle and one `2`-torsion element on each negative cycle.
-* `TauCeti.typeASpecialLinearFixedOffDiagonalBasis`: the integral basis indexed by the positive
-  cycles.
+* {forward}`TauCeti.typeASpecialLinearFixedOffDiagonal`: the zero-diagonal matrices fixed by the
+  graph automorphism, with defining equation
+  {forward}`TauCeti.typeASpecialLinearFixedOffDiagonal_def`.
+* {forward}`TauCeti.typeASpecialLinearFixedOffDiagonalEquiv`: its coordinates, one scalar on each
+  positive cycle and one $`2`-torsion element on each negative cycle.
+* {forward}`TauCeti.typeASpecialLinearFixedOffDiagonalBasis`: the integral basis indexed by the
+  positive cycles.
 
 ## Main results
 
-* `TauCeti.typeASpecialLinearFixedOffDiagonalEquiv_apply_pos` and
-  `TauCeti.typeASpecialLinearFixedOffDiagonalEquiv_apply_neg`: the coordinates read the matrix
-  entry at the cycle representative.
-* `TauCeti.typeASpecialLinearFixedOffDiagonalEquiv_symm_apply`: the inverse is an explicit sum
-  of signed matrix units.
-* `TauCeti.typeASpecialLinearFixedOffDiagonal_entry_neg`: integral fixed matrices vanish at the
-  negative-cycle representatives.
+* {forward}`TauCeti.typeASpecialLinearFixedOffDiagonalEquiv_apply_pos` and
+  {forward}`TauCeti.typeASpecialLinearFixedOffDiagonalEquiv_apply_neg`: the coordinates read the
+  matrix entry at the cycle representative.
+* {forward}`TauCeti.typeASpecialLinearFixedOffDiagonalEquiv_symm_apply`: the inverse is an explicit
+  sum of signed matrix units.
+* {forward}`TauCeti.typeASpecialLinearFixedOffDiagonal_entry_neg`: integral fixed matrices vanish at
+  the negative-cycle representatives.
 -/
 
 public section
@@ -118,7 +122,7 @@ private theorem offDiagonalCycle_action (c : TypeAOffDiagonalCycle r)
   rw [LinearEquiv.coe_toLinearMap, typeAOffDiagonalGraphEquiv_basis,
     typeAOffDiagonalCycleEquiv_finRotate, typeAOffDiagonalCycleSign_def]
 
-/-- The native fixed submodule is classified by scalar and `2`-torsion cycle coordinates. -/
+/-- The native fixed submodule is classified by scalar and $`2`-torsion cycle coordinates. -/
 noncomputable def typeASpecialLinearFixedOffDiagonalEquiv :
     typeASpecialLinearFixedOffDiagonal r A ≃ₗ[A]
       (TypeAOffDiagonalPositiveCycle r → A) ×
@@ -140,7 +144,7 @@ theorem typeASpecialLinearFixedOffDiagonalEquiv_apply_pos
     Module.Basis.fixedEquivSignedFamily_apply_pos, specialLinearOffDiagonalBasis_repr,
     offDiagonalFixedRestrictEquiv_apply, typeAOffDiagonalCycleEquiv_zero]
 
-/-- A negative coordinate retains the actual matrix entry as a `2`-torsion scalar. -/
+/-- A negative coordinate retains the actual matrix entry as a $`2`-torsion scalar. -/
 @[simp]
 theorem typeASpecialLinearFixedOffDiagonalEquiv_apply_neg
     (X : typeASpecialLinearFixedOffDiagonal r A) (c : TypeAOffDiagonalNegativeCycle r) :
@@ -169,7 +173,7 @@ theorem typeASpecialLinearFixedOffDiagonalEquiv_symm_apply_pos
       (typeAOffDiagonalCycleSign_eq_one_or_neg_one r)
       (typeAOffDiagonalGraphEquiv r A).toLinearMap (offDiagonalCycle_action r A) t c i
 
-/-- Reconstruction on a negative cycle keeps the full `2`-torsion coordinate. -/
+/-- Reconstruction on a negative cycle keeps the full $`2`-torsion coordinate. -/
 @[simp]
 theorem typeASpecialLinearFixedOffDiagonalEquiv_symm_apply_neg
     (t : (TypeAOffDiagonalPositiveCycle r → A) ×

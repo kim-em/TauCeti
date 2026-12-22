@@ -9,30 +9,35 @@ public import TauCeti.Algebra.Lie.Sl2.Straightening
 public import TauCeti.RingTheory.DividedPowers.Commutation
 public import TauCeti.RingTheory.Binomial
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral multiplication of rank-one Kostant monomials
 
-For an associative rational algebra with an `sl₂` triple `(H,E,F)`, this file defines
-`orderedKostantMonomial H E F a b c` as `F⁽ᵃ⁾ (H choose b) E⁽ᶜ⁾` and computes the product
-of two such monomials as a finite integer linear combination of ordered monomials.
-No independence or faithfulness of the triple is required.
+For an associative rational algebra with an $`sl_2` triple $`(H,E,F)`, this file defines
+{forward}`TauCeti.Sl2.orderedKostantMonomial` applied to $`H`, $`E`, $`F`, $`a`, $`b`, $`c` as
+$`F^{(a)} \binom{H}{b} E^{(c)}` and computes the product of two such monomials as a finite integer
+linear combination of ordered monomials. No independence or faithfulness of the triple is required.
 
-`orderedKostantMonomial_mul` gives the multiplication table explicitly. Its outer index is the
-rank-one straightening index. Three antidiagonals expand the translated Cartan factors, and
-two more linearize their products. Negative integer binomial coefficients are retained: the
-coefficients need not be positive. Although divided powers are evaluated in a rational algebra,
-the table has only integer coefficients and can therefore be specialized on an integral form
-without performing factorial division in the target ring.
+{forward (full := TauCeti.Sl2.orderedKostantMonomial_mul)}`orderedKostantMonomial_mul` gives the
+multiplication table explicitly. Its outer index is the rank-one straightening index. Three
+antidiagonals expand the translated Cartan factors, and two more linearize their products. Negative
+integer binomial coefficients are retained: the coefficients need not be positive. Although divided
+powers are evaluated in a rational algebra, the table has only integer coefficients and can
+therefore be specialized on an integral form without performing factorial division in the target
+ring.
 
-The collection argument, relocated from `TauCeti.Algebra.Lie.Sl2.Kostant.Span`, straightens
-`E⁽ᶜ⁾ F⁽ᵈ⁾`, moves the Cartan binomials to the middle, and expands their translates using
-`Ring.add_choose_eq`. The span module uses the resulting table to prove multiplicative closure.
+The collection argument, relocated from {module -checked}`TauCeti.Algebra.Lie.Sl2.Kostant.Span`,
+straightens $`E^{(c)} F^{(d)}`, moves the Cartan binomials to the middle, and expands their
+translates using {name}`Ring.add_choose_eq`. The span module uses the resulting table to prove
+multiplicative closure.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -45,7 +50,7 @@ attribute [local instance] TauCeti.moduleNNRat
 
 variable {A : Type*} [Ring A] [Algebra ℚ A]
 
-/-- An ordered rank-one Kostant monomial `F⁽ᵃ⁾ (H choose b) E⁽ᶜ⁾`. -/
+/-- An ordered rank-one Kostant monomial $`F^{(a)} \binom{H}{b} E^{(c)}`. -/
 noncomputable def orderedKostantMonomial (H E F : A) (a b c : ℕ) : A :=
   dividedPower a F * Ring.choose H b * dividedPower c E
 

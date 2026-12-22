@@ -9,49 +9,59 @@ public import TauCeti.Algebra.Lie.NormTwoShell.Reindex
 public import TauCeti.Algebra.Lie.NormTwoShell.Serre
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Folding.Basic
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The folded Chevalley frame of a diagram automorphism
 
-Let `B : Matrix I I ℤ` be positive definite with diagonal entries `2` and nonpositive off-diagonal
-entries, the Cartan matrix of a simply laced Dynkin diagram, possibly disconnected, and let
-`σ : Equiv.Perm I` be a diagram automorphism, `B.reindex σ σ = B`. For a `σ`-orbit `O` of
-vertices let `c_O = Matrix.foldingScale B σ O` be its folding scale and let
-`C = Matrix.foldedCartanMatrix B σ` be the folded Cartan matrix, with `H` rows and `E` columns
-(see `TauCeti.LinearAlgebra.Matrix.Cartan.Folding.Basic`). In the signed shell Lie algebra
-`Matrix.ShellLieAlgebra B`, with Chevalley generators `Hᵢ`, `Eᵢ`, `Fᵢ`, the folded frame is
+Let {forward_lean (ns := Matrix)}`B : Matrix I I ℤ` be positive definite with diagonal entries $`2`
+and nonpositive off-diagonal entries, the Cartan matrix of a simply laced Dynkin diagram, possibly
+disconnected, and let {forward_lean (ns := Matrix)}`σ : Equiv.Perm I` be a diagram automorphism,
+$`\operatorname{reindex}(\sigma, \sigma)(B) = B`. For a $`\sigma`-orbit $`O` of vertices let $`c_O`,
+given by {forward_lean}`Matrix.foldingScale B σ O` be its folding scale and let $`C`, given by
+{forward_lean}`Matrix.foldedCartanMatrix B σ`, be the folded Cartan matrix, with $`H` rows and $`E`
+columns (see {module}`TauCeti.LinearAlgebra.Matrix.Cartan.Folding.Basic`). In the signed shell Lie
+algebra {name}`Matrix.ShellLieAlgebra` of $`B`, with Chevalley generators $`H_i`, $`E_i`, $`F_i`,
+the folded frame is
 
-`H'_O = c_O ∑_{i ∈ O} Hᵢ`,  `E'_O = ∑_{i ∈ O} Eᵢ`,  `F'_O = c_O ∑_{i ∈ O} Fᵢ`.
+$`H'_O = c_O \sum_{i \in O} H_i`,  $`E'_O = \sum_{i \in O} E_i`,  $`F'_O = c_O \sum_{i \in O} F_i`.
 
-The main result (`Matrix.ShellLieAlgebra.isSerreSystem_folded`) is that the folded frame is a
-Serre system for `C`, so that `TauCeti.serreLift` maps the Serre presentation of `C` over `ℤ` to
-`Matrix.ShellLieAlgebra B`. The frame is fixed by the pinned action
-`Matrix.ShellLieAlgebra.reindex σ` of the diagram automorphism, hence so is the image of that map
-(`Matrix.ShellLieAlgebra.reindex_serreLift_folded`).
+The main result ({forward}`Matrix.ShellLieAlgebra.isSerreSystem_folded`) is that the folded frame is
+a Serre system for $`C`, so that {name}`TauCeti.serreLift` maps the Serre presentation of $`C` over
+$`\mathbb{Z}` to {name}`Matrix.ShellLieAlgebra` of $`B`. The frame is fixed by the pinned action
+{forward_lean}`Matrix.ShellLieAlgebra.reindex σ` of the diagram automorphism, hence so is the image
+of that map ({forward}`Matrix.ShellLieAlgebra.reindex_serreLift_folded`).
 
-All relations except the higher Serre relations follow from those of the Chevalley generators
-by bilinearity. For the higher relations between distinct orbits `O ≠ P`, every term of
-`(ad E'_O) ^ (1 - C_{O,P}) E'_P` lies in the root space of a vector
-`α_j + ∑_{i ∈ O} sᵢ αᵢ` with `j ∈ P`, `sᵢ ≥ 0` and `∑ sᵢ = 1 - C_{O,P}`. Such a vector is never a
-root by the orbit string bound `Matrix.IsSymm.sum_le_of_mem_normTwoShell`, which gives
-`∑ sᵢ ≤ -C_{O,P}` for every root of this form. No division by `2` or `3` occurs, and the argument
-does not distinguish the cases of orbits of size one, two or three.
+All relations except the higher Serre relations follow from those of the Chevalley generators by
+bilinearity. For the higher relations between distinct orbits $`O \ne P`, every term of
+$`(ad E'_O)^{1 - C_{O,P}} E'_P` lies in the root space of a vector
+$`\alpha_j + \sum_{i \in O} s_i \alpha_i` with $`j \in P`, $`s_i \ge 0` and
+$`\sum s_i = 1 - C_{O,P}`. Such a vector is never a root by the orbit string bound
+{name}`Matrix.IsSymm.sum_le_of_mem_normTwoShell`, which gives $`\sum s_i \le -C_{O,P}` for every
+root of this form. No division by $`2` or $`3` occurs, and the argument does not distinguish the
+cases of orbits of size one, two or three.
 
 ## Main definitions
 
-* `Matrix.ShellLieAlgebra.foldedH`, `Matrix.ShellLieAlgebra.foldedE`,
-  `Matrix.ShellLieAlgebra.foldedF`: the folded frame `H'_O`, `E'_O`, `F'_O`.
+* {forward}`Matrix.ShellLieAlgebra.foldedH`, {forward}`Matrix.ShellLieAlgebra.foldedE`,
+  {forward}`Matrix.ShellLieAlgebra.foldedF`: the folded frame $`H'_O`, $`E'_O`, $`F'_O`.
 
 ## Main results
 
-* `Matrix.ShellLieAlgebra.isSerreSystem_folded`: the folded frame is a Serre system for `C`.
-* `Matrix.ShellLieAlgebra.reindex_foldedH`, `Matrix.ShellLieAlgebra.reindex_foldedE`,
-  `Matrix.ShellLieAlgebra.reindex_foldedF`: the folded frame is fixed by the pinned action of `σ`.
-* `Matrix.ShellLieAlgebra.reindex_serreLift_folded`: so is the image of the Serre presentation.
+* {forward}`Matrix.ShellLieAlgebra.isSerreSystem_folded`: the folded frame is a Serre system for
+  $`C`.
+* {forward}`Matrix.ShellLieAlgebra.reindex_foldedH`,
+  {forward}`Matrix.ShellLieAlgebra.reindex_foldedE`,
+  {forward}`Matrix.ShellLieAlgebra.reindex_foldedF`: the folded frame is fixed by the pinned action
+  of $`\sigma`.
+* {forward}`Matrix.ShellLieAlgebra.reindex_serreLift_folded`: so is the image of the Serre
+  presentation.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.9, for the fixed points of a diagram automorphism and the folded generators.
 -/
 
@@ -67,8 +77,8 @@ section Strings
 
 variable {I : Type*} [Fintype I] [DecidableEq I] {B : Matrix I I ℤ}
 
-/-- An orbit string of `O` at `j` of length `n`: the vector `α_j + ∑_{i ∈ O} sᵢ αᵢ` for some
-`s ≥ 0` with `∑_{i ∈ O} sᵢ = n`. -/
+/-- An orbit string of {lean}`O` at {lean}`j` of length {lean}`n`: the vector
+$`\alpha_j + \sum_{i \in O} s_i \alpha_i` for some $`s \ge 0` with $`\sum_{i \in O} s_i = n`. -/
 private def IsString (O : Finset I) (j : I) (n : ℤ) (v : I → ℤ) : Prop :=
   ∃ s : I → ℤ, (∀ i ∈ O, 0 ≤ s i) ∧ ∑ i ∈ O, s i = n ∧
     v = Pi.single j 1 + ∑ i ∈ O, s i • Pi.single i 1
@@ -103,7 +113,7 @@ private theorem IsString.apply_self {O : Finset I} {j : I} {n : ℤ} {v : I → 
     add_eq_left]
   exact sum_eq_zero fun i hi ↦ by simp [ne_of_mem_of_not_mem hi hj]
 
-/-- An orbit string of length `1 - c ∑_{i ∈ O} B i j` is not a root. -/
+/-- An orbit string of length $`1 - c \sum_{i \in O} B i j` is not a root. -/
 private theorem IsString.notMem_normTwoShell (hB : B.IsSymm) (hoff : ∀ i j, i ≠ j → B i j ≤ 0)
     {O : Finset I} {j : I} (hj : j ∉ O) (hjj : B j j = 2) {c d : ℤ} (hcd : c * d = 2)
     (hc : 0 < c) (hrow : ∀ i ∈ O, ∑ i' ∈ O, B i i' = d) (hcol : ∀ i ∈ O, -1 ≤ B i j)
@@ -122,8 +132,9 @@ namespace ShellLieAlgebra
 variable {I : Type*} [Fintype I] [LinearOrder I] {B : Matrix I I ℤ}
 
 variable (B) in
-/-- The folded Cartan vector `H'_O = c_O ∑_{i ∈ O} H_(αᵢ)` of a `σ`-orbit `O` of vertices, with
-the folding scale `c_O = Matrix.foldingScale B σ O`. -/
+/-- The folded Cartan vector $`H'_O = c_O \sum_{i \in O} H_{\alpha_i}` of a {lean}`σ`-orbit
+{lean}`O` of vertices, with the folding scale $`c_O`, given by
+{forward_lean}`Matrix.foldingScale B σ O`. -/
 noncomputable def foldedH (σ : Equiv.Perm I) (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
     ShellLieAlgebra B :=
   B.foldingScale σ O • ∑ i with σ.SameCycle i O.out, cartan B (Pi.single i 1)
@@ -133,7 +144,8 @@ theorem foldedH_def (σ : Equiv.Perm I) (O : Quotient (Equiv.Perm.SameCycle.seto
     foldedH B σ O = B.foldingScale σ O • ∑ i with σ.SameCycle i O.out, cartan B (Pi.single i 1) :=
   (rfl)
 
-/-- The folded raising generator `E'_O = ∑_{i ∈ O} Eᵢ` of a `σ`-orbit `O` of vertices. -/
+/-- The folded raising generator $`E'_O = \sum_{i \in O} E_i` of a {lean}`σ`-orbit {lean}`O` of
+vertices. -/
 noncomputable def foldedE (hdiag : ∀ i, B i i = 2) (σ : Equiv.Perm I)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) : ShellLieAlgebra B :=
   ∑ i with σ.SameCycle i O.out, chevalleyE B hdiag i
@@ -143,8 +155,8 @@ theorem foldedE_def (hdiag : ∀ i, B i i = 2) (σ : Equiv.Perm I)
     foldedE hdiag σ O = ∑ i with σ.SameCycle i O.out, chevalleyE B hdiag i :=
   (rfl)
 
-/-- The folded lowering generator `F'_O = c_O ∑_{i ∈ O} Fᵢ` of a `σ`-orbit `O` of vertices, with
-the folding scale `c_O = Matrix.foldingScale B σ O`. -/
+/-- The folded lowering generator $`F'_O = c_O \sum_{i \in O} F_i` of a {lean}`σ`-orbit {lean}`O` of
+vertices, with the folding scale $`c_O`, given by {forward_lean}`Matrix.foldingScale B σ O`. -/
 noncomputable def foldedF (hdiag : ∀ i, B i i = 2) (σ : Equiv.Perm I)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) : ShellLieAlgebra B :=
   B.foldingScale σ O • ∑ i with σ.SameCycle i O.out, chevalleyF B hdiag i
@@ -154,9 +166,10 @@ theorem foldedF_def (hdiag : ∀ i, B i i = 2) (σ : Equiv.Perm I)
     foldedF hdiag σ O = B.foldingScale σ O • ∑ i with σ.SameCycle i O.out, chevalleyF B hdiag i :=
   (rfl)
 
-/-- **Root-space grading of iterated brackets.** For a sign `ζ` and roots `rᵢ = ζ αᵢ`, with
-`X = ∑_{i ∈ O} x_(rᵢ)` and `j ∉ O`, the vector `(ad X) ^ n x_(r_j)` is a combination of root
-vectors `x_c` with `ζ c` an orbit string of `O` at `j` of length `n`. -/
+/-- *Root-space grading of iterated brackets.* For a sign {lean}`ζ` and roots
+$`r_i = \zeta \alpha_i`, with $`X = \sum_{i \in O} x_{r_i}` and $`j \notin O`, the vector
+$`(ad X)^n x_{r_j}` is a combination of root vectors $`x_c` with $`\zeta c` an orbit string of
+{lean}`O` at {lean}`j` of length {lean}`n`. -/
 private theorem ad_pow_root_mem_span (hB : B.PosDef) (hdiag : ∀ i, B i i = 2) {ζ : ℤ}
     (hζ : ζ * ζ = 1) {r : I → B.normTwoShell} (hr : ∀ i, (r i : I → ℤ) = ζ • Pi.single i 1)
     {O : Finset I} {j : I} (hj : j ∉ O) (n : ℕ) :
@@ -193,9 +206,10 @@ private theorem ad_pow_root_mem_span (hB : B.PosDef) (hdiag : ∀ i, B i i = 2) 
     rw [pow_succ', mul_apply_eq_comp, Nat.cast_succ]
     exact step n ih
 
-/-- **The folded higher Serre relation.** For a sign `ζ` and roots `rᵢ = ζ αᵢ`, with
-`X = ∑_{i ∈ O} x_(rᵢ)` and `j ∉ O`, if the row sums of `B` on `O` are a constant `d` with `c d = 2`
-for some `c > 0`, then `(ad X) ^ (1 - c ∑_{i ∈ O} B i j) x_(r_j) = 0`. -/
+/-- *The folded higher Serre relation.* For a sign {lean}`ζ` and roots $`r_i = \zeta \alpha_i`, with
+$`X = \sum_{i \in O} x_{r_i}` and $`j \notin O`, if the row sums of {lean}`B` on {lean}`O` are a
+constant {lean}`d` with {lean}`c * d = 2` for some $`c > 0`, then
+$`(ad X)^{1 - c \sum_{i \in O} B i j} x_{r_j} = 0`. -/
 private theorem ad_pow_root_eq_zero (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) {ζ : ℤ} (hζ : ζ * ζ = 1) {r : I → B.normTwoShell}
     (hr : ∀ i, (r i : I → ℤ) = ζ • Pi.single i 1) {O : Finset I} {j : I} (hj : j ∉ O)
@@ -217,8 +231,8 @@ private theorem ad_pow_root_eq_zero (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
       (smul_mem_normTwoShell hζ x.property)
   rwa [hempty, Set.image_empty, Submodule.span_empty, Submodule.mem_bot] at h
 
-/-- The higher Serre relation between distinct orbits `O ≠ P`, for the folded sums of the roots
-`rᵢ = ζ αᵢ` attached to a sign `ζ`. -/
+/-- The higher Serre relation between distinct orbits $`O \ne P`, for the folded sums of the roots
+$`r_i = \zeta \alpha_i` attached to a sign {lean}`ζ`. -/
 private theorem ad_pow_lie_sum_root_eq_zero {σ : Equiv.Perm I} (hB : B.PosDef)
     (hdiag : ∀ i, B i i = 2) (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     {ζ : ℤ} (hζ : ζ * ζ = 1) {r : I → B.normTwoShell} (hr : ∀ i, (r i : I → ℤ) = ζ • Pi.single i 1)
@@ -241,8 +255,10 @@ private theorem ad_pow_lie_sum_root_eq_zero {σ : Equiv.Perm I} (hB : B.PosDef)
   rw [Nat.cast_succ, Int.toNat_of_nonneg hm, foldedCartanMatrix_apply_of_sameCycle hσ O hj']
   ring
 
-/-- The Cartan sum of an orbit `O` acts on a folded sum over an orbit `P` by the folded column sum,
-when each Cartan vector `H_i` acts on `G j` by the scalar `ε * B i j`. -/
+/-- The Cartan sum of an orbit {lean}`O` acts on a folded sum over an orbit {lean}`P` by the folded
+column sum, when each Cartan vector $`H_i` acts on $`G(j)` by the scalar
+$`\varepsilon \cdot B(i, j)`.
+-/
 private theorem lie_sum_cartan_sum_eq_smul_sum {σ : Equiv.Perm I} (hB : B.PosDef)
     (hdiag : ∀ i, B i i = 2) (hσ : B.reindex σ σ = B)
     (O P : Quotient (Equiv.Perm.SameCycle.setoid σ)) (G : I → ShellLieAlgebra B) (ε : ℤ) :
@@ -262,7 +278,7 @@ private theorem lie_sum_cartan_sum_eq_smul_sum {σ : Equiv.Perm I} (hB : B.PosDe
           rw [← sum_smul, ← mul_sum, sum_apply_eq_of_sameCycle hσ O (by simpa using hj)]
     _ = _ := (smul_sum ..).symm
 
-/-- The higher Serre relation for the folded `E`-vectors. -/
+/-- The higher Serre relation for the folded $`E`-vectors. -/
 private theorem ad_pow_lie_foldedE_foldedE {σ : Equiv.Perm I} (hB : B.PosDef)
     (hdiag : ∀ i, B i i = 2) (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O P : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -277,7 +293,7 @@ private theorem ad_pow_lie_foldedE_foldedE {σ : Equiv.Perm I} (hB : B.PosDef)
       ad_pow_lie_sum_root_eq_zero hB hdiag hoff hσ (ζ := 1) (by norm_num)
         (r := fun i ↦ ⟨Pi.single i 1, single_mem_normTwoShell (hdiag i)⟩) (fun i ↦ by simp) hOP
 
-/-- The higher Serre relation for the folded `F`-vectors. -/
+/-- The higher Serre relation for the folded $`F`-vectors. -/
 private theorem ad_pow_lie_foldedF_foldedF {σ : Equiv.Perm I} (hB : B.PosDef)
     (hdiag : ∀ i, B i i = 2) (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)
     (O P : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -296,11 +312,12 @@ private theorem ad_pow_lie_foldedF_foldedF {σ : Equiv.Perm I} (hB : B.PosDef)
     simp only [foldedF_def, map_zsmul, smul_pow, LinearMap.smul_apply, smul_lie, lie_smul, key,
       smul_zero]
 
-/-- **The folded frame is a Serre system for the folded Cartan matrix.** For a positive definite
-`B` with diagonal entries `2` and nonpositive off-diagonal entries, and a diagram automorphism `σ`
-of `B`, the vectors `H'_O = c_O ∑_{i ∈ O} Hᵢ`, `E'_O = ∑_{i ∈ O} Eᵢ` and `F'_O = c_O ∑_{i ∈ O} Fᵢ`
-of `Matrix.ShellLieAlgebra B`, indexed by the `σ`-orbits `O`, satisfy Serre's relations for
-`Matrix.foldedCartanMatrix B σ`. -/
+/-- *The folded frame is a Serre system for the folded Cartan matrix.* For a positive definite
+{lean}`B` with diagonal entries $`2` and nonpositive off-diagonal entries, and a diagram
+automorphism {lean}`σ` of {lean}`B`, the vectors $`H'_O = c_O \sum_{i \in O} H_i`,
+$`E'_O = \sum_{i \in O} E_i` and $`F'_O = c_O \sum_{i \in O} F_i` of
+{lean}`Matrix.ShellLieAlgebra B`, indexed by the {lean}`σ`-orbits $`O`, satisfy Serre's relations
+for {lean}`Matrix.foldedCartanMatrix B σ`. -/
 theorem isSerreSystem_folded (σ : Equiv.Perm I) (hB : B.PosDef)
     (hdiag : ∀ i, B i i = 2) (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B) :
     letI := lieRing hB fun i ↦ hdiag i ▸ even_two
@@ -342,8 +359,8 @@ theorem isSerreSystem_folded (σ : Equiv.Perm I) (hB : B.PosDef)
 
 /-! ### Fixedness under the pinned action -/
 
-/-- The pinned action `Matrix.ShellLieAlgebra.reindex σ` of a diagram automorphism `σ` fixes the
-folded Cartan vectors `H'_O`. -/
+/-- The pinned action {lean}`Matrix.ShellLieAlgebra.reindex σ` of a diagram automorphism {lean}`σ`
+fixes the folded Cartan vectors $`H'_O`. -/
 @[simp]
 theorem reindex_foldedH (σ : Equiv.Perm I) (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -352,8 +369,8 @@ theorem reindex_foldedH (σ : Equiv.Perm I) (hσ : B.reindex σ σ = B)
   simp only [reindex_cartan, Pi.single_comp_equiv, Equiv.symm_symm]
   exact congrArg _ (σ.sum_filter_sameCycle_comp O.out fun i ↦ cartan B (Pi.single i 1))
 
-/-- The pinned action `Matrix.ShellLieAlgebra.reindex σ` of a diagram automorphism `σ` fixes the
-folded raising generators `E'_O`. -/
+/-- The pinned action {lean}`Matrix.ShellLieAlgebra.reindex σ` of a diagram automorphism {lean}`σ`
+fixes the folded raising generators $`E'_O`. -/
 @[simp]
 theorem reindex_foldedE (hdiag : ∀ i, B i i = 2) (σ : Equiv.Perm I) (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -363,8 +380,8 @@ theorem reindex_foldedE (hdiag : ∀ i, B i i = 2) (σ : Equiv.Perm I) (hσ : B.
   rw [chevalleyE_def, chevalleyE_def]
   exact reindex_root_single σ hσ i _ _
 
-/-- The pinned action `Matrix.ShellLieAlgebra.reindex σ` of a diagram automorphism `σ` fixes the
-folded lowering generators `F'_O`. -/
+/-- The pinned action {lean}`Matrix.ShellLieAlgebra.reindex σ` of a diagram automorphism {lean}`σ`
+fixes the folded lowering generators $`F'_O`. -/
 @[simp]
 theorem reindex_foldedF (hdiag : ∀ i, B i i = 2) (σ : Equiv.Perm I) (hσ : B.reindex σ σ = B)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -375,10 +392,10 @@ theorem reindex_foldedF (hdiag : ∀ i, B i i = 2) (σ : Equiv.Perm I) (hσ : B.
   rw [chevalleyF_def, chevalleyF_def]
   exact reindex_root_neg_single σ hσ i _ _
 
-/-- **The image of the folded Serre presentation is fixed by the diagram automorphism.** The
-homomorphism `TauCeti.serreLift` from the Serre presentation of `Matrix.foldedCartanMatrix B σ` to
-`Matrix.ShellLieAlgebra B` determined by the folded frame lands in the fixed points of the pinned
-action `Matrix.ShellLieAlgebra.reindex σ`. -/
+/-- *The image of the folded Serre presentation is fixed by the diagram automorphism.* The
+homomorphism {name}`TauCeti.serreLift` from the Serre presentation of
+{lean}`Matrix.foldedCartanMatrix B σ` to {lean}`Matrix.ShellLieAlgebra B` determined by the folded
+frame lands in the fixed points of the pinned action {lean}`Matrix.ShellLieAlgebra.reindex σ`. -/
 theorem reindex_serreLift_folded (σ : Equiv.Perm I)
     [DecidableEq (Quotient (Equiv.Perm.SameCycle.setoid σ))] (hB : B.PosDef)
     (hdiag : ∀ i, B i i = 2) (hoff : ∀ i j, i ≠ j → B i j ≤ 0) (hσ : B.reindex σ σ = B)

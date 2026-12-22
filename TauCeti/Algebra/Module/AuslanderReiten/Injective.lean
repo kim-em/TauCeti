@@ -10,13 +10,15 @@ public import TauCeti.Algebra.Module.AuslanderReiten.ProjectiveSummand
 public import TauCeti.Algebra.Module.AuslanderReiten.FinitePresentation
 public import TauCeti.RingTheory.MatlisDuality.ArtinAlgebra
 
+set_option doc.verso true
+
 /-!
 # Injectivity of the Auslander–Reiten translate
 
 Over an Artin algebra, the translate of a finite minimal projective presentation is injective
-exactly when the presented module is projective. In that case the translate is zero. Thus `D Tr`
-takes non-projective modules to non-injective modules, as required for the Auslander–Reiten
-correspondence.
+exactly when the presented module is projective. In that case the translate is zero. Thus
+$`D \operatorname{Tr}` takes non-projective modules to non-injective modules, as required for the
+Auslander–Reiten correspondence.
 
 Matlis duality exchanges injectivity and projectivity of finitely generated modules. The transpose
 of a minimal presentation has no nonzero projective summands, so an injective translate must
@@ -24,7 +26,7 @@ vanish. These results do not require indecomposability.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 

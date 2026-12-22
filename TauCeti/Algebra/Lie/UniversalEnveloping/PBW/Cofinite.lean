@@ -9,10 +9,12 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Finite
 public import TauCeti.RingTheory.Ideal.Quotient.Integral
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Powers of cofinite enveloping-algebra ideals
 
-If a two-sided quotient of `U(L)` is module-finite over the coefficient ring and `L` is
+If a two-sided quotient of $`U(L)` is module-finite over the coefficient ring and $`L` is
 module-finite, quotients by all powers of the ideal are module-finite as well. Each Lie generator
 satisfies a monic relation in the original finite quotient. Raising that polynomial gives a
 monic relation modulo the ideal's power, and ordered PBW spanning then gives module-finiteness.
@@ -23,7 +25,7 @@ finite-dimensional quotient on which to represent the Lie algebra.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2.
 -/
 
 public section
@@ -38,8 +40,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
-/-- If monic polynomials `p i` evaluated at a spanning family of Lie generators lie in `I`,
-then modulo `I^n` the ordered products with exponents below the degrees of `p i ^ n` span.
+/-- If monic polynomials $`p_i` evaluated at a spanning family of Lie generators lie in {lean}`I`,
+then modulo $`I^n` the ordered products with exponents below the degrees of $`p i^n` span.
 These bounds give an explicit finite spanning family for the quotient. -/
 theorem span_range_quotient_pow_orderedPowerProducts_eq_top {d : ℕ} (e : Fin d → L)
     (he : Submodule.span R (Set.range e) = ⊤) (I : Ideal U) [I.IsTwoSided]
@@ -57,7 +59,7 @@ theorem span_range_quotient_pow_orderedPowerProducts_eq_top {d : ℕ} (e : Fin d
   rw [Polynomial.aeval_algHom_apply, map_pow, map_pow]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.pow_mem_pow (hI i) n)
 
-/-- Monic relations modulo a two-sided ideal for a finite spanning family of `L` imply that
+/-- Monic relations modulo a two-sided ideal for a finite spanning family of {lean}`L` imply that
 quotients by every power of the ideal are module-finite. -/
 theorem moduleFinite_quotient_pow_of_isIntegral {d : ℕ} (e : Fin d → L)
     (he : Submodule.span R (Set.range e) = ⊤) (I : Ideal U) [I.IsTwoSided]

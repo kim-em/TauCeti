@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.AlternatingForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral matrices of the numbered root generators
 
-Each numbered root generator of the full-weight type-`C` carrier squares to zero in the standard
-representation, so its divided-power exponential is `1 + u X` for `X` the integral matrix
-`TauCeti.SpStd.rootIntMatrix` of the generator. This file writes that matrix out in the enumerated
-coordinate basis and reads the root-subgroup points off it.
+Each numbered root generator of the full-weight type-$`C` carrier squares to zero in the standard
+representation, so its divided-power exponential is $`1 + u X` for $`X` the integral matrix
+{name}`TauCeti.SpStd.rootIntMatrix` of the generator. This file writes that matrix out in the
+enumerated coordinate basis and reads the root-subgroup points off it.
 
-In the enumerated basis the matrix is the single unit `E_{i,m+i}` at the final node and the
-difference `E_{i,i+1} - E_{m+i+1,m+i}` of two units at a nonfinal one. Those are the matrices of
+In the enumerated basis the matrix is the single unit $`E_{i,m+i}` at the final node and the
+difference $`E_{i,i+1} - E_{m+i+1,m+i}` of two units at a nonfinal one. Those are the matrices of
 the symplectic group's long-root transvection at the terminal coordinate and of its difference
 short-root element at an adjacent pair, which is what
-`TauCeti/Algebra/Lie/Symplectic/StandardCarrier/Generation.lean` uses to identify the numbered root
-subgroups, supplying the generation input for the point-group equality in
-`TauCeti/Algebra/Lie/Symplectic/StandardCarrier/Symplectic/Basic.lean`.
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Generation` uses to identify the
+numbered root subgroups, supplying the generation input for the point-group equality in
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic`.
 
 ## Main results
 
-* `TauCeti.SpStd.rootIntMatrix_inl_last` and its three siblings: the integral matrix of each
-  numbered root generator, written out.
-* `TauCeti.SpStd.coe_rootSubgroupPoints_eq_one_add_smul`: a root-subgroup point is `1 + u X`.
+* {forward}`TauCeti.SpStd.rootIntMatrix_inl_last` and its three siblings: the integral matrix of
+  each numbered root generator, written out.
+* {forward}`TauCeti.SpStd.coe_rootSubgroupPoints_eq_one_add_smul`: a root-subgroup point is
+  $`1 + u X`.
 -/
 
 public section
@@ -96,7 +100,7 @@ theorem rootIntMatrix_inr_of_ne_last (i : Fin (n + 1)) (hi : i ≠ Fin.last n) :
   cases a <;> cases b <;>
     simp [Matrix.single_apply, -finSumFinEquiv_apply_left, -finSumFinEquiv_apply_right]
 
-/-- The matrix of a carrier root subgroup point is `1 + u X` for the integral matrix `X` of the
+/-- The matrix of a carrier root subgroup point is $`1 + u X` for the integral matrix $`X` of the
 corresponding root generator. -/
 @[simp]
 theorem coe_rootSubgroupPoints_eq_one_add_smul (k : Fin (n + 1) ⊕ Fin (n + 1))

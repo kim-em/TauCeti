@@ -13,26 +13,33 @@ public import TauCeti.LinearAlgebra.Dual.Basic
 import TauCeti.Algebra.Lie.Basic
 import TauCeti.Algebra.Lie.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # The tropical vertex Lie algebra
 
-The homogeneous field of degree `n` and character `m` is written `z^n ∂_m`. Only nonzero
-allowed degrees occur, and their characters annihilate the geometric direction `ρ n`.
+The homogeneous field of degree $`n` and character $`m` is written $`z^n \partial_m`. Only nonzero
+allowed degrees occur, and their characters annihilate the geometric direction $`\rho n`.
 The bracket of two fields uses the sum degree and the character obtained by contracting
 with the two spatial directions. This is the logarithmic bracket in Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*, Example 2.1(i).
+_Scattering diagrams, theta functions, and refined tropical curve counts_, Example 2.1(i).
 
 The algebra is realized faithfully on a monoid algebra with independent exponent and tangent
-variables. The field `z^n ∂_m` has exponent `(n, ρ n)` there and its character acts on the
-tangent variable. Thus each character can be recovered even when the spatial map is zero.
+variables. The field $`z^n \partial_m` has exponent $`(n, \rho n)` there and its character acts on
+the tangent variable. Thus each character can be recovered even when the spatial map is zero.
 
-Use `open scoped TauCeti.TropicalVertex` for the Lie algebra structure over `ℚ` when `R`
-is a `ℚ`-algebra.
+Use {syntax command}`open scoped TauCeti.TropicalVertex` for the Lie algebra structure over
+$`\mathbb{Q}` when $`R` is a $`\mathbb{Q}`-algebra.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Algebra/Lie/Logarithmic/Basic.lean` and `Mei/Algebra/Lie/Logarithmic/Grading.lean`,
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+[Mei/Algebra/Lie/Logarithmic/Basic.lean][Basic] and
+[Mei/Algebra/Lie/Logarithmic/Grading.lean][Grading], commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original notice: Copyright (c)
+2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Basic.lean
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Grading.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -52,7 +59,7 @@ variable (d : PositiveDegrees Γ) (ρ : Γ →+ Λ)
 
 section Characters
 
-/-- The coefficient module in degree `n`. Only nonzero allowed degrees carry fields. -/
+/-- The coefficient module in degree {lean}`n`. Only nonzero allowed degrees carry fields. -/
 def characters (R : Type*) [CommSemiring R] (n : Γ) : Submodule R (Λ →+ R) := by
   classical
   exact if n ∈ d.monoid ∧ n ≠ 0 then tangentCharacters R (ρ n) else ⊥
@@ -140,7 +147,7 @@ variable [CommRing R]
 
 open TropicalVertex in
 /-- The Lie algebra of formal positive tangent logarithmic fields. Its realization on the
-exponent–tangent monoid algebra distinguishes characters with the same pullback along `ρ`. -/
+exponent–tangent monoid algebra distinguishes characters with the same pullback along {lean}`ρ`. -/
 def tropicalVertexLieAlgebra (R : Type*) [CommRing R] (d : PositiveDegrees Γ) (ρ : Γ →+ Λ) :
     LieSubalgebra R (Derivation R R[Γ × Λ] R[Γ × Λ]) where
   toSubmodule := ⨆ n, graphPiece d ρ n
@@ -201,7 +208,7 @@ def grading (n : Γ) : Submodule R (tropicalVertexLieAlgebra R d ρ) := LinearMa
 /-- The degree grading is given by the ranges of the homogeneous field inclusions. -/
 theorem grading_def : grading (R := R) d ρ = fun n ↦ LinearMap.range (single d ρ n) := (rfl)
 
-/-- A field is homogeneous of degree `n` exactly when it is a single field of that degree. -/
+/-- A field is homogeneous of degree {lean}`n` exactly when it is a single field of that degree. -/
 theorem mem_grading_iff {n : Γ} {x : tropicalVertexLieAlgebra R d ρ} :
     x ∈ grading d ρ n ↔ ∃ m : characters d ρ R n, single d ρ n m = x := Iff.rfl
 
@@ -270,8 +277,8 @@ theorem directSumEquiv_symm_single [DecidableEq Γ] (n : Γ) (m : characters d �
     (directSumEquiv d ρ).symm (single d ρ n m) = DirectSum.of _ n m :=
   (LinearEquiv.symm_apply_eq _).mpr (directSumEquiv_of d ρ n m).symm
 
-/-- The coefficient of the shifted tangent monomial recovers the degree-`n` character of a field
-evaluated at `v`. -/
+/-- The coefficient of the shifted tangent monomial recovers the degree-{lean}`n` character of a
+field evaluated at {lean}`v`. -/
 theorem coeff_apply_single_eq_character (x : tropicalVertexLieAlgebra R d ρ) (n : Γ) (v : Λ) :
     (x.val (AddMonoidAlgebra.single (0, v) 1)).coeff (n, ρ n + v) =
       (((directSumEquiv d ρ).symm x) n).val v := by
@@ -286,7 +293,7 @@ theorem single_injective (n : Γ) : Function.Injective (single (R := R) d ρ n) 
   rw [← directSumEquiv_of d ρ n m, ← directSumEquiv_of d ρ n m'] at h
   exact DirectSum.of_injective n ((directSumEquiv d ρ).injective h)
 
-/-- The degree-`n` homogeneous piece is linearly equivalent to its character module. -/
+/-- The degree-{lean}`n` homogeneous piece is linearly equivalent to its character module. -/
 def gradingEquiv (n : Γ) : characters d ρ R n ≃ₗ[R] grading (R := R) d ρ n :=
   (LinearEquiv.ofInjective (single (R := R) d ρ n) (single_injective d ρ n)).trans
     (LinearEquiv.ofEq _ _ (by rw [grading_def d ρ]))

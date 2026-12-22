@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
 import TauCeti.Data.List.Involutive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar centralizers in a minuscule weight basis
@@ -18,10 +21,10 @@ on the highest-weight vector along the reflection graph. No division is used.
 
 ## Main results
 
-* `TauCeti.MinusculeWeightTable.eq_smul_single_of_raisingMatrix_mulVec_eq_zero`: a vector killed
-  by every raising matrix is supported at the unique highest weight.
-* `TauCeti.MinusculeWeightTable.commute_raising_lowering_iff_eq_smul_one`: the joint centralizer
-  of the raising and lowering matrices is scalar.
+* {forward}`TauCeti.MinusculeWeightTable.eq_smul_single_of_raisingMatrix_mulVec_eq_zero`: a vector
+  killed by every raising matrix is supported at the unique highest weight.
+* {forward}`TauCeti.MinusculeWeightTable.commute_raising_lowering_iff_eq_smul_one`: the joint
+  centralizer of the raising and lowering matrices is scalar.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace TauCeti.MinusculeWeightTable
 variable {B ι R : Type*} [Fintype ι] [DecidableEq ι]
     (T : MinusculeWeightTable B ι)
 
-/-- If each weight other than `h` has a negative simple coordinate, every vector killed by
-all raising matrices is supported at `h`. -/
+/-- If each weight other than {lean}`h` has a negative simple coordinate, every vector killed by
+all raising matrices is supported at {lean}`h`. -/
 theorem eq_smul_single_of_raisingMatrix_mulVec_eq_zero [NonAssocRing R] (h : ι)
     (hhighest : ∀ a, a ≠ h → ∃ i, T.weight a i = -1) (v : ι → R)
     (hv : ∀ i, (T.raisingMatrix i).map (Int.cast : ℤ → R) *ᵥ v = 0) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Module.AuslanderReiten.Functor
 public import TauCeti.LinearAlgebra.Dual.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fullness of the stable transpose
@@ -20,17 +23,22 @@ The lifting statement is stronger than stable fullness: it realizes an actual mo
 between transposes, before passing to the projective stable quotient. Neither minimality
 nor a Noetherian hypothesis is needed, and the coefficient ring may be noncommutative.
 
-Use `AuslanderReitenTranspose.exists_map_eq` to realize a map between transposes by a
-presentation square, and `AuslanderReitenTranspose.exists_lift_map_eq` to obtain a map between
-the presented modules. `AuslanderReitenTranspose.stableMap_surjective` gives preimages on
-stable Hom groups for fixed presentations. The `Full` instances for `stableTransposeFunctor`
-and `stableTranspose` make `CategoryTheory.Functor.preimage` available for stable morphisms
-between their images, with `CategoryTheory.Functor.map_preimage` identifying their transposes
-with the given morphisms.
+Use
+{forward (full := TauCeti.AuslanderReitenTranspose.exists_map_eq)}`AuslanderReitenTranspose.exists_map_eq`
+to realize a map between transposes by a presentation square, and
+{forward (full := TauCeti.AuslanderReitenTranspose.exists_lift_map_eq)}`AuslanderReitenTranspose.exists_lift_map_eq`
+to obtain a map between the presented modules.
+{forward (full := TauCeti.AuslanderReitenTranspose.stableMap_surjective)}`AuslanderReitenTranspose.stableMap_surjective`
+gives preimages on stable Hom groups for fixed presentations. The
+{name (full := CategoryTheory.Functor.Full)}`Full` instances for
+{forward (full := TauCeti.stableTransposeFunctor)}`stableTransposeFunctor` and
+{forward_lean (ns := TauCeti.AuslanderReitenTranspose)}`stableTranspose` make
+{name}`CategoryTheory.Functor.preimage` available for stable morphisms between their images, with
+{name}`CategoryTheory.Functor.map_preimage` identifying their transposes with the given morphisms.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Section 2.1.
 -/
 
 public section
@@ -55,9 +63,9 @@ variable {M : Type*} {N : Type*} {P₀ : Type*} {P₁ : Type*} {Q₀ : Type*} {Q
   [Module.Projective A Q₁] [Module.Finite A Q₁]
   {p : P₁ →ₗ[A] P₀} {q : Q₁ →ₗ[A] Q₀} {π : P₀ →ₗ[A] M} {ρ : Q₀ →ₗ[A] N}
 
-/-- Every map `Tr q → Tr p`, with `q` an arrow between finite projectives, comes from a
-square from `p` to `q`. The modules of `p` are arbitrary. This is an equality of actual module
-maps, not merely of stable classes. -/
+/-- Every map $`\operatorname{Tr} q \to \operatorname{Tr} p`, with {lean}`q` an arrow between finite
+projectives, comes from a square from {lean}`p` to {lean}`q`. The modules of {lean}`p` are
+arbitrary. This is an equality of actual module maps, not merely of stable classes. -/
 theorem exists_map_eq (h : AuslanderReitenTranspose q →ₗ[Aᵐᵒᵖ] AuslanderReitenTranspose p) :
     ∃ (f₀ : P₀ →ₗ[A] Q₀) (f₁ : P₁ →ₗ[A] Q₁)
       (hf : f₀ ∘ₗ p = q ∘ₗ f₁), map f₀ f₁ hf = h := by
@@ -77,9 +85,10 @@ theorem exists_map_eq (h : AuslanderReitenTranspose q →ₗ[Aᵐᵒᵖ] Ausland
   intro φ
   simpa only [map_mk, LinearMap.comp_apply, lcomp_apply'] using LinearMap.congr_fun hg₀ φ
 
-/-- A map `Tr q → Tr p` is the transpose of a lift of some map between the presented
-modules, provided the modules of `q` are finite projective. The diagram ending in `M`
-need only be exact and surjective, and the diagram ending in `N` need only have zero composite. -/
+/-- A map $`\operatorname{Tr} q \to \operatorname{Tr} p` is the transpose of a lift of some map
+between the presented modules, provided the modules of {lean}`q` are finite projective. The diagram
+ending in {lean}`M` need only be exact and surjective, and the diagram ending in {lean}`N` need only
+have zero composite. -/
 theorem exists_lift_map_eq (hp : Function.Exact p π) (hπ : Function.Surjective π)
     (h : AuslanderReitenTranspose q →ₗ[Aᵐᵒᵖ] AuslanderReitenTranspose p)
     (hq : ρ ∘ₗ q = 0) :

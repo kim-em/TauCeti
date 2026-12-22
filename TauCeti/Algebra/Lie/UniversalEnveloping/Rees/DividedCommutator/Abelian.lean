@@ -8,12 +8,15 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Abelian
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.DividedCommutator.Basic
 
+set_option doc.verso true
+
 /-!
 # Divided commutator on the PBW Rees algebra of an abelian Lie algebra
 
-When `L` is an abelian Lie algebra over a commutative ring `R`, its enveloping algebra
-`UniversalEnvelopingAlgebra R L` is commutative (`TauCeti.UniversalEnvelopingAlgebra.instCommRing`),
-so `reesAlgebra R L` is commutative and `reesDividedCommutator R L` vanishes identically.
+When $`L` is an abelian Lie algebra over a commutative ring $`R`, its enveloping algebra
+$`\operatorname{UniversalEnvelopingAlgebra}(R, L)` is commutative
+({name}`TauCeti.UniversalEnvelopingAlgebra.instCommRing`), so $`\operatorname{reesAlgebra}(R, L)` is
+commutative and $`\operatorname{reesDividedCommutator}(R, L)` vanishes identically.
 -/
 
 public section
@@ -22,8 +25,8 @@ namespace TauCeti.UniversalEnvelopingAlgebra
 
 universe u v
 
-/-- Over an abelian Lie algebra, `reesAlgebra R L` is commutative
-(`TauCeti.UniversalEnvelopingAlgebra.instCommRing`), so its divided commutator vanishes
+/-- Over an abelian Lie algebra, {lean}`reesAlgebra R L` is commutative
+({name}`TauCeti.UniversalEnvelopingAlgebra.instCommRing`), so its divided commutator vanishes
 identically. -/
 @[simp]
 theorem reesDividedCommutator_eq_zero (R : Type u) (L : Type v) [CommRing R] [LieRing L]

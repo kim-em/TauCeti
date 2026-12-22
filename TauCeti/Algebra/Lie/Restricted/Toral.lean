@@ -9,49 +9,53 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import TauCeti.Algebra.Lie.Restricted.Basic
 import TauCeti.FieldTheory.IsAlgClosed.FrobeniusFixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements with `y^[p] = 0` or `y^[p] = y` in restricted Lie algebras
+# Elements with $`y^p = 0` or $`y^p = y` in restricted Lie algebras
 
-Let `L` be a restricted Lie algebra with `p`-map `x ↦ x^[p]`. The iterates `x, x^[p], x^[p²], …`
-of an element `x` commute with each other, because `ad (x^[p]) = (ad x) ^ p` kills everything
-that `x` commutes with. So Jacobson's correction term vanishes on their span, and the `p`-map
-restricts to an additive, `p`-homogeneous map of this span.
+Let $`L` be a restricted Lie algebra with $`p`-map $`x \mapsto x^p`. The iterates
+$`x, x^p, x^{p^2}, \ldots` of an element $`x` commute with each other, because
+$`ad (x^p) = (ad x)^p` kills everything that $`x` commutes with. So Jacobson's correction term
+vanishes on their span, and the $`p`-map restricts to an additive, $`p`-homogeneous map of this
+span.
 
-Over an algebraically closed field `k` of characteristic `p`, this yields the lemma of
-Rudakov and Šafarevič: if `L` is finite-dimensional and `x ≠ 0`, the span of the iterates of
-`x` contains a nonzero `y` with `y^[p] = 0` or `y^[p] = y`. Indeed, if the restricted `p`-map is
+Over an algebraically closed field $`k` of characteristic $`p`, this yields the lemma of
+Rudakov and Šafarevič: if $`L` is finite-dimensional and $`x \ne 0`, the span of the iterates of
+$`x` contains a nonzero $`y` with $`y^p = 0` or $`y^p = y`. Indeed, if the restricted $`p`-map is
 not injective, a nonzero vector of its kernel will do. Otherwise it is an injective
 Frobenius-semilinear map of a nonzero finite-dimensional space, which has a nonzero fixed vector
-(`LinearMap.exists_ne_zero_isFixedPt_of_injective_iterateFrobenius`). An element with
-`y^[p] = y` is called *toral*.
+({name}`LinearMap.exists_ne_zero_isFixedPt_of_injective_iterateFrobenius`). An element with
+$`y^p = y` is called _toral_.
 
 Applied to the restricted Lie algebra of global vector fields on a proper surface, this produces
-the vector fields of additive type (`D^[p] = 0`) or multiplicative type (`D^[p] = D`) from which
+the vector fields of additive type ($`D^p = 0`) or multiplicative type ($`D^p = D`) from which
 Rudakov and Šafarevič build inseparable quotients.
 
-The finite-dimensionality is needed: on an abelian Lie algebra with basis `e₀, e₁, …` the
-Frobenius-semilinear map `∑ cᵢ eᵢ ↦ ∑ cᵢ ^ p eᵢ₊₁` is a restricted structure which is injective
-and has no nonzero fixed vector.
+The finite-dimensionality is needed: on an abelian Lie algebra with basis $`e_0, e_1, \ldots` the
+Frobenius-semilinear map $`\sum c_i e_i \mapsto \sum c_i^p e_{i+1}` is a restricted structure which
+is injective and has no nonzero fixed vector.
 
 ## Main results
 
-* `TauCeti.RestrictedLieAlgebra.iterate_pMap_lie_iterate_pMap`: the iterates of the `p`-map on
-  one element commute.
-* `TauCeti.RestrictedLieAlgebra.lie_eq_zero_of_mem_span_range_iterate_pMap` and
-  `TauCeti.RestrictedLieAlgebra.pMap_mem_span_range_iterate_pMap`: their span is abelian and
-  closed under the `p`-map.
+* {forward}`TauCeti.RestrictedLieAlgebra.iterate_pMap_lie_iterate_pMap`: the iterates of the
+  $`p`-map on one element commute.
+* {forward}`TauCeti.RestrictedLieAlgebra.lie_eq_zero_of_mem_span_range_iterate_pMap` and
+  {forward}`TauCeti.RestrictedLieAlgebra.pMap_mem_span_range_iterate_pMap`: their span is abelian
+  and closed under the $`p`-map.
 * The lemma of Rudakov and Šafarevič for a nonzero element,
-  `RestrictedLieAlgebra.exists_ne_zero_mem_span_range_iterate_pMap_pMap_eq_zero_or_pMap_eq_self`.
-* `TauCeti.RestrictedLieAlgebra.exists_ne_zero_pMap_eq_zero_or_pMap_eq_self`: a nonzero
+  {forward (full := TauCeti.RestrictedLieAlgebra.exists_ne_zero_mem_span_range_iterate_pMap_pMap_eq_zero_or_pMap_eq_self)}`RestrictedLieAlgebra.exists_ne_zero_mem_span_range_iterate_pMap_pMap_eq_zero_or_pMap_eq_self`.
+* {forward}`TauCeti.RestrictedLieAlgebra.exists_ne_zero_pMap_eq_zero_or_pMap_eq_self`: a nonzero
   finite-dimensional restricted Lie algebra over an algebraically closed field has a nonzero
-  element `y` with `y^[p] = 0` or `y^[p] = y`.
+  element $`y` with $`y^p = 0` or $`y^p = y`.
 
 ## References
 
-* A. N. Rudakov and I. R. Šafarevič, *Inseparable morphisms of algebraic surfaces*, Math. USSR
-  Izv. **10** (1976), 1205--1237, §1, Lemma 1 and its Corollary.
-* H. Strade, R. Farnsteiner, *Modular Lie Algebras and their Representations*, Marcel Dekker
+* A. N. Rudakov and I. R. Šafarevič, _Inseparable morphisms of algebraic surfaces_, Math. USSR
+  Izv. *10* (1976), 1205--1237, §1, Lemma 1 and its Corollary.
+* H. Strade, R. Farnsteiner, _Modular Lie Algebras and their Representations_, Marcel Dekker
   (1988), Chapter 2, §3.
 -/
 
@@ -66,7 +70,8 @@ section CommRing
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {p : ℕ}
   [RestrictedLieAlgebra R L p]
 
-/-- If `x` commutes with `y`, so does every iterate `x^[p^n]` of the `p`-map. -/
+/-- If {lean}`x` commutes with {lean}`y`, so does every iterate {forward_lean}`x^[p^n]` of the
+{lean}`p`-map. -/
 theorem iterate_pMap_lie_eq_zero_of_lie_eq_zero {x y : L} (h : ⁅x, y⁆ = 0) (n : ℕ) :
     ⁅(pMap R p)^[n] x, y⁆ = 0 := by
   induction n with
@@ -75,13 +80,14 @@ theorem iterate_pMap_lie_eq_zero_of_lie_eq_zero {x y : L} (h : ⁅x, y⁆ = 0) (
     rw [iterate_succ_apply']
     exact pMap_lie_eq_zero_of_lie_eq_zero ih
 
-/-- The iterates `x^[p^m]` and `x^[p^n]` of the `p`-map on one element commute. -/
+/-- The iterates {forward_lean}`x^[p^m]` and {forward_lean}`x^[p^n]` of the {lean}`p`-map on one
+element commute. -/
 theorem iterate_pMap_lie_iterate_pMap (x : L) (m n : ℕ) :
     ⁅(pMap R p)^[m] x, (pMap R p)^[n] x⁆ = 0 := by
   refine iterate_pMap_lie_eq_zero_of_lie_eq_zero ?_ m
   rw [← lie_skew, iterate_pMap_lie_eq_zero_of_lie_eq_zero (lie_self x) n, neg_zero]
 
-/-- The span of the iterates `x, x^[p], x^[p²], …` of the `p`-map is abelian. -/
+/-- The span of the iterates $`x, x^p, x^{p^2}, \ldots` of the {lean}`p`-map is abelian. -/
 theorem lie_eq_zero_of_mem_span_range_iterate_pMap {x y z : L}
     (hy : y ∈ span R (range fun n ↦ (pMap R p)^[n] x))
     (hz : z ∈ span R (range fun n ↦ (pMap R p)^[n] x)) : ⁅y, z⁆ = 0 := by
@@ -96,7 +102,8 @@ theorem lie_eq_zero_of_mem_span_range_iterate_pMap {x y z : L}
   simpa [LieSubalgebra.coe_bracket] using congr_arg Subtype.val
     (trivial_lie_zero _ _ (⟨y, hy⟩ : LieSubalgebra.lieSpan R L _) ⟨z, hz⟩)
 
-/-- The span of the iterates `x, x^[p], x^[p²], …` of the `p`-map is closed under the `p`-map. -/
+/-- The span of the iterates $`x, x^p, x^{p^2}, \ldots` of the {lean}`p`-map is closed under the
+{lean}`p`-map. -/
 theorem pMap_mem_span_range_iterate_pMap {x y : L}
     (hy : y ∈ span R (range fun n ↦ (pMap R p)^[n] x)) :
     pMap R p y ∈ span R (range fun n ↦ (pMap R p)^[n] x) := by
@@ -119,10 +126,10 @@ section Field
 variable {k L : Type*} [Field k] [IsAlgClosed k] {p : ℕ} [CharP k p] [LieRing L]
   [LieAlgebra k L] [RestrictedLieAlgebra k L p] [FiniteDimensional k L]
 
-/-- **The lemma of Rudakov and Šafarevič.** In a finite-dimensional restricted Lie algebra over
-an algebraically closed field of characteristic `p`, the span of the iterates
-`x, x^[p], x^[p²], …` of a nonzero element `x` contains a nonzero `y` with `y^[p] = 0` or
-`y^[p] = y`. -/
+/-- *The lemma of Rudakov and Šafarevič.* In a finite-dimensional restricted Lie algebra over
+an algebraically closed field of characteristic {lean}`p`, the span of the iterates
+$`x, x^p, x^{p^2}, \ldots` of a nonzero element {lean}`x` contains a nonzero $`y` with $`y^p = 0` or
+$`y^p = y`. -/
 theorem exists_ne_zero_mem_span_range_iterate_pMap_pMap_eq_zero_or_pMap_eq_self {x : L}
     (hx : x ≠ 0) :
     ∃ y ∈ span k (range fun n ↦ (pMap k p)^[n] x), y ≠ 0 ∧ (pMap k p y = 0 ∨ pMap k p y = y) := by
@@ -149,7 +156,7 @@ theorem exists_ne_zero_mem_span_range_iterate_pMap_pMap_eq_zero_or_pMap_eq_self 
       .inl <| by simpa [hF_apply] using congr_arg Subtype.val hy⟩
 
 /-- A nonzero finite-dimensional restricted Lie algebra over an algebraically closed field of
-characteristic `p` has a nonzero element `y` with `y^[p] = 0` or `y^[p] = y`
+characteristic {lean}`p` has a nonzero element $`y` with $`y^p = 0` or $`y^p = y`
 (Rudakov–Šafarevič). -/
 theorem exists_ne_zero_pMap_eq_zero_or_pMap_eq_self [Nontrivial L] :
     ∃ y : L, y ≠ 0 ∧ (pMap k p y = 0 ∨ pMap k p y = y) := by

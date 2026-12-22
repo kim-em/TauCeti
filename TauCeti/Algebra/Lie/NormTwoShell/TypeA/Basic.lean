@@ -9,65 +9,75 @@ public import TauCeti.Algebra.Lie.NormTwoShell.Serre
 public import TauCeti.Algebra.Lie.SpecialLinear.Root.Brackets
 public import TauCeti.LinearAlgebra.Matrix.NormTwoShell.TypeA
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The signed shell Lie algebra of type `A` is the special linear Lie algebra
+# The signed shell Lie algebra of type $`A` is the special linear Lie algebra
 
-Let `B = CartanMatrix.A r` be the Cartan matrix of type `A_r` with its vertices in the order of
-`Fin r`. Its signed shell Lie algebra `Matrix.ShellLieAlgebra B`, the Frenkel--Kac Lie algebra over
-`ℤ` with Cartan vectors `H_h` for `h : Fin r → ℤ` and root vectors `x_a` indexed by the roots
-`a = ε_p - ε_q` (`TauCeti.typeANormTwoShellEquiv`), is isomorphic over `ℤ` to the trace-zero
-matrices `sl (Fin (r + 1)) ℤ` by the signed matrix comparison
+Let $`B` = {forward_lean}`CartanMatrix.A r` be the Cartan matrix of type $`A_r` with its vertices in
+the order of {forward_lean}`Fin r`. Its signed shell Lie algebra {name}`Matrix.ShellLieAlgebra`
+$`B`, the Frenkel--Kac Lie algebra over $`\mathbb{Z}` with Cartan vectors $`H_h` for
+$`h : \operatorname{Fin}(r) \to \mathbb{Z}` and root vectors $`x_a` indexed by the roots
+$`a = \varepsilon_p - \varepsilon_q` ({name}`TauCeti.typeANormTwoShellEquiv`), is isomorphic over
+$`\mathbb{Z}` to the trace-zero matrices
+{forward_lean (ns := LieAlgebra.SpecialLinear)}`sl (Fin (r + 1)) ℤ` by the signed matrix comparison
 
-```text
+```
 H_(αₖ) ↦ E_(k,k) - E_(k+1,k+1),
 x_(ε_p - ε_q) ↦ E_(p,q)                         if p < q,
 x_(ε_p - ε_q) ↦ (-1) ^ (p - q - 1) E_(p,q)      if q < p.
 ```
 
-So the interval root `α_i + ⋯ + α_j` of height `l` goes to `E_(i,j+1)` and its negative to
-`(-1) ^ (l - 1) E_(j+1,i)`. The images are the integral basis
-`TauCeti.specialLinearRootBasis` of adjacent coroots and signed matrix units, whose signs are
-`TauCeti.specialLinearRootSign`, so the map is a linear equivalence by construction
-(`TauCeti.typeAShellEquiv`); the content is that it preserves the bracket
-(`TauCeti.typeAShellEquiv_lie`), which makes it an isomorphism of Lie algebras over `ℤ`
-(`TauCeti.typeAShellLieEquiv`).
+So the interval root $`\alpha_i + \cdots + \alpha_j` of height $`l` goes to $`E_{i,j+1}` and its
+negative to $`(-1)^{l - 1} E_{j+1,i}`. The images are the integral basis
+{name}`TauCeti.specialLinearRootBasis` of adjacent coroots and signed matrix units, whose signs are
+{name}`TauCeti.specialLinearRootSign`, so the map is a linear equivalence by construction
+({forward}`TauCeti.typeAShellEquiv`); the content is that it preserves the bracket
+({forward}`TauCeti.typeAShellEquiv_lie`), which makes it an isomorphism of Lie algebras over
+$`\mathbb{Z}` ({forward}`TauCeti.typeAShellLieEquiv`).
 
-The negative root vectors of the shell algebra are section vectors, not inverse lifts in the
-ordered sign cover, which is why negative roots carry the height-dependent sign. Already for `A₂`
-the ordered sign `ε(α₁ + α₂, -α₁ - α₂)` is `-1`, so `x_(α₁+α₂) ↦ E₁₃` while
-`x_(-α₁-α₂) ↦ -E₃₁`.
+The negative root vectors of the shell algebra are section vectors, not inverse lifts in the ordered
+sign cover, which is why negative roots carry the height-dependent sign. Already for $`A_2` the
+ordered sign $`\varepsilon(\alpha_1 + \alpha_2, -\alpha_1 - \alpha_2)` is $`-1`, so
+$`x_{\alpha_1+\alpha_2} \mapsto E_{13}` while $`x_{-\alpha_1-\alpha_2} \mapsto -E_{31}`.
 
-The proof compares brackets on basis vectors. The Cartan vector `H_h` goes to the diagonal
-matrix with entries `D h`, where `D` is `TauCeti.typeASimpleRootMatrix r`, and the pairing
-`⟪h, ε_p - ε_q⟫` is `(D h)_p - (D h)_q`, the eigenvalue of `ad (diagonal (D h))` on `E_(p,q)`.
-For two root vectors the matrix bracket `⁅E_(p,q), E_(s,t)⁆` is nonzero only when `q = s` or
-`t = p`, matching the cases `a + b ∈ Φ` and `a + b = 0` of the shell bracket. The remaining check
-compares the ordered sign `ε(a, b)` with the signs `σ` of the signed matrix units involved: for a
-chain `ε_p - ε_q`, `ε_q - ε_t` it is `σ(p,q) σ(q,t) σ(p,t)`, for a reversed chain `ε_p - ε_q`,
-`ε_s - ε_p` it is `-σ(p,q) σ(s,p) σ(s,q)`, and for opposite roots `ε_p - ε_q`, `ε_q - ε_p` it is
-`σ(p,q) σ(q,p)`. These are parity identities, proved from the closed form
-`TauCeti.orderedSignForm_cartanMatrix_A_typeAPairRoot` of the ordered form on two roots.
+The proof compares brackets on basis vectors. The Cartan vector $`H_h` goes to the diagonal matrix
+with entries $`D(h)`, where $`D` is {forward_lean}`TauCeti.typeASimpleRootMatrix r`, and the pairing
+$`\langle h, \varepsilon_p - \varepsilon_q \rangle` is $`(D h)_p - (D h)_q`, the eigenvalue of
+$`\operatorname{ad}(\operatorname{diagonal}(D(h)))` on $`E_{p,q}`. For two root vectors the matrix
+bracket $`[E_{p,q}, E_{s,t}]` is nonzero only when $`q = s` or $`t = p`, matching the cases
+$`a + b \in \Phi` and $`a + b = 0` of the shell bracket. The remaining check compares the ordered
+sign $`\varepsilon(a, b)` with the signs $`\sigma` of the signed matrix units involved: for a chain
+$`\varepsilon_p - \varepsilon_q`, $`\varepsilon_q - \varepsilon_t` it is
+$`\sigma(p,q) \sigma(q,t) \sigma(p,t)`, for a reversed chain $`\varepsilon_p - \varepsilon_q`,
+$`\varepsilon_s - \varepsilon_p` it is $`-\sigma(p,q) \sigma(s,p) \sigma(s,q)`, and for opposite
+roots $`\varepsilon_p - \varepsilon_q`, $`\varepsilon_q - \varepsilon_p` it is
+$`\sigma(p,q) \sigma(q,p)`. These are parity identities, proved from the closed form
+{name}`TauCeti.orderedSignForm_cartanMatrix_A_typeAPairRoot` of the ordered form on two roots.
 
 ## Main definitions
 
-* `TauCeti.typeAShellEquiv`: the signed matrix comparison, as a linear equivalence.
-* `TauCeti.typeAShellLieEquiv`: the same map, as an isomorphism of Lie algebras over `ℤ`.
+* {forward}`TauCeti.typeAShellEquiv`: the signed matrix comparison, as a linear equivalence.
+* {forward}`TauCeti.typeAShellLieEquiv`: the same map, as an isomorphism of Lie algebras over
+  $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.typeAShellEquiv_cartan`, `TauCeti.typeAShellEquiv_root_typeAPairRoot`: its values on
-  Cartan and root vectors.
-* `TauCeti.typeAShellEquiv_symm_specialLinearSignedRoot`: the inverse on signed matrix units.
-* `TauCeti.typeAShellEquiv_chevalleyE`, `TauCeti.typeAShellEquiv_chevalleyF`: the Chevalley
-  generators go to `E_(k,k+1)` and `E_(k+1,k)`.
-* `TauCeti.typeAShellEquiv_lie`: the comparison preserves the bracket.
+* {forward}`TauCeti.typeAShellEquiv_cartan`, {forward}`TauCeti.typeAShellEquiv_root_typeAPairRoot`:
+  its values on Cartan and root vectors.
+* {forward}`TauCeti.typeAShellEquiv_symm_specialLinearSignedRoot`: the inverse on signed matrix
+  units.
+* {forward}`TauCeti.typeAShellEquiv_chevalleyE`, {forward}`TauCeti.typeAShellEquiv_chevalleyF`: the
+  Chevalley generators go to $`E_{k,k+1}` and $`E_{k+1,k}`.
+* {forward}`TauCeti.typeAShellEquiv_lie`: the comparison preserves the bracket.
 
 ## References
 
 * I. B. Frenkel and V. G. Kac, *Basic representations of affine Lie algebras and dual resonance
-  models*, Invent. Math. **62** (1980), 23--66.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+  models*, Invent. Math. *62* (1980), 23--66.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.8.
 -/
 
@@ -81,9 +91,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (r : ℕ)
 
-/-- **The signed matrix comparison** from the signed shell Lie algebra of `CartanMatrix.A r` to
-the trace-zero matrices: `H_(αₖ) ↦ E_(k,k) - E_(k+1,k+1)` and `x_(ε_p - ε_q) ↦ ± E_(p,q)`, with
-the sign `TauCeti.specialLinearRootSign` of the pair `(p, q)`. -/
+/-- *The signed matrix comparison* from the signed shell Lie algebra of {lean}`CartanMatrix.A r` to
+the trace-zero matrices: $`H_{\alpha_k} \mapsto E_{k,k} - E_{k+1,k+1}` and
+$`x_{\varepsilon_p - \varepsilon_q} \mapsto \pm E_{p,q}`, with the sign
+{name}`TauCeti.specialLinearRootSign` of the pair $`(p, q)`. -/
 noncomputable def typeAShellEquiv :
     ShellLieAlgebra (CartanMatrix.A r) ≃ₗ[ℤ] sl (Fin (r + 1)) ℤ :=
   (ShellLieAlgebra.basis _).equiv (specialLinearRootBasis r ℤ)
@@ -103,7 +114,8 @@ theorem typeAShellEquiv_root (a : (CartanMatrix.A r).normTwoShell) :
   rw [← basis_inr, typeAShellEquiv, Module.Basis.equiv_apply, Equiv.sumCongr_apply, Sum.map_inr,
     specialLinearRootBasis_inr]
 
-/-- **The root vector of `ε_p - ε_q` goes to the signed matrix unit `± E_(p,q)`.** -/
+/-- *The root vector of $`\varepsilon_p - \varepsilon_q` goes to the signed matrix unit
+$`\pm E_{p,q}`.* -/
 @[simp]
 theorem typeAShellEquiv_root_typeAPairRoot {p q : Fin (r + 1)} (hpq : p ≠ q) :
     typeAShellEquiv r (root _ ⟨typeAPairRoot r p q, typeAPairRoot_mem_normTwoShell r hpq⟩) =
@@ -111,15 +123,15 @@ theorem typeAShellEquiv_root_typeAPairRoot {p q : Fin (r + 1)} (hpq : p ≠ q) :
   rw [← typeANormTwoShellEquiv_mk r hpq, ← basis_inr, typeAShellEquiv, Module.Basis.equiv_apply,
     Equiv.sumCongr_apply, Sum.map_inr, Equiv.symm_apply_apply, specialLinearRootBasis_inr]
 
-/-- **The inverse comparison on signed matrix units.** -/
+/-- *The inverse comparison on signed matrix units.* -/
 @[simp]
 theorem typeAShellEquiv_symm_specialLinearSignedRoot {p q : Fin (r + 1)} (hpq : p ≠ q) :
     (typeAShellEquiv r).symm (specialLinearSignedRoot r ℤ p q hpq) =
       root _ ⟨typeAPairRoot r p q, typeAPairRoot_mem_normTwoShell r hpq⟩ := by
   rw [LinearEquiv.symm_apply_eq, typeAShellEquiv_root_typeAPairRoot]
 
-/-- **The Cartan vector `H_h` goes to the trace-zero diagonal matrix with simple-coroot
-coordinates `h`.** -/
+/-- *The Cartan vector $`H_h` goes to the trace-zero diagonal matrix with simple-coroot
+coordinates {lean}`h`.* -/
 theorem typeAShellEquiv_cartan (h : Fin r → ℤ) :
     typeAShellEquiv r (cartan _ h) = ((specialLinearCorootEquiv r ℤ).symm h).val := by
   have key : (typeAShellEquiv r).toLinearMap ∘ₗ cartan (CartanMatrix.A r) =
@@ -134,7 +146,8 @@ theorem typeAShellEquiv_cartan (h : Fin r → ℤ) :
       simp [hk]
   exact congr($key h)
 
-/-- The matrix of the image of `H_h` is the diagonal matrix of the classical coordinates `D h`. -/
+/-- The matrix of the image of $`H_h` is the diagonal matrix of the classical coordinates $`D(h)`.
+-/
 theorem coe_typeAShellEquiv_cartan (h : Fin r → ℤ) :
     (typeAShellEquiv r (cartan _ h) : Matrix (Fin (r + 1)) (Fin (r + 1)) ℤ) =
       diagonal (typeASimpleRootMatrix r *ᵥ h) := by
@@ -152,7 +165,7 @@ theorem coe_typeAShellEquiv_cartan (h : Fin r → ℤ) :
       exact diagonal_sub _ _
   exact congr($key h)
 
-/-- The Cartan vector of a root `ε_p - ε_q` goes to `E_(p,p) - E_(q,q)`. -/
+/-- The Cartan vector of a root $`\varepsilon_p - \varepsilon_q` goes to $`E_{p,p} - E_{q,q}`. -/
 theorem typeAShellEquiv_cartan_typeAPairRoot (p q : Fin (r + 1)) :
     typeAShellEquiv r (cartan _ (typeAPairRoot r p q)) = singleSubSingle p q 1 := by
   apply Subtype.ext
@@ -160,7 +173,7 @@ theorem typeAShellEquiv_cartan_typeAPairRoot (p q : Fin (r + 1)) :
     ← diagonal_single, ← diagonal_single]
   exact (diagonal_sub _ _).symm
 
-/-- The raising Chevalley generator `Eₖ` goes to the matrix unit `E_(k,k+1)`. -/
+/-- The raising Chevalley generator $`E_k` goes to the matrix unit $`E_{k,k+1}`. -/
 @[simp]
 theorem typeAShellEquiv_chevalleyE (k : Fin r) :
     typeAShellEquiv r (chevalleyE _ (fun _ ↦ by simp [CartanMatrix.A]) k) =
@@ -175,7 +188,7 @@ theorem typeAShellEquiv_chevalleyE (k : Fin r) :
   apply Subtype.ext
   simp
 
-/-- The lowering Chevalley generator `Fₖ` goes to the matrix unit `E_(k+1,k)`. -/
+/-- The lowering Chevalley generator $`F_k` goes to the matrix unit $`E_{k+1,k}`. -/
 @[simp]
 theorem typeAShellEquiv_chevalleyF (k : Fin r) :
     typeAShellEquiv r (chevalleyF _ (fun _ ↦ by simp [CartanMatrix.A]) k) =
@@ -193,8 +206,9 @@ theorem typeAShellEquiv_chevalleyF (k : Fin r) :
 
 /-! ### The bracket -/
 
-/-- **The ordered sign along a chain of two roots** `ε_p - ε_q` and `ε_q - ε_t` is the product of
-the signs of the three signed matrix units involved. -/
+/-- *The ordered sign along a chain of two roots* $`\varepsilon_p - \varepsilon_q` and
+$`\varepsilon_q - \varepsilon_t` is the product of the signs of the three signed matrix units
+involved. -/
 private theorem negOnePow_orderedSignForm_middle {p q t : Fin (r + 1)} (hpq : p ≠ q)
     (hqt : q ≠ t) (hpt : p ≠ t) :
     ((orderedSignForm (CartanMatrix.A r) (typeAPairRoot r p q) (typeAPairRoot r q t)).negOnePow :
@@ -211,8 +225,9 @@ private theorem negOnePow_orderedSignForm_middle {p q t : Fin (r + 1)} (hpq : p 
   simp only [Fin.lt_def]
   split_ifs <;> omega
 
-/-- **The ordered sign along a reversed chain of two roots** `ε_p - ε_q` and `ε_s - ε_p` is the
-negative of the product of the signs of the three signed matrix units involved. -/
+/-- *The ordered sign along a reversed chain of two roots* $`\varepsilon_p - \varepsilon_q` and
+$`\varepsilon_s - \varepsilon_p` is the negative of the product of the signs of the three signed
+matrix units involved. -/
 private theorem negOnePow_orderedSignForm_outer {p q s : Fin (r + 1)} (hpq : p ≠ q)
     (hsp : s ≠ p) (hsq : s ≠ q) :
     ((orderedSignForm (CartanMatrix.A r) (typeAPairRoot r p q) (typeAPairRoot r s p)).negOnePow :
@@ -229,8 +244,9 @@ private theorem negOnePow_orderedSignForm_outer {p q s : Fin (r + 1)} (hpq : p �
   simp only [Fin.lt_def]
   split_ifs <;> omega
 
-/-- **The ordered sign of two opposite roots** `ε_p - ε_q` and `ε_q - ε_p` is the product of the
-signs of the two signed matrix units involved. -/
+/-- *The ordered sign of two opposite roots* $`\varepsilon_p - \varepsilon_q` and
+$`\varepsilon_q - \varepsilon_p` is the product of the signs of the two signed matrix units
+involved. -/
 private theorem negOnePow_orderedSignForm_opposite {p q : Fin (r + 1)} (hpq : p ≠ q) :
     ((orderedSignForm (CartanMatrix.A r) (typeAPairRoot r p q) (typeAPairRoot r q p)).negOnePow :
         ℤ) =
@@ -243,7 +259,7 @@ private theorem negOnePow_orderedSignForm_opposite {p q : Fin (r + 1)} (hpq : p 
   simp only [Fin.lt_def]
   split_ifs <;> omega
 
-/-- The comparison carries `⁅H_h, x_b⁆` to the bracket of the images. -/
+/-- The comparison carries $`[H_h, x_b]` to the bracket of the images. -/
 private theorem typeAShellEquiv_cartan_lie_root (h : Fin r → ℤ)
     (b : (CartanMatrix.A r).normTwoShell) :
     typeAShellEquiv r ⁅cartan (CartanMatrix.A r) h, root (CartanMatrix.A r) b⁆ =
@@ -308,7 +324,7 @@ private theorem typeAShellEquiv_root_lie_root (a b : (CartanMatrix.A r).normTwoS
           split_ifs <;> norm_num),
         map_zero, lie_specialLinearSignedRoot_eq_zero _ _ p q s t hpq hst hqs htp]
 
-/-- **The signed matrix comparison preserves the bracket.** -/
+/-- *The signed matrix comparison preserves the bracket.* -/
 theorem typeAShellEquiv_lie (x y : ShellLieAlgebra (CartanMatrix.A r)) :
     typeAShellEquiv r ⁅x, y⁆ = ⁅typeAShellEquiv r x, typeAShellEquiv r y⁆ := by
   have key : (bracketBilin (CartanMatrix.A r)).compr₂ (typeAShellEquiv r).toLinearMap =
@@ -328,8 +344,8 @@ theorem typeAShellEquiv_lie (x y : ShellLieAlgebra (CartanMatrix.A r)) :
       exact typeAShellEquiv_root_lie_root r a b
   exact congr($key x y)
 
-/-- **The signed shell Lie algebra of type `A_r` is isomorphic over `ℤ` to `sl_(r+1)`**, by the
-signed matrix comparison `TauCeti.typeAShellEquiv`. -/
+/-- *The signed shell Lie algebra of type $`A_r` is isomorphic over $`\mathbb{Z}` to $`sl_{r+1}`*,
+by the signed matrix comparison {name}`TauCeti.typeAShellEquiv`. -/
 noncomputable def typeAShellLieEquiv :
     letI := ShellLieAlgebra.lieRing (posDef_cartanMatrix_A r) fun _ ↦ by simp [CartanMatrix.A]
     ShellLieAlgebra (CartanMatrix.A r) ≃ₗ⁅ℤ⁆ sl (Fin (r + 1)) ℤ :=

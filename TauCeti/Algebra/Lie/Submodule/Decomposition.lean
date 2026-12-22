@@ -10,40 +10,44 @@ public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 -- Non-public: `TauCeti.isIrreducible_iff_isAtom` appears only inside the proof.
 import TauCeti.Algebra.Lie.Submodule.Atom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements make a finite-dimensional Lie module a direct sum of irreducibles
 
-Complete reducibility is usually proved in its *complement* form: every Lie submodule of a
-finite-dimensional module has a complement. This file turns that form into the *decomposition*
+Complete reducibility is usually proved in its _complement_ form: every Lie submodule of a
+finite-dimensional module has a complement. This file turns that form into the _decomposition_
 form: the module is the internal direct sum of finitely many irreducible Lie submodules.
 
-The passage is lattice-theoretic and runs entirely in `LieSubmodule K L M`, which Mathlib already
-knows to be a complete, modular, compactly generated lattice, well-founded for `>` once `M` is
-Noetherian. Complements make it a `ComplementedLattice`, hence atomistic
-(`isAtomistic_of_complementedLattice`), hence the supremum of an independent set of atoms
-(`exists_sSupIndep_of_sSup_atoms_eq_top`), which well-foundedness makes finite
-(`WellFoundedGT.finite_of_sSupIndep`). `TauCeti.isIrreducible_iff_isAtom` reads the atoms as the
-irreducible submodules, and `LieSubmodule.iSupIndep_toSubmodule` transports the independence to the
-underlying submodules, where `DirectSum.IsInternal` lives.
+The passage is lattice-theoretic and runs entirely in {name}`LieSubmodule` over $`K`, $`L` and $`M`,
+which Mathlib already knows to be a complete, modular, compactly generated lattice, well-founded for
+$`>` once $`M` is Noetherian. Complements make it a {name}`ComplementedLattice`, hence atomistic
+({name}`isAtomistic_of_complementedLattice`), hence the supremum of an independent set of atoms
+({name}`exists_sSupIndep_of_sSup_atoms_eq_top`), which well-foundedness makes finite
+({name}`WellFoundedGT.finite_of_sSupIndep`). {name}`TauCeti.isIrreducible_iff_isAtom` reads the
+atoms as the irreducible submodules, and {name}`LieSubmodule.iSupIndep_toSubmodule` transports the
+independence to the underlying submodules, where {name}`DirectSum.IsInternal` lives.
 
-The decomposition is indexed by `Fin k` rather than by the set of atoms: a `Fin k` index carries
-`DecidableEq`, which `DirectSum.IsInternal` needs, and it is what a dimension count sums over.
+The decomposition is indexed by {forward_lean}`Fin k` rather than by the set of atoms: a
+{forward_lean}`Fin k` index carries {name}`DecidableEq`, which {name}`DirectSum.IsInternal` needs,
+and it is what a dimension count sums over.
 
 ## Main results
 
-* `TauCeti.exists_isInternal_isIrreducible`: **complete reducibility as a decomposition.** A
+* {forward}`TauCeti.exists_isInternal_isIrreducible`: *complete reducibility as a decomposition.* A
   finite-dimensional Lie module whose submodule lattice is complemented is the internal direct sum
   of finitely many irreducible Lie submodules.
-* `LieAlgebra.IsSemisimple.isInternal_atoms`: a semisimple Lie algebra is the internal direct sum
-  of its simple ideals.
+* {forward}`LieAlgebra.IsSemisimple.isInternal_atoms`: a semisimple Lie algebra is the internal
+  direct sum of its simple ideals.
 
 ## Applications
 
-This is the shared tail of two complete-reducibility theorems: the `sl₂` case
-(`TauCeti/Algebra/Lie/Sl2/Decomposition.lean`) and Weyl's theorem
-(`TauCeti/Algebra/Lie/HighestWeight/CompleteReducibility.lean`), both of which exhibit the module
-as a direct sum of irreducibles.
+This is the shared tail of two complete-reducibility theorems: the $`sl_2` case
+({module -checked}`TauCeti.Algebra.Lie.Sl2.Decomposition`) and Weyl's theorem
+({module -checked}`TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility`), both of which exhibit
+the module as a direct sum of irreducibles.
 -/
 
 public section
@@ -55,7 +59,7 @@ open LieModule Module
 variable (K : Type*) [Field K] (L : Type*) [LieRing L]
 variable (M : Type*) [AddCommGroup M] [Module K M] [LieRingModule L M]
 
-/-- **Complete reducibility as a decomposition.** A finite-dimensional Lie module whose lattice of
+/-- *Complete reducibility as a decomposition.* A finite-dimensional Lie module whose lattice of
 Lie submodules is complemented is the internal direct sum of a finite family of irreducible Lie
 submodules. -/
 theorem exists_isInternal_isIrreducible [FiniteDimensional K M]
@@ -83,7 +87,8 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
 open Classical in
 /-- A semisimple Lie algebra is the internal direct sum of its simple ideals, so
-`LieEquiv.ofIsInternal` applies to them. -/
+{name (scope := "TauCeti.Algebra.Lie.Submodule.DirectSum")}`LieEquiv.ofIsInternal` applies to them.
+-/
 theorem IsSemisimple.isInternal_atoms [IsSemisimple R L] :
     DirectSum.IsInternal fun I : {I : LieIdeal R L // IsAtom I} ↦ (I : LieIdeal R L).toSubmodule :=
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top

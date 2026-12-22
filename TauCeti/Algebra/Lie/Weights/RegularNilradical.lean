@@ -17,52 +17,60 @@ import TauCeti.Algebra.Lie.Weights.Eigenvector
 import TauCeti.Algebra.Lie.Weights.Rank
 import TauCeti.LinearAlgebra.Graded.Kernel
 import TauCeti.LinearAlgebra.RootSystem.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements of the positive nilradical
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, let `H` be a splitting Cartan subalgebra and let `b` be a base of its root
-system, with positive nilradical `n⁺ = ⨁_{α > 0} Lα`. Write an element of `n⁺` as
-`x = ∑_{α > 0} xα` with `xα ∈ Lα`. This file proves **Kostant's criterion**: `x` is regular, in
-the sense that its centralizer `ker (ad x)` has the least possible dimension `rank L`, exactly when
-its component `xα` at every simple root `α` is nonzero
-(`TauCeti.isCentralizerRegular_iff_forall_genWeightSpaceProjection_ne_zero`). The component `xα`
-is the image of `x` under the projection `TauCeti.genWeightSpaceProjection` of the root-space
-decomposition.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, let $`H` be a splitting Cartan subalgebra and let $`b` be a base of its root
+system, with positive nilradical $`n^+ = \bigoplus_{\alpha > 0} L_\alpha`. Write an element of
+$`n^+` as $`x = \sum_{\alpha > 0} x_\alpha` with $`x_\alpha \in L_\alpha`. This file proves
+*Kostant's criterion*: $`x` is regular, in the sense that its centralizer
+$`\ker(\operatorname{ad}(x))` has the least possible dimension $`\operatorname{rank} L`, exactly
+when its component $`x_\alpha` at every simple root $`\alpha` is nonzero
+({forward}`TauCeti.isCentralizerRegular_iff_forall_genWeightSpaceProjection_ne_zero`). The component
+$`x_\alpha` is the image of $`x` under the projection {name}`TauCeti.genWeightSpaceProjection` of
+the root-space decomposition.
 
 Both directions are proved by counting dimensions.
 
-*A vanishing simple component.* If `xα = 0` for a simple root `α`, then `x` lies in the span `u` of
-the root spaces of the positive roots other than `α`, which is an ideal of the parabolic subalgebra
-`p = H ⊕ L_{-α} ⊕ ⨁_{β > 0} Lβ`: a positive root `β ≠ α` stays positive, and different from
-`α`, after adding a positive root or subtracting `α`. So `ad x` maps `p` into `u`, and since `p`
-together with the negative root spaces other than `L_{-α}` spans `L`, the range of `ad x` has
-dimension at most `2 (#Δ⁺ - 1)`. Hence `dim ker (ad x) ≥ rank L + 2`
-(`TauCeti.rank_add_two_le_finrank_ker_ad_of_mem_rootSpaceSpan`).
+_A vanishing simple component._ If $`x_\alpha = 0` for a simple root $`\alpha`, then $`x` lies in
+the span $`u` of the root spaces of the positive roots other than $`\alpha`, which is an ideal of
+the parabolic subalgebra $`p = H \oplus L_{-\alpha} \oplus \bigoplus_{\beta > 0} L_\beta`: a
+positive root $`\beta \ne \alpha` stays positive, and different from $`\alpha`, after adding a
+positive root or subtracting $`\alpha`. So $`\operatorname{ad}(x)` maps $`p` into $`u`, and since
+$`p` together with the negative root spaces other than $`L_{-\alpha}` spans $`L`, the range of
+$`\operatorname{ad}(x)` has dimension at most $`2 (\#\Delta^+ - 1)`. Hence
+$`\dim \ker(\operatorname{ad}(x)) \ge \operatorname{rank} L + 2`
+({forward}`TauCeti.rank_add_two_le_finrank_ker_ad_of_mem_rootSpaceSpan`).
 
-*Nonzero simple components.* Grade `L` by the eigenvalues of `ad (2ρ^∨)`, which are twice the
-heights of the roots. Then `x = e + y` with `e = ∑_{α simple} xα` homogeneous of degree `2` and
-`y` of degree at least `4`. By the principal `sl₂` triple, `e` is regular
-(`IsSl2Triple.finrank_ker_ad_e_eq_finrank_cartan`), and adding terms of higher degree does not
-enlarge the kernel (`LinearMap.IsHomogeneous.finrank_ker_add_le`). So `x` is regular
-(`TauCeti.isCentralizerRegular_sum_add`).
+_Nonzero simple components._ Grade $`L` by the eigenvalues of $`\operatorname{ad}(2\rho^\vee)`,
+which are twice the heights of the roots. Then $`x = e + y` with
+$`e = \sum_{\alpha \text{ simple}} x_\alpha` homogeneous of degree $`2` and $`y` of degree at least
+$`4`. By the principal $`sl_2` triple, $`e` is regular
+({name}`IsSl2Triple.finrank_ker_ad_e_eq_finrank_cartan`), and adding terms of higher degree does not
+enlarge the kernel ({name}`LinearMap.IsHomogeneous.finrank_ker_add_le`). So $`x` is regular
+({forward}`TauCeti.isCentralizerRegular_sum_add`).
 
 ## Main results
 
-* `TauCeti.rank_add_two_le_finrank_ker_ad_of_mem_rootSpaceSpan`: an element of `n⁺` with zero
-  component at a simple root has a centralizer of dimension at least `rank L + 2`.
-* `TauCeti.isCentralizerRegular_sum_add`: a sum of nonzero simple root vectors plus root vectors
-  of non-simple positive roots is regular.
-* `TauCeti.isCentralizerRegular_iff_forall_genWeightSpaceProjection_ne_zero`: **Kostant's
-  criterion**, an element of `n⁺` is regular exactly when its components at all simple roots are
+* {forward}`TauCeti.rank_add_two_le_finrank_ker_ad_of_mem_rootSpaceSpan`: an element of $`n^+` with
+  zero component at a simple root has a centralizer of dimension at least
+  $`\operatorname{rank} L + 2`.
+* {forward}`TauCeti.isCentralizerRegular_sum_add`: a sum of nonzero simple root vectors plus root
+  vectors of non-simple positive roots is regular.
+* {forward}`TauCeti.isCentralizerRegular_iff_forall_genWeightSpaceProjection_ne_zero`: *Kostant's
+  criterion*, an element of $`n^+` is regular exactly when its components at all simple roots are
   nonzero.
 
 ## References
 
 * B. Kostant, *The principal three-dimensional subgroup and the Betti numbers of a complex simple
-  Lie group*, Amer. J. Math. **81** (1959), 973–1032, §5.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+  Lie group*, Amer. J. Math. *81* (1959), 973–1032, §5.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §4.1.
 -/
 
@@ -80,10 +88,10 @@ namespace TauCeti
 
 variable (b : (rootSystem H).Base)
 
-/-- Adding a positive root, or subtracting a simple root `αᵢ`, keeps a positive root other than
-`αᵢ` positive and different from `αᵢ`: the root spaces of the parabolic subalgebra
-`H ⊕ L_{-αᵢ} ⊕ n⁺` move the span of the root spaces of the positive roots other than `αᵢ` into
-itself, weight space by weight space. -/
+/-- Adding a positive root, or subtracting a simple root $`\alpha_i`, keeps a positive root other
+than $`\alpha_i` positive and different from $`\alpha_i`: the root spaces of the parabolic
+subalgebra $`H \oplus L_{-\alpha_i} \oplus n^+` move the span of the root spaces of the positive
+roots other than $`\alpha_i` into itself, weight space by weight space. -/
 private theorem rootSpace_add_le_rootSpaceSpan_posRoots_sdiff {i : H.root} (hi : i ∈ b.support)
     {χ : H → K}
     (hχ : χ ∈ insert 0 ((fun k : H.root ↦ (k : H → K)) '' insert (-i) (posRoots (rootSystem H) b)))
@@ -126,8 +134,8 @@ private theorem rootSpace_add_le_rootSpaceSpan_posRoots_sdiff {i : H.root} (hi :
       have := one_le_height_of_mem_posRoots (rootSystem H) b hγ
       omega
 
-/-- The parabolic subalgebra `p = H ⊕ L_{-αᵢ} ⊕ n⁺` and the root spaces of the negative roots
-other than `-αᵢ` together span `L`. -/
+/-- The parabolic subalgebra $`p = H \oplus L_{-\alpha_i} \oplus n^+` and the root spaces of the
+negative roots other than $`-\alpha_i` together span {lean}`L`. -/
 private theorem genWeightSpaceSpan_sup_rootSpaceSpan_negRoots_sdiff_eq_top (i : H.root) :
     genWeightSpaceSpan H L
         (insert 0 ((fun k : H.root ↦ (k : H → K)) '' insert (-i) (posRoots (rootSystem H) b))) ⊔
@@ -145,9 +153,9 @@ private theorem genWeightSpaceSpan_sup_rootSpaceSpan_negRoots_sdiff_eq_top (i : 
   · refine le_sup_of_le_right (rootSpace_le_rootSpaceSpan ⟨?_, fun h ↦ hk (.inl h)⟩)
     exact (not_mem_posRoots_iff_mem_negRoots (rootSystem H) b k).mp fun h ↦ hk (.inr h)
 
-/-- **An element of `n⁺` with zero component at a simple root is far from regular.** If `x` lies
-in the span of the root spaces of the positive roots other than the simple root `αᵢ`, then its
-centralizer has dimension at least `rank L + 2`. -/
+/-- *An element of $`n^+` with zero component at a simple root is far from regular.* If {lean}`x`
+lies in the span of the root spaces of the positive roots other than the simple root $`\alpha_i`,
+then its centralizer has dimension at least $`\operatorname{rank} L + 2`. -/
 theorem rank_add_two_le_finrank_ker_ad_of_mem_rootSpaceSpan {i : H.root} (hi : i ∈ b.support)
     {x : L} (hx : x ∈ rootSpaceSpan H (posRoots (rootSystem H) b \ {i})) :
     LieAlgebra.rank K L + 2 ≤ finrank K (LinearMap.ker (ad K L x)) := by
@@ -187,9 +195,9 @@ theorem rank_add_two_le_finrank_ker_ad_of_mem_rootSpaceSpan {i : H.root} (hi : i
 
 /-! ### Nonzero simple components -/
 
-/-- **A principal nilpotent element perturbed by higher root vectors is regular.** If `eᵢ` is a
-nonzero vector of the root space of each simple root `αᵢ` and `y` lies in the span of the root
-spaces of the non-simple positive roots, then `∑ᵢ eᵢ + y` is regular. -/
+/-- *A principal nilpotent element perturbed by higher root vectors is regular.* If $`e_i` is a
+nonzero vector of the root space of each simple root $`\alpha_i` and {lean}`y` lies in the span of
+the root spaces of the non-simple positive roots, then $`\sum_i e_i + y` is regular. -/
 theorem isCentralizerRegular_sum_add {e : b.support → L}
     (he : ∀ i : b.support, e i ∈ rootSpace H ((i : H.root) : Weight K H L))
     (he0 : ∀ i : b.support, e i ≠ 0) {y : L}
@@ -243,9 +251,9 @@ theorem isCentralizerRegular_sum_add {e : b.support → L}
 
 /-! ### Kostant's criterion -/
 
-/-- **Kostant's criterion for regular elements of the positive nilradical.** An element `x` of
-`n⁺` is regular exactly when its component `xα` along the root-space decomposition is nonzero at
-every simple root `α`. -/
+/-- *Kostant's criterion for regular elements of the positive nilradical.* An element {lean}`x` of
+$`n^+` is regular exactly when its component $`x_\alpha` along the root-space decomposition is
+nonzero at every simple root $`\alpha`. -/
 theorem isCentralizerRegular_iff_forall_genWeightSpaceProjection_ne_zero {x : L}
     (hx : x ∈ positiveNilradical H b) :
     IsCentralizerRegular K x ↔

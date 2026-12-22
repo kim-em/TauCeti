@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.Submodule
 public import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of a Lie submodule
@@ -15,20 +18,22 @@ A Lie submodule and its carrier submodule have the same underlying type, so they
 dimension; the same holds for a Lie subalgebra, its carrier submodule, and the Lie submodule it
 becomes over itself. This file states those definitional equalities once, as the bridges that
 dimension counts over Lie submodules pass through: the linear-algebra lemmas about dimensions of
-direct sums are stated for `Submodule`, while the Lie-theoretic dimension lemmas are stated for
-`LieSubmodule`.
+direct sums are stated for {name}`Submodule`, while the Lie-theoretic dimension lemmas are stated
+for {name}`LieSubmodule`.
 
 ## Main results
 
-* `LieSubmodule.finrank_toSubmodule`: a Lie submodule has the dimension of its carrier submodule.
-* `LieSubalgebra.finrank_toSubmodule`: a Lie subalgebra has the dimension of its carrier
+* {forward}`LieSubmodule.finrank_toSubmodule`: a Lie submodule has the dimension of its carrier
   submodule.
-* `LieSubalgebra.finrank_toLieSubmodule`: a Lie subalgebra has the dimension of the Lie submodule
-  it determines over itself.
-* `LieSubmodule.finrank_bot`: the trivial Lie submodule has dimension zero.
-* `LieSubmodule.finrank_eq_zero_of_eq_bot`: the hypothesis form of the same fact.
-* `LieSubalgebra.finrank_top`, `LieSubalgebra.finrank_bot`: the whole Lie algebra, as a Lie
-  subalgebra, has the dimension of the Lie algebra, and the zero Lie subalgebra has dimension zero.
+* {forward}`LieSubalgebra.finrank_toSubmodule`: a Lie subalgebra has the dimension of its carrier
+  submodule.
+* {forward}`LieSubalgebra.finrank_toLieSubmodule`: a Lie subalgebra has the dimension of the Lie
+  submodule it determines over itself.
+* {forward}`LieSubmodule.finrank_bot`: the trivial Lie submodule has dimension zero.
+* {forward}`LieSubmodule.finrank_eq_zero_of_eq_bot`: the hypothesis form of the same fact.
+* {forward}`LieSubalgebra.finrank_top`, {forward}`LieSubalgebra.finrank_bot`: the whole Lie algebra,
+  as a Lie subalgebra, has the dimension of the Lie algebra, and the zero Lie subalgebra has
+  dimension zero.
 -/
 
 public section
@@ -49,14 +54,14 @@ theorem finrank_toSubmodule (N : LieSubmodule R L M) :
 
 variable [Nontrivial R]
 
-/-- **The trivial Lie submodule has dimension zero.** This is the `LieSubmodule` normal form:
-`simp` rewrites dimensions of carrier submodules into dimensions of Lie submodules, so it does not
-reach `_root_.finrank_bot` for a trivial Lie submodule. -/
+/-- *The trivial Lie submodule has dimension zero.* This is the {name}`LieSubmodule` normal form:
+{tactic}`simp` rewrites dimensions of carrier submodules into dimensions of Lie submodules, so it
+does not reach {name}`_root_.finrank_bot` for a trivial Lie submodule. -/
 @[simp]
 theorem finrank_bot : finrank R (⊥ : LieSubmodule R L M) = 0 := by
   rw [← finrank_toSubmodule, bot_toSubmodule, _root_.finrank_bot]
 
-/-- **A trivial Lie submodule has dimension zero.** Unlike `Submodule.finrank_eq_zero`, which is
+/-- *A trivial Lie submodule has dimension zero.* Unlike {name}`Submodule.finrank_eq_zero`, which is
 an equivalence, this needs no finiteness or rank condition. -/
 theorem finrank_eq_zero_of_eq_bot {N : LieSubmodule R L M} (h : N = ⊥) : finrank R N = 0 :=
   h ▸ finrank_bot
@@ -81,16 +86,17 @@ theorem finrank_toLieSubmodule (K : LieSubalgebra R L) :
     finrank R K.toLieSubmodule = finrank R K :=
   rfl
 
-/-- **The whole Lie algebra, as a Lie subalgebra, has the dimension of the Lie algebra.** This is
-the `LieSubalgebra` normal form: `simp` rewrites dimensions of carrier submodules into dimensions of
-Lie subalgebras, so it does not reach `_root_.finrank_top` for the top Lie subalgebra. -/
+/-- *The whole Lie algebra, as a Lie subalgebra, has the dimension of the Lie algebra.* This is the
+{name}`LieSubalgebra` normal form: {tactic}`simp` rewrites dimensions of carrier submodules into
+dimensions of Lie subalgebras, so it does not reach {name}`_root_.finrank_top` for the top Lie
+subalgebra. -/
 @[simp]
 theorem finrank_top : finrank R (⊤ : LieSubalgebra R L) = finrank R L := by
   rw [← finrank_toSubmodule, top_toSubmodule, _root_.finrank_top]
 
-/-- **The zero Lie subalgebra has dimension zero.** This is the `LieSubalgebra` normal form:
-`simp` rewrites dimensions of carrier submodules into dimensions of Lie subalgebras, so it does not
-reach `_root_.finrank_bot` for the zero Lie subalgebra. -/
+/-- *The zero Lie subalgebra has dimension zero.* This is the {name}`LieSubalgebra` normal form:
+{tactic}`simp` rewrites dimensions of carrier submodules into dimensions of Lie subalgebras, so it
+does not reach {name}`_root_.finrank_bot` for the zero Lie subalgebra. -/
 @[simp]
 theorem finrank_bot [Nontrivial R] : finrank R (⊥ : LieSubalgebra R L) = 0 := by
   rw [← finrank_toSubmodule, bot_toSubmodule, _root_.finrank_bot]

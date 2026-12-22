@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Pinned
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Basic
 
+set_option doc.verso true
+
 /-!
 # The pinned type-B action on the spin lattice
 
 The full type-B spin module is originally a representation of the split odd orthogonal
 matrix Lie algebra. Here it is read as a representation of the independently pinned rational
-Lie algebra through `TauCeti.typeBPinnedLieEquiv`. The numbered Cartan, raising and lowering
+Lie algebra through {name}`TauCeti.typeBPinnedLieEquiv`. The numbered Cartan, raising and lowering
 operators are unchanged, including the terminal short root.
 
 The pinned simple-generator Kostant form preserves the existing integral exterior lattice,
@@ -21,17 +23,18 @@ and its existing basis has the same integral spin weights. These are the admissi
 weight-basis inputs to a full-weight Chevalley datum on the spin module. Faithfulness and
 comparison of group schemes are not asserted here.
 
-The construction uses the native spin representation and lattice from
-`TauCeti.TypeBSpinCarrier`, the numbered orthogonal Lie equivalence
-`TauCeti.typeBPinnedLieEquiv`, and `UniversalEnvelopingAlgebra.map_kostantForm`.
-In particular, stability concerns all divided powers and Cartan binomial operators, not just
-the degree-one Lie generators.
+The construction uses the native spin representation and lattice of
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Basic`,
+the numbered orthogonal Lie equivalence {name}`TauCeti.typeBPinnedLieEquiv`, and
+{name (full := TauCeti.UniversalEnvelopingAlgebra.map_kostantForm)}`UniversalEnvelopingAlgebra.map_kostantForm`.
+In particular, stability concerns all divided powers and Cartan binomial operators, not just the
+degree-one Lie generators.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4–6, Plate II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4–6, Plate II.
 -/
 
 public section
@@ -47,7 +50,7 @@ attribute [local instance high] Algebra.toModule
 
 variable (n : ℕ) (ht : (DynkinType.B (n + 1)).Valid)
 
-/-- The enveloping-algebra action of the pinned rational type-`Bₙ₊₁` Lie algebra on the
+/-- The enveloping-algebra action of the pinned rational type-$`B_{n+1}` Lie algebra on the
 full spin module, obtained from the native odd orthogonal spin action. -/
 def pinnedRep :
     _root_.UniversalEnvelopingAlgebra ℚ ((DynkinType.B (n + 1)).lieAlgebra ht) →ₐ[ℚ]

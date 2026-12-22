@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Lie.Sl2.TripleOrZero.WeightFiltration
 public import TauCeti.Algebra.Lie.Dual
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 
+set_option doc.verso true
+
 /-!
 # Duality of the weight filtration
 
-For any Lie algebra element over a characteristic-zero integral domain, the increasing
-weight filtration on the contragredient dual satisfies `W_i(M*) ≤ Ann(W_(-i-1)(M))`.
-Over a characteristic-zero field, equality holds on a finite-dimensional module whenever
-the integer eigenspaces of the element form an internal direct sum, in particular when
-the element is the neutral element of a zero-inclusive sl₂ triple:
-`W_i(M*) = Ann(W_(-i-1)(M))`. This identifies the filtration on the dual with the usual
-dual filtration, including for the zero triple. The shift by one reflects that a dual
-eigenvector of weight `j ≤ i` pairs only with vectors of weight `-j ≥ -i > -i-1`.
+For any Lie algebra element over a characteristic-zero integral domain, the increasing weight
+filtration on the contragredient dual satisfies $`W_i(M^*) \le \operatorname{Ann}(W_{-i-1}(M))`.
+Over a characteristic-zero field, equality holds on a finite-dimensional module whenever the integer
+eigenspaces of the element form an internal direct sum, in particular when the element is the
+neutral element of a zero-inclusive sl₂ triple: $`W_i(M^*) = \operatorname{Ann}(W_{-i-1}(M))`. This
+identifies the filtration on the dual with the usual dual filtration, including for the zero triple.
+The shift by one reflects that a dual eigenvector of weight $`j \le i` pairs only with vectors of
+weight $`-j \ge -i > -i-1`.
 
 ## References
 

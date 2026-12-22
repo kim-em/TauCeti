@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Lie
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.AllGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie generation by the standard symplectic simple roots
 
-The Bourbaki-numbered positive and negative generators `TauCeti.SpStd.rootGenerator`
+The Bourbaki-numbered positive and negative generators {name}`TauCeti.SpStd.rootGenerator`
 generate the rational symplectic Lie algebra. This is Lie-algebra generation, distinct
 from generation of the symplectic group by its root subgroups. It supplies the generation
 step when comparing a folded Chevalley frame with the native symplectic matrix algebra.
@@ -24,18 +27,18 @@ then show that these matrices span every symplectic matrix.
 
 ## Main result
 
-* `TauCeti.SpStd.lieSpan_range_rootGenerator_eq_top`.
+* {forward}`TauCeti.SpStd.lieSpan_range_rootGenerator_eq_top`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Plate III.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Plate III.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.
 
 The chain-generation argument follows the type-B matrix proof in
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.Generation`, with long and short roots interchanged.
-The diagonal-block difference matrices and their chain-bracket identity are shared with
-`TauCeti.TypeDStd.differenceRootMatrix` and
-`TauCeti.TypeDStd.lie_differenceRootGenerator_differenceRootGenerator`.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.Generation`, with long and short roots
+interchanged. The diagonal-block difference matrices and their chain-bracket identity are shared
+with {name}`TauCeti.TypeDStd.differenceRootMatrix` and
+{name}`TauCeti.TypeDStd.lie_differenceRootGenerator_differenceRootGenerator`.
 -/
 
 public section

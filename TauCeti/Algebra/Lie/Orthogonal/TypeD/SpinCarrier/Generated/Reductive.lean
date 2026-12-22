@@ -11,26 +11,27 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Connect
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.UnipotentRadical
 import Mathlib.RingTheory.Etale.Descent
 
+set_option doc.verso true
+
 /-!
 # Reductivity of the generated type-D spin subgroup
 
-For `4 ≤ n`, the closed subgroup of `GL_(2^n)` generated over a field by the numbered
-type-`Dₙ` spin root subgroups and the weight torus is reductive. Its geometric fibre is
-the subgroup generated over an algebraic closure. That subgroup is smooth and connected,
-and its faithful completely reducible spin representation forces its unipotent radical
-to be trivial.
+For $`4 \le n`, the closed subgroup of $`\operatorname{GL}_{2^n}` generated over a field by the
+numbered type-$`D_n` spin root subgroups and the weight torus is reductive. Its geometric fibre is
+the subgroup generated over an algebraic closure. That subgroup is smooth and connected, and its
+faithful completely reducible spin representation forces its unipotent radical to be trivial.
 
 This concerns the subgroup generated over the field. Its comparison with the specialization
-of the integral spin carrier, and with the pinned simply connected type-`Dₙ` group scheme,
+of the integral spin carrier, and with the pinned simply connected type-$`D_n` group scheme,
 requires further identifications.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §2.h and Chapter 19.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 26.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h and Chapter 19.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 26.
 
 The geometric-fibre descent follows
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Reductive`.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Reductive`.
 -/
 
 public section
@@ -44,7 +45,7 @@ universe u
 
 variable (n : ℕ) (hn : 4 ≤ n) (k : Type u) [Field k]
 
-/-- The subgroup generated over `k` by the numbered type-`Dₙ` spin root subgroups and weight
+/-- The subgroup generated over {lean}`k` by the numbered type-$`D_n` spin root subgroups and weight
 torus is smooth and geometrically connected, with trivial geometric unipotent radical. -/
 theorem reductiveCommHopfAlgProperty_generatedCoordinateHopfAlgebra :
     reductiveCommHopfAlgProperty k

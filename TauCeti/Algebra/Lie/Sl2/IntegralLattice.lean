@@ -11,54 +11,59 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Form
 public import TauCeti.LinearAlgebra.CoordinateLattice
 public import TauCeti.RingTheory.Binomial
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The admissible integral lattice in a standard `sl₂`-module
+# The admissible integral lattice in a standard $`sl_2`-module
 
-The standard irreducible `sl₂`-module `TauCeti.Sl2Std ℚ n` has its coordinate lattice
+The standard irreducible $`sl_2`-module {forward_lean}`TauCeti.Sl2Std ℚ n` has its coordinate
+lattice
 
-```text
+```
 V(n)ℤ = {v | vᵢ ∈ ℤ for every i}.
 ```
 
-This file proves that `V(n)ℤ` is an admissible lattice for the rank-one Kostant form. The
+This file proves that $`V(n)\mathbb{Z}` is an admissible lattice for the rank-one Kostant form. The
 divided raising and lowering operators act on coordinates by ordinary binomial coefficients,
-while the Cartan binomials act on the `i`-th coordinate by the generalized integer binomial
-coefficient `(n - 2i choose k)`. Consequently every element of the Kostant form preserves the
+while the Cartan binomials act on the $`i`-th coordinate by the generalized integer binomial
+coefficient $`\binom{n - 2i}{k}`. Consequently every element of the Kostant form preserves the
 lattice.
 
-The lattice is also identified with `Fin (n + 1) → ℤ`, proving directly that it is finite free
-of rank `n + 1` and spans `V(n)` over `ℚ`. This is the rank-one admissible-lattice input to the
-Chevalley--Demazure construction.
+The lattice is also identified with {forward_lean}`Fin (n + 1) → ℤ`, proving directly that it is
+finite free of rank $`n + 1` and spans $`V(n)` over $`\mathbb{Q}`. This is the rank-one
+admissible-lattice input to the Chevalley--Demazure construction.
 
 ## Main declarations
 
-* `TauCeti.Sl2Std.repEnveloping`: the enveloping-algebra representation on the standard
-  module `V(n)`.
-* `TauCeti.Sl2Std.repEnveloping_ι`, `TauCeti.Sl2Std.repEnveloping_ι'`, and
-  `TauCeti.Sl2Std.repEnveloping_ι_slFinTwoBasis`: evaluation on
+* {forward}`TauCeti.Sl2Std.repEnveloping`: the enveloping-algebra representation on the standard
+  module $`V(n)`.
+* {forward}`TauCeti.Sl2Std.repEnveloping_ι`, {forward}`TauCeti.Sl2Std.repEnveloping_ι'`, and
+  {forward}`TauCeti.Sl2Std.repEnveloping_ι_slFinTwoBasis`: evaluation on
   Lie algebra generators.
-* `TauCeti.Sl2Std.isNilpotent_repEnveloping_root`: both root operators are nilpotent.
-* `TauCeti.Sl2Std.integralLattice`: the coordinate `ℤ`-lattice in `V(n)`.
-* `TauCeti.Sl2Std.mem_integralLattice_iff`: integrality of coordinates.
-* `TauCeti.Sl2Std.integerCoordinatesLinearEquiv`: its identification with `Fin (n + 1) → ℤ`.
-* `TauCeti.Sl2Std.coe_integerCoordinatesLinearEquiv_apply` and
-  `TauCeti.Sl2Std.coe_integerCoordinatesLinearEquiv_symm_apply`: coordinate characterizations
-  of the forward and inverse identification.
-* `TauCeti.Sl2Std.dividedPower_raise_apply` and
-  `TauCeti.Sl2Std.dividedPower_lower_apply`: the integral coordinate formulas for the root
+* {forward}`TauCeti.Sl2Std.isNilpotent_repEnveloping_root`: both root operators are nilpotent.
+* {forward}`TauCeti.Sl2Std.integralLattice`: the coordinate $`\mathbb{Z}`-lattice in $`V(n)`.
+* {forward}`TauCeti.Sl2Std.mem_integralLattice_iff`: integrality of coordinates.
+* {forward}`TauCeti.Sl2Std.integerCoordinatesLinearEquiv`: its identification with
+  {forward_lean}`Fin (n + 1) → ℤ`.
+* {forward}`TauCeti.Sl2Std.coe_integerCoordinatesLinearEquiv_apply` and
+  {forward}`TauCeti.Sl2Std.coe_integerCoordinatesLinearEquiv_symm_apply`: coordinate
+  characterizations of the forward and inverse identification.
+* {forward}`TauCeti.Sl2Std.dividedPower_raise_apply` and
+  {forward}`TauCeti.Sl2Std.dividedPower_lower_apply`: the integral coordinate formulas for the root
   divided powers.
-* `TauCeti.Sl2Std.ringChoose_diag_apply`: the coordinate formula for Cartan binomials.
-* `TauCeti.Sl2Std.kostantForm_apply_mem_integralLattice`: the rank-one Kostant form preserves
-  the lattice.
-* `TauCeti.Sl2Std.kostantFormRep`: the canonical `ℤ`-algebra representation of the rank-one Kostant
-  form on the integral lattice.
-* `TauCeti.Sl2Std.coe_kostantFormRep_apply`: compatibility with the ambient representation.
+* {forward}`TauCeti.Sl2Std.ringChoose_diag_apply`: the coordinate formula for Cartan binomials.
+* {forward}`TauCeti.Sl2Std.kostantForm_apply_mem_integralLattice`: the rank-one Kostant form
+  preserves the lattice.
+* {forward}`TauCeti.Sl2Std.kostantFormRep`: the canonical $`\mathbb{Z}`-algebra representation of
+  the rank-one Kostant form on the integral lattice.
+* {forward}`TauCeti.Sl2Std.coe_kostantFormRep_apply`: compatibility with the ambient representation.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.1.
 -/
 
 public section
@@ -80,8 +85,8 @@ private lemma rat_smul_apply [Algebra ℚ K] (q : ℚ) (w : Sl2Std K n) (i : Fin
   have : (q • w) i = q • (w i) := rfl
   rw [this, Algebra.smul_def]
 
-/-- The `k`-th divided raising operator reads coordinate `i + k` with the integral coefficient
-`(i + k choose k)`, and vanishes when that coordinate is past the end of `V(n)`. -/
+/-- The {lean}`k`-th divided raising operator reads coordinate $`i + k` with the integral
+coefficient $`\binom{i + k}{k}`, and vanishes when that coordinate is past the end of $`V(n)`. -/
 @[simp]
 theorem dividedPower_raise_apply [Algebra ℚ K]
     (k : ℕ) (v : Sl2Std K n) (i : Fin (n + 1)) :
@@ -105,8 +110,8 @@ theorem dividedPower_raise_apply [Algebra ℚ K]
         rw [hfac, ← map_mul (algebraMap ℚ K), inv_mul_cancel₀ hk, map_one, one_mul]
   · rw [mul_zero]
 
-/-- The `k`-th divided lowering operator reads coordinate `i - k` with the integral coefficient
-`(n - i + k choose k)`, and vanishes when `k > i`. -/
+/-- The {lean}`k`-th divided lowering operator reads coordinate $`i - k` with the integral
+coefficient $`\binom{n - i + k}{k}`, and vanishes when $`k > i`. -/
 @[simp]
 theorem dividedPower_lower_apply [Algebra ℚ K]
     (k : ℕ) (v : Sl2Std K n) (i : Fin (n + 1)) :
@@ -151,8 +156,8 @@ private theorem smeval_diag_apply
       simp only [smul_eq_mul]
       ring
 
-/-- The `k`-th Cartan binomial acts diagonally on `V(n)`, with eigenvalue
-`(n - 2i choose k)` on coordinate `i`. -/
+/-- The {lean}`k`-th Cartan binomial acts diagonally on $`V(n)`, with eigenvalue
+$`\binom{n - 2i}{k}` on coordinate {lean}`i`. -/
 @[simp]
 theorem ringChoose_diag_apply [Algebra ℚ K]
     (k : ℕ) (v : Sl2Std K n) (i : Fin (n + 1)) :
@@ -175,15 +180,15 @@ theorem ringChoose_diag_apply [Algebra ℚ K]
   have : HasUniqueDiv K := .of_module_rat K
   exact (nsmul_right_inj (Nat.factorial_ne_zero k)).mp heq
 
-/-- The enveloping-algebra representation on the standard module `V(n)`: the general
-`TauCeti.UniversalEnvelopingAlgebra.representation` at the Lie module `V(n)`. -/
+/-- The enveloping-algebra representation on the standard module $`V(n)`: the general
+{name}`TauCeti.UniversalEnvelopingAlgebra.representation` at the Lie module $`V(n)`. -/
 noncomputable def repEnveloping (K : Type*) [CommRing K] (n : ℕ) :
     _root_.UniversalEnvelopingAlgebra K (LieAlgebra.SpecialLinear.sl (Fin 2) K) →ₐ[K]
       Module.End K (Sl2Std K n) :=
   TauCeti.UniversalEnvelopingAlgebra.representation K (LieAlgebra.SpecialLinear.sl (Fin 2) K)
     (Sl2Std K n)
 
-/-- The enveloping-algebra representation extends the standard `sl₂` representation. -/
+/-- The enveloping-algebra representation extends the standard $`sl_2` representation. -/
 theorem repEnveloping_ι (x : LieAlgebra.SpecialLinear.sl (Fin 2) K) :
     repEnveloping K n (_root_.UniversalEnvelopingAlgebra.ι K x) = rep K n x :=
   (TauCeti.UniversalEnvelopingAlgebra.representation_ι K
@@ -192,8 +197,9 @@ theorem repEnveloping_ι (x : LieAlgebra.SpecialLinear.sl (Fin 2) K) :
       rw [LieModule.toEnd_apply_apply]
       exact lie_eq_rep_apply x v)
 
-/-- The `simp`-normal form of `repEnveloping_ι`, stated for the canonical generators as `simp`
-writes them: `ι K x` unfolds to `mkAlgHom K _ (TensorAlgebra.ι K x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`repEnveloping_ι`, stated for the canonical generators
+as {tactic}`simp` writes them: $`\iota K x` unfolds to
+{lean}`_root_.UniversalEnvelopingAlgebra.mkAlgHom K _ (TensorAlgebra.ι K x)`. -/
 @[simp]
 theorem repEnveloping_ι' (x : LieAlgebra.SpecialLinear.sl (Fin 2) K) :
     repEnveloping K n
@@ -201,15 +207,15 @@ theorem repEnveloping_ι' (x : LieAlgebra.SpecialLinear.sl (Fin 2) K) :
         (LieAlgebra.SpecialLinear.sl (Fin 2) K) (TensorAlgebra.ι K x)) = rep K n x := by
   simpa using repEnveloping_ι (K := K) (n := n) x
 
-/-- The enveloping-algebra representation sends the three standard `sl₂` basis elements to the
+/-- The enveloping-algebra representation sends the three standard $`sl_2` basis elements to the
 raising, lowering, and Cartan operators. -/
 theorem repEnveloping_ι_slFinTwoBasis (i : Fin 3) :
     repEnveloping K n (_root_.UniversalEnvelopingAlgebra.ι K (slFinTwoBasis K i)) =
       ![raise K n, lower K n, diag K n] i := by
   rw [repEnveloping_ι, rep_apply_basis]
 
-/-- **Both root operators of the enveloping-algebra representation on `V(n)` are nilpotent.**
-They are the raising and lowering operators, whose `(n + 1)`-st powers vanish. -/
+/-- *Both root operators of the enveloping-algebra representation on $`V(n)` are nilpotent.*
+They are the raising and lowering operators, whose $`(n + 1)`-st powers vanish. -/
 theorem isNilpotent_repEnveloping_root (K : Type*) [CommRing K] (n : ℕ) (i : Fin 2) :
     IsNilpotent (repEnveloping K n (_root_.UniversalEnvelopingAlgebra.ι K
       (![slFinTwoBasis K 0, slFinTwoBasis K 1] i))) := by
@@ -225,10 +231,10 @@ end GeneralCoefficients
 
 variable (n : ℕ)
 
-/-- The coordinate `ℤ`-lattice in the rational standard `sl₂`-module `V(n)`.
+/-- The coordinate $`\mathbb{Z}`-lattice in the rational standard $`sl_2`-module $`V(n)`.
 
 A vector belongs to this submodule exactly when each of its coordinates is an integer viewed in
-`ℚ`; see `mem_integralLattice_iff`. -/
+$`\mathbb{Q}`; see {forward}`mem_integralLattice_iff`. -/
 noncomputable def integralLattice : Submodule ℤ (Sl2Std ℚ n) :=
   TauCeti.coordinateLattice (Fin (n + 1))
 
@@ -267,7 +273,7 @@ noncomputable instance : Module.Free ℤ (integralLattice n) :=
 noncomputable instance : Module.Finite ℤ (integralLattice n) :=
   Module.Finite.of_basis (TauCeti.coordinateLatticeBasis (Fin (n + 1)))
 
-/-- The standard integral lattice has rank `n + 1`. -/
+/-- The standard integral lattice has rank $`n + 1`. -/
 @[simp]
 theorem finrank_integralLattice : Module.finrank ℤ (integralLattice n) = n + 1 := by
   have h := Module.finrank_eq_card_basis (TauCeti.coordinateLatticeBasis (Fin (n + 1)))
@@ -339,7 +345,7 @@ local notation "𝔰𝔩₂" => LieAlgebra.SpecialLinear.sl (Fin 2) ℚ
 local notation "U𝔰𝔩₂" => _root_.UniversalEnvelopingAlgebra ℚ 𝔰𝔩₂
 
 /-- The canonical representation of the rank-one Kostant integral form on the standard
-integral lattice `V(n)ℤ`. -/
+integral lattice $`V(n)\mathbb{Z}`. -/
 noncomputable def kostantFormRep :
     TauCeti.UniversalEnvelopingAlgebra.kostantForm
         ![slFinTwoBasis ℚ 0, slFinTwoBasis ℚ 1] ![slFinTwoBasis ℚ 2] →ₐ[ℤ]
@@ -382,8 +388,8 @@ theorem coe_kostantFormRep_apply
 
 /-- The rank-one Kostant integral form acts on the standard integral lattice.
 
-The root-vector family is `(e, f)` and the Cartan family is `(h)`, in the standard basis
-`TauCeti.slFinTwoBasis ℚ`. -/
+The root-vector family is $`(e, f)` and the Cartan family is $`(h)`, in the standard basis
+{lean}`TauCeti.slFinTwoBasis ℚ`. -/
 theorem kostantForm_apply_mem_integralLattice
     (u : U𝔰𝔩₂)
     (hu : u ∈ TauCeti.UniversalEnvelopingAlgebra.kostantForm

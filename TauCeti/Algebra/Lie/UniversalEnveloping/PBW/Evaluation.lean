@@ -9,18 +9,20 @@ public import Mathlib.Data.Finsupp.Multiset
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Polynomial.Rep
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm
 
+set_option doc.verso true
+
 /-!
 # Evaluation of the PBW polynomial representation
 
 The polynomial representation attached to an ordered basis of a Lie algebra gives a linear map
-from its enveloping algebra to polynomials by applying an operator to `1`. An ordered word of
+from its enveloping algebra to polynomials by applying an operator to $`1`. An ordered word of
 basis vectors evaluates to the monomial with exactly those multiplicities. This normalization
 identifies the ordered PBW basis with the usual polynomial monomials as modules.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section
@@ -36,7 +38,7 @@ variable {R : Type u} {L : Type v} {ι : Type w}
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Apply the PBW polynomial representation of the enveloping algebra to the constant `1`. -/
+/-- Apply the PBW polynomial representation of the enveloping algebra to the constant $`1`. -/
 noncomputable def pbwEval : _root_.UniversalEnvelopingAlgebra R L →ₗ[R] MvPolynomial ι R :=
   LinearMap.applyₗ (1 : MvPolynomial ι R) ∘ₗ
     (_root_.UniversalEnvelopingAlgebra.lift R b.pbwPolynomialRep).toLinearMap

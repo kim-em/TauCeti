@@ -21,63 +21,78 @@ import Mathlib.Algebra.Star.UnitaryStarAlgAut
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import TauCeti.Algebra.Star.SelfAdjoint.BaseChange
 import TauCeti.LinearAlgebra.Matrix.Trace.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unitary Lie algebra and the coadjoint orbits of `U(n)`
+# The unitary Lie algebra and the coadjoint orbits of $`U(n)`
 
-The Lie algebra of the unitary group `U(n) = Matrix.unitaryGroup ι ℂ` is the real Lie algebra
-`𝔲(n)` of skew-Hermitian matrices, `Xᴴ = -X` (`TauCeti.unitaryLieAlgebra ι`), the instance for
-matrices of the Lie subalgebra of skew-adjoint elements of a star algebra
-(`TauCeti.skewAdjoint.lieSubalgebra`). It is a real Lie subalgebra of `Matrix ι ι ℂ`, not a
-complex one, and multiplication by `-i` identifies it, as a real vector space, with the Hermitian
-matrices (`TauCeti.unitaryLieAlgebraEquivSelfAdjoint`, an instance of
-`skewAdjoint.negISMulEquiv`). The group acts on it by conjugation, `Ad_U X = U X Uᴴ`
-(`TauCeti.unitaryAdjointRepresentation`), and on its dual by the dual action
-`(Ad*_U ν)(X) = ν (Ad_(U⁻¹) X)` (`TauCeti.unitaryCoadjointRepresentation`), as for the coadjoint
-representation of a Lie group. This is the matrix model of the Lie-group data: in the algebra
-coordinates of the general linear group, the Lie algebra of the unitary subgroup is the
-skew-Hermitian matrices
-(`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_conjTranspose_eq_neg`),
-and the tangent adjoint action of a unit is conjugation (`TauCeti.Lie.unitsLieAlgebraEquiv_Ad`).
+The Lie algebra of the unitary group $`U(n)` = {name}`Matrix.unitaryGroup` over ι and ℂ is the real
+Lie algebra $`\mathfrak{u}(n)` of skew-Hermitian matrices, $`X^\mathsf{H} = -X`
+({forward_lean}`TauCeti.unitaryLieAlgebra ι`), the instance for matrices of the Lie subalgebra of
+skew-adjoint elements of a star algebra ({name}`TauCeti.skewAdjoint.lieSubalgebra`). It is a real
+Lie subalgebra of {forward_lean}`Matrix ι ι ℂ`, not a complex one, and multiplication by $`-i`
+identifies it, as a real vector space, with the Hermitian matrices
+({forward}`TauCeti.unitaryLieAlgebraEquivSelfAdjoint`, an instance of
+{name}`skewAdjoint.negISMulEquiv`). The group acts on it by conjugation,
+$`\operatorname{Ad}_U(X) = U X U^\mathsf{H}` ({forward}`TauCeti.unitaryAdjointRepresentation`), and
+on its dual by the dual action
+$`(\operatorname{Ad}^*_U \nu)(X) = \nu(\operatorname{Ad}_{U^{-1}}(X))`
+({forward}`TauCeti.unitaryCoadjointRepresentation`), as for the coadjoint representation of a Lie
+group. This is the matrix model of the Lie-group data: in the algebra coordinates of the general
+linear group, the Lie algebra of the unitary subgroup is the skew-Hermitian matrices
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.Basic")}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_conjTranspose_eq_neg`),
+and the tangent adjoint action of a unit is conjugation
+({name (scope := "TauCeti.Geometry.Lie.Adjoint.Units.Basic")}`TauCeti.Lie.unitsLieAlgebraEquiv_Ad`).
 
 This file identifies the coadjoint representation with conjugation of Hermitian matrices. The
-pairing between a Hermitian matrix `H` and `X ∈ 𝔲(n)`,
+pairing between a Hermitian matrix $`H` and $`X \in \mathfrak{u}(n)`,
 
-`⟨H, X⟩ = -i tr(H X)`,
+$`\langle H, X\rangle = -i tr(H X)`,
 
-is real (`TauCeti.ofReal_unitaryTracePairing_apply`): with `X = i K` for a Hermitian `K` it is
-`tr(H K)`. It is nondegenerate, since `⟨H, i H⟩ = tr(H²) = tr(Hᴴ H)` vanishes only for `H = 0`, so
-it identifies the Hermitian matrices with `𝔲(n)*` (`TauCeti.unitaryTracePairingEquiv`). Through it:
+is real ({forward}`TauCeti.ofReal_unitaryTracePairing_apply`): with $`X = i K` for a Hermitian $`K`
+it is $`\operatorname{tr}(H K)`. It is nondegenerate, since
+$`\langle H, i H\rangle = \operatorname{tr}(H^2) = \operatorname{tr}(H^\mathsf{H} H)` vanishes only
+for $`H = 0`, so it identifies the Hermitian matrices with $`\mathfrak{u}(n)^*`
+({forward}`TauCeti.unitaryTracePairingEquiv`). Through it:
 
-* the coadjoint action is conjugation, `Ad*_U ⟨H, ·⟩ = ⟨U H Uᴴ, ·⟩`
-  (`TauCeti.unitaryCoadjointRepresentation_unitaryTracePairing`), so the coadjoint orbit of
-  `⟨H, ·⟩` is the unitary conjugacy class of `H`;
-* the coadjoint stabilizer of `⟨H, ·⟩` is the commutant of `H` in `U(n)`
-  (`TauCeti.mem_stabilizer_unitaryCoadjointRepresentation_unitaryTracePairing_iff`);
-* the infinitesimal coadjoint action is the commutator, `⁅ξ, ⟨H, ·⟩⁆ = ⟨ξ H - H ξ, ·⟩`
-  (`TauCeti.lie_unitaryTracePairing`), so the stabilizer of `⟨H, ·⟩` in `𝔲(n)` is the commutant of
-  `H` in `𝔲(n)` (`TauCeti.mem_lieAnnihilator_unitaryTracePairing_iff`);
-* the Kirillov–Kostant–Souriau form of the orbit through `⟨H, ·⟩` is
-  `ω([ξ], [η]) = -i tr(H ⁅ξ, η⁆)` (`TauCeti.ofReal_kksForm_unitaryTracePairing_mk`).
+* the coadjoint action is conjugation,
+  $`\operatorname{Ad}^*_U \langle H, \cdot\rangle = \langle U H U^\mathsf{H}, \cdot\rangle`
+  ({forward}`TauCeti.unitaryCoadjointRepresentation_unitaryTracePairing`), so the coadjoint orbit of
+  $`\langle H, \cdot\rangle` is the unitary conjugacy class of $`H`;
+* the coadjoint stabilizer of $`\langle H, \cdot\rangle` is the commutant of $`H` in $`U(n)`
+  ({forward}`TauCeti.mem_stabilizer_unitaryCoadjointRepresentation_unitaryTracePairing_iff`);
+* the infinitesimal coadjoint action is the commutator,
+  $`[\xi, \langle H, \cdot\rangle] = \langle \xi H - H \xi, \cdot\rangle`
+  ({forward}`TauCeti.lie_unitaryTracePairing`), so the stabilizer of $`\langle H, \cdot\rangle` in
+  $`\mathfrak{u}(n)` is the commutant of $`H` in $`\mathfrak{u}(n)`
+  ({forward}`TauCeti.mem_lieAnnihilator_unitaryTracePairing_iff`);
+* the Kirillov–Kostant–Souriau form of the orbit through $`\langle H, \cdot\rangle` is
+  $`\omega([\xi], [\eta]) = -i \operatorname{tr}(H [\xi, \eta])`
+  ({forward}`TauCeti.ofReal_kksForm_unitaryTracePairing_mk`).
 
-These are the coordinates in which the diagonal torus of `U(n)` has the diagonal entries as its
+These are the coordinates in which the diagonal torus of $`U(n)` has the diagonal entries as its
 moment map, and in which its moment image is computed by the Schur–Horn theorem, in
-`TauCeti.Analysis.Matrix.UnitaryGroup.Kostant`.
+{module -checked}`TauCeti.Analysis.Matrix.UnitaryGroup.Kostant`.
 
 ## Main definitions
 
-* `TauCeti.unitaryLieAlgebra ι`: the real Lie algebra `𝔲(n)` of skew-Hermitian matrices.
-* `TauCeti.unitaryAdjointRepresentation ι`, `TauCeti.unitaryCoadjointRepresentation ι`: the
-  adjoint and coadjoint representations of `U(n)`.
-* `TauCeti.unitaryTracePairing ι`: the pairing `⟨H, X⟩ = -i tr(H X)` of Hermitian matrices with
-  `𝔲(n)`, and `TauCeti.unitaryTracePairingEquiv ι` the identification of the Hermitian matrices
-  with `𝔲(n)*` that it induces.
+* {forward_lean}`TauCeti.unitaryLieAlgebra ι`: the real Lie algebra $`\mathfrak{u}(n)` of
+  skew-Hermitian matrices.
+* {forward_lean}`TauCeti.unitaryAdjointRepresentation ι`,
+  {forward_lean}`TauCeti.unitaryCoadjointRepresentation ι`: the adjoint and coadjoint
+  representations of $`U(n)`.
+* {forward_lean}`TauCeti.unitaryTracePairing ι`: the pairing
+  $`\langle H, X\rangle = -i tr(H X)` of Hermitian matrices with $`\mathfrak{u}(n)`, and
+  {forward_lean}`TauCeti.unitaryTracePairingEquiv ι` the identification of the Hermitian matrices
+  with $`\mathfrak{u}(n)^*` that it induces.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Chapter 1 (coadjoint orbits and the Kirillov–Kostant–Souriau form).
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. **14** (1982),
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. *14* (1982),
   1–15, §1.
 -/
 
@@ -96,14 +111,14 @@ variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
 /-! ### The unitary Lie algebra -/
 
-/-- The **unitary Lie algebra** `𝔲(n)`: the real Lie subalgebra of `Matrix ι ι ℂ` consisting of the
-skew-Hermitian matrices, `Xᴴ = -X`. It is the Lie algebra of the unitary group
-`Matrix.unitaryGroup ι ℂ`. -/
+/-- The *unitary Lie algebra* $`\mathfrak{u}(n)`: the real Lie subalgebra of {lean}`Matrix ι ι ℂ`
+consisting of the skew-Hermitian matrices, $`X^\mathsf{H} = -X`. It is the Lie algebra of the
+unitary group {lean}`Matrix.unitaryGroup ι ℂ`. -/
 def unitaryLieAlgebra : LieSubalgebra ℝ (Matrix ι ι ℂ) :=
   skewAdjoint.lieSubalgebra ℝ (Matrix ι ι ℂ)
 
-/-- The unitary Lie algebra `𝔲(n)` is the Lie subalgebra of skew-adjoint elements of the star
-algebra `Matrix ι ι ℂ`. -/
+/-- The unitary Lie algebra $`\mathfrak{u}(n)` is the Lie subalgebra of skew-adjoint elements of the
+star algebra {lean}`Matrix ι ι ℂ`. -/
 theorem unitaryLieAlgebra_eq_skewAdjoint_lieSubalgebra :
     unitaryLieAlgebra ι = skewAdjoint.lieSubalgebra ℝ (Matrix ι ι ℂ) :=
   (rfl)
@@ -120,7 +135,7 @@ theorem conjTranspose_coe_unitaryLieAlgebra (X : unitaryLieAlgebra ι) :
   mem_unitaryLieAlgebra_iff.mp X.property
 
 open ComplexConjugate in
-/-- The entries of a skew-Hermitian matrix satisfy `X_(b a) = -conj X_(a b)`. -/
+/-- The entries of a skew-Hermitian matrix satisfy $`X_{b a} = -\operatorname{conj}(X_{a b})`. -/
 theorem coe_unitaryLieAlgebra_apply_swap (X : unitaryLieAlgebra ι) (a b : ι) :
     (X : Matrix ι ι ℂ) b a = -conj ((X : Matrix ι ι ℂ) a b) := by
   have h := congr_fun (congr_fun (conjTranspose_coe_unitaryLieAlgebra X) a) b
@@ -144,8 +159,8 @@ theorem re_trace_coe_unitaryLieAlgebra (X : unitaryLieAlgebra ι) :
   linarith
 
 variable (ι) in
-/-- **`𝔲(n)` is `-i` times the Hermitian matrices**: `X ↦ -i X` is a real linear equivalence from
-the skew-Hermitian onto the Hermitian matrices, with inverse `K ↦ i K`. -/
+/-- *$`\mathfrak{u}(n)` is $`-i` times the Hermitian matrices*: $`X \mapsto -i X` is a real linear
+equivalence from the skew-Hermitian onto the Hermitian matrices, with inverse $`K \mapsto i K`. -/
 def unitaryLieAlgebraEquivSelfAdjoint :
     unitaryLieAlgebra ι ≃ₗ[ℝ] selfAdjoint.submodule ℝ (Matrix ι ι ℂ) :=
   (LinearEquiv.ofEq _ _ (skewAdjoint.toSubmodule_lieSubalgebra ℝ (Matrix ι ι ℂ))).trans
@@ -167,8 +182,8 @@ instance : FiniteDimensional ℝ (unitaryLieAlgebra ι) :=
   (unitaryLieAlgebraEquivSelfAdjoint ι).symm.finiteDimensional
 
 variable (ι) in
-/-- **`𝔲(n)` has real dimension `n²`**: it is identified with the Hermitian matrices, whose real
-dimension is the complex dimension `n²` of all `n × n` matrices. -/
+/-- *$`\mathfrak{u}(n)` has real dimension $`n^2`*: it is identified with the Hermitian matrices,
+whose real dimension is the complex dimension $`n^2` of all $`n \times n` matrices. -/
 theorem finrank_unitaryLieAlgebra :
     finrank ℝ (unitaryLieAlgebra ι) = Fintype.card ι * Fintype.card ι := by
   rw [(unitaryLieAlgebraEquivSelfAdjoint ι).finrank_eq,
@@ -184,7 +199,7 @@ def unitaryConjugation (U : unitaryGroup ι ℂ) :
     Matrix ι ι ℂ →ₗ⁅ℝ⁆ Matrix ι ι ℂ :=
   (Unitary.conjStarAlgAut ℝ (Matrix ι ι ℂ) U).toAlgEquiv.toAlgHom.toLieHom
 
-/-- The ambient unitary conjugation sends `X` to `U X Uᴴ`. -/
+/-- The ambient unitary conjugation sends {lean}`X` to $`U X U^\mathsf{H}`. -/
 @[simp]
 theorem unitaryConjugation_apply (U : unitaryGroup ι ℂ) (X : Matrix ι ι ℂ) :
     unitaryConjugation ι U X = U * X * star (U : Matrix ι ι ℂ) := (rfl)
@@ -196,7 +211,9 @@ theorem trace_unitaryConjugation (U : unitaryGroup ι ℂ) (X : Matrix ι ι ℂ
   rw [unitaryConjugation_apply, Matrix.trace_mul_cycle, hU, Matrix.one_mul]
 
 variable (ι) in
-/-- The **adjoint representation** of `U(n)` on `𝔲(n)`, by conjugation `Ad_U X = U X Uᴴ`. -/
+/-- The *adjoint representation* of $`U(n)` on $`\mathfrak{u}(n)`, by conjugation
+$`\operatorname{Ad}_U(X) = U X U^\mathsf{H}`.
+-/
 def unitaryAdjointRepresentation :
     Representation ℝ (unitaryGroup ι ℂ) (unitaryLieAlgebra ι) where
   toFun U :=
@@ -212,7 +229,7 @@ theorem coe_unitaryAdjointRepresentation_apply (U : unitaryGroup ι ℂ) (X : un
     (unitaryAdjointRepresentation ι U X : Matrix ι ι ℂ) = U * X * star (U : Matrix ι ι ℂ) :=
   (rfl)
 
-/-- **The adjoint action is by Lie algebra automorphisms.** -/
+/-- *The adjoint action is by Lie algebra automorphisms.* -/
 theorem unitaryAdjointRepresentation_lie (U : unitaryGroup ι ℂ) (X Y : unitaryLieAlgebra ι) :
     unitaryAdjointRepresentation ι U ⁅X, Y⁆ =
       ⁅unitaryAdjointRepresentation ι U X, unitaryAdjointRepresentation ι U Y⁆ := by
@@ -226,8 +243,8 @@ theorem unitaryAdjointRepresentation_lie (U : unitaryGroup ι ℂ) (X Y : unitar
     _ = _ := by noncomm_ring
 
 variable (ι) in
-/-- The **coadjoint representation** of `U(n)` on `𝔲(n)*`, the dual of the adjoint
-representation: `(Ad*_U ν)(X) = ν (Ad_(U⁻¹) X)`. -/
+/-- The *coadjoint representation* of $`U(n)` on $`\mathfrak{u}(n)^*`, the dual of the adjoint
+representation: $`(\operatorname{Ad}^*_U \nu)(X) = \nu(\operatorname{Ad}_{U^{-1}}(X))`. -/
 def unitaryCoadjointRepresentation :
     Representation ℝ (unitaryGroup ι ℂ) (Dual ℝ (unitaryLieAlgebra ι)) :=
   (unitaryAdjointRepresentation ι).dual
@@ -240,9 +257,10 @@ theorem unitaryCoadjointRepresentation_apply_apply (U : unitaryGroup ι ℂ)
 /-! ### The trace pairing -/
 
 variable (ι) in
-/-- The **trace pairing** `⟨H, X⟩ = -i tr(H X)` of a Hermitian matrix `H` with an element `X` of
-`𝔲(n)`. Its values are real (`TauCeti.ofReal_unitaryTracePairing_apply`), and it identifies the
-Hermitian matrices with `𝔲(n)*` (`TauCeti.unitaryTracePairingEquiv`). -/
+/-- The *trace pairing* $`\langle H, X\rangle = -i tr(H X)` of a Hermitian matrix $`H` with an
+element $`X` of $`\mathfrak{u}(n)`. Its values are real
+({forward}`TauCeti.ofReal_unitaryTracePairing_apply`), and it identifies the Hermitian matrices with
+$`\mathfrak{u}(n)^*` ({forward}`TauCeti.unitaryTracePairingEquiv`). -/
 def unitaryTracePairing :
     selfAdjoint.submodule ℝ (Matrix ι ι ℂ) →ₗ[ℝ] Dual ℝ (unitaryLieAlgebra ι) :=
   LinearMap.mk₂ ℝ (fun H X => (-I * ((H : Matrix ι ι ℂ) * X).trace).re)
@@ -256,8 +274,8 @@ theorem unitaryTracePairing_apply (H : selfAdjoint.submodule ℝ (Matrix ι ι �
     unitaryTracePairing ι H X = (-I * ((H : Matrix ι ι ℂ) * X).trace).re :=
   (rfl)
 
-/-- **The trace pairing is real**: `-i tr(H X)` is a real number for Hermitian `H` and
-skew-Hermitian `X`, namely `⟨H, X⟩`. -/
+/-- *The trace pairing is real*: $`-i \operatorname{tr}(H X)` is a real number for Hermitian
+{lean}`H` and skew-Hermitian {lean}`X`, namely $`\langle H, X\rangle`. -/
 theorem ofReal_unitaryTracePairing_apply (H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ))
     (X : unitaryLieAlgebra ι) :
     (unitaryTracePairing ι H X : ℂ) = -I * ((H : Matrix ι ι ℂ) * X).trace := by
@@ -267,7 +285,8 @@ theorem ofReal_unitaryTracePairing_apply (H : selfAdjoint.submodule ℝ (Matrix 
   rw [RCLike.re_to_complex] at h
   apply Complex.ext <;> simp [unitaryTracePairing_apply, h]
 
-/-- The trace pairing is nondegenerate: `⟨H, i H⟩ = tr(Hᴴ H)` vanishes only for `H = 0`. -/
+/-- The trace pairing is nondegenerate: $`\langle H, i H\rangle = \operatorname{tr}(H^\mathsf{H} H)`
+vanishes only for $`H = 0`. -/
 theorem unitaryTracePairing_injective : Function.Injective (unitaryTracePairing ι) := by
   refine (injective_iff_map_eq_zero _).mpr fun H hH => ?_
   have hHh : (H : Matrix ι ι ℂ)ᴴ = H := (H.property : IsSelfAdjoint
@@ -279,8 +298,8 @@ theorem unitaryTracePairing_injective : Function.Injective (unitaryTracePairing 
   simp [hHh, ← mul_assoc]
 
 variable (ι) in
-/-- **The trace pairing identifies the Hermitian matrices with `𝔲(n)*`**: `H ↦ ⟨H, ·⟩` is a real
-linear equivalence. -/
+/-- *The trace pairing identifies the Hermitian matrices with $`\mathfrak{u}(n)^*`*:
+$`H \mapsto \langle H, \cdot\rangle` is a real linear equivalence. -/
 def unitaryTracePairingEquiv :
     selfAdjoint.submodule ℝ (Matrix ι ι ℂ) ≃ₗ[ℝ] Dual ℝ (unitaryLieAlgebra ι) :=
   (unitaryTracePairing ι).linearEquivOfInjective unitaryTracePairing_injective (by
@@ -293,8 +312,8 @@ theorem unitaryTracePairingEquiv_apply (H : selfAdjoint.submodule ℝ (Matrix ι
 
 /-! ### The coadjoint action through the trace pairing -/
 
-/-- **The coadjoint action is conjugation of Hermitian matrices**:
-`Ad*_U ⟨H, ·⟩ = ⟨U H Uᴴ, ·⟩`. -/
+/-- *The coadjoint action is conjugation of Hermitian matrices*:
+$`\operatorname{Ad}^*_U \langle H, \cdot\rangle = \langle U H U^\mathsf{H}, \cdot\rangle`. -/
 @[simp]
 theorem unitaryCoadjointRepresentation_unitaryTracePairing (U : unitaryGroup ι ℂ)
     (H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ)) :
@@ -310,8 +329,8 @@ theorem unitaryCoadjointRepresentation_unitaryTracePairing (U : unitaryGroup ι 
   rw [trace_mul_comm _ (U : Matrix ι ι ℂ)]
   simp only [Matrix.mul_assoc]
 
-/-- **The coadjoint orbit of `⟨H, ·⟩` is the unitary conjugacy class of `H`**, read through the
-trace pairing. -/
+/-- *The coadjoint orbit of $`\langle H, \cdot\rangle` is the unitary conjugacy class of {lean}`H`*,
+read through the trace pairing. -/
 theorem mem_range_unitaryCoadjointRepresentation_unitaryTracePairing_iff
     {H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ)} {μ : Dual ℝ (unitaryLieAlgebra ι)} :
     μ ∈ Set.range (fun U => unitaryCoadjointRepresentation ι U (unitaryTracePairing ι H)) ↔
@@ -321,8 +340,8 @@ theorem mem_range_unitaryCoadjointRepresentation_unitaryTracePairing_iff
   refine exists_congr fun U => ?_
   rw [eq_comm, ← unitaryTracePairingEquiv_apply, ← LinearEquiv.symm_apply_eq, Subtype.ext_iff]
 
-/-- **The coadjoint stabilizer of `⟨H, ·⟩` is the commutant of `H`**: `U` fixes `⟨H, ·⟩` exactly
-when it commutes with `H`. -/
+/-- *The coadjoint stabilizer of $`\langle H, \cdot\rangle` is the commutant of {lean}`H`*:
+{lean}`U` fixes $`\langle H, \cdot\rangle` exactly when it commutes with {lean}`H`. -/
 theorem mem_stabilizer_unitaryCoadjointRepresentation_unitaryTracePairing_iff
     {U : unitaryGroup ι ℂ} {H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ)} :
     U ∈ (unitaryCoadjointRepresentation ι).stabilizer (unitaryTracePairing ι H) ↔
@@ -341,8 +360,9 @@ theorem mem_stabilizer_unitaryCoadjointRepresentation_unitaryTracePairing_iff
 
 /-! ### The infinitesimal coadjoint action and the Kirillov–Kostant–Souriau form -/
 
-/-- **The infinitesimal coadjoint action is the commutator**: `⁅ξ, ⟨H, ·⟩⁆ = ⟨ξ H - H ξ, ·⟩` for
-`ξ ∈ 𝔲(n)`, where `ξ H - H ξ` is again Hermitian. -/
+/-- *The infinitesimal coadjoint action is the commutator*:
+$`[\xi, \langle H, \cdot\rangle] = \langle \xi H - H \xi, \cdot\rangle` for
+$`\xi \in \mathfrak{u}(n)`, where $`\xi H - H \xi` is again Hermitian. -/
 theorem lie_unitaryTracePairing (ξ : unitaryLieAlgebra ι)
     (H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ)) :
     ⁅ξ, unitaryTracePairing ι H⁆ = unitaryTracePairing ι
@@ -359,8 +379,8 @@ theorem lie_unitaryTracePairing (ξ : unitaryLieAlgebra ι)
   rw [trace_mul_cycle' (H : Matrix ι ι ℂ) (X : Matrix ι ι ℂ) (ξ : Matrix ι ι ℂ)]
   ring
 
-/-- **The stabilizer of `⟨H, ·⟩` in `𝔲(n)` is the commutant of `H`**: `⁅ξ, ⟨H, ·⟩⁆ = 0` exactly
-when `ξ` commutes with `H`. -/
+/-- *The stabilizer of $`\langle H, \cdot\rangle` in $`\mathfrak{u}(n)` is the commutant of
+{lean}`H`*: $`[\xi, \langle H, \cdot\rangle] = 0` exactly when {lean}`ξ` commutes with {lean}`H`. -/
 theorem mem_lieAnnihilator_unitaryTracePairing_iff {ξ : unitaryLieAlgebra ι}
     {H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ)} :
     ξ ∈ lieAnnihilator ℝ (unitaryLieAlgebra ι) (unitaryTracePairing ι H) ↔
@@ -368,8 +388,9 @@ theorem mem_lieAnnihilator_unitaryTracePairing_iff {ξ : unitaryLieAlgebra ι}
   rw [mem_lieAnnihilator, lie_unitaryTracePairing, ← map_zero (unitaryTracePairing ι),
     unitaryTracePairing_injective.eq_iff, Subtype.ext_iff, Submodule.coe_zero, sub_eq_zero]
 
-/-- **The Kirillov–Kostant–Souriau form in the trace pairing**: on the algebraic tangent model of
-the coadjoint orbit through `⟨H, ·⟩`, `ω([ξ], [η]) = -i tr(H ⁅ξ, η⁆)`. -/
+/-- *The Kirillov–Kostant–Souriau form in the trace pairing*: on the algebraic tangent model of the
+coadjoint orbit through $`\langle H, \cdot\rangle`,
+$`\omega([\xi], [\eta]) = -i \operatorname{tr}(H [\xi, \eta])`. -/
 theorem ofReal_kksForm_unitaryTracePairing_mk (H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ))
     (ξ η : unitaryLieAlgebra ι) :
     ((unitaryTracePairing ι H).kksForm (Submodule.Quotient.mk ξ) (Submodule.Quotient.mk η) : ℂ) =

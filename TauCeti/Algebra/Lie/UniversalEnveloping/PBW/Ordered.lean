@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered monomials span the PBW filtration
 
-Let `e : ι → L` be a linearly ordered spanning family of a Lie algebra. This file proves that the
-degree-`k` Poincaré--Birkhoff--Witt filtration of `UniversalEnvelopingAlgebra R L` is spanned by the
-monomials
+Let $`e : \iota \to L` be a linearly ordered spanning family of a Lie algebra. This file proves that
+the degree-$`k` Poincaré--Birkhoff--Witt filtration of the universal enveloping algebra
+{name}`UniversalEnvelopingAlgebra` of $`L` over $`R` is spanned by the monomials
 
-```text
+```
 ι(e(i₁)) ⋯ ι(e(iₙ)),    i₁ ≤ ⋯ ≤ iₙ,    n ≤ k.
 ```
 
-There are two steps. First, `span_prod_map_eq_wordFiltration` expands arbitrary Lie-algebra words in
-the spanning family. Second, sorting a word in that family changes it only by a term in the
-preceding filtration step, by
-`pbwMonomial_sub_insertionSort_mem_pbwFiltrationPrevious`. Induction on the filtration degree then
-absorbs this error into shorter ordered monomials.
+There are two steps. First,
+{name (full := TauCeti.Algebra.span_prod_map_eq_wordFiltration)}`span_prod_map_eq_wordFiltration`
+expands arbitrary Lie-algebra words in the spanning family. Second, sorting a word in that family
+changes it only by a term in the preceding filtration step, by
+{name (full := TauCeti.UniversalEnvelopingAlgebra.pbwMonomial_sub_insertionSort_mem_pbwFiltrationPrevious)}`pbwMonomial_sub_insertionSort_mem_pbwFiltrationPrevious`.
+Induction on the filtration degree then absorbs this error into shorter ordered monomials.
 
 For an arbitrary Lie homomorphism, the induced enveloping-algebra map sends the ordered monomials
 in a family, and their span, exactly onto those for the image family.
@@ -32,19 +36,19 @@ not proved here.
 
 ## Main definitions and results
 
-* `TauCeti.UniversalEnvelopingAlgebra.orderedPBWMonomials`: the ordered monomials of length at
-  most a specified degree.
-* `TauCeti.UniversalEnvelopingAlgebra.map_span_orderedPBWMonomials`: induced maps carry their
-  spans onto the spans of the corresponding image-family monomials.
-* `TauCeti.UniversalEnvelopingAlgebra.span_orderedPBWMonomials_eq_pbwFiltration`: these monomials
-  span exactly the corresponding PBW filtration step.
-* `TauCeti.UniversalEnvelopingAlgebra.span_iUnion_orderedPBWMonomials_eq_top`: all ordered monomials
-  span the universal enveloping algebra.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.orderedPBWMonomials`: the ordered monomials of length
+  at most a specified degree.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_span_orderedPBWMonomials`: induced maps carry
+  their spans onto the spans of the corresponding image-family monomials.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.span_orderedPBWMonomials_eq_pbwFiltration`: these
+  monomials span exactly the corresponding PBW filtration step.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.span_iUnion_orderedPBWMonomials_eq_top`: all ordered
+  monomials span the universal enveloping algebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section
@@ -64,12 +68,13 @@ section OrderedWords
 
 variable {ι : Type w} [LE ι] (e : ι → L)
 
-/-- Ordered PBW monomials in a family indexed by an ordered type, of word length at most `k`. -/
+/-- Ordered PBW monomials in a family indexed by an ordered type, of word length at most {lean}`k`.
+-/
 def orderedPBWMonomials (k : ℕ) : Set U :=
   {a | ∃ word : List ι,
     word.Pairwise (· ≤ ·) ∧ word.length ≤ k ∧ pbwMonomial R L e word = a}
 
-/-- Membership in `orderedPBWMonomials`, in terms of an ordered word of family indices. -/
+/-- Membership in {name}`orderedPBWMonomials`, in terms of an ordered word of family indices. -/
 @[simp]
 theorem mem_orderedPBWMonomials_iff {k : ℕ} {a : U} :
     a ∈ orderedPBWMonomials R L e k ↔
@@ -77,8 +82,8 @@ theorem mem_orderedPBWMonomials_iff {k : ℕ} {a : U} :
         word.Pairwise (· ≤ ·) ∧ word.length ≤ k ∧ pbwMonomial R L e word = a :=
   Iff.rfl
 
-/-- An ordered family word of length at most `k` gives an ordered PBW monomial of degree at most
-`k`. -/
+/-- An ordered family word of length at most {lean}`k` gives an ordered PBW monomial of degree at
+most {lean}`k`. -/
 theorem pbwMonomial_mem_orderedPBWMonomials {k : ℕ} {word : List ι}
     (hsorted : word.Pairwise (· ≤ ·)) (hword : word.length ≤ k) :
     pbwMonomial R L e word ∈ orderedPBWMonomials R L e k :=
@@ -90,13 +95,14 @@ theorem orderedPBWMonomials_mono : Monotone (orderedPBWMonomials R L e) := by
   rintro ⟨word, hsorted, hlength, rfl⟩
   exact ⟨word, hsorted, hlength.trans hij, rfl⟩
 
-/-- Every ordered PBW monomial of degree at most `k` lies in the `k`-th PBW filtration step. -/
+/-- Every ordered PBW monomial of degree at most {lean}`k` lies in the {lean}`k`-th PBW filtration
+step. -/
 theorem orderedPBWMonomials_subset_pbwFiltration (k : ℕ) :
     orderedPBWMonomials R L e k ⊆ pbwFiltration R L k := by
   rintro a ⟨word, -, hword, rfl⟩
   exact (pbwFiltration_mono R L hword) (pbwMonomial_mem_pbwFiltration R L e word)
 
-/-- The only ordered PBW monomial of degree zero is the empty monomial `1`. -/
+/-- The only ordered PBW monomial of degree zero is the empty monomial $`1`. -/
 @[simp]
 theorem orderedPBWMonomials_zero : orderedPBWMonomials R L e 0 = {1} := by
   ext a
@@ -147,10 +153,10 @@ section Spanning
 
 variable {ι : Type w} [LinearOrder ι] (e : ι → L)
 
-/-- **Sorting step of the PBW spanning argument.** If the ordered monomials of length at most `k`
-span filtration degree `k`, then every monomial in `k + 1` or fewer family elements lies in the
-span of the ordered monomials of length at most `k + 1`: it differs from its sorted rearrangement
-by an element of lower filtration degree. -/
+/-- *Sorting step of the PBW spanning argument.* If the ordered monomials of length at most
+{lean}`k` span filtration degree {lean}`k`, then every monomial in $`k + 1` or fewer family elements
+lies in the span of the ordered monomials of length at most $`k + 1`: it differs from its sorted
+rearrangement by an element of lower filtration degree. -/
 theorem pbwMonomial_mem_span_orderedPBWMonomials_succ {k : ℕ}
     (ih : pbwFiltration R L k ≤ Submodule.span R (orderedPBWMonomials R L e k))
     (word : List ι) (hword : word.length ≤ k + 1) :
@@ -185,12 +191,14 @@ theorem pbwMonomial_mem_span_orderedPBWMonomials_succ {k : ℕ}
         (pbwMonomial R L e sorted)]
       exact Submodule.add_mem _ hdiff' hsorted_mem
 
-/-- **Ordered PBW monomials span the PBW filtration.** For a linearly ordered spanning family `e`
-in `L`, the monomials in nondecreasing family elements of length at most `k` span precisely
-filtration degree `k` of `UniversalEnvelopingAlgebra R L`.
+/-- *Ordered PBW monomials span the PBW filtration.* For a linearly ordered spanning family
+{lean}`e` in {lean}`L`, the monomials in nondecreasing family elements of length at most {lean}`k`
+span precisely filtration degree {lean}`k` of {lean}`UniversalEnvelopingAlgebra R L`.
 
 This is the spanning half of PBW. The reverse information needed for a basis is linear independence,
-which comes from identifying the associated graded algebra with `SymmetricAlgebra R L`. -/
+which comes from identifying the associated graded algebra with the symmetric algebra
+{name (scope := "Mathlib.LinearAlgebra.SymmetricAlgebra.Basic")}`SymmetricAlgebra` of $`L` over
+$`R`. -/
 theorem span_orderedPBWMonomials_eq_pbwFiltration
     (he : Submodule.span R (Set.range e) = ⊤) (k : ℕ) :
     Submodule.span R (orderedPBWMonomials R L e k) = pbwFiltration R L k := by

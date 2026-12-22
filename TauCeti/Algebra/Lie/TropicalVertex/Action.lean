@@ -9,23 +9,30 @@ public import TauCeti.Algebra.Lie.Derivation.Action
 public import TauCeti.Algebra.Lie.TropicalVertex.Basic
 public import Mathlib.Algebra.MonoidAlgebra.Grading
 
+set_option doc.verso true
+
 /-!
 # The tropical vertex action on monoid algebras
 
-The coefficient monoid is an additive submonoid `Q` of `Γ` containing `d.monoid`.
-A homogeneous logarithmic field acts on `R[Q]` by evaluating its character on the spatial
-direction of an exponent, given by restricting `ρ` to `Q`.
+The coefficient monoid is an additive submonoid $`Q` of $`\Gamma` containing the monoid of $`d`.
+A homogeneous logarithmic field acts on $`R[Q]` by evaluating its character on the spatial
+direction of an exponent, given by restricting $`\rho` to $`Q`.
 In particular the action on the positive monoid algebra can have a kernel. The action is a Lie
-homomorphism and a field of degree `n` shifts each coefficient by `n`.
+homomorphism and a field of degree $`n` shifts each coefficient by $`n`.
 
-Use `open scoped TauCeti.TropicalVertex` with `[Fact (d.monoid ≤ Q)]` to select the
-Lie module action on `R[Q]`.
+Use {lit}`open scoped TauCeti.TropicalVertex` with a {name}`Fact` instance stating that
+{name}`TauCeti.PositiveDegrees.monoid` of $`d` is contained in $`Q` (that is,
+$`d.\mathrm{monoid} \le Q`) to select the Lie module action on $`R[Q]`.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Algebra/Lie/Logarithmic/Coefficient.lean` at commit `b8e87a259d4a511370e5f8365cc9bc604614d979`
-(Apache 2.0). Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
-Authors: Codex. The shifted coefficient observation also follows
-`Mei/Algebra/Lie/Logarithmic/Detection.lean` at the same revision.
+[Mei/Algebra/Lie/Logarithmic/Coefficient.lean][Coefficient] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original notice: Copyright (c)
+2026 Mei contributors. All rights reserved. Authors: Codex. The shifted coefficient observation also
+follows [Mei/Algebra/Lie/Logarithmic/Detection.lean][Detection] at the same revision.
+
+[Coefficient]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Coefficient.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Detection]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Detection.lean
 -/
 
 public section
@@ -83,8 +90,8 @@ private theorem actionLinear_lie_single (hQ : d.monoid ≤ Q) (n n' : Γ)
   rw [bracketCharacter_comp (AddMonoidHom.id Q) ρ (ρ.comp Q.subtype) (p := n) (p' := n') rfl rfl,
     AddSubmonoid.mk_add_mk, Subtype.coe_mk]
 
-/-- The tropical vertex action on `R[Q]`, where `Q` is an additive submonoid of `Γ`
-containing `d.monoid` and its spatial map is the restriction of `ρ`. -/
+/-- The tropical vertex action on $`R[Q]`, where {lean}`Q` is an additive submonoid of {lean}`Γ`
+containing {lean}`d.monoid` and its spatial map is the restriction of {lean}`ρ`. -/
 def action (hQ : d.monoid ≤ Q) :
     tropicalVertexLieAlgebra R d ρ →ₗ⁅R⁆ Derivation R R[Q] R[Q] where
   __ := actionLinear d ρ Q
@@ -129,7 +136,8 @@ scoped instance : IsDerivationAction (tropicalVertexLieAlgebra R d ρ) R[Q] wher
 
 end LieAction
 
-/-- A homogeneous field acts as the monomial derivation of its character pulled back to `Q`. -/
+/-- A homogeneous field acts as the monomial derivation of its character pulled back to {lean}`Q`.
+-/
 theorem action_single_of_mem (hQ : d.monoid ≤ Q) {n : Γ} (hn : n ∈ Q)
     (m : characters d ρ R n) :
     action d ρ Q hQ (single d ρ n m) =
@@ -156,8 +164,8 @@ theorem action_mem_grade (hQ : d.monoid ≤ Q) {n : Γ} (hn : n ∈ Q)
   rw [lsingle_apply, action_single_apply d ρ Q hQ hn]
   exact single_mem_grade _ _
 
-/-- The coefficient of `z^(n + p)` in the action on `z^p` evaluates the degree-`n`
-character on the spatial exponent of `p`. -/
+/-- The coefficient of $`z^{n + p}` in the action on $`z^p` evaluates the degree-{lean}`n`
+character on the spatial exponent of {lean}`p`. -/
 theorem coeff_action_apply_single {Γ : Type*} [AddCancelCommMonoid Γ]
     (d : PositiveDegrees Γ) (ρ : Γ →+ Λ) (Q : AddSubmonoid Γ) (hQ : d.monoid ≤ Q)
     (x : tropicalVertexLieAlgebra R d ρ) (n p : Q) :

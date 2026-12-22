@@ -6,18 +6,21 @@ Authors: Codex
 module
 
 public import Mathlib.Algebra.Lie.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submodules of a Lie submodule
 
-Inclusion identifies the Lie submodules of `N` with the interval of ambient Lie submodules
-contained in `N`. This transports lattice properties, such as complete reducibility, between
+Inclusion identifies the Lie submodules of $`N` with the interval of ambient Lie submodules
+contained in $`N`. This transports lattice properties, such as complete reducibility, between
 the two descriptions.
 
 ## References
 
-The interval order isomorphism adapts Mathlib's `Submodule.MapSubtype.orderIso` and
-`Submodule.mapIic` from `Mathlib.Algebra.Module.Submodule.Range` to Lie submodules.
+The interval order isomorphism adapts Mathlib's {name}`Submodule.MapSubtype.orderIso` and
+{name}`Submodule.mapIic` from {module}`Mathlib.Algebra.Module.Submodule.Range` to Lie submodules.
 -/
 
 public section
@@ -37,23 +40,25 @@ def mapIic (N : LieSubmodule R L M) :
   right_inv P := Subtype.ext <| by ext; simpa using fun hx ↦ P.property hx
   map_rel_iff' := map_le_map_iff N.injective_incl
 
-/-- The ambient submodule corresponding to a submodule of `N` is its image under inclusion. -/
+/-- The ambient submodule corresponding to a submodule of {lean}`N` is its image under inclusion. -/
 @[simp]
 theorem coe_mapIic_apply (N : LieSubmodule R L M) (P : LieSubmodule R L N) :
     (N.mapIic P).val = P.map N.incl := (rfl)
 
-/-- The submodule of `N` corresponding to an ambient submodule is its inverse image.
+/-- The submodule of {lean}`N` corresponding to an ambient submodule is its inverse image.
 
 This is not a simp lemma: unfolding the inverse prevents simplification by the order
 isomorphism's round-trip laws. -/
 theorem mapIic_symm_apply (N : LieSubmodule R L M) (P : Set.Iic N) :
     N.mapIic.symm P = P.val.comap N.incl := (rfl)
 
-/-- An ambient vector belongs to the image exactly when it lifts to the original submodule of `N`.
+/-- An ambient vector belongs to the image exactly when it lifts to the original submodule of
+{lean}`N`.
 
-Together with `mem_mapIic_symm_apply`, this characterizes membership in both directions of
-`mapIic` without unfolding its construction. It is available for explicit rewriting; it is
-not tagged `simp` because the image-under-inclusion simp lemmas already give this normal form. -/
+Together with {forward}`mem_mapIic_symm_apply`, this characterizes membership in both directions of
+{name}`mapIic` without unfolding its construction. It is available for explicit rewriting; it is not
+tagged {tactic}`simp` because the image-under-inclusion simp lemmas already give this normal form.
+-/
 theorem mem_mapIic_apply (N : LieSubmodule R L M) {P : LieSubmodule R L N} {x : M} :
     x ∈ (N.mapIic P).val ↔ ∃ h : x ∈ N, ⟨x, h⟩ ∈ P := by
   simp

@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The schematic weight-torus centralizer in the generated type-B spin carrier
 
-The centralizer of the weight torus in the generated type-`Bₙ₊₁` spin subgroup consists
+The centralizer of the weight torus in the generated type-$`B_{n+1}` spin subgroup consists
 exactly of the diagonal spin matrices, over every commutative base ring and value algebra.
 Schematic centralization tests all extensions of the value algebra, rather than just its
 rational torus points. Distinct integral spin weights therefore suffice even over finite
 fields and nonreduced rings.
 
-The membership criterion `mem_centralizerPointsSubgroup_iff_isDiag` and subgroup equality
-`centralizerPointsSubgroup_eq_comap_diagonalTorus` reduce recognition of the torus centralizer
-to identifying the diagonal intersection of the generated carrier. That intersection is not
-identified here with the weight torus; neither torus maximality nor agreement with the
-specialized integral carrier or an independently pinned simply connected group is asserted.
+The membership criterion
+{forward (full := TauCeti.TypeBSpinCarrier.mem_centralizerPointsSubgroup_iff_isDiag)}`mem_centralizerPointsSubgroup_iff_isDiag`
+and subgroup equality
+{forward (full := TauCeti.TypeBSpinCarrier.centralizerPointsSubgroup_eq_comap_diagonalTorus)}`centralizerPointsSubgroup_eq_comap_diagonalTorus`
+reduce recognition of the torus centralizer to identifying the diagonal intersection of the
+generated carrier. That intersection is not identified here with the weight torus; neither torus
+maximality nor agreement with the specialized integral carrier or an independently pinned simply
+connected group is asserted.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 * The argument follows the generated E₇ centralizer computation in
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`, using the general
-  `BialgHom.centralizerHopfIdeal_comp_le_ker_iff` and
-  `GeneralLinear.centralizerHopfIdeal_weightTorus_le_ker_iff_isDiag`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`, using the general
+  {name}`BialgHom.centralizerHopfIdeal_comp_le_ker_iff` and
+  {name (full := TauCeti.GeneralLinear.centralizerHopfIdeal_weightTorus_le_ker_iff_isDiag)}`GeneralLinear.centralizerHopfIdeal_weightTorus_le_ker_iff_isDiag`.
 -/
 
 public section
@@ -43,7 +49,7 @@ universe u v
 
 variable (n : ℕ) (R : Type u) [CommRing R]
 
-/-- A point of the generated type-`Bₙ₊₁` spin carrier centralizes the weight torus
+/-- A point of the generated type-$`B_{n+1}` spin carrier centralizes the weight torus
 scheme-theoretically exactly when its spin matrix is diagonal. No infinitude or reducedness
 hypothesis is imposed on the value algebra. -/
 @[simp↓]

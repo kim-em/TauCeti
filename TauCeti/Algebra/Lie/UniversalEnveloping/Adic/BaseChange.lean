@@ -7,44 +7,50 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Adic.Coefficients
 public import TauCeti.RingTheory.AdicCompletion.BaseChangeCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# PBW series in the completed enveloping algebra with `π` inverted
+# PBW series in the completed enveloping algebra with $`\pi` inverted
 
-Let `R` be `I`-adically complete, `L` an `R`-Lie algebra with a basis `b` indexed by a linearly
-ordered type `ι`, and `K` an `R`-algebra. Write `Û(L) = I.envelopingAdicCompletion L` for the
-integral completed enveloping algebra. Its base change `Û(L)_K = K ⊗[R] Û(L)` is a `K`-algebra;
-for a complete discrete valuation ring `R` with uniformiser `π`, fraction field `K` and
-`I = (π)` it is the `π`-adically completed enveloping algebra `Û(L)_K` of Ardakov and Wadsley,
-whose unit ball is the image of `Û(L)`.
+Let $`R` be $`I`-adically complete, $`L` an $`R`-Lie algebra with a basis $`b` indexed by a linearly
+ordered type $`\iota`, and $`K` an $`R`-algebra. Write $`\hat{U}(L)`, that is
+{name}`Ideal.envelopingAdicCompletion` of $`I` applied to $`L`, for the integral completed
+enveloping algebra. Its base change $`\hat{U}(L)_K = K \otimes_R \hat{U}(L)` is a $`K`-algebra; for
+a complete discrete valuation ring $`R` with uniformiser $`\pi`, fraction field $`K` and
+$`I = (\pi)` it is the $`\pi`-adically completed enveloping algebra $`\hat{U}(L)_K` of Ardakov and
+Wadsley, whose unit ball is the image of $`\hat{U}(L)`.
 
-* `Module.Basis.envelopingAdicBaseChangeCoeff b I K α` is the `α`-th PBW coefficient on
-  `K ⊗[R] Û(L)`, the base change of `Module.Basis.envelopingAdicCoeff`.
-* If `K` is a localization of `R` at non-zero-divisors,
-  `Module.Basis.envelopingAdicBaseChangeCoeffEquiv` identifies `K ⊗[R] Û(L)` with the families of
-  PBW coefficients in `I.localizedRestrictedFamilies K (ι →₀ ℕ)`, the families with a common
-  denominator whose numerators tend to zero `I`-adically.
-* Over the integers `R` of a nonarchimedean field `K` and `I = (ϖ)` with `0 < ‖ϖ‖ < 1`, the PBW
-  coefficients `c α ∈ K` of an element of `K ⊗[R] Û(L)` tend to zero, every family tending to zero
-  occurs, and the coefficients determine the element
-  (`Module.Basis.tendsto_envelopingAdicBaseChangeCoeff`,
-  `Module.Basis.exists_envelopingAdicBaseChangeCoeff_eq_of_tendsto`,
-  `Module.Basis.envelopingAdicBaseChangeCompletion_ext_elem_of_integers`). The image of `Û(L)`,
-  which embeds by `Ideal.one_tmul_envelopingAdicCompletion_injective`, consists of the elements
-  whose coefficients have norm at most one
-  (`Module.Basis.exists_one_tmul_envelopingAdicCompletion_eq_iff_forall_norm_le_one`), and the norm
-  whose unit ball is this image is the supremum `sup_α ‖c α‖` of the coefficients
-  (`Module.Basis.latticeGauge_envelopingAdicBaseChange`). For this norm, every element is uniquely
-  a convergent PBW series `∑ α, c α • u^α`: it is the limit of the partial sums of the series with
-  its coefficients, and of no other such series
-  (`Module.Basis.tendsto_latticeGauge_sub_sum_envelopingAdicBaseChangeCoeff_smul`,
-  `Module.Basis.envelopingAdicBaseChangeCoeff_eq_of_tendsto_latticeGauge_sub_sum_smul`).
+* {forward}`Module.Basis.envelopingAdicBaseChangeCoeff` applied to $`b`, $`I`, $`K` and $`\alpha`
+  is the $`\alpha`-th PBW coefficient on $`K \otimes_R \hat{U}(L)`, the base change of
+  {name}`Module.Basis.envelopingAdicCoeff`.
+* If $`K` is a localization of $`R` at non-zero-divisors,
+  {forward}`Module.Basis.envelopingAdicBaseChangeCoeffEquiv` identifies $`K \otimes_R \hat{U}(L)`
+  with the families of PBW coefficients in
+  $`\operatorname{localizedRestrictedFamilies}_I(K, \iota \to_0 \mathbb{N})`, the families with a
+  common denominator whose numerators tend to zero $`I`-adically.
+* Over the integers $`R` of a nonarchimedean field $`K` and $`I = (\varpi)` with
+  $`0 < \|\varpi\| < 1`, the PBW coefficients $`c \alpha \in K` of an element of
+  $`K \otimes_R \hat{U}(L)` tend to zero, every family tending to zero occurs, and the coefficients
+  determine the element ({forward}`Module.Basis.tendsto_envelopingAdicBaseChangeCoeff`,
+  {forward}`Module.Basis.exists_envelopingAdicBaseChangeCoeff_eq_of_tendsto`,
+  {forward}`Module.Basis.envelopingAdicBaseChangeCompletion_ext_elem_of_integers`). The image of
+  $`\hat{U}(L)`, which embeds by {forward}`Ideal.one_tmul_envelopingAdicCompletion_injective`,
+  consists of the elements whose coefficients have norm at most one
+  ({forward}`Module.Basis.exists_one_tmul_envelopingAdicCompletion_eq_iff_forall_norm_le_one`), and
+  the norm whose unit ball is this image is the supremum $`\sup_{\alpha} \|c \alpha\|` of the
+  coefficients ({forward}`Module.Basis.latticeGauge_envelopingAdicBaseChange`). For this norm, every
+  element is uniquely a convergent PBW series $`\sum_{\alpha} c(\alpha) \cdot u^{\alpha}`: it is the
+  limit of the partial sums of the series with its coefficients, and of no other such series
+  ({forward}`Module.Basis.tendsto_latticeGauge_sub_sum_envelopingAdicBaseChangeCoeff_smul`,
+  {forward}`Module.Basis.envelopingAdicBaseChangeCoeff_eq_of_tendsto_latticeGauge_sub_sum_smul`).
 
 ## References
 
 * K. Ardakov and S. J. Wadsley, *On irreducible representations of compact p-adic analytic
-  groups*, Annals of Mathematics 178 (2013), §3.7 and §10.4 (the display defining `Û(h)_K`).
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Annals of Mathematics
+  groups*, Annals of Mathematics 178 (2013), §3.7 and §10.4 (the display defining $`\hat{U}(h)_K`).
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Annals of Mathematics
   200 (2024), §4.
 -/
 
@@ -66,8 +72,9 @@ section BaseChange
 
 variable (K : Type*) [CommRing K] [Algebra R K]
 
-/-- The `α`-th PBW coefficient on `K ⊗[R] Û(L)`: the base change to `K` of the PBW coefficient
-`b.envelopingAdicCoeff I α` of the integral completed enveloping algebra. -/
+/-- The {lean}`α`-th PBW coefficient on $`K \otimes_R \hat{U}(L)`: the base change to {lean}`K` of
+the PBW coefficient {lean}`b.envelopingAdicCoeff I α` of the integral completed enveloping algebra.
+-/
 def envelopingAdicBaseChangeCoeff (α : ι →₀ ℕ) : K ⊗[R] I.envelopingAdicCompletion L →ₗ[K] K :=
   (AlgebraTensorModule.rid R K K).toLinearMap ∘ₗ (b.envelopingAdicCoeff I α).baseChange K
 
@@ -78,8 +85,8 @@ theorem envelopingAdicBaseChangeCoeff_tmul (α : ι →₀ ℕ) (k : K)
       k * algebraMap R K (b.envelopingAdicCoeff I α x) := by
   simp [envelopingAdicBaseChangeCoeff, Algebra.smul_def, mul_comm]
 
-/-- The PBW coefficients on `K ⊗[R] Û(L)` are the coordinates in the PBW basis on the base change
-of the module-adic completion of `U(L)`. -/
+/-- The PBW coefficients on $`K \otimes_R \hat{U}(L)` are the coordinates in the PBW basis on the
+base change of the module-adic completion of $`U(L)`. -/
 theorem envelopingAdicBaseChangeCoeff_eq (α : ι →₀ ℕ) (y : K ⊗[R] I.envelopingAdicCompletion L) :
     b.envelopingAdicBaseChangeCoeff I K α y =
       b.pbwBasis.baseChangeAdicCompletionCoord I K α
@@ -88,8 +95,8 @@ theorem envelopingAdicBaseChangeCoeff_eq (α : ι →₀ ℕ) (y : K ⊗[R] I.en
   | tmul k x => simp [envelopingAdicCoeff_apply]
   | add y z hy hz => simp [hy, hz]
 
-/-- The PBW coefficients of an element of `K ⊗[R] Û(L)` lie in
-`Ideal.localizedRestrictedFamilies`. -/
+/-- The PBW coefficients of an element of $`K \otimes_R \hat{U}(L)` lie in
+{name}`Ideal.localizedRestrictedFamilies`. -/
 theorem envelopingAdicBaseChangeCoeff_mem_localizedRestrictedFamilies
     (y : K ⊗[R] I.envelopingAdicCompletion L) :
     (fun α => b.envelopingAdicBaseChangeCoeff I K α y) ∈
@@ -99,16 +106,16 @@ theorem envelopingAdicBaseChangeCoeff_mem_localizedRestrictedFamilies
 
 variable (S : Submonoid R) [IsLocalization S K] (hS : S ≤ nonZeroDivisors R)
 
-/-- **PBW coefficients on `Û(L)_K`.** If `K` is the localization of `R` at a submonoid `S` of
-non-zero-divisors, the PBW coefficients identify `K ⊗[R] Û(L)` with
-`I.localizedRestrictedFamilies K (ι →₀ ℕ)`, the families of coefficients with a common denominator
-whose numerators tend to zero `I`-adically. -/
+/-- *PBW coefficients on $`\hat{U}(L)_K`.* If {lean}`K` is the localization of {lean}`R` at a
+submonoid {lean}`S` of non-zero-divisors, the PBW coefficients identify $`K \otimes_R \hat{U}(L)`
+with {lean}`I.localizedRestrictedFamilies K (ι →₀ ℕ)`, the families of coefficients with a common
+denominator whose numerators tend to zero {lean}`I`-adically. -/
 def envelopingAdicBaseChangeCoeffEquiv :
     K ⊗[R] I.envelopingAdicCompletion L ≃ₗ[K] I.localizedRestrictedFamilies K (ι →₀ ℕ) :=
   (I.extendedIdealCompletionEquiv (A := U)).symm.baseChange R K _ _ ≪≫ₗ
     b.pbwBasis.baseChangeAdicCompletionCoordEquiv I K S hS
 
-/-- The equivalence `Module.Basis.envelopingAdicBaseChangeCoeffEquiv` sends an element to its
+/-- The equivalence {name}`Module.Basis.envelopingAdicBaseChangeCoeffEquiv` sends an element to its
 family of PBW coefficients. -/
 @[simp]
 theorem envelopingAdicBaseChangeCoeffEquiv_apply_coe (y : K ⊗[R] I.envelopingAdicCompletion L)
@@ -117,7 +124,7 @@ theorem envelopingAdicBaseChangeCoeffEquiv_apply_coe (y : K ⊗[R] I.envelopingA
       b.envelopingAdicBaseChangeCoeff I K α y := by
   simp [envelopingAdicBaseChangeCoeffEquiv, envelopingAdicBaseChangeCoeff_eq]
 
-/-- The element of `K ⊗[R] Û(L)` with a prescribed family of PBW coefficients has these
+/-- The element of $`K \otimes_R \hat{U}(L)` with a prescribed family of PBW coefficients has these
 coefficients. -/
 @[simp]
 theorem envelopingAdicBaseChangeCoeff_envelopingAdicBaseChangeCoeffEquiv_symm
@@ -127,7 +134,7 @@ theorem envelopingAdicBaseChangeCoeff_envelopingAdicBaseChangeCoeffEquiv_symm
   rw [← b.envelopingAdicBaseChangeCoeffEquiv_apply_coe I K S hS, LinearEquiv.apply_symm_apply]
 
 include hS in
-/-- Elements of `K ⊗[R] Û(L)` with the same PBW coefficients are equal. -/
+/-- Elements of $`K \otimes_R \hat{U}(L)` with the same PBW coefficients are equal. -/
 theorem envelopingAdicBaseChangeCompletion_ext_elem {y z : K ⊗[R] I.envelopingAdicCompletion L}
     (h : ∀ α, b.envelopingAdicBaseChangeCoeff I K α y = b.envelopingAdicBaseChangeCoeff I K α z) :
     y = z :=
@@ -135,8 +142,8 @@ theorem envelopingAdicBaseChangeCompletion_ext_elem {y z : K ⊗[R] I.enveloping
     simpa using h α
 
 include hS in
-/-- **Every family with a common denominator whose numerators tend to zero is the family of PBW
-coefficients** of an element of `K ⊗[R] Û(L)`. -/
+/-- *Every family with a common denominator whose numerators tend to zero is the family of PBW
+coefficients* of an element of $`K \otimes_R \hat{U}(L)`. -/
 theorem exists_envelopingAdicBaseChangeCoeff_eq {c : (ι →₀ ℕ) → K}
     (hc : c ∈ I.localizedRestrictedFamilies K (ι →₀ ℕ)) :
     ∃ y : K ⊗[R] I.envelopingAdicCompletion L,
@@ -144,9 +151,9 @@ theorem exists_envelopingAdicBaseChangeCoeff_eq {c : (ι →₀ ℕ) → K}
   ⟨_, b.envelopingAdicBaseChangeCoeff_envelopingAdicBaseChangeCoeffEquiv_symm I K S hS ⟨c, hc⟩⟩
 
 include hS in
-/-- **The integral elements of `Û(L)_K`.** An element of `K ⊗[R] Û(L)` is `1 ⊗ x` for some
-`x ∈ Û(L)` exactly when its PBW coefficients are the images of a family tending to zero
-`I`-adically. -/
+/-- *The integral elements of $`\hat{U}(L)_K`.* An element of $`K \otimes_R \hat{U}(L)` is
+$`1 \otimes x` for some $`x \in \hat{U}(L)` exactly when its PBW coefficients are the images of a
+family tending to zero {lean}`I`-adically. -/
 theorem exists_one_tmul_envelopingAdicCompletion_eq_iff
     {y : K ⊗[R] I.envelopingAdicCompletion L} :
     (∃ x : I.envelopingAdicCompletion L, (1 : K) ⊗ₜ x = y) ↔
@@ -169,16 +176,16 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Algebra 
 
 include hR hϖ hϖ₁
 
-/-- **The PBW coefficients tend to zero.** The PBW coefficients of an element of `Û(L)_K` tend to
-zero in `K`. -/
+/-- *The PBW coefficients tend to zero.* The PBW coefficients of an element of $`\hat{U}(L)_K` tend
+to zero in {lean}`K`. -/
 theorem tendsto_envelopingAdicBaseChangeCoeff
     (y : K ⊗[R] (Ideal.span {ϖ}).envelopingAdicCompletion L) :
     Tendsto (fun α => b.envelopingAdicBaseChangeCoeff (Ideal.span {ϖ}) K α y) cofinite (𝓝 0) :=
   (Ideal.mem_localizedRestrictedFamilies_span_singleton_iff_tendsto hR hϖ hϖ₁).1
     (b.envelopingAdicBaseChangeCoeff_mem_localizedRestrictedFamilies _ K y)
 
-/-- **Every family tending to zero in `K` is the family of PBW coefficients** of an element of
-`Û(L)_K`. -/
+/-- *Every family tending to zero in {lean}`K` is the family of PBW coefficients* of an element of
+$`\hat{U}(L)_K`. -/
 theorem exists_envelopingAdicBaseChangeCoeff_eq_of_tendsto {c : (ι →₀ ℕ) → K}
     (hc : Tendsto c cofinite (𝓝 0)) :
     ∃ y : K ⊗[R] (Ideal.span {ϖ}).envelopingAdicCompletion L,
@@ -187,7 +194,7 @@ theorem exists_envelopingAdicBaseChangeCoeff_eq_of_tendsto {c : (ι →₀ ℕ) 
   b.exists_envelopingAdicBaseChangeCoeff_eq _ K _ (hR.powers_le_nonZeroDivisors hϖ)
     ((Ideal.mem_localizedRestrictedFamilies_span_singleton_iff_tendsto hR hϖ hϖ₁).2 hc)
 
-/-- Elements of `Û(L)_K` with the same PBW coefficients are equal. -/
+/-- Elements of $`\hat{U}(L)_K` with the same PBW coefficients are equal. -/
 theorem envelopingAdicBaseChangeCompletion_ext_elem_of_integers
     {y z : K ⊗[R] (Ideal.span {ϖ}).envelopingAdicCompletion L}
     (h : ∀ α, b.envelopingAdicBaseChangeCoeff (Ideal.span {ϖ}) K α y =
@@ -195,8 +202,9 @@ theorem envelopingAdicBaseChangeCompletion_ext_elem_of_integers
   haveI := hR.isLocalization_powers hϖ hϖ₁
   b.envelopingAdicBaseChangeCompletion_ext_elem _ K _ (hR.powers_le_nonZeroDivisors hϖ) h
 
-/-- **The unit ball of `Û(L)_K` is `Û(L)`.** An element of `K ⊗[R] Û(L)` is `1 ⊗ x` for some
-`x ∈ Û(L)` exactly when all of its PBW coefficients have norm at most one. -/
+/-- *The unit ball of $`\hat{U}(L)_K` is $`\hat{U}(L)`.* An element of $`K \otimes_R \hat{U}(L)` is
+$`1 \otimes x` for some $`x \in \hat{U}(L)` exactly when all of its PBW coefficients have norm at
+most one. -/
 theorem exists_one_tmul_envelopingAdicCompletion_eq_iff_forall_norm_le_one
     {y : K ⊗[R] (Ideal.span {ϖ}).envelopingAdicCompletion L} :
     (∃ x, (1 : K) ⊗ₜ x = y) ↔
@@ -210,9 +218,9 @@ theorem exists_one_tmul_envelopingAdicCompletion_eq_iff_forall_norm_le_one
   · rintro ⟨x, hx⟩
     exact ⟨e x, (e.symm.baseChange R K _ _).injective (by simp [e, hx])⟩
 
-/-- **The norm is the supremum of the PBW coefficients.** The norm on `Û(L)_K` whose unit ball is
-`Û(L)`, the gauge of the image of `Û(L)`, sends `y` to `sup_α ‖c α‖`, where `c α` are the PBW
-coefficients of `y`. -/
+/-- *The norm is the supremum of the PBW coefficients.* The norm on $`\hat{U}(L)_K` whose unit ball
+is $`\hat{U}(L)`, the gauge of the image of $`\hat{U}(L)`, sends {lean}`y` to
+$`\sup_{\alpha} \|c \alpha\|`, where $`c \alpha` are the PBW coefficients of {lean}`y`. -/
 theorem latticeGauge_envelopingAdicBaseChange
     (y : K ⊗[R] (Ideal.span {ϖ}).envelopingAdicCompletion L) :
     TauCeti.latticeGauge K (Set.range fun x => (1 : K) ⊗ₜ[R] x) y =
@@ -223,9 +231,10 @@ theorem latticeGauge_envelopingAdicBaseChange
         b.exists_one_tmul_envelopingAdicCompletion_eq_iff_forall_norm_le_one hR hϖ hϖ₁])
     (b.tendsto_envelopingAdicBaseChangeCoeff hR hϖ hϖ₁) y
 
-/-- **Elements of `Û(L)_K` are convergent PBW series.** For the norm on `Û(L)_K` whose unit ball is
-`Û(L)`, every element `y` is the limit of the partial sums of `∑ α, c α • u^α`, where `c α` are the
-PBW coefficients of `y`. -/
+/-- *Elements of $`\hat{U}(L)_K` are convergent PBW series.* For the norm on $`\hat{U}(L)_K` whose
+unit ball is $`\hat{U}(L)`, every element {lean}`y` is the limit of the partial sums of
+$`\sum_{\alpha} c(\alpha) \cdot u^{\alpha}`, where $`c \alpha` are the PBW coefficients of
+{lean}`y`. -/
 theorem tendsto_latticeGauge_sub_sum_envelopingAdicBaseChangeCoeff_smul
     (y : K ⊗[R] (Ideal.span {ϖ}).envelopingAdicCompletion L) :
     Tendsto (fun t : Finset (ι →₀ ℕ) =>
@@ -240,9 +249,9 @@ theorem tendsto_latticeGauge_sub_sum_envelopingAdicBaseChangeCoeff_smul
     (b.tendsto_envelopingAdicBaseChangeCoeff hR hϖ hϖ₁) (fun α => by simp)
     (fun α β h => by simp [h]) y
 
-/-- **PBW series expansions in `Û(L)_K` are unique.** If the partial sums of `∑ α, c α • u^α`
-converge to `y` for the norm on `Û(L)_K` whose unit ball is `Û(L)`, then the `c α` are the PBW
-coefficients of `y`. -/
+/-- *PBW series expansions in $`\hat{U}(L)_K` are unique.* If the partial sums of
+$`\sum_{\alpha} c(\alpha) \cdot u^{\alpha}` converge to {lean}`y` for the norm on $`\hat{U}(L)_K`
+whose unit ball is $`\hat{U}(L)`, then the {lean}`c α` are the PBW coefficients of {lean}`y`. -/
 theorem envelopingAdicBaseChangeCoeff_eq_of_tendsto_latticeGauge_sub_sum_smul
     {y : K ⊗[R] (Ideal.span {ϖ}).envelopingAdicCompletion L} {c : (ι →₀ ℕ) → K}
     (h : Tendsto (fun t : Finset (ι →₀ ℕ) =>
@@ -268,9 +277,9 @@ variable {R : Type*} [CommRing R] (I : Ideal R) [IsAdicComplete I R] (L : Type*)
   [LieAlgebra R L] [Module.Free R L] {K : Type*} [CommRing K] [Algebra R K] {S : Submonoid R}
   [IsLocalization S K]
 
-/-- **`Û(L)` embeds in `Û(L)_K`.** For a Lie algebra that is free as an `R`-module and a
-localization `K` of `R` at non-zero-divisors, `x ↦ 1 ⊗ x` from `Û(L)` to `K ⊗[R] Û(L)` is
-injective. -/
+/-- *$`\hat{U}(L)` embeds in $`\hat{U}(L)_K`.* For a Lie algebra that is free as an {lean}`R`-module
+and a localization {lean}`K` of {lean}`R` at non-zero-divisors, $`x \mapsto 1 \otimes x` from
+$`\hat{U}(L)` to $`K \otimes_R \hat{U}(L)` is injective. -/
 theorem one_tmul_envelopingAdicCompletion_injective (hS : S ≤ nonZeroDivisors R) :
     Function.Injective fun x : I.envelopingAdicCompletion L => (1 : K) ⊗ₜ[R] x := by
   let : LinearOrder (Module.Free.ChooseBasisIndex R L) :=

@@ -7,40 +7,49 @@ module
 
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
 public import TauCeti.LinearAlgebra.Matrix.SkewAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating forms from signed negation of minuscule weights
 
 A negation index of a minuscule weight table pairs each weight with its negative. Signs which
-reverse under negation and under nontrivial simple reflections define a matrix with the sign of
-`a` at the entry `(a, indexNeg a)` and zero elsewhere. This matrix is skew, squares to `-1`, and
-is alternating over every commutative ring, including in characteristic two, where alternation
-is proved by cancelling each index against its negation. The raising and lowering matrices `X`
-satisfy `X J + J Xᵀ = 0` for this matrix `J`, so their unipotents `1 + t X` preserve it.
+reverse under negation and under nontrivial simple reflections define a matrix with the sign of $`a`
+at the entry {forward_lean (ns := TauCeti.MinusculeWeightTable.SignedNegation)}`(a, indexNeg a)` and
+zero elsewhere. This matrix is skew, squares to $`-1`, and is alternating over every commutative
+ring, including in characteristic two, where alternation is proved by cancelling each index against
+its negation. The raising and lowering matrices $`X` satisfy $`X J + J X^T = 0` for this matrix
+$`J`, so their unipotents $`1 + t X` preserve it.
 
 ## Main definitions
 
-* `TauCeti.MinusculeWeightTable.SignedNegation`: a negation index with compatible signs.
-* `TauCeti.MinusculeWeightTable.SignedNegation.form`: the signed pairing matrix, with entries
-  `form_apply` and action on vectors `form_mulVec_apply`.
+* {forward}`TauCeti.MinusculeWeightTable.SignedNegation`: a negation index with compatible signs.
+* {forward}`TauCeti.MinusculeWeightTable.SignedNegation.form`: the signed pairing matrix, with
+  entries {forward (full := TauCeti.MinusculeWeightTable.SignedNegation.form_apply)}`form_apply` and
+  action on vectors
+  {forward (full := TauCeti.MinusculeWeightTable.SignedNegation.form_mulVec_apply)}`form_mulVec_apply`.
 
 ## Main results
 
-* `TauCeti.MinusculeWeightTable.SignedNegation.indexNeg_involutive` and
-  `indexNeg_eq_iff_weight_eq_neg`: the negation index is an involution, characterized by the
-  negated weight.
-* `TauCeti.MinusculeWeightTable.SignedNegation.form_transpose` and `form_mul_self`: the form is
-  skew and squares to `-1`.
-* `TauCeti.MinusculeWeightTable.SignedNegation.isUnit_form`: the form is a unit.
-* `TauCeti.MinusculeWeightTable.SignedNegation.dotProduct_form_mulVec_self`: the form is
+* {forward}`TauCeti.MinusculeWeightTable.SignedNegation.indexNeg_involutive` and
+  {forward (full := TauCeti.MinusculeWeightTable.SignedNegation.indexNeg_eq_iff_weight_eq_neg)}`indexNeg_eq_iff_weight_eq_neg`:
+  the negation index is an involution, characterized by the negated weight.
+* {forward}`TauCeti.MinusculeWeightTable.SignedNegation.form_transpose` and
+  {forward (full := TauCeti.MinusculeWeightTable.SignedNegation.form_mul_self)}`form_mul_self`: the
+  form is skew and squares to $`-1`.
+* {forward}`TauCeti.MinusculeWeightTable.SignedNegation.isUnit_form`: the form is a unit.
+* {forward}`TauCeti.MinusculeWeightTable.SignedNegation.dotProduct_form_mulVec_self`: the form is
   alternating.
-* `TauCeti.MinusculeWeightTable.SignedNegation.one_add_smul_raisingMatrix_preserves_form` and
-  `one_add_smul_loweringMatrix_preserves_form`: the root unipotents preserve the form.
+* {forward}`TauCeti.MinusculeWeightTable.SignedNegation.one_add_smul_raisingMatrix_preserves_form`
+  and
+  {forward (full := TauCeti.MinusculeWeightTable.SignedNegation.one_add_smul_loweringMatrix_preserves_form)}`one_add_smul_loweringMatrix_preserves_form`:
+  the root unipotents preserve the form.
 
 ## References
 
-* The root unipotents preserve the form by `Matrix.one_add_smul_mul_mul_transpose`, applied to
-  the identities `X J + J Xᵀ = 0` and `X * X = 0` of the raising and lowering matrices; the
+* The root unipotents preserve the form by {name}`Matrix.one_add_smul_mul_mul_transpose`, applied to
+  the identities $`X J + J X^T = 0` and $`X \cdot X = 0` of the raising and lowering matrices; the
   signed negation and the pair-cancellation proof of alternation are specific to this file.
 -/
 
@@ -85,7 +94,7 @@ theorem ext {s₁ s₂ : T.SignedNegation} (h : ∀ a, s₁.sign a = s₂.sign a
   obtain rfl : σ₁ = σ₂ := funext h
   rfl
 
-/-- The negation index of `a` is the unique index whose weight is `-T.weight a`. -/
+/-- The negation index of {lean}`a` is the unique index whose weight is {lean}`-T.weight a`. -/
 theorem indexNeg_eq_iff_weight_eq_neg (a b : ι) :
     s.indexNeg a = b ↔ T.weight b = -T.weight a := by
   constructor
@@ -128,8 +137,8 @@ variable (R : Type*) [CommRing R] [DecidableEq ι]
 /-- The signed pairing of each weight with its negative. -/
 def form : Matrix ι ι R := Matrix.of fun a b ↦ if b = s.indexNeg a then (s.sign a : R) else 0
 
-/-- The entry of the form at `(a, b)` is the sign of `a` when `b` is the negation index of `a`,
-and zero otherwise. -/
+/-- The entry of the form at $`(a, b)` is the sign of {lean}`a` when {lean}`b` is the negation index
+of {lean}`a`, and zero otherwise. -/
 theorem form_apply (a b : ι) :
     s.form R a b = if b = s.indexNeg a then (s.sign a : R) else 0 := by
   rw [form, Matrix.of_apply]
@@ -246,14 +255,14 @@ private theorem rootMatrix_mul_form_add_eq_zero (i : B) (q : ℤ) (hq : q ≠ 0)
       add_neg_cancel]
   · rw [ite_eq_right h, ite_eq_right (mt hc.mpr h), zero_mul, mul_zero, add_zero]
 
-/-- The raising matrix `X` satisfies `X J + J Xᵀ = 0` for the signed negation form `J`. -/
+/-- The raising matrix $`X` satisfies $`X J + J X^T = 0` for the signed negation form $`J`. -/
 theorem raisingMatrix_map_mul_form_add_eq_zero (i : B) :
     (T.raisingMatrix i).map (Int.cast : ℤ → R) * s.form R +
       s.form R * ((T.raisingMatrix i).map (Int.cast : ℤ → R))ᵀ = 0 :=
   s.rootMatrix_mul_form_add_eq_zero R i (-1) (by decide) _ fun a b ↦ by
     rw [Matrix.map_apply, T.raisingMatrix_apply, Int.cast_ite, Int.cast_one, Int.cast_zero]
 
-/-- The lowering matrix `X` satisfies `X J + J Xᵀ = 0` for the signed negation form `J`. -/
+/-- The lowering matrix $`X` satisfies $`X J + J X^T = 0` for the signed negation form $`J`. -/
 theorem loweringMatrix_map_mul_form_add_eq_zero (i : B) :
     (T.loweringMatrix i).map (Int.cast : ℤ → R) * s.form R +
       s.form R * ((T.loweringMatrix i).map (Int.cast : ℤ → R))ᵀ = 0 :=

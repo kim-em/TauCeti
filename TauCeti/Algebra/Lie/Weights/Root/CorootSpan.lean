@@ -8,52 +8,63 @@ module
 public import TauCeti.Algebra.Lie.Basic
 public import TauCeti.Algebra.Lie.Weights.Sl2System
 public import TauCeti.Algebra.Lie.Weights.WeightLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral span of root vectors and coroots
 
-Let `L` be a finite-dimensional Lie algebra with nondegenerate Killing form, let `H` be a
-splitting Cartan subalgebra, and let `x` be a normalized system of root vectors. This file defines
-the `ℤ`-span in `L` of the root vectors `x α` and the coroots `α∨`.
+Let $`L` be a finite-dimensional Lie algebra with nondegenerate Killing form, let $`H` be a
+splitting Cartan subalgebra, and let $`x` be a normalized system of root vectors. This file defines
+the $`\mathbb{Z}`-span in $`L` of the root vectors $`x \alpha` and the coroots $`\alpha\lor`.
 
-The only bracket coefficients not already known to be integers are those between two root
-vectors. If these coefficients are integral, `IsSl2System.lie_mem_rootCorootSpan` proves that the
-span is closed under the Lie bracket and `IsSl2System.rootCorootLieSubalgebra` packages it as a Lie
-subalgebra over `ℤ`. The other three generator pairs need no hypothesis:
+The only bracket coefficients not already known to be integers are those between two root vectors.
+If these coefficients are integral,
+{forward (full := TauCeti.IsSl2System.lie_mem_rootCorootSpan)}`IsSl2System.lie_mem_rootCorootSpan`
+proves that the span is closed under the Lie bracket and
+{forward (full := TauCeti.IsSl2System.rootCorootLieSubalgebra)}`IsSl2System.rootCorootLieSubalgebra`
+packages it as a Lie subalgebra over $`\mathbb{Z}`. The other three generator pairs need no
+hypothesis:
 
-* the bracket of opposite root vectors is a coroot by the normalization of `x`;
-* a coroot acts on a root vector through the integral Cartan number `TauCeti.rootCartanWeight`;
+* the bracket of opposite root vectors is a coroot by the normalization of $`x`;
+* a coroot acts on a root vector through the integral Cartan number
+  {forward}`TauCeti.rootCartanWeight`;
 * two coroots commute because a splitting Cartan subalgebra in a Killing-semisimple Lie algebra is
   abelian.
 
-For a Chevalley-normalized system the remaining coefficients are `±(p + 1)`, so the resulting
-`rootCorootLieSubalgebra` is the integral Chevalley form of `L`. This is the Lie-algebra input to
-the Kostant `ℤ`-form used in the explicit Chevalley--Demazure construction.
+For a Chevalley-normalized system the remaining coefficients are $`\pm(p + 1)`, so the resulting
+{forward (full := TauCeti.IsSl2System.rootCorootLieSubalgebra)}`rootCorootLieSubalgebra` is the
+integral Chevalley form of $`L`. This is the Lie-algebra input to the Kostant $`\mathbb{Z}`-form
+used in the explicit Chevalley--Demazure construction.
 
 ## Main definitions and results
 
-* `TauCeti.rootCorootGenerators`: the root vectors and coroots as a set in `L`.
-* `TauCeti.mem_rootCorootGenerators_iff`: characteristic membership in the generator set.
-* `TauCeti.rootCorootSpan`: their span over `ℤ`.
-* `TauCeti.corootFamily`: the coroots as a family indexed by the weights of `L`.
-* `TauCeti.rootCartanWeight`: the Cartan integers `β α∨` as a `ℤ`-valued weight of `β`.
-* `TauCeti.coe_coroot_eq_zero_of_isZero` and `TauCeti.rootCartanWeight_eq_zero_of_isZero`: both
-  vanish at the zero weight, the one index that indexing by all weights adds to the roots.
-* `TauCeti.coweightPairing_toLinear_eq_rootCartanWeight`: the Cartan integers are the coroot
-  pairings of `TauCeti.coweightPairing` at a weight of `L`.
-* `TauCeti.lie_coroot_coroot_eq_zero` and `TauCeti.IsSl2System.lie_coroot_rootVector`: the two
-  bracket computations against a coroot, in their integral form.
-* `TauCeti.IsSl2System.lie_mem_rootCorootSpan`: closure under the bracket when the root-vector
-  coefficients are integral.
-* `TauCeti.IsSl2System.rootCorootLieSubalgebra`: the resulting integral Lie subalgebra.
-* `TauCeti.IsSl2System.mem_rootCorootLieSubalgebra_iff`: membership in the Lie subalgebra.
-* `TauCeti.IsSl2System.rootCorootLieSubalgebra_le_iff`: the universal property of the Lie
+* {forward}`TauCeti.rootCorootGenerators`: the root vectors and coroots as a set in $`L`.
+* {forward}`TauCeti.mem_rootCorootGenerators_iff`: characteristic membership in the generator set.
+* {forward}`TauCeti.rootCorootSpan`: their span over $`\mathbb{Z}`.
+* {forward}`TauCeti.corootFamily`: the coroots as a family indexed by the weights of $`L`.
+* {forward}`TauCeti.rootCartanWeight`: the Cartan integers $`\beta \alpha\lor` as a
+  $`\mathbb{Z}`-valued weight of $`\beta`.
+* {forward}`TauCeti.coe_coroot_eq_zero_of_isZero` and
+  {forward}`TauCeti.rootCartanWeight_eq_zero_of_isZero`: both vanish at the zero weight, the one
+  index that indexing by all weights adds to the roots.
+* {forward}`TauCeti.coweightPairing_toLinear_eq_rootCartanWeight`: the Cartan integers are the
+  coroot pairings of {name}`TauCeti.coweightPairing` at a weight of $`L`.
+* {forward}`TauCeti.lie_coroot_coroot_eq_zero` and
+  {forward}`TauCeti.IsSl2System.lie_coroot_rootVector`: the two bracket computations against a
+  coroot, in their integral form.
+* {forward}`TauCeti.IsSl2System.lie_mem_rootCorootSpan`: closure under the bracket when the
+  root-vector coefficients are integral.
+* {forward}`TauCeti.IsSl2System.rootCorootLieSubalgebra`: the resulting integral Lie subalgebra.
+* {forward}`TauCeti.IsSl2System.mem_rootCorootLieSubalgebra_iff`: membership in the Lie subalgebra.
+* {forward}`TauCeti.IsSl2System.rootCorootLieSubalgebra_le_iff`: the universal property of the Lie
   subalgebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
 -/
 
 public section
@@ -70,9 +81,9 @@ variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
   [LieAlgebra.IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra]
 
-/-- The set consisting of a weight-indexed family `x` and all coroots, regarded as elements of the
-ambient Lie algebra. When `x` is a normalized system (such as `IsSl2System x`), its zero-weight
-value vanishes alongside the zero coroot. -/
+/-- The set consisting of a weight-indexed family {lean}`x` and all coroots, regarded as elements of
+the ambient Lie algebra. When {lean}`x` is a normalized system (such as when {name}`IsSl2System`
+holds for it), its zero-weight value vanishes alongside the zero coroot. -/
 noncomputable def rootCorootGenerators (x : Weight K H L → L) : Set L :=
   Set.range x ∪ Set.range fun α : Weight K H L => (coroot α : L)
 
@@ -83,7 +94,8 @@ theorem mem_rootCorootGenerators_iff {x : Weight K H L → L} {v : L} :
       (∃ α, x α = v) ∨ ∃ α, (IsKilling.coroot (K := K) (L := L) (H := H) α : L) = v := by
   rw [rootCorootGenerators, Set.mem_union, Set.mem_range, Set.mem_range]
 
-/-- The integral span of a weight-indexed family `x` and all coroots in the ambient Lie algebra. -/
+/-- The integral span of a weight-indexed family {lean}`x` and all coroots in the ambient Lie
+algebra. -/
 noncomputable def rootCorootSpan (x : Weight K H L → L) : Submodule ℤ L :=
   Submodule.span ℤ (rootCorootGenerators x)
 
@@ -112,12 +124,14 @@ theorem rootCorootSpan_le_iff {x : Weight K H L → L} {P : Submodule ℤ L} :
 /-! ## The coroot family and its Cartan integers -/
 
 variable (H) in
-/-- The coroots of `L`, as a family indexed by the **weights** of `L`. The index runs over all
-weights and not only the roots: at the zero weight the value is `0` by
-`TauCeti.coe_coroot_eq_zero_of_isZero`, so that index contributes nothing to any span or product
-taken over this family.
+/-- The coroots of {lean}`L`, as a family indexed by the *weights* of {lean}`L`. The index runs over
+all weights and not only the roots: at the zero weight the value is $`0` by
+{forward}`TauCeti.coe_coroot_eq_zero_of_isZero`, so that index contributes nothing to any span or
+product taken over this family.
 
-This is the family of distinguished Cartan vectors of `TauCeti.chevalleyKostantForm`. -/
+This is the family of distinguished Cartan vectors of
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Adjoint.Basic")}`TauCeti.chevalleyKostantForm`.
+-/
 noncomputable def corootFamily : Weight K H L → L := fun α => (coroot α : L)
 
 /-- The coroot family evaluates to the coroot of the weight indexing it. -/
@@ -130,7 +144,7 @@ coroot family by all weights rather than by the roots costs nothing. -/
     ((coroot α : H) : L) = 0 := by
   simp [coroot, Weight.coe_toLinear_eq_zero_iff.mpr hα]
 
-/-- **Two coroots commute**, being elements of the abelian Cartan subalgebra. -/
+/-- *Two coroots commute*, being elements of the abelian Cartan subalgebra. -/
 theorem lie_coroot_coroot_eq_zero (α β : Weight K H L) :
     ⁅(coroot α : L), (coroot β : L)⁆ = 0 :=
   LieSubalgebra.lie_eq_zero_of_mem (coroot α).property (coroot β).property
@@ -143,19 +157,19 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   [LieAlgebra.IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [LieModule.IsTriangularizable K H L]
 
-/-- The Cartan integers `β α∨` collected as the integral weight of the root `β` against the family
-of all coroots, written through the root-chain coefficients that
-`LieAlgebra.IsKilling.apply_coroot_eq_cast` uses to exhibit that pairing as an integer.
+/-- The Cartan integers $`\beta \alpha\lor` collected as the integral weight of the root {lean}`β`
+against the family of all coroots, written through the root-chain coefficients that
+{name}`LieAlgebra.IsKilling.apply_coroot_eq_cast` uses to exhibit that pairing as an integer.
 
-Like `TauCeti.corootFamily`, this is indexed by all weights: at the zero weight the coroot is zero
-and so is the value, by `TauCeti.rootCartanWeight_eq_zero_of_isZero`. -/
+Like {name}`TauCeti.corootFamily`, this is indexed by all weights: at the zero weight the coroot is
+zero and so is the value, by {forward}`TauCeti.rootCartanWeight_eq_zero_of_isZero`. -/
 noncomputable def rootCartanWeight (β : Weight K H L) : Weight K H L → ℤ :=
   fun α => (chainBotCoeff (α : H → K) β : ℤ) - (chainTopCoeff (α : H → K) β : ℤ)
 
-/-- The defining property of `TauCeti.rootCartanWeight`: it is the Cartan integer `β α∨`, read in
-`K`. Since `K` has characteristic zero this determines `TauCeti.rootCartanWeight` uniquely; it is
-deliberately not a `simp` lemma, as rewriting with it discards the integrality the definition
-exists to record. -/
+/-- The defining property of {name}`TauCeti.rootCartanWeight`: it is the Cartan integer
+$`\beta \alpha\lor`, read in {lean}`K`. Since {lean}`K` has characteristic zero this determines
+{name}`TauCeti.rootCartanWeight` uniquely; it is deliberately not a {tactic}`simp` lemma, as
+rewriting with it discards the integrality the definition exists to record. -/
 theorem intCast_rootCartanWeight_apply (α β : Weight K H L) :
     ((rootCartanWeight β α : ℤ) : K) = β (coroot α) := by
   rw [rootCartanWeight, apply_coroot_eq_cast α β]
@@ -168,9 +182,10 @@ theorem intCast_rootCartanWeight_apply (α β : Weight K H L) :
     simp
   exact_mod_cast this
 
-/-- **At a root the coroot pairing is the Cartan integer**, in the Lie-theoretic spelling: for a
-weight `β` of `L` the root-chain description `TauCeti.rootCartanWeight` computes the same integer
-that `TauCeti.coweightPairing` extracts from the value of `β` on the coroot. -/
+/-- *At a root the coroot pairing is the Cartan integer*, in the Lie-theoretic spelling: for a
+weight {lean}`β` of {lean}`L` the root-chain description {name}`TauCeti.rootCartanWeight` computes
+the same integer that {name}`TauCeti.coweightPairing` extracts from the value of {lean}`β` on the
+coroot. -/
 @[simp]
 theorem coweightPairing_toLinear_eq_rootCartanWeight (β : Weight K H L) (i : H.root) :
     coweightPairing (β : Module.Dual K H) i = rootCartanWeight β (i : Weight K H L) :=
@@ -202,7 +217,7 @@ include hx in
 the bracket of any two root-vector generators belongs to the integral root--coroot span.
 
 The cases in which one weight is zero, the sum is zero, or the sum is not a root are discharged by
-the normalized-system API; only the genuine root-sum case uses `hIntegral`. -/
+the normalized-system API; only the genuine root-sum case uses {lean}`hIntegral`. -/
 theorem lie_rootVector_rootVector_mem_rootCorootSpan
     (hIntegral : ∀ (α β γ : Weight K H L), α.IsNonZero → β.IsNonZero → γ.IsNonZero →
       (γ : H → K) = (α : H → K) + (β : H → K) →
@@ -240,9 +255,9 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
 
 include hx
 
-/-- **A coroot acts on a root vector through a Cartan integer.** This is the Cartan relation
-`TauCeti.IsSl2System.lie_coroot` with its coefficient in the integral form
-`TauCeti.rootCartanWeight`. -/
+/-- *A coroot acts on a root vector through a Cartan integer.* This is the Cartan relation
+{name}`TauCeti.IsSl2System.lie_coroot` with its coefficient in the integral form
+{name}`TauCeti.rootCartanWeight`. -/
 theorem lie_coroot_rootVector (α β : Weight K H L) :
     ⁅(coroot α : L), x β⁆ = ((rootCartanWeight β α : ℤ) : K) • x β := by
   rw [hx.lie_coroot β α, intCast_rootCartanWeight_apply]
@@ -260,7 +275,7 @@ theorem lie_rootVector_coroot_mem_rootCorootSpan (α β : Weight K H L) :
   rw [← lie_skew]
   exact Submodule.neg_mem _ (hx.lie_coroot_rootVector_mem_rootCorootSpan β α)
 
-/-- **The integral root--coroot span is closed under the Lie bracket** when all root-vector
+/-- *The integral root--coroot span is closed under the Lie bracket* when all root-vector
 structure constants are integers. -/
 theorem lie_mem_rootCorootSpan
     (hIntegral : ∀ (α β γ : Weight K H L), α.IsNonZero → β.IsNonZero → γ.IsNonZero →
@@ -286,14 +301,14 @@ theorem lie_mem_rootCorootSpan
 
 /-- The integral Lie subalgebra spanned by a normalized root-vector system and the coroots, under
 the hypothesis that every root-vector structure constant is integral. For a
-Chevalley-normalized system this is the Chevalley `ℤ`-form of the ambient Lie algebra. -/
+Chevalley-normalized system this is the Chevalley $`\mathbb{Z}`-form of the ambient Lie algebra. -/
 noncomputable def rootCorootLieSubalgebra
     (hIntegral : ∀ (α β γ : Weight K H L), α.IsNonZero → β.IsNonZero → γ.IsNonZero →
       (γ : H → K) = (α : H → K) + (β : H → K) →
         ∃ z : ℤ, ⁅x α, x β⁆ = (z : K) • x γ) : LieSubalgebra ℤ L :=
   { rootCorootSpan x with lie_mem' := hx.lie_mem_rootCorootSpan hIntegral }
 
-/-- The underlying integer submodule of `rootCorootLieSubalgebra` is the root--coroot span. -/
+/-- The underlying integer submodule of {name}`rootCorootLieSubalgebra` is the root--coroot span. -/
 @[simp]
 theorem rootCorootLieSubalgebra_toSubmodule
     (hIntegral : ∀ (α β γ : Weight K H L), α.IsNonZero → β.IsNonZero → γ.IsNonZero →
@@ -302,7 +317,8 @@ theorem rootCorootLieSubalgebra_toSubmodule
     (hx.rootCorootLieSubalgebra hIntegral).toSubmodule = rootCorootSpan x :=
   (rfl)
 
-/-- Membership in `rootCorootLieSubalgebra` coincides with membership in `rootCorootSpan`. -/
+/-- Membership in {name}`rootCorootLieSubalgebra` coincides with membership in
+{name}`rootCorootSpan`. -/
 @[simp]
 theorem mem_rootCorootLieSubalgebra_iff
     (hIntegral : ∀ (α β γ : Weight K H L), α.IsNonZero → β.IsNonZero → γ.IsNonZero →
@@ -312,8 +328,8 @@ theorem mem_rootCorootLieSubalgebra_iff
     v ∈ hx.rootCorootLieSubalgebra hIntegral ↔ v ∈ rootCorootSpan x :=
   Iff.rfl
 
-/-- The universal property of `rootCorootLieSubalgebra`: it is the least Lie subalgebra containing
-the root vectors and coroots. -/
+/-- The universal property of {name}`rootCorootLieSubalgebra`: it is the least Lie subalgebra
+containing the root vectors and coroots. -/
 @[simp]
 theorem rootCorootLieSubalgebra_le_iff
     (hIntegral : ∀ (α β γ : Weight K H L), α.IsNonZero → β.IsNonZero → γ.IsNonZero →

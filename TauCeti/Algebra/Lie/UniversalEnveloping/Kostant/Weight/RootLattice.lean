@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic
 
+set_option doc.verso true
+
 /-!
 # Root weights in the lattice of representation weights
 
-A nonzero root operator on a lattice with a weight basis has a nonzero matrix entry. If its
-root weight is `α`, that entry joins a weight `μ` to the weight `μ + α`. Consequently `α` is a
-difference of two representation weights, and belongs to their integral span. This is the
-lattice inclusion needed to regard roots as characters of the torus of a represented group.
+A nonzero root operator on a lattice with a weight basis has a nonzero matrix entry. If its root
+weight is $`\alpha`, that entry joins a weight $`\mu` to the weight $`\mu + \alpha`. Consequently
+$`\alpha` is a difference of two representation weights, and belongs to their integral span. This is
+the lattice inclusion needed to regard roots as characters of the torus of a represented group.
 
 The results do not require faithfulness of the whole representation: nonvanishing of the
 particular root operator suffices. A rational spanning hypothesis on the lattice lets one
@@ -21,7 +23,7 @@ check nonvanishing in the ambient representation instead.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 27.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 27.
 -/
 
 public section
@@ -38,8 +40,8 @@ variable (M : AddSubgroup V)
 variable (hM : ∀ u ∈ kostantForm e h, ∀ v ∈ M, ρ u v ∈ M)
 variable (b : Basis η ℤ M) (wt : η → κ → ℤ)
 
-/-- A nonzero root operator has a nonzero weight-basis entry, joining a weight `μ` to `μ + α`.
-In particular its root weight is a difference of representation weights. -/
+/-- A nonzero root operator has a nonzero weight-basis entry, joining a weight $`\mu` to
+$`\mu + \alpha`. In particular its root weight is a difference of representation weights. -/
 theorem exists_weight_eq_add_of_kostantRootOperator_ne_zero
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) (b x : V)) (i : ι) {α : κ → ℤ}
     (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i)

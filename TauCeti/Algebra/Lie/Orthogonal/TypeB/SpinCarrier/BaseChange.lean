@@ -8,65 +8,70 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.ClosedRootSubgroup
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.PointsFunctor
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.GeneralLinearBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the full-weight type-B spin carrier
 
-`TauCeti.TypeBSpinCarrier.groupScheme n` is the explicit integral affine group scheme obtained
-by closing the numbered type-`Bₙ₊₁` root subgroups and the full spin weight torus inside
-`GL_(2^(n+1))`. This file specializes the base-change construction for a general Kostant toral
-closure to that carrier.
+{forward_lean}`TauCeti.TypeBSpinCarrier.groupScheme n` is the explicit integral affine group scheme
+obtained by closing the numbered type-$`B_{n+1}` root subgroups and the full spin weight torus
+inside $`\operatorname{GL}_{2^{n+1}}`. This file specializes the base-change construction for a
+general Kostant toral closure to that carrier.
 
-For every commutative ring `A`, `TauCeti.TypeBSpinCarrier.baseChangeDefiningIdeal` is an ideal in
-the coordinate ring of the ambient general linear group over `A`; its quotient is canonically
-the scalar extension of the integral carrier coordinate Hopf algebra. The transported numbered
-root-subgroup maps and weight-torus map factor through this quotient. Thus the carrier and its
-distinguished generators base-change together, rather than being chosen anew over `A`.
+For every commutative ring $`A`, {forward}`TauCeti.TypeBSpinCarrier.baseChangeDefiningIdeal` is an
+ideal in the coordinate ring of the ambient general linear group over $`A`; its quotient is
+canonically the scalar extension of the integral carrier coordinate Hopf algebra. The transported
+numbered root-subgroup maps and weight-torus map factor through this quotient. Thus the carrier and
+its distinguished generators base-change together, rather than being chosen anew over $`A`.
 
 The transported defining ideal is contained in the common kernel of the transported generators.
 Equality is not asserted over an arbitrary, possibly non-flat, base, where specialization can
 introduce additional equations. This file also makes no claim that the carrier is reductive, that
-its torus is maximal, or that its root datum is the simply connected type-`Bₙ₊₁` datum.
+its torus is maximal, or that its root datum is the simply connected type-$`B_{n+1}` datum.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.baseChangeDefiningIdeal`: the transported defining ideal.
-* `TauCeti.TypeBSpinCarrier.baseChangeCoordinateIso`: its quotient is the scalar extension of
-  the integral carrier coordinate Hopf algebra.
-* `TauCeti.TypeBSpinCarrier.coordinateHopfAlgebra` and `TauCeti.TypeBSpinCarrier.coordinateMap`:
-  that quotient, the specialized carrier coordinate algebra, and its ambient quotient map;
-  `TauCeti.TypeBSpinCarrier.finiteTypeCoordinateHopfAlgebra` bundles it with its finite-type
-  property.
-* `TauCeti.TypeBSpinCarrier.baseChangePointsMulEquiv`: the points of that quotient in a
-  commutative `A`-algebra are the matrix points of the integral carrier over that algebra.
-* `TauCeti.TypeBSpinCarrier.rootSubgroupToBaseChangeCoordinateMap`: the transported numbered
-  root subgroup factored through the specialized carrier.
-* `TauCeti.TypeBSpinCarrier.weightTorusToBaseChangeCoordinateMap`: the transported weight torus
-  factored through the specialized carrier.
-* `TauCeti.TypeBSpinCarrier.generatorCoordinateMap`: the family of transported numbered
+* {forward}`TauCeti.TypeBSpinCarrier.baseChangeDefiningIdeal`: the transported defining ideal.
+* {forward}`TauCeti.TypeBSpinCarrier.baseChangeCoordinateIso`: its quotient is the scalar extension
+  of the integral carrier coordinate Hopf algebra.
+* {forward}`TauCeti.TypeBSpinCarrier.coordinateHopfAlgebra` and
+  {forward}`TauCeti.TypeBSpinCarrier.coordinateMap`: that quotient, the specialized carrier
+  coordinate algebra, and its ambient quotient map;
+  {forward}`TauCeti.TypeBSpinCarrier.finiteTypeCoordinateHopfAlgebra` bundles it with its
+  finite-type property.
+* {forward}`TauCeti.TypeBSpinCarrier.baseChangePointsMulEquiv`: the points of that quotient in a
+  commutative $`A`-algebra are the matrix points of the integral carrier over that algebra.
+* {forward}`TauCeti.TypeBSpinCarrier.rootSubgroupToBaseChangeCoordinateMap`: the transported
+  numbered root subgroup factored through the specialized carrier.
+* {forward}`TauCeti.TypeBSpinCarrier.weightTorusToBaseChangeCoordinateMap`: the transported weight
+  torus factored through the specialized carrier.
+* {forward}`TauCeti.TypeBSpinCarrier.generatorCoordinateMap`: the family of transported numbered
   root-subgroup and weight-torus maps into the ambient general linear group.
-* `TauCeti.TypeBSpinCarrier.baseChangeDefiningIdeal_le_commonKernel`: the transported carrier
-  contains the subgroup generated by the transported maps.
+* {forward}`TauCeti.TypeBSpinCarrier.baseChangeDefiningIdeal_le_commonKernel`: the transported
+  carrier contains the subgroup generated by the transported maps.
 
 ## Main results
 
-* `TauCeti.TypeBSpinCarrier.coe_baseChangePointsMulEquiv_apply` and
-  `TauCeti.TypeBSpinCarrier.baseChangePointsMulEquiv_mapPoints`: the point equivalence preserves
-  ambient matrices and is natural in the value algebra.
-* `baseChangePointsMulEquiv_mapPointsFunctor_rootSubgroupToBaseChangeCoordinateMap` and
-  `baseChangePointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap`: the
-  transported coordinate maps induce the named root-subgroup and weight-torus points.
-* `TauCeti.TypeBSpinCarrier.rootSubgroupIntegralCoordinateMap_surjective`: every numbered integral
-  root-subgroup coordinate map is surjective.
+* {forward}`TauCeti.TypeBSpinCarrier.coe_baseChangePointsMulEquiv_apply` and
+  {forward}`TauCeti.TypeBSpinCarrier.baseChangePointsMulEquiv_mapPoints`: the point equivalence
+  preserves ambient matrices and is natural in the value algebra.
+* {forward (full := TauCeti.TypeBSpinCarrier.baseChangePointsMulEquiv_mapPointsFunctor_rootSubgroupToBaseChangeCoordinateMap)}`baseChangePointsMulEquiv_mapPointsFunctor_rootSubgroupToBaseChangeCoordinateMap`
+  and
+  {forward (full := TauCeti.TypeBSpinCarrier.baseChangePointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap)}`baseChangePointsMulEquiv_mapPointsFunctor_weightTorusToBaseChangeCoordinateMap`:
+  the transported coordinate maps induce the named root-subgroup and weight-torus points.
+* {forward}`TauCeti.TypeBSpinCarrier.rootSubgroupIntegralCoordinateMap_surjective`: every numbered
+  integral root-subgroup coordinate map is surjective.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* B. Conrad, *Reductive Group Schemes*, §1.
-* `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.BaseChange`, for the corresponding
-  full-weight type-`D` specialization. All constructions below use the generic Kostant
-  base-change API rather than repeating its coordinate-ring calculations.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.BaseChange`, for the
+  corresponding full-weight type-$`D` specialization. All constructions below use the generic
+  Kostant base-change API rather than repeating its coordinate-ring calculations.
 -/
 
 public section
@@ -87,8 +92,9 @@ attribute [local instance high] Algebra.toModule
 
 variable (n : ℕ) (A : Type v) [CommRing A]
 
-/-- The Hopf ideal in the coordinate ring of `GL_(2^(n+1))/A` obtained by transporting the
-defining ideal of the integral full-weight type-`Bₙ₊₁` spin carrier along `ℤ → A`. -/
+/-- The Hopf ideal in the coordinate ring of $`\operatorname{GL}_{2^{n+1}}/A` obtained by
+transporting the defining ideal of the integral full-weight type-$`B_{n+1}` spin carrier along
+$`\mathbb{Z} \to A`. -/
 noncomputable def baseChangeDefiningIdeal :
     HopfIdeal A (GeneralLinear.coordinateHopfAlgebra A (dimension n)) :=
   kostantToralBaseChangePresentationIdeal
@@ -132,8 +138,8 @@ theorem map_tmul_mem_baseChangeDefiningIdeal_of_mem (s : A)
     (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
     (latticeBasis n) (basisWeight n) A s (definingIdeal_def n ▸ hy)
 
-/-- The coordinate Hopf algebra cut out over `A` by the transported type-`Bₙ₊₁` defining ideal
-is canonically the scalar extension of the integral coordinate Hopf algebra. -/
+/-- The coordinate Hopf algebra cut out over {lean}`A` by the transported type-$`B_{n+1}` defining
+ideal is canonically the scalar extension of the integral coordinate Hopf algebra. -/
 noncomputable def baseChangeCoordinateIso :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (dimension n))
         (baseChangeDefiningIdeal n A) ≅
@@ -166,14 +172,14 @@ theorem mkQuotient_comp_baseChangeCoordinateIso_hom :
 
 /-! ## The specialized coordinate Hopf algebra -/
 
-/-- The coordinate Hopf algebra of the full-weight type-`Bₙ₊₁` spin carrier after base change to
-`A`. -/
+/-- The coordinate Hopf algebra of the full-weight type-$`B_{n+1}` spin carrier after base change to
+{lean}`A`. -/
 abbrev coordinateHopfAlgebra :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (dimension n))
     (baseChangeDefiningIdeal n A)
 
-/-- The quotient coordinate morphism `O(GL_(2^(n+1))) ⟶ O(carrier)`, representing the closed
-immersion of the specialized spin carrier into the ambient general linear group. -/
+/-- The quotient coordinate morphism $`O(GL_{2^{n+1}}) \to O(\mathrm{carrier})`, representing the
+closed immersion of the specialized spin carrier into the ambient general linear group. -/
 def coordinateMap :
     GeneralLinear.coordinateHopfAlgebra A (dimension n) ⟶ coordinateHopfAlgebra n A :=
   CommHopfAlgCat.mkQuotient _ _
@@ -204,7 +210,7 @@ theorem mapPointsFunctor_coordinateMap_app {B : Type w} [CommRing B] [Algebra A 
   unfold coordinateMap CommHopfAlgCat.quotientPointsHom
   rfl
 
-/-- The specialized type-`Bₙ₊₁` spin carrier as a finite-type commutative Hopf algebra. -/
+/-- The specialized type-$`B_{n+1}` spin carrier as a finite-type commutative Hopf algebra. -/
 abbrev finiteTypeCoordinateHopfAlgebra : FiniteTypeCommHopfAlgCat.{v, v} A :=
   FiniteTypeCommHopfAlgCat.of A (coordinateHopfAlgebra n A)
 
@@ -216,8 +222,8 @@ theorem finiteTypeCoordinateHopfAlgebra_obj :
 
 /-! ## Points of the base-changed carrier -/
 
-/-- The points of the base-changed type-`Bₙ₊₁` carrier over a commutative `A`-algebra are its
-matrix-valued carrier points over that algebra. -/
+/-- The points of the base-changed type-$`B_{n+1}` carrier over a commutative {lean}`A`-algebra are
+its matrix-valued carrier points over that algebra. -/
 noncomputable def baseChangePointsMulEquiv (B : CommAlgCat.{w} A) :
     HopfAlgebra.points (R := A)
         (H := CommHopfAlgCat.quotient
@@ -294,8 +300,8 @@ theorem baseChangePointsMulEquiv_mapPoints {B C : CommAlgCat.{w} A} (f : B ⟶ C
 
 /-! ## The transported root subgroups -/
 
-/-- The integral `k`th root-subgroup coordinate map, with source expressed using the named
-type-`Bₙ₊₁` defining ideal. -/
+/-- The integral {lean}`k`th root-subgroup coordinate map, with source expressed using the named
+type-$`B_{n+1}` defining ideal. -/
 noncomputable def rootSubgroupIntegralCoordinateMap (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ (dimension n))
         (definingIdeal n) ⟶ AdditiveGroup.coordinateHopfAlgebra ℤ :=
@@ -306,7 +312,7 @@ noncomputable def rootSubgroupIntegralCoordinateMap (k : Fin (n + 1) ⊕ Fin (n 
     (latticeBasis n) (basisWeight n) (definingIdeal_def n) k
 
 /-- The integral root-subgroup coordinate map is the generic Kostant one, read through the named
-type-`Bₙ₊₁` defining ideal. -/
+type-$`B_{n+1}` defining ideal. -/
 theorem rootSubgroupIntegralCoordinateMap_def (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     rootSubgroupIntegralCoordinateMap n k =
       kostantRootSubgroupToralCoordinateMapOfEq
@@ -316,7 +322,7 @@ theorem rootSubgroupIntegralCoordinateMap_def (k : Fin (n + 1) ⊕ Fin (n + 1)) 
         (latticeBasis n) (basisWeight n) (definingIdeal_def n) k := by
   rw [rootSubgroupIntegralCoordinateMap]
 
-/-- The integral factored root-subgroup map recovers the represented `k`th root-subgroup
+/-- The integral factored root-subgroup map recovers the represented {lean}`k`th root-subgroup
 coordinate map inside the ambient general linear group. -/
 @[simp]
 theorem mkQuotient_comp_rootSubgroupIntegralCoordinateMap
@@ -366,7 +372,7 @@ theorem mulEquiv_mapPointsFunctor_rootSubgroupIntegralCoordinateMap
   rw [CommHopfAlgCat.Hom.mapPointsFunctor_app_apply] at h
   simpa only [rootSubgroupIntegralCoordinateMap] using h
 
-/-- The integral factored root-subgroup coordinate map represents the carrier's `k`th numbered
+/-- The integral factored root-subgroup coordinate map represents the carrier's {lean}`k`th numbered
 root subgroup. -/
 theorem hopfSpec_map_rootSubgroupIntegralCoordinateMap_op
     (k : Fin (n + 1) ⊕ Fin (n + 1)) :
@@ -382,8 +388,8 @@ theorem hopfSpec_map_rootSubgroupIntegralCoordinateMap_op
       (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
       (latticeBasis n) (basisWeight n) (definingIdeal_def n) k
 
-/-- The base-changed `k`th root-subgroup coordinate map factored through the transported
-type-`Bₙ₊₁` carrier. -/
+/-- The base-changed {lean}`k`th root-subgroup coordinate map factored through the transported
+type-$`B_{n+1}` carrier. -/
 noncomputable def rootSubgroupToBaseChangeCoordinateMap
     (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (dimension n))
@@ -413,8 +419,8 @@ theorem mkQuotient_comp_rootSubgroupToBaseChangeCoordinateMap
     (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
     (latticeBasis n) (basisWeight n) A k
 
-/-- The factored `k`th root-subgroup map composed with the carrier coordinate morphism recovers
-its ambient transported coordinate map. -/
+/-- The factored {lean}`k`th root-subgroup map composed with the carrier coordinate morphism
+recovers its ambient transported coordinate map. -/
 @[simp]
 theorem coordinateMap_comp_rootSubgroupToBaseChangeCoordinateMap
     (k : Fin (n + 1) ⊕ Fin (n + 1)) :
@@ -427,7 +433,7 @@ theorem coordinateMap_comp_rootSubgroupToBaseChangeCoordinateMap
   unfold coordinateMap
   exact mkQuotient_comp_rootSubgroupToBaseChangeCoordinateMap n A k
 
-/-- Under the base-change coordinate isomorphism, the factored `k`th root-subgroup map is the
+/-- Under the base-change coordinate isomorphism, the factored {lean}`k`th root-subgroup map is the
 scalar extension of its integral coordinate map. -/
 @[simp]
 theorem baseChangeCoordinateIso_hom_comp_rootSubgroupBaseChangeMap
@@ -490,7 +496,7 @@ theorem baseChangePointsMulEquiv_mapPointsFunctor_rootSubgroupToBaseChangeCoordi
 /-! ## The transported weight torus -/
 
 /-- The integral weight-torus coordinate map, with source expressed using the named
-type-`Bₙ₊₁` defining ideal. -/
+type-$`B_{n+1}` defining ideal. -/
 noncomputable def weightTorusIntegralCoordinateMap :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ (dimension n))
         (definingIdeal n) ⟶
@@ -503,7 +509,7 @@ noncomputable def weightTorusIntegralCoordinateMap :
     (latticeBasis n) (basisWeight n) (definingIdeal_def n)
 
 /-- The integral weight-torus coordinate map is the generic Kostant one, read through the named
-type-`Bₙ₊₁` defining ideal. -/
+type-$`B_{n+1}` defining ideal. -/
 theorem weightTorusIntegralCoordinateMap_def :
     weightTorusIntegralCoordinateMap n =
       kostantWeightTorusToralCoordinateMapOfEq
@@ -565,7 +571,7 @@ theorem hopfSpec_map_weightTorusIntegralCoordinateMap_op :
       (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
       (latticeBasis n) (basisWeight n) (definingIdeal_def n)
 
-/-- The base-changed weight-torus coordinate map factored through the transported type-`Bₙ₊₁`
+/-- The base-changed weight-torus coordinate map factored through the transported type-$`B_{n+1}`
 carrier. -/
 noncomputable def weightTorusToBaseChangeCoordinateMap :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (dimension n))
@@ -651,7 +657,7 @@ noncomputable abbrev generatorCoordinateAlgebra :
       (SplitTorus.characterGroup (Fin (n + 1)))).obj
 
 /-- The coordinate maps of the numbered root subgroups and the split weight torus into
-`GL_(2^(n+1))`. -/
+$`\operatorname{GL}_{2^{n+1}}`. -/
 noncomputable def generatorCoordinateMap (j : Sum (Fin (n + 1) ⊕ Fin (n + 1)) Unit) :
     GeneralLinear.coordinateHopfAlgebra A (dimension n) ⟶ generatorCoordinateAlgebra n A j :=
   match j with
@@ -681,7 +687,7 @@ theorem generatorCoordinateMap_inr :
   simp [generatorCoordinateMap]
 
 /-- The closed subgroup of the ambient general linear group generated by the transported numbered
-root subgroups and weight torus lies in the base change of the integral type-`Bₙ₊₁` carrier.
+root subgroups and weight torus lies in the base change of the integral type-$`B_{n+1}` carrier.
 
 The reverse inclusion is not asserted over an arbitrary base ring. -/
 theorem baseChangeDefiningIdeal_le_commonKernel :

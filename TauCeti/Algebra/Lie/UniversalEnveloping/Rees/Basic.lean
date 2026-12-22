@@ -7,32 +7,41 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basic
 public import TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PBW Rees algebra
 
 The PBW Rees algebra consists of polynomials in a central parameter whose coefficient of
-parameter degree `n` lies in PBW filtration degree at most `n`. It retains the filtration
+parameter degree $`n` lies in PBW filtration degree at most $`n`. It retains the filtration
 inside the polynomial ring over the possibly noncommutative enveloping algebra.
 
-We use `TauCeti.coeffSubalgebra`, so its grading, homogeneous components, and the linear
-equivalence between its degree `n` piece and the `n`-th filtration step are available directly
-from `TauCeti.coeffSubalgebra.grade`, `coe_decompose_apply`, and `gradeEquiv`. The
-coefficientwise membership test is `TauCeti.mem_coeffSubalgebra_iff`. The shared parameter
-API is `TauCeti.coeffSubalgebra.commute_X`, `X_mul_injective`, and `coe_algebraMap`;
-scalar evaluation is `TauCeti.coeffSubalgebra.eval`. Since `reesParameter` unfolds to the shared
-parameter, `TauCeti.coeffSubalgebra.span_X_isTwoSided` makes the ideal it generates two-sided.
+We use {name}`TauCeti.coeffSubalgebra`, so its grading, homogeneous components, and the linear
+equivalence between its degree $`n` piece and the $`n`-th filtration step are available directly
+from {name}`TauCeti.coeffSubalgebra.grade`,
+{name (full := TauCeti.coeffSubalgebra.coe_decompose_apply)}`coe_decompose_apply`, and
+{name (full := TauCeti.coeffSubalgebra.gradeEquiv)}`gradeEquiv`. The coefficientwise membership test
+is {name}`TauCeti.mem_coeffSubalgebra_iff`. The shared parameter API is
+{name}`TauCeti.coeffSubalgebra.commute_X`,
+{name (full := TauCeti.coeffSubalgebra.X_mul_injective)}`X_mul_injective`, and
+{name (full := TauCeti.coeffSubalgebra.coe_algebraMap)}`coe_algebraMap`; scalar evaluation is
+{name}`TauCeti.coeffSubalgebra.eval`. Since
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.reesParameter)}`reesParameter` unfolds to the
+shared parameter, {name}`TauCeti.coeffSubalgebra.span_X_isTwoSided` makes the ideal it generates
+two-sided.
 
 The parameter is central and multiplication by it is injective. The linear generators
-`j(x) = ι(x)t` satisfy `j(x)j(y) - j(y)j(x) = t j([x,y])`. Evaluation at parameter one
+$`j(x) = \iota(x)t` satisfy $`j(x)j(y) - j(y)j(x) = t\, j([x,y])`. Evaluation at parameter one
 surjects onto the enveloping algebra. These constructions require neither a basis nor
 characteristic zero.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17, for the
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17, for the
   PBW filtration and the defining enveloping-algebra relation.
-* J. Dixmier, *Enveloping Algebras*, for the Rees construction of a filtered enveloping algebra.
+* J. Dixmier, _Enveloping Algebras_, for the Rees construction of a filtered enveloping algebra.
 -/
 
 public section
@@ -49,7 +58,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
-/-- The PBW Rees algebra: the coefficient of `tⁿ` belongs to PBW filtration degree `n`. -/
+/-- The PBW Rees algebra: the coefficient of $`t^n` belongs to PBW filtration degree $`n`. -/
 abbrev reesAlgebra : Subalgebra R U[X] :=
   coeffSubalgebra (pbwFiltration R L)
 
@@ -85,7 +94,7 @@ noncomputable instance : Algebra R[X] (reesAlgebra R L) :=
 noncomputable instance : IsScalarTower R R[X] (reesAlgebra R L) :=
   coeffSubalgebra.isScalarTower (pbwFiltration R L) (one_mem_pbwFiltration R L 1)
 
-/-- The linear Rees generator `j(x) = ι(x)t`. -/
+/-- The linear Rees generator $`j(x) = \iota(x)t`. -/
 noncomputable def reesGenerator : L →ₗ[R] reesAlgebra R L :=
   LinearMap.codRestrict (reesAlgebra R L).toSubmodule
     (((Polynomial.monomial 1).restrictScalars R).comp
@@ -163,7 +172,7 @@ theorem grade_one_eq_span_reesParameter_union_range_reesGenerator :
     (Submodule.smul_mem _ r (Submodule.subset_span (Or.inl rfl)))
     (Submodule.subset_span (Or.inr ⟨x, rfl⟩))
 
-/-- The parameter and the linear Rees generators generate the PBW Rees algebra over `R`. -/
+/-- The parameter and the linear Rees generators generate the PBW Rees algebra over {lean}`R`. -/
 theorem adjoin_reesParameter_union_range_reesGenerator :
     Algebra.adjoin R ({reesParameter R L} ∪ Set.range (reesGenerator R L)) = ⊤ := by
   have hgen : Algebra.adjoin R (coeffSubalgebra.grade (pbwFiltration R L) 1 :
@@ -196,8 +205,8 @@ section Extensionality
 
 variable {R L} {A : Type*}
 
-/-- Two `R`-algebra homomorphisms out of `reesAlgebra R L` are equal as soon as they agree on
-`reesParameter R L` and on every `reesGenerator R L x`. -/
+/-- Two {lean}`R`-algebra homomorphisms out of {lean}`reesAlgebra R L` are equal as soon as they
+agree on {lean}`reesParameter R L` and on every {lean}`reesGenerator R L` applied to $`x`. -/
 theorem reesAlgebra_algHom_ext [Semiring A] [Algebra R A]
     {φ ψ : reesAlgebra R L →ₐ[R] A}
     (hX : φ (reesParameter R L) = ψ (reesParameter R L))
@@ -209,8 +218,8 @@ theorem reesAlgebra_algHom_ext [Semiring A] [Algebra R A]
     exact hX
   · exact hj x
 
-/-- Two `R[X]`-algebra homomorphisms out of `reesAlgebra R L` are equal as soon as they agree on
-every `reesGenerator R L x`. -/
+/-- Two $`R[X]`-algebra homomorphisms out of {lean}`reesAlgebra R L` are equal as soon as they agree
+on every {lean}`reesGenerator R L` applied to $`x`. -/
 @[ext]
 theorem reesAlgebra_paramAlgHom_ext [Semiring A] [Algebra R[X] A]
     {φ ψ : reesAlgebra R L →ₐ[R[X]] A}
@@ -220,8 +229,8 @@ theorem reesAlgebra_paramAlgHom_ext [Semiring A] [Algebra R[X] A]
   rintro _ ⟨x, rfl⟩
   exact hj x
 
-/-- An element of `reesAlgebra R L` is central if and only if it commutes with every linear Rees
-generator `reesGenerator R L x`. -/
+/-- An element of {lean}`reesAlgebra R L` is central if and only if it commutes with every linear
+Rees generator {lean}`reesGenerator R L` applied to $`x`. -/
 theorem mem_center_reesAlgebra_iff {z : reesAlgebra R L} :
     z ∈ Subalgebra.center R (reesAlgebra R L) ↔ ∀ x : L, Commute z (reesGenerator R L x) := by
   refine ⟨fun hz x ↦ (Subalgebra.mem_center_iff.mp hz (reesGenerator R L x)).symm, fun h ↦ ?_⟩

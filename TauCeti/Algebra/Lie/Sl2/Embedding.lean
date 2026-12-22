@@ -7,54 +7,66 @@ module
 
 public import TauCeti.Algebra.Lie.Sl2.JacobsonMorozov
 public import TauCeti.Algebra.Lie.Sl2.TripleOrZero.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Lie embedding of `sl₂` attached to an `sl₂` triple
+# The Lie embedding of $`sl_2` attached to an $`sl_2` triple
 
-An `sl₂` triple `t : IsSl2Triple h e f` in a Lie algebra `L` over `K` is the same thing as a Lie
-algebra homomorphism `sl (Fin 2) K →ₗ⁅K⁆ L` that does not kill the Cartan element: such a
-homomorphism carries the standard triple
+An $`sl_2` triple $`t` of type {name}`IsSl2Triple` $`h`, $`e`, $`f` in a Lie algebra $`L` over $`K`
+is the same thing as a Lie algebra homomorphism from
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl` $`(\operatorname{Fin}(2), K)` to $`L` that does not
+kill the Cartan element: such a homomorphism carries the standard triple
 
-`E = E₀₁`, `F = E₁₀`, `H = E₀₀ - E₁₁`
+$`E = E_{01}`, $`F = E_{10}`, $`H = E_{00} - E_{11}`
 
-to a triple, and conversely `t.isSl2TripleOrZero.toLieHom K` (see
-`TauCeti.IsSl2TripleOrZero.toLieHom`) sends `E`, `F`, `H` to `e`, `f`, `h`. Over a
-domain of characteristic zero, with `L` torsion-free, this homomorphism is injective, being the
-identification of `sl (Fin 2) K` with the Lie subalgebra `t.toLieSubalgebra K` spanned by the
-triple. This is the form in which statements about triples become statements about embeddings
-`sl₂ ↪ 𝔤`, and it is the map along which a representation of `L` restricts to `sl₂`.
+to a triple, and conversely the map {name}`TauCeti.IsSl2TripleOrZero.toLieHom` $`K` applied to
+{name}`IsSl2Triple.isSl2TripleOrZero` of $`t` (see {name}`TauCeti.IsSl2TripleOrZero.toLieHom`) sends
+$`E`, $`F`, $`H` to $`e`, $`f`, $`h`. Over a domain of characteristic zero, with $`L` torsion-free,
+this homomorphism is injective, being the identification of
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl` $`(\operatorname{Fin}(2), K)` with the Lie
+subalgebra {name}`IsSl2Triple.toLieSubalgebra` $`K` of $`t` spanned by the triple. This is the form
+in which statements about triples become statements about embeddings
+$`sl_2 \hookrightarrow \mathfrak{g}`, and it is the map along which a representation of $`L`
+restricts to $`sl_2`.
 
 Read through this dictionary, the Jacobson–Morozov theorem says that in a finite-dimensional Lie
-algebra with nondegenerate Killing form over a field of characteristic zero, the images of `E`
-under the embeddings `sl₂ ↪ 𝔤` are exactly the nonzero `ad`-nilpotent elements, and Kostant's
-conjugacy theorem says that two embeddings with the same value at `E` differ by an automorphism in
-`TauCeti.expAdSubgroup`.
+algebra with nondegenerate Killing form over a field of characteristic zero, the images of $`E`
+under the embeddings $`sl_2 \hookrightarrow \mathfrak{g}` are exactly the nonzero
+{name (full := LieAlgebra.ad)}`ad`-nilpotent elements, and Kostant's conjugacy theorem says that two
+embeddings with the same value at $`E` differ by an automorphism in {name}`TauCeti.expAdSubgroup`.
 
 ## Main definitions
 
-* `IsSl2Triple.toLieSubalgebraEquiv`: over a domain of characteristic zero, with `L`
-  torsion-free, the Lie algebra isomorphism of `sl (Fin 2) K` with the subalgebra
-  `t.toLieSubalgebra K` spanned by the triple.
+* {forward}`IsSl2Triple.toLieSubalgebraEquiv`: over a domain of characteristic zero, with $`L`
+  torsion-free, the Lie algebra isomorphism of {name (full := LieAlgebra.SpecialLinear.sl)}`sl`
+  $`(\operatorname{Fin}(2), K)` with the subalgebra {name}`IsSl2Triple.toLieSubalgebra` $`K` of $`t`
+  spanned by the triple.
 
 ## Main results
 
-* `IsSl2Triple.range_toLieHom`: the range of `t.isSl2TripleOrZero.toLieHom K` is
-  `t.toLieSubalgebra K`.
-* `IsSl2Triple.toLieHom_injective` and `LieHom.injective_iff_map_singleSubSingle_ne_zero`: over a
-  domain of characteristic zero, into a torsion-free Lie algebra, a homomorphism out of
-  `sl (Fin 2) K` is injective if and only if it does not kill `H`; by
-  `LieHom.map_singleSubSingle_ne_zero_of_map_single_ne_zero`, it suffices that it does not kill `E`.
-* `TauCeti.exists_injective_lieHom_slFinTwo_iff`: **Jacobson–Morozov for embeddings.** An element
-  `e` is the image of `E` under an embedding `sl₂ ↪ L` if and only if `e ≠ 0` and `ad e` is
-  nilpotent.
-* `TauCeti.exists_lieEquiv_comp_eq_of_apply_eq`: **Kostant's conjugacy for embeddings.** An
-  embedding `sl₂ ↪ L` and a homomorphism agreeing with it at `E` are conjugate by an automorphism in
-  `TauCeti.expAdSubgroup`.
+* {forward}`IsSl2Triple.range_toLieHom`: the range of {name}`TauCeti.IsSl2TripleOrZero.toLieHom`
+  $`K` applied to {name}`IsSl2Triple.isSl2TripleOrZero` of $`t` is
+  {name}`IsSl2Triple.toLieSubalgebra` $`K` of $`t`.
+* {forward}`IsSl2Triple.toLieHom_injective` and
+  {forward}`LieHom.injective_iff_map_singleSubSingle_ne_zero`: over a domain of characteristic zero,
+  into a torsion-free Lie algebra, a homomorphism out of
+  {name (full := LieAlgebra.SpecialLinear.sl)}`sl` $`(\operatorname{Fin}(2), K)` is injective if and
+  only if it does not kill $`H`; by
+  {forward}`LieHom.map_singleSubSingle_ne_zero_of_map_single_ne_zero`, it suffices that it does not
+  kill $`E`.
+* {forward}`TauCeti.exists_injective_lieHom_slFinTwo_iff`: *Jacobson–Morozov for embeddings.* An
+  element $`e` is the image of $`E` under an embedding $`sl_2 \hookrightarrow L` if and only if
+  $`e \ne 0` and $`\operatorname{ad}(e)` is nilpotent.
+* {forward}`TauCeti.exists_lieEquiv_comp_eq_of_apply_eq`: *Kostant's conjugacy for embeddings.* An
+  embedding $`sl_2 \hookrightarrow L` and a homomorphism agreeing with it at $`E` are conjugate by
+  an automorphism in {name}`TauCeti.expAdSubgroup`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 7–9, Chapter VIII, §11.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 7–9, Chapter VIII, §11.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §3.3.
 -/
 
@@ -91,9 +103,11 @@ section Domain
 variable (K : Type*) {L : Type*} [CommRing K] [IsDomain K] [CharZero K] [LieRing L]
   [LieAlgebra K L] [Module.IsTorsionFree K L] {h e f : L} (t : IsSl2Triple h e f)
 
-/-- **The homomorphism of a triple is an embedding.** Over a domain of characteristic zero, with
-`L` torsion-free, it sends the standard basis of `sl (Fin 2) K` to the linearly independent
-family `e`, `f`, `h` (`TauCeti.linearIndependent_isSl2Triple`). -/
+/-- *The homomorphism of a triple is an embedding.* Over a domain of characteristic zero, with
+{lean}`L` torsion-free, it sends the standard basis of
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl` $`(\operatorname{Fin}(2), K)` to the linearly
+independent family {lean}`e`, {lean}`f`, {lean}`h` ({name}`TauCeti.linearIndependent_isSl2Triple`).
+-/
 theorem toLieHom_injective : Function.Injective (t.isSl2TripleOrZero.toLieHom K) := by
   have hc : (t.isSl2TripleOrZero.toLieHom K : SpecialLinear.sl (Fin 2) K →ₗ[K] L) =
       (slFinTwoBasis K).constr K ![e, f, h] :=
@@ -101,15 +115,17 @@ theorem toLieHom_injective : Function.Injective (t.isSl2TripleOrZero.toLieHom K)
   rw [← LieHom.coe_toLinearMap, hc]
   exact (slFinTwoBasis K).injective_constr_of_linearIndependent (linearIndependent_isSl2Triple t)
 
-/-- **`sl₂` is isomorphic to the subalgebra spanned by a triple.** Over a domain of characteristic
-zero, with `L` torsion-free, the homomorphism of a triple is a Lie algebra isomorphism of
-`sl (Fin 2) K` onto `t.toLieSubalgebra K`. -/
+/-- *$`sl_2` is isomorphic to the subalgebra spanned by a triple.* Over a domain of characteristic
+zero, with {lean}`L` torsion-free, the homomorphism of a triple is a Lie algebra isomorphism of
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl` $`(\operatorname{Fin}(2), K)` onto
+{lean}`t.toLieSubalgebra K`. -/
 noncomputable def toLieSubalgebraEquiv : SpecialLinear.sl (Fin 2) K ≃ₗ⁅K⁆ t.toLieSubalgebra K :=
   (LieEquiv.ofInjective _ (t.toLieHom_injective K)).trans
     (LieEquiv.ofEq _ _ (by rw [t.range_toLieHom K]))
 
-/-- The isomorphism of `sl (Fin 2) K` with the subalgebra spanned by a triple is the homomorphism
-of the triple. -/
+/-- The isomorphism of {name (full := LieAlgebra.SpecialLinear.sl)}`sl`
+$`(\operatorname{Fin}(2), K)` with the subalgebra spanned by a triple is the homomorphism of the
+triple. -/
 @[simp]
 theorem coe_toLieSubalgebraEquiv_apply (A : SpecialLinear.sl (Fin 2) K) :
     (t.toLieSubalgebraEquiv K A : L) = t.isSl2TripleOrZero.toLieHom K A :=
@@ -128,9 +144,10 @@ section Injective
 variable {K L : Type*} [CommRing K] [IsDomain K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [Module.IsTorsionFree K L]
 
-/-- Over a domain of characteristic zero, a Lie algebra homomorphism out of `sl (Fin 2) K` into a
-torsion-free Lie algebra is injective if and only if it does not kill the Cartan element
-`H = E₀₀ - E₁₁`. -/
+/-- Over a domain of characteristic zero, a Lie algebra homomorphism out of
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl` $`(\operatorname{Fin}(2), K)` into a torsion-free
+Lie algebra is injective if and only if it does not kill the Cartan element $`H = E_{00} - E_{11}`.
+-/
 theorem injective_iff_map_singleSubSingle_ne_zero (φ : SpecialLinear.sl (Fin 2) K →ₗ⁅K⁆ L) :
     Function.Injective φ ↔ φ (SpecialLinear.singleSubSingle 0 1 1) ≠ 0 := by
   refine ⟨fun hφ ↦ ?_, fun hφ ↦ ?_⟩
@@ -140,9 +157,10 @@ theorem injective_iff_map_singleSubSingle_ne_zero (φ : SpecialLinear.sl (Fin 2)
     exact IsSl2Triple.toLieHom_injective K
       ((isSl2Triple_single (R := K) zero_ne_one).map φ hφ)
 
-/-- Over a domain of characteristic zero, a Lie algebra homomorphism out of `sl (Fin 2) K` into a
-torsion-free Lie algebra that does not kill the raising element `E = E₀₁` does not kill the Cartan
-element `H = E₀₀ - E₁₁` either, since `⁅H, E⁆ = 2 • E`. -/
+/-- Over a domain of characteristic zero, a Lie algebra homomorphism out of
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl` $`(\operatorname{Fin}(2), K)` into a torsion-free
+Lie algebra that does not kill the raising element $`E = E_{01}` does not kill the Cartan element
+$`H = E_{00} - E_{11}` either, since $`[H, E] = 2 \cdot E`. -/
 theorem map_singleSubSingle_ne_zero_of_map_single_ne_zero
     (φ : SpecialLinear.sl (Fin 2) K →ₗ⁅K⁆ L)
     (hφ : φ (SpecialLinear.single 0 1 zero_ne_one 1) ≠ 0) :
@@ -162,9 +180,10 @@ section JacobsonMorozov
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
 
 omit [FiniteDimensional K L] in
-/-- **The Jacobson–Morozov theorem for embeddings.** In a Lie algebra with nondegenerate Killing
-form over a field of characteristic zero, `e` is the image of the raising element `E₀₁` under an
-injective Lie algebra homomorphism `sl (Fin 2) K →ₗ⁅K⁆ L` if and only if `e ≠ 0` and `ad e` is
+/-- *The Jacobson–Morozov theorem for embeddings.* In a Lie algebra with nondegenerate Killing form
+over a field of characteristic zero, {lean}`e` is the image of the raising element $`E_{01}` under
+an injective Lie algebra homomorphism from {name (full := LieAlgebra.SpecialLinear.sl)}`sl`
+$`(\operatorname{Fin}(2), K)` to $`L` if and only if $`e \ne 0` and {forward_lean}`ad e` is
 nilpotent. -/
 theorem exists_injective_lieHom_slFinTwo_iff [IsKilling K L] {e : L} :
     (∃ φ : SpecialLinear.sl (Fin 2) K →ₗ⁅K⁆ L,
@@ -181,11 +200,12 @@ theorem exists_injective_lieHom_slFinTwo_iff [IsKilling K L] {e : L} :
 
 variable [LieAlgebra ℚ L]
 
-/-- **Kostant's conjugacy theorem for embeddings.** Let `φ` be an injective Lie algebra
-homomorphism `sl (Fin 2) K →ₗ⁅K⁆ L` into a finite-dimensional Lie algebra over a field of
-characteristic zero, and `φ'` any Lie algebra homomorphism agreeing with `φ` at the raising element
-`E₀₁` (it is then injective too). Some automorphism `ψ` of `L` in the subgroup
-`TauCeti.expAdSubgroup K e` attached to their common value `e` satisfies `ψ ∘ φ = φ'`. -/
+/-- *Kostant's conjugacy theorem for embeddings.* Let {lean}`φ` be an injective Lie algebra
+homomorphism from {name (full := LieAlgebra.SpecialLinear.sl)}`sl` $`(\operatorname{Fin}(2), K)` to
+$`L` into a finite-dimensional Lie algebra over a field of characteristic zero, and {lean}`φ'` any
+Lie algebra homomorphism agreeing with {lean}`φ` at the raising element $`E_{01}` (it is then
+injective too). Some automorphism $`\psi` of {lean}`L` in the subgroup {name}`TauCeti.expAdSubgroup`
+of $`K` and $`e` attached to their common value $`e` satisfies $`\psi \circ \varphi = \varphi'`. -/
 theorem exists_lieEquiv_comp_eq_of_apply_eq {φ φ' : SpecialLinear.sl (Fin 2) K →ₗ⁅K⁆ L}
     (hφ : Function.Injective φ)
     (he : φ (SpecialLinear.single 0 1 zero_ne_one 1) =

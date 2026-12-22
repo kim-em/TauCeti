@@ -7,44 +7,48 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint characters of the root vectors of a Kostant toral closure
 
-Let `G` be the Kostant toral closure of a finite free Kostant-stable lattice with a basis of Cartan
-weight vectors, and let the root generator `eᵢ` have integral weight `α`. The normalized root
-vector `TauCeti.UniversalEnvelopingAlgebra.kostantToralRootVector` is then an eigenvector for the
-weight torus of `G`, with eigencharacter `α` itself rather than its reduction modulo the
-characteristic of a value ring. The adjoint-action equation holds with values in every commutative
-ring, including nonreduced rings, without a smoothness assumption on `G`.
+Let $`G` be the Kostant toral closure of a finite free Kostant-stable lattice with a basis of Cartan
+weight vectors, and let the root generator $`e_i` have integral weight $`\alpha`. The normalized
+root vector {name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralRootVector` is then an eigenvector
+for the weight torus of $`G`, with eigencharacter $`\alpha` itself rather than its reduction modulo
+the characteristic of a value ring. The adjoint-action equation holds with values in every
+commutative ring, including nonreduced rings, without a smoothness assumption on $`G`.
 
-When the integral augmentation cotangent module is projective, the same vector, transported
-through `Derivation.cotangentLinearEquiv`, belongs to the adjoint comodule weight space of `α`, and
-a nonzero `α` is a nontrivial adjoint weight. Nothing here proves cotangent projectivity, that the
-root lines exhaust their weight spaces, or maximality of the torus. As in the generic adjoint API,
-projectivity refers to the cotangent algebra's integer module.
+When the integral augmentation cotangent module is projective, the same vector, transported through
+{name}`Derivation.cotangentLinearEquiv`, belongs to the adjoint comodule weight space of $`\alpha`,
+and a nonzero $`\alpha` is a nontrivial adjoint weight. Nothing here proves cotangent projectivity,
+that the root lines exhaust their weight spaces, or maximality of the torus. As in the generic
+adjoint API, projectivity refers to the cotangent algebra's integer module.
 
 ## Main results
 
-All in the namespace `TauCeti.UniversalEnvelopingAlgebra`:
+All in the namespace TauCeti.UniversalEnvelopingAlgebra:
 
-* `adDerivation_kostantWeightTorusToral_kostantToralRootVector`: torus points act on each
-  normalized root vector through its root character.
-* `mem_adjointWeightSpace_kostantWeightTorusToral_iff`: the adjoint weight-space criterion of the
-  toral closure in matrix coordinates, assuming cotangent projectivity.
-* `kostantToralRootVector_mem_adjointWeightSpace`: the normalized root vectors, viewed in the
-  cotangent dual, have their prescribed adjoint weights.
-* `weightCharacter_mem_nontrivialAdjointWeights_kostantWeightTorusToral`: every nonzero root
-  weight is a nontrivial adjoint weight.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.adDerivation_kostantWeightTorusToral_kostantToralRootVector)}`adDerivation_kostantWeightTorusToral_kostantToralRootVector`:
+  torus points act on each normalized root vector through its root character.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.mem_adjointWeightSpace_kostantWeightTorusToral_iff)}`mem_adjointWeightSpace_kostantWeightTorusToral_iff`:
+  the adjoint weight-space criterion of the toral closure in matrix coordinates, assuming cotangent
+  projectivity.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralRootVector_mem_adjointWeightSpace)}`kostantToralRootVector_mem_adjointWeightSpace`:
+  the normalized root vectors, viewed in the cotangent dual, have their prescribed adjoint weights.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.weightCharacter_mem_nontrivialAdjointWeights_kostantWeightTorusToral)}`weightCharacter_mem_nontrivialAdjointWeights_kostantWeightTorusToral`:
+  every nonzero root weight is a nontrivial adjoint weight.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 
-The weight-space interpretation uses `TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`.
-The matrix support calculation is
-`TauCeti.UniversalEnvelopingAlgebra.kostantRootGeneratorIntMatrix_eq_zero_of_weight_ne`.
+The weight-space interpretation uses
+{name}`TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`. The matrix support calculation
+is {name}`TauCeti.UniversalEnvelopingAlgebra.kostantRootGeneratorIntMatrix_eq_zero_of_weight_ne`.
 -/
 
 public section

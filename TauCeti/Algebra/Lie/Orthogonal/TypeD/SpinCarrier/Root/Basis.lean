@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.IntegralMatrix
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.RootBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root subgroup moves on the type-D spin coordinate basis
 
-The root subgroup at a simple root moves a coordinate vector of coroot weight `-1` by a
+The root subgroup at a simple root moves a coordinate vector of coroot weight $`-1` by a
 signed multiple of its reflected coordinate vector. The negative root subgroup does the same
-at weight `1`. The coefficient is the parameter times an integral unit, over any commutative
+at weight $`1`. The coefficient is the parameter times an integral unit, over any commutative
 ring. In particular, parameter one gives a nonzero move over every field, including
 characteristic two.
 
 These formulas transfer the polarized spin-basis calculations to the integral matrix carrier.
-Together with the two parity orbits of `typeDSpinReflection`, they provide the root moves
-needed to propagate an invariant coordinate line throughout its half-spin summand. Conversely, a
-positive numbered root matrix has no entries other than these moves, since spin weights pair with
-simple coroots in `{-1, 0, 1}`.
+Together with the two parity orbits of {name}`TauCeti.DynkinType.typeDSpinReflection`, they provide
+the root moves needed to propagate an invariant coordinate line throughout its half-spin summand.
+Conversely, a positive numbered root matrix has no entries other than these moves, since spin
+weights pair with simple coroots in $`\{-1, 0, 1\}`.
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.exists_rootSubgroupPoints_inl_mulVec_single_sub` and its negative
-  counterpart: the root subgroup move of a coordinate vector.
-* `TauCeti.TypeDSpinCarrier.rootIntMatrix_inl_eq_zero_of_ne_basisReflection`: a positive numbered
-  root matrix is supported on the raising moves.
+* {forward}`TauCeti.TypeDSpinCarrier.exists_rootSubgroupPoints_inl_mulVec_single_sub` and its
+  negative counterpart: the root subgroup move of a coordinate vector.
+* {forward}`TauCeti.TypeDSpinCarrier.rootIntMatrix_inl_eq_zero_of_ne_basisReflection`: a positive
+  numbered root matrix is supported on the raising moves.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 * The matrix-to-coordinate calculation follows
-  `TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.StandardComodule`.
+  {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.StandardComodule`.
 -/
 
 public section
@@ -98,7 +101,7 @@ theorem rootSubgroupPoints_mulVec_single_sub_of_eq (j : Fin n ⊕ Fin n)
   funext r
   simp [rootIntMatrix_apply_of_eq n hn j h, Pi.single_apply]
 
-/-- At simple-coroot weight `-1`, the positive root subgroup moves a spin coordinate vector
+/-- At simple-coroot weight $`-1`, the positive root subgroup moves a spin coordinate vector
 by the reflected coordinate vector, with a fixed integral-unit sign at every parameter. -/
 theorem exists_rootSubgroupPoints_inl_mulVec_single_sub (i : Fin n)
     {a a' : Fin (dimension n)} (ha : basisWeight n a i = -1)
@@ -115,7 +118,7 @@ theorem exists_rootSubgroupPoints_inl_mulVec_single_sub (i : Fin n)
     (polarization n).typeDSpinRep_serreE_exteriorBasis
       (polarizationBasis n) hn i (signSet n a) ha
 
-/-- At simple-coroot weight `1`, the negative root subgroup moves a spin coordinate vector
+/-- At simple-coroot weight $`1`, the negative root subgroup moves a spin coordinate vector
 by the reflected coordinate vector, with a fixed integral-unit sign at every parameter. -/
 theorem exists_rootSubgroupPoints_inr_mulVec_single_sub (i : Fin n)
     {a a' : Fin (dimension n)} (ha : basisWeight n a i = 1)
@@ -132,10 +135,10 @@ theorem exists_rootSubgroupPoints_inr_mulVec_single_sub (i : Fin n)
     (polarization n).typeDSpinRep_serreF_exteriorBasis
       (polarizationBasis n) hn i (signSet n a) ha
 
-/-- **A positive numbered root matrix only raises along simple reflections.** Its column at a
-spin-basis index whose weight pairs to `-1` with the simple coroot is supported at the reflected
+/-- *A positive numbered root matrix only raises along simple reflections.* Its column at a
+spin-basis index whose weight pairs to $`-1` with the simple coroot is supported at the reflected
 index, and every other column vanishes, since spin weights pair with simple coroots in
-`{-1, 0, 1}`. -/
+$`\{-1, 0, 1\}`. -/
 theorem rootIntMatrix_inl_eq_zero_of_ne_basisReflection (i : Fin n)
     {a b : Fin (dimension n)} (h : basisWeight n b i = -1 → a ≠ basisReflection n i b) :
     rootIntMatrix n hn (.inl i) a b = 0 := by

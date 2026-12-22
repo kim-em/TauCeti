@@ -9,19 +9,22 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GraphAutomorphism
 public import TauCeti.Logic.Equiv.Fin.Basic
 public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.LinearAlgebra.Matrix.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The native type-A reversal form in symplectic coordinates
 
-For the native type-`A_(2k+1)` conjugator `Q`, the matrix dimension is `2(k+1)`.
+For the native type-$`A_{2k+1}` conjugator $`Q`, the matrix dimension is $`2(k+1)`.
 Pair each index in the lower half with its reversal, then multiply the second
-vector in the pair by the alternating sign of the first. The inverse form `Q⁻¹`
-has Gram matrix `Matrix.J`, whose upper-right block is negative, in these coordinates.
+vector in the pair by the alternating sign of the first. The inverse form $`Q^{-1}`
+has Gram matrix {name}`Matrix.J`, whose upper-right block is negative, in these coordinates.
 
-`typeAGraphSkewAdjointSymplecticEquiv` identifies the skew-adjoint Lie algebra for
-the literal inverse matrix with Mathlib's native symplectic Lie algebra. Its two
-matrix-value theorems specify the change of coordinates and its inverse.
-The construction works over every commutative ring, including characteristic two.
+{forward (full := TauCeti.typeAGraphSkewAdjointSymplecticEquiv)}`typeAGraphSkewAdjointSymplecticEquiv`
+identifies the skew-adjoint Lie algebra for the literal inverse matrix with Mathlib's native
+symplectic Lie algebra. Its two matrix-value theorems specify the change of coordinates and its
+inverse. The construction works over every commutative ring, including characteristic two.
 -/
 
 public section
@@ -67,8 +70,8 @@ theorem rev_typeASymplecticIndex_inr (i : Fin (k + 1)) :
       typeASymplecticIndex k (Sum.inl i) := by
   rw [← rev_typeASymplecticIndex_inl, Fin.rev_rev]
 
-/-- The diagonal sign change in paired coordinates: `1` on the first copy and
-`(-1)^i` on the second. -/
+/-- The diagonal sign change in paired coordinates: $`1` on the first copy and
+$`(-1)^i` on the second. -/
 def typeASymplecticDiagonal :
     Matrix (Fin (k + 1) ⊕ Fin (k + 1)) (Fin (k + 1) ⊕ Fin (k + 1)) A :=
   diagonal (Sum.elim (fun _ ↦ 1) (fun i ↦ (-1 : A) ^ (i : ℕ)))
@@ -148,7 +151,7 @@ theorem typeASymplecticDiagonal_transpose_mul_reindex_typeAGraphConjugator_inv_m
   · simp [Matrix.J]
 
 /-- Reindexing and diagonal conjugation identify the skew-adjoint Lie algebra for
-the inverse native type-`A_(2k+1)` reversal form with the native symplectic Lie algebra. -/
+the inverse native type-$`A_{2k+1}` reversal form with the native symplectic Lie algebra. -/
 noncomputable def typeAGraphSkewAdjointSymplecticEquiv :
     skewAdjointMatricesLieSubalgebra
         (typeAGraphConjugator (2 * k + 1) A :

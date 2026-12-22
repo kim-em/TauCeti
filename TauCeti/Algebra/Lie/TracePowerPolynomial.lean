@@ -16,74 +16,85 @@ import TauCeti.LinearAlgebra.Trace.Nilpotent
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import TauCeti.RingTheory.Derivation.Determinant
 import TauCeti.RingTheory.Derivation.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace-power polynomials of a Lie module
 
-Let `L` be a Lie algebra over a commutative ring `R` and `M` a Lie module which is free of finite
-rank over `R`. The symmetric algebra `S(L*)` of the dual of `L` is the algebra of polynomial
-functions on `L`: a point `x : L` evaluates `p : S(L*)` through
-`SymmetricAlgebra.lift (Module.Dual.eval R L x)`. For each natural number `m`, the function
-`x ↦ tr (ρ_M(x) ^ m)` is such a polynomial function, the **trace-power polynomial**
-`TauCeti.tracePowerPolynomial R L M m`, homogeneous of degree `m`.
+Let $`L` be a Lie algebra over a commutative ring $`R` and $`M` a Lie module which is free of finite
+rank over $`R`. The symmetric algebra $`S(L^*)` of the dual of $`L` is the algebra of polynomial
+functions on $`L`: a point $`x : L` evaluates $`p : S(L^*)` through
+{name}`SymmetricAlgebra.lift` applied to the evaluation functional at $`x`
+({name}`Module.Dual.eval`). For each natural number $`m`, the function
+$`x \mapsto tr (\rho_M(x)^m)` is such a polynomial function, the *trace-power polynomial*
+{forward}`TauCeti.tracePowerPolynomial` (with arguments $`R`, $`L`, $`M`, $`m`), homogeneous of
+degree $`m`.
 
-It is built from the **generic action matrix** of a basis `c` of `M`
-(`TauCeti.genericActionMatrix`): the matrix over `S(L*)` whose `(p, q)` entry is the linear
-function `x ↦ (matrix of ρ_M(x) in c) p q`. Evaluating it at `x` gives the matrix of `ρ_M(x)`, so
-the trace of its `m`-th power evaluates to `tr (ρ_M(x) ^ m)`. Changing the basis conjugates the
-generic action matrix by constant matrices, so this trace does not depend on the basis.
+It is built from the *generic action matrix* of a basis $`c` of $`M`
+({forward}`TauCeti.genericActionMatrix`): the matrix over $`S(L^*)` whose $`(p, q)` entry is the
+linear function $`x \mapsto (\text{matrix of } \rho_M(x) \text{ in } c)(p, q)`. Evaluating it at
+$`x` gives the matrix of $`\rho_M(x)`, so the trace of its $`m`-th power evaluates to
+$`tr (\rho_M(x)^m)`. Changing the basis conjugates the generic action matrix by constant matrices,
+so this trace does not depend on the basis.
 
-The trace-power polynomials are **invariant** under the coadjoint action of `L` on `S(L*)`: they
-lie in `S(L*)^L` (`TauCeti.tracePowerPolynomial_mem_lieInvariants`). This is the polynomial form of
-`tr (ρ(x) ^ m) = tr (ρ(g x) ^ m)` for inner automorphisms `g`, and it holds over every commutative
-ring: the coadjoint derivation of `y : L`, applied entrywise, sends the generic action matrix `A`
-to the commutator `A ρ(y) - ρ(y) A`, hence each power `A ^ m` to `A ^ m ρ(y) - ρ(y) A ^ m`, whose
-trace vanishes.
+The trace-power polynomials are *invariant* under the coadjoint action of $`L` on $`S(L^*)`: they
+lie in $`S(L^*)^L` ({forward}`TauCeti.tracePowerPolynomial_mem_lieInvariants`). This is the
+polynomial form of $`tr (\rho(x)^m) = tr (\rho(g x)^m)` for inner automorphisms $`g`, and it holds
+over every commutative ring: the coadjoint derivation of $`y : L`, applied entrywise, sends the
+generic action matrix $`A` to the commutator $`A \rho(y) - \rho(y) A`, hence each power $`A^m` to
+$`A^m \rho(y) - \rho(y) A^m`, whose trace vanishes.
 
 The same holds for the coefficients of the characteristic polynomial of the generic action matrix
-(`TauCeti.charpoly_coeff_genericActionMatrix_mem_lieInvariants`), the polynomial functions sending
-`x` to the characteristic coefficients of `ρ_M(x)`: the coadjoint derivations act on the matrix by
-commutators, which kill every characteristic coefficient. All of them except the leading one
-vanish at the origin (`TauCeti.algebraMapInv_charpoly_coeff_genericActionMatrix_of_lt`).
+({forward}`TauCeti.charpoly_coeff_genericActionMatrix_mem_lieInvariants`), the polynomial functions
+sending $`x` to the characteristic coefficients of $`\rho_M(x)`: the coadjoint derivations act on
+the matrix by commutators, which kill every characteristic coefficient. All of them except the
+leading one vanish at the origin
+({forward}`TauCeti.algebraMapInv_charpoly_coeff_genericActionMatrix_of_lt`).
 
 For a semisimple Lie algebra over an algebraically closed field of characteristic zero, the
-trace-power polynomials restrict on a Cartan subalgebra to the power sums of the weights of `M`,
+trace-power polynomials restrict on a Cartan subalgebra to the power sums of the weights of $`M`,
 and they are the invariant polynomial functions used in the surjectivity half of Chevalley's
 restriction theorem and of the Harish-Chandra isomorphism.
 
 ## Main definitions
 
-* `TauCeti.genericActionMatrix R L c`: the generic action matrix of `L` on `M` in the basis `c`.
-* `TauCeti.tracePowerPolynomial R L M m`: the polynomial function `x ↦ tr (ρ_M(x) ^ m)` on `L`, as
-  an element of `S(L*)`.
+* {forward}`TauCeti.genericActionMatrix` (with arguments $`R`, $`L`, $`c`): the generic action
+  matrix of $`L` on $`M` in the basis $`c`.
+* {forward}`TauCeti.tracePowerPolynomial` (with arguments $`R`, $`L`, $`M`, $`m`): the polynomial
+  function $`x \mapsto tr (\rho_M(x)^m)` on $`L`, as an element of $`S(L^*)`.
 
 ## Main results
 
-* `TauCeti.map_lift_eval_genericActionMatrix`: evaluating the generic action matrix at `x` gives
-  the matrix of `ρ_M(x)`.
-* `TauCeti.genericActionMatrix_eq_map_toMatrix_mul_mul`: change of basis conjugates the generic
-  action matrix.
-* `TauCeti.charpoly_coeff_genericActionMatrix_mem_lieInvariants`: the characteristic coefficients
-  of the generic action matrix are invariant under the coadjoint action.
-* `TauCeti.algebraMapInv_charpoly_coeff_genericActionMatrix_of_lt`: those below the leading one
-  vanish at the origin.
-* `TauCeti.tracePowerPolynomial_eq_trace_pow_genericActionMatrix`: the trace-power polynomial is
-  the trace of the `m`-th power of the generic action matrix in any basis.
-* `TauCeti.lift_eval_tracePowerPolynomial`: the value of the trace-power polynomial at `x` is
-  `tr (ρ_M(x) ^ m)`.
-* `TauCeti.tracePowerPolynomial_mem_homogeneousSubmodule`: it is homogeneous of degree `m`.
-* `TauCeti.tracePowerPolynomial_mem_lieInvariants`: it is invariant under the coadjoint action.
-* `TauCeti.map_genericActionMatrix_pow_card_eq_zero`: a ring homomorphism into a commutative ring
-  without additive torsion that kills the trace-power polynomials of degrees `1, …, d = rank M`
-  sends the generic action matrix to a matrix whose `d`-th power vanishes.
-* `TauCeti.isNilpotent_toEnd_of_forall_lift_eval_eq_zero`: over a field of characteristic zero, if
-  every invariant polynomial function with zero constant term vanishes at `x`, then `x` acts
-  nilpotently on every finite-dimensional module, by the trace criterion.
+* {forward}`TauCeti.map_lift_eval_genericActionMatrix`: evaluating the generic action matrix at $`x`
+  gives the matrix of $`\rho_M(x)`.
+* {forward}`TauCeti.genericActionMatrix_eq_map_toMatrix_mul_mul`: change of basis conjugates the
+  generic action matrix.
+* {forward}`TauCeti.charpoly_coeff_genericActionMatrix_mem_lieInvariants`: the characteristic
+  coefficients of the generic action matrix are invariant under the coadjoint action.
+* {forward}`TauCeti.algebraMapInv_charpoly_coeff_genericActionMatrix_of_lt`: those below the leading
+  one vanish at the origin.
+* {forward}`TauCeti.tracePowerPolynomial_eq_trace_pow_genericActionMatrix`: the trace-power
+  polynomial is the trace of the $`m`-th power of the generic action matrix in any basis.
+* {forward}`TauCeti.lift_eval_tracePowerPolynomial`: the value of the trace-power polynomial at $`x`
+  is $`tr (\rho_M(x)^m)`.
+* {forward}`TauCeti.tracePowerPolynomial_mem_homogeneousSubmodule`: it is homogeneous of degree
+  $`m`.
+* {forward}`TauCeti.tracePowerPolynomial_mem_lieInvariants`: it is invariant under the coadjoint
+  action.
+* {forward}`TauCeti.map_genericActionMatrix_pow_card_eq_zero`: a ring homomorphism into a
+  commutative ring without additive torsion that kills the trace-power polynomials of degrees
+  $`1, \ldots, d = \operatorname{rank} M` sends the generic action matrix to a matrix whose $`d`-th
+  power vanishes.
+* {forward}`TauCeti.isNilpotent_toEnd_of_forall_lift_eval_eq_zero`: over a field of characteristic
+  zero, if every invariant polynomial function with zero constant term vanishes at $`x`, then $`x`
+  acts nilpotently on every finite-dimensional module, by the trace criterion.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1, where
-  the functions `x ↦ tr (ρ(x) ^ m)` are the invariant polynomial functions used to prove the
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1, where
+  the functions $`x \mapsto tr (\rho(x)^m)` are the invariant polynomial functions used to prove the
   surjectivity of the restriction to a Cartan subalgebra.
 -/
 
@@ -105,22 +116,22 @@ section GenericActionMatrix
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- **The generic action matrix** of `L` on `M` in a basis `c` of `M`: the matrix over the algebra
-`S(L*)` of polynomial functions on `L` whose `(p, q)` entry is the linear function
-`x ↦ (matrix of ρ_M(x) in c) p q`. Evaluating it at `x : L` gives the matrix of `ρ_M(x)`
-(`TauCeti.map_lift_eval_genericActionMatrix`). -/
+/-- *The generic action matrix* of {lean}`L` on {lean}`M` in a basis {lean}`c` of {lean}`M`: the
+matrix over the algebra $`S(L^*)` of polynomial functions on {lean}`L` whose $`(p, q)` entry is the
+linear function $`x \mapsto (\text{matrix of } \rho_M(x) \text{ in } c)(p, q)`. Evaluating it at
+$`x : L` gives the matrix of $`\rho_M(x)` ({forward}`TauCeti.map_lift_eval_genericActionMatrix`). -/
 noncomputable def genericActionMatrix (c : Basis κ R M) : Matrix κ κ S :=
   Matrix.of fun p q ↦ ι R (Dual R L) (Matrix.entryLinearMap R R p q ∘ₗ
     (LinearMap.toMatrix c c).toLinearMap ∘ₗ (LieModule.toEnd R L M).toLinearMap)
 
-/-- The `(p, q)` entry of the generic action matrix is the generator of `S(L*)` given by the linear
-function `x ↦ (matrix of ρ_M(x) in c) p q`. -/
+/-- The $`(p, q)` entry of the generic action matrix is the generator of $`S(L^*)` given by the
+linear function $`x \mapsto (\text{matrix of } \rho_M(x) \text{ in } c)(p, q)`. -/
 theorem genericActionMatrix_apply (c : Basis κ R M) (p q : κ) :
     genericActionMatrix R L c p q = ι R (Dual R L) (Matrix.entryLinearMap R R p q ∘ₗ
       (LinearMap.toMatrix c c).toLinearMap ∘ₗ (LieModule.toEnd R L M).toLinearMap) :=
   (rfl)
 
-/-- **Evaluating the generic action matrix** at `x : L` gives the matrix of `ρ_M(x)`. -/
+/-- *Evaluating the generic action matrix* at $`x : L` gives the matrix of $`\rho_M(x)`. -/
 @[simp]
 theorem map_lift_eval_genericActionMatrix (c : Basis κ R M) (x : L) :
     (genericActionMatrix R L c).map (lift (Dual.eval R L x)) =
@@ -128,7 +139,7 @@ theorem map_lift_eval_genericActionMatrix (c : Basis κ R M) (x : L) :
   ext p q
   simp [genericActionMatrix_apply]
 
-/-- **Change of basis conjugates the generic action matrix** by the constant change-of-basis
+/-- *Change of basis conjugates the generic action matrix* by the constant change-of-basis
 matrices. -/
 theorem genericActionMatrix_eq_map_toMatrix_mul_mul {κ' : Type*} [Fintype κ'] [DecidableEq κ']
     (c : Basis κ R M) (c' : Basis κ' R M) :
@@ -175,9 +186,9 @@ theorem trace_pow_genericActionMatrix {κ' : Type*} [Fintype κ'] [DecidableEq �
   rw [genericActionMatrix_eq_map_toMatrix_mul_mul R L c c', hpow, Matrix.trace_mul_comm,
     ← Matrix.mul_assoc, hQP, Matrix.one_mul]
 
-/-- **The coadjoint action on the generic action matrix.** The derivation of `S(L*)` by which
-`y : L` acts, applied entrywise, sends the generic action matrix `A` to the commutator
-`A ρ_M(y) - ρ_M(y) A` with the constant matrix of `ρ_M(y)`. -/
+/-- *The coadjoint action on the generic action matrix.* The derivation of $`S(L^*)` by which
+$`y : L` acts, applied entrywise, sends the generic action matrix $`A` to the commutator
+$`A \rho_M(y) - \rho_M(y) A` with the constant matrix of $`\rho_M(y)`. -/
 theorem map_lieModuleDerivation_genericActionMatrix (c : Basis κ R M) (y : L) :
     (genericActionMatrix R L c).map (lieModuleDerivation R L (Dual R L) y) =
       genericActionMatrix R L c *
@@ -203,9 +214,9 @@ theorem map_lieModuleDerivation_genericActionMatrix (c : Basis κ R M) (y : L) :
   rw [neg_sub, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun r _ ↦ by ring
 
-/-- **The characteristic coefficients of the generic action matrix are invariant** under the
-coadjoint action of `L` on `S(L*)`. They are the polynomial functions on `L` sending `x` to the
-coefficients of the characteristic polynomial of `ρ_M(x)`. -/
+/-- *The characteristic coefficients of the generic action matrix are invariant* under the coadjoint
+action of {lean}`L` on $`S(L^*)`. They are the polynomial functions on {lean}`L` sending {lean}`x`
+to the coefficients of the characteristic polynomial of $`\rho_M(x)`. -/
 theorem charpoly_coeff_genericActionMatrix_mem_lieInvariants (c : Basis κ R M) (i : ℕ) :
     (genericActionMatrix R L c).charpoly.coeff i ∈ lieInvariants R L (Dual R L) := by
   refine mem_lieInvariants.mpr fun y ↦ ?_
@@ -215,7 +226,7 @@ theorem charpoly_coeff_genericActionMatrix_mem_lieInvariants (c : Basis κ R M) 
   simp only [Matrix.neg_mul, Matrix.mul_neg]
   abel
 
-/-- **The lower characteristic coefficients of the generic action matrix vanish at the origin**:
+/-- *The lower characteristic coefficients of the generic action matrix vanish at the origin*:
 every coefficient of its characteristic polynomial other than the leading one has zero constant
 term, as the entries of the matrix do. -/
 theorem algebraMapInv_charpoly_coeff_genericActionMatrix_of_lt (c : Basis κ R M) {i : ℕ}
@@ -235,27 +246,28 @@ section TracePowerPolynomial
 
 variable (M) [Module.Free R M] [Module.Finite R M]
 
-/-- **The trace-power polynomial** of the Lie module `M`: the polynomial function
-`x ↦ tr (ρ_M(x) ^ m)` on `L`, as an element of the symmetric algebra `S(L*)`
-(`TauCeti.lift_eval_tracePowerPolynomial`). It is the trace of the `m`-th power of the generic
-action matrix of any basis of `M` (`TauCeti.tracePowerPolynomial_eq_trace_pow_genericActionMatrix`),
-and it is invariant under the coadjoint action of `L`
-(`TauCeti.tracePowerPolynomial_mem_lieInvariants`). -/
+/-- *The trace-power polynomial* of the Lie module {lean}`M`: the polynomial function
+$`x \mapsto tr (\rho_M(x)^m)` on {lean}`L`, as an element of the symmetric algebra $`S(L^*)`
+({forward}`TauCeti.lift_eval_tracePowerPolynomial`). It is the trace of the {lean}`m`-th power of
+the generic action matrix of any basis of {lean}`M`
+({forward}`TauCeti.tracePowerPolynomial_eq_trace_pow_genericActionMatrix`), and it is invariant
+under the coadjoint action of {lean}`L` ({forward}`TauCeti.tracePowerPolynomial_mem_lieInvariants`).
+-/
 noncomputable def tracePowerPolynomial (m : ℕ) : S :=
   letI := Classical.decEq (Free.ChooseBasisIndex R M)
   (genericActionMatrix R L (Free.chooseBasis R M) ^ m).trace
 
 variable {R L M}
 
-/-- The trace-power polynomial is the trace of the `m`-th power of the generic action matrix in any
-basis of `M`. -/
+/-- The trace-power polynomial is the trace of the {lean}`m`-th power of the generic action matrix
+in any basis of {lean}`M`. -/
 theorem tracePowerPolynomial_eq_trace_pow_genericActionMatrix {κ : Type*} [Fintype κ]
     [DecidableEq κ] (c : Basis κ R M) (m : ℕ) :
     tracePowerPolynomial R L M m = (genericActionMatrix R L c ^ m).trace := by
   let := Classical.decEq (Free.ChooseBasisIndex R M)
   exact trace_pow_genericActionMatrix R L c (Free.chooseBasis R M) m
 
-/-- **The value of the trace-power polynomial** at `x : L` is `tr (ρ_M(x) ^ m)`. -/
+/-- *The value of the trace-power polynomial* at $`x : L` is $`tr (\rho_M(x)^m)`. -/
 @[simp]
 theorem lift_eval_tracePowerPolynomial (x : L) (m : ℕ) :
     lift (Dual.eval R L x) (tracePowerPolynomial R L M m) =
@@ -267,7 +279,7 @@ theorem lift_eval_tracePowerPolynomial (x : L) (m : ℕ) :
     ← map_lift_eval_genericActionMatrix,
     ← AlgHom.mapMatrix_apply, map_pow, AlgHom.mapMatrix_apply]
 
-/-- **The trace-power polynomial of degree `m` is homogeneous of degree `m`.** -/
+/-- *The trace-power polynomial of degree {lean}`m` is homogeneous of degree {lean}`m`.* -/
 theorem tracePowerPolynomial_mem_homogeneousSubmodule (m : ℕ) :
     tracePowerPolynomial R L M m ∈ homogeneousSubmodule R (Dual R L) m := by
   classical
@@ -288,7 +300,8 @@ theorem tracePowerPolynomial_mem_homogeneousSubmodule (m : ℕ) :
         (ι_mem_homogeneousSubmodule R (Dual R L) _)
   exact Submodule.sum_mem _ fun p _ ↦ hentry m p p
 
-/-- **The trace-power polynomials are invariant** under the coadjoint action of `L` on `S(L*)`. -/
+/-- *The trace-power polynomials are invariant* under the coadjoint action of {lean}`L` on
+$`S(L^*)`. -/
 theorem tracePowerPolynomial_mem_lieInvariants (m : ℕ) :
     tracePowerPolynomial R L M m ∈ lieInvariants R L (Dual R L) := by
   classical
@@ -300,10 +313,10 @@ theorem tracePowerPolynomial_mem_lieInvariants (m : ℕ) :
   rw [map_lieModuleDerivation_genericActionMatrix, neg_mul, mul_neg, sub_neg_eq_add,
     neg_add_eq_sub]
 
-/-- **The generic action matrix is nilpotent where the trace-power polynomials vanish.** Let `c` be
-a basis of `M` of size `d`, with generic action matrix `A`, and let `φ : S(L*) → B` be a ring
-homomorphism into a commutative ring without additive torsion which kills the trace-power
-polynomials of degrees `1, …, d`. Then `(φ A) ^ d = 0`. -/
+/-- *The generic action matrix is nilpotent where the trace-power polynomials vanish.* Let {lean}`c`
+be a basis of {lean}`M` of size $`d`, with generic action matrix $`A`, and let
+$`\varphi : S(L^*) \to B` be a ring homomorphism into a commutative ring without additive torsion
+which kills the trace-power polynomials of degrees $`1, \ldots, d`. Then $`(\varphi A)^d = 0`. -/
 theorem map_genericActionMatrix_pow_card_eq_zero {κ : Type*} [Fintype κ] [DecidableEq κ]
     {B F : Type*} [CommRing B] [IsAddTorsionFree B] [FunLike F S B] [RingHomClass F S B] (φ : F)
     (c : Basis κ R M)
@@ -322,10 +335,10 @@ section Nilpotent
 
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
 
-/-- **Vanishing invariants force nilpotence in every finite-dimensional module.** If every
-invariant polynomial function on `L` with zero constant term vanishes at `x`, then `x` acts
+/-- *Vanishing invariants force nilpotence in every finite-dimensional module.* If every invariant
+polynomial function on {lean}`L` with zero constant term vanishes at {lean}`x`, then {lean}`x` acts
 nilpotently on every finite-dimensional Lie module: the invariants include the trace-power
-polynomials `x ↦ tr (ρ_M(x) ^ m)`. -/
+polynomials $`x \mapsto tr (\rho_M(x)^m)`. -/
 theorem isNilpotent_toEnd_of_forall_lift_eval_eq_zero (M : Type*) [AddCommGroup M] [Module K M]
     [FiniteDimensional K M] [LieRingModule L M] [LieModule K L M] {x : L}
     (h : ∀ p ∈ lieInvariants K L (Dual K L), algebraMapInv p = 0 → lift (Dual.eval K L x) p = 0) :

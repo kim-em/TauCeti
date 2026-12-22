@@ -16,54 +16,60 @@ import TauCeti.Algebra.Lie.Sl2.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Relations
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Rigidity
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full-weight type-B spin carrier
 
-This file specializes the type-`Bₙ₊₁` spin representation to the canonical split quadratic
-space `(M* × M) × ℚ`, where `M = Fin (n + 1) → ℚ`. Its exterior coordinate lattice has a
-basis indexed by `Finset (Fin (n + 1))`; the simple-root Kostant form preserves this lattice,
-and the resulting spin weights span the full simply connected character lattice.
+This file specializes the type-$`B_{n+1}` spin representation to the canonical split quadratic space
+$`(M^* \times M) \times \mathbb{Q}`, where {forward_lean}`M = Fin (n + 1) → ℚ`. Its exterior
+coordinate lattice has a basis indexed by {forward_lean}`Finset (Fin (n + 1))`; the simple-root
+Kostant form preserves this lattice, and the resulting spin weights span the full simply connected
+character lattice.
 
-These data define an explicit affine group scheme over `ℤ`: the smallest closed subgroup of
-`GL_(2^(n+1))` containing the represented numbered root subgroups and the spin weight torus.
-The same data provide its matrix-valued points and the conjugation equation expressing the
-Cartan action on each numbered root subgroup.
+These data define an explicit affine group scheme over $`\mathbb{Z}`: the smallest closed subgroup
+of $`\operatorname{GL}_{2^{n+1}}` containing the represented numbered root subgroups and the spin
+weight torus. The same data provide its matrix-valued points and the conjugation equation expressing
+the Cartan action on each numbered root subgroup.
 
 No smoothness, reductivity, Borel subgroup, or comparison with an all-root Kostant form is
-asserted. In particular, constructing and comparing the remaining nonsimple type-`B` root
+asserted. In particular, constructing and comparing the remaining nonsimple type-$`B` root
 subgroups is separate from this carrier construction.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.groupScheme`: the full-weight type-`B` spin carrier over `ℤ`.
-* `TauCeti.TypeBSpinCarrier.rootSubgroup`: its numbered simple-root subgroup morphisms.
-* `TauCeti.TypeBSpinCarrier.weightTorus`: its closed split weight torus.
-* `TauCeti.TypeBSpinCarrier.points`: its matrix-valued points over a commutative ring.
-* `TauCeti.TypeBSpinCarrier.weightTorusPoints_conj_rootSubgroupPoints` and
-  `TauCeti.TypeBSpinCarrier.weightTorus_conj_rootSubgroup`: the torus conjugation equation on
-  matrix-valued points and on scheme points.
-* `TauCeti.TypeBSpinCarrier.rootGeneratorWeight_inl_eq_root_simpleIndex`,
-  `TauCeti.TypeBSpinCarrier.weightTorusPoints_conj_rootSubgroupPoints_root_simpleIndex`,
-  `TauCeti.TypeBSpinCarrier.weightTorus_conj_rootSubgroup_root_simpleIndex`, and their
+* {forward}`TauCeti.TypeBSpinCarrier.groupScheme`: the full-weight type-$`B` spin carrier over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.TypeBSpinCarrier.rootSubgroup`: its numbered simple-root subgroup morphisms.
+* {forward}`TauCeti.TypeBSpinCarrier.weightTorus`: its closed split weight torus.
+* {forward}`TauCeti.TypeBSpinCarrier.points`: its matrix-valued points over a commutative ring.
+* {forward}`TauCeti.TypeBSpinCarrier.weightTorusPoints_conj_rootSubgroupPoints` and
+  {forward}`TauCeti.TypeBSpinCarrier.weightTorus_conj_rootSubgroup`: the torus conjugation equation
+  on matrix-valued points and on scheme points.
+* {forward}`TauCeti.TypeBSpinCarrier.rootGeneratorWeight_inl_eq_root_simpleIndex`,
+  {forward}`TauCeti.TypeBSpinCarrier.weightTorusPoints_conj_rootSubgroupPoints_root_simpleIndex`,
+  {forward}`TauCeti.TypeBSpinCarrier.weightTorus_conj_rootSubgroup_root_simpleIndex`, and their
   negative-root counterparts: the generator weights are the named simple roots of
-  `TauCeti.DynkinType.simplyConnectedRootDatum` at `B (n + 1)`, and the conjugation equations
-  take them as exponents. They assume `(DynkinType.B (n + 1)).Valid`, which fails at `n = 0`,
-  where the carrier still exists.
-* `TauCeti.TypeBSpinCarrier.rep_rootGenerator_inl_castSucc_apply` and its three siblings: each
-  numbered simple generator acts on the spin module by creation and contraction of exterior
+  {name}`TauCeti.DynkinType.simplyConnectedRootDatum` at $`B(n + 1)`, and the conjugation equations
+  take them as exponents. They assume
+  {forward_lean (ns := TauCeti.TypeBSpinCarrier)}`(DynkinType.B (n + 1)).Valid`, which fails at
+  $`n = 0`, where the carrier still exists.
+* {forward}`TauCeti.TypeBSpinCarrier.rep_rootGenerator_inl_castSucc_apply` and its three siblings:
+  each numbered simple generator acts on the spin module by creation and contraction of exterior
   coordinates.
-* `TauCeti.TypeBSpinCarrier.pow_two_rep_rootGenerator_eq_zero`: each numbered simple generator
-  squares to zero on the spin module.
+* {forward}`TauCeti.TypeBSpinCarrier.pow_two_rep_rootGenerator_eq_zero`: each numbered simple
+  generator squares to zero on the spin module.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--27.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Plate II.
-* `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic`, for the corresponding type-`D`
-  carrier. The type-`B` carrier instead uses the split odd representation, type-`B` lattice,
-  and type-`B` root data.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--27.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Plate II.
+* {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic`, for the corresponding
+  type-$`D` carrier. The type-$`B` carrier instead uses the split odd representation, type-$`B`
+  lattice, and type-$`B` root data.
 -/
 
 public section
@@ -83,7 +89,7 @@ variable (n : ℕ)
 
 /-! ## The split spin representation and its lattice -/
 
-/-- The canonical split polarization used by the type-`Bₙ₊₁` spin carrier. -/
+/-- The canonical split polarization used by the type-$`B_{n+1}` spin carrier. -/
 noncomputable abbrev polarization := TauCeti.splitOddPolarization ℚ (n + 1)
 
 /-- The coordinate basis of the first isotropic summand. -/
@@ -92,9 +98,9 @@ noncomputable abbrev polarizationBasis := TauCeti.splitOddBasis ℚ (n + 1)
 /-- The distinguished norm-one vector in the orthogonal remainder. -/
 noncomputable abbrev remainderOne := TauCeti.splitOddRemainderOne ℚ (n + 1)
 
-/-- The rational spin representation of the split type-`Bₙ₊₁` matrix Lie algebra
-`LieAlgebra.Orthogonal.typeB (Fin (n + 1)) ℚ`, extended to its universal enveloping algebra. It
-acts on the exterior algebra of the first isotropic summand of the split polarization. -/
+/-- The rational spin representation of the split type-$`B_{n+1}` matrix Lie algebra
+{lean}`LieAlgebra.Orthogonal.typeB (Fin (n + 1)) ℚ`, extended to its universal enveloping algebra.
+It acts on the exterior algebra of the first isotropic summand of the split polarization. -/
 noncomputable abbrev rep :=
   (polarization n).typeBSpinRep (polarizationBasis n) (remainderOne n)
     (TauCeti.splitOddForm_remainderOne ℚ (n + 1))
@@ -106,8 +112,9 @@ noncomputable abbrev lattice :=
 /-- The dimension of the spin module, expressed as the cardinality of its exterior basis. -/
 abbrev dimension := Fintype.card (Finset (Fin (n + 1)))
 
-/-- The enumeration of the sign sets by finite-ordinal spin-basis indices: `signSet n i` is the
-sign set represented by the index `i`, and `(signSet n).symm s` is the index of the sign set `s`. -/
+/-- The enumeration of the sign sets by finite-ordinal spin-basis indices:
+{forward_lean}`signSet n i` is the sign set represented by the index $`i`, and
+{forward_lean}`(signSet n).symm s` is the index of the sign set $`s`. -/
 noncomputable def signSet : Fin (dimension n) ≃ Finset (Fin (n + 1)) :=
   (Fintype.equivFin (Finset (Fin (n + 1)))).symm
 
@@ -116,12 +123,13 @@ noncomputable def latticeBasis :
     Module.Basis (Fin (dimension n)) ℤ (lattice n).toAddSubgroup :=
   (TauCeti.ExteriorAlgebra.integralLatticeBasis (polarizationBasis n)).reindex (signSet n).symm
 
-/-- The simply connected type-`Bₙ₊₁` weight of a spin-basis vector. -/
+/-- The simply connected type-$`B_{n+1}` weight of a spin-basis vector. -/
 noncomputable abbrev basisWeight (i : Fin (dimension n)) : Fin (n + 1) → ℤ :=
   TauCeti.DynkinType.typeBSpinWeight (signSet n i)
 
-/-- The `i`-th simple reflection on the finite-ordinal spin-basis indices: the sign-set reflection
-`DynkinType.typeBSpinReflection i`, conjugated by the enumeration of the sign sets. -/
+/-- The {lean}`i`-th simple reflection on the finite-ordinal spin-basis indices: the sign-set
+reflection {lean}`DynkinType.typeBSpinReflection i`, conjugated by the enumeration of the sign sets.
+-/
 noncomputable def basisReflection (i : Fin (n + 1)) : Equiv.Perm (Fin (dimension n)) :=
   (signSet n).symm.permCongr (DynkinType.typeBSpinReflection i)
 
@@ -167,7 +175,7 @@ theorem coe_latticeBasis (i : Fin (dimension n)) :
   rw [latticeBasis, Module.Basis.reindex_apply, Equiv.symm_symm]
   exact TauCeti.ExteriorAlgebra.coe_integralLatticeBasis _ _
 
-/-- **Every represented numbered root generator squares to zero.** The simple root strings
+/-- *Every represented numbered root generator squares to zero.* The simple root strings
 through the spin weights have length at most two, so no numbered generator raises a weight
 twice. -/
 theorem pow_two_rep_rootGenerator_eq_zero (k : Fin (n + 1) ⊕ Fin (n + 1)) :
@@ -191,7 +199,7 @@ theorem nilpotencyClass_rep_rootGenerator_le_two (k : Fin (n + 1) ⊕ Fin (n + 1
         (TauCeti.typeBSimpleRootGeneratorFamily k))) ≤ 2 :=
   nilpotencyClass_le_of_pow_eq_zero (pow_two_rep_rootGenerator_eq_zero n k)
 
-/-- The simple-generator type-`B` Kostant form preserves the exterior coordinate lattice. -/
+/-- The simple-generator type-$`B` Kostant form preserves the exterior coordinate lattice. -/
 theorem rep_kostantForm_mem_lattice
     (u : _root_.UniversalEnvelopingAlgebra ℚ
       (LieAlgebra.Orthogonal.typeB (Fin (n + 1)) ℚ))
@@ -256,7 +264,7 @@ theorem rep_rootGenerator_inr_last_apply (x : ExteriorAlgebra ℚ (polarization 
   simpa only [splitOddPolarization_lineCoordinate_remainderOne, one_smul] using h
 
 /-- A positive numbered simple root generator moves an exterior basis vector whose spin weight
-pairs to `-1` with the simple coroot to the basis vector of the reflected sign set, up to sign. -/
+pairs to $`-1` with the simple coroot to the basis vector of the reflected sign set, up to sign. -/
 theorem exists_rep_rootGenerator_inl_exteriorBasis (i : Fin (n + 1))
     (s t : Finset (Fin (n + 1))) (hs : DynkinType.typeBSpinWeight s i = -1)
     (ht : DynkinType.typeBSpinReflection i s = t) :
@@ -287,7 +295,7 @@ theorem exists_rep_rootGenerator_inl_exteriorBasis (i : Fin (n + 1))
     exact ⟨_, rfl⟩
 
 /-- A negative numbered simple root generator moves an exterior basis vector whose spin weight
-pairs to `1` with the simple coroot to the basis vector of the reflected sign set, up to sign. -/
+pairs to $`1` with the simple coroot to the basis vector of the reflected sign set, up to sign. -/
 theorem exists_rep_rootGenerator_inr_exteriorBasis (i : Fin (n + 1))
     (s t : Finset (Fin (n + 1))) (hs : DynkinType.typeBSpinWeight s i = 1)
     (ht : DynkinType.typeBSpinReflection i s = t) :
@@ -319,7 +327,7 @@ theorem exists_rep_rootGenerator_inr_exteriorBasis (i : Fin (n + 1))
       hrefl]
     exact ⟨_, rfl⟩
 
-/-- Every exterior basis vector has its named integral type-`B` spin weight. -/
+/-- Every exterior basis vector has its named integral type-$`B` spin weight. -/
 theorem isCartanWeightVector_latticeBasis (i : Fin (dimension n)) :
     IsCartanWeightVector (TauCeti.typeBSimpleCorootGenerator (K := ℚ)) (rep n)
       (basisWeight n i)
@@ -330,7 +338,7 @@ theorem isCartanWeightVector_latticeBasis (i : Fin (dimension n)) :
     (signSet n i)
   rwa [coe_latticeBasis]
 
-/-- The full spin weights span the simply connected type-`B` character lattice. -/
+/-- The full spin weights span the simply connected type-$`B` character lattice. -/
 theorem span_range_basisWeight_eq_top :
     Submodule.span ℤ (Set.range (basisWeight n)) = ⊤ := by
   rw [← TauCeti.DynkinType.span_range_typeBSpinWeight_eq_top (n := n + 1),
@@ -338,8 +346,8 @@ theorem span_range_basisWeight_eq_top :
   -- `basisWeight n` is `typeBSpinWeight` after the enumeration `signSet n`.
   rfl
 
-/-- The exterior basis vector of the singleton `{i}` has weight `1` at the simple coroot `hᵢ`, so
-the represented coroot is nonzero. -/
+/-- The exterior basis vector of the singleton {lean}`({i} : Finset (Fin (n + 1)))` has weight $`1`
+at the simple coroot $`h_i`, so the represented coroot is nonzero. -/
 private theorem rep_coroot_ne_zero (i : Fin (n + 1)) :
     rep n (_root_.UniversalEnvelopingAlgebra.ι ℚ
       (TauCeti.typeBSimpleCorootGenerator (K := ℚ) i)) ≠ 0 := by
@@ -353,8 +361,8 @@ private theorem rep_coroot_ne_zero (i : Fin (n + 1)) :
   rw [hone, Int.cast_one, one_smul] at h
   exact (polarizationBasis n).ExteriorAlgebra.ne_zero {i} h.symm
 
-/-- The represented positive and negative simple generators at a common type-`B` node, together
-with the represented simple coroot, form an `sl_2` triple. -/
+/-- The represented positive and negative simple generators at a common type-$`B` node, together
+with the represented simple coroot, form an $`sl_2` triple. -/
 theorem isSl2Triple_rep_rootGenerator (i : Fin (n + 1)) :
     _root_.IsSl2Triple
       (rep n (_root_.UniversalEnvelopingAlgebra.ι ℚ
@@ -370,7 +378,7 @@ theorem isSl2Triple_rep_rootGenerator (i : Fin (n + 1)) :
 
 /-! ## The closed carrier and its pinned generators -/
 
-/-- The Hopf ideal cutting out the full-weight type-`Bₙ₊₁` spin carrier. -/
+/-- The Hopf ideal cutting out the full-weight type-$`B_{n+1}` spin carrier. -/
 noncomputable def definingIdeal :
     HopfIdeal ℤ (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ (dimension n)) :=
   kostantToralDefiningIdeal
@@ -379,7 +387,7 @@ noncomputable def definingIdeal :
     (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
     (latticeBasis n) (basisWeight n)
 
-/-- The type-`Bₙ₊₁` carrier ideal is the generic Kostant toral-closure ideal specialized to
+/-- The type-$`B_{n+1}` carrier ideal is the generic Kostant toral-closure ideal specialized to
 the spin representation and its exterior coordinate lattice. -/
 theorem definingIdeal_def :
     definingIdeal n =
@@ -390,7 +398,7 @@ theorem definingIdeal_def :
         (latticeBasis n) (basisWeight n) := by
   rw [definingIdeal]
 
-/-- The full-weight type-`Bₙ₊₁` spin carrier over `ℤ`. -/
+/-- The full-weight type-$`B_{n+1}` spin carrier over $`\mathbb{Z}`. -/
 noncomputable def groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
   kostantToralGroupScheme
     (TauCeti.typeBSimpleRootGeneratorFamily (K := ℚ))
@@ -398,13 +406,13 @@ noncomputable def groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
     (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
     (latticeBasis n) (basisWeight n)
 
-/-- The quotient-spectrum presentation of the type-`Bₙ₊₁` spin carrier. -/
+/-- The quotient-spectrum presentation of the type-$`B_{n+1}` spin carrier. -/
 theorem groupScheme_def :
     groupScheme n = CommHopfAlgCat.quotientSpec
       (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ (dimension n)) (definingIdeal n) := by
   rw [groupScheme, definingIdeal]
 
-/-- The type-`Bₙ₊₁` carrier is the generic Kostant toral closure for its spin
+/-- The type-$`B_{n+1}` carrier is the generic Kostant toral closure for its spin
 representation. -/
 theorem groupScheme_eq_kostantToralGroupScheme :
     groupScheme n = kostantToralGroupScheme
@@ -414,7 +422,7 @@ theorem groupScheme_eq_kostantToralGroupScheme :
       (latticeBasis n) (basisWeight n) := by
   rw [groupScheme]
 
-/-- The canonical inclusion of the type-`Bₙ₊₁` spin carrier into its general-linear
+/-- The canonical inclusion of the type-$`B_{n+1}` spin carrier into its general-linear
 carrier. -/
 noncomputable def carrierι :
     groupScheme n ⟶ TauCeti.GeneralLinear.groupScheme ℤ (dimension n) :=
@@ -426,7 +434,7 @@ noncomputable def carrierι :
       (latticeBasis n) (basisWeight n)
 
 /-- The carrier inclusion is the generic Kostant toral-closure inclusion, transported across the
-named presentation of the type-`Bₙ₊₁` spin carrier. -/
+named presentation of the type-$`B_{n+1}` spin carrier. -/
 theorem carrierι_def :
     carrierι n =
       eqToHom (groupScheme_eq_kostantToralGroupScheme n) ≫
@@ -452,7 +460,7 @@ noncomputable def rootSubgroup (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     (latticeBasis n) (basisWeight n) k ≫
   eqToHom (groupScheme_eq_kostantToralGroupScheme n).symm
 
-/-- The root subgroup is the generic Kostant root subgroup transported to the type-`Bₙ₊₁`
+/-- The root subgroup is the generic Kostant root subgroup transported to the type-$`B_{n+1}`
 carrier. -/
 theorem rootSubgroup_def (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     rootSubgroup n k =
@@ -476,7 +484,7 @@ theorem rootSubgroup_comp_carrierι (k : Fin (n + 1) ⊕ Fin (n + 1)) :
   simp only [rootSubgroup_def, carrierι, Category.assoc, eqToHom_trans_assoc, eqToHom_refl,
     Category.id_comp, kostantRootSubgroupToToral_comp_ι]
 
-/-- The represented split weight torus in the type-`Bₙ₊₁` spin carrier. -/
+/-- The represented split weight torus in the type-$`B_{n+1}` spin carrier. -/
 noncomputable def weightTorus :
     SplitTorus.groupScheme ℤ (Fin (n + 1)) ⟶ groupScheme n :=
   kostantWeightTorusToToral
@@ -486,7 +494,7 @@ noncomputable def weightTorus :
     (latticeBasis n) (basisWeight n) ≫
   eqToHom (groupScheme_eq_kostantToralGroupScheme n).symm
 
-/-- The weight torus is the generic factored Kostant torus transported to the type-`Bₙ₊₁`
+/-- The weight torus is the generic factored Kostant torus transported to the type-$`B_{n+1}`
 carrier. -/
 theorem weightTorus_def :
     weightTorus n =
@@ -512,9 +520,9 @@ instance isClosedImmersion_weightTorus :
   isClosedImmersion_kostantWeightTorusToToral _ _ _ _ _ _ _ _
     (span_range_basisWeight_eq_top n)
 
-/-- Two morphisms from the type-`Bₙ₊₁` spin carrier to the affine group scheme of a commutative
-Hopf `ℤ`-algebra agree when they agree on every numbered root subgroup of the carrier and on its
-weight torus. -/
+/-- Two morphisms from the type-$`B_{n+1}` spin carrier to the affine group scheme of a commutative
+Hopf $`\mathbb{Z}`-algebra agree when they agree on every numbered root subgroup of the carrier and
+on its weight torus. -/
 @[ext]
 theorem groupScheme_hom_ext {Y : _root_.CommHopfAlgCat.{0} ℤ}
     (f g : groupScheme n ⟶
@@ -525,7 +533,7 @@ theorem groupScheme_hom_ext {Y : _root_.CommHopfAlgCat.{0} ℤ}
 
 /-! ## Matrix-valued points -/
 
-/-- The matrix-valued points of the type-`Bₙ₊₁` spin carrier. -/
+/-- The matrix-valued points of the type-$`B_{n+1}` spin carrier. -/
 noncomputable def points (A : Type v) [CommRing A] :
     Subgroup (_root_.Matrix.GeneralLinearGroup (Fin (dimension n)) A) :=
   kostantToralPointsSubgroup
@@ -684,7 +692,7 @@ theorem weightTorus_conj_rootSubgroup (k : Fin (n + 1) ⊕ Fin (n + 1))
 /-! ## Identification with the named simple roots -/
 
 /-- The raising-generator weight is the corresponding simple root of the uniform pinned
-type-`Bₙ₊₁` datum. -/
+type-$`B_{n+1}` datum. -/
 theorem rootGeneratorWeight_inl_eq_root_simpleIndex (ht : (TauCeti.DynkinType.B (n + 1)).Valid)
     (i : Fin (n + 1)) :
     rootGeneratorWeight n (.inl i) =
@@ -708,8 +716,8 @@ theorem rootGeneratorWeight_inr_eq_neg_root_simpleIndex (ht : (TauCeti.DynkinTyp
   rw [rootGeneratorWeight]
   exact h
 
-/-- On matrix-valued points, the `i`-th raising subgroup transforms through the `i`-th simple
-root of the pinned type-`Bₙ₊₁` datum. -/
+/-- On matrix-valued points, the {lean}`i`-th raising subgroup transforms through the {lean}`i`-th
+simple root of the pinned type-$`B_{n+1}` datum. -/
 theorem weightTorusPoints_conj_rootSubgroupPoints_root_simpleIndex
     (ht : (TauCeti.DynkinType.B (n + 1)).Valid) (i : Fin (n + 1))
     (A : Type v) [CommRing A] (s : Fin (n + 1) → Aˣ) (u : Multiplicative A) :
@@ -724,8 +732,8 @@ theorem weightTorusPoints_conj_rootSubgroupPoints_root_simpleIndex
   rw [← rootGeneratorWeight_inl_eq_root_simpleIndex n ht i]
   exact weightTorusPoints_conj_rootSubgroupPoints n (.inl i) A s u
 
-/-- On matrix-valued points, the `i`-th lowering subgroup transforms through the negative of the
-`i`-th pinned simple root. -/
+/-- On matrix-valued points, the {lean}`i`-th lowering subgroup transforms through the negative of
+the {lean}`i`-th pinned simple root. -/
 theorem weightTorusPoints_conj_rootSubgroupPoints_neg_root_simpleIndex
     (ht : (TauCeti.DynkinType.B (n + 1)).Valid) (i : Fin (n + 1))
     (A : Type v) [CommRing A] (s : Fin (n + 1) → Aˣ) (u : Multiplicative A) :
@@ -740,7 +748,8 @@ theorem weightTorusPoints_conj_rootSubgroupPoints_neg_root_simpleIndex
   rw [← rootGeneratorWeight_inr_eq_neg_root_simpleIndex n ht i]
   exact weightTorusPoints_conj_rootSubgroupPoints n (.inr i) A s u
 
-/-- The `i`-th raising subgroup transforms through the `i`-th simple root on scheme points. -/
+/-- The {lean}`i`-th raising subgroup transforms through the {lean}`i`-th simple root on scheme
+points. -/
 theorem weightTorus_conj_rootSubgroup_root_simpleIndex
     (ht : (TauCeti.DynkinType.B (n + 1)).Valid) (i : Fin (n + 1))
     (A : Type) [CommRing A]
@@ -761,7 +770,7 @@ theorem weightTorus_conj_rootSubgroup_root_simpleIndex
   rw [← rootGeneratorWeight_inl_eq_root_simpleIndex n ht i]
   exact weightTorus_conj_rootSubgroup n (.inl i) A s u
 
-/-- The `i`-th lowering subgroup transforms through the negative pinned simple root on scheme
+/-- The {lean}`i`-th lowering subgroup transforms through the negative pinned simple root on scheme
 points. -/
 theorem weightTorus_conj_rootSubgroup_neg_root_simpleIndex
     (ht : (TauCeti.DynkinType.B (n + 1)).Valid) (i : Fin (n + 1))

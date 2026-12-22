@@ -9,44 +9,49 @@ public import TauCeti.Algebra.AlgebraicGroup.Pinning.Isomorphism
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Pinning.Basic
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.RootSubgroup
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinning of the integral type-C carrier
 
-The full-weight type-`C_(n+1)` Kostant carrier over `ℤ` has the same defining ideal in
-`O(GL_(2n+2))` as the standard symplectic group `Sp_(2n+2)`. This file transports the standard
-pinning of `Sp_(2n+2)` along the resulting isomorphism of coordinate Hopf algebras, which gives the
-carrier a pinning over `ℤ`: a reductive group scheme structure, the paired diagonal torus, the
-isotropic flag Borel subgroup, and a trivialization of each simple root space.
+The full-weight type-$`C_{n+1}` Kostant carrier over $`\mathbb{Z}` has the same defining ideal in
+$`O(\operatorname{GL}_{2n+2})` as the standard symplectic group $`\operatorname{Sp}_{2n+2}`. This
+file transports the standard pinning of $`\operatorname{Sp}_{2n+2}` along the resulting isomorphism
+of coordinate Hopf algebras, which gives the carrier a pinning over $`\mathbb{Z}`: a reductive group
+scheme structure, the paired diagonal torus, the isotropic flag Borel subgroup, and a trivialization
+of each simple root space.
 
-The simple roots keep their Bourbaki numbering, and the root vector at the simple root numbered
-`i` is the differential of the carrier's own `i`th raising Kostant root subgroup at the unit
-tangent vector of `𝔾ₐ` (`TauCeti.SpStd.pinning_rootVector`). So the trivializations of the simple
-root spaces are those given by the explicit numbered root subgroups of the carrier. The torus of
-the pinning is the paired diagonal torus of `Sp_(2n+2)`; on group schemes,
-`TauCeti.SpStd.weightTorus_comp_symplecticIso_hom` identifies it with the weight torus of the
+The simple roots keep their Bourbaki numbering, and the root vector at the simple root numbered $`i`
+is the differential of the carrier's own $`i`th raising Kostant root subgroup at the unit tangent
+vector of $`\mathbb{G}_a` ({forward}`TauCeti.SpStd.pinning_rootVector`). So the trivializations of
+the simple root spaces are those given by the explicit numbered root subgroups of the carrier. The
+torus of the pinning is the paired diagonal torus of $`\operatorname{Sp}_{2n+2}`; on group schemes,
+{name}`TauCeti.SpStd.weightTorus_comp_symplecticIso_hom` identifies it with the weight torus of the
 carrier after the integral change from fundamental-weight to classical torus coordinates.
-`TauCeti.SpStd.pinning_torus_coordinateMap_comp_symplecticCharacters` computes the coordinate
-map stored in this pinning using the carrier weight-torus map.
+{forward}`TauCeti.SpStd.pinning_torus_coordinateMap_comp_symplecticCharacters` computes the
+coordinate map stored in this pinning using the carrier weight-torus map.
 
 ## Main declarations
 
-* `TauCeti.SpStd.coordinateSymplecticIso`: the coordinate Hopf algebra of the carrier is that of
-  `Sp_(2n+2)` over `ℤ`.
-* `TauCeti.SpStd.coordinateSymplecticIso_hom_comp_rootSubgroupCoordinateMap`: in coordinates,
-  the numbered root subgroups of the carrier are the corresponding symplectic root subgroups.
-* `TauCeti.SpStd.pinning`: the pinning of the carrier over `ℤ`.
-* `TauCeti.SpStd.pinning_torus_coordinateMap_comp_symplecticCharacters`: the chosen torus
+* {forward}`TauCeti.SpStd.coordinateSymplecticIso`: the coordinate Hopf algebra of the carrier is
+  that of $`\operatorname{Sp}_{2n+2}` over $`\mathbb{Z}`.
+* {forward}`TauCeti.SpStd.coordinateSymplecticIso_hom_comp_rootSubgroupCoordinateMap`: in
+  coordinates, the numbered root subgroups of the carrier are the corresponding symplectic root
+  subgroups.
+* {forward}`TauCeti.SpStd.pinning`: the pinning of the carrier over $`\mathbb{Z}`.
+* {forward}`TauCeti.SpStd.pinning_torus_coordinateMap_comp_symplecticCharacters`: the chosen torus
   in the carrier's fundamental-weight coordinates.
-* `TauCeti.SpStd.pinningSimpleRootEquiv`: Bourbaki numbering of its simple roots.
-* `TauCeti.SpStd.pinning_rootVector`: its root vectors are the differentials of the numbered
-  raising root subgroups.
+* {forward}`TauCeti.SpStd.pinningSimpleRootEquiv`: Bourbaki numbering of its simple roots.
+* {forward}`TauCeti.SpStd.pinning_rootVector`: its root vectors are the differentials of the
+  numbered raising root subgroups.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3–4.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate III.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3–4.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate III.
 -/
 
 public section
@@ -58,9 +63,9 @@ namespace TauCeti.SpStd
 
 variable (n : ℕ)
 
-/-- The coordinate Hopf algebra of the integral full-weight type-`C_(n+1)` carrier is the
-coordinate Hopf algebra of `Sp_(2n+2)` over `ℤ`: both are quotients of `O(GL_(2n+2))` by the same
-Hopf ideal. -/
+/-- The coordinate Hopf algebra of the integral full-weight type-$`C_{n+1}` carrier is the
+coordinate Hopf algebra of $`\operatorname{Sp}_{2n+2}` over $`\mathbb{Z}`: both are quotients of
+$`O(\operatorname{GL}_{2n+2})` by the same Hopf ideal. -/
 noncomputable def coordinateSymplecticIso :
     coordinateHopfAlgebra n ≅ Symplectic.coordinateHopfAlgebra ℤ (n + 1) :=
   eqToIso (congrArg (CommHopfAlgCat.quotient
@@ -68,7 +73,7 @@ noncomputable def coordinateSymplecticIso :
       ((definingIdeal_def n).symm.trans (definingIdeal_eq_symplecticDefiningHopfIdeal n)))
 
 /-- The carrier--symplectic coordinate isomorphism is compatible with the quotient maps from
-`O(GL_(2n+2))`. -/
+$`O(\operatorname{GL}_{2n+2})`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_coordinateSymplecticIso_hom :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra ℤ ((n + 1) + (n + 1)))
@@ -113,18 +118,18 @@ theorem coordinateSymplecticIso_hom_comp_diagonalTorusCoordinateMap :
     mkQuotient_comp_kostantWeightTorusToralCoordinateMap,
     diagonalTorusCoordinateMap_comp_symplecticCharacters]
 
-/-- The coordinate algebra of the carrier is smooth over `ℤ`. -/
+/-- The coordinate algebra of the carrier is smooth over $`\mathbb{Z}`. -/
 instance instSmoothCoordinateHopfAlgebra : Algebra.Smooth ℤ (coordinateHopfAlgebra n) :=
   Algebra.Smooth.of_equiv
     (CommHopfAlgCat.ofIso (coordinateSymplecticIso n).symm).toAlgEquiv
 
-/-- **The pinning of the integral full-weight type-`C_(n+1)` carrier**, transported from the
-standard pinning of `Sp_(2n+2)` over `ℤ`. -/
+/-- *The pinning of the integral full-weight type-$`C_{n+1}` carrier*, transported from the
+standard pinning of $`\operatorname{Sp}_{2n+2}` over $`\mathbb{Z}`. -/
 noncomputable def pinning : Pinning ℤ (coordinateHopfAlgebra n) (n + 1) :=
   (Symplectic.standardPinning ℤ (n + 1)).comapOfIso (coordinateSymplecticIso n)
 
-/-- The torus of the carrier pinning is the paired diagonal torus of `Sp_(2n+2)`, pulled back to
-the carrier. -/
+/-- The torus of the carrier pinning is the paired diagonal torus of $`\operatorname{Sp}_{2n+2}`,
+pulled back to the carrier. -/
 @[simp]
 theorem pinning_torus :
     (pinning n).torus =
@@ -146,8 +151,8 @@ theorem pinning_torus_coordinateMap_comp_symplecticCharacters :
     Symplectic.splitMaximalTorus_coordinateMap, Category.assoc,
     coordinateSymplecticIso_hom_comp_diagonalTorusCoordinateMap]
 
-/-- The Borel subgroup of the carrier pinning is the isotropic flag stabilizer of `Sp_(2n+2)`,
-pulled back to the carrier. -/
+/-- The Borel subgroup of the carrier pinning is the isotropic flag stabilizer of
+$`\operatorname{Sp}_{2n+2}`, pulled back to the carrier. -/
 @[simp]
 theorem pinning_borel :
     (pinning n).borel =
@@ -156,7 +161,8 @@ theorem pinning_borel :
         (ConcreteCategory.bijective_of_isIso (coordinateSymplecticIso n).hom).2 := by
   rw [pinning, Pinning.comapOfIso_borel, Symplectic.standardPinning_borel]
 
-/-- The simple roots of the carrier pinning are those of the standard pinning of `Sp_(2n+2)`. -/
+/-- The simple roots of the carrier pinning are those of the standard pinning of
+$`\operatorname{Sp}_{2n+2}`. -/
 theorem isSimpleRoot_pinning_iff (α : ULift.{0} (Fin (n + 1)) →₀ ℤ) :
     (pinning n).torus.IsSimpleRoot (pinning n).borel α ↔
       (Symplectic.standardPinning ℤ (n + 1)).torus.IsSimpleRoot
@@ -169,7 +175,8 @@ noncomputable def pinningSimpleRootEquiv :
   (Symplectic.standardPinningSimpleRootEquiv (R := ℤ)).trans
     (Equiv.subtypeEquivRight fun α ↦ (isSimpleRoot_pinning_iff n α).symm)
 
-/-- The simple root numbered `i` is the `i`th type-C simple root of the diagonal root datum. -/
+/-- The simple root numbered {lean}`i` is the {lean}`i`th type-C simple root of the diagonal root
+datum. -/
 @[simp]
 theorem coe_pinningSimpleRootEquiv_apply (i : Fin (n + 1)) :
     (pinningSimpleRootEquiv n i : ULift.{0} (Fin (n + 1)) →₀ ℤ) =
@@ -178,8 +185,8 @@ theorem coe_pinningSimpleRootEquiv_apply (i : Fin (n + 1)) :
   rw [pinningSimpleRootEquiv, Equiv.trans_apply, Equiv.subtypeEquivRight_apply_coe,
     Symplectic.standardPinningSimpleRootEquiv_apply]
 
-/-- **The root vectors of the carrier pinning are the differentials of the numbered raising Kostant
-root subgroups**, evaluated at the unit tangent vector of `𝔾ₐ`. -/
+/-- *The root vectors of the carrier pinning are the differentials of the numbered raising Kostant
+root subgroups*, evaluated at the unit tangent vector of $`\mathbb{G}_a`. -/
 theorem pinning_rootVector (i : Fin (n + 1)) :
     (pinning n).rootVector (pinningSimpleRootEquiv n i) =
       (Derivation.cotangentLinearEquiv (B := ℤ)).symm

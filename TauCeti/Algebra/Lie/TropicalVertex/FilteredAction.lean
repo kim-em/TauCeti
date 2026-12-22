@@ -11,6 +11,8 @@ public import TauCeti.Algebra.PositiveDegrees.Filtration
 import TauCeti.Algebra.MonoidAlgebra.Filtration.Derivation
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # The filtered tropical vertex Lie action
 
@@ -19,15 +21,19 @@ In the positive monoid algebra, a monomial can detect a Lie character whenever t
 spatial exponents span the rational tangent space. The detecting monomial can have degree
 higher than the cutoff at which the character first appears.
 
-Use `open scoped TauCeti.TropicalVertex` to select the scoped Lie action and
+Use {syntax command}`open scoped TauCeti.TropicalVertex` to select the scoped Lie action and
 filtration-raising instance.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0), in
-`Mei/Algebra/Lie/Logarithmic/Coefficient.lean` and `Detection.lean`.
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0), in
+[Mei/Algebra/Lie/Logarithmic/Coefficient.lean][Coefficient] and [Detection.lean][Detection].
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
-See T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+See T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 Example 2.1(i).
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Coefficient]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Coefficient.lean
+[Detection]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Detection.lean
 -/
 
 public noncomputable section

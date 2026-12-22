@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
 
+set_option doc.verso true
+
 /-!
 # Simple-coroot coordinates for the type-B spin construction
 
@@ -15,11 +17,11 @@ The numbered simple coroots are coordinate evaluation cocharacters on the full w
 This calculation is shared by the integral spin carrier and the generated group, without
 requiring either carrier construction.
 
-The proof follows `TauCeti.Algebra.Lie.E7.Minuscule.Root.Coordinates`.
+The proof follows {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Root.Coordinates`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 public section

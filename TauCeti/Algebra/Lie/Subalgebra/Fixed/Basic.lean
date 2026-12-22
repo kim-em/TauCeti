@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.Subalgebra
 public import Mathlib.LinearAlgebra.FixedSubmodule
 public import TauCeti.Algebra.Lie.Hom
 
+set_option doc.verso true
+
 /-!
 # Fixed Lie subalgebras
 

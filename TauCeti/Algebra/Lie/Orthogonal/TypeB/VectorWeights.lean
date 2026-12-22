@@ -7,51 +7,56 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Space
 import TauCeti.Algebra.Lie.Weights.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector weights of the split odd orthogonal Lie algebra
 
-The diagonal Cartan `diag(0, d, -d)` of `LieAlgebra.Orthogonal.typeB ι K` acts diagonally on the
-standard basis of the standard module `Unit ⊕ ι ⊕ ι → K`: the middle basis vector has weight `0`,
-and the basis vectors in the two copies of `ι` have the opposite coordinate weights `εᵢ` and `-εᵢ`.
-These are all of its weights.
+The diagonal Cartan $`\operatorname{diag}(0, d, -d)` of
+{forward_lean}`LieAlgebra.Orthogonal.typeB ι K` acts diagonally on the standard basis of the
+standard module {forward_lean}`Unit ⊕ ι ⊕ ι → K`: the middle
+basis vector has weight $`0`, and the basis vectors in the two copies of $`\iota` have the opposite
+coordinate weights $`\varepsilon_i` and $`-\varepsilon_i`. These are all of its weights.
 
-The **lattice of vector weights** is the `ℤ`-span of the coordinate functionals `εᵢ`, the weights
-of the standard module. In coordinates it consists of the weights with integer coordinates. It is
-the root lattice of type `B`, whose short roots are the `±εᵢ`. Having only vector weights is
-preserved by the constructions that add weights or forget them: a tensor product of two
-finite-dimensional triangularizable modules whose weights are vector weights again has only vector
-weights (`TauCeti.exists_mem_weight_tensorProduct`), and so does every module that embeds in one of
-them (`LieModuleHom.exists_mem_weight_of_injective`). Both hold for any additively closed set of
-linear forms in place of the vector weights. Starting from the standard module, this covers every
-tensor power of the standard module and every module that embeds in a tensor power, such as the
-exterior and symmetric powers in characteristic zero.
+The *lattice of vector weights* is the $`\mathbb{Z}`-span of the coordinate functionals
+$`\varepsilon_i`, the weights of the standard module. In coordinates it consists of the weights with
+integer coordinates. It is the root lattice of type $`B`, whose short roots are the
+$`\pm\varepsilon_i`. Having only vector weights is preserved by the constructions that add weights
+or forget them: a tensor product of two finite-dimensional triangularizable modules whose weights
+are vector weights again has only vector weights ({name}`TauCeti.exists_mem_weight_tensorProduct`),
+and so does every module that embeds in one of them
+({name (scope := "TauCeti.Algebra.Lie.Weights.Basic")}`LieModuleHom.exists_mem_weight_of_injective`).
+Both hold for any additively closed set of linear forms in place of the vector weights. Starting
+from the standard module, this covers every tensor power of the standard module and every module
+that embeds in a tensor power, such as the exterior and symmetric powers in characteristic zero.
 
 The point of the lattice is what lies outside it: in characteristic zero and positive rank, the
-weights `½(±ε₁ ± ⋯ ± εₗ)` of the spin module are not vector weights, so the spin module occurs in
-no such construction.
+weights $`\tfrac{1}{2}(\pm\varepsilon_1 \pm \cdots \pm \varepsilon_l)` of the spin module are not
+vector weights, so the spin module occurs in no such construction.
 
 ## Main definitions
 
-* `TauCeti.typeBVectorWeightLattice`: the lattice of vector weights, the `ℤ`-span of the
-  coordinate functionals `εᵢ`.
+* {forward}`TauCeti.typeBVectorWeightLattice`: the lattice of vector weights, the $`\mathbb{Z}`-span
+  of the coordinate functionals $`\varepsilon_i`.
 
 ## Main results
 
-* `TauCeti.mem_typeBVectorWeightLattice_iff`: the vector weights are the weights with integer
-  coordinates.
-* `TauCeti.lie_typeBDiagonalCartan_single`: the diagonal Cartan acts on each standard basis vector
-  by its coordinate weight `TauCeti.typeBCoordinateWeight`.
-* `TauCeti.genWeightSpace_typeBStandard_ne_bot_iff`: the weights of the standard module are `0`
-  and the `±εᵢ`.
-* `TauCeti.typeBCoordinateWeight_mem_typeBVectorWeightLattice`: they are vector weights.
-* `LieModule.Weight.exists_mem_typeBVectorWeightLattice_standard`: every weight of the standard
-  module is a vector weight.
+* {forward}`TauCeti.mem_typeBVectorWeightLattice_iff`: the vector weights are the weights with
+  integer coordinates.
+* {forward}`TauCeti.lie_typeBDiagonalCartan_single`: the diagonal Cartan acts on each standard basis
+  vector by its coordinate weight {name}`TauCeti.typeBCoordinateWeight`.
+* {forward}`TauCeti.genWeightSpace_typeBStandard_ne_bot_iff`: the weights of the standard module are
+  $`0` and the $`\pm\varepsilon_i`.
+* {forward}`TauCeti.typeBCoordinateWeight_mem_typeBVectorWeightLattice`: they are vector weights.
+* {forward}`LieModule.Weight.exists_mem_typeBVectorWeightLattice_standard`: every weight of the
+  standard module is a vector weight.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 19 and §20.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 19 and §20.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 public section
@@ -70,9 +75,9 @@ variable (K : Type u) [CommRing K] (ι : Type v) [Fintype ι] [DecidableEq ι]
 
 /-! ### The lattice of vector weights -/
 
-/-- The **lattice of vector weights** of the split odd orthogonal Lie algebra: the `ℤ`-span of the
-coordinate functionals `εᵢ` on its diagonal Cartan, which are the nonzero weights of the standard
-module. It is the root lattice of type `B`. -/
+/-- The *lattice of vector weights* of the split odd orthogonal Lie algebra: the $`\mathbb{Z}`-span
+of the coordinate functionals $`\varepsilon_i` on its diagonal Cartan, which are the nonzero weights
+of the standard module. It is the root lattice of type $`B`. -/
 noncomputable def typeBVectorWeightLattice :
     Submodule ℤ (Module.Dual K (typeBDiagonalCartan K ι)) :=
   Submodule.span ℤ (Set.range (typeBEpsilon (K := K) (ι := ι)))
@@ -86,13 +91,13 @@ theorem typeBWeightEquiv_intCast (m : ι → ℤ) :
   ext A
   simp [typeBEpsilon_apply, typeBWeightEquiv_apply, Finset.sum_apply, zsmul_eq_mul]
 
-/-- The coordinate functional `εᵢ` is a vector weight. -/
+/-- The coordinate functional $`\varepsilon_i` is a vector weight. -/
 @[simp]
 theorem typeBEpsilon_mem_typeBVectorWeightLattice (i : ι) :
     typeBEpsilon i ∈ typeBVectorWeightLattice K ι :=
   Submodule.subset_span ⟨i, rfl⟩
 
-/-- **The vector weights are the weights with integer coordinates.** -/
+/-- *The vector weights are the weights with integer coordinates.* -/
 theorem mem_typeBVectorWeightLattice_iff {φ : Module.Dual K (typeBDiagonalCartan K ι)} :
     φ ∈ typeBVectorWeightLattice K ι ↔
       ∃ m : ι → ℤ, typeBWeightEquiv (K := K) (ι := ι) (fun i ↦ (m i : K)) = φ := by
@@ -101,7 +106,7 @@ theorem mem_typeBVectorWeightLattice_iff {φ : Module.Dual K (typeBDiagonalCarta
 
 /-! ### The weights of the standard module -/
 
-/-- **The diagonal Cartan acts on each standard basis vector by its coordinate weight.** -/
+/-- *The diagonal Cartan acts on each standard basis vector by its coordinate weight.* -/
 theorem lie_typeBDiagonalCartan_single (A : typeBDiagonalCartan K ι) (j : Unit ⊕ ι ⊕ ι) :
     ⁅A, Pi.single j (1 : K)⁆ = typeBCoordinateWeight j A • Pi.single j (1 : K) := by
   obtain ⟨d, rfl⟩ := (typeBDiagonalEquiv (K := K) (ι := ι)).surjective A
@@ -124,8 +129,8 @@ section Field
 
 variable {K : Type u} [Field K] {ι : Type v} [Fintype ι] [DecidableEq ι]
 
-/-- **The weights of the standard module are `0` and the `±εᵢ`**, the weights of its standard
-basis vectors. -/
+/-- *The weights of the standard module are $`0` and the $`\pm\varepsilon_i`*, the weights of its
+standard basis vectors. -/
 @[simp]
 theorem genWeightSpace_typeBStandard_ne_bot_iff (χ : typeBDiagonalCartan K ι → K) :
     genWeightSpace (Unit ⊕ ι ⊕ ι → K) χ ≠ ⊥ ↔ ∃ j, (typeBCoordinateWeight j : _ → K) = χ := by

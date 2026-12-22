@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Coordinates
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a diagonal basis in the even orthogonal Lie algebra
 
-When doubling has trivial kernel, an arbitrary basis of the diagonal coordinates extends to a
-basis of the native even orthogonal module by retaining the off-diagonal difference-root
-matrices and both sum-root families. Only the diagonal coordinates change. The type-D
-specialization to the simple-coroot basis is `TauCeti.TypeDStd.pinnedRootBasis` in
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Basis`.
+When doubling has trivial kernel, an arbitrary basis of the diagonal coordinates extends to a basis
+of the native even orthogonal module by retaining the off-diagonal difference-root matrices and both
+sum-root families. Only the diagonal coordinates change. The type-D specialization to the
+simple-coroot basis is
+{name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Basis")}`TauCeti.TypeDStd.pinnedRootBasis`
+in {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Basis`.
 
 ## Main declarations
 
-* `TauCeti.TypeDStd.basisOfDiagonal`: the extended basis.
-* `TauCeti.TypeDStd.basisOfDiagonal_diagonal`: its diagonal slots are the diagonal Cartan
-  elements `typeDDiagonalEquiv (b i)`.
-* `TauCeti.TypeDStd.basisOfDiagonal_inl_of_ne`, `basisOfDiagonal_inr_inl`,
-  `basisOfDiagonal_inr_inr`: the off-diagonal slots keep the root generators.
+* {forward}`TauCeti.TypeDStd.basisOfDiagonal`: the extended basis.
+* {forward}`TauCeti.TypeDStd.basisOfDiagonal_diagonal`: its diagonal slots are the diagonal Cartan
+  elements $`\operatorname{typeDDiagonalEquiv}(b(i))`.
+* {forward}`TauCeti.TypeDStd.basisOfDiagonal_inl_of_ne`,
+  {forward (full := TauCeti.TypeDStd.basisOfDiagonal_inr_inl)}`basisOfDiagonal_inr_inl`,
+  {forward (full := TauCeti.TypeDStd.basisOfDiagonal_inr_inr)}`basisOfDiagonal_inr_inr`: the
+  off-diagonal slots keep the root generators.
 -/
 
 public section
@@ -108,7 +114,7 @@ private theorem basisOfDiagonal_repr (h2 : ∀ x : R, x + x = 0 → x = 0)
       diagonalChangeEquiv b.equivFun (rootEntryEquiv h2 X) p := by
   rw [basisOfDiagonal, Module.Basis.ofEquivFun_repr_apply, LinearEquiv.trans_apply]
 
-/-- The diagonal coefficients are the coefficients of the upper-left diagonal in `b`. -/
+/-- The diagonal coefficients are the coefficients of the upper-left diagonal in {lean}`b`. -/
 @[simp]
 theorem basisOfDiagonal_repr_diagonal (h2 : ∀ x : R, x + x = 0 → x = 0)
     (b : Module.Basis ι R (ι → R)) (X : LieAlgebra.Orthogonal.typeD ι R) (i : ι) :
@@ -199,7 +205,7 @@ theorem basisOfDiagonal_inr_inr (h2 : ∀ x : R, x + x = 0 → x = 0)
     basisOfDiagonal h2 b (.inr (.inr p)) = negSumRootGenerator p.val.2 p.val.1 := by
   rw [basisOfDiagonal_eq_rootEntryBasis _ _ _ fun _ => Sum.inr_ne_inl, rootEntryBasis_inr_inr]
 
-/-- The matrix of a diagonal basis vector is `diag(b i, -(b i))`. -/
+/-- The matrix of a diagonal basis vector is $`\operatorname{diag}(b(i), -(b(i)))`. -/
 theorem val_basisOfDiagonal_diagonal (h2 : ∀ x : R, x + x = 0 → x = 0)
     (b : Module.Basis ι R (ι → R)) (i : ι) :
     (basisOfDiagonal h2 b (.inl (i, i))).val = typeDDiagonalMatrix (b i) := by
@@ -229,7 +235,7 @@ theorem val_basisOfDiagonal_diagonal (h2 : ∀ x : R, x + x = 0 → x = 0)
   rw [basisOfDiagonal_apply, val_rootEntryEquiv_symm, hA, hB, hC, Matrix.ofStrictUpper_zero,
     Matrix.diagonal_transpose, typeDDiagonalMatrix_eq_fromBlocks]
 
-/-- A diagonal basis vector is the diagonal Cartan element with upper diagonal `b i`. -/
+/-- A diagonal basis vector is the diagonal Cartan element with upper diagonal {lean}`b i`. -/
 @[simp]
 theorem basisOfDiagonal_diagonal (h2 : ∀ x : R, x + x = 0 → x = 0)
     (b : Module.Basis ι R (ι → R)) (i : ι) :

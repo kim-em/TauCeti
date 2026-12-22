@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Free base change of the generated positive spin subgroup
 
@@ -24,14 +26,15 @@ the integral toral closure.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26–28.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26–28.
 
-The construction follows the positive Geck comparison in
-`SimplyConnectedRootDatum.GeckLattice.Positive.Generated.BaseChange`,
-using the full spin-carrier generator comparisons in `Generated.Basic`, the common-kernel
-base-change construction in `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free`, and the
-quotient-transport constructions in `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`.
+The construction follows the positive Geck comparison in the module
+SimplyConnectedRootDatum.GeckLattice.Positive.Generated.BaseChange, using the full spin-carrier
+generator comparisons in {module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Basic`,
+the common-kernel base-change construction in
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free`, and the quotient-transport
+constructions in {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`.
 -/
 
 public section

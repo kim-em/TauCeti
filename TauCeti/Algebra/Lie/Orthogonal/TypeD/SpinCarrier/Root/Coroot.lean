@@ -11,6 +11,9 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Differential
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-coroot differentials of the integral type-D spin carrier
@@ -23,25 +26,30 @@ These Cartan vectors form a basis of the tangent image of the closed weight toru
 This identifies the coroot normalization required to compare the root parametrizations with a
 pinning. It asserts neither maximality of the weight torus nor exhaustion of adjoint root spaces.
 The carrier is not identified with an independently pinned simply connected group scheme of type
-`Dₙ`; constructions transfer to that group only along such an identification.
+$`D_n`; constructions transfer to that group only along such an identification.
 
 ## Main declarations
 
-* `corootCocharacter`: the cocharacter obtained by evaluating a fundamental-weight coordinate.
-* `tangentMatrix_derivationComp_corootCocharacter`: its diagonal weight-pairing formula.
-* `cartanVector_eq_derivationComp_corootCocharacter`: the opposite-root bracket normalization.
-* `range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span`: the toral tangent image.
-* `cartanBasis`: a basis of that image, expressed as the span of the Cartan vectors.
+* {forward (full := TauCeti.TypeDSpinCarrier.corootCocharacter)}`corootCocharacter`: the cocharacter
+  obtained by evaluating a fundamental-weight coordinate.
+* {forward (full := TauCeti.TypeDSpinCarrier.tangentMatrix_derivationComp_corootCocharacter)}`tangentMatrix_derivationComp_corootCocharacter`:
+  its diagonal weight-pairing formula.
+* {forward (full := TauCeti.TypeDSpinCarrier.cartanVector_eq_derivationComp_corootCocharacter)}`cartanVector_eq_derivationComp_corootCocharacter`:
+  the opposite-root bracket normalization.
+* {forward (full := TauCeti.TypeDSpinCarrier.range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span)}`range_derivationCompLieHom_weightTorusIntegralCoordinateMap_eq_span`:
+  the toral tangent image.
+* {forward (full := TauCeti.TypeDSpinCarrier.cartanBasis)}`cartanBasis`: a basis of that image,
+  expressed as the span of the Cartan vectors.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21.1.
 
 The cocharacter and tangent-basis interface follows
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`. The matrix calculation uses the general
-represented weight-torus differential and the integral spin root matrices.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`. The matrix calculation uses
+the general represented weight-torus differential and the integral spin root matrices.
 -/
 
 public section
@@ -58,7 +66,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (n : ℕ) (hn : 4 ≤ n) {B : Type v} [CommRing B]
 
-/-- The simple coroot cocharacter evaluates the `i`-th fundamental-weight coordinate and
+/-- The simple coroot cocharacter evaluates the {lean}`i`-th fundamental-weight coordinate and
 includes the weight torus into the integral spin carrier. -/
 def corootCocharacter (i : Fin n) :
     (GeneralLinear.coordinateHopfAlgebra ℤ (dimension n) ⧸ (definingIdeal n hn).toIdeal)

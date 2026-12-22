@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.DeterminantOne
 
 import TauCeti.Data.Fin.PartialProd
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type A weight torus and its maximality on field-valued points
@@ -19,17 +22,17 @@ diagonal subgroup, so they form a maximal commutative subgroup of the carrier po
 
 ## Main declarations
 
-* `TauCeti.SlStd.centralizer_range_weightTorusPoints_eq_diagonalPoints`: over an infinite field,
-  the centralizer of the weight torus is the determinant-one diagonal subgroup.
-* `TauCeti.SlStd.range_weightTorusPoints_eq_diagonalPoints`: the weight torus consists of all
-  determinant-one diagonal carrier points.
-* `TauCeti.SlStd.eq_range_weightTorusPoints_of_le_of_isMulCommutative`: the weight torus is maximal
-  among commutative subgroups of the carrier points over an infinite field.
+* {forward}`TauCeti.SlStd.centralizer_range_weightTorusPoints_eq_diagonalPoints`: over an infinite
+  field, the centralizer of the weight torus is the determinant-one diagonal subgroup.
+* {forward}`TauCeti.SlStd.range_weightTorusPoints_eq_diagonalPoints`: the weight torus consists of
+  all determinant-one diagonal carrier points.
+* {forward}`TauCeti.SlStd.eq_range_weightTorusPoints_of_le_of_isMulCommutative`: the weight torus is
+  maximal among commutative subgroups of the carrier points over an infinite field.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §7.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§15.3 and 16.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §7.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§15.3 and 16.1.
 -/
 
 public section
@@ -42,8 +45,8 @@ noncomputable section
 
 variable (r : ℕ)
 
-/-- The character of the standard weight at coordinate `k` is the quotient of the adjacent torus
-parameters. Missing factors at the two ends are interpreted as one. -/
+/-- The character of the standard weight at coordinate {lean}`k` is the quotient of the adjacent
+torus parameters. Missing factors at the two ends are interpreted as one. -/
 theorem torusCharacter_weight (K : Type u) [CommRing K]
     (s : Fin r → Kˣ) (k : Fin (r + 1)) :
     torusCharacter s (weight r k) =
@@ -115,7 +118,7 @@ theorem torusCharacter_partialProd {K : Type u} [CommRing K]
 def diagonalPoints (K : Type u) [CommRing K] : Subgroup (points r K) :=
   (diagonalTorus K (r + 1)).comap (points r K).subtype
 
-/-- A carrier point lies in `diagonalPoints` exactly when its ambient matrix is diagonal. -/
+/-- A carrier point lies in {name}`diagonalPoints` exactly when its ambient matrix is diagonal. -/
 @[simp]
 theorem mem_diagonalPoints_iff {K : Type u} [CommRing K] {g : points r K} :
     g ∈ diagonalPoints r K ↔ g.val.val.IsDiag := by
@@ -186,8 +189,8 @@ theorem centralizer_range_weightTorusPoints_eq_diagonalPoints
   centralizer_range_weightTorusPoints_eq_diagonalPoints_of_weightChar_weight_injective r K
     (weightChar_injective.comp (weight_injective r))
 
-/-- **Over a commutative ring, the standard weight torus consists of all diagonal carrier
-points.** Thus every diagonal carrier point admits a standard weight-torus parametrization. -/
+/-- *Over a commutative ring, the standard weight torus consists of all diagonal carrier
+points.* Thus every diagonal carrier point admits a standard weight-torus parametrization. -/
 @[simp]
 theorem range_weightTorusPoints_eq_diagonalPoints (K : Type u) [CommRing K] :
     (weightTorusPoints r K).range = diagonalPoints r K := by
@@ -209,7 +212,7 @@ theorem range_weightTorusPoints_eq_diagonalPoints (K : Type u) [CommRing K] :
     rw [coe_weightTorusPoints_partialProd r t hprod, ht]
 
 /-- If its weight characters are distinct over a ring without zero divisors, the standard weight
-torus is maximal among commutative subgroups of the type `A_r` carrier. -/
+torus is maximal among commutative subgroups of the type $`A_r` carrier. -/
 theorem eq_range_weightTorusPoints_of_weightChar_weight_injective_of_le_of_isMulCommutative
     (K : Type u) [CommRing K] [IsCancelMulZero K]
     (hchar : Function.Injective (weightChar K ∘ weight r))
@@ -220,8 +223,8 @@ theorem eq_range_weightTorusPoints_of_weightChar_weight_injective_of_le_of_isMul
     ((centralizer_range_weightTorusPoints_eq_diagonalPoints_of_weightChar_weight_injective
       r K hchar).trans (range_weightTorusPoints_eq_diagonalPoints r K).symm) hle
 
-/-- **The standard weight torus is maximal among commutative subgroups of the type `A_r`
-carrier over an infinite field.** -/
+/-- *The standard weight torus is maximal among commutative subgroups of the type $`A_r`
+carrier over an infinite field.* -/
 theorem eq_range_weightTorusPoints_of_le_of_isMulCommutative
     (K : Type u) [Field K] [Infinite K]
     (H : Subgroup (points r K)) [IsMulCommutative H]

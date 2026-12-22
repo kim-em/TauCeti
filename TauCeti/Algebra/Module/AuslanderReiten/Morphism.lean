@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Module.AuslanderReiten.Transpose
 public import TauCeti.Algebra.Module.Projective.Schanuel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of Auslander–Bridger transposes
@@ -17,24 +20,26 @@ reverse composition. Every map between modules lifts to a square between their p
 presentations.
 
 Different lifts of the same module map need not induce equal maps of transposes. Their difference
-factors through `Hom_A(P₁, A)`, where `P₁` is the source of the first presenting arrow. The same
-factorization holds for a lift of a module map factoring through a projective. For finitely
-generated projective `P₁`, its dual is finitely generated projective over `Aᵐᵒᵖ`; thus these
-factorizations are the lift independence and the vanishing on projective factorizations needed
-to define the transpose on stable morphisms.
+factors through $`\operatorname{Hom}_A(P_1, A)`, where $`P_1` is the source of the first presenting
+arrow. The same factorization holds for a lift of a module map factoring through a projective. For
+finitely generated projective $`P_1`, its dual is finitely generated projective over $`A^{mop}`;
+thus these factorizations are the lift independence and the vanishing on projective factorizations
+needed to define the transpose on stable morphisms.
 
 ## Main results
 
-* `TauCeti.AuslanderReitenTranspose.map`: the contravariant map induced by a presentation square.
-* `TauCeti.exists_lift_projective_presentation`: a module map lifts to projective presentations.
-* `TauCeti.AuslanderReitenTranspose.exists_map_sub_eq_mk_comp`: two lifts of the same module map
-  differ through the dual of the first projective.
-* `TauCeti.AuslanderReitenTranspose.exists_map_eq_mk_comp_of_factor`: a lift of a map factoring
-  through a projective induces a map factoring through that dual.
+* {forward}`TauCeti.AuslanderReitenTranspose.map`: the contravariant map induced by a presentation
+  square.
+* {name}`TauCeti.exists_lift_projective_presentation`: a module map lifts to projective
+  presentations.
+* {forward}`TauCeti.AuslanderReitenTranspose.exists_map_sub_eq_mk_comp`: two lifts of the same
+  module map differ through the dual of the first projective.
+* {forward}`TauCeti.AuslanderReitenTranspose.exists_map_eq_mk_comp_of_factor`: a lift of a map
+  factoring through a projective induces a map factoring through that dual.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
 -/
 
 public section
@@ -52,8 +57,9 @@ variable {P₀ P₁ Q₀ Q₁ : Type*}
   [AddCommMonoid Q₀] [Module A Q₀] [AddCommMonoid Q₁] [Module A Q₁]
   {p : P₁ →ₗ[A] P₀} {q : Q₁ →ₗ[A] Q₀}
 
-/-- A commutative square from `p` to `q` induces an opposite-linear map from `Tr q` to `Tr p`.
-On functional representatives it is precomposition with the map between the sources. -/
+/-- A commutative square from {lean}`p` to {lean}`q` induces an opposite-linear map from
+$`\operatorname{Tr} q` to $`\operatorname{Tr} p`. On functional representatives it is precomposition
+with the map between the sources. -/
 def map (f₀ : P₀ →ₗ[A] Q₀) (f₁ : P₁ →ₗ[A] Q₁) (hf : f₀ ∘ₗ p = q ∘ₗ f₁) :
     AuslanderReitenTranspose q →ₗ[Aᵐᵒᵖ] AuslanderReitenTranspose p :=
   lift q (mk p ∘ₗ f₁.lcomp Aᵐᵒᵖ A) fun φ => by
@@ -127,8 +133,8 @@ variable {P₀ P₁ Q₀ Q₁ : Type*}
   {N : Type*} [AddCommGroup N] [Module A N] {ρ : Q₀ →ₗ[A] N}
 
 /-- Two presentation squares inducing the same map after augmentation have transpose maps
-whose difference factors through the dual of `P₁`, with the final factor the quotient map.
-When `P₁` is finite projective, this is independence on stable morphisms. -/
+whose difference factors through the dual of {lean}`P₁`, with the final factor the quotient map.
+When {lean}`P₁` is finite projective, this is independence on stable morphisms. -/
 theorem exists_map_sub_eq_mk_comp [Module.Projective A P₀]
     (hq : Function.Exact q ρ) (f₀ g₀ : P₀ →ₗ[A] Q₀) (f₁ g₁ : P₁ →ₗ[A] Q₁)
     (hf : f₀ ∘ₗ p = q ∘ₗ f₁) (hg : g₀ ∘ₗ p = q ∘ₗ g₁)
@@ -157,7 +163,7 @@ theorem exists_map_sub_eq_mk_comp [Module.Projective A P₀]
   rw [hrep, map_sub, map_sub, mk_lcomp, sub_zero]
 
 /-- If a module map factors through a projective, any lift to presentations induces a transpose
-map factoring through the dual of `P₁`. No minimality or finiteness is required. -/
+map factoring through the dual of {lean}`P₁`. No minimality or finiteness is required. -/
 theorem exists_map_eq_mk_comp_of_factor [Module.Projective A P₀]
     {M C : Type*} [AddCommMonoid M] [Module A M] [AddCommMonoid C] [Module A C]
     [Module.Projective A C] {π : P₀ →ₗ[A] M}

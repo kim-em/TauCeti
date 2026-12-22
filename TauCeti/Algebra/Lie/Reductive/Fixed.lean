@@ -10,26 +10,29 @@ public import TauCeti.Algebra.Lie.Solvable.Basic
 public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 import TauCeti.Algebra.Lie.Reductive.Decomposition
 import TauCeti.LinearAlgebra.FixedSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central and derived parts of fixed reductive Lie algebras
 
-An automorphism of a Lie algebra `L` whose centre and derived ideal are complementary
-(`L = Z(L) ⊕ [L, L]`) preserves both summands. Consequently a fixed vector has a unique
+An automorphism of a Lie algebra $`L` whose centre and derived ideal are complementary
+($`L = Z(L) \oplus [L, L]`) preserves both summands. Consequently a fixed vector has a unique
 decomposition into a fixed central vector and a fixed vector of the ambient derived ideal
-(`LieEquiv.existsUnique_fixed_center_add_fixed_derivedSeries_of_isCompl`), the fixed subalgebra
-splits as the supremum of its central and derived parts
-(`LieEquiv.fixedSubalgebra_eq_sup_inf_center_inf_derivedSeries`), and addition gives a Lie algebra
-equivalence from the product of these two fixed subalgebras to the full fixed algebra
-(`LieEquiv.fixedCenterDerivedEquivOfIsCompl`).
+({forward}`LieEquiv.existsUnique_fixed_center_add_fixed_derivedSeries_of_isCompl`), the fixed
+subalgebra splits as the supremum of its central and derived parts
+({forward}`LieEquiv.fixedSubalgebra_eq_sup_inf_center_inf_derivedSeries`), and addition gives a Lie
+algebra equivalence from the product of these two fixed subalgebras to the full fixed algebra
+({forward}`LieEquiv.fixedCenterDerivedEquivOfIsCompl`).
 
 This keeps the fixed central summand separate from a presentation of the remaining fixed
-algebra. The latter is the fixed part of the **ambient** derived ideal, not by definition the
+algebra. The latter is the fixed part of the *ambient* derived ideal, not by definition the
 derived ideal of the fixed algebra. No finite-order hypothesis on the automorphism is needed.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §19.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §19.
 -/
 
 public section
@@ -89,8 +92,8 @@ private theorem coe_fixedCenterDerivedLinearEquiv_apply (e : L ≃ₗ⁅R⁆ L)
   rw [fixedCenterDerivedLinearEquiv, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply]
   simp
 
-/-- When `L = Z(L) ⊕ [L, L]`, addition identifies the fixed algebra with the product of its fixed
-central part and the fixed part of the ambient derived ideal. -/
+/-- When $`L = Z(L) \oplus [L, L]`, addition identifies the fixed algebra with the product of its
+fixed central part and the fixed part of the ambient derived ideal. -/
 noncomputable def fixedCenterDerivedEquivOfIsCompl (e : L ≃ₗ⁅R⁆ L)
     (h : IsCompl (center R L) (derivedSeries R L 1)) :
     (↥(e.toLieHom.fixedSubalgebra ⊓ (center R L).toLieSubalgebra) ×
@@ -130,7 +133,7 @@ theorem fixedCenterDerivedEquivOfIsCompl_symm_add (e : L ≃ₗ⁅R⁆ L)
   rw [← fixedCenterDerivedEquivOfIsCompl_apply e h, LieEquiv.apply_symm_apply]
 
 /-- Every fixed vector has a unique decomposition into a fixed central vector and a fixed
-vector in the ambient derived ideal, whenever `L = Z(L) ⊕ [L, L]`. -/
+vector in the ambient derived ideal, whenever $`L = Z(L) \oplus [L, L]`. -/
 theorem existsUnique_fixed_center_add_fixed_derivedSeries_of_isCompl (e : L ≃ₗ⁅R⁆ L)
     (h : IsCompl (center R L) (derivedSeries R L 1)) (x : e.toLieHom.fixedSubalgebra) :
     ∃! p : (center R L) × derivedSeries R L 1,
@@ -144,7 +147,7 @@ theorem existsUnique_fixed_center_add_fixed_derivedSeries_of_isCompl (e : L ≃�
   apply (LieIdeal.prodEquivOfIsCompl (center R L) (derivedSeries R L 1) h).injective
   simpa [p] using hq.2.2.trans (e.fixedCenterDerivedEquivOfIsCompl_symm_add h x).symm
 
-/-- When `L = Z(L) ⊕ [L, L]`, the fixed subalgebra splits as the supremum of its central and
+/-- When $`L = Z(L) \oplus [L, L]`, the fixed subalgebra splits as the supremum of its central and
 derived parts. -/
 theorem fixedSubalgebra_eq_sup_inf_center_inf_derivedSeries (e : L ≃ₗ⁅R⁆ L)
     (h : IsCompl (center R L) (derivedSeries R L 1)) :

@@ -9,17 +9,19 @@ import Mathlib.NumberTheory.Real.GoldenRatio
 import TauCeti.Algebra.LinearRecurrence.Nondegenerate
 import TauCeti.NumberTheory.LucasSequence.Specializations
 
+set_option doc.verso true
+
 /-!
 # The Fibonacci recurrence is nondegenerate
 
-A check of the nondegeneracy API of `TauCeti.Algebra.LinearRecurrence.Nondegenerate` on the
-Fibonacci recurrence `Real.fibRec`, whose characteristic roots are the golden ratio and its
+A check of the nondegeneracy API of {module}`TauCeti.Algebra.LinearRecurrence.Nondegenerate` on the
+Fibonacci recurrence {name}`Real.fibRec`, whose characteristic roots are the golden ratio and its
 conjugate. It lives apart from the generic nondegeneracy module so that the latter does not
 import the real golden-ratio theory.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), Chapter 8,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), Chapter 8,
   §8.4, pp. 172–175.
 -/
 

@@ -11,11 +11,13 @@ public import Mathlib.Algebra.Lie.Classical
 
 import TauCeti.Data.Fin.Rev
 
+set_option doc.verso true
+
 /-!
 # The pinned type-A Lie graph automorphism
 
 Conjugating negative transpose by the existing signed reversal matrix
-`TauCeti.typeAGraphConjugator` gives the pinned type-A Lie graph automorphism over any
+{name}`TauCeti.typeAGraphConjugator` gives the pinned type-A Lie graph automorphism over any
 commutative ring.
 
 The Tau Ceti PR #4951 by mccorvie-agent constructed the same map using

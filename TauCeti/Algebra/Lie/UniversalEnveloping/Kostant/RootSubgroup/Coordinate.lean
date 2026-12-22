@@ -8,37 +8,41 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coordinates for Kostant root subgroups
 
-Let `M` be a Kostant-stable integral lattice in a rational representation. A finite basis
-`b : Basis η ℤ M` gives every scalar extension `A ⊗[ℤ] M` the base-changed basis
-`b.baseChange A`. This file expresses the divided-power root subgroup action in that basis,
-as an invertible matrix over `A` indexed by `η`.
+Let $`M` be a Kostant-stable integral lattice in a rational representation. A finite
+$`\mathbb{Z}`-basis $`b` of $`M` indexed by $`\eta` (a {name}`Module.Basis`) gives every scalar
+extension $`A \otimes_{\mathbb{Z}} M` the base-changed basis {name}`Module.Basis.baseChange` of $`b`
+to $`A`. This file expresses the divided-power root subgroup
+action in that basis, as an invertible matrix over $`A` indexed by $`\eta`.
 
 The resulting matrices are natural in the commutative value ring. They are the finite-coordinate
 input for the natural transformation whose representing morphism is the root subgroup
-`𝔾ₐ → GLₙ`.
+$`\mathbb{G}_a \to \operatorname{GL}_n`.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix`: the matrix-valued root
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix`: the matrix-valued root
   subgroup attached to a finite integral basis.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_apply`: its entries are the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_apply`: its entries are the
   coordinates of the divided-power exponential on basis vectors.
-* `TauCeti.UniversalEnvelopingAlgebra.map_kostantRootSubgroupMatrix`: matrix coordinates commute
-  with maps of value rings.
-* `TauCeti.UniversalEnvelopingAlgebra.repr_kostantRootSubgroupPoints_baseChange`: the coordinates
-  of a root-subgroup point on a base-changed basis vector.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_eq_sum`: a nilpotent root
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_kostantRootSubgroupMatrix`: matrix coordinates
+  commute with maps of value rings.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.repr_kostantRootSubgroupPoints_baseChange`: the
+  coordinates of a root-subgroup point on a base-changed basis vector.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_eq_sum`: a nilpotent root
   operator exponentiates to the finite sum of its integral divided-power matrices.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -65,8 +69,9 @@ section Pointwise
 
 variable {A : Type*} [CommRing A]
 
-/-- The Kostant root subgroup in matrix coordinates: the monoid homomorphism sending an `A`-point
-to the matrix of its action on `A ⊗[ℤ] M` in the base-changed basis `b.baseChange A`. -/
+/-- The Kostant root subgroup in matrix coordinates: the monoid homomorphism sending an
+{lean}`A`-point to the matrix of its action on $`A \otimes_{\mathbb{Z}} M` in the base-changed basis
+{lean}`b.baseChange A`. -/
 noncomputable def kostantRootSubgroupMatrix :
     WithConv (SymmetricAlgebra ℤ ℤ →ₐ[ℤ] A) →*
       Matrix.GeneralLinearGroup η A :=
@@ -74,7 +79,8 @@ noncomputable def kostantRootSubgroupMatrix :
     (kostantRootSubgroupPoints e h ρ M hM i hnil)
 
 /-- The public unfolding equation for the matrix-valued root subgroup, exposing across the module
-boundary the divided-power action followed by the change to the coordinates of `b.baseChange A`. -/
+boundary the divided-power action followed by the change to the coordinates of
+{lean}`b.baseChange A`. -/
 theorem kostantRootSubgroupMatrix_def :
     kostantRootSubgroupMatrix e h ρ M hM i hnil b =
       (Units.map (LinearMap.toMatrixAlgEquiv (b.baseChange A)).toMonoidHom).comp
@@ -106,9 +112,9 @@ theorem coe_kostantRootSubgroupMatrix
 end Pointwise
 
 omit [Fintype η] [DecidableEq η] in
-/-- The coordinates of a root-subgroup point on a base-changed basis vector: the `r`-th
-coordinate of `xᵢ(t) (1 ⊗ b s)` is the divided-power polynomial in `t` whose coefficients are the
-`r`-th coordinates of the integral divided powers of `b s`. -/
+/-- The coordinates of a root-subgroup point on a base-changed basis vector: the {lean}`r`-th
+coordinate of $`x_i(t) (1 \otimes b s)` is the divided-power polynomial in $`t` whose coefficients
+are the {lean}`r`-th coordinates of the integral divided powers of {lean}`b s`. -/
 theorem repr_kostantRootSubgroupPoints_baseChange {A : Type*} [CommRing A]
     (f : WithConv (SymmetricAlgebra ℤ ℤ →ₐ[ℤ] A)) (r s : η) :
     (b.baseChange A).repr
@@ -142,9 +148,9 @@ theorem integralDividedPower_zero_basis_eq_sum (s : η) :
     simp
   · simp [hrs]
 
-/-- **A nilpotent root-subgroup matrix is the finite divided-power sum.** If `X k` is the
-integral matrix of the `k`th divided power for every `k < d`, and the nilpotency class is at most
-`d`, then evaluation at `t` is `∑ k < d, t ^ k • X k`. -/
+/-- *A nilpotent root-subgroup matrix is the finite divided-power sum.* If $`X(k)` is the
+integral matrix of the $`k`th divided power for every $`k < d`, and the nilpotency class is at most
+{lean}`d`, then evaluation at $`t` is $`\sum_{k < d} t^k \cdot X(k)`. -/
 theorem kostantRootSubgroupMatrix_eq_sum {A : Type*} [CommRing A]
     (d : ℕ) (X : ℕ → Matrix η η ℤ)
     (hclass : nilpotencyClass

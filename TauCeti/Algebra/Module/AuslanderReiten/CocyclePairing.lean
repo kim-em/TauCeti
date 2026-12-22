@@ -8,35 +8,37 @@ module
 public import TauCeti.Algebra.Module.AuslanderReiten.InjectivelyTrivial
 public import TauCeti.Algebra.Module.HomCocycle.Basic
 
+set_option doc.verso true
+
 /-!
 # The Auslander–Reiten pairing on Hom cocycles
 
-For a map `f : P₁ → P₀` between finite projective modules, let `Z` be the maps
-`P₁ → N` vanishing on `ker f`, and let `B` be the maps obtained by precomposition
-with `f`. The Nakayama Hom pairing induces a surjection
+For a map $`f : P_1 \to P_0` between finite projective modules, let $`Z` be the maps
+$`P_1 \to N` vanishing on $`\ker f`, and let $`B` be the maps obtained by precomposition
+with $`f`. The Nakayama Hom pairing induces a surjection
 
-`Hom_A(N, D Tr(f)) → D (Z / B)`.
+$`\operatorname{Hom}_A(N, D \operatorname{Tr}(f)) \to D (Z / B)`.
 
-Its kernel consists exactly of maps extending across an embedding of `N` into an
+Its kernel consists exactly of maps extending across an embedding of $`N` into an
 injective module. Thus quotienting the Hom space by maps through injectives gives
-the dual of the cocycle quotient. Unlike the full Hom cokernel, `Z / B` imposes the
+the dual of the cocycle quotient. Unlike the full Hom cokernel, $`Z / B` imposes the
 cocycle condition required for a projective presentation with nonzero kernel.
 The pairing is defined over a commutative ring; surjectivity and the kernel criterion
-use a field. No minimality or finite-dimensionality of the algebra or `N` is required.
+use a field. No minimality or finite-dimensionality of the algebra or $`N` is required.
 Postcomposition on Hom cocycle classes is dual to precomposition on translate Hom,
 so the pairing is contravariantly natural in the coefficient module.
 
 In presentation-level Auslander–Reiten duality, identifying the cocycle quotient
-with `Ext¹` gives a pairing between extension classes and maps into the translate
+with $`\operatorname{Ext}^1` gives a pairing between extension classes and maps into the translate
 modulo maps through injectives.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 
-The construction uses `TauCeti.nakayamaHomEquiv` and
-`LinearMap.auslanderReitenTranslateEquivKerNakayama`.
+The construction uses {name}`TauCeti.nakayamaHomEquiv` and
+{name}`LinearMap.auslanderReitenTranslateEquivKerNakayama`.
 -/
 
 public section

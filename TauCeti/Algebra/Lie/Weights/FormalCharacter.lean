@@ -19,80 +19,84 @@ public import TauCeti.LinearAlgebra.TensorProduct.Decomposition
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Lie.Submodule.DirectSum
 import TauCeti.Algebra.Lie.Weights.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal character of a finite-dimensional Lie module
 
-Let `L` be a nilpotent Lie algebra over a field `K` acting on a finite-dimensional module `M` with
-linear weights. The **formal character** of `M` is the multiplicity function `χ ↦ dim Mχ`, recorded
-as an element of the integral group algebra `ℤ[Module.Dual K L]` of the dual of `L`: it is the
-generating function of the weight-space dimensions, and the object in which the Weyl character
-formula is an identity.
+Let $`L` be a nilpotent Lie algebra over a field $`K` acting on a finite-dimensional module $`M`
+with linear weights. The *formal character* of $`M` is the multiplicity function
+$`\chi \mapsto \dim M_\chi`, recorded as an element of the integral group algebra
+$`\mathbb{Z}[\operatorname{Dual}_K(L)]` of the dual of $`L`: it is the generating function of the
+weight-space dimensions, and the object in which the Weyl character formula is an identity.
 
-The multiplicities are Mathlib's *generalized* weight spaces `LieModule.genWeightSpace`. Over an
-algebraically closed field of characteristic zero, for the Cartan subalgebra of a Killing-semisimple
-Lie algebra, these are honest simultaneous eigenspaces (`TauCeti.genWeightSpace_eq_weightSpace`), so
-the coefficients really are the honest weight multiplicities; that identification is recorded
-below rather than built into the definition, which needs no semisimplicity.
+The multiplicities are Mathlib's _generalized_ weight spaces {name}`LieModule.genWeightSpace`. Over
+an algebraically closed field of characteristic zero, for the Cartan subalgebra of a
+Killing-semisimple Lie algebra, these are honest simultaneous eigenspaces
+({name}`TauCeti.genWeightSpace_eq_weightSpace`), so the coefficients really are the honest weight
+multiplicities; that identification is recorded below rather than built into the definition, which
+needs no semisimplicity.
 
 ## The group algebra as the carrier
 
-The carrier is `AddMonoidAlgebra ℤ (Module.Dual K L)`, the group algebra of the *whole* dual rather
-than of the weight lattice. Nothing is lost: for a module over a Killing-semisimple Lie algebra
-every coefficient of the character sits at an integral weight
-(`TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`), so the character lands in the
-lattice part of the larger algebra. The convolution product of that algebra is what makes
+The carrier is {name}`AddMonoidAlgebra` over {lean}`ℤ` of {name}`Module.Dual` $`K` $`L`, the group
+algebra of the _whole_ dual rather than of the weight lattice. Nothing is lost: for a module over a
+Killing-semisimple Lie algebra every coefficient of the character sits at an integral weight
+({forward}`TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`), so the character lands in
+the lattice part of the larger algebra. The convolution product of that algebra is what makes
 multiplicativity on tensor products expressible.
 
 ## Main definitions
 
-* `TauCeti.formalCharacter`: the formal character `χ ↦ dim Mχ` of a finite-dimensional module.
+* {forward}`TauCeti.formalCharacter`: the formal character $`\chi \mapsto \dim M_\chi` of a
+  finite-dimensional module.
 
 ## Main results
 
-* `TauCeti.formalCharacter_coeff`: its coefficients are the weight-space dimensions.
-* `TauCeti.formalCharacter_congr`: isomorphic modules have the same formal character.
-* `TauCeti.sum_formalCharacter_coeff_eq_finrank`: when `M` is triangularizable, the coefficients
-  sum to `dim M`, and
-  `TauCeti.formalCharacter_eq_zero_iff` reads off that the character vanishes only for the zero
-  module.
-* `TauCeti.formalCharacter_prod`: **additivity.** The character of a product of modules is the sum
-  of their characters. Its weight-theoretic input is
-  `TauCeti.mem_genWeightSpace_prod_iff`, that a vector lies in a generalized weight space of a
+* {forward}`TauCeti.formalCharacter_coeff`: its coefficients are the weight-space dimensions.
+* {forward}`TauCeti.formalCharacter_congr`: isomorphic modules have the same formal character.
+* {forward}`TauCeti.sum_formalCharacter_coeff_eq_finrank`: when $`M` is triangularizable, the
+  coefficients sum to $`\dim M`, and {forward}`TauCeti.formalCharacter_eq_zero_iff` reads off that
+  the character vanishes only for the zero module.
+* {forward}`TauCeti.formalCharacter_prod`: *additivity.* The character of a product of modules is
+  the sum of their characters. Its weight-theoretic input is
+  {name}`TauCeti.mem_genWeightSpace_prod_iff`, that a vector lies in a generalized weight space of a
   product exactly when both components lie in the corresponding generalized weight spaces, with
-  `TauCeti.genWeightSpace_prod_eq_bot_iff` and
-  `TauCeti.instLinearWeightsProd` the consequences a product of modules needs to have a character
-  at all.
-* `TauCeti.formalCharacter_eq_sum_of_isInternal`: **additivity over an internal decomposition.**
-  The character of a module decomposed internally by finitely many Lie submodules is the sum of
-  their characters, the character being read on a nilpotent Lie subalgebra of the acting algebra.
-* `TauCeti.formalCharacter_eq_add_of_exact`: **additivity on short exact sequences.** The
+  {name}`TauCeti.genWeightSpace_prod_eq_bot_iff` and {name}`TauCeti.instLinearWeightsProd` the
+  consequences a product of modules needs to have a character at all.
+* {forward}`TauCeti.formalCharacter_eq_sum_of_isInternal`: *additivity over an internal
+  decomposition.* The character of a module decomposed internally by finitely many Lie submodules is
+  the sum of their characters, the character being read on a nilpotent Lie subalgebra of the acting
+  algebra.
+* {forward}`TauCeti.formalCharacter_eq_add_of_exact`: *additivity on short exact sequences.* The
   character of the middle module is the sum of the characters of the submodule and quotient.
-* `TauCeti.finrank_genWeightSpace_tensorProduct`: the multiplicity of a tensor-product weight is
-  the convolution of the multiplicities in the two factors.
-* `TauCeti.formalCharacter_tensor`: **multiplicativity.** The character of a tensor product is the
-  product of the characters.
-* `TauCeti.formalCharacter_coeff_eq_finrank_weightSpace`: over an algebraically closed field of
-  characteristic zero, for a Cartan subalgebra of a Killing-semisimple Lie algebra, the coefficients
-  are the *honest* weight multiplicities.
-* `TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`: the character is supported on
-  integral weights.
-* `TauCeti.formalCharacter_coeff_weylGroup_smul`: **Weyl invariance** of the character.
+* {forward}`TauCeti.finrank_genWeightSpace_tensorProduct`: the multiplicity of a tensor-product
+  weight is the convolution of the multiplicities in the two factors.
+* {forward}`TauCeti.formalCharacter_tensor`: *multiplicativity.* The character of a tensor product
+  is the product of the characters.
+* {forward}`TauCeti.formalCharacter_coeff_eq_finrank_weightSpace`: over an algebraically closed
+  field of characteristic zero, for a Cartan subalgebra of a Killing-semisimple Lie algebra, the
+  coefficients are the _honest_ weight multiplicities.
+* {forward}`TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`: the character is supported
+  on integral weights.
+* {forward}`TauCeti.formalCharacter_coeff_weylGroup_smul`: *Weyl invariance* of the character.
 
 ## Implementation notes
 
-The support of the coefficient function is finite because it is contained in the image of the
-finite type `LieModule.Weight K L M` under `LieModule.Weight.toLinear`, so the coefficients are
-assembled with `Finsupp.ofSupportFinite`.
+The support of the coefficient function is finite because it is contained in the image of the finite
+type {name}`LieModule.Weight` (for $`K`, $`L`, $`M`) under {name}`LieModule.Weight.toLinear`, so the
+coefficients are assembled with {name}`Finsupp.ofSupportFinite`.
 
 Additivity for a short exact sequence is proved directly, without choosing a splitting: a
 surjective Lie-module map is surjective on each generalized weight space by
-`TauCeti.genWeightSpaceMap_surjective`, and rank-nullity gives the coefficient identity.
+{name}`TauCeti.genWeightSpaceMap_surjective`, and rank-nullity gives the coefficient identity.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §22.5.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapitre VIII, §7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §22.5.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapitre VIII, §7.
 -/
 
 public section
@@ -146,9 +150,9 @@ private theorem finite_support_finrank_genWeightSpace :
     exact_mod_cast (genWeightSpace_eq_bot_iff_finrank_eq_zero K L M χ).mp h
   exact exists_weight_coe_eq K L M hne
 
-/-- **The formal character** of a finite-dimensional Lie module: the element of the integral group
-algebra of `Module.Dual K L` whose coefficient at `χ` is the dimension of the `χ`-weight space of
-`M`. -/
+/-- *The formal character* of a finite-dimensional Lie module: the element of the integral group
+algebra of {lean}`Module.Dual K L` whose coefficient at $`\chi` is the dimension of the
+$`\chi`-weight space of {lean}`M`. -/
 noncomputable def formalCharacter : AddMonoidAlgebra ℤ (Dual K L) :=
   .ofCoeff (Finsupp.ofSupportFinite _ (finite_support_finrank_genWeightSpace K L M))
 
@@ -171,7 +175,7 @@ theorem formalCharacter_coeff_eq_zero_iff {χ : Dual K L} :
   rw [formalCharacter_coeff, Int.natCast_eq_zero,
     genWeightSpace_eq_bot_iff_finrank_eq_zero]
 
-/-- **The formal character as a sum of basis elements.** Each bundled weight contributes its
+/-- *The formal character as a sum of basis elements.* Each bundled weight contributes its
 generalized weight-space dimension at the corresponding element of the dual. -/
 theorem formalCharacter_eq_sum_single :
     formalCharacter K L M =
@@ -210,8 +214,8 @@ theorem formalCharacter_eq_sum_single :
       · rfl
     · simp
 
-/-- **The formal character is an isomorphism invariant.** An equivalence of Lie modules carries the
-`χ`-weight space of one onto the `χ`-weight space of the other. -/
+/-- *The formal character is an isomorphism invariant.* An equivalence of Lie modules carries the
+$`\chi`-weight space of one onto the $`\chi`-weight space of the other. -/
 theorem formalCharacter_congr {N : Type w₁} [AddCommGroup N] [Module K N] [LieRingModule L N]
     [LieModule K L N] [LinearWeights K L N] [FiniteDimensional K N] (e : M ≃ₗ⁅K,L⁆ N) :
     formalCharacter K L M = formalCharacter K L N := by
@@ -233,9 +237,10 @@ variable (K : Type u) (L : Type v) (M : Type w) [Field K] [LieRing L] [LieAlgebr
   [LieRing.IsNilpotent L] [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   [LinearWeights K L M] [FiniteDimensional K M] [IsTriangularizable K L M]
 
-/-- **The coefficients of the formal character sum to the dimension of the module.** The weight
-spaces are the summands of an internal direct sum decomposition
-(`TauCeti.isInternal_genWeightSpace`), and the character has one coefficient for each weight. -/
+/-- *The coefficients of the formal character sum to the dimension of the module.* The weight spaces
+are the summands of an internal direct sum decomposition
+({name}`TauCeti.isInternal_genWeightSpace`), and the character has one coefficient for each weight.
+-/
 theorem sum_formalCharacter_coeff_eq_finrank :
     ((formalCharacter K L M).coeff.sum fun _ n ↦ n) = (finrank K M : ℤ) := by
   classical
@@ -252,7 +257,7 @@ theorem sum_formalCharacter_coeff_eq_finrank :
   push_cast
   exact Finset.sum_congr rfl fun _ _ ↦ rfl
 
-/-- **The formal character vanishes only for the zero module.** -/
+/-- *The formal character vanishes only for the zero module.* -/
 @[simp]
 theorem formalCharacter_eq_zero_iff : formalCharacter K L M = 0 ↔ finrank K M = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -280,7 +285,7 @@ variable (K : Type u) (L : Type v) (M : Type w) (N : Type w₁) [Field K] [LieRi
 
 variable {K L M N}
 
-/-- **Additivity of the formal character.** The character of a product of two finite-dimensional
+/-- *Additivity of the formal character.* The character of a product of two finite-dimensional
 modules is the sum of their characters. -/
 @[simp]
 theorem formalCharacter_prod :
@@ -292,11 +297,11 @@ end Prod
 
 /-! ### Additivity over an internal decomposition
 
-An `L`-module `M` decomposed internally by Lie submodules has, at every linear form on a nilpotent
-Lie subalgebra `H` of `L`, a weight space that is the direct sum of the weight spaces of the
+An $`L`-module $`M` decomposed internally by Lie submodules has, at every linear form on a nilpotent
+Lie subalgebra $`H` of $`L`, a weight space that is the direct sum of the weight spaces of the
 summands, so the weight multiplicities add. This is the two-algebra statement the highest weight
-theory calls for: the decomposition is by submodules for the whole of `L`, while the character is
-read on a Cartan subalgebra `H`.
+theory calls for: the decomposition is by submodules for the whole of $`L`, while the character is
+read on a Cartan subalgebra $`H`.
 -/
 
 section InternalDirectSum
@@ -311,8 +316,8 @@ variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
 variable [FiniteDimensional K M] [LinearWeights K H M] [∀ i, LinearWeights K H (N i : Type w)]
   [Fintype ι] [DecidableEq ι]
 
-/-- **Formal characters are additive over an internal decomposition into Lie submodules.** The
-`chi`-weight space of the ambient module is the direct sum of the `chi`-weight spaces of the
+/-- *Formal characters are additive over an internal decomposition into Lie submodules.* The
+$`\chi`-weight space of the ambient module is the direct sum of the $`\chi`-weight spaces of the
 summands, so the weight multiplicities add. -/
 theorem formalCharacter_eq_sum_of_isInternal
     (h : DirectSum.IsInternal fun i ↦ (N i).toSubmodule) :
@@ -353,9 +358,9 @@ variable {K : Type u} {L : Type v} {M : Type w} {N : Type w₁} {P : Type*}
   [FiniteDimensional K M] [FiniteDimensional K N] [FiniteDimensional K P]
   [IsTriangularizable K L N]
 
-/-- **Formal characters are additive on short exact sequences.** If `M → N → P` is exact, the
-first map is injective and the second is surjective, then the character of `N` is the sum of the
-characters of `M` and `P`. -/
+/-- *Formal characters are additive on short exact sequences.* If $`M \to N \to P` is exact, the
+first map is injective and the second is surjective, then the character of {lean}`N` is the sum of
+the characters of {lean}`M` and {lean}`P`. -/
 theorem formalCharacter_eq_add_of_exact (f : M →ₗ⁅K,L⁆ N) (g : N →ₗ⁅K,L⁆ P)
     (h : Function.Exact f g) (hf : Function.Injective f) (hg : Function.Surjective g) :
     formalCharacter K L N = formalCharacter K L M + formalCharacter K L P := by
@@ -381,9 +386,9 @@ variable {K : Type u} {L : Type v} {M : Type w} {N : Type w₁} [Field K] [LieRi
   [FiniteDimensional K N] [IsTriangularizable K L N]
 
 open scoped Classical in
-/-- **Weight multiplicities in a tensor product are the convolution of the multiplicities in its
-factors.** The dimension of the generalized `χ`-weight space is the sum of
-`dim Mμ * dim Nν` over the pairs of weights satisfying `μ + ν = χ`.
+/-- *Weight multiplicities in a tensor product are the convolution of the multiplicities in its
+factors.* The dimension of the generalized {lean}`χ`-weight space is the sum of
+$`\dim M_\mu \cdot \dim N_\nu` over the pairs of weights satisfying $`\mu + \nu = \chi`.
 
 The tensor products of the generalized weight spaces form an independent family because the
 generalized weight-space decompositions of both factors are internal; their tensor products
@@ -424,7 +429,7 @@ theorem finrank_genWeightSpace_tensorProduct (χ : Dual K L) :
       LieSubmodule.finrank_toSubmodule]
   · simp only [hp, ite_false]
 
-/-- **Multiplicativity of formal characters.** The formal character of a tensor product is the
+/-- *Multiplicativity of formal characters.* The formal character of a tensor product is the
 product of the formal characters of its two factors. -/
 @[simp]
 theorem formalCharacter_tensor :
@@ -453,27 +458,27 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [IsAlgClosed K]
   {M : Type w} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   [FiniteDimensional K M]
 
-/-- **The coefficients of the formal character are the honest weight multiplicities.** Over a
+/-- *The coefficients of the formal character are the honest weight multiplicities.* Over a
 Cartan subalgebra of a Killing-semisimple Lie algebra the generalized weight spaces are
-simultaneous eigenspaces, by `TauCeti.genWeightSpace_eq_weightSpace`. -/
+simultaneous eigenspaces, by {name}`TauCeti.genWeightSpace_eq_weightSpace`. -/
 theorem formalCharacter_coeff_eq_finrank_weightSpace (χ : Dual K H) :
     (formalCharacter K H M).coeff χ = (finrank K (weightSpace M (χ : H → K)) : ℤ) := by
   rw [formalCharacter_coeff, genWeightSpace_eq_weightSpace]
 
 omit [IsAlgClosed K] in
-/-- **The formal character is supported on integral weights.** A linear form carrying a nonzero
-coefficient is a weight of `M`, and the weights of a finite-dimensional module are integral
-(`TauCeti.isIntegralWeight_of_weight`). -/
+/-- *The formal character is supported on integral weights.* A linear form carrying a nonzero
+coefficient is a weight of {lean}`M`, and the weights of a finite-dimensional module are integral
+({name}`TauCeti.isIntegralWeight_of_weight`). -/
 theorem isIntegralWeight_of_formalCharacter_coeff_ne_zero [IsTriangularizable K H L] {χ : Dual K H}
     (hχ : (formalCharacter K H M).coeff χ ≠ 0) : IsIntegralWeight χ := by
   have hne := (not_congr formalCharacter_coeff_eq_zero_iff).mp hχ
   obtain ⟨w, rfl⟩ := exists_weight_coe_eq K H M hne
   exact isIntegralWeight_of_weight w
 
-/-- **Weyl invariance of the formal character.** The multiplicity of a weight is unchanged by the
-action of the Weyl group of the root system of `H`; this is
-`TauCeti.finrank_weightSpace_weylGroup_smul`, proved directly from the rank-one theory and not from
-Weyl's complete reducibility theorem. -/
+/-- *Weyl invariance of the formal character.* The multiplicity of a weight is unchanged by the
+action of the Weyl group of the root system of {lean}`H`; this is
+{name}`TauCeti.finrank_weightSpace_weylGroup_smul`, proved directly from the rank-one theory and not
+from Weyl's complete reducibility theorem. -/
 theorem formalCharacter_coeff_weylGroup_smul (w : (IsKilling.rootSystem H).weylGroup)
     (χ : Dual K H) :
     (formalCharacter K H M).coeff (w • χ) = (formalCharacter K H M).coeff χ := by

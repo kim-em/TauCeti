@@ -10,32 +10,34 @@ public import TauCeti.Algebra.Module.Nakayama.Hom
 public import TauCeti.Algebra.Module.Injective.Hom
 public import TauCeti.LinearAlgebra.Dual.Annihilator
 
+set_option doc.verso true
+
 /-!
 # Injectively trivial maps into the Auslander–Reiten translate
 
-For an arrow `f : P₁ → P₀` between finite projectives, a map `g : N → D Tr(f)`
-determines a scalar functional on `Hom_A(P₁,N)` by the Nakayama Hom pairing.
-This functional is in the image of dual restriction to `ker f` exactly when `g`
-extends across an embedding of `N` into an injective module.
+For an arrow $`f : P_1 \to P_0` between finite projectives, a map
+$`g : N \to D \operatorname{Tr}(f)` determines a scalar functional on $`\operatorname{Hom}_A(P_1,N)`
+by the Nakayama Hom pairing. This functional is in the image of dual restriction to $`\ker f`
+exactly when $`g` extends across an embedding of $`N` into an injective module.
 
-Equivalently, the functional vanishes on maps `P₁ → N` killing `ker f` exactly
-when `g` factors through that embedding. These maps are the Hom cocycles of a
+Equivalently, the functional vanishes on maps $`P_1 \to N` killing $`\ker f` exactly
+when $`g` factors through that embedding. These maps are the Hom cocycles of a
 projective presentation. The criterion identifies the injectively trivial maps
 that must be quotiented out in Auslander–Reiten duality, without identifying a
-general presentation's Hom cokernel with `Ext¹`.
+general presentation's Hom cokernel with $`\operatorname{Ext}^1`.
 
 No minimality, finite-dimensionality of the algebra, or exactness assumption on
-`f` is required. The injective module can have a different universe from the
-presenting modules; `Small` is the hypothesis used by Mathlib's injective extension
+$`f` is required. The injective module can have a different universe from the
+presenting modules; {name}`Small` is the hypothesis used by Mathlib's injective extension
 property across universes.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 
-The comparison uses `nakayamaHomEquiv` and
-`LinearMap.auslanderReitenTranslateEquivKerNakayama`.
+The comparison uses {name}`TauCeti.nakayamaHomEquiv` and
+{name}`LinearMap.auslanderReitenTranslateEquivKerNakayama`.
 -/
 
 public section

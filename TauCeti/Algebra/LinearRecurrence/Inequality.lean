@@ -6,34 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded solutions of a second-order recurrence inequality
 
-Let `d ≥ 1` and `r` be natural numbers, and let `c : ℕ → ℕ` start at `c 0 = 0` and satisfy
+Let $`d \ge 1` and $`r` be natural numbers, and let $`c : \mathbb{N} \to \mathbb{N}` start at
+$`c(0) = 0` and satisfy
 
-```text
+```
 c (n + 2) + r c n ≥ 1 + d c (n + 1)       for every n.
 ```
 
-If `d² ≥ 4 r`, the characteristic polynomial `X² - d X + r` has real roots `α ≥ β ≥ 0` with
-`α ≥ 1`, and the differences `w n = c (n + 1) - β c n` satisfy `w (n + 1) ≥ α w n + 1 ≥ w n + 1`,
-so `c (n + 1) ≥ w n ≥ n` grows without bound. Hence a bounded such sequence forces `d² < 4 r`.
+If $`d^2 \ge 4 r`, the characteristic polynomial $`X^2 - d X + r` has real roots
+$`\alpha \ge \beta \ge 0` with $`\alpha \ge 1`, and the differences $`w n = c (n + 1) - \beta c n`
+satisfy $`w (n + 1) \ge \alpha w n + 1 \ge w n + 1`, so $`c (n + 1) \ge w n \ge n` grows without
+bound. Hence a bounded such sequence forces $`d^2 < 4 r`.
 
 This is the numerical half of the Golod–Shafarevich inequality: for a finite-dimensional algebra
-with a presentation by `d` generators and `r` relations of degree at least two, the codimensions of
-the powers of the augmentation ideal satisfy this recurrence, and are bounded by the dimension.
+with a presentation by $`d` generators and $`r` relations of degree at least two, the codimensions
+of the powers of the augmentation ideal satisfy this recurrence, and are bounded by the dimension.
 
 ## Main results
 
-* `TauCeti.sq_lt_four_mul_of_forall_add_mul_le`: a bounded sequence of natural numbers with
-  `c 0 = 0` and `1 + d c (n + 1) ≤ c (n + 2) + r c n`, for `d ≥ 1`, forces `d² < 4 r`.
+* {forward}`TauCeti.sq_lt_four_mul_of_forall_add_mul_le`: a bounded sequence of natural numbers with
+  $`c(0) = 0` and $`1 + d c (n + 1) \le c (n + 2) + r c n`, for $`d \ge 1`, forces $`d^2 < 4 r`.
 
 ## References
 
-* E. S. Golod and I. R. Shafarevich, *On the class field tower*, Izv. Akad. Nauk SSSR Ser. Mat.
+* E. S. Golod and I. R. Shafarevich, _On the class field tower_, Izv. Akad. Nauk SSSR Ser. Mat.
   28 (1964).
-* P. Roquette, *On class field towers*, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
+* P. Roquette, _On class field towers_, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
   Number Theory*, Chapter IX, §4.
 -/
 
@@ -41,9 +46,9 @@ public section
 
 namespace TauCeti
 
-/-- **A bounded solution of `c (n + 2) + r c n ≥ 1 + d c (n + 1)` forces `d² < 4 r`.** Let
-`d ≥ 1`, and let `c : ℕ → ℕ` be bounded, with `c 0 = 0` and `1 + d c (n + 1) ≤ c (n + 2) + r c n`
-for every `n`. Then `d² < 4 r`. -/
+/-- *A bounded solution of $`c (n + 2) + r c n \ge 1 + d c (n + 1)` forces $`d^2 < 4 r`.* Let
+$`d \ge 1`, and let $`c : \mathbb{N} \to \mathbb{N}` be bounded, with {lean}`c 0 = 0` and
+$`1 + d c (n + 1) \le c (n + 2) + r c n` for every $`n`. Then $`d^2 < 4 r`. -/
 theorem sq_lt_four_mul_of_forall_add_mul_le {d r : ℕ} (hd : 0 < d) {c : ℕ → ℕ} (h0 : c 0 = 0)
     (hbdd : BddAbove (Set.range c)) (hrec : ∀ n, 1 + d * c (n + 1) ≤ c (n + 2) + r * c n) :
     d ^ 2 < 4 * r := by

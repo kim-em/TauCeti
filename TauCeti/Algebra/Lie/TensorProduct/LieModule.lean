@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of Lie modules
 
-For Lie modules `M` and `N` over a Lie algebra `L`, the swap `m ⊗ n ↦ n ⊗ m` commutes with the
-diagonal actions of `L`, so `TensorProduct.comm` is an isomorphism of Lie modules.
+For Lie modules $`M` and $`N` over a Lie algebra $`L`, the swap $`m \otimes n \mapsto n \otimes m`
+commutes with the diagonal actions of $`L`, so {name}`TensorProduct.comm` is an isomorphism of Lie
+modules.
 
-The tensor-hom adjunction `TensorProduct.LieModule.liftLie` identifies the homomorphisms of Lie
-modules `M → Hom(N, P)` with the homomorphisms `M ⊗ N → P`. Its inverse is currying. Composed with
-the swap, it also identifies the homomorphisms `N → Hom(M, P)` with the homomorphisms `M ⊗ N → P`.
+The tensor-hom adjunction {name}`TensorProduct.LieModule.liftLie` identifies the homomorphisms of
+Lie modules $`M \to \operatorname{Hom}(N, P)` with the homomorphisms $`M \otimes N \to P`. Its
+inverse is currying. Composed with the swap, it also identifies the homomorphisms
+$`N \to \operatorname{Hom}(M, P)` with the homomorphisms $`M \otimes N \to P`.
 
 ## Main definitions
 
-* `TensorProduct.LieModule.comm`: the isomorphism of Lie modules `M ⊗ N ≃ N ⊗ M`.
+* {forward}`TensorProduct.LieModule.comm`: the isomorphism of Lie modules
+  $`M \otimes N \simeq N \otimes M`.
 
 ## Main results
 
-* `TensorProduct.LieModule.liftLie_symm_apply`: the inverse of the tensor-hom adjunction sends a
-  homomorphism `g` to `m ↦ (n ↦ g (m ⊗ n))`.
+* {forward}`TensorProduct.LieModule.liftLie_symm_apply`: the inverse of the tensor-hom adjunction
+  sends a homomorphism $`g` to $`m \mapsto (n \mapsto g (m \otimes n))`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §3, nos. 2 and 3.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §3, nos. 2 and 3.
 -/
 
 public section
@@ -43,8 +49,9 @@ variable {R L M N P : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup P] [Module R P] [LieRingModule L P] [LieModule R L P]
 
 variable (R L M N) in
-/-- **The swap of the tensor factors of two Lie modules** is an isomorphism of Lie modules
-`M ⊗ N ≃ N ⊗ M`. The underlying linear equivalence is `TensorProduct.comm`. -/
+/-- *The swap of the tensor factors of two Lie modules* is an isomorphism of Lie modules
+$`M \otimes N \simeq N \otimes M`. The underlying linear equivalence is {name}`TensorProduct.comm`.
+-/
 def comm : M ⊗[R] N ≃ₗ⁅R,L⁆ N ⊗[R] M :=
   { TensorProduct.comm R M N with
     map_lie' := fun {x t} ↦ by
@@ -68,8 +75,8 @@ theorem comm_symm : (comm R L M N).symm = comm R L N M :=
 theorem comm_comm (t : M ⊗[R] N) : comm R L N M (comm R L M N t) = t :=
   (comm R L M N).symm_apply_apply t
 
-/-- The inverse of the tensor-hom adjunction is currying: a homomorphism `g : M ⊗ N → P` of Lie
-modules corresponds to `m ↦ (n ↦ g (m ⊗ n))`. -/
+/-- The inverse of the tensor-hom adjunction is currying: a homomorphism $`g : M \otimes N \to P` of
+Lie modules corresponds to $`m \mapsto (n \mapsto g (m \otimes n))`. -/
 @[simp]
 theorem liftLie_symm_apply (g : M ⊗[R] N →ₗ⁅R,L⁆ P) (m : M) (n : N) :
     (liftLie R L M N P).symm g m n = g (m ⊗ₜ n) := by

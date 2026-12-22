@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.DiagonalCartan
 public import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-root generators for the split orthogonal Lie algebra of type B
 
 This file constructs integral matrices for both signs of the Bourbaki simple roots in the standard
-split model `LieAlgebra.Orthogonal.typeB ι K`, together with the auxiliary difference-root family
-`εᵢ - εⱼ`. For a difference root, the matrices are the usual paired matrix units. For a short
-root `εᵢ`, Mathlib's form matrix `diag(2, J)` forces the ratio of the two coefficients in each root
-matrix; the integral normalization used here is
+split model {name}`LieAlgebra.Orthogonal.typeB` ι K, together with the auxiliary difference-root
+family $`\varepsilon_i - \varepsilon_j`. For a difference root, the matrices are the usual paired
+matrix units. For a short root $`\varepsilon_i`, Mathlib's form matrix $`\operatorname{diag}(2, J)`
+forces the ratio of the two coefficients in each root matrix; the integral normalization used here
+is
 
-```text
+```
 eᵢ = 2 Eᵢ₀ - E₀,-ᵢ,       fᵢ = E₀,ᵢ - 2 E-ᵢ,₀.
 ```
 
-Thus `[eᵢ, fᵢ]` is `2(Eᵢᵢ - E-ᵢ,-ᵢ)`, the coroot of the short root `εᵢ`. Unlike a difference-root
-operator, `eᵢ` is not square-zero over `ℤ`: its square is twice an integral matrix and its cube
-vanishes. The corresponding
-divided square is made explicit below. These integral divided powers are the data needed to
-exponentiate the root operators over `ℤ` in the type-`B` Chevalley construction.
+Thus $`[e_i, f_i]` is $`2(E_{i,i} - E_{-i,-i})`, the coroot of the short root $`\varepsilon_i`.
+Unlike a difference-root operator, $`e_i` is not square-zero over $`\mathbb{Z}`: its square is twice
+an integral matrix and its cube vanishes. The corresponding divided square is made explicit below.
+These integral divided powers are the data needed to exponentiate the root operators over
+$`\mathbb{Z}` in the type-$`B` Chevalley construction.
 
 The root matrices, coroot matrices, and divided squares are defined over an additive group with one.
 Their product identities hold over a nonassociative ring, and their commutator identities over any
@@ -34,21 +38,23 @@ commutative ring.
 
 ## Main definitions
 
-* `TauCeti.typeBDifferenceRootGenerator`: the root vector for `εᵢ - εⱼ`.
-* `TauCeti.typeBDifferenceCorootGenerator`: its diagonal coroot.
-* `TauCeti.typeBShortRootGenerator`: the root vector for `εᵢ`.
-* `TauCeti.typeBShortCorootGenerator`: its diagonal coroot.
-* `TauCeti.typeBShortRootDividedSquare`: the integral divided square `eᵢ² / 2`.
-* `TauCeti.typeBSimpleRootGenerator`: the Bourbaki-indexed simple-root vectors of `Bₙ₊₁`.
-* `TauCeti.typeBSimpleRootGeneratorFamily`: those vectors and their opposites as one family
-  indexed by `Fin (n + 1) ⊕ Fin (n + 1)`.
+* {forward}`TauCeti.typeBDifferenceRootGenerator`: the root vector for
+  $`\varepsilon_i - \varepsilon_j`.
+* {forward}`TauCeti.typeBDifferenceCorootGenerator`: its diagonal coroot.
+* {forward}`TauCeti.typeBShortRootGenerator`: the root vector for $`\varepsilon_i`.
+* {forward}`TauCeti.typeBShortCorootGenerator`: its diagonal coroot.
+* {forward}`TauCeti.typeBShortRootDividedSquare`: the integral divided square $`e_i^2 / 2`.
+* {forward}`TauCeti.typeBSimpleRootGenerator`: the Bourbaki-indexed simple-root vectors of
+  $`B_{n+1}`.
+* {forward}`TauCeti.typeBSimpleRootGeneratorFamily`: those vectors and their opposites as one family
+  indexed by {forward_lean}`Fin (n + 1) ⊕ Fin (n + 1)`.
 
 ## References
 
-The matrix realization and Bourbaki numbering follow Bourbaki, *Groupes et algèbres de Lie*,
+The matrix realization and Bourbaki numbering follow Bourbaki, _Groupes et algèbres de Lie_,
 Chapters 4--6, Planche II. The integral normalization of the short-root operators is the standard
-one used in Carter, *Simple Groups of Lie Type*, Section 4.2. The ambient split form is Mathlib's
-`LieAlgebra.Orthogonal.JB`.
+one used in Carter, _Simple Groups of Lie Type_, Section 4.2. The ambient split form is Mathlib's
+{name}`LieAlgebra.Orthogonal.JB`.
 -/
 
 public section
@@ -65,14 +71,14 @@ variable {K : Type u}
 variable {ι : Type*} [DecidableEq ι]
 variable {n : ℕ}
 
-/-! ### Difference roots `εᵢ - εⱼ` -/
+/-! ### Difference roots $`\varepsilon_i - \varepsilon_j` -/
 
 section AddGroupWithOne
 
 variable [AddGroupWithOne K]
 
-/-- The ambient root matrix for the long type-`B` root `εᵢ - εⱼ`; the inequality witness
-excludes the degenerate zero-weight case. -/
+/-- The ambient root matrix for the long type-$`B` root $`\varepsilon_i - \varepsilon_j`; the
+inequality witness excludes the degenerate zero-weight case. -/
 def typeBDifferenceRootMatrix (i j : ι) (_hij : i ≠ j) :
     Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   single (.inr (.inl i)) (.inr (.inl j)) 1 -
@@ -85,13 +91,13 @@ theorem typeBDifferenceRootMatrix_def (i j : ι) (hij : i ≠ j) :
         single (.inr (.inr j)) (.inr (.inr i)) 1 :=
   (rfl)
 
-/-- The diagonal coroot matrix paired with the long root `εᵢ - εⱼ`; the inequality witness
-excludes the degenerate zero-weight case. -/
+/-- The diagonal coroot matrix paired with the long root $`\varepsilon_i - \varepsilon_j`; the
+inequality witness excludes the degenerate zero-weight case. -/
 def typeBDifferenceCorootMatrix (i j : ι) (_hij : i ≠ j) :
     Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   typeBDiagonalMatrix (Pi.single i 1 - Pi.single j 1)
 
-/-- The difference coroot matrix as a type-`B` diagonal matrix. -/
+/-- The difference coroot matrix as a type-$`B` diagonal matrix. -/
 theorem typeBDifferenceCorootMatrix_def (i j : ι) (hij : i ≠ j) :
     typeBDifferenceCorootMatrix (K := K) i j hij =
       typeBDiagonalMatrix (Pi.single i 1 - Pi.single j 1) :=
@@ -99,54 +105,56 @@ theorem typeBDifferenceCorootMatrix_def (i j : ι) (hij : i ≠ j) :
 
 /-! ### Short-root matrices and divided squares -/
 
-/-- The ambient root matrix for the short type-`B` root `εᵢ`, with the integral Chevalley
-normalization adapted to the middle coefficient `2` in `LieAlgebra.Orthogonal.JB`. -/
+/-- The ambient root matrix for the short type-$`B` root $`\varepsilon_i`, with the integral
+Chevalley normalization adapted to the middle coefficient $`2` in {name}`LieAlgebra.Orthogonal.JB`.
+-/
 def typeBShortRootMatrix (i : ι) : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   single (.inr (.inl i)) (.inl ()) 2 - single (.inl ()) (.inr (.inr i)) 1
 
-/-- The positive short type-`B` root matrix as `2 Eᵢ₀ - E₀,₋ᵢ`. -/
+/-- The positive short type-$`B` root matrix as $`2 E_{i,0} - E_{0,-i}`. -/
 theorem typeBShortRootMatrix_def (i : ι) :
     typeBShortRootMatrix (K := K) i =
       single (.inr (.inl i)) (.inl ()) 2 - single (.inl ()) (.inr (.inr i)) 1 :=
   (rfl)
 
-/-- The ambient root matrix for the opposite short root `-εᵢ`. -/
+/-- The ambient root matrix for the opposite short root $`-\varepsilon_i`. -/
 def typeBShortNegativeRootMatrix (i : ι) :
     Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   single (.inl ()) (.inr (.inl i)) 1 - single (.inr (.inr i)) (.inl ()) 2
 
-/-- The negative short type-`B` root matrix as `E₀ᵢ - 2 E₋ᵢ,₀`. -/
+/-- The negative short type-$`B` root matrix as $`E_{0,i} - 2 E_{-i,0}`. -/
 theorem typeBShortNegativeRootMatrix_def (i : ι) :
     typeBShortNegativeRootMatrix (K := K) i =
       single (.inl ()) (.inr (.inl i)) 1 - single (.inr (.inr i)) (.inl ()) 2 :=
   (rfl)
 
-/-- The diagonal coroot `2εᵢ` of the short root `εᵢ`, in the standard type-`B` coordinates. -/
+/-- The diagonal coroot $`2\varepsilon_i` of the short root $`\varepsilon_i`, in the standard
+type-$`B` coordinates. -/
 def typeBShortCorootMatrix (i : ι) : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   typeBDiagonalMatrix (2 • Pi.single i 1)
 
-/-- The short coroot matrix as a type-`B` diagonal matrix. -/
+/-- The short coroot matrix as a type-$`B` diagonal matrix. -/
 theorem typeBShortCorootMatrix_def (i : ι) :
     typeBShortCorootMatrix (K := K) i = typeBDiagonalMatrix (2 • Pi.single i 1) :=
   (rfl)
 
-/-- The integral divided square `e_{εᵢ}^{(2)}` of a positive short-root vector. -/
+/-- The integral divided square $`e_{\varepsilon_i}^{(2)}` of a positive short-root vector. -/
 def typeBShortRootDividedSquare (i : ι) :
     Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   -single (.inr (.inl i)) (.inr (.inr i)) 1
 
-/-- The positive short-root divided square as the negative matrix unit `-Eᵢ,₋ᵢ`. -/
+/-- The positive short-root divided square as the negative matrix unit $`-E_{i,-i}`. -/
 theorem typeBShortRootDividedSquare_def (i : ι) :
     typeBShortRootDividedSquare (K := K) i =
       -single (.inr (.inl i)) (.inr (.inr i)) 1 :=
   (rfl)
 
-/-- The integral divided square `f_{εᵢ}^{(2)}` of a negative short-root vector. -/
+/-- The integral divided square $`f_{\varepsilon_i}^{(2)}` of a negative short-root vector. -/
 def typeBShortNegativeRootDividedSquare (i : ι) :
     Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   -single (.inr (.inr i)) (.inr (.inl i)) 1
 
-/-- The negative short-root divided square as the negative matrix unit `-E₋ᵢ,ᵢ`. -/
+/-- The negative short-root divided square as the negative matrix unit $`-E_{-i,i}`. -/
 theorem typeBShortNegativeRootDividedSquare_def (i : ι) :
     typeBShortNegativeRootDividedSquare (K := K) i =
       -single (.inr (.inr i)) (.inr (.inl i)) 1 :=
@@ -154,14 +162,15 @@ theorem typeBShortNegativeRootDividedSquare_def (i : ι) :
 
 /-! ### Bourbaki simple-root matrices -/
 
-/-- The positive simple-root matrices of `Bₙ₊₁` in Bourbaki order. The first `n` nodes are
-the long roots `εⱼ - εⱼ₊₁`, and the last node is the short root `εₙ`. -/
+/-- The positive simple-root matrices of $`B_{n+1}` in Bourbaki order. The first {lean}`n` nodes are
+the long roots $`\varepsilon_j - \varepsilon_{j+1}`, and the last node is the short root
+$`\varepsilon_n`. -/
 def typeBSimpleRootMatrix (i : Fin (n + 1)) :
     Matrix (Unit ⊕ Fin (n + 1) ⊕ Fin (n + 1)) (Unit ⊕ Fin (n + 1) ⊕ Fin (n + 1)) K :=
   Fin.lastCases (typeBShortRootMatrix (Fin.last n))
     (fun j => typeBDifferenceRootMatrix j.castSucc j.succ (ne_of_lt j.castSucc_lt_succ)) i
 
-/-- The negative simple-root matrices of `Bₙ₊₁` in Bourbaki order. -/
+/-- The negative simple-root matrices of $`B_{n+1}` in Bourbaki order. -/
 def typeBSimpleNegativeRootMatrix (i : Fin (n + 1)) :
     Matrix (Unit ⊕ Fin (n + 1) ⊕ Fin (n + 1)) (Unit ⊕ Fin (n + 1) ⊕ Fin (n + 1)) K :=
   Fin.lastCases (typeBShortNegativeRootMatrix (Fin.last n))
@@ -191,7 +200,7 @@ theorem typeBSimpleNegativeRootMatrix_castSucc (j : Fin n) :
       typeBDifferenceRootMatrix j.succ j.castSucc (ne_of_gt j.castSucc_lt_succ) := by
   simp [typeBSimpleNegativeRootMatrix]
 
-/-- The simple coroot matrices of `Bₙ₊₁` in Bourbaki order. -/
+/-- The simple coroot matrices of $`B_{n+1}` in Bourbaki order. -/
 def typeBSimpleCorootMatrix (i : Fin (n + 1)) :
     Matrix (Unit ⊕ Fin (n + 1) ⊕ Fin (n + 1)) (Unit ⊕ Fin (n + 1) ⊕ Fin (n + 1)) K :=
   Fin.lastCases (typeBShortCorootMatrix (Fin.last n))
@@ -280,7 +289,7 @@ theorem typeBDifferenceRootMatrix_lie_differenceRootMatrix_chain (i j k l : ι)
   simp [typeBDifferenceRootMatrix_def, mul_sub, sub_mul, Matrix.single_mul_single_same,
     Matrix.single_mul_single_of_ne, hil, hil.symm]
 
-/-- The bracket of a positive short type-`B` root matrix with a difference-root matrix. -/
+/-- The bracket of a positive short type-$`B` root matrix with a difference-root matrix. -/
 theorem typeBShortRootMatrix_lie_differenceRootMatrix (i k l : ι) (hkl : k ≠ l) :
     ⁅typeBShortRootMatrix (K := K) i, typeBDifferenceRootMatrix (K := K) k l hkl⁆ =
       -(if i = l then typeBShortRootMatrix (K := K) k else 0) := by
@@ -292,7 +301,7 @@ theorem typeBShortRootMatrix_lie_differenceRootMatrix (i k l : ι) (hkl : k ≠ 
   · simp [typeBShortRootMatrix_def, typeBDifferenceRootMatrix_def, mul_sub, sub_mul,
       Matrix.single_mul_single_of_ne, hil, Ne.symm hil]
 
-/-- The bracket of a negative short type-`B` root matrix with a difference-root matrix. -/
+/-- The bracket of a negative short type-$`B` root matrix with a difference-root matrix. -/
 theorem typeBShortNegativeRootMatrix_lie_differenceRootMatrix (i k l : ι) (hkl : k ≠ l) :
     ⁅typeBShortNegativeRootMatrix (K := K) i, typeBDifferenceRootMatrix (K := K) k l hkl⁆ =
       if i = k then typeBShortNegativeRootMatrix (K := K) l else 0 := by
@@ -310,8 +319,8 @@ end Ring
 
 variable [CommRing K] [Fintype ι]
 
-/-- The difference-root matrix sends the basis vector at `+j` to the one at `+i` and the basis
-vector at `-i` to minus the one at `-j`, and kills every other basis vector. -/
+/-- The difference-root matrix sends the basis vector at $`+j` to the one at $`+i` and the basis
+vector at $`-i` to minus the one at $`-j`, and kills every other basis vector. -/
 theorem _root_.Module.Basis.toLinAlgEquiv_typeBDifferenceRootMatrix_apply_basis
     {M : Type*} [AddCommGroup M] [Module K M]
     (bas : Module.Basis (Unit ⊕ ι ⊕ ι) K M) (i j : ι) (hij : i ≠ j)
@@ -332,31 +341,32 @@ theorem typeBDifferenceRootMatrix_mem_typeB (i j : ι) (hij : i ≠ j) :
       Matrix.mul_apply, Matrix.one_apply, Matrix.single_apply, eq_comm, ite_and]
   all_goals grind
 
-/-- The root vector `e_{εᵢ-εⱼ}` in the split type-`B` Lie algebra. -/
+/-- The root vector $`e_{\varepsilon_i-\varepsilon_j}` in the split type-$`B` Lie algebra. -/
 def typeBDifferenceRootGenerator (i j : ι) (hij : i ≠ j) :
     LieAlgebra.Orthogonal.typeB ι K :=
   ⟨typeBDifferenceRootMatrix i j hij, typeBDifferenceRootMatrix_mem_typeB i j hij⟩
 
-/-- The underlying matrix of `typeBDifferenceRootGenerator`. -/
+/-- The underlying matrix of {name}`typeBDifferenceRootGenerator`. -/
 @[simp]
 theorem coe_typeBDifferenceRootGenerator (i j : ι) (hij : i ≠ j) :
     (typeBDifferenceRootGenerator (K := K) i j hij :
       Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) = typeBDifferenceRootMatrix i j hij :=
   (rfl)
 
-/-- The coroot `h_{εᵢ-εⱼ}` of the long root `εᵢ - εⱼ` in the split type-`B` Lie algebra. -/
+/-- The coroot $`h_{\varepsilon_i-\varepsilon_j}` of the long root $`\varepsilon_i - \varepsilon_j`
+in the split type-$`B` Lie algebra. -/
 def typeBDifferenceCorootGenerator (i j : ι) (hij : i ≠ j) : LieAlgebra.Orthogonal.typeB ι K :=
   ⟨typeBDifferenceCorootMatrix i j hij, typeBDiagonalMatrix_mem_typeB _⟩
 
-/-- The underlying matrix of `typeBDifferenceCorootGenerator`. -/
+/-- The underlying matrix of {name}`typeBDifferenceCorootGenerator`. -/
 @[simp]
 theorem coe_typeBDifferenceCorootGenerator (i j : ι) (hij : i ≠ j) :
     (typeBDifferenceCorootGenerator (K := K) i j hij :
       Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) = typeBDifferenceCorootMatrix i j hij :=
   (rfl)
 
-/-- The coroot of the long root `εᵢ - εⱼ` has coordinate vector `εᵢ - εⱼ` in the split diagonal
-Cartan. -/
+/-- The coroot of the long root $`\varepsilon_i - \varepsilon_j` has coordinate vector
+$`\varepsilon_i - \varepsilon_j` in the split diagonal Cartan. -/
 theorem typeBDifferenceCorootGenerator_eq_diagonal (i j : ι) (hij : i ≠ j) :
     typeBDifferenceCorootGenerator (K := K) i j hij =
       ((typeBDiagonalEquiv (K := K) (ι := ι) (Pi.single i 1 - Pi.single j 1) :
@@ -435,22 +445,22 @@ theorem typeBShortNegativeRootMatrix_mem_typeB (i : ι) :
     simp [typeBShortNegativeRootMatrix, LieAlgebra.Orthogonal.JB, LieAlgebra.Orthogonal.JD,
       Matrix.mul_apply, Matrix.one_apply, Matrix.single_apply, eq_comm]
 
-/-- The short-root vector `e_{εᵢ}` in the split type-`B` Lie algebra. -/
+/-- The short-root vector $`e_{\varepsilon_i}` in the split type-$`B` Lie algebra. -/
 def typeBShortRootGenerator (i : ι) : LieAlgebra.Orthogonal.typeB ι K :=
   ⟨typeBShortRootMatrix i, typeBShortRootMatrix_mem_typeB i⟩
 
-/-- The opposite short-root vector `f_{εᵢ} = e_{-εᵢ}`. -/
+/-- The opposite short-root vector $`f_{\varepsilon_i} = e_{-\varepsilon_i}`. -/
 def typeBShortNegativeRootGenerator (i : ι) : LieAlgebra.Orthogonal.typeB ι K :=
   ⟨typeBShortNegativeRootMatrix i, typeBShortNegativeRootMatrix_mem_typeB i⟩
 
-/-- The underlying matrix of `typeBShortRootGenerator`. -/
+/-- The underlying matrix of {name}`typeBShortRootGenerator`. -/
 @[simp]
 theorem coe_typeBShortRootGenerator (i : ι) :
     (typeBShortRootGenerator (K := K) i :
       Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) = typeBShortRootMatrix i :=
   (rfl)
 
-/-- The underlying matrix of `typeBShortNegativeRootGenerator`. -/
+/-- The underlying matrix of {name}`typeBShortNegativeRootGenerator`. -/
 @[simp]
 theorem coe_typeBShortNegativeRootGenerator (i : ι) :
     (typeBShortNegativeRootGenerator (K := K) i :
@@ -482,8 +492,8 @@ theorem typeBShortNegativeRootGenerator_lie_differenceRootGenerator
 
 /-! ### Diagonal action on root generators -/
 
-/-- A split diagonal element acts on the root vector of weight `εᵢ - εⱼ` by that
-weight. -/
+/-- A split diagonal element acts on the root vector of weight $`\varepsilon_i - \varepsilon_j` by
+that weight. -/
 @[simp]
 theorem typeBDiagonalMatrix_lie_differenceRootGenerator (d : ι → K) (i j : ι) (hij : i ≠ j) :
     ⁅(⟨typeBDiagonalMatrix d, typeBDiagonalMatrix_mem_typeB d⟩ :
@@ -496,7 +506,7 @@ theorem typeBDiagonalMatrix_lie_differenceRootGenerator (d : ι → K) (i j : ι
     lie_single_of_mem_diagonalCartan hd, smul_sub]
   simp [sub_eq_add_neg, add_comm]
 
-/-- A split diagonal element acts on the positive short-root vector of weight `εᵢ`. -/
+/-- A split diagonal element acts on the positive short-root vector of weight $`\varepsilon_i`. -/
 @[simp]
 theorem typeBDiagonalMatrix_lie_shortRootGenerator (d : ι → K) (i : ι) :
     ⁅(⟨typeBDiagonalMatrix d, typeBDiagonalMatrix_mem_typeB d⟩ :
@@ -509,7 +519,7 @@ theorem typeBDiagonalMatrix_lie_shortRootGenerator (d : ι → K) (i : ι) :
     lie_single_of_mem_diagonalCartan hd, smul_sub]
   simp
 
-/-- A split diagonal element acts on the negative short-root vector of weight `-εᵢ`. -/
+/-- A split diagonal element acts on the negative short-root vector of weight $`-\varepsilon_i`. -/
 @[simp]
 theorem typeBDiagonalMatrix_lie_shortNegativeRootGenerator (d : ι → K) (i : ι) :
     ⁅(⟨typeBDiagonalMatrix d, typeBDiagonalMatrix_mem_typeB d⟩ :
@@ -522,18 +532,20 @@ theorem typeBDiagonalMatrix_lie_shortNegativeRootGenerator (d : ι → K) (i : �
     lie_single_of_mem_diagonalCartan hd, smul_sub]
   simp
 
-/-- The coroot `h_{εᵢ}` of the short root `εᵢ` in the split type-`B` Lie algebra. -/
+/-- The coroot $`h_{\varepsilon_i}` of the short root $`\varepsilon_i` in the split type-$`B` Lie
+algebra. -/
 def typeBShortCorootGenerator (i : ι) : LieAlgebra.Orthogonal.typeB ι K :=
   ⟨typeBShortCorootMatrix i, typeBDiagonalMatrix_mem_typeB _⟩
 
-/-- The underlying matrix of `typeBShortCorootGenerator`. -/
+/-- The underlying matrix of {name}`typeBShortCorootGenerator`. -/
 @[simp]
 theorem coe_typeBShortCorootGenerator (i : ι) :
     (typeBShortCorootGenerator (K := K) i :
       Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) = typeBShortCorootMatrix i :=
   (rfl)
 
-/-- The coroot of the short root `εᵢ` has coordinate vector `2εᵢ` in the split diagonal Cartan. -/
+/-- The coroot of the short root $`\varepsilon_i` has coordinate vector $`2\varepsilon_i` in the
+split diagonal Cartan. -/
 theorem typeBShortCorootGenerator_eq_diagonal (i : ι) :
     typeBShortCorootGenerator (K := K) i =
       ((typeBDiagonalEquiv (K := K) (ι := ι) (2 • Pi.single i 1) :
@@ -542,7 +554,7 @@ theorem typeBShortCorootGenerator_eq_diagonal (i : ι) :
   simp only [coe_typeBShortCorootGenerator, typeBShortCorootMatrix_def,
     coe_typeBDiagonalEquiv_apply]
 
-/-- The positive and negative short-root vectors bracket to the coroot of `εᵢ`. -/
+/-- The positive and negative short-root vectors bracket to the coroot of $`\varepsilon_i`. -/
 @[simp]
 theorem typeBShortRootGenerator_lie_negative (i : ι) :
     ⁅typeBShortRootGenerator (K := K) i, typeBShortNegativeRootGenerator (K := K) i⁆ =
@@ -559,7 +571,7 @@ theorem typeBShortRootGenerator_lie_negative (i : ι) :
 
 /-! ### The Bourbaki simple system -/
 
-/-- Every Bourbaki simple-root matrix belongs to the split type-`B` Lie algebra. -/
+/-- Every Bourbaki simple-root matrix belongs to the split type-$`B` Lie algebra. -/
 theorem typeBSimpleRootMatrix_mem_typeB (i : Fin (n + 1)) :
     typeBSimpleRootMatrix (K := K) i ∈ LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K := by
   refine Fin.lastCases ?_ (fun j => ?_) i
@@ -569,7 +581,7 @@ theorem typeBSimpleRootMatrix_mem_typeB (i : Fin (n + 1)) :
     exact typeBDifferenceRootMatrix_mem_typeB (K := K) j.castSucc j.succ
       (ne_of_lt j.castSucc_lt_succ)
 
-/-- Every negative Bourbaki simple-root matrix belongs to the split type-`B` Lie algebra. -/
+/-- Every negative Bourbaki simple-root matrix belongs to the split type-$`B` Lie algebra. -/
 theorem typeBSimpleNegativeRootMatrix_mem_typeB (i : Fin (n + 1)) :
     typeBSimpleNegativeRootMatrix (K := K) i ∈
       LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K := by
@@ -580,7 +592,7 @@ theorem typeBSimpleNegativeRootMatrix_mem_typeB (i : Fin (n + 1)) :
     exact typeBDifferenceRootMatrix_mem_typeB (K := K) j.succ j.castSucc
       (ne_of_gt j.castSucc_lt_succ)
 
-/-- Every Bourbaki simple coroot matrix belongs to the split type-`B` Lie algebra. -/
+/-- Every Bourbaki simple coroot matrix belongs to the split type-$`B` Lie algebra. -/
 theorem typeBSimpleCorootMatrix_mem_typeB (i : Fin (n + 1)) :
     typeBSimpleCorootMatrix (K := K) i ∈ LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K := by
   refine Fin.lastCases ?_ (fun j => ?_) i
@@ -589,17 +601,17 @@ theorem typeBSimpleCorootMatrix_mem_typeB (i : Fin (n + 1)) :
   · rw [typeBSimpleCorootMatrix_castSucc, typeBDifferenceCorootMatrix_def]
     exact typeBDiagonalMatrix_mem_typeB _
 
-/-- The positive simple-root vector `eᵢ` for the Bourbaki pinning of `Bₙ₊₁`. -/
+/-- The positive simple-root vector $`e_i` for the Bourbaki pinning of $`B_{n+1}`. -/
 def typeBSimpleRootGenerator (i : Fin (n + 1)) :
     LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K :=
   ⟨typeBSimpleRootMatrix i, typeBSimpleRootMatrix_mem_typeB i⟩
 
-/-- The negative simple-root vector `fᵢ` for the Bourbaki pinning of `Bₙ₊₁`. -/
+/-- The negative simple-root vector $`f_i` for the Bourbaki pinning of $`B_{n+1}`. -/
 def typeBSimpleNegativeRootGenerator (i : Fin (n + 1)) :
     LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K :=
   ⟨typeBSimpleNegativeRootMatrix i, typeBSimpleNegativeRootMatrix_mem_typeB i⟩
 
-/-- The simple coroot `hᵢ` for the Bourbaki pinning of `Bₙ₊₁`. -/
+/-- The simple coroot $`h_i` for the Bourbaki pinning of $`B_{n+1}`. -/
 def typeBSimpleCorootGenerator (i : Fin (n + 1)) :
     LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K :=
   ⟨typeBSimpleCorootMatrix i, typeBSimpleCorootMatrix_mem_typeB i⟩
@@ -676,8 +688,9 @@ theorem typeBSimpleCorootGenerator_mem_typeBDiagonalCartan (i : Fin (n + 1)) :
   · rw [typeBSimpleCorootGenerator_castSucc, typeBDifferenceCorootGenerator_eq_diagonal]
     exact (typeBDiagonalEquiv _).property
 
-/-- The positive and negative Bourbaki-numbered simple-root vectors of `Bₙ₊₁`, combined into the
-single family indexed by `Fin (n + 1) ⊕ Fin (n + 1)` that the Chevalley constructions consume. -/
+/-- The positive and negative Bourbaki-numbered simple-root vectors of $`B_{n+1}`, combined into the
+single family indexed by {lean}`Fin (n + 1) ⊕ Fin (n + 1)` that the Chevalley constructions consume.
+-/
 def typeBSimpleRootGeneratorFamily (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K :=
   Sum.elim (typeBSimpleRootGenerator (K := K))

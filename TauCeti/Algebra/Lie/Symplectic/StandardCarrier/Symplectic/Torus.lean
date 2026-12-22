@@ -7,26 +7,33 @@ module
 
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Integral
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.RootDatum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral type-C weight torus in symplectic coordinates
 
 The weight torus of the standard Kostant carrier uses fundamental-weight coordinates.
-The standard symplectic diagonal torus uses the classical characters `εᵢ`. The integral
+The standard symplectic diagonal torus uses the classical characters $`\varepsilon_i`. The integral
 change of coordinates identifies these parametrized tori, and the carrier--symplectic
 isomorphism intertwines their embeddings. Thus the comparison preserves the chosen torus
 as a group-scheme morphism, including its parameters over rings with nilpotents.
 
-The character change uses `Symplectic.characterEquiv`, and the represented
-morphisms use `GeneralLinear.weightCharacterMap` and `Symplectic.diagonalTorus`.
-The public ambient comparison `diagonalTorusCoordinateMap_comp_symplecticCharacters`
-identifies the coordinate maps on matrix entries, using the public character map. The
-scheme comparison then cancels the closed symplectic inclusion.
+The character change uses
+{name (full := TauCeti.Symplectic.characterEquiv)}`Symplectic.characterEquiv`, and the represented
+morphisms use
+{name (full := TauCeti.GeneralLinear.weightCharacterMap)}`GeneralLinear.weightCharacterMap` and
+{name (full := TauCeti.Symplectic.diagonalTorus)}`Symplectic.diagonalTorus`. The public ambient
+comparison
+{forward (full := TauCeti.SpStd.diagonalTorusCoordinateMap_comp_symplecticCharacters)}`diagonalTorusCoordinateMap_comp_symplecticCharacters`
+identifies the coordinate maps on matrix entries, using the public character map. The scheme
+comparison then cancels the closed symplectic inclusion.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3--4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3--4.
 -/
 
 public section
@@ -95,7 +102,8 @@ private def symplecticCharacterIso :
     exact (symplecticCharacterEquiv n).apply_symm_apply x.toAdd
 
 /-- The change from fundamental-weight parameters to classical diagonal parameters on the
-rank-`n+1` split torus over any commutative ring. It sends `s` to `i ↦ εᵢ(s)`. -/
+rank-$`n+1` split torus over any commutative ring. It sends $`s` to $`i \mapsto \varepsilon_i(s)`.
+-/
 def symplecticTorusIso (R : Type) [CommRing R] :
     SplitTorus.groupScheme R (Fin (n + 1)) ≅
       SplitTorus.groupScheme R (ULift (Fin (n + 1))) where
@@ -118,7 +126,7 @@ theorem symplecticTorusIso_hom (R : Type) [CommRing R] :
             (fun i : Fin (n + 1) => DynkinType.TypeC.weight (n + 1) i))) := (rfl)
 
 /-- On scheme-valued points, the change to classical parameters evaluates the characters
-`εᵢ` on the original fundamental-weight parameters. -/
+$`\varepsilon_i` on the original fundamental-weight parameters. -/
 @[simp]
 theorem schemePointsMulEquiv_symplecticTorusIso
     {R A : Type} [CommRing R] [CommRing A] [Algebra R A]

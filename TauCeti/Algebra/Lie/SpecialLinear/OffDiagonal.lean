@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.LinearAlgebra.Basis.Defs
 import TauCeti.Algebra.Lie.GeneralLinear.Basic
 
+set_option doc.verso true
+
 /-!
 # Off-diagonal coordinates in the special linear Lie algebra
 

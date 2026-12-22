@@ -6,35 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact sequences and generalized weight spaces
 
-Let a nilpotent Lie algebra `L` act on finite-dimensional triangularizable modules. This file
-proves that a surjective homomorphism of `L`-modules remains surjective after restriction to any
+Let a nilpotent Lie algebra $`L` act on finite-dimensional triangularizable modules. This file
+proves that a surjective homomorphism of $`L`-modules remains surjective after restriction to any
 generalized weight space. Consequently a short exact sequence of modules restricts to a short
 exact sequence on every generalized weight space, and the dimensions of corresponding weight
 spaces are additive.
 
-The nontrivial point is surjectivity. Given a vector of weight `χ` in the target, choose an
+The nontrivial point is surjectivity. Given a vector of weight $`\chi` in the target, choose an
 arbitrary preimage and decompose it into generalized weight components. Equivariance sends each
-component into the corresponding target weight space. Projecting the resulting sum onto `χ`
-therefore gives a preimage lying in the `χ`-weight space.
+component into the corresponding target weight space. Projecting the resulting sum onto $`\chi`
+therefore gives a preimage lying in the $`\chi`-weight space.
 
 ## Main definitions and results
 
-* `TauCeti.genWeightSpaceMap`: the restriction of a Lie-module homomorphism to a
+* {forward}`TauCeti.genWeightSpaceMap`: the restriction of a Lie-module homomorphism to a
   generalized weight space.
-* `TauCeti.genWeightSpaceMap_surjective`: surjectivity is preserved by this restriction for
+* {forward}`TauCeti.genWeightSpaceMap_surjective`: surjectivity is preserved by this restriction for
   finite-dimensional triangularizable modules.
-* `TauCeti.genWeightSpaceMap_exact`: an exact pair restricts to an exact pair when its first map
-  is injective.
-* `TauCeti.finrank_genWeightSpace_add_finrank_genWeightSpace_eq`: generalized weight-space
+* {forward}`TauCeti.genWeightSpaceMap_exact`: an exact pair restricts to an exact pair when its
+  first map is injective.
+* {forward}`TauCeti.finrank_genWeightSpace_add_finrank_genWeightSpace_eq`: generalized weight-space
   dimensions are additive in a short exact sequence.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §22.5.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §22.5.
 -/
 
 public section
@@ -50,7 +53,7 @@ variable {R : Type u} {L : Type v} {M : Type w} {N : Type w₁} [CommRing R] [Li
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
   [AddCommGroup N] [Module R N] [LieRingModule L N] [LieModule R L N]
 
-/-- The restriction of a Lie-module homomorphism to the generalized weight space at `χ`. -/
+/-- The restriction of a Lie-module homomorphism to the generalized weight space at {lean}`χ`. -/
 def genWeightSpaceMap (f : M →ₗ⁅R,L⁆ N) (χ : L → R) :
     genWeightSpace M χ →ₗ[R] genWeightSpace N χ :=
   ((f.comp (genWeightSpace M χ).incl).codRestrict (genWeightSpace N χ) (fun m ↦
@@ -249,7 +252,7 @@ variable {K : Type u} {L : Type v} {M : Type w} {N : Type w₁} {P : Type w₂}
   [FiniteDimensional K N] [FiniteDimensional K P]
   [IsTriangularizable K L N] [IsTriangularizable K L P]
 
-/-- **Generalized weight-space dimensions are additive in a short exact sequence.** -/
+/-- *Generalized weight-space dimensions are additive in a short exact sequence.* -/
 theorem finrank_genWeightSpace_add_finrank_genWeightSpace_eq
     (f : M →ₗ⁅K,L⁆ N) (g : N →ₗ⁅K,L⁆ P) (h : Function.Exact f g)
     (hf : Function.Injective f) (hg : Function.Surjective g) (χ : L → K) :

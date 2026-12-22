@@ -11,57 +11,65 @@ public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Datum
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Frobenius
 import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.DeterminantOne
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.OperatorCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Realizing the standard type-`A_r` Chevalley datum on the explicit carrier
+# Realizing the standard type-$`A_r` Chevalley datum on the explicit carrier
 
-The Chevalley datum `TauCeti.SlStd.chevalleyDatum r ht` and the explicit full-weight carrier
-`TauCeti.SlStd.groupScheme r` act on the same lattice `TauCeti.SlStd.lattice r`, in the same
-coordinate basis, with the same weights `TauCeti.SlStd.weight r` and, by
-`TauCeti.SlStd.pinnedRepresentation_ι_rootGenerator`, with the same numbered root operators.
-Consequently their integral toral defining Hopf ideals inside `O(GL_{r+1})` are equal over `ℤ`
-(`TauCeti.SlStd.kostantToralDefiningIdeal_chevalleyDatum_eq_definingIdeal`). Their group schemes
-over `ℤ` and their subgroups of `GL_{r+1}(A)` therefore coincide for every commutative ring `A`,
-including nonreduced rings and rings of positive characteristic.
+The rank-$`r` Chevalley datum {name}`TauCeti.SlStd.chevalleyDatum` and the explicit
+full-weight carrier {forward_lean}`TauCeti.SlStd.groupScheme r` act on the same lattice
+{forward_lean}`TauCeti.SlStd.lattice r`, in the same coordinate basis, with the same weights
+{forward_lean}`TauCeti.SlStd.weight r` and, by
+{name}`TauCeti.SlStd.pinnedRepresentation_ι_rootGenerator`, with the same numbered root operators.
+Consequently their integral toral defining Hopf ideals inside $`O(\operatorname{GL}_{r+1})` are
+equal over $`\mathbb{Z}`
+({forward}`TauCeti.SlStd.kostantToralDefiningIdeal_chevalleyDatum_eq_definingIdeal`). Their group
+schemes over $`\mathbb{Z}` and their subgroups of $`\operatorname{GL}_{r+1}(A)` therefore coincide
+for every commutative ring $`A`, including nonreduced rings and rings of positive characteristic.
 
-`TauCeti.SlStd.chevalleyDatumPointsEquiv` packages the resulting group isomorphism
-`(chevalleyDatum r ht).points A ≃* points r A`, which is the identity on matrices. Across it,
-the positive and negative simple root subgroups of the datum are the numbered raising and lowering
-subgroups of the carrier with the same number and the same additive parameter, the torus of the
-datum is the weight torus of the carrier with the same parameters, and the functorial maps along
-ring homomorphisms and the `p ^ k`-power Frobenius maps of the two sides agree.
+{forward}`TauCeti.SlStd.chevalleyDatumPointsEquiv` packages the resulting group isomorphism
+$`\operatorname{points}_{\operatorname{chevalleyDatum}(r, \mathit{ht})}(A) \simeq_{*} \operatorname{points}(r, A)`,
+which is the identity on matrices. Across it, the positive and negative simple root subgroups of the
+datum are the numbered raising and lowering subgroups of the carrier with the same number and the
+same additive parameter, the torus of the datum is the weight torus of the carrier with the same
+parameters, and the functorial maps along ring homomorphisms and the $`p^k`-power Frobenius maps of
+the two sides agree.
 
-This is the type-`A_r` input to Chevalley's comparison theorem for the standard special linear
-model: the explicit carrier is the group scheme of a full-weight Chevalley datum of type `A_r`,
+This is the type-$`A_r` input to Chevalley's comparison theorem for the standard special linear
+model: the explicit carrier is the group scheme of a full-weight Chevalley datum of type $`A_r`,
 with matching pinning, torus and Frobenius.
 
 ## Main definitions
 
-* `TauCeti.SlStd.chevalleyDatumPointsEquiv`: the isomorphism between the points of the datum and
-  the points of the explicit carrier over any commutative ring.
+* {forward}`TauCeti.SlStd.chevalleyDatumPointsEquiv`: the isomorphism between the points of the
+  datum and the points of the explicit carrier over any commutative ring.
 
 ## Main results
 
-* `TauCeti.SlStd.kostantToralDefiningIdeal_chevalleyDatum_eq_definingIdeal`,
-  `TauCeti.SlStd.chevalleyDatum_groupScheme` and `TauCeti.SlStd.chevalleyDatum_points`: equality
-  of the integral defining Hopf ideals, of the group schemes over `ℤ` and of the point subgroups.
-* `TauCeti.SlStd.chevalleyDatum_groupSchemeι`: the closed immersion of the datum into `GL_{r+1}`
-  is `TauCeti.SlStd.carrierι r`.
-* `TauCeti.SlStd.chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex`,
-  `TauCeti.SlStd.chevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleIndex` and
-  `TauCeti.SlStd.chevalleyDatumPointsEquiv_torusPoints`, with their inverse forms: the pinning
-  and torus equations.
-* `TauCeti.SlStd.chevalleyDatumPointsEquiv_map` and
-  `TauCeti.SlStd.chevalleyDatumPointsEquiv_frobenius`: naturality in the value ring and
+* {forward}`TauCeti.SlStd.kostantToralDefiningIdeal_chevalleyDatum_eq_definingIdeal`,
+  {forward}`TauCeti.SlStd.chevalleyDatum_groupScheme` and
+  {forward}`TauCeti.SlStd.chevalleyDatum_points`: equality of the integral defining Hopf ideals, of
+  the group schemes over $`\mathbb{Z}` and of the point subgroups.
+* {forward}`TauCeti.SlStd.chevalleyDatum_groupSchemeι`: the closed immersion of the datum into
+  $`\operatorname{GL}_{r+1}` is {forward_lean}`TauCeti.SlStd.carrierι r`.
+* {forward}`TauCeti.SlStd.chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex`,
+  {forward}`TauCeti.SlStd.chevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleIndex`
+  and {forward}`TauCeti.SlStd.chevalleyDatumPointsEquiv_torusPoints`, with their inverse forms: the
+  pinning and torus equations.
+* {forward}`TauCeti.SlStd.chevalleyDatumPointsEquiv_map` and
+  {forward}`TauCeti.SlStd.chevalleyDatumPointsEquiv_frobenius`: naturality in the value ring and
   compatibility with Frobenius.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2 and 3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2 and 3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
 
-The realization API follows `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Realization`.
+The realization API follows
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Realization`.
 -/
 
 public section
@@ -79,7 +87,7 @@ variable (r : ℕ) (ht : (DynkinType.A r).Valid)
 
 /-! ## Equality of the integral defining ideals, group schemes and point subgroups -/
 
-/-- **The integral defining Hopf ideal of the standard type-`A_r` datum is `definingIdeal r`.**
+/-- *The integral defining Hopf ideal of the standard type-$`A_r` datum is {lean}`definingIdeal r`.*
 Both are toral closures on the same lattice, basis and weights, whose numbered root operators
 agree. -/
 theorem kostantToralDefiningIdeal_chevalleyDatum_eq_definingIdeal :
@@ -101,7 +109,7 @@ theorem kostantToralDefiningIdeal_chevalleyDatum_eq_definingIdeal :
     (hnil' := isNilpotent_rep_rootGenerator r) (wt := weight r)
     (hop := pinnedRepresentation_ι_rootGenerator r ht)
 
-/-- **The integral group scheme of the standard type-`A_r` datum is `SlStd.groupScheme r`.** -/
+/-- *The integral group scheme of the standard type-$`A_r` datum is {lean}`SlStd.groupScheme r`.* -/
 theorem chevalleyDatum_groupScheme : (chevalleyDatum r ht).groupScheme = groupScheme r := by
   have h := kostantToralDefiningIdeal_chevalleyDatum_eq_definingIdeal r ht
   rw [DynkinType.ChevalleyDatum.groupScheme, kostantToralGroupScheme, groupScheme,
@@ -109,8 +117,9 @@ theorem chevalleyDatum_groupScheme : (chevalleyDatum r ht).groupScheme = groupSc
   dsimp only [chevalleyDatum] at h ⊢
   rw [h]
 
-/-- The closed immersion of the group scheme of the standard type-`A_r` datum into `GL_{r+1}`
-agrees with `carrierι r` across `chevalleyDatum_groupScheme`. -/
+/-- The closed immersion of the group scheme of the standard type-$`A_r` datum into
+$`\operatorname{GL}_{r+1}` agrees with {lean}`carrierι r` across {name}`chevalleyDatum_groupScheme`.
+-/
 theorem chevalleyDatum_groupSchemeι :
     (chevalleyDatum r ht).groupSchemeι =
       eqToHom (chevalleyDatum_groupScheme r ht) ≫ carrierι r := by
@@ -121,8 +130,8 @@ theorem chevalleyDatum_groupSchemeι :
   exact congrArg (· ≫ eqToHom (GeneralLinear.groupScheme_def ℤ (r + 1)).symm)
     (CommHopfAlgCat.eqToHom_comp_quotientSpecι _ h).symm
 
-/-- **The point subgroup of the standard type-`A_r` datum over any commutative ring `A` is
-`points r A`.** -/
+/-- *The point subgroup of the standard type-$`A_r` datum over any commutative ring {lean}`A` is
+{lean}`points r A`.* -/
 theorem chevalleyDatum_points (A : Type v) [CommRing A] :
     (chevalleyDatum r ht).points A = points r A := by
   have h := kostantToralDefiningIdeal_chevalleyDatum_eq_definingIdeal r ht
@@ -132,14 +141,14 @@ theorem chevalleyDatum_points (A : Type v) [CommRing A] :
 
 /-! ## The isomorphism on points and its action on generators -/
 
-/-- **The group isomorphism between the points of the standard type-`A_r` datum and
-`SlStd.points r A`** over any commutative ring `A`, induced by the equality of matrix subgroups
-of `GL_{r+1}(A)`. -/
+/-- *The group isomorphism between the points of the standard type-$`A_r` datum and
+{lean}`SlStd.points r A`* over any commutative ring {lean}`A`, induced by the equality of matrix
+subgroups of $`\operatorname{GL}_{r+1}(A)`. -/
 def chevalleyDatumPointsEquiv (A : Type v) [CommRing A] :
     (chevalleyDatum r ht).points A ≃* points r A :=
   MulEquiv.subgroupCongr (chevalleyDatum_points r ht A)
 
-/-- `chevalleyDatumPointsEquiv` is the identity on underlying invertible matrices. -/
+/-- {name}`chevalleyDatumPointsEquiv` is the identity on underlying invertible matrices. -/
 @[simp]
 theorem coe_chevalleyDatumPointsEquiv (A : Type v) [CommRing A]
     (g : (chevalleyDatum r ht).points A) :
@@ -147,7 +156,7 @@ theorem coe_chevalleyDatumPointsEquiv (A : Type v) [CommRing A]
       (g : Matrix.GeneralLinearGroup (Fin (chevalleyDatum r ht).dim) A) :=
   (rfl)
 
-/-- The inverse of `chevalleyDatumPointsEquiv` is the identity on underlying invertible
+/-- The inverse of {name}`chevalleyDatumPointsEquiv` is the identity on underlying invertible
 matrices. -/
 @[simp]
 theorem coe_chevalleyDatumPointsEquiv_symm (A : Type v) [CommRing A] (g : points r A) :
@@ -156,8 +165,8 @@ theorem coe_chevalleyDatumPointsEquiv_symm (A : Type v) [CommRing A] (g : points
       (g : Matrix.GeneralLinearGroup (Fin (r + 1)) A) :=
   (rfl)
 
-/-- **The positive simple root subgroup of the datum at node `i` is the raising subgroup of the
-carrier at node `i`.** -/
+/-- *The positive simple root subgroup of the datum at node {lean}`i` is the raising subgroup of the
+carrier at node {lean}`i`.* -/
 @[simp↓]
 theorem chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex (i : Fin (DynkinType.A r).rank)
     (A : Type v) [CommRing A] (u : Multiplicative A) :
@@ -170,8 +179,8 @@ theorem chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex (i : Fin (Dynki
   exact kostantRootSubgroupMatrix_eq_of_operator_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (pinnedRepresentation_ι_rootGenerator r ht (.inl i)) _
 
-/-- **The negative simple root subgroup of the datum at node `i` is the lowering subgroup of the
-carrier at node `i`.** -/
+/-- *The negative simple root subgroup of the datum at node {lean}`i` is the lowering subgroup of
+the carrier at node {lean}`i`.* -/
 @[simp↓]
 theorem chevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleIndex
     (i : Fin (DynkinType.A r).rank) (A : Type v) [CommRing A] (u : Multiplicative A) :
@@ -187,8 +196,8 @@ theorem chevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleIndex
   exact kostantRootSubgroupMatrix_eq_of_operator_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (pinnedRepresentation_ι_rootGenerator r ht (.inr i)) _
 
-/-- The inverse point isomorphism carries the raising subgroup of the carrier at node `i` to the
-positive simple root subgroup of the datum at node `i`. -/
+/-- The inverse point isomorphism carries the raising subgroup of the carrier at node {lean}`i` to
+the positive simple root subgroup of the datum at node {lean}`i`. -/
 @[simp]
 theorem chevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inl (i : Fin r) (A : Type v)
     [CommRing A] (u : Multiplicative A) :
@@ -197,8 +206,8 @@ theorem chevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inl (i : Fin r) (A : T
   rw [MulEquiv.symm_apply_eq]
   exact (chevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex r ht i A u).symm
 
-/-- The inverse point isomorphism carries the lowering subgroup of the carrier at node `i` to the
-negative simple root subgroup of the datum at node `i`. -/
+/-- The inverse point isomorphism carries the lowering subgroup of the carrier at node {lean}`i` to
+the negative simple root subgroup of the datum at node {lean}`i`. -/
 @[simp]
 theorem chevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inr (i : Fin r) (A : Type v)
     [CommRing A] (u : Multiplicative A) :
@@ -209,8 +218,8 @@ theorem chevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inr (i : Fin r) (A : T
   rw [MulEquiv.symm_apply_eq]
   exact (chevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleIndex r ht i A u).symm
 
-/-- **The torus point of the datum with parameter `s` is the weight-torus point of the carrier
-with the same parameter.** -/
+/-- *The torus point of the datum with parameter {lean}`s` is the weight-torus point of the carrier
+with the same parameter.* -/
 @[simp↓]
 theorem chevalleyDatumPointsEquiv_torusPoints (A : Type v) [CommRing A]
     (s : Fin (DynkinType.A r).rank → Aˣ) :
@@ -224,7 +233,7 @@ theorem chevalleyDatumPointsEquiv_torusPoints (A : Type v) [CommRing A]
   exact (coe_weightTorusPoints r A s).symm
 
 /-- The inverse point isomorphism carries the weight-torus point of the carrier with parameter
-`s` to the torus point of the datum with the same parameter. -/
+{lean}`s` to the torus point of the datum with the same parameter. -/
 @[simp]
 theorem chevalleyDatumPointsEquiv_symm_weightTorusPoints (A : Type v) [CommRing A]
     (s : Fin r → Aˣ) :
@@ -235,7 +244,8 @@ theorem chevalleyDatumPointsEquiv_symm_weightTorusPoints (A : Type v) [CommRing 
 
 /-! ## Functoriality in the value ring and Frobenius -/
 
-/-- `chevalleyDatumPointsEquiv` is natural with respect to ring homomorphisms `A →+* B`. -/
+/-- {name}`chevalleyDatumPointsEquiv` is natural with respect to ring homomorphisms {lean}`A →+* B`.
+-/
 theorem chevalleyDatumPointsEquiv_map {A : Type v} {B : Type v'} [CommRing A] [CommRing B]
     (f : A →+* B) (g : (chevalleyDatum r ht).points A) :
     chevalleyDatumPointsEquiv r ht B
@@ -249,8 +259,8 @@ theorem chevalleyDatumPointsEquiv_map {A : Type v} {B : Type v'} [CommRing A] [C
   -- Match the exposed datum dimension `(chevalleyDatum r ht).dim` with `r + 1`.
   rfl
 
-/-- **The point isomorphism intertwines the `p ^ k`-power Frobenius of the datum with
-`SlStd.frobenius r p k A`.** -/
+/-- *The point isomorphism intertwines the $`p^k`-power Frobenius of the datum with
+{lean}`SlStd.frobenius r p k A`.* -/
 @[simp]
 theorem chevalleyDatumPointsEquiv_frobenius (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]
     (g : (chevalleyDatum r ht).points A) :
@@ -258,8 +268,8 @@ theorem chevalleyDatumPointsEquiv_frobenius (p k : ℕ) (A : Type v) [CommRing A
       frobenius r p k A (chevalleyDatumPointsEquiv r ht A g) := by
   rw [DynkinType.ChevalleyDatum.frobenius_def, frobenius_eq_map, chevalleyDatumPointsEquiv_map]
 
-/-- The inverse point isomorphism intertwines `SlStd.frobenius r p k A` with the Frobenius of the
-datum. -/
+/-- The inverse point isomorphism intertwines {lean}`SlStd.frobenius r p k A` with the Frobenius of
+the datum. -/
 @[simp]
 theorem chevalleyDatumPointsEquiv_symm_frobenius (p k : ℕ) (A : Type v) [CommRing A]
     [ExpChar A p] (g : points r A) :

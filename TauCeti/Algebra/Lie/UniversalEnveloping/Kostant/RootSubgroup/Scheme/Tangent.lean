@@ -12,52 +12,61 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.BaseChange
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent vector of a Kostant root subgroup
 
-A pinning of a split reductive group scheme is the data `(G, T, B, {X_α})` of a split maximal
-torus, a Borel containing it, and a root vector `X_α` in the Lie algebra for each simple root.
-What ties that data to the root subgroup maps `x_α : 𝔾ₐ → G` is a pair of equations: the
-differential of `x_α` at the identity is `X_α`, and the torus acts on `X_α` through the root `α`.
-This file proves the first, so that the Kostant root vectors are read off the morphisms already
-built rather than posited alongside them; the second is
-`kostantTorusPoints_conj_kostantRootOperator`, an algebraic statement about points that needs no
-scheme theory and lives beside the torus it is about.
+A pinning of a split reductive group scheme is the data $`(G, T, B, \{X_{\alpha}\})` of a split
+maximal torus, a Borel containing it, and a root vector $`X_{\alpha}` in the Lie algebra for each
+simple root. What ties that data to the root subgroup maps $`x_{\alpha} : \mathbb{G}_a \to G` is a
+pair of equations: the differential of $`x_{\alpha}` at the identity is $`X_{\alpha}`, and the torus
+acts on $`X_{\alpha}` through the root $`\alpha`. This file proves the first, so that the Kostant
+root vectors are read off the morphisms already built rather than posited alongside them; the second
+is
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_conj_kostantRootOperator)}`kostantTorusPoints_conj_kostantRootOperator`,
+an algebraic statement about points that needs no scheme theory and lives beside the torus it is
+about.
 
-The integral operator `X_α` is `kostantRootOperator`, the restriction to the lattice `M` of the
-designated root vector `ρ(eᵢ)`. It is the first restricted divided power, so it is exactly the
-linear coefficient of the divided-power exponential
+The integral operator $`X_{\alpha}` is
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootOperator)}`kostantRootOperator`, the
+restriction to the lattice $`M` of the designated root vector $`\rho(e_i)`. It is the first
+restricted divided power, so it is exactly the linear coefficient of the divided-power exponential
 
-```text
+```
 xᵢ(t) = ∑ₖ e⁽ᵏ⁾ tᵏ.
 ```
 
-The coordinate morphism of `x_α` therefore sends a generic matrix entry to a polynomial in the
-coordinate `t` of `𝔾ₐ` whose linear coefficient is the corresponding entry of `X_α`. A tangent
-vector at the identity is a counit-valued derivation, and the coordinate `t` is primitive, so
-such a derivation annihilates every power of `t` other than the first
-(`AdditiveGroup.tangent_ι_pow_eq_zero`). Differentiating the coordinate morphism therefore reads
-off precisely that linear coefficient, which is
-`tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap`. Together with the torus equation
-both directions of the pinning are available in the form a consumer states its conventions in.
+The coordinate morphism of $`x_{\alpha}` therefore sends a generic matrix entry to a polynomial in
+the coordinate $`t` of $`\mathbb{G}_a` whose linear coefficient is the corresponding entry of
+$`X_{\alpha}`. A tangent vector at the identity is a counit-valued derivation, and the coordinate
+$`t` is primitive, so such a derivation annihilates every power of $`t` other than the first
+({name (full := TauCeti.AdditiveGroup.tangent_ι_pow_eq_zero)}`AdditiveGroup.tangent_ι_pow_eq_zero`).
+Differentiating the coordinate morphism therefore reads off precisely that linear coefficient, which
+is
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap)}`tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap`.
+Together with the torus equation both directions of the pinning are available in the form a consumer
+states its conventions in.
 
 ## Main results
 
-* `tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap`, in the namespace
-  `TauCeti.UniversalEnvelopingAlgebra`: **the differential of the root subgroup is the root
-  vector.** The matrix of the tangent vector obtained by differentiating `x_α : 𝔾ₐ → GLₙ` along a
-  tangent vector of `𝔾ₐ` is that tangent vector's value times the matrix of `X_α`. The entrywise
-  form is `..._apply`.
-* `tangentMatrix_derivationComp_kostantRootSubgroupGeneralLinearBaseChangeCoordinateMap`: the same
-  matrix normalization after base change of the root subgroup to an arbitrary base ring, with
-  values in every commutative algebra over that ring.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap)}`tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap`,
+  in the namespace TauCeti.UniversalEnvelopingAlgebra: *the differential of the root subgroup is the
+  root vector.* The matrix of the tangent vector obtained by differentiating
+  $`x_{\alpha} : \mathbb{G}_a \to \operatorname{GL}_n` along a tangent vector of $`\mathbb{G}_a` is
+  that tangent vector's value times the matrix of $`X_{\alpha}`. The entrywise form is
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap_apply)}`tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap_apply`.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.tangentMatrix_derivationComp_kostantRootSubgroupGeneralLinearBaseChangeCoordinateMap)}`tangentMatrix_derivationComp_kostantRootSubgroupGeneralLinearBaseChangeCoordinateMap`:
+  the same matrix normalization after base change of the root subgroup to an arbitrary base ring,
+  with values in every commutative algebra over that ring.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* J. S. Milne, *Algebraic Groups* (2017), §§10, 21.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10, 21.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
 -/
 
 public section
@@ -95,8 +104,8 @@ private theorem kostantRootOperator_eq_zero_of_pow_eq_zero
     rw [coe_kostantRootOperator_apply, ← pow_one (ρ _), hz]
     simp
 
-/-- The coordinate polynomial of the root subgroup: the `(r, s)` entry of the coefficient matrix
-of the divided-power comodule is `∑ₖ ⟨b_r, e⁽ᵏ⁾ b_s⟩ tᵏ`. -/
+/-- The coordinate polynomial of the root subgroup: the $`(r, s)` entry of the coefficient matrix
+of the divided-power comodule is $`\sum_k \langle b_r, e^{(k)} b_s \rangle t^k`. -/
 private theorem coefficientMatrix_kostantRootSubgroupComodule (r s : Fin n) :
     letI : Comodule ℤ (SymmetricAlgebra ℤ ℤ) M :=
       kostantRootSubgroupComodule e h ρ M hM i hnil
@@ -147,13 +156,14 @@ private theorem derivation_coefficientMatrix
       omega)]
     simp
 
-/-- **The differential of a Kostant root subgroup is the root vector.**
+/-- *The differential of a Kostant root subgroup is the root vector.*
 
-Differentiating the coordinate morphism of `x_α : 𝔾ₐ → GLₙ` at the identity carries a tangent
-vector of `𝔾ₐ`, that is a scalar of the coefficient algebra, to that scalar times the matrix of
-the integral root operator `X_α`. This is the equation pinning the root subgroup map against the
-root vector of the pinning. This is the entrywise form;
-`tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap` is the matrix it computes. -/
+Differentiating the coordinate morphism of $`x_{\alpha} : \mathbb{G}_a \to \operatorname{GL}_n` at
+the identity carries a tangent vector of $`\mathbb{G}_a`, that is a scalar of the coefficient
+algebra, to that scalar times the matrix of the integral root operator $`X_{\alpha}`. This is the
+equation pinning the root subgroup map against the root vector of the pinning. This is the entrywise
+form; {forward}`tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap` is the matrix it
+computes. -/
 theorem tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap_apply
     (d : Derivation ℤ (SymmetricAlgebra ℤ ℤ)
       (Bialgebra.CounitAlgebra ℤ (SymmetricAlgebra ℤ ℤ) B)) (r s : Fin n) :
@@ -180,12 +190,13 @@ theorem tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap_apply
   simp only [Bialgebra.CounitAlgebra.algEquivSelf_apply]
   exact Bialgebra.CounitAlgebra.algEquivSelf_apply ℤ _ B _
 
-/-- **The differential of a Kostant root subgroup is the root vector**, as a matrix.
+/-- *The differential of a Kostant root subgroup is the root vector*, as a matrix.
 
-Along the tangent vector of `𝔾ₐ` with value `t`, the differential of `x_α : 𝔾ₐ → GLₙ` at the
-identity is `t X_α`, with `X_α` the integral root operator written in the lattice basis. This is
-the equation pinning the root subgroup map against the root vector of the pinning; it determines
-`X_α` from `x_α`, since a matrix is determined by its entries. -/
+Along the tangent vector of $`\mathbb{G}_a` with value $`t`, the differential of
+$`x_{\alpha} : \mathbb{G}_a \to \operatorname{GL}_n` at the identity is $`t X_{\alpha}`, with
+$`X_{\alpha}` the integral root operator written in the lattice basis. This is the equation pinning
+the root subgroup map against the root vector of the pinning; it determines $`X_{\alpha}` from
+$`x_{\alpha}`, since a matrix is determined by its entries. -/
 theorem tangentMatrix_derivationComp_kostantRootSubgroupCoordinateMap
     (d : Derivation ℤ (SymmetricAlgebra ℤ ℤ)
       (Bialgebra.CounitAlgebra ℤ (SymmetricAlgebra ℤ ℤ) B)) :

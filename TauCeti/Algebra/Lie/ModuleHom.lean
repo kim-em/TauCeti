@@ -13,8 +13,8 @@ set_option doc.verso true
 /-!
 # Morphisms of Lie modules
 
-General lemmas on morphisms of Lie modules `M →ₗ⁅R,L⁆ N` that {module}`Mathlib.Algebra.Lie.Basic`
-does not provide.
+General lemmas on morphisms of Lie modules ({name}`LieModuleHom`) that
+{module}`Mathlib.Algebra.Lie.Basic` does not provide.
 
 ## Main results
 

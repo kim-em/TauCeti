@@ -10,64 +10,69 @@ public import TauCeti.Algebra.Lie.Sl2.WeightMultiplicity
 public import TauCeti.Algebra.Lie.Submodule.LocallyFinite
 public import TauCeti.LinearAlgebra.Eigenspace.Separation
 public import Mathlib.Algebra.Lie.Weights.Killing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weights of an integrable module are stable under the root reflections
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, let `H` be a splitting Cartan subalgebra and let `α` be a root. A module
-`M` is **integrable along `α`** when every vector of `M` lies in a finitely generated subspace
-stable under the `sl₂` triple of `α`, that is when
-`TauCeti.locallyFiniteSubmodule K M (t.toLieSubalgebra K) = ⊤` for such a triple `t`. This file
-proves that the weights of an integrable module are stable under the reflection `s_α`.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, let $`H` be a splitting Cartan subalgebra and let $`\alpha` be a root. A module
+$`M` is *integrable along $`\alpha`* when every vector of $`M` lies in a finitely generated subspace
+stable under the $`sl_2` triple of $`\alpha`, that is when
+$`\operatorname{locallyFiniteSubmodule}(K, M, \langle t \rangle_K) = \top` for such a triple $`t`.
+This file proves that the weights of an integrable module are stable under the reflection
+$`s_{\alpha}`.
 
-`M` is **not** assumed finite-dimensional, and that is the point. For a finite-dimensional module
-`TauCeti/Algebra/Lie/Weights/WeylInvariance.lean` already proves the stronger statement that the
-reflections preserve the weight *multiplicities*. But for an irreducible highest weight module
-`L(λ)` finite-dimensionality is what has to be proved, and what is available beforehand is
-integrability (`TauCeti/Algebra/Lie/HighestWeight/Integrable.lean`). Reflection stability of the
-weight support, together with the weight cone `λ - Q⁺`, is what confines those weights to a finite
-set.
+$`M` is *not* assumed finite-dimensional, and that is the point. For a finite-dimensional module
+{module -checked}`TauCeti.Algebra.Lie.Weights.WeylInvariance` already proves the stronger statement
+that the reflections preserve the weight _multiplicities_. But for an irreducible highest weight
+module $`L(\lambda)` finite-dimensionality is what has to be proved, and what is available
+beforehand is integrability ({module -checked}`TauCeti.Algebra.Lie.HighestWeight.Integrable`).
+Reflection stability of the weight support, together with the weight cone $`\lambda - Q^+`, is what
+confines those weights to a finite set.
 
 ## The argument
 
-Fix a weight `χ` of `M`, a nonzero vector `v` of `M_χ`, and a finitely generated subspace `N`
-containing `v` and stable under the `sl₂` triple of `α`. The subspace
+Fix a weight $`\chi` of $`M`, a nonzero vector $`v` of $`M_{\chi}`, and a finitely generated
+subspace $`N` containing $`v` and stable under the $`sl_2` triple of $`\alpha`. The subspace
 
-`W = ⨆ k : ℤ, (M_{k α + χ} ⊓ N)`
+$`W = \bigsqcup_{k \in \mathbb{Z}} (M_{k \alpha + \chi} \sqcap N)`
 
 is a finite-dimensional module over that triple: the raising and lowering vectors move
-`M_{k α + χ}` to `M_{(k ± 1) α + χ}` and preserve `N`, while `W ≤ N` is finite-dimensional because
-`N` is. So the rank-one theory applies to `W`, in two ways.
+$`M_{k \alpha + \chi}` to $`M_{(k \pm 1) \alpha + \chi}` and preserve $`N`, while $`W \le N` is
+finite-dimensional because $`N` is. So the rank-one theory applies to $`W`, in two ways.
 
-* The Cartan element `α^∨` acts diagonalizably on a finite-dimensional module over an `sl₂` triple
-  (`TauCeti.iSup_eigenspace_toEnd_eq_top`), with integer eigenvalues
-  (`TauCeti.exists_int_of_hasEigenvalue`). Diagonalizable endomorphisms are semisimple
-  (`TauCeti.isSemisimple_of_iSup_eigenspace_eq_top`), so the generalized eigenvectors lying in `W`
-  are honest eigenvectors, and `χ (α^∨) = m` is an integer.
+* The Cartan element $`\alpha^\vee` acts diagonalizably on a finite-dimensional module over an
+  $`sl_2` triple ({name}`TauCeti.iSup_eigenspace_toEnd_eq_top`), with integer eigenvalues
+  ({name}`TauCeti.exists_int_of_hasEigenvalue`). Diagonalizable endomorphisms are semisimple
+  ({name}`TauCeti.isSemisimple_of_iSup_eigenspace_eq_top`), so the generalized eigenvectors lying in
+  $`W` are honest eigenvectors, and $`\chi(\alpha^\vee) = m` is an integer.
 * Its eigenspaces at opposite eigenvalues have equal dimension
-  (`TauCeti.finrank_eigenspace_toEnd_neg`). The eigenvalue `m` is attained, by `v`, so `-m` is
-  attained too.
+  ({name}`TauCeti.finrank_eigenspace_toEnd_neg`). The eigenvalue $`m` is attained, by $`v`, so $`-m`
+  is attained too.
 
-An eigenvector for `-m` inside `W` has to lie in the summand `M_{-m α + χ} ⊓ N`, because `α^∨` acts
-on the summand `M_{k α + χ} ⊓ N` by `2 k + m` and these scalars are distinct
-(`Module.End.biSup_inf_genEigenspace_eq_of_mem`). That summand is therefore nonzero, and
-`-m α + χ = χ - χ(α^∨) α` is the reflection of `χ`.
+An eigenvector for $`-m` inside $`W` has to lie in the summand $`M_{-m \alpha + \chi} \sqcap N`,
+because $`\alpha^\vee` acts on the summand $`M_{k \alpha + \chi} \sqcap N` by $`2 k + m` and these
+scalars are distinct ({name}`Module.End.biSup_inf_genEigenspace_eq_of_mem`). That summand is
+therefore nonzero, and $`-m \alpha + \chi = \chi - \chi(\alpha^\vee) \alpha` is the reflection of
+$`\chi`.
 
 ## Main results
 
-* `TauCeti.exists_int_apply_coroot_of_genWeightSpace_ne_bot`: a weight of a module integrable along
-  `α` takes an integer value on the coroot `α^∨`, so the reflection statement below needs no
-  integrality hypothesis.
-* `TauCeti.genWeightSpace_sub_apply_coroot_smul_ne_bot`: **the weights of a module integrable along
-  `α` are stable under the reflection `s_α`**, and
-  `TauCeti.genWeightSpace_sub_apply_coroot_smul_eq_bot_iff` records the resulting equivalence, the
-  reflection being an involution.
+* {forward}`TauCeti.exists_int_apply_coroot_of_genWeightSpace_ne_bot`: a weight of a module
+  integrable along $`\alpha` takes an integer value on the coroot $`\alpha^\vee`, so the reflection
+  statement below needs no integrality hypothesis.
+* {forward}`TauCeti.genWeightSpace_sub_apply_coroot_smul_ne_bot`: *the weights of a module
+  integrable along $`\alpha` are stable under the reflection $`s_{\alpha}`*, and
+  {forward}`TauCeti.genWeightSpace_sub_apply_coroot_smul_eq_bot_iff` records the resulting
+  equivalence, the reflection being an involution.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §21.2.
-* V. G. Kac, *Infinite Dimensional Lie Algebras*, 3rd ed., §3.6.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §21.2.
+* V. G. Kac, _Infinite Dimensional Lie Algebras_, 3rd ed., §3.6.
 -/
 
 public section
@@ -89,8 +94,9 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K]
   {α : Weight K H L} {χ : H → K} {h e f : L}
 
 omit [CharZero K] [IsKilling K L] [FiniteDimensional K L] [IsTriangularizable K H L] in
-/-- A root vector `x` that preserves a subspace `N` and shifts the `α`-string of `χ` by a multiple
-of `α` preserves the sum `⨆ k, P k` of the pieces `M_{k α + χ} ⊓ N` of the string. -/
+/-- A root vector {lean}`x` that preserves a subspace {lean}`N` and shifts the {lean}`α`-string of
+{lean}`χ` by a multiple of {lean}`α` preserves the sum {lean}`⨆ k, P k` of the pieces
+$`M_{k \alpha + \chi} \sqcap N` of the string. -/
 private theorem lie_mem_iSup_of_mem_rootSpace {N : Submodule K M} (P : ℤ → Submodule K M)
     (hP : ∀ k : ℤ, P k = (genWeightSpace M (k • ⇑α + χ)).toSubmodule ⊓ N)
     {x : L} {β : H → K} (hx : x ∈ rootSpace H β) (hNx : ∀ w ∈ N, ⁅x, w⁆ ∈ N)
@@ -106,9 +112,9 @@ private theorem lie_mem_iSup_of_mem_rootSpace {N : Submodule K M} (P : ℤ → S
     exact le_iSup P j (by rw [hP]; exact ⟨hmapped, hNx w hw.2⟩)
   simpa using hle hu
 
-/-- The pieces `M_{k α + χ} ⊓ N` of the `α`-string of `χ` lie in the eigenspaces `χ(α^∨) + 2 k`
-of the coroot, provided generalized eigenvectors of the coroot in a subspace `W` containing them
-are honest eigenvectors. -/
+/-- The pieces $`M_{k \alpha + \chi} \sqcap N` of the {lean}`α`-string of {lean}`χ` lie in the
+eigenspaces $`\chi(\alpha^\vee) + 2 k` of the coroot, provided generalized eigenvectors of the
+coroot in a subspace {lean}`W` containing them are honest eigenvectors. -/
 private theorem string_inf_le_eigenspace (hα : α.IsNonZero) {N W : Submodule K M}
     (hPW : ∀ k : ℤ, (genWeightSpace M (k • ⇑α + χ)).toSubmodule ⊓ N ≤ W)
     (hhonest : ∀ (c : K) {u : M}, u ∈ W →
@@ -128,9 +134,10 @@ private theorem string_inf_le_eigenspace (hα : α.IsNonZero) {N W : Submodule K
   exact Module.End.mem_eigenspace_iff.2 (hhonest _ (hPW k hu) hgen)
 
 omit [IsTriangularizable K H L] in
-/-- A nonzero vector of `⨆ k, (M_{k α + χ} ⊓ N)` on which the coroot acts by `-χ(α^∨)` lies in the
-`(-m)`-th piece, where `χ(α^∨) = m`, because the coroot acts on the `k`-th piece by
-`χ(α^∨) + 2 k` and these scalars are distinct. So `-m α + χ` is a weight. -/
+/-- A nonzero vector of $`\bigsqcup_k (M_{k \alpha + \chi} \sqcap N)` on which the coroot acts by
+$`-\chi(\alpha^\vee)` lies in the $`(-m)`-th piece, where $`\chi(\alpha^\vee) = m`, because the
+coroot acts on the $`k`-th piece by $`\chi(\alpha^\vee) + 2 k` and these scalars are distinct. So
+$`-m \alpha + \chi` is a weight. -/
 private theorem genWeightSpace_neg_zsmul_add_ne_bot (P : ℤ → Submodule K M) {N : Submodule K M}
     (hP : ∀ k : ℤ, P k = (genWeightSpace M (k • ⇑α + χ)).toSubmodule ⊓ N)
     (hPeig : ∀ k : ℤ, P k ≤
@@ -156,12 +163,13 @@ private theorem genWeightSpace_neg_zsmul_add_ne_bot (P : ℤ → Submodule K M) 
   rw [hbot] at this
   exact hu0 (by simpa using this)
 
-/-- Both statements of this file at once: for a module integrable along a nonzero root `α`, the
-value of a weight `χ` on the coroot `α^∨` is an integer `m`, and `-m • α + χ` is again a weight.
+/-- Both statements of this file at once: for a module integrable along a nonzero root {lean}`α`,
+the value of a weight {lean}`χ` on the coroot $`\alpha^\vee` is an integer $`m`, and
+$`-m \cdot \alpha + \chi` is again a weight.
 
 The two are proved together because both come out of the same finite-dimensional module over the
-`sl₂` triple of `α`, cut out of `M` by the `α`-string of `χ` and a finitely generated stable
-subspace. -/
+$`sl_2` triple of {lean}`α`, cut out of {lean}`M` by the {lean}`α`-string of {lean}`χ` and a
+finitely generated stable subspace. -/
 private theorem exists_int_apply_coroot_and_genWeightSpace_zsmul_add_ne_bot (hα : α.IsNonZero)
     (t : IsSl2Triple h e f) (he : e ∈ rootSpace H α) (hf : f ∈ rootSpace H (-α))
     (hlf : locallyFiniteSubmodule K M (t.toLieSubalgebra K : Set L) = ⊤)
@@ -212,15 +220,17 @@ private theorem exists_int_apply_coroot_and_genWeightSpace_zsmul_add_ne_bot (hα
   exact ⟨m, hm, genWeightSpace_neg_zsmul_add_ne_bot P (fun _ ↦ rfl) hPeig hm (hmem𝒲.1 humem) hu0
     huA⟩
 
-/-- **A weight of an integrable module is integral on the coroot.** If a module `M` is integrable
-along a nonzero root `α`, in the sense that every vector lies in a finitely generated subspace
-stable under an `sl₂` triple `(h, e, f)` of `α`, then every weight `χ` of `M` takes an integer
-value on the coroot `α^∨`.
+/-- *A weight of an integrable module is integral on the coroot.* If a module {lean}`M` is
+integrable along a nonzero root {lean}`α`, in the sense that every vector lies in a finitely
+generated subspace stable under an $`sl_2` triple $`(h, e, f)` of {lean}`α`, then every weight
+{lean}`χ` of {lean}`M` takes an integer value on the coroot $`\alpha^\vee`.
 
-This is the rank-one integrality statement for a module that is not assumed finite-dimensional:
-the string of `χ` truncated to a stable finitely generated subspace is a finite-dimensional module
-over the triple, and `TauCeti.exists_int_of_hasEigenvalue` applies to it. For a finite-dimensional
-module `TauCeti.exists_int_apply_coroot` says the same with no integrability hypothesis. -/
+This is the rank-one integrality statement for a module that is not assumed finite-dimensional: the
+string of {lean}`χ` truncated to a stable finitely generated subspace is a finite-dimensional module
+over the triple, and {name}`TauCeti.exists_int_of_hasEigenvalue` applies to it. For a
+finite-dimensional module
+{name (scope := "TauCeti.Algebra.Lie.Weights.Integrality")}`TauCeti.exists_int_apply_coroot` says
+the same with no integrability hypothesis. -/
 theorem exists_int_apply_coroot_of_genWeightSpace_ne_bot (hα : α.IsNonZero)
     (t : IsSl2Triple h e f) (he : e ∈ rootSpace H α) (hf : f ∈ rootSpace H (-α))
     (hlf : locallyFiniteSubmodule K M (t.toLieSubalgebra K : Set L) = ⊤)
@@ -230,14 +240,15 @@ theorem exists_int_apply_coroot_of_genWeightSpace_ne_bot (hα : α.IsNonZero)
     exists_int_apply_coroot_and_genWeightSpace_zsmul_add_ne_bot hα t he hf hlf hχ
   exact ⟨m, hm⟩
 
-/-- **The weights of an integrable module are stable under the root reflections.** Let `α` be a
-nonzero root with `sl₂` triple `(h, e, f)`, and let `M` be a module integrable along `α`: every
-vector of `M` lies in a finitely generated subspace stable under the triple. Then the reflection
-`s_α χ = χ - χ(α^∨) α` of a weight of `M` is again a weight of `M`.
+/-- *The weights of an integrable module are stable under the root reflections.* Let {lean}`α` be a
+nonzero root with $`sl_2` triple $`(h, e, f)`, and let {lean}`M` be a module integrable along
+{lean}`α`: every vector of {lean}`M` lies in a finitely generated subspace stable under the triple.
+Then the reflection $`s_{\alpha} \chi = \chi - \chi(\alpha^\vee) \alpha` of a weight of {lean}`M` is
+again a weight of {lean}`M`.
 
-`M` is not assumed finite-dimensional. For a finite-dimensional module
-`TauCeti.finrank_weightSpace_sub_apply_coroot_smul` gives the stronger conclusion that the
-reflection preserves the multiplicity. -/
+{lean}`M` is not assumed finite-dimensional. For a finite-dimensional module
+{name (scope := "TauCeti.Algebra.Lie.Weights.WeylInvariance")}`TauCeti.finrank_weightSpace_sub_apply_coroot_smul`
+gives the stronger conclusion that the reflection preserves the multiplicity. -/
 theorem genWeightSpace_sub_apply_coroot_smul_ne_bot (hα : α.IsNonZero) (t : IsSl2Triple h e f)
     (he : e ∈ rootSpace H α) (hf : f ∈ rootSpace H (-α))
     (hlf : locallyFiniteSubmodule K M (t.toLieSubalgebra K : Set L) = ⊤)
@@ -251,10 +262,10 @@ theorem genWeightSpace_sub_apply_coroot_smul_ne_bot (hα : α.IsNonZero) (t : Is
     module
   rwa [hrewrite]
 
-/-- **The weights of an integrable module are exactly the reflections of its weights.** With the
-hypotheses of `TauCeti.genWeightSpace_sub_apply_coroot_smul_ne_bot`, a form `χ` on the Cartan
-subalgebra is a weight of `M` exactly when its reflection `s_α χ` is: the reflection is an
-involution, so the forward implication applies in both directions. -/
+/-- *The weights of an integrable module are exactly the reflections of its weights.* With the
+hypotheses of {name}`TauCeti.genWeightSpace_sub_apply_coroot_smul_ne_bot`, a form {lean}`χ` on the
+Cartan subalgebra is a weight of {lean}`M` exactly when its reflection $`s_{\alpha} \chi` is: the
+reflection is an involution, so the forward implication applies in both directions. -/
 theorem genWeightSpace_sub_apply_coroot_smul_eq_bot_iff (hα : α.IsNonZero) (t : IsSl2Triple h e f)
     (he : e ∈ rootSpace H α) (hf : f ∈ rootSpace H (-α))
     (hlf : locallyFiniteSubmodule K M (t.toLieSubalgebra K : Set L) = ⊤) :

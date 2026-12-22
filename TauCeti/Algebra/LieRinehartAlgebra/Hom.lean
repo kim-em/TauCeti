@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensionality and evaluation for morphisms of Lie–Rinehart algebras
 
-A morphism of Lie–Rinehart algebras `LieRinehartAlgebra.Hom σ L₁ L₂` over a fixed algebra map `σ`
-is determined by its underlying morphism of Lie algebras
-(`LieRinehartAlgebra.Hom.toLieHom_injective`), hence by its values (`LieRinehartAlgebra.Hom.ext`).
-The identity and composite morphisms of Mathlib are evaluated by
-`LieRinehartAlgebra.Hom.id_apply` and `LieRinehartAlgebra.Hom.comp_apply`.
+A morphism of Lie–Rinehart algebras from $`L_1` to $`L_2` ({name}`LieRinehartAlgebra.Hom`) over a
+fixed algebra map $`\sigma` is determined by its underlying morphism of Lie algebras
+({forward}`LieRinehartAlgebra.Hom.toLieHom_injective`), hence by its values
+({forward}`LieRinehartAlgebra.Hom.ext`). The identity and composite morphisms of Mathlib are
+evaluated by {forward}`LieRinehartAlgebra.Hom.id_apply` and
+{forward}`LieRinehartAlgebra.Hom.comp_apply`.
 -/
 
 public section
@@ -43,7 +47,8 @@ theorem ext {f g : LieRinehartAlgebra.Hom σ L₁ L₂} (h : ∀ x, f x = g x) :
 @[simp]
 theorem id_apply (x : L₁) : (Hom.id : L₁ →ₗ⁅.id R A₁⁆ L₁) x = x := (rfl)
 
-/-- The composite `f.comp g` of morphisms of Lie–Rinehart algebras applies `f`, then `g`. -/
+/-- The composite {lean}`f.comp g` of morphisms of Lie–Rinehart algebras applies {lean}`f`, then
+{lean}`g`. -/
 @[simp]
 theorem comp_apply (f : L₁ →ₗ⁅σ⁆ L₂) (g : L₂ →ₗ⁅σ₂₃⁆ L₃) (x : L₁) : (f.comp g) x = g (f x) := (rfl)
 

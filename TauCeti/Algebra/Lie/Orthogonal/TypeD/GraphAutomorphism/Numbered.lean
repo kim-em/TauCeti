@@ -8,12 +8,15 @@ module
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Reindex
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.GraphAutomorphism.Fixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The numbered type-D graph fixed algebra
 
-For the involution on the last signed pair of `Fin (m + 1)`, the canonical fixed
-Lie subalgebra is the native type-B Lie algebra on `Fin m`. The distinguished
+For the involution on the last signed pair of {forward_lean}`Fin (m + 1)`, the canonical fixed
+Lie subalgebra is the native type-B Lie algebra on {forward_lean}`Fin m`. The distinguished
 norm-two coordinate is preserved by the reindexing.
 -/
 

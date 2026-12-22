@@ -6,64 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.FormalCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `α`-string of weights above a weight
+# The $`\alpha`-string of weights above a weight
 
-Let `M` be a finite-dimensional module over a nilpotent Lie algebra `H` -- in practice a Cartan
-subalgebra -- and let `μ` and `α` be linear forms on `H`.  The **`α`-string above `μ`** is the set
-of `j` for which `μ + j • α` is a weight of `M`.  Because `M` has only finitely many weights and,
-for `α ≠ 0`, the forms `μ + j • α` are pairwise distinct, the string is **finite**: this is the
-statement that makes the inner sum of Freudenthal's multiplicity recursion a sum over a `Finset`.
+Let $`M` be a finite-dimensional module over a nilpotent Lie algebra $`H` -- in practice a Cartan
+subalgebra -- and let $`\mu` and $`\alpha` be linear forms on $`H`. The *$`\alpha`-string above
+$`\mu`* is the set of $`j` for which $`\mu + j \cdot \alpha` is a weight of $`M`. Because $`M` has
+only finitely many weights and, for $`\alpha \ne 0`, the forms $`\mu + j \cdot \alpha` are pairwise
+distinct, the string is *finite*: this is the statement that makes the inner sum of Freudenthal's
+multiplicity recursion a sum over a {name}`Finset`.
 
-This file proves that finiteness, packages the string as `TauCeti.weightString`, records the
-resulting uniform bound (`μ + j • α` is not a weight once `j` is large), and computes the string in
-the degenerate direction `α = 0`, where it is all of `ℕ` as soon as `μ` is a weight.
+This file proves that finiteness, packages the string as {forward}`TauCeti.weightString`, records
+the resulting uniform bound ($`\mu + j \cdot \alpha` is not a weight once $`j` is large), and
+computes the string in the degenerate direction $`\alpha = 0`, where it is all of $`\mathbb{N}` as
+soon as $`\mu` is a weight.
 
 ## Main definitions
 
-* `TauCeti.weightString M hα μ`: the `α`-string above `μ`, as a `Finset ℕ`.
+* {forward}`TauCeti.weightString` (applied to $`M`, a proof $`h\alpha` of $`\alpha \ne 0`, and
+  $`\mu`): the $`\alpha`-string above $`\mu`, as a {lean}`Finset ℕ`.
 
 ## Main results
 
-* `TauCeti.finite_setOf_genWeightSpace_add_nsmul_ne_bot`: for `α ≠ 0` the `α`-string above `μ` is
-  finite.  This is the finiteness the Freudenthal recursion's inner sum rests on.
-* `TauCeti.exists_genWeightSpace_add_nsmul_eq_bot_of_le` and
-  `TauCeti.exists_genWeightSpace_add_zsmul_eq_bot_of_le_natAbs`: the one-sided and two-sided
-  strings terminate -- past some `N`, no `μ + j • α` (nor `μ + i • α` with `N ≤ i.natAbs`) is a
-  weight.
-* `TauCeti.sum_finrank_genWeightSpace_weightString_le`: the multiplicities along the string add
-  up to at most `Module.finrank K M`, because distinct members of the string are distinct weights
-  and the weight spaces of `M` are independent.
-* `TauCeti.weightString_congr`: the string is an isomorphism invariant of the Lie module.
-* `TauCeti.sum_weightString_eq_sum_of_subset`: a sum over the string may be replaced by a sum over
-  any finite superset of it, the form in which a Freudenthal-style double sum is manipulated.
+* {forward}`TauCeti.finite_setOf_genWeightSpace_add_nsmul_ne_bot`: for $`\alpha \ne 0` the
+  $`\alpha`-string above $`\mu` is finite. This is the finiteness the Freudenthal recursion's inner
+  sum rests on.
+* {forward}`TauCeti.exists_genWeightSpace_add_nsmul_eq_bot_of_le` and
+  {forward}`TauCeti.exists_genWeightSpace_add_zsmul_eq_bot_of_le_natAbs`: the one-sided and
+  two-sided strings terminate -- past some $`N`, no $`\mu + j \cdot \alpha` (nor
+  $`\mu + i \cdot \alpha` with $`N \le |i|`) is a weight.
+* {forward}`TauCeti.sum_finrank_genWeightSpace_weightString_le`: the multiplicities along the string
+  add up to at most {name}`Module.finrank` of $`M` over $`K`, because distinct members of the string
+  are distinct weights and the weight spaces of $`M` are independent.
+* {forward}`TauCeti.weightString_congr`: the string is an isomorphism invariant of the Lie module.
+* {forward}`TauCeti.sum_weightString_eq_sum_of_subset`: a sum over the string may be replaced by a
+  sum over any finite superset of it, the form in which a Freudenthal-style double sum is
+  manipulated.
 
 ## Implementation notes
 
-The string is indexed by `j : ℕ` and the displacement is the `ℕ`-scalar multiple `j • α` in
-`Module.Dual K H`; `Nat.cast_smul_eq_nsmul` converts to the `(j : K) • α` spelling where a
-computation in the base field is wanted.
+The string is indexed by $`j : \mathbb{N}` and the displacement is the $`\mathbb{N}`-scalar multiple
+$`j \cdot \alpha` in {name}`Module.Dual` of $`H` over $`K`; {name}`Nat.cast_smul_eq_nsmul` converts
+to the $`(j : K) \cdot \alpha` spelling where a computation in the base field is wanted.
 
-The index `j = 0` is **included**: `0 ∈ weightString M hα μ` exactly when `μ` itself is a weight, so
-`weightString` is the whole `α`-string above `μ` and `mem_weightString_iff` characterises membership
-with no side condition on `j`.  Freudenthal's inner sum runs over `j ≥ 1` instead, i.e. over
-`(weightString M hα μ).erase 0`; being a subset of the string, that index set is finite for the same
-reason, which is the finiteness this file supplies.  Restricting the definition itself to `j ≥ 1`
-would lose the `j = 0` term, which is the multiplicity `mult_μ` standing on the *left* of the
-recursion, and would make every statement below carry a `0 < j` hypothesis.
+The index $`j = 0` is *included*: $`0 \in \operatorname{weightString}(M, h\alpha, \mu)` exactly when
+$`\mu` itself is a weight, so {forward (full := TauCeti.weightString)}`weightString` is the whole
+$`\alpha`-string above $`\mu` and
+{forward (full := TauCeti.mem_weightString_iff)}`mem_weightString_iff` characterises membership with
+no side condition on $`j`. Freudenthal's inner sum runs over $`j \ge 1` instead, i.e. over
+$`\operatorname{weightString}(M, h\alpha, \mu) \setminus \{0\}`; being a subset of the string, that
+index set is finite for the same reason, which is the finiteness this file supplies. Restricting the
+definition itself to $`j \ge 1` would lose the $`j = 0` term, which is the multiplicity
+$`\operatorname{mult}_\mu` standing on the _left_ of the recursion, and would make every statement
+below carry a $`0 < j` hypothesis.
 
-`TauCeti.weightString` carries the hypothesis `α ≠ 0` as an explicit argument rather than
-choosing a junk value, because the `α = 0` case is genuinely infinite (whenever `μ` is a weight)
-rather than merely uninteresting;
-`TauCeti.infinite_setOf_genWeightSpace_add_nsmul_zero_ne_bot` records that degenerate case
+{forward}`TauCeti.weightString` carries the hypothesis $`\alpha \ne 0` as an explicit argument
+rather than choosing a junk value, because the $`\alpha = 0` case is genuinely infinite (whenever
+$`\mu` is a weight) rather than merely uninteresting;
+{forward}`TauCeti.infinite_setOf_genWeightSpace_add_nsmul_zero_ne_bot` records that degenerate case
 separately.
 
 ## References
 
-* H. Freudenthal, *Zur Berechnung der Charaktere der halbeinfachen Lieschen Gruppen I*,
-  Indag. Math. **16** (1954), 369--376.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §22.3, where
+* H. Freudenthal, _Zur Berechnung der Charaktere der halbeinfachen Lieschen Gruppen I_,
+  Indag. Math. *16* (1954), 369--376.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §22.3, where
   the finiteness of the string is what makes the multiplicity recursion effective.
 -/
 
@@ -79,8 +90,8 @@ section Distinct
 
 variable {K : Type u} {H : Type v} [Field K] [CharZero K] [AddCommMonoid H] [Module K H]
 
-/-- Translating `μ` by the multiples of a nonzero `α` gives pairwise distinct linear forms.  Only
-the `K`-module structure of `H` is involved, so no Lie bracket is assumed here. -/
+/-- Translating $`\mu` by the multiples of a nonzero $`\alpha` gives pairwise distinct linear forms.
+Only the {lean}`K`-module structure of {lean}`H` is involved, so no Lie bracket is assumed here. -/
 theorem injective_add_nsmul {alpha : Dual K H} (halpha : alpha ≠ 0) (mu : Dual K H) :
     Function.Injective fun j : ℕ ↦ ((mu + j • alpha : Dual K H) : H → K) := by
   intro a b hab
@@ -104,18 +115,19 @@ variable {K : Type u} {H : Type v} {M : Type w} [Field K] [CharZero K] [LieRing 
 
 variable (M)
 
-/-- **The `α`-string above `μ` is finite** for `α ≠ 0`: the forms `μ + j • α` are pairwise
-distinct, and a finite-dimensional module has only finitely many weights. -/
+/-- *The $`\alpha`-string above $`\mu` is finite* for $`\alpha \ne 0`: the forms
+$`\mu + j \cdot \alpha` are pairwise distinct, and a finite-dimensional module has only finitely
+many weights. -/
 theorem finite_setOf_genWeightSpace_add_nsmul_ne_bot {alpha : Dual K H} (halpha : alpha ≠ 0)
     (mu : Dual K H) :
     {j : ℕ | genWeightSpace M ((mu + j • alpha : Dual K H) : H → K) ≠ ⊥}.Finite :=
   Set.Finite.preimage ((injective_add_nsmul halpha mu).injOn)
     (LieModule.finite_genWeightSpace_ne_bot K H M)
 
-/-- **The `α`-string above `μ`**: the `j : ℕ` for which `μ + j • α` is a weight of `M`.  The
-hypothesis `α ≠ 0` is what makes the string finite.  The index `j = 0` is included, so this is the
-full string; the `j ≥ 1` index set of Freudenthal's inner sum is the subset
-`(weightString M halpha mu).erase 0`. -/
+/-- *The $`\alpha`-string above $`\mu`*: the $`j : \mathbb{N}` for which $`\mu + j \cdot \alpha` is
+a weight of {lean}`M`. The hypothesis $`\alpha \ne 0` is what makes the string finite. The index
+$`j = 0` is included, so this is the full string; the $`j \ge 1` index set of Freudenthal's inner
+sum is the subset {lean}`(weightString M halpha mu).erase 0`. -/
 noncomputable def weightString {alpha : Dual K H} (halpha : alpha ≠ 0) (mu : Dual K H) :
     Finset ℕ :=
   (finite_setOf_genWeightSpace_add_nsmul_ne_bot M halpha mu).toFinset
@@ -133,9 +145,9 @@ theorem mem_weightString_iff_formalCharacter_coeff_ne_zero [LinearWeights K H M]
     j ∈ weightString M halpha mu ↔ (formalCharacter K H M).coeff (mu + j • alpha) ≠ 0 := by
   rw [mem_weightString_iff, Ne, Ne, not_iff_not, formalCharacter_coeff_eq_zero_iff]
 
-/-- **The string is an isomorphism invariant**: an equivalence of Lie modules carries the
-`χ`-weight space of one onto the `χ`-weight space of the other, so the two modules have the same
-`α`-string above any `μ`. -/
+/-- *The string is an isomorphism invariant*: an equivalence of Lie modules carries the
+$`\chi`-weight space of one onto the $`\chi`-weight space of the other, so the two modules have the
+same $`\alpha`-string above any $`\mu`. -/
 theorem weightString_congr {N : Type w₁} [AddCommGroup N] [Module K N]
     [LieRingModule H N] [LieModule K H N] [FiniteDimensional K N]
     (e : M ≃ₗ⁅K,H⁆ N) {alpha : Dual K H} (halpha : alpha ≠ 0) (mu : Dual K H) :
@@ -145,8 +157,8 @@ theorem weightString_congr {N : Type w₁} [AddCommGroup N] [Module K N]
   rw [mem_weightString_iff, mem_weightString_iff, ← map_genWeightSpace_eq e, Ne, Ne,
     ← LieModuleHom.le_ker_iff_map, hker, le_bot_iff]
 
-/-- **The string terminates**: past some `N`, no `μ + j • α` is a weight.  This is the bound that
-turns the Freudenthal inner sum into a finite one. -/
+/-- *The string terminates*: past some $`N`, no $`\mu + j \cdot \alpha` is a weight. This is the
+bound that turns the Freudenthal inner sum into a finite one. -/
 theorem exists_genWeightSpace_add_nsmul_eq_bot_of_le {alpha : Dual K H} (halpha : alpha ≠ 0)
     (mu : Dual K H) :
     ∃ N : ℕ, ∀ j : ℕ, N ≤ j → genWeightSpace M ((mu + j • alpha : Dual K H) : H → K) = ⊥ := by
@@ -158,8 +170,8 @@ theorem exists_genWeightSpace_add_nsmul_eq_bot_of_le {alpha : Dual K H} (halpha 
   simp only [id_eq] at hle
   omega
 
-/-- **The two-sided string terminates**: past a uniform bound, no `μ + i • α` (`i : ℤ`) is a
-weight. -/
+/-- *The two-sided string terminates*: past a uniform bound, no $`\mu + i \cdot \alpha`
+($`i : \mathbb{Z}`) is a weight. -/
 theorem exists_genWeightSpace_add_zsmul_eq_bot_of_le_natAbs {alpha : Dual K H}
     (halpha : alpha ≠ 0) (mu : Dual K H) :
     ∃ N : ℕ, ∀ i : ℤ, N ≤ i.natAbs →
@@ -175,7 +187,8 @@ theorem exists_genWeightSpace_add_zsmul_eq_bot_of_le_natAbs {alpha : Dual K H}
   · obtain ⟨j, rfl⟩ : ∃ j : ℕ, i = -(j : ℤ) := ⟨(-i).toNat, by omega⟩
     simpa only [neg_zsmul, natCast_zsmul, smul_neg] using hN₂ j (by omega)
 
-/-- The string is empty exactly when no translate of `μ` by a multiple of `α` is a weight. -/
+/-- The string is empty exactly when no translate of $`\mu` by a multiple of $`\alpha` is a weight.
+-/
 theorem weightString_eq_empty_iff {alpha : Dual K H} (halpha : alpha ≠ 0) (mu : Dual K H) :
     weightString M halpha mu = ∅ ↔
       ∀ j : ℕ, genWeightSpace M ((mu + j • alpha : Dual K H) : H → K) = ⊥ := by
@@ -183,10 +196,10 @@ theorem weightString_eq_empty_iff {alpha : Dual K H} (halpha : alpha ≠ 0) (mu 
   refine forall_congr' fun j ↦ ?_
   rw [mem_weightString_iff, not_ne_iff]
 
-/-- **The multiplicities along the string add up to at most the dimension of `M`.** The forms
-`μ + j • α` for `j` in the string are pairwise distinct, so the corresponding weight spaces are an
-independent family of subspaces of `M`; their span therefore has the sum of their dimensions, and
-that span sits inside `M`. -/
+/-- *The multiplicities along the string add up to at most the dimension of {lean}`M`.* The forms
+$`\mu + j \cdot \alpha` for $`j` in the string are pairwise distinct, so the corresponding weight
+spaces are an independent family of subspaces of {lean}`M`; their span therefore has the sum of
+their dimensions, and that span sits inside {lean}`M`. -/
 theorem sum_finrank_genWeightSpace_weightString_le {alpha : Dual K H} (halpha : alpha ≠ 0)
     (mu : Dual K H) :
     ∑ j ∈ weightString M halpha mu,
@@ -225,8 +238,8 @@ section Zero
 variable {K : Type u} {H : Type v} {M : Type w} [CommRing K] [LieRing H] [LieAlgebra K H]
   [LieRing.IsNilpotent H] [AddCommGroup M] [Module K M] [LieRingModule H M] [LieModule K H M]
 
-/-- **The hypothesis `α ≠ 0` cannot be dropped**: in the degenerate direction `α = 0` every `j`
-translates `μ` to itself, so the string above a weight is all of `ℕ`. -/
+/-- *The hypothesis $`\alpha \ne 0` cannot be dropped*: in the degenerate direction $`\alpha = 0`
+every $`j` translates $`\mu` to itself, so the string above a weight is all of $`\mathbb{N}`. -/
 theorem infinite_setOf_genWeightSpace_add_nsmul_zero_ne_bot (mu : Dual K H)
     (h : genWeightSpace M (mu : H → K) ≠ ⊥) :
     {j : ℕ | genWeightSpace M ((mu + j • (0 : Dual K H) : Dual K H) : H → K) ≠ ⊥}.Infinite := by

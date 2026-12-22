@@ -12,11 +12,13 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.WeightTorus
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
 
+set_option doc.verso true
+
 /-!
 # The closed weight torus of the generated type-D spin subgroup
 
-For `4 ≤ n`, restriction from the ground-ring-generated full spin subgroup to its weight
-torus is surjective. Its kernel defines a closed rank-`n` split torus contained in the
+For $`4 \le n`, restriction from the ground-ring-generated full spin subgroup to its weight
+torus is surjective. Its kernel defines a closed rank-$`n` split torus contained in the
 generated positive subgroup. Its algebra-valued points are the named spin weight-torus
 matrices, and its defining ideal commutes with free scalar extension.
 
@@ -26,11 +28,11 @@ These closed-subgroup data supply the torus inclusion needed for a pinning.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* The construction follows `TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus` and the
-  specialized spin-torus comparison in
-  `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.WeightTorus`.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* The construction follows {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus`
+  and the specialized spin-torus comparison in
+  {module}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.WeightTorus`.
 -/
 
 public section
@@ -69,7 +71,7 @@ theorem mem_weightTorusDefiningIdeal (x : generatedCoordinateHopfAlgebra n hn R)
       (generatedWeightTorusCoordinateMap n hn R).hom x = 0 := by
   rw [weightTorusDefiningIdeal, HopfIdeal.mem_kerOfSurjective]
 
-/-- The torus quotient is canonically the rank-`n` split-torus coordinate algebra. -/
+/-- The torus quotient is canonically the rank-{lean}`n` split-torus coordinate algebra. -/
 def weightTorusCoordinateIso :
     FiniteTypeCommHopfAlgCat.quotient
         (FiniteTypeCommHopfAlgCat.of R (generatedCoordinateHopfAlgebra n hn R))

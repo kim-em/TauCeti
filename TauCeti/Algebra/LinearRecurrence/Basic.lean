@@ -8,22 +8,26 @@ module
 public import Mathlib.Algebra.LinearRecurrence
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about linear recurrences
 
-Explicit formula for `LinearRecurrence.charPoly` on an order-two recurrence `⟨2, ![a, b]⟩` over a
-commutative ring.
+Explicit formula for {name}`LinearRecurrence.charPoly` on an order-two recurrence
+$`\langle 2, [a, b] \rangle` over a commutative ring.
 
 ## Main results
 
-* `LinearRecurrence.charPoly_mk_two`:
-  `(⟨2, ![a, b]⟩ : LinearRecurrence R).charPoly = X ^ 2 - C b * X - C a`.
-* `LinearRecurrence.isSolution_sum_mul_pow`: a finite sum of geometric sequences with
+* {forward}`LinearRecurrence.charPoly_mk_two`:
+  $`\operatorname{charPoly}(\langle 2, [a, b] \rangle) = X^2 - C(b) \cdot X - C(a)`.
+* {forward}`LinearRecurrence.isSolution_sum_mul_pow`: a finite sum of geometric sequences with
   characteristic roots as bases is a solution.
-* `LinearRecurrence.finrank_solSpace` and `LinearRecurrence.finrank_solSpace_eq_natDegree_charPoly`:
-  the solution-space dimension equals the recurrence order and the characteristic degree.
-* `LinearRecurrence.map`: mapping the coefficients along a ring homomorphism also maps the
+* {forward}`LinearRecurrence.finrank_solSpace` and
+  {forward}`LinearRecurrence.finrank_solSpace_eq_natDegree_charPoly`: the solution-space dimension
+  equals the recurrence order and the characteristic degree.
+* {forward}`LinearRecurrence.map`: mapping the coefficients along a ring homomorphism also maps the
   solutions and the characteristic polynomial.
 -/
 
@@ -71,8 +75,8 @@ theorem charPoly_map {R S : Type*} [CommRing R] [CommRing S] (E : LinearRecurren
   dsimp only [charPoly, map, Function.comp_apply]
   simp only [Polynomial.map_sub, Polynomial.map_sum, map_monomial, map_one]
 
-/-- The characteristic polynomial of the order-two linear recurrence `⟨2, ![a, b]⟩`
-(`u (n + 2) = a * u n + b * u (n + 1)`) is `X ^ 2 - C b * X - C a`. -/
+/-- The characteristic polynomial of the order-two linear recurrence $`\langle 2, [a, b] \rangle`
+($`u(n + 2) = a \cdot u(n) + b \cdot u(n + 1)`) is {lean}`X ^ 2 - C b * X - C a`. -/
 theorem charPoly_mk_two {R : Type*} [CommRing R] (a b : R) :
     (⟨2, ![a, b]⟩ : LinearRecurrence R).charPoly = X ^ 2 - C b * X - C a := by
   simp only [charPoly, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,

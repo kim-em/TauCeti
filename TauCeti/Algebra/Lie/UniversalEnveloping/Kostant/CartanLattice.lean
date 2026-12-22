@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the Kostant form from toral lattice generators
 
-For a commuting Cartan family `h`, the Kostant form contains the binomial coefficients of every
-vector in its integer span. Consequently replacing `h` by any other family with the same integer
+For a commuting Cartan family $`h`, the Kostant form contains the binomial coefficients of every
+vector in its integer span. Consequently replacing $`h` by any other family with the same integer
 span leaves the integral form unchanged. In particular, choosing a different integer basis of
 the cocharacter lattice does not change the form. This uses the full toral lattice, not just the
 span of the simple coroots, and does not require a splitting off of central toral directions.
@@ -21,18 +24,18 @@ No root relations or integral Poincaré–Birkhoff–Witt theorem are required.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.ringChoose_mem_kostantForm_of_mem_span`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.ringChoose_mem_kostantForm_of_mem_span`:
   binomial coefficients in the entire toral lattice belong to the form.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantForm_eq_of_cartan_span_eq`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantForm_eq_of_cartan_span_eq`:
   invariance under replacement of commuting toral lattice generators.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantForm_eq_of_cartan_basis`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantForm_eq_of_cartan_basis`:
   independence of the chosen integer basis of a toral lattice.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1, for the toral part of the
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1, for the toral part of the
   integral enveloping algebra.
-* B. Kostant, *Groups over Z*, in *Algebraic Groups and Discontinuous Subgroups* (1966),
+* B. Kostant, _Groups over Z_, in _Algebraic Groups and Discontinuous Subgroups_ (1966),
   for the integral form.
 -/
 

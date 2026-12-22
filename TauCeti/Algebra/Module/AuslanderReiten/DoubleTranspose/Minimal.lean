@@ -12,26 +12,27 @@ public import TauCeti.Algebra.Module.AuslanderReiten.ProjectiveSummand
 public import TauCeti.Algebra.Category.ModuleCat.ProjectiveStable.Isomorphism
 public import TauCeti.Algebra.Module.AuslanderReiten.Translate
 
+set_option doc.verso true
+
 /-!
 # Recovery by minimal transposition
 
-Let `Q` present a right module `N`, and let `P` present its right transpose `Tr N`,
-the cokernel of the `A`-valued dual of the presenting map of `Q`.
-Transposing `P` recovers `N` up to actual isomorphism
-exactly when `N` has no nonzero projective retracts, provided `N` and the transpose of `P`
-have finite length.
-The first map of `P` must have superfluous kernel, as it does for a minimal presentation.
-The presentation `Q` need not be minimal. Dualizing with Matlis biduality gives the
-corresponding recovery by the Auslander–Reiten translate: `D Tr (Tr N) ≅ D N`.
+Let $`Q` present a right module $`N`, and let $`P` present its right transpose
+$`\operatorname{Tr} N`, the cokernel of the $`A`-valued dual of the presenting map of $`Q`.
+Transposing $`P` recovers $`N` up to actual isomorphism exactly when $`N` has no nonzero projective
+retracts, provided $`N` and the transpose of $`P` have finite length. The first map of $`P` must
+have superfluous kernel, as it does for a minimal presentation. The presentation $`Q` need not be
+minimal. Dualizing with Matlis biduality gives the corresponding recovery by the Auslander–Reiten
+translate: $`D \operatorname{Tr}(\operatorname{Tr} N) \cong D N`.
 
-This removes the projective ambiguity from one composite of the Auslander–Bridger
-correspondence. Applied to a Matlis dual, it is the recovery step for the inverse `Tr D`
-of the Auslander–Reiten translate. Using the `A`-valued right transpose keeps the recovery
-linear over `Aᵐᵒᵖ`, even for a noncommutative ring.
+This removes the projective ambiguity from one composite of the Auslander–Bridger correspondence.
+Applied to a Matlis dual, it is the recovery step for the inverse $`\operatorname{Tr} D` of the
+Auslander–Reiten translate. Using the $`A`-valued right transpose keeps the recovery linear over
+$`A^{mop}`, even for a noncommutative ring.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -80,9 +81,10 @@ theorem nonempty_linearEquiv_transpose_rightTranspose_iff_isZero_projective_retr
 variable {R : Type*} [CommRing R] [Algebra R A] [Module R N] [IsScalarTower R Aᵐᵒᵖ N]
   {E : Type w} [AddCommGroup E] [Module R E] [Module.Injective R E] [Small.{w} R]
 
-/-- Applying `D Tr` to a presentation of the right transpose of `N` recovers the Matlis dual
-`D N` exactly when `N` has no nonzero projective retracts, for `N` and the transpose of finite
-length over `R`. This is the recovery composite for the inverse `Tr D` correspondence. -/
+/-- Applying $`D \operatorname{Tr}` to a presentation of the right transpose of {lean}`N` recovers
+the Matlis dual $`D N` exactly when {lean}`N` has no nonzero projective retracts, for {lean}`N` and
+the transpose of finite length over {lean}`R`. This is the recovery composite for the inverse
+$`\operatorname{Tr} D` correspondence. -/
 theorem nonempty_linearEquiv_translate_rightTranspose_iff_isZero_projective_retract
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     (Q : FiniteProjectivePresentation N) (P : FiniteProjectivePresentation Q.rightTranspose)

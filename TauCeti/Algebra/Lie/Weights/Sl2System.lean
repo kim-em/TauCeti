@@ -6,90 +6,103 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root vectors normalised against the coroots
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, and let `H` be a splitting Cartan subalgebra. Each root `α` has a
-one-dimensional root space `Lα`, so a root vector is determined by a scalar, and Mathlib's
-`LieAlgebra.IsKilling.exists_isSl2Triple_of_weight_isNonZero` produces one root vector at a time:
-for a single root `α` there are `e ∈ Lα` and `f ∈ L₍₋α₎` with `⁅e, f⁆ = α^∨`.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, and let $`H` be a splitting Cartan subalgebra. Each root $`\alpha` has a
+one-dimensional root space $`L_\alpha`, so a root vector is determined by a scalar, and Mathlib's
+{name}`LieAlgebra.IsKilling.exists_isSl2Triple_of_weight_isNonZero` produces one root vector at a
+time: for a single root $`\alpha` there are $`e \in L_\alpha` and $`f \in L_{(-}\alpha_)` with
+$`[e, f] = \alpha^\vee`.
 
-Chevalley's construction needs those choices made **simultaneously and compatibly**, for all roots
-at once: a family `x : Weight K H L → L` with `x α ∈ Lα` and
+Chevalley's construction needs those choices made *simultaneously and compatibly*, for all roots
+at once: a family $`x : \operatorname{Weight}(K, H, L) \to L` with $`x(\alpha) \in L_\alpha` and
 
-`⁅x α, x (-α)⁆ = α^∨`   for every root `α`.
+$`[x(\alpha), x(-\alpha)] = \alpha^\vee`   for every root $`\alpha`.
 
-This file defines that condition as `TauCeti.IsSl2System` — the name records what it says, that
-`(α^∨, x α, x (-α))` is an `sl₂` triple for every root — and proves that such a family exists.
+This file defines that condition as {forward}`TauCeti.IsSl2System` — the name records what it says,
+that $`(\alpha^\vee, x(\alpha), x(-\alpha))` is an $`sl_2` triple for every root — and proves that
+such a family exists.
 
-Choosing the root vectors one root at a time does not give a system: the vector chosen for `-α` and
-the partner of the vector chosen for `α` are two elements of the same line, and they need not agree.
-The construction below therefore chooses one root out of each pair `{α, -α}` and reads off the
-vector at the other root from the triple already chosen, which is possible because `α ↦ -α` is a
-fixed-point-free involution on the roots. That selection is
-`TauCeti.exists_rootPairRepresentatives`, stated separately because every later rescaling of a
-normalised family has to make the same choice. The resulting family satisfies the normalisation
-on the nose, in both directions, because an `sl₂` triple stays one when `e` and `f` are exchanged
-and `h` is negated, and `(-α)^∨ = -α^∨`.
+Choosing the root vectors one root at a time does not give a system: the vector chosen for
+$`-\alpha` and the partner of the vector chosen for $`\alpha` are two elements of the same line, and
+they need not agree. The construction below therefore chooses one root out of each pair
+$`\{\alpha, -\alpha\}` and reads off the vector at the other root from the triple already chosen,
+which is possible because $`\alpha \mapsto -\alpha` is a fixed-point-free involution on the roots.
+That selection is {forward}`TauCeti.exists_rootPairRepresentatives`, stated separately because every
+later rescaling of a normalised family has to make the same choice. The resulting family satisfies
+the normalisation on the nose, in both directions, because an $`sl_2` triple stays one when $`e` and
+$`f` are exchanged and $`h` is negated, and $`(-\alpha)^\vee = -\alpha^\vee`.
 
-Beyond the definition and the existence theorem, the file records what a system gives: the `sl₂`
+Beyond the definition and the existence theorem, the file records what a system gives: the $`sl_2`
 triple at each root, the resulting nonvanishing and the identification of each root space as the
-line it spans, the Cartan relation `⁅β^∨, x α⁆ = α(β^∨) • x α`, the grading `⁅x α, x β⁆ ∈ L₍α+β₎`
-with its vanishing when `α + β` is not a root, that the root vectors together with `H` span `L`,
-the Killing pairing of opposite normalized root vectors, and that two systems differ by scalars
-`c α` subject to `c α * c (-α) = 1`.
+line it spans, the Cartan relation $`[\beta^\vee, x(\alpha)] = \alpha(\beta^\vee) \cdot x(\alpha)`,
+the grading $`[x(\alpha), x(\beta)] \in L_{\alpha+\beta}` with its vanishing when $`\alpha + \beta`
+is not a root, that the root vectors together with $`H` span $`L`, the Killing pairing of opposite
+normalized root vectors, and that two systems differ by scalars $`c \alpha` subject to
+$`c(\alpha) \cdot c(-\alpha) = 1`.
 
 ## What this is not
 
-An `IsSl2System` is not yet a Chevalley basis, and this file does not claim it is. A Chevalley basis
-asks in addition that the structure constants `c α β` in `⁅x α, x β⁆ = c α β • x (α + β)` be the
-integers `±(p + 1)`, `p` the root-string parameter, and Bourbaki's *Chevalley system* asks moreover
-that the family be exchanged with its negatives by the Chevalley involution. Neither condition is
-imposed here: the normalisation `⁅x α, x (-α)⁆ = α^∨` alone is what pins the Cartan part of the
-would-be integral form, and it is a prerequisite of both, since the structure constants are only
-defined once the root vectors are.
+An {forward (full := TauCeti.IsSl2System)}`IsSl2System` is not yet a Chevalley basis, and this file
+does not claim it is. A Chevalley basis asks in addition that the structure constants
+$`c \alpha \beta` in $`[x(\alpha), x(\beta)] = c(\alpha, \beta) \cdot x(\alpha + \beta)` be the
+integers $`\pm(p + 1)`, $`p` the root-string parameter, and Bourbaki's _Chevalley system_ asks
+moreover that the family be exchanged with its negatives by the Chevalley involution. Neither
+condition is imposed here: the normalisation $`[x(\alpha), x(-\alpha)] = \alpha^\vee` alone is what
+pins the Cartan part of the would-be integral form, and it is a prerequisite of both, since the
+structure constants are only defined once the root vectors are.
 
 ## Main definitions
 
-* `TauCeti.IsSl2System`: a family of root vectors, one for each weight, normalised so that
-  `⁅x α, x (-α)⁆ = α^∨` at every root and carrying no data at a zero weight.
+* {forward}`TauCeti.IsSl2System`: a family of root vectors, one for each weight, normalised so that
+  $`[x(\alpha), x(-\alpha)] = \alpha^\vee` at every root and carrying no data at a zero weight.
 
 ## Main results
 
-* `TauCeti.Weight.ne_neg_of_isNonZero`: negation fixes no root.
-* `TauCeti.exists_rootPairRepresentatives`: a set of weights containing exactly one of
-  `α` and `-α` for every root `α`.
-* `TauCeti.exists_isSl2System`: such a family exists.
-* `TauCeti.exists_mem_rootSpace_neg_lie_eq_coroot`: a prescribed nonzero root vector `e ∈ Lα` has a
-  partner `f ∈ L₍₋α₎` with `⁅e, f⁆ = α^∨`.
-* `TauCeti.exists_mem_rootSpace_lie_eq_coroot_and_smul_eq`: dually, for a nonzero `f ∈ L₍₋α₎`
-  and any `e ∈ Lα` there is a partner `e₀ ∈ Lα` with `⁅e₀, f⁆ = α^∨` of which `e` is a multiple.
-* `TauCeti.IsSl2System.isSl2Triple`: `(α^∨, x α, x (-α))` is an `sl₂` triple.
-* `TauCeti.IsSl2System.toSubmodule_rootSpace_eq_span`: `x α` spans the root space of `α`.
-* `TauCeti.IsSl2System.killingForm_root_neg_eq`: the Killing pairing of opposite normalized root
-  vectors is `2 / α((cartanEquivDual H)⁻¹ α)`.
-* `TauCeti.IsSl2System.killingForm_rootVector_neg_eq_zero_of_ne` and
-  `TauCeti.IsSl2System.killingForm_rootVector_cartan_eq_zero`: root vectors at `α` and `-β` are
-  Killing-orthogonal unless `α = β`, and root vectors are Killing-orthogonal to `H`.
-* `TauCeti.IsSl2System.lie_coroot`: the Cartan relation.
-* `TauCeti.IsSl2System.isNilpotent_ad_rootVector`: every member of the family acts nilpotently in
-  the adjoint representation.
-* `TauCeti.IsSl2System.lie_mem_rootSpace_add` and
-  `TauCeti.IsSl2System.lie_eq_zero_of_rootSpace_add_eq_bot`: the root grading of the bracket.
-* `TauCeti.IsSl2System.exists_lie_eq_smul_of_coe_eq_add`: the structure constants exist.
-* `TauCeti.IsSl2System.span_range_sup_toSubmodule_eq_top`: the root vectors and `H` span `L`.
-* `TauCeti.IsSl2System.eq_of_forall_isNonZero`: a system is determined by its root vectors.
-* `TauCeti.IsSl2System.mul_eq_one_of_eq_smul`: two systems differ by scalars `c` with
-  `c α * c (-α) = 1`.
-* `TauCeti.IsSl2System.smul`: rescaling by scalars inverse on opposite roots preserves a normalised
-  system.
+* {forward}`TauCeti.Weight.ne_neg_of_isNonZero`: negation fixes no root.
+* {forward}`TauCeti.exists_rootPairRepresentatives`: a set of weights containing exactly one of
+  $`\alpha` and $`-\alpha` for every root $`\alpha`.
+* {forward}`TauCeti.exists_isSl2System`: such a family exists.
+* {forward}`TauCeti.exists_mem_rootSpace_neg_lie_eq_coroot`: a prescribed nonzero root vector
+  $`e \in L_\alpha` has a partner $`f \in L_{(-}\alpha_)` with $`[e, f] = \alpha^\vee`.
+* {forward}`TauCeti.exists_mem_rootSpace_lie_eq_coroot_and_smul_eq`: dually, for a nonzero
+  $`f \in L_{(-}\alpha_)` and any $`e \in L_\alpha` there is a partner $`e_0 \in L_\alpha` with
+  $`[e_0, f] = \alpha^\vee` of which $`e` is a multiple.
+* {forward}`TauCeti.IsSl2System.isSl2Triple`: $`(\alpha^\vee, x(\alpha), x(-\alpha))` is an $`sl_2`
+  triple.
+* {forward}`TauCeti.IsSl2System.toSubmodule_rootSpace_eq_span`: $`x \alpha` spans the root space of
+  $`\alpha`.
+* {forward}`TauCeti.IsSl2System.killingForm_root_neg_eq`: the Killing pairing of opposite normalized
+  root vectors is $`2 / \alpha((\operatorname{cartanEquivDual}(H))^{-1}(\alpha))`.
+* {forward}`TauCeti.IsSl2System.killingForm_rootVector_neg_eq_zero_of_ne` and
+  {forward}`TauCeti.IsSl2System.killingForm_rootVector_cartan_eq_zero`: root vectors at $`\alpha`
+  and $`-\beta` are Killing-orthogonal unless $`\alpha = \beta`, and root vectors are
+  Killing-orthogonal to $`H`.
+* {forward}`TauCeti.IsSl2System.lie_coroot`: the Cartan relation.
+* {forward}`TauCeti.IsSl2System.isNilpotent_ad_rootVector`: every member of the family acts
+  nilpotently in the adjoint representation.
+* {forward}`TauCeti.IsSl2System.lie_mem_rootSpace_add` and
+  {forward}`TauCeti.IsSl2System.lie_eq_zero_of_rootSpace_add_eq_bot`: the root grading of the
+  bracket.
+* {forward}`TauCeti.IsSl2System.exists_lie_eq_smul_of_coe_eq_add`: the structure constants exist.
+* {forward}`TauCeti.IsSl2System.span_range_sup_toSubmodule_eq_top`: the root vectors and $`H` span
+  $`L`.
+* {forward}`TauCeti.IsSl2System.eq_of_forall_isNonZero`: a system is determined by its root vectors.
+* {forward}`TauCeti.IsSl2System.mul_eq_one_of_eq_smul`: two systems differ by scalars $`c` with
+  $`c(\alpha) \cdot c(-\alpha) = 1`.
+* {forward}`TauCeti.IsSl2System.smul`: rescaling by scalars inverse on opposite roots preserves a
+  normalised system.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter VIII, §2, no. 4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter VIII, §2, no. 4.
 -/
 
 public section
@@ -102,16 +115,18 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [LieAlgebra.IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [LieModule.IsTriangularizable K H L]
 
-/-- A family of root vectors normalised against the coroots: `x α` lies in the root space of `α`,
-and `⁅x α, x (-α)⁆` is the coroot `α^∨` for every root `α`. Equivalently, `(α^∨, x α, x (-α))` is
-an `sl₂` triple for every root `α`, whence the name.
+/-- A family of root vectors normalised against the coroots: $`x \alpha` lies in the root space of
+$`\alpha`, and $`[x(\alpha), x(-\alpha)]` is the coroot $`\alpha^\vee` for every root $`\alpha`.
+Equivalently, $`(\alpha^\vee, x(\alpha), x(-\alpha))` is an $`sl_2` triple for every root $`\alpha`,
+whence the name.
 
-Only the roots carry data: the value at a zero weight is pinned to `0`, so that a system is
-determined by its root vectors, as `TauCeti.IsSl2System.eq_of_forall_isNonZero` records. -/
+Only the roots carry data: the value at a zero weight is pinned to $`0`, so that a system is
+determined by its root vectors, as {forward}`TauCeti.IsSl2System.eq_of_forall_isNonZero` records. -/
 structure IsSl2System (x : Weight K H L → L) : Prop where
   /-- Each member of the family is a root vector for its own root. -/
   mem_rootSpace (α : Weight K H L) : x α ∈ rootSpace H α
-  /-- The members at `α` and `-α` are normalised so that their bracket is the coroot of `α`. -/
+  /-- The members at {lean}`α` and $`-\alpha` are normalised so that their bracket is the coroot of
+  {lean}`α`. -/
   lie_neg (α : Weight K H L) (hα : α.IsNonZero) : ⁅x α, x (-α)⁆ = (coroot α : L)
   /-- The family carries no data at a zero weight. -/
   eq_zero_of_isZero (α : Weight K H L) (hα : α.IsZero) : x α = 0
@@ -127,7 +142,7 @@ theorem lie_coroot : ⁅(coroot β : L), x α⁆ = α (coroot β) • x α := by
   rw [← LieSubalgebra.coe_bracket_of_module]
   exact lie_eq_smul_of_mem_rootSpace (hx.mem_rootSpace α) (coroot β)
 
-/-- The `sl₂` triple attached to a root by a normalised family of root vectors. -/
+/-- The $`sl_2` triple attached to a root by a normalised family of root vectors. -/
 theorem isSl2Triple (hα : α.IsNonZero) : IsSl2Triple (coroot α : L) (x α) (x (-α)) where
   h_ne_zero := by
     simpa only [ne_eq, ZeroMemClass.coe_eq_zero, coroot_eq_zero_iff] using hα
@@ -138,13 +153,13 @@ theorem isSl2Triple (hα : α.IsNonZero) : IsSl2Triple (coroot α : L) (x α) (x
     rw [hx.lie_coroot (-α) α, Weight.coe_neg, Pi.neg_apply, root_apply_coroot hα, neg_smul,
       two_smul, two_smul]
 
-/-- A root vector of a normalised family is nonzero, being the `e` of an `sl₂` triple. -/
+/-- A root vector of a normalised family is nonzero, being the $`e` of an $`sl_2` triple. -/
 theorem ne_zero (hα : α.IsNonZero) : x α ≠ 0 := (hx.isSl2Triple α hα).e_ne_zero
 
-/-- **Every member of a normalised root-vector system acts nilpotently in the adjoint
-representation.** At a root this is the nilpotency of `ad` on a root space; at a zero weight the
-member is `0`. This is the nilpotency hypothesis for divided-power exponentials; lattice stability
-supplies their integrality separately. -/
+/-- *Every member of a normalised root-vector system acts nilpotently in the adjoint
+representation.* At a root this is the nilpotency of {name}`ad` on a root space; at a zero weight
+the member is $`0`. This is the nilpotency hypothesis for divided-power exponentials; lattice
+stability supplies their integrality separately. -/
 theorem isNilpotent_ad_rootVector : _root_.IsNilpotent (LieAlgebra.ad K L (x α)) := by
   rcases eq_or_ne (α : H → K) 0 with h0 | h0
   · rw [hx.eq_zero_of_isZero α h0, map_zero]
@@ -152,7 +167,7 @@ theorem isNilpotent_ad_rootVector : _root_.IsNilpotent (LieAlgebra.ad K L (x α)
   · exact LieAlgebra.isNilpotent_ad_of_mem_rootSpace H h0 (hx.mem_rootSpace α)
 
 /-- The Killing pairing of opposite vectors in a normalised root-vector system is
-`2 / α((cartanEquivDual H)⁻¹ α)`. -/
+$`2 / \alpha((\operatorname{cartanEquivDual}(H))^{-1}(\alpha))`. -/
 theorem killingForm_root_neg_eq (hα : α.IsNonZero) :
     killingForm K L (x α) (x (-α)) =
       2 * (α ((cartanEquivDual H).symm α))⁻¹ := by
@@ -166,7 +181,7 @@ theorem killingForm_root_neg_eq (hα : α.IsNonZero) :
   norm_num
 
 omit [CharZero K] in
-/-- Root vectors at `α` and `-β` are Killing-orthogonal unless `α = β`. -/
+/-- Root vectors at {lean}`α` and $`-\beta` are Killing-orthogonal unless $`\alpha = \beta`. -/
 theorem killingForm_rootVector_neg_eq_zero_of_ne {α β : Weight K H L} (hαβ : α ≠ β) :
     killingForm K L (x α) (x (-β)) = 0 :=
   killingForm_apply_eq_zero_of_mem_rootSpace_of_add_ne_zero K L H
@@ -204,7 +219,7 @@ theorem lie_eq_zero_of_rootSpace_add_eq_bot (h : rootSpace H ((α : H → K) + �
 
 /-- The structure constants of a normalised family: when the sum of two roots is again a root, the
 bracket of the two root vectors is a multiple of the root vector at the sum. The normalisation says
-nothing about the constants themselves; pinning them to the integers `±(p + 1)` is exactly what
+nothing about the constants themselves; pinning them to the integers $`\pm(p + 1)` is exactly what
 upgrades a normalised family to a Chevalley basis. -/
 theorem exists_lie_eq_smul_of_coe_eq_add (γ : Weight K H L) (hγ : γ.IsNonZero)
     (h : (γ : H → K) = (α : H → K) + β) : ∃ c : K, ⁅x α, x β⁆ = c • x γ := by
@@ -214,8 +229,8 @@ theorem exists_lie_eq_smul_of_coe_eq_add (γ : Weight K H L) (hγ : γ.IsNonZero
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hmem
   exact ⟨c, hc.symm⟩
 
-/-- The root vectors of a normalised family span `L` over the Cartan subalgebra: together with `H`
-they span the whole Lie algebra. -/
+/-- The root vectors of a normalised family span {lean}`L` over the Cartan subalgebra: together with
+{lean}`H` they span the whole Lie algebra. -/
 theorem span_range_sup_toSubmodule_eq_top :
     Submodule.span K (Set.range x) ⊔ H.toSubmodule = ⊤ := by
   have htop : (⨆ α : Weight K H L, (rootSpace H α).toSubmodule) = ⊤ :=
@@ -253,8 +268,9 @@ theorem exists_ne_zero_eq_smul (hα : α.IsNonZero) : ∃ c : K, c ≠ 0 ∧ y �
   refine ⟨c, fun hc₀ ↦ hy.ne_zero α hα ?_, hc.symm⟩
   rw [← hc, hc₀, zero_smul]
 
-/-- The scalars relating two normalised families are inverse to one another at `α` and `-α`: this
-is the one constraint the normalisation `⁅x α, x (-α)⁆ = α^∨` imposes on those scalars. -/
+/-- The scalars relating two normalised families are inverse to one another at {lean}`α` and
+$`-\alpha`: this is the one constraint the normalisation $`[x(\alpha), x(-\alpha)] = \alpha^\vee`
+imposes on those scalars. -/
 theorem mul_eq_one_of_eq_smul (hα : α.IsNonZero) {c d : K} (hc : y α = c • x α)
     (hd : y (-α) = d • x (-α)) : c * d = 1 := by
   have hcoroot : (coroot α : L) ≠ 0 := by
@@ -277,8 +293,8 @@ theorem smul (u : Weight K H L → K) (hu : ∀ α, α.IsNonZero → u α * u (-
 
 end IsSl2System
 
-/-- **A root is not its own negative.** Evaluating at the coroot separates the two: a root takes
-the value `2` there, and its negative the value `-2`. -/
+/-- *A root is not its own negative.* Evaluating at the coroot separates the two: a root takes
+the value $`2` there, and its negative the value $`-2`. -/
 theorem Weight.ne_neg_of_isNonZero {α : Weight K H L} (hα : α.IsNonZero) : α ≠ -α := by
   intro h
   have e1 : α (coroot α) = 2 := root_apply_coroot hα
@@ -288,14 +304,14 @@ theorem Weight.ne_neg_of_isNonZero {α : Weight K H L} (hα : α.IsNonZero) : α
   norm_num at e2
 
 variable (K H) in
-/-- **One root out of each opposite pair.** There is a set of weights containing, for every root
-`α`, exactly one of `α` and `-α`.
+/-- *One root out of each opposite pair.* There is a set of weights containing, for every root
+$`\alpha`, exactly one of $`\alpha` and $`-\alpha`.
 
 Negation is a fixed-point-free involution on the roots by
-`TauCeti.Weight.ne_neg_of_isNonZero`, so a set of representatives for the equivalence relation it
-generates is such a set. The choice is what a
-construction has to make whenever it treats `α` and `-α` asymmetrically, as the normalisation
-`⁅x α, x (-α)⁆ = α^∨` and the rescalings preserving it both force it to. -/
+{name}`TauCeti.Weight.ne_neg_of_isNonZero`, so a set of representatives for the equivalence relation
+it generates is such a set. The choice is what a construction has to make whenever it treats
+$`\alpha` and $`-\alpha` asymmetrically, as the normalisation
+$`[x(\alpha), x(-\alpha)] = \alpha^\vee` and the rescalings preserving it both force it to. -/
 theorem exists_rootPairRepresentatives :
     ∃ s : Set (Weight K H L), ∀ α : Weight K H L, α.IsNonZero → (α ∈ s ↔ -α ∉ s) := by
   classical
@@ -325,11 +341,13 @@ theorem exists_rootPairRepresentatives :
   · exact absurd (neg_eq_iff_eq_neg.mpr h').symm h
 
 variable (K H) in
-/-- **Existence of a normalised family of root vectors.** Root vectors can be chosen for all roots
-at once so that `⁅x α, x (-α)⁆ = α^∨` holds at every root, and not merely one root at a time.
+/-- *Existence of a normalised family of root vectors.* Root vectors can be chosen for all roots at
+once so that $`[x(\alpha), x(-\alpha)] = \alpha^\vee` holds at every root, and not merely one root
+at a time.
 
-The construction picks one root from each pair `{α, -α}`, takes the `sl₂` triple Mathlib attaches
-to it, assigns `e` to the chosen root and `f` to its negative, and `0` to a zero weight. -/
+The construction picks one root from each pair $`\{\alpha, -\alpha\}`, takes the $`sl_2` triple
+Mathlib attaches to it, assigns $`e` to the chosen root and $`f` to its negative, and $`0` to a zero
+weight. -/
 theorem exists_isSl2System : ∃ x : Weight K H L → L, IsSl2System x := by
   classical
   -- A set `s` of roots containing exactly one of `α` and `-α`.
@@ -370,10 +388,10 @@ theorem exists_isSl2System : ∃ x : Weight K H L → L, IsSl2System x := by
       simp
 
 
-/-- **Every nonzero root vector has a partner bracketing to the coroot.** For a root `α` and a
-nonzero `e ∈ Lα` there is `f ∈ L₍₋α₎` with `⁅e, f⁆ = α^∨`, so that `(α^∨, e, f)` is an `sl₂`
-triple. The root vector `e` is prescribed here, whereas
-`LieAlgebra.IsKilling.exists_isSl2Triple_of_weight_isNonZero` chooses it. -/
+/-- *Every nonzero root vector has a partner bracketing to the coroot.* For a root {lean}`α` and a
+nonzero $`e \in L_\alpha` there is $`f \in L_{(-}\alpha_)` with $`[e, f] = \alpha^\vee`, so that
+$`(\alpha^\vee, e, f)` is an $`sl_2` triple. The root vector {lean}`e` is prescribed here, whereas
+{name}`LieAlgebra.IsKilling.exists_isSl2Triple_of_weight_isNonZero` chooses it. -/
 theorem exists_mem_rootSpace_neg_lie_eq_coroot {α : Weight K H L} (hα : α.IsNonZero) {e : L}
     (he : e ∈ rootSpace H α) (he0 : e ≠ 0) :
     ∃ f ∈ rootSpace H (-α), ⁅e, f⁆ = (coroot α : L) := by
@@ -390,9 +408,9 @@ theorem exists_mem_rootSpace_neg_lie_eq_coroot {α : Weight K H L} (hα : α.IsN
   refine ⟨s⁻¹ • f', Submodule.smul_mem _ _ hf', ?_⟩
   rw [smul_lie, lie_smul, smul_smul, mul_inv_cancel₀ hs, one_smul, t.lie_e_f]
 
-/-- **A raising vector is a multiple of a partner of a given lowering vector.** For a weight `α`,
-a nonzero `f ∈ L₍₋α₎` and any `e ∈ Lα`, there is `e₀ ∈ Lα` with `⁅e₀, f⁆ = α^∨` of which `e` is a
-multiple. -/
+/-- *A raising vector is a multiple of a partner of a given lowering vector.* For a weight
+{lean}`α`, a nonzero $`f \in L_{(-}\alpha_)` and any $`e \in L_\alpha`, there is $`e_0 \in L_\alpha`
+with $`[e_0, f] = \alpha^\vee` of which {lean}`e` is a multiple. -/
 theorem exists_mem_rootSpace_lie_eq_coroot_and_smul_eq {α : Weight K H L} {f : L}
     (hf : f ∈ rootSpace H ⇑(-α)) (hf0 : f ≠ 0) {e : L} (he : e ∈ rootSpace H α) :
     ∃ e₀ ∈ rootSpace H α, ⁅e₀, f⁆ = (coroot α : L) ∧ ∃ t : K, t • e₀ = e := by

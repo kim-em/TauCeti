@@ -10,72 +10,78 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Frobenius
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.IntegralMatrix
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-two spin carrier is the rank-two symplectic carrier
 
-The diagrams `B₂` and `C₂` are the same, and the spin representation of `Spin₅` is the standard
-representation of `Sp₄`. This file makes the corresponding statement about the two explicit
-carriers Tau Ceti builds for that diagram: the full-weight type-`B` spin carrier
-`TauCeti.TypeBSpinCarrier.groupScheme 1`, built on the exterior algebra of a rank-two isotropic
-space, and the full-weight type-`C` standard carrier `TauCeti.SpStd.groupScheme 1`, built on the
-four-dimensional symplectic module. A signed permutation of the two four-element lattice bases
-conjugates the numbered simple root subgroups of the first onto those of the second and the weight
-torus of the first onto the weight torus of the second, so conjugation by it identifies the two
-carriers' points over every commutative ring.
+The diagrams $`B_2` and $`C_2` are the same, and the spin representation of $`\operatorname{Spin}_5`
+is the standard representation of $`\operatorname{Sp}_4`. This file makes the corresponding
+statement about the two explicit carriers Tau Ceti builds for that diagram: the full-weight
+type-$`B` spin carrier {lean}`TauCeti.TypeBSpinCarrier.groupScheme 1`, built on the exterior algebra
+of a rank-two isotropic space, and the full-weight type-$`C` standard carrier
+{lean}`TauCeti.SpStd.groupScheme 1`, built on the four-dimensional symplectic module. A signed
+permutation of the two four-element lattice bases conjugates the numbered simple root subgroups of
+the first onto those of the second and the weight torus of the first onto the weight torus of the
+second, so conjugation by it identifies the two carriers' points over every commutative ring.
 
-Both carriers use the Bourbaki numbering of their own diagram, which disagree: node `0` of `B₂` is
-the long simple root `ε₀ - ε₁` and node `1` the short one `ε₁`, while node `0` of `C₂` is the short
-root and node `1` the long one. The identification therefore exchanges the two nodes, both on the
-root subgroups and on the coordinates of the weight torus. In the exterior basis indexed by subsets
-of `{0, 1}` and the symplectic basis `e₀, e₁, f₀, f₁`, the change of basis is
+Both carriers use the Bourbaki numbering of their own diagram, which disagree: node $`0` of $`B_2`
+is the long simple root $`\varepsilon_0 - \varepsilon_1` and node $`1` the short one
+$`\varepsilon_1`, while node $`0` of $`C_2` is the short root and node $`1` the long one. The
+identification therefore exchanges the two nodes, both on the root subgroups and on the coordinates
+of the weight torus. In the exterior basis indexed by subsets of $`\{0, 1\}` and the symplectic
+basis $`e_0, e_1, f_0, f_1`, the change of basis is
 
-```text
+```
 {0, 1} ↦ e₀,    {0} ↦ e₁,    {1} ↦ f₁,    ∅ ↦ -f₀,
 ```
 
 which carries each spin weight to the corresponding symplectic weight with its two coordinates
-exchanged. The spin lattice basis is enumerated by `Fin (dimension 1)`, which is `Fin 4` only after
-computing `dimension 1`, so the identification first reindexes along
-`TauCeti.TypeBSpinCarrier.dimension_one` and then conjugates.
+exchanged. The spin lattice basis is enumerated by
+{forward_lean (ns := TauCeti.TypeBSpinCarrier)}`Fin (dimension 1)`, which is {lean}`Fin 4` only
+after computing {forward_lean (ns := TauCeti.TypeBSpinCarrier)}`dimension 1`, so the identification
+first reindexes along {forward}`TauCeti.TypeBSpinCarrier.dimension_one` and then conjugates.
 
 Nothing here asserts that either carrier is the pinned simply connected group scheme of its
 diagram.
 
 ## Main definitions
 
-* `TauCeti.TypeBSpinCarrier.rankTwoRootMatrix` and
-  `TauCeti.TypeBSpinCarrier.rankTwoRootIntMatrix`: the integral matrices of the four numbered
-  simple root generators on the rank-two exterior basis and on the enumerated lattice basis.
-* `TauCeti.TypeBSpinCarrier.symplecticNode` and `TauCeti.TypeBSpinCarrier.symplecticRootIndex`: the
-  exchange of the two nodes, from the `B₂` numbering of the spin carrier to the `C₂` numbering of
-  the symplectic carrier.
-* `TauCeti.TypeBSpinCarrier.symplecticBasisChange` and
-  `TauCeti.TypeBSpinCarrier.symplecticChangeOfBasis`: the signed permutation matrix above, on the
-  unenumerated and on the enumerated coordinates.
-* `TauCeti.TypeBSpinCarrier.pointsMulEquivSymplecticPoints`: the resulting identification of the
-  rank-two spin carrier points with the rank-two symplectic carrier points.
+* {forward}`TauCeti.TypeBSpinCarrier.rankTwoRootMatrix` and
+  {forward}`TauCeti.TypeBSpinCarrier.rankTwoRootIntMatrix`: the integral matrices of the four
+  numbered simple root generators on the rank-two exterior basis and on the enumerated lattice
+  basis.
+* {forward}`TauCeti.TypeBSpinCarrier.symplecticNode` and
+  {forward}`TauCeti.TypeBSpinCarrier.symplecticRootIndex`: the exchange of the two nodes, from the
+  $`B_2` numbering of the spin carrier to the $`C_2` numbering of the symplectic carrier.
+* {forward}`TauCeti.TypeBSpinCarrier.symplecticBasisChange` and
+  {forward}`TauCeti.TypeBSpinCarrier.symplecticChangeOfBasis`: the signed permutation matrix above,
+  on the unenumerated and on the enumerated coordinates.
+* {forward}`TauCeti.TypeBSpinCarrier.pointsMulEquivSymplecticPoints`: the resulting identification
+  of the rank-two spin carrier points with the rank-two symplectic carrier points.
 
 ## Main results
 
-* `TauCeti.TypeBSpinCarrier.rep_rootGenerator_exteriorBasis_rankTwo`: the action of the numbered
-  simple root generators on the rank-two exterior basis.
-* `TauCeti.TypeBSpinCarrier.coe_rootSubgroupPoints_eq_one_add_smul_rankTwo`: each root subgroup
-  point of the rank-two spin carrier is `1 + u X` for the integral generator matrix `X`.
-* `TauCeti.TypeBSpinCarrier.coe_pointsMulEquivSymplecticPoints_apply`: the identification is
-  conjugation by the change of basis, after reindexing the four spin coordinates.
-* `TauCeti.TypeBSpinCarrier.pointsMulEquivSymplecticPoints_rootSubgroupPoints` and
-  `TauCeti.TypeBSpinCarrier.pointsMulEquivSymplecticPoints_weightTorusPoints`: the identification
-  carries the numbered root subgroups and the weight torus of the spin carrier to those of the
-  symplectic carrier, exchanging the two nodes.
-* `TauCeti.TypeBSpinCarrier.pointsMulEquivSymplecticPoints_frobenius`: the identification commutes
-  with the Frobenius maps of the two carriers.
+* {forward}`TauCeti.TypeBSpinCarrier.rep_rootGenerator_exteriorBasis_rankTwo`: the action of the
+  numbered simple root generators on the rank-two exterior basis.
+* {forward}`TauCeti.TypeBSpinCarrier.coe_rootSubgroupPoints_eq_one_add_smul_rankTwo`: each root
+  subgroup point of the rank-two spin carrier is $`1 + u X` for the integral generator matrix $`X`.
+* {forward}`TauCeti.TypeBSpinCarrier.coe_pointsMulEquivSymplecticPoints_apply`: the identification
+  is conjugation by the change of basis, after reindexing the four spin coordinates.
+* {forward}`TauCeti.TypeBSpinCarrier.pointsMulEquivSymplecticPoints_rootSubgroupPoints` and
+  {forward}`TauCeti.TypeBSpinCarrier.pointsMulEquivSymplecticPoints_weightTorusPoints`: the
+  identification carries the numbered root subgroups and the weight torus of the spin carrier to
+  those of the symplectic carrier, exchanging the two nodes.
+* {forward}`TauCeti.TypeBSpinCarrier.pointsMulEquivSymplecticPoints_frobenius`: the identification
+  commutes with the Frobenius maps of the two carriers.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates II and III.
-* R. W. Carter, *Simple Groups of Lie Type*, §§11.3 and 13.4.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates II and III.
+* R. W. Carter, _Simple Groups of Lie Type_, §§11.3 and 13.4.
 -/
 
 public section
@@ -92,10 +98,10 @@ attribute [local instance high] Algebra.toModule
 
 /-! ## The generators on the rank-two exterior basis -/
 
-/-- **The integral matrices of the numbered simple root generators on the rank-two exterior
-basis**, with rows and columns indexed by subsets of `{0, 1}`. The long raising generator moves
-`{1}` to `{0}`, the short raising generator moves `∅` to `{1}` and `{0}` to `{0, 1}`, and the
-lowering generators reverse these moves. -/
+/-- *The integral matrices of the numbered simple root generators on the rank-two exterior basis*,
+with rows and columns indexed by subsets of $`\{0, 1\}`. The long raising generator moves $`\{1\}`
+to $`\{0\}`, the short raising generator moves $`\emptyset` to $`\{1\}` and $`\{0\}` to $`\{0, 1\}`,
+and the lowering generators reverse these moves. -/
 def rankTwoRootMatrix :
     Fin (1 + 1) ⊕ Fin (1 + 1) → Matrix (Finset (Fin (1 + 1))) (Finset (Fin (1 + 1))) ℤ
   | .inl 0 => single {0} {1} 1
@@ -169,8 +175,9 @@ private theorem involute_contractLeft_one_exteriorBasis (S : Finset (Fin (1 + 1)
 
 end ExteriorBasis
 
-/-- **The numbered simple root generators on the rank-two exterior basis.** Each acts on the basis
-vector indexed by `S` through the column `S` of `TauCeti.TypeBSpinCarrier.rankTwoRootMatrix`. -/
+/-- *The numbered simple root generators on the rank-two exterior basis.* Each acts on the basis
+vector indexed by {lean}`S` through the column {lean}`S` of
+{name}`TauCeti.TypeBSpinCarrier.rankTwoRootMatrix`. -/
 theorem rep_rootGenerator_exteriorBasis_rankTwo (k : Fin (1 + 1) ⊕ Fin (1 + 1))
     (S : Finset (Fin (1 + 1))) :
     rep 1 (_root_.UniversalEnvelopingAlgebra.ι ℚ (TauCeti.typeBSimpleRootGeneratorFamily k))
@@ -188,7 +195,7 @@ theorem rep_rootGenerator_exteriorBasis_rankTwo (k : Fin (1 + 1) ⊕ Fin (1 + 1)
 /-! ## The generators in the lattice basis -/
 
 /-- The integral matrix of a numbered simple root generator of the rank-two spin carrier in the
-enumerated lattice basis `TauCeti.TypeBSpinCarrier.latticeBasis 1`. -/
+enumerated lattice basis {lean}`TauCeti.TypeBSpinCarrier.latticeBasis 1`. -/
 noncomputable def rankTwoRootIntMatrix (k : Fin (1 + 1) ⊕ Fin (1 + 1)) :
     Matrix (Fin (dimension 1)) (Fin (dimension 1)) ℤ :=
   (rankTwoRootMatrix k).submatrix (signSet 1) (signSet 1)
@@ -224,7 +231,7 @@ theorem rep_rootGenerator_latticeBasis_eq_sum_rankTwo (k : Fin (1 + 1) ⊕ Fin (
   rw [← rootIntMatrix_rankTwo]
   exact rep_rootGenerator_latticeBasis_eq_sum 1 k s
 
-/-- **Each numbered root subgroup point of the rank-two spin carrier is `1 + u X`** for `X` the
+/-- *Each numbered root subgroup point of the rank-two spin carrier is $`1 + u X`* for $`X` the
 integral matrix of the corresponding generator. -/
 theorem coe_rootSubgroupPoints_eq_one_add_smul_rankTwo (k : Fin (1 + 1) ⊕ Fin (1 + 1))
     (A : Type v) [CommRing A] (u : Multiplicative A) :
@@ -235,9 +242,9 @@ theorem coe_rootSubgroupPoints_eq_one_add_smul_rankTwo (k : Fin (1 + 1) ⊕ Fin 
 
 /-! ## The change of basis to the symplectic carrier -/
 
-/-- **The node exchange between the two rank-two numberings.** Node `0` of `B₂`, the long simple
-root of the spin carrier, is node `1` of `C₂`, the long simple root of the symplectic carrier, and
-the short nodes correspond likewise. -/
+/-- *The node exchange between the two rank-two numberings.* Node $`0` of $`B_2`, the long simple
+root of the spin carrier, is node $`1` of $`C_2`, the long simple root of the symplectic carrier,
+and the short nodes correspond likewise. -/
 def symplecticNode : Equiv.Perm (Fin (1 + 1)) :=
   Equiv.swap 0 1
 
@@ -271,9 +278,10 @@ theorem symplecticRootIndex_symplecticRootIndex (k : Fin (1 + 1) ⊕ Fin (1 + 1)
     symplecticRootIndex (symplecticRootIndex k) = k := by
   rcases k with k | k <;> simp [symplecticRootIndex, symplecticNode]
 
-/-- **The change of basis from the rank-two exterior basis to the symplectic coordinates**, with
-rows indexed by the symplectic coordinates `e₀, e₁, f₀, f₁` and columns by subsets of `{0, 1}`:
-`{0, 1} ↦ e₀`, `{0} ↦ e₁`, `{1} ↦ f₁` and `∅ ↦ -f₀`. -/
+/-- *The change of basis from the rank-two exterior basis to the symplectic coordinates*, with rows
+indexed by the symplectic coordinates $`e_0, e_1, f_0, f_1` and columns by subsets of $`\{0, 1\}`:
+$`\{0, 1\} \mapsto e_0`, $`\{0\} \mapsto e_1`, $`\{1\} \mapsto f_1` and $`\emptyset \mapsto -f_0`.
+-/
 def symplecticBasisChange : Matrix (Fin (1 + 1) ⊕ Fin (1 + 1)) (Finset (Fin (1 + 1))) ℤ :=
   single (.inl 0) {0, 1} 1 + single (.inl 1) {0} 1 + single (.inr 1) {1} 1 -
     single (.inr 0) ∅ 1
@@ -321,16 +329,16 @@ private theorem rootIntMatrix_eq_submatrix :
 theorem dimension_one : dimension 1 = 1 + 1 + (1 + 1) :=
   rfl
 
-/-- The symplectic lattice coordinates, read as subsets of `{0, 1}` through the enumeration of the
-spin lattice basis. -/
+/-- The symplectic lattice coordinates, read as subsets of $`\{0, 1\}` through the enumeration of
+the spin lattice basis. -/
 private noncomputable def spinIndex : Fin (1 + 1 + (1 + 1)) ≃ Finset (Fin (1 + 1)) :=
   (finCongr dimension_one).symm.trans (signSet 1)
 
-/-- **The change of basis from the spin lattice basis to the symplectic lattice basis**, as an
+/-- *The change of basis from the spin lattice basis to the symplectic lattice basis*, as an
 invertible integral matrix on the symplectic coordinates: the spin lattice basis is reindexed along
-`TauCeti.TypeBSpinCarrier.dimension_one` and then carried to the symplectic basis by
-`TauCeti.TypeBSpinCarrier.symplecticBasisChange`. It is a signed permutation matrix, inverted by
-its transpose. -/
+{name}`TauCeti.TypeBSpinCarrier.dimension_one` and then carried to the symplectic basis by
+{name}`TauCeti.TypeBSpinCarrier.symplecticBasisChange`. It is a signed permutation matrix, inverted
+by its transpose. -/
 noncomputable def symplecticChangeOfBasis : GL (Fin (1 + 1 + (1 + 1))) ℤ where
   val := symplecticBasisChange.submatrix finSumFinEquiv.symm spinIndex
   inv := symplecticBasisChangeᵀ.submatrix spinIndex finSumFinEquiv.symm
@@ -339,21 +347,21 @@ noncomputable def symplecticChangeOfBasis : GL (Fin (1 + 1 + (1 + 1))) ℤ where
   inv_val := by
     rw [submatrix_mul_equiv, transpose_mul_symplecticBasisChange, submatrix_one_equiv]
 
-/-- The matrix underlying `symplecticChangeOfBasis`. -/
+/-- The matrix underlying {name}`symplecticChangeOfBasis`. -/
 private theorem coe_symplecticChangeOfBasis :
     (symplecticChangeOfBasis : Matrix (Fin (1 + 1 + (1 + 1)))
       (Fin (1 + 1 + (1 + 1))) ℤ) =
       symplecticBasisChange.submatrix finSumFinEquiv.symm spinIndex :=
   rfl
 
-/-- The matrix underlying the inverse of `symplecticChangeOfBasis`. -/
+/-- The matrix underlying the inverse of {name}`symplecticChangeOfBasis`. -/
 private theorem coe_symplecticChangeOfBasis_inv :
     ((symplecticChangeOfBasis⁻¹ : GL (Fin (1 + 1 + (1 + 1))) ℤ) :
       Matrix (Fin (1 + 1 + (1 + 1))) (Fin (1 + 1 + (1 + 1))) ℤ) =
       symplecticBasisChangeᵀ.submatrix spinIndex finSumFinEquiv.symm :=
   rfl
 
-/-- Mapping `symplecticChangeOfBasis` to a ring maps its underlying matrix entrywise. -/
+/-- Mapping {name}`symplecticChangeOfBasis` to a ring maps its underlying matrix entrywise. -/
 private theorem coe_map_symplecticChangeOfBasis (A : Type v) [CommRing A] :
     ((Matrix.GeneralLinearGroup.map (algebraMap ℤ A) symplecticChangeOfBasis :
       GL (Fin (1 + 1 + (1 + 1))) A) : Matrix (Fin (1 + 1 + (1 + 1)))
@@ -495,10 +503,11 @@ private theorem symplecticChangeOfBasis_inv_conj (A : Type v) [CommRing A]
   simp only [mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one]
   rw [Equiv.reindexGL_symm_apply_reindexGL]
 
-/-- **The rank-two spin carrier is the rank-two symplectic carrier.** Over every commutative ring
-`A`, reindexing the spin lattice basis to the symplectic coordinates and conjugating by
-`TauCeti.TypeBSpinCarrier.symplecticChangeOfBasis` identifies the points of
-`TauCeti.TypeBSpinCarrier.groupScheme 1` with the points of `TauCeti.SpStd.groupScheme 1`. -/
+/-- *The rank-two spin carrier is the rank-two symplectic carrier.* Over every commutative ring
+{lean}`A`, reindexing the spin lattice basis to the symplectic coordinates and conjugating by
+{name}`TauCeti.TypeBSpinCarrier.symplecticChangeOfBasis` identifies the points of
+{lean}`TauCeti.TypeBSpinCarrier.groupScheme 1` with the points of
+{lean}`TauCeti.SpStd.groupScheme 1`. -/
 noncomputable def pointsMulEquivSymplecticPoints (A : Type v) [CommRing A] :
     points 1 A ≃* SpStd.points 1 A :=
   (MulEquiv.subgroupCongr (points_eq_kostantToralPointsSubgroup 1 A)).trans <|
@@ -532,7 +541,7 @@ noncomputable def pointsMulEquivSymplecticPoints (A : Type v) [CommRing A] :
     (MulEquiv.subgroupCongr (SpStd.points_eq_kostantToralPointsSubgroup 1 A).symm)
 
 /-- The identification of the rank-two carriers reindexes and conjugates by
-`TauCeti.TypeBSpinCarrier.symplecticChangeOfBasis`. -/
+{name}`TauCeti.TypeBSpinCarrier.symplecticChangeOfBasis`. -/
 theorem coe_pointsMulEquivSymplecticPoints_apply (A : Type v) [CommRing A] (g : points 1 A) :
     (pointsMulEquivSymplecticPoints A g : GL (Fin (1 + 1 + (1 + 1))) A) =
       Matrix.GeneralLinearGroup.map (algebraMap ℤ A) symplecticChangeOfBasis *
@@ -543,8 +552,8 @@ theorem coe_pointsMulEquivSymplecticPoints_apply (A : Type v) [CommRing A] (g : 
     TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralPointsReindexConjMulEquiv_apply,
     MulEquiv.subgroupCongr_apply]
 
-/-- **The identification carries each numbered spin root subgroup to the symplectic root subgroup
-at the exchanged node**, with the same parameter. -/
+/-- *The identification carries each numbered spin root subgroup to the symplectic root subgroup
+at the exchanged node*, with the same parameter. -/
 @[simp]
 theorem pointsMulEquivSymplecticPoints_rootSubgroupPoints (k : Fin (1 + 1) ⊕ Fin (1 + 1))
     (A : Type v) [CommRing A] (u : Multiplicative A) :
@@ -553,7 +562,7 @@ theorem pointsMulEquivSymplecticPoints_rootSubgroupPoints (k : Fin (1 + 1) ⊕ F
   apply Subtype.ext
   rw [coe_pointsMulEquivSymplecticPoints_apply, symplecticChangeOfBasis_conj_rootSubgroupPoints]
 
-/-- **The identification carries the spin weight torus to the symplectic weight torus**, with the
+/-- *The identification carries the spin weight torus to the symplectic weight torus*, with the
 two torus coordinates exchanged. -/
 @[simp]
 theorem pointsMulEquivSymplecticPoints_weightTorusPoints (A : Type v) [CommRing A]
@@ -563,7 +572,7 @@ theorem pointsMulEquivSymplecticPoints_weightTorusPoints (A : Type v) [CommRing 
   apply Subtype.ext
   rw [coe_pointsMulEquivSymplecticPoints_apply, symplecticChangeOfBasis_conj_weightTorusPoints]
 
-/-- **The identification commutes with the `p ^ k`-power Frobenius maps of the two carriers**,
+/-- *The identification commutes with the $`p^k`-power Frobenius maps of the two carriers*,
 since the change of basis is integral. -/
 @[simp]
 theorem pointsMulEquivSymplecticPoints_frobenius (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]

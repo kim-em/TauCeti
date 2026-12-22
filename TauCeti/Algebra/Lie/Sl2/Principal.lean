@@ -17,105 +17,119 @@ import TauCeti.Algebra.Lie.Submodule.Finrank
 import TauCeti.Algebra.Lie.Weights.Eigenvector
 import TauCeti.Algebra.Lie.Weights.Killing
 import TauCeti.Algebra.Lie.Weights.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The principal `sl₂` triple
+# The principal $`sl_2` triple
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, let `H` be a splitting Cartan subalgebra and let `b` be a base of its root
-system, with simple roots `αᵢ` and simple coroots `αᵢ^∨`. The element
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, let $`H` be a splitting Cartan subalgebra and let $`b` be a base of its root
+system, with simple roots $`\alpha_i` and simple coroots $`\alpha_i^\vee`. The element
 
-`2ρ^∨ = ∑_{α > 0} α^∨ = TauCeti.twoWeylVector (rootSystem H).flip b.flip`
+$`2\rho^\vee = \sum_{\alpha > 0} \alpha^\vee`, that is {name}`TauCeti.twoWeylVector` applied to the
+flip of {name}`LieAlgebra.IsKilling.rootSystem` of $`H` and to the flipped base $`b`
 
-of `H` is the sum of the positive coroots, that is twice the Weyl vector of the dual root system.
-Every simple root takes the value `2` at it, and more generally every root `α` takes the value
-`2 ht(α)` (`TauCeti.root_apply_twoWeylVector_flip_eq_two_mul_height`).
+of $`H` is the sum of the positive coroots, that is twice the Weyl vector of the dual root system.
+Every simple root takes the value $`2` at it, and more generally every root $`\alpha` takes the
+value $`2 ht(\alpha)` ({forward}`TauCeti.root_apply_twoWeylVector_flip_eq_two_mul_height`).
 
-**The principal triple.** Write `2ρ^∨ = ∑ᵢ cᵢ αᵢ^∨` in the basis of simple coroots. If
-`eᵢ ∈ L_{αᵢ}` and `fᵢ ∈ L_{-αᵢ}` satisfy `[eᵢ, fᵢ] = cᵢ αᵢ^∨` for every simple root, then
-`(2ρ^∨, ∑ᵢ eᵢ, ∑ᵢ fᵢ)` is an `sl₂` triple (`TauCeti.isSl2Triple_twoWeylVector_flip_sum`). The
-relations `[2ρ^∨, eᵢ] = 2 eᵢ` and `[2ρ^∨, fᵢ] = -2 fᵢ` hold because simple roots take the value `2`,
-and `[∑ eᵢ, ∑ fⱼ] = ∑ cᵢ αᵢ^∨ = 2ρ^∨` because a difference `αᵢ - αⱼ` of distinct simple roots is
-neither zero nor a root, so `[eᵢ, fⱼ] = 0` for `i ≠ j`. Since each root space is a line, every
-sum of nonzero simple root vectors is the nilpositive element of an `sl₂` triple with neutral
-element `2ρ^∨`, whose nilnegative element lies in the negative nilradical
-(`TauCeti.exists_mem_negativeNilradical_isSl2Triple_twoWeylVector_flip`), and dually every sum of
-nonzero negative simple root vectors is the nilnegative element of such a triple
-(`TauCeti.exists_mem_positiveNilradical_isSl2Triple_twoWeylVector_flip`). These are the principal
-`sl₂` triples; the second form, with the nilnegative element `∑ᵢ fᵢ` prescribed, is the
-normalization used for opers. Half of the neutral element, `ρ^∨`, acts on the root space of `α`
-by the height of `α`, which is the principal grading.
+*The principal triple.* Write $`2\rho^\vee = \sum_i c_i \alpha_i^\vee` in the basis of simple
+coroots. If $`e_i \in L_{\alpha_i}` and $`f_i \in L_{-\alpha_i}` satisfy
+$`[e_i, f_i] = c_i \alpha_i^\vee` for every simple root, then
+$`(2\rho^\vee, \sum_i e_i, \sum_i f_i)` is an $`sl_2` triple
+({forward}`TauCeti.isSl2Triple_twoWeylVector_flip_sum`). The relations $`[2\rho^\vee, e_i] = 2 e_i`
+and $`[2\rho^\vee, f_i] = -2 f_i` hold because simple roots take the value $`2`, and
+$`[\sum e_i, \sum f_j] = \sum c_i \alpha_i^\vee = 2\rho^\vee` because a difference
+$`\alpha_i - \alpha_j` of distinct simple roots is neither zero nor a root, so $`[e_i, f_j] = 0` for
+$`i \ne j`. Since each root space is a line, every sum of nonzero simple root vectors is the
+nilpositive element of an $`sl_2` triple with neutral element $`2\rho^\vee`, whose nilnegative
+element lies in the negative nilradical
+({forward}`TauCeti.exists_mem_negativeNilradical_isSl2Triple_twoWeylVector_flip`), and dually every
+sum of nonzero negative simple root vectors is the nilnegative element of such a triple
+({forward}`TauCeti.exists_mem_positiveNilradical_isSl2Triple_twoWeylVector_flip`). These are the
+principal $`sl_2` triples; the second form, with the nilnegative element $`\sum_i f_i` prescribed,
+is the normalization used for opers. Half of the neutral element, $`\rho^\vee`, acts on the root
+space of $`\alpha` by the height of $`\alpha`, which is the principal grading.
 
-**Weighted Dynkin diagram.** The neutral element `2ρ^∨` is a dominant neutral element for `b`,
-and its weighted Dynkin diagram is the constant labelling `2`; conversely this labelling is that of
-`2ρ^∨` only (`RootPairing.Base.weightedDynkinDiagram_eq_two_iff`).
+*Weighted Dynkin diagram.* The neutral element $`2\rho^\vee` is a dominant neutral element for $`b`,
+and its weighted Dynkin diagram is the constant labelling $`2`; conversely this labelling is that of
+$`2\rho^\vee` only ({forward}`RootPairing.Base.weightedDynkinDiagram_eq_two_iff`).
 
-**Centralizer dimension.** No root vanishes at `2ρ^∨`, so the centralizer of `2ρ^∨` is `H`
-(`LieSubalgebra.ker_ad_eq_toSubmodule_of_forall_root_apply_ne_zero`), and the eigenvalues of
-`ad (2ρ^∨)` are even integers (`TauCeti.eigenspace_ad_twoWeylVector_flip_eq_bot`). For any triple
-`(2ρ^∨, e, f)` the dimension of the kernel of `ad e` is the number of irreducible summands of `L` as
-a module over the triple, `dim L(0) + dim L(1)`, which is therefore `dim H`
-(`IsSl2Triple.finrank_ker_ad_e_eq_finrank_cartan`): the principal nilpotent element has a
-centralizer whose dimension is the rank of `L`, and `[L, e]` has dimension `dim L - dim H`
-(`IsSl2Triple.finrank_range_ad_e_add_finrank_cartan`).
+*Centralizer dimension.* No root vanishes at $`2\rho^\vee`, so the centralizer of $`2\rho^\vee` is
+$`H` ({name}`LieSubalgebra.ker_ad_eq_toSubmodule_of_forall_root_apply_ne_zero`), and the eigenvalues
+of $`\operatorname{ad}(2\rho^\vee)` are even integers
+({forward}`TauCeti.eigenspace_ad_twoWeylVector_flip_eq_bot`). For any triple $`(2\rho^\vee, e, f)`
+the dimension of the kernel of $`\operatorname{ad}(e)` is the number of irreducible summands of $`L`
+as a module over the triple, $`\dim L(0) + \dim L(1)`, which is therefore $`\dim H`
+({forward}`IsSl2Triple.finrank_ker_ad_e_eq_finrank_cartan`): the principal nilpotent element has a
+centralizer whose dimension is the rank of $`L`, and $`[L, e]` has dimension $`\dim L - \dim H`
+({forward}`IsSl2Triple.finrank_range_ad_e_add_finrank_cartan`).
 
-**Regularity.** Since `dim H` is the rank of `L`, the least dimension of a centralizer
-(`LieAlgebra.isCentralizerRegular_iff_finrank_ker_ad_eq_rank`), the nilpositive element of a
-principal triple is regular in the sense of `LieAlgebra.IsCentralizerRegular`
-(`IsSl2Triple.isCentralizerRegular_e`). Conversely, let `(h, e, f)` be any `sl₂` triple with `h`
-a dominant neutral element. The centralizer of `e` has dimension `dim L(0) + dim L(1)`, where
-`L(n)` is the `n`-eigenspace of `ad h`, and `H ≤ L(0)`. If a simple root took the value `0` or `1`
-at `h`, its root space would make `L(0) ⊔ L(1)` larger than `H`. So `e` is regular exactly when
-every simple root takes the value `2` at `h`, that is, when `h = 2ρ^∨`
-(`IsSl2Triple.isCentralizerRegular_e_iff`): the regular nilpotent elements are the principal ones.
+*Regularity.* Since $`\dim H` is the rank of $`L`, the least dimension of a centralizer
+({name}`LieAlgebra.isCentralizerRegular_iff_finrank_ker_ad_eq_rank`), the nilpositive element of a
+principal triple is regular in the sense of {name}`LieAlgebra.IsCentralizerRegular`
+({forward}`IsSl2Triple.isCentralizerRegular_e`). Conversely, let $`(h, e, f)` be any $`sl_2` triple
+with $`h` a dominant neutral element. The centralizer of $`e` has dimension
+$`\dim L(0) + \dim L(1)`, where $`L(n)` is the $`n`-eigenspace of $`\operatorname{ad}(h)`, and
+$`H \le L(0)`. If a simple root took the value $`0` or $`1` at $`h`, its root space would make
+$`L(0) \sqcup L(1)` larger than $`H`. So $`e` is regular exactly when every simple root takes the
+value $`2` at $`h`, that is, when $`h = 2\rho^\vee`
+({forward}`IsSl2Triple.isCentralizerRegular_e_iff`): the regular nilpotent elements are the
+principal ones.
 
-**The positive nilradical.** The principal grading puts the root space of a positive root `α` in
-degree `2 ht(α) > 0`, so the positive nilradical `n⁺` lies in positive degree
-(`TauCeti.positiveNilradical_le_iSup_eigenspace_ad_twoWeylVector_flip`). An element of positive
-degree acts nilpotently on every finite-dimensional module, so every element of `n⁺` does
-(`TauCeti.isNilpotent_toEnd_of_mem_positiveNilradical`). A sum of nonzero simple root
-vectors lies in `n⁺` and is principal, so `n⁺` contains a regular element
-(`TauCeti.exists_mem_positiveNilradical_isCentralizerRegular`).
+*The positive nilradical.* The principal grading puts the root space of a positive root $`\alpha` in
+degree $`2 ht(\alpha) > 0`, so the positive nilradical $`n^+` lies in positive degree
+({forward}`TauCeti.positiveNilradical_le_iSup_eigenspace_ad_twoWeylVector_flip`). An element of
+positive degree acts nilpotently on every finite-dimensional module, so every element of $`n^+` does
+({forward}`TauCeti.isNilpotent_toEnd_of_mem_positiveNilradical`). A sum of nonzero simple root
+vectors lies in $`n^+` and is principal, so $`n^+` contains a regular element
+({forward}`TauCeti.exists_mem_positiveNilradical_isCentralizerRegular`).
 
 ## Main results
 
-* `TauCeti.root_apply_twoWeylVector_flip`: every simple root takes the value `2` at `2ρ^∨`.
-* `TauCeti.root_apply_twoWeylVector_flip_eq_two_mul_height`: a root takes the value twice its
-  height at `2ρ^∨`.
-* `TauCeti.positiveNilradical_le_iSup_eigenspace_ad_twoWeylVector_flip`: the positive nilradical
-  `n⁺` lies in positive degree for the principal grading by the eigenvalues of `ad (2ρ^∨)`.
-* `TauCeti.root_apply_twoWeylVector_flip_ne_zero` and
-  `TauCeti.eigenspace_ad_twoWeylVector_flip_eq_bot`: no root vanishes at `2ρ^∨`, and the
-  eigenvalues of `ad (2ρ^∨)` are even integers.
-* `TauCeti.mem_eigenspace_ad_twoWeylVector_flip_of_mem_rootSpace`: a root vector of `γ` is an
-  eigenvector of `ad (2ρ^∨)` with eigenvalue `2 ht(γ)`.
-* `TauCeti.isSl2Triple_twoWeylVector_flip_sum`: the principal `sl₂` triple built from simple root
-  vectors.
-* `TauCeti.exists_mem_negativeNilradical_isSl2Triple_twoWeylVector_flip` and
-  `TauCeti.exists_mem_positiveNilradical_isSl2Triple_twoWeylVector_flip`: a sum of nonzero
+* {forward}`TauCeti.root_apply_twoWeylVector_flip`: every simple root takes the value $`2` at
+  $`2\rho^\vee`.
+* {forward}`TauCeti.root_apply_twoWeylVector_flip_eq_two_mul_height`: a root takes the value twice
+  its height at $`2\rho^\vee`.
+* {forward}`TauCeti.positiveNilradical_le_iSup_eigenspace_ad_twoWeylVector_flip`: the positive
+  nilradical $`n^+` lies in positive degree for the principal grading by the eigenvalues of
+  $`\operatorname{ad}(2\rho^\vee)`.
+* {forward}`TauCeti.root_apply_twoWeylVector_flip_ne_zero` and
+  {forward}`TauCeti.eigenspace_ad_twoWeylVector_flip_eq_bot`: no root vanishes at $`2\rho^\vee`, and
+  the eigenvalues of $`\operatorname{ad}(2\rho^\vee)` are even integers.
+* {forward}`TauCeti.mem_eigenspace_ad_twoWeylVector_flip_of_mem_rootSpace`: a root vector of
+  $`\gamma` is an eigenvector of $`\operatorname{ad}(2\rho^\vee)` with eigenvalue $`2 ht(\gamma)`.
+* {forward}`TauCeti.isSl2Triple_twoWeylVector_flip_sum`: the principal $`sl_2` triple built from
+  simple root vectors.
+* {forward}`TauCeti.exists_mem_negativeNilradical_isSl2Triple_twoWeylVector_flip` and
+  {forward}`TauCeti.exists_mem_positiveNilradical_isSl2Triple_twoWeylVector_flip`: a sum of nonzero
   positive, respectively negative, simple root vectors is the nilpositive, respectively
-  nilnegative, element of a principal `sl₂` triple.
-* `RootPairing.Base.twoWeylVector_flip_mem_dominantNeutralElements` and
-  `RootPairing.Base.weightedDynkinDiagram_eq_two_iff`: the weighted Dynkin diagram of the principal
-  triple is the constant labelling `2`, and it determines the neutral element `2ρ^∨`.
-* `IsSl2Triple.finrank_ker_ad_e_eq_finrank_cartan` and
-  `IsSl2Triple.finrank_range_ad_e_add_finrank_cartan`: the nilpositive element of a triple with
-  neutral element `2ρ^∨` has a centralizer of dimension `dim H`, and `[L, e]` has dimension
-  `dim L - dim H`.
-* `IsSl2Triple.isCentralizerRegular_e` and `IsSl2Triple.isCentralizerRegular_e_iff`: the
-  nilpositive element of a triple with dominant neutral element `h` is regular exactly when
-  `h = 2ρ^∨`.
-* `TauCeti.isNilpotent_toEnd_of_mem_positiveNilradical`: every element of `n⁺` acts nilpotently on
-  every finite-dimensional module.
-* `TauCeti.exists_mem_positiveNilradical_isCentralizerRegular`: `n⁺` contains a regular element.
+  nilnegative, element of a principal $`sl_2` triple.
+* {forward}`RootPairing.Base.twoWeylVector_flip_mem_dominantNeutralElements` and
+  {forward}`RootPairing.Base.weightedDynkinDiagram_eq_two_iff`: the weighted Dynkin diagram of the
+  principal triple is the constant labelling $`2`, and it determines the neutral element
+  $`2\rho^\vee`.
+* {forward}`IsSl2Triple.finrank_ker_ad_e_eq_finrank_cartan` and
+  {forward}`IsSl2Triple.finrank_range_ad_e_add_finrank_cartan`: the nilpositive element of a triple
+  with neutral element $`2\rho^\vee` has a centralizer of dimension $`\dim H`, and $`[L, e]` has
+  dimension $`\dim L - \dim H`.
+* {forward}`IsSl2Triple.isCentralizerRegular_e` and
+  {forward}`IsSl2Triple.isCentralizerRegular_e_iff`: the nilpositive element of a triple with
+  dominant neutral element $`h` is regular exactly when $`h = 2\rho^\vee`.
+* {forward}`TauCeti.isNilpotent_toEnd_of_mem_positiveNilradical`: every element of $`n^+` acts
+  nilpotently on every finite-dimensional module.
+* {forward}`TauCeti.exists_mem_positiveNilradical_isCentralizerRegular`: $`n^+` contains a regular
+  element.
 
 ## References
 
 * B. Kostant, *The principal three-dimensional subgroup and the Betti numbers of a complex simple
-  Lie group*, Amer. J. Math. **81** (1959), 973–1032, §5.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+  Lie group*, Amer. J. Math. *81* (1959), 973–1032, §5.
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §3.2 and §4.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 7–9, Chapter VIII, §11, no. 4.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 7–9, Chapter VIII, §11, no. 4.
 -/
 
 public section
@@ -130,14 +144,14 @@ namespace TauCeti
 
 variable (b : (rootSystem H).Base)
 
-/-! ### The values of the roots at `2ρ^∨` -/
+/-! ### The values of the roots at $`2\rho^\vee` -/
 
-/-- **Every simple root takes the value `2` at `2ρ^∨`**, the sum of the positive coroots. -/
+/-- *Every simple root takes the value $`2` at $`2\rho^\vee`*, the sum of the positive coroots. -/
 theorem root_apply_twoWeylVector_flip {i : H.root} (hi : i ∈ b.support) :
     (i : Weight K H L) (twoWeylVector (rootSystem H).flip b.flip) = 2 := by
   simpa using coroot'_twoWeylVector (rootSystem H).flip b.flip (i := i) (by simpa using hi)
 
-/-- **A root takes the value twice its height at `2ρ^∨`.** -/
+/-- *A root takes the value twice its height at $`2\rho^\vee`.* -/
 theorem root_apply_twoWeylVector_flip_eq_two_mul_height (i : H.root) :
     (i : Weight K H L) (twoWeylVector (rootSystem H).flip b.flip) = 2 * (b.height i : K) := by
   -- the base `b.flip.flip` of `(rootSystem H).flip.flip` is `b` itself, by structure eta
@@ -147,9 +161,9 @@ theorem root_apply_twoWeylVector_flip_eq_two_mul_height (i : H.root) :
     RootPairing.flip_flip] at h
   exact h
 
-/-- **The positive nilradical has positive principal degree.** Every element of `n⁺` is a sum of
-eigenvectors of `ad (2ρ^∨)` with positive integer eigenvalues: a positive root `α` takes the value
-`2 ht(α)` at `2ρ^∨`. -/
+/-- *The positive nilradical has positive principal degree.* Every element of $`n^+` is a sum of
+eigenvectors of $`\operatorname{ad}(2\rho^\vee)` with positive integer eigenvalues: a positive root
+$`\alpha` takes the value $`2 ht(\alpha)` at $`2\rho^\vee`. -/
 theorem positiveNilradical_le_iSup_eigenspace_ad_twoWeylVector_flip :
     (positiveNilradical H b).toSubmodule ≤ ⨆ (j : ℤ) (_ : 0 < j),
       (ad K L ((twoWeylVector (rootSystem H).flip b.flip : H) : L)).eigenspace (j : K) := by
@@ -164,16 +178,16 @@ theorem positiveNilradical_le_iSup_eigenspace_ad_twoWeylVector_flip :
   have h := lie_eq_smul_of_mem_rootSpace hy (twoWeylVector (rootSystem H).flip b.flip)
   simpa [Module.End.mem_eigenspace_iff, root_apply_twoWeylVector_flip_eq_two_mul_height] using h
 
-/-- **No root vanishes at `2ρ^∨`.** -/
+/-- *No root vanishes at $`2\rho^\vee`.* -/
 theorem root_apply_twoWeylVector_flip_ne_zero (i : H.root) :
     (i : Weight K H L) (twoWeylVector (rootSystem H).flip b.flip) ≠ 0 := by
   simpa using coroot'_twoWeylVector_ne_zero (rootSystem H).flip b.flip i
 
-/-! ### The eigenvalues of `ad (2ρ^∨)` -/
+/-! ### The eigenvalues of $`\operatorname{ad}(2\rho^\vee)` -/
 
-/-- **The eigenvalues of `ad (2ρ^∨)` are even integers.** Its eigenvalues are `0` on `H` and
-`2 ht(α)` on the root space of a root `α`, so every eigenspace for a value that is not twice an
-integer vanishes. -/
+/-- *The eigenvalues of $`\operatorname{ad}(2\rho^\vee)` are even integers.* Its eigenvalues are
+$`0` on {lean}`H` and $`2 ht(\alpha)` on the root space of a root $`\alpha`, so every eigenspace for
+a value that is not twice an integer vanishes. -/
 theorem eigenspace_ad_twoWeylVector_flip_eq_bot {μ : K} (hμ : ∀ n : ℤ, μ ≠ 2 * n) :
     (ad K L ((twoWeylVector (rootSystem H).flip b.flip : H) : L)).eigenspace μ = ⊥ := by
   set h := twoWeylVector (rootSystem H).flip b.flip
@@ -194,8 +208,8 @@ theorem eigenspace_ad_twoWeylVector_flip_eq_bot {μ : K} (hμ : ∀ n : ℤ, μ 
   rw [genWeightSpaceOf_eq_iSup_genWeightSpace, hbot] at hy'
   simpa using hy'
 
-/-- **A root vector of `γ` is an eigenvector of `ad (2ρ^∨)`, with eigenvalue twice the height of
-`γ`.** -/
+/-- *A root vector of {lean}`γ` is an eigenvector of $`\operatorname{ad}(2\rho^\vee)`, with
+eigenvalue twice the height of {lean}`γ`.* -/
 theorem mem_eigenspace_ad_twoWeylVector_flip_of_mem_rootSpace {γ : H.root} {z : L}
     (hz : z ∈ rootSpace H ((γ : Weight K H L) : H → K)) :
     z ∈ (ad K L (twoWeylVector (rootSystem H).flip b.flip : H)).eigenspace
@@ -206,9 +220,10 @@ theorem mem_eigenspace_ad_twoWeylVector_flip_of_mem_rootSpace {γ : H.root} {z :
 
 /-! ### The principal triple -/
 
-/-- **The principal `sl₂` triple.** Let `cᵢ` be the coordinates of `2ρ^∨` in the basis of simple
-coroots `αᵢ^∨`. If `eᵢ ∈ L_{αᵢ}` and `fᵢ ∈ L_{-αᵢ}` satisfy `⁅eᵢ, fᵢ⁆ = cᵢ αᵢ^∨` for every simple
-root `αᵢ`, then `(2ρ^∨, ∑ᵢ eᵢ, ∑ᵢ fᵢ)` is an `sl₂` triple. -/
+/-- *The principal $`sl_2` triple.* Let $`c_i` be the coordinates of $`2\rho^\vee` in the basis of
+simple coroots $`\alpha_i^\vee`. If $`e_i \in L_{\alpha_i}` and $`f_i \in L_{-\alpha_i}` satisfy
+$`[e_i, f_i] = c_i \alpha_i^\vee` for every simple root $`\alpha_i`, then
+$`(2\rho^\vee, \sum_i e_i, \sum_i f_i)` is an $`sl_2` triple. -/
 theorem isSl2Triple_twoWeylVector_flip_sum [Nonempty H.root] {e f : b.support → L}
     (he : ∀ i : b.support, e i ∈ rootSpace H ((i : H.root) : Weight K H L))
     (hf : ∀ i : b.support, f i ∈ rootSpace H (-((i : H.root) : Weight K H L)))
@@ -240,10 +255,10 @@ theorem isSl2Triple_twoWeylVector_flip_sum [Nonempty H.root] {e f : b.support �
     rw [← LieSubalgebra.coe_bracket_of_module, lie_eq_smul_of_mem_rootSpace (hf i), Pi.neg_apply,
       root_apply_twoWeylVector_flip b i.property, neg_smul, two_smul, two_smul]
 
-/-- **A sum of nonzero simple root vectors is a principal nilpositive element.** If `eᵢ` is a
-nonzero vector of the root space of the simple root `αᵢ` for every `i`, then `∑ᵢ eᵢ` is the
-nilpositive element of an `sl₂` triple with neutral element `2ρ^∨`, whose nilnegative element lies
-in the negative nilradical. -/
+/-- *A sum of nonzero simple root vectors is a principal nilpositive element.* If $`e_i` is a
+nonzero vector of the root space of the simple root $`\alpha_i` for every $`i`, then $`\sum_i e_i`
+is the nilpositive element of an $`sl_2` triple with neutral element $`2\rho^\vee`, whose
+nilnegative element lies in the negative nilradical. -/
 theorem exists_mem_negativeNilradical_isSl2Triple_twoWeylVector_flip [Nonempty H.root]
     {e : b.support → L} (he : ∀ i : b.support, e i ∈ rootSpace H ((i : H.root) : Weight K H L))
     (he0 : ∀ i : b.support, e i ≠ 0) :
@@ -259,11 +274,11 @@ theorem exists_mem_negativeNilradical_isSl2Triple_twoWeylVector_flip [Nonempty H
     (neg_mem_negRoots_of_mem_posRoots b (support_subset_posRoots _ b i.property)) ?_
   simpa using hf i
 
-/-- **A sum of nonzero negative simple root vectors is a principal nilnegative element.** If `fᵢ`
-is a nonzero vector of the root space of `-αᵢ` for every simple root `αᵢ`, then `∑ᵢ fᵢ` is the
-nilnegative element of an `sl₂` triple with neutral element `2ρ^∨`, whose nilpositive element lies
-in the positive nilradical. This is the normalization of the principal triple used for opers,
-where the nilnegative element is prescribed. -/
+/-- *A sum of nonzero negative simple root vectors is a principal nilnegative element.* If $`f_i` is
+a nonzero vector of the root space of $`-\alpha_i` for every simple root $`\alpha_i`, then
+$`\sum_i f_i` is the nilnegative element of an $`sl_2` triple with neutral element $`2\rho^\vee`,
+whose nilpositive element lies in the positive nilradical. This is the normalization of the
+principal triple used for opers, where the nilnegative element is prescribed. -/
 theorem exists_mem_positiveNilradical_isSl2Triple_twoWeylVector_flip [Nonempty H.root]
     {f : b.support → L} (hf : ∀ i : b.support, f i ∈ rootSpace H (-((i : H.root) : Weight K H L)))
     (hf0 : ∀ i : b.support, f i ≠ 0) :
@@ -283,8 +298,8 @@ theorem exists_mem_positiveNilradical_isSl2Triple_twoWeylVector_flip [Nonempty H
   · rw [smul_lie, ← lie_skew, hfe i, coroot_neg, rootSystem_coroot_apply]
     simp [c]
 
-/-- **Existence of the principal triple.** When `L` has a root, `2ρ^∨` is the neutral element of
-an `sl₂` triple. -/
+/-- *Existence of the principal triple.* When {lean}`L` has a root, $`2\rho^\vee` is the neutral
+element of an $`sl_2` triple. -/
 theorem exists_isSl2Triple_twoWeylVector_flip [Nonempty H.root] :
     ∃ e f : L, IsSl2Triple ((twoWeylVector (rootSystem H).flip b.flip : H) : L) e f := by
   choose e he he0 using fun i : b.support ↦ ((i : H.root) : Weight K H L).exists_ne_zero
@@ -297,9 +312,9 @@ namespace IsSl2Triple
 
 variable {b : (rootSystem H).Base} {e f : L}
 
-/-- **`[L, e]` has dimension `dim L - dim H`.** For an `sl₂` triple `(2ρ^∨, e, f)`, the range
-`[L, e]` of `ad e`, the would-be tangent space of the adjoint orbit of `e`, has dimension
-`dim L - dim H`. -/
+/-- *$`[L, e]` has dimension $`\dim L - \dim H`.* For an $`sl_2` triple $`(2\rho^\vee, e, f)`, the
+range $`[L, e]` of {forward_lean}`ad e`, the would-be tangent space of the adjoint orbit of
+{lean}`e`, has dimension $`\dim L - \dim H`. -/
 theorem finrank_range_ad_e_add_finrank_cartan
     (t : IsSl2Triple ((TauCeti.twoWeylVector (rootSystem H).flip b.flip : H) : L) e f) :
     finrank K (LinearMap.range (ad K L e)) + finrank K H = finrank K L := by
@@ -315,9 +330,9 @@ theorem finrank_range_ad_e_add_finrank_cartan
     TauCeti.eigenspace_ad_twoWeylVector_flip_eq_bot b h1, finrank_bot, add_zero,
     LieSubalgebra.finrank_toSubmodule] at h
 
-/-- **The centralizer of a principal nilpotent element has dimension `dim H`.** For an `sl₂`
-triple `(2ρ^∨, e, f)`, the kernel of `ad e` has the dimension of the Cartan subalgebra, which is
-the rank of `L`. -/
+/-- *The centralizer of a principal nilpotent element has dimension $`\dim H`.* For an $`sl_2`
+triple $`(2\rho^\vee, e, f)`, the kernel of {forward_lean}`ad e` has the dimension of the Cartan
+subalgebra, which is the rank of {lean}`L`. -/
 theorem finrank_ker_ad_e_eq_finrank_cartan
     (t : IsSl2Triple ((TauCeti.twoWeylVector (rootSystem H).flip b.flip : H) : L) e f) :
     finrank K (LinearMap.ker (ad K L e)) = finrank K H := by
@@ -331,15 +346,15 @@ namespace RootPairing.Base
 
 variable (b : (rootSystem H).Base)
 
-/-- **`2ρ^∨` is a dominant neutral element**: it is the neutral element of an `sl₂` triple, and
-every simple root takes the value `2` at it. -/
+/-- *$`2\rho^\vee` is a dominant neutral element*: it is the neutral element of an $`sl_2` triple,
+and every simple root takes the value $`2` at it. -/
 theorem twoWeylVector_flip_mem_dominantNeutralElements [Nonempty H.root] :
     TauCeti.twoWeylVector (rootSystem H).flip b.flip ∈ b.dominantNeutralElements :=
   (b.mem_dominantNeutralElements_iff _).mpr ⟨TauCeti.exists_isSl2Triple_twoWeylVector_flip b,
     fun _ hi ↦ ⟨2, by simp [TauCeti.root_apply_twoWeylVector_flip b hi]⟩⟩
 
-/-- **The weighted Dynkin diagram of the principal triple.** A dominant neutral element carries
-the constant label `2` on every node of the Dynkin diagram exactly when it is `2ρ^∨`. -/
+/-- *The weighted Dynkin diagram of the principal triple.* A dominant neutral element carries
+the constant label $`2` on every node of the Dynkin diagram exactly when it is $`2\rho^\vee`. -/
 theorem weightedDynkinDiagram_eq_two_iff (h : b.dominantNeutralElements) :
     b.weightedDynkinDiagram h = (fun _ ↦ 2) ↔
       (h : H) = TauCeti.twoWeylVector (rootSystem H).flip b.flip := by
@@ -363,17 +378,18 @@ namespace IsSl2Triple
 
 variable {b : (rootSystem H).Base} {e f : L}
 
-/-- **A principal nilpotent element is regular.** The nilpositive element of an `sl₂` triple with
-neutral element `2ρ^∨` has a centralizer of the least possible dimension, the rank of `L`. -/
+/-- *A principal nilpotent element is regular.* The nilpositive element of an $`sl_2` triple with
+neutral element $`2\rho^\vee` has a centralizer of the least possible dimension, the rank of
+{lean}`L`. -/
 theorem isCentralizerRegular_e
     (t : IsSl2Triple ((TauCeti.twoWeylVector (rootSystem H).flip b.flip : H) : L) e f) :
     IsCentralizerRegular K e := by
   rw [isCentralizerRegular_iff_finrank_ker_ad_eq_rank, t.finrank_ker_ad_e_eq_finrank_cartan,
     H.rank_eq_finrank_cartan]
 
-/-- **Regular nilpotent elements are principal.** If the neutral element `h` of an `sl₂` triple
-`(h, e, f)` lies in `H` and is dominant for `b`, then `e` is regular exactly when `h = 2ρ^∨`, that
-is, when every label of the weighted Dynkin diagram is `2`. -/
+/-- *Regular nilpotent elements are principal.* If the neutral element {lean}`h` of an $`sl_2`
+triple $`(h, e, f)` lies in {lean}`H` and is dominant for {lean}`b`, then {lean}`e` is regular
+exactly when $`h = 2\rho^\vee`, that is, when every label of the weighted Dynkin diagram is $`2`. -/
 theorem isCentralizerRegular_e_iff {h : H} (t : IsSl2Triple (h : L) e f)
     (hh : ∀ i ∈ b.support, ∃ n : ℕ, (i : Weight K H L) h = n) :
     IsCentralizerRegular K e ↔ h = TauCeti.twoWeylVector (rootSystem H).flip b.flip := by
@@ -428,9 +444,9 @@ namespace TauCeti
 
 variable {b : (rootSystem H).Base}
 
-/-- **The positive nilradical acts nilpotently.** Every element of the positive nilradical `n⁺` of
+/-- *The positive nilradical acts nilpotently.* Every element of the positive nilradical $`n^+` of
 a splitting Cartan subalgebra acts nilpotently on every finite-dimensional module; in particular
-its elements are `ad`-nilpotent. -/
+its elements are {name}`ad`-nilpotent. -/
 theorem isNilpotent_toEnd_of_mem_positiveNilradical {M : Type*} [AddCommGroup M] [Module K M]
     [LieRingModule L M] [LieModule K L M] [FiniteDimensional K M] {x : L}
     (hx : x ∈ positiveNilradical H b) : IsNilpotent (toEnd K L M x) := by
@@ -439,9 +455,9 @@ theorem isNilpotent_toEnd_of_mem_positiveNilradical {M : Type*} [AddCommGroup M]
     (positiveNilradical_le_iSup_eigenspace_ad_twoWeylVector_flip b hx)
 
 variable (b) in
-/-- **The positive nilradical contains a regular element.** A sum of nonzero simple root vectors is
+/-- *The positive nilradical contains a regular element.* A sum of nonzero simple root vectors is
 a principal nilpotent element, whose centralizer has the least possible dimension. When there are
-no roots, `L` is trivial and `0` is regular. -/
+no roots, {lean}`L` is trivial and $`0` is regular. -/
 theorem exists_mem_positiveNilradical_isCentralizerRegular :
     ∃ e ∈ positiveNilradical H b, IsCentralizerRegular K e := by
   rcases isEmpty_or_nonempty H.root with hroot | hroot

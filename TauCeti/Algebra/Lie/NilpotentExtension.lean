@@ -8,56 +8,66 @@ module
 public import Mathlib.Algebra.Lie.CartanSubalgebra
 public import Mathlib.Algebra.Lie.Engel
 public import TauCeti.Algebra.Lie.Nilradical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a nilpotent action by a normalizing element
 
-Let `M` be a Lie module over `L`, let `H` be a Lie subalgebra of `L` acting nilpotently on `M`, and
-let `y : L` normalize `H` and act nilpotently on `M`.  This file proves that the Lie subalgebra
-`LieSubalgebra.lieSpan R L (insert y ↑H)` spanned by `y` and `H` again acts nilpotently on `M`, so
-that in particular every element `t • y + h` acts nilpotently.  This is the step by which
+Let $`M` be a Lie module over $`L`, let $`H` be a Lie subalgebra of $`L` acting nilpotently on $`M`,
+and let $`y : L` normalize $`H` and act nilpotently on $`M`. This file proves that the Lie
+subalgebra {name}`LieSubalgebra.lieSpan` $`R` $`L` of $`\operatorname{insert}(y, H)`, that is
+$`\operatorname{lieSpan}_R(\{y\} \cup H)`, spanned by $`y` and $`H` again acts nilpotently on $`M`,
+so that in particular every element $`t \cdot y + h` acts nilpotently. This is the step by which
 Hochschild's proof of Ado's theorem enlarges a nilpotently-acting subalgebra one element at a time,
 and it is applied there to two different modules, so it is stated once for a general module.
 
-Because `y` normalizes `H`, that Lie span is already spanned by `y` and `H` as a *module*: its
-underlying submodule is `R ∙ y ⊔ H.toSubmodule`.  Its elements are therefore exactly the `t • y + h`
-with `t : R` and `h ∈ H`, which is the form in which the extension lemma is used.
+Because $`y` normalizes $`H`, that Lie span is already spanned by $`y` and $`H` as a _module_: its
+underlying submodule is $`R \cdot y \sqcup \operatorname{toSubmodule}(H)`. Its elements are
+therefore exactly the $`t \cdot y + h` with $`t : R` and $`h \in H`, which is the form in which the
+extension lemma is used.
 
-No Noetherian or finiteness hypothesis is needed for the subalgebra statement.  Engel's theorem
-enters only in the variants whose hypothesis on `H` is the pointwise one,
-`∀ x ∈ H, IsNilpotent (toEnd x)`, and those carry `[IsNoetherian R M]`.
+No Noetherian or finiteness hypothesis is needed for the subalgebra statement. Engel's theorem
+enters only in the variants whose hypothesis on $`H` is the pointwise one,
+$`\forall x \in H, \operatorname{IsNilpotent}(\operatorname{toEnd}(x))`, and those carry an instance
+{name}`IsNoetherian` for $`R` and $`M`.
 
 ## Main statements
 
-* `LieSubalgebra.lieSpan_insert_toSubmodule`: the Lie span of `insert y ↑H` has underlying submodule
-  `R ∙ y ⊔ H.toSubmodule`, when `y` normalizes `H`.
-* `LieSubalgebra.lieModule_isNilpotent_lieSpan_insert`: **the nilpotent-extension lemma**.  If `H`
-  acts nilpotently on `M` and a normalizing element `y` acts nilpotently on `M`, then the Lie span
-  of `y` and `H` acts nilpotently on `M`.
-* `LieSubalgebra.mem_lieSpan_insert_iff`: the elements of that Lie span are exactly the
-  `t • y + h` with `h ∈ H`, with intro form `LieSubalgebra.smul_add_mem_lieSpan_insert`.
-* `LieSubalgebra.lt_lieSpan_insert`: that Lie span lies strictly above `H` when `y ∉ H`.
-* `LieSubalgebra.finrank_lieSpan_insert`: over a field, when `H` is finite-dimensional and `y ∉ H`
-  normalizes it, that Lie span has dimension one more than `H`.
-* `LieSubalgebra.isNilpotent_toEnd_of_mem_lieSpan_insert` and
-  `LieSubalgebra.isNilpotent_toEnd_of_mem_lieSpan_insert_of_forall`: the pointwise readings, the
-  second one taking the pointwise hypothesis on `H` as well, together with the `t • y + h` reading
-  `LieSubalgebra.isNilpotent_toEnd_smul_add_of_mem`.
-* `LieIdeal.isNilpotent_toEnd_of_mem_span_singleton_sup`: the special case of an ideal, where the
-  normalizing hypothesis is automatic and the conclusion can be read off the submodule
-  `R ∙ y ⊔ I.toSubmodule` directly, together with its `t • y + x` reading
-  `LieIdeal.isNilpotent_toEnd_smul_add_of_mem`.
-* `TauCeti.LieAlgebra.isNilpotent_ad_of_mem_span_singleton_sup_nilradical` and
-  `TauCeti.LieAlgebra.isNilpotent_ad_smul_add_of_mem_nilradical`: the adjoint specialization, that
-  `t • y + n` is `ad`-nilpotent for `n` in the nilradical and `y` `ad`-nilpotent.
+* {forward}`LieSubalgebra.lieSpan_insert_toSubmodule`: the Lie span of
+  $`\operatorname{insert}(y, H)` has underlying submodule
+  $`R \cdot y \sqcup \operatorname{toSubmodule}(H)`, when $`y` normalizes $`H`.
+* {forward}`LieSubalgebra.lieModule_isNilpotent_lieSpan_insert`: *the nilpotent-extension lemma*. If
+  $`H` acts nilpotently on $`M` and a normalizing element $`y` acts nilpotently on $`M`, then the
+  Lie span of $`y` and $`H` acts nilpotently on $`M`.
+* {forward}`LieSubalgebra.mem_lieSpan_insert_iff`: the elements of that Lie span are exactly the
+  $`t \cdot y + h` with $`h \in H`, with intro form
+  {forward}`LieSubalgebra.smul_add_mem_lieSpan_insert`.
+* {forward}`LieSubalgebra.lt_lieSpan_insert`: that Lie span lies strictly above $`H` when
+  $`y \notin H`.
+* {forward}`LieSubalgebra.finrank_lieSpan_insert`: over a field, when $`H` is finite-dimensional and
+  $`y \notin H` normalizes it, that Lie span has dimension one more than $`H`.
+* {forward}`LieSubalgebra.isNilpotent_toEnd_of_mem_lieSpan_insert` and
+  {forward}`LieSubalgebra.isNilpotent_toEnd_of_mem_lieSpan_insert_of_forall`: the pointwise
+  readings, the second one taking the pointwise hypothesis on $`H` as well, together with the
+  $`t \cdot y + h` reading {forward}`LieSubalgebra.isNilpotent_toEnd_smul_add_of_mem`.
+* {forward}`LieIdeal.isNilpotent_toEnd_of_mem_span_singleton_sup`: the special case of an ideal,
+  where the normalizing hypothesis is automatic and the conclusion can be read off the submodule
+  $`R \cdot y \sqcup \operatorname{toSubmodule}(I)` directly, together with its $`t \cdot y + x`
+  reading {forward}`LieIdeal.isNilpotent_toEnd_smul_add_of_mem`.
+* {forward}`TauCeti.LieAlgebra.isNilpotent_ad_of_mem_span_singleton_sup_nilradical` and
+  {forward}`TauCeti.LieAlgebra.isNilpotent_ad_smul_add_of_mem_nilradical`: the adjoint
+  specialization, that $`t \cdot y + n` is {name (full := LieAlgebra.ad)}`ad`-nilpotent for $`n` in
+  the nilradical and $`y` {name (full := LieAlgebra.ad)}`ad`-nilpotent.
 
 ## References
 
-* G. Hochschild, *An addition to Ado's theorem*, Proc. Amer. Math. Soc. 17 (1966), 531-533.
-* [W. Fulton and J. Harris, *Representation Theory: A First Course*][fulton-harris1991],
+* G. Hochschild, _An addition to Ado's theorem_, Proc. Amer. Math. Soc. 17 (1966), 531-533.
+* {cite "fulton-harris1991"}[W. Fulton and J. Harris, _Representation Theory: A First Course_],
   Appendix E, §E.2.
-* Mathlib's `LieAlgebra.exists_engelian_lieSubalgebra_of_lt_normalizer` in
-  `Mathlib/Algebra/Lie/Engel.lean`, the source this file follows.
+* Mathlib's {name}`LieAlgebra.exists_engelian_lieSubalgebra_of_lt_normalizer` in
+  {module}`Mathlib.Algebra.Lie.Engel`, the source this file follows.
 -/
 
 public section
@@ -67,8 +77,9 @@ namespace LieSubalgebra
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 variable {M : Type*} [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- When `y` normalizes a Lie subalgebra `H`, the Lie subalgebra generated by `H` together with `y`
-is already spanned by them as a module: its underlying submodule is `R ∙ y ⊔ H.toSubmodule`. -/
+/-- When {lean}`y` normalizes a Lie subalgebra {lean}`H`, the Lie subalgebra generated by {lean}`H`
+together with {lean}`y` is already spanned by them as a module: its underlying submodule is
+{lean}`R ∙ y ⊔ H.toSubmodule`. -/
 theorem lieSpan_insert_toSubmodule (H : LieSubalgebra R L) {y : L} (hy : y ∈ H.normalizer) :
     (lieSpan R L (insert y (H : Set L))).toSubmodule = R ∙ y ⊔ H.toSubmodule := by
   -- the submodule `R ∙ y ⊔ H.toSubmodule` is already closed under the bracket, so it underlies a
@@ -84,8 +95,9 @@ theorem lieSpan_insert_toSubmodule (H : LieSubalgebra R L) {y : L} (hy : y ∈ H
       Set.singleton_subset_iff.mpr <| subset_lieSpan (Set.mem_insert _ _)
   · exact fun _ hz => subset_lieSpan (Set.mem_insert_of_mem _ hz)
 
-/-- When `y` normalizes a Lie subalgebra `H`, the elements of the Lie subalgebra spanned by `H`
-together with `y` are exactly the `t • y + h` with `t : R` and `h ∈ H`. -/
+/-- When {lean}`y` normalizes a Lie subalgebra {lean}`H`, the elements of the Lie subalgebra spanned
+by {lean}`H` together with {lean}`y` are exactly the $`t \cdot y + h` with $`t : R` and $`h \in H`.
+-/
 theorem mem_lieSpan_insert_iff (H : LieSubalgebra R L) {y : L} (hy : y ∈ H.normalizer) {z : L} :
     z ∈ lieSpan R L (insert y (H : Set L)) ↔ ∃ t : R, ∃ h ∈ H, z = t • y + h := by
   rw [← mem_toSubmodule, lieSpan_insert_toSubmodule H hy, Submodule.mem_sup]
@@ -96,15 +108,15 @@ theorem mem_lieSpan_insert_iff (H : LieSubalgebra R L) {y : L} (hy : y ∈ H.nor
   · rintro ⟨t, h, hh, rfl⟩
     exact ⟨t • y, Submodule.smul_mem _ t (Submodule.mem_span_singleton_self y), h, hh, rfl⟩
 
-/-- Every `t • y + h` with `h ∈ H` lies in the Lie subalgebra spanned by `H` together with `y`.
-No normalizing hypothesis is needed. -/
+/-- Every $`t \cdot y + h` with $`h \in H` lies in the Lie subalgebra spanned by {lean}`H` together
+with {lean}`y`. No normalizing hypothesis is needed. -/
 theorem smul_add_mem_lieSpan_insert (H : LieSubalgebra R L) {y : L}
     (t : R) {h : L} (hh : h ∈ H) : t • y + h ∈ lieSpan R L (insert y (H : Set L)) :=
   add_mem (SMulMemClass.smul_mem t (subset_lieSpan (Set.mem_insert _ _)))
     (subset_lieSpan (Set.mem_insert_of_mem _ hh))
 
-/-- A Lie subalgebra `H` lies strictly below the Lie span of `H` together with an element `y ∉ H`.
-No normalizing hypothesis is needed. -/
+/-- A Lie subalgebra {lean}`H` lies strictly below the Lie span of {lean}`H` together with an
+element $`y \notin H`. No normalizing hypothesis is needed. -/
 theorem lt_lieSpan_insert (H : LieSubalgebra R L) {y : L} (hy : y ∉ H) :
     H < lieSpan R L (insert y (H : Set L)) :=
   lt_iff_le_and_exists_mem_notMem.mpr
@@ -115,9 +127,9 @@ section Field
 
 variable {K : Type*} [Field K] [LieAlgebra K L]
 
-/-- **Adjoining a normalizing element raises the dimension by one.** If `x` normalizes a
-finite-dimensional Lie subalgebra `T` and `x ∉ T`, the Lie subalgebra generated by `T` and `x` has
-dimension one more than `T`. -/
+/-- *Adjoining a normalizing element raises the dimension by one.* If {lean}`x` normalizes a
+finite-dimensional Lie subalgebra {lean}`T` and $`x \notin T`, the Lie subalgebra generated by
+{lean}`T` and {lean}`x` has dimension one more than {lean}`T`. -/
 theorem finrank_lieSpan_insert (T : LieSubalgebra K L) [FiniteDimensional K T] {x : L}
     (hx : x ∈ T.normalizer) (hxT : x ∉ T) :
     Module.finrank K (lieSpan K L (insert x (T : Set L))) = Module.finrank K T + 1 := by
@@ -129,9 +141,9 @@ theorem finrank_lieSpan_insert (T : LieSubalgebra K L) [FiniteDimensional K T] {
 
 end Field
 
-/-- **The nilpotent-extension lemma.**  If a Lie subalgebra `H` acts nilpotently on `M`, and an
-element `y` normalizing `H` acts nilpotently on `M`, then the Lie subalgebra spanned by `y` and `H`
-acts nilpotently on `M`. -/
+/-- *The nilpotent-extension lemma.* If a Lie subalgebra {lean}`H` acts nilpotently on {lean}`M`,
+and an element {lean}`y` normalizing {lean}`H` acts nilpotently on {lean}`M`, then the Lie
+subalgebra spanned by {lean}`y` and {lean}`H` acts nilpotently on {lean}`M`. -/
 theorem lieModule_isNilpotent_lieSpan_insert (H : LieSubalgebra R L) {y : L}
     (hy : y ∈ H.normalizer) [LieModule.IsNilpotent H M]
     (hyM : IsNilpotent (LieModule.toEnd R L M y)) :
@@ -164,8 +176,8 @@ theorem lieModule_isNilpotent_lieSpan_insert (H : LieSubalgebra R L) {y : L}
         (1 : M ≃ₗ[R] M) fun _ _ => rfl).mp ‹_›
   exact LieSubmodule.isNilpotentOfIsNilpotentSpanSupEqTop hI₂ hyM hIM
 
-/-- Every element of the Lie subalgebra spanned by a normalizing element `y` and `H` acts
-nilpotently on `M`, as soon as `H` does and `y` does. -/
+/-- Every element of the Lie subalgebra spanned by a normalizing element {lean}`y` and {lean}`H`
+acts nilpotently on {lean}`M`, as soon as {lean}`H` does and {lean}`y` does. -/
 theorem isNilpotent_toEnd_of_mem_lieSpan_insert (H : LieSubalgebra R L) {y : L}
     (hy : y ∈ H.normalizer) [LieModule.IsNilpotent H M]
     (hyM : IsNilpotent (LieModule.toEnd R L M y)) {z : L}
@@ -178,18 +190,18 @@ theorem isNilpotent_toEnd_of_mem_lieSpan_insert (H : LieSubalgebra R L) {y : L}
   exact LieModule.isNilpotent_toEnd_of_isNilpotent R (lieSpan R L (insert y (H : Set L))) M
     ⟨z, hz⟩
 
-/-- The `t • y + h` reading of `LieSubalgebra.isNilpotent_toEnd_of_mem_lieSpan_insert`: if `H` acts
-nilpotently on `M` and a normalizing element `y` acts nilpotently on `M`, then so does every
-`t • y + h` with `h ∈ H`. -/
+/-- The $`t \cdot y + h` reading of {name}`LieSubalgebra.isNilpotent_toEnd_of_mem_lieSpan_insert`:
+if {lean}`H` acts nilpotently on {lean}`M` and a normalizing element {lean}`y` acts nilpotently on
+{lean}`M`, then so does every $`t \cdot y + h` with $`h \in H`. -/
 theorem isNilpotent_toEnd_smul_add_of_mem (H : LieSubalgebra R L) {y : L}
     (hy : y ∈ H.normalizer) [LieModule.IsNilpotent H M]
     (hyM : IsNilpotent (LieModule.toEnd R L M y)) (t : R) {h : L} (hh : h ∈ H) :
     IsNilpotent (LieModule.toEnd R L M (t • y + h)) :=
   H.isNilpotent_toEnd_of_mem_lieSpan_insert hy hyM (H.smul_add_mem_lieSpan_insert t hh)
 
-/-- The pointwise form of the nilpotent-extension lemma: if every element of `H` acts nilpotently on
-a Noetherian module `M`, and so does a normalizing element `y`, then so does every element of the
-Lie subalgebra spanned by `y` and `H`. -/
+/-- The pointwise form of the nilpotent-extension lemma: if every element of {lean}`H` acts
+nilpotently on a Noetherian module {lean}`M`, and so does a normalizing element {lean}`y`, then so
+does every element of the Lie subalgebra spanned by {lean}`y` and {lean}`H`. -/
 theorem isNilpotent_toEnd_of_mem_lieSpan_insert_of_forall [IsNoetherian R M]
     (H : LieSubalgebra R L) {y : L} (hy : y ∈ H.normalizer)
     (hH : ∀ x ∈ H, IsNilpotent (LieModule.toEnd R L M x))
@@ -210,9 +222,9 @@ namespace LieIdeal
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 variable {M : Type*} [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- The nilpotent-extension lemma for an **ideal** `I` of `L`: the normalizing hypothesis is
-automatic, and the elements covered by the conclusion are exactly those of the submodule
-`R ∙ y ⊔ I.toSubmodule`, that is, the elements `t • y + x` with `x ∈ I`. -/
+/-- The nilpotent-extension lemma for an *ideal* {lean}`I` of {lean}`L`: the normalizing hypothesis
+is automatic, and the elements covered by the conclusion are exactly those of the submodule
+{lean}`R ∙ y ⊔ I.toSubmodule`, that is, the elements $`t \cdot y + x` with $`x \in I`. -/
 theorem isNilpotent_toEnd_of_mem_span_singleton_sup [IsNoetherian R M] (I : LieIdeal R L)
     (hI : ∀ x ∈ I, IsNilpotent (LieModule.toEnd R L M x)) {y : L}
     (hy : IsNilpotent (LieModule.toEnd R L M y)) {z : L}
@@ -229,9 +241,9 @@ theorem isNilpotent_toEnd_of_mem_span_singleton_sup [IsNoetherian R M] (I : LieI
   exact (I : LieSubalgebra R L).isNilpotent_toEnd_of_mem_lieSpan_insert_of_forall hyN
     (fun x hx => hI x ((mem_toLieSubalgebra R L I x).mp hx)) hy hz'
 
-/-- The `t • y + x` reading of `LieIdeal.isNilpotent_toEnd_of_mem_span_singleton_sup`: for an ideal
-`I` all of whose elements act nilpotently on `M`, and `y` acting nilpotently on `M`, every
-`t • y + x` with `x ∈ I` acts nilpotently on `M`. -/
+/-- The $`t \cdot y + x` reading of {name}`LieIdeal.isNilpotent_toEnd_of_mem_span_singleton_sup`:
+for an ideal {lean}`I` all of whose elements act nilpotently on {lean}`M`, and {lean}`y` acting
+nilpotently on {lean}`M`, every $`t \cdot y + x` with $`x \in I` acts nilpotently on {lean}`M`. -/
 theorem isNilpotent_toEnd_smul_add_of_mem [IsNoetherian R M] (I : LieIdeal R L)
     (hI : ∀ x ∈ I, IsNilpotent (LieModule.toEnd R L M x)) {y : L}
     (hy : IsNilpotent (LieModule.toEnd R L M y)) (t : R) {x : L} (hx : x ∈ I) :
@@ -246,10 +258,11 @@ namespace TauCeti.LieAlgebra
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- The adjoint specialization of the nilpotent-extension lemma: if `y` is `ad`-nilpotent, then so
-is every element of `R ∙ y ⊔ nilradical R L`.  Each element of the nilradical lies in a nilpotent
-ideal (`TauCeti.LieAlgebra.exists_isNilpotent_ideal_of_mem_nilradical`), so no Noetherian
-hypothesis is needed. -/
+/-- The adjoint specialization of the nilpotent-extension lemma: if {lean}`y` is
+{name (full := LieAlgebra.ad)}`ad`-nilpotent, then so is every element of
+{lean}`R ∙ y ⊔ nilradical R L`. Each element of the nilradical lies in a nilpotent ideal
+({name}`TauCeti.LieAlgebra.exists_isNilpotent_ideal_of_mem_nilradical`), so no Noetherian hypothesis
+is needed. -/
 theorem isNilpotent_ad_of_mem_span_singleton_sup_nilradical {y : L}
     (hy : IsNilpotent (_root_.LieAlgebra.ad R L y)) {z : L}
     (hz : z ∈ (R ∙ y) ⊔ LieSubmodule.toSubmodule (nilradical R L)) :
@@ -264,8 +277,9 @@ theorem isNilpotent_ad_of_mem_span_singleton_sup_nilradical {y : L}
   obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.mp hu
   exact (J : LieSubalgebra R L).isNilpotent_toEnd_smul_add_of_mem hyN hy t hnJ
 
-/-- The `t • y + n` reading of `isNilpotent_ad_of_mem_span_singleton_sup_nilradical`: if `y` is
-`ad`-nilpotent, then so is `t • y + n` for every `n` in the nilradical. -/
+/-- The $`t \cdot y + n` reading of {name}`isNilpotent_ad_of_mem_span_singleton_sup_nilradical`: if
+{lean}`y` is {name (full := LieAlgebra.ad)}`ad`-nilpotent, then so is $`t \cdot y + n` for every
+{lean}`n` in the nilradical. -/
 theorem isNilpotent_ad_smul_add_of_mem_nilradical {y : L}
     (hy : IsNilpotent (_root_.LieAlgebra.ad R L y)) (t : R) {n : L} (hn : n ∈ nilradical R L) :
     IsNilpotent (_root_.LieAlgebra.ad R L (t • y + n)) :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Subalgebra
 
+set_option doc.verso true
+
 /-!
 # PBW coordinates of an enveloping subalgebra
 
@@ -19,12 +21,12 @@ of the other PBW coefficients, without choosing a complement or unfolding the en
 The statements work over a commutative ring whenever the specified bases exist. They require
 neither finite-dimensionality nor a restriction on the characteristic.
 
-The coordinate criterion uses Mathlib's `Module.Basis.mem_span_image` and
-`Finsupp.mem_range_embDomain_iff`, together with the ordered PBW basis.
+The coordinate criterion uses Mathlib's {name}`Module.Basis.mem_span_image` and
+{name}`Finsupp.mem_range_embDomain_iff`, together with the ordered PBW basis.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.2 and §17.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.2 and §17.4.
 -/
 
 public section

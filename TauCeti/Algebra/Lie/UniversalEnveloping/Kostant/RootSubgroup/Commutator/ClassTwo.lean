@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commu
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Elementary.Basic
 public import TauCeti.RingTheory.DividedPowers.ClassTwo
 
+set_option doc.verso true
+
 /-!
 # The root subgroup of a central bracket
 
@@ -20,13 +22,14 @@ The Chevalley commutator formula identifies it with the commutator of the origin
 subgroups at the product parameter. This constructs the extra root subgroup in a single-bond
 rank-two subsystem without requiring it among the original distinguished generators.
 
-The integral step uses `Subring.dividedPower_mem_of_commutator_eq`; the exponential identity
-uses `baseChangeExp_mul_baseChangeExp_of_commutator_eq`.
+The integral step uses {name}`Subring.dividedPower_mem_of_commutator_eq`; the exponential identity
+uses
+{name (full := TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq)}`baseChangeExp_mul_baseChangeExp_of_commutator_eq`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -98,7 +101,7 @@ theorem kostantBracketRootSubgroupParam_val
   rw [← LinearMap.GeneralLinearGroup.coe_toLinearEquiv, heq, coe_baseChangeExpHom]
 
 /-- The class-two Chevalley relation, constructing the extra root subgroup from the bracket:
-`[xᵢ(t), xⱼ(u)] = x_[i,j](tu)`. It holds over every commutative value ring. -/
+$`[x_i(t), x_j(u)] = x_{[i,j]}(tu)`. It holds over every commutative value ring. -/
 theorem commutatorElement_kostantRootSubgroupParam_eq_bracket
     (hi : ⁅e i, ⁅e i, e j⁆⁆ = 0) (hj : ⁅e j, ⁅e i, e j⁆⁆ = 0)
     (hni : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))

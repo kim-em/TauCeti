@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of universal enveloping algebras
@@ -23,27 +26,27 @@ Poincare--Birkhoff--Witt theorem or injectivity of the canonical Lie map is asse
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.map`: the algebra homomorphism induced by a Lie algebra
-  homomorphism.
-* `TauCeti.UniversalEnvelopingAlgebra.mapEquiv`: the algebra equivalence induced by a Lie algebra
-  equivalence.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map`: the algebra homomorphism induced by a Lie
+  algebra homomorphism.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapEquiv`: the algebra equivalence induced by a Lie
+  algebra equivalence.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.map_ι`: the induced map agrees with the original Lie
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_ι`: the induced map agrees with the original Lie
   homomorphism on the canonical generators.
-* `TauCeti.UniversalEnvelopingAlgebra.map_id` and
-  `TauCeti.UniversalEnvelopingAlgebra.map_comp`: enveloping-algebra maps are functorial.
-* `TauCeti.UniversalEnvelopingAlgebra.lift_comp_map`: lifting a Lie algebra map after an induced
-  map is the lift of the composite.
-* `TauCeti.UniversalEnvelopingAlgebra.map_surjective_of_surjective`: surjective Lie maps induce
-  surjective enveloping-algebra maps.
-* `UniversalEnvelopingAlgebra.map_representation_of_map_lie`: a linear map intertwining
-  Lie actions along a Lie homomorphism `f` intertwines the enveloping-algebra actions along
-  `map f`.
-* `TauCeti.UniversalEnvelopingAlgebra.map_injective_of_leftInverse` and
-  `TauCeti.UniversalEnvelopingAlgebra.map_surjective_of_rightInverse`: split morphisms remain split
-  after passing to enveloping algebras.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_id` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.map_comp`: enveloping-algebra maps are functorial.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.lift_comp_map`: lifting a Lie algebra map after an
+  induced map is the lift of the composite.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_surjective_of_surjective`: surjective Lie maps
+  induce surjective enveloping-algebra maps.
+* {forward}`UniversalEnvelopingAlgebra.map_representation_of_map_lie`: a linear map intertwining
+  Lie actions along a Lie homomorphism $`f` intertwines the enveloping-algebra actions along
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.map` applied to $`f`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_injective_of_leftInverse` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.map_surjective_of_rightInverse`: split morphisms
+  remain split after passing to enveloping algebras.
 -/
 
 public section
@@ -63,9 +66,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 /-- The algebra homomorphism of universal enveloping algebras induced by a Lie algebra
 homomorphism.
 
-It is the unique algebra homomorphism sending the canonical generator `ι R x` to `ι R (f x)`;
-`map_ι` is the corresponding computation rule and `map_unique` is the universal property in that
-form. -/
+It is the unique algebra homomorphism sending the canonical generator $`\iota R x` to
+$`\iota(R, f(x))`; {forward}`map_ι` is the corresponding computation rule and {forward}`map_unique`
+is the universal property in that form. -/
 noncomputable def map (f : LieHom R L M) :
     _root_.UniversalEnvelopingAlgebra R L →ₐ[R]
       _root_.UniversalEnvelopingAlgebra R M :=
@@ -81,16 +84,17 @@ theorem map_ι (f : LieHom R L M) (x : L) :
   rw [map, _root_.UniversalEnvelopingAlgebra.lift_ι_apply]
   exact LieHom.comp_apply _ _ _
 
-/-- The `simp`-normal form of `map_ι`, stated for the canonical generators as `simp` writes them:
-`ι R x` unfolds to `mkAlgHom R L (TensorAlgebra.ι R x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`map_ι`, stated for the canonical generators as
+{tactic}`simp` writes them: $`\iota R x` unfolds to
+{lean}`_root_.UniversalEnvelopingAlgebra.mkAlgHom R L (TensorAlgebra.ι R x)`. -/
 @[simp]
 theorem map_ι' (f : LieHom R L M) (x : L) :
     map R f (_root_.UniversalEnvelopingAlgebra.mkAlgHom R L (TensorAlgebra.ι R x)) =
       _root_.UniversalEnvelopingAlgebra.mkAlgHom R M (TensorAlgebra.ι R (f x)) := by
   simpa using map_ι R f x
 
-/-- An algebra homomorphism out of an enveloping algebra is the map induced by `f` exactly when
-it sends every canonical generator to the image prescribed by `f`. -/
+/-- An algebra homomorphism out of an enveloping algebra is the map induced by {lean}`f` exactly
+when it sends every canonical generator to the image prescribed by {lean}`f`. -/
 theorem map_unique (f : LieHom R L M)
     (g : _root_.UniversalEnvelopingAlgebra R L →ₐ[R]
       _root_.UniversalEnvelopingAlgebra R M) :
@@ -126,7 +130,8 @@ theorem map_comp (f : LieHom R L M) (g : LieHom R M N) :
   intro x
   simp only [map_ι, LieHom.comp_apply, AlgHom.coe_toLieHom, AlgHom.comp_apply]
 
-/-- Lifting a Lie algebra map `φ` after the map induced by `f` is the lift of `φ ∘ f`. -/
+/-- Lifting a Lie algebra map {lean}`φ` after the map induced by {lean}`f` is the lift of
+$`\varphi \circ f`. -/
 theorem lift_comp_map {A : Type*} [Ring A] [Algebra R A] (φ : LieHom R M A) (f : LieHom R L M) :
     (_root_.UniversalEnvelopingAlgebra.lift R φ).comp (map R f) =
       _root_.UniversalEnvelopingAlgebra.lift R (φ.comp f) := by
@@ -136,8 +141,8 @@ theorem lift_comp_map {A : Type*} [Ring A] [Algebra R A] (φ : LieHom R M A) (f 
   simp only [map_ι, AlgHom.coe_toLieHom, LieHom.comp_apply, AlgHom.comp_apply,
     _root_.UniversalEnvelopingAlgebra.lift_ι_apply]
 
-/-- For Lie subalgebras `A ≤ B` of `L`, mapping `U(A)` into `U(B)` and then into `U(L)` is the map
-induced by the inclusion of `A` in `L`. -/
+/-- For Lie subalgebras $`A \le B` of {lean}`L`, mapping $`U(A)` into $`U(B)` and then into $`U(L)`
+is the map induced by the inclusion of {lean}`A` in {lean}`L`. -/
 @[simp]
 theorem map_incl_comp_map_inclusion {A B : LieSubalgebra R L} (h : A ≤ B) :
     (map R B.incl).comp (map R (LieSubalgebra.inclusion h)) = map R A.incl := by
@@ -218,7 +223,7 @@ noncomputable def mapEquiv (e : LieEquiv R L M) :
         exact e.symm_apply_apply
       rw [h, map_id])
 
-/-- The algebra homomorphism underlying `mapEquiv` is the map induced by the underlying Lie
+/-- The algebra homomorphism underlying {name}`mapEquiv` is the map induced by the underlying Lie
 homomorphism. -/
 @[simp]
 theorem mapEquiv_toAlgHom (e : LieEquiv R L M) :
@@ -233,8 +238,9 @@ theorem mapEquiv_ι (e : LieEquiv R L M) (x : L) :
       _root_.UniversalEnvelopingAlgebra.ι R (e x) := by
   rw [← AlgEquiv.toAlgHom_apply, mapEquiv_toAlgHom, map_ι, LieEquiv.coe_coe]
 
-/-- The `simp`-normal form of `mapEquiv_ι`, stated for the canonical generators as `simp` writes
-them: `ι R x` unfolds to `mkAlgHom R L (TensorAlgebra.ι R x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`mapEquiv_ι`, stated for the canonical generators as
+{tactic}`simp` writes them: $`\iota R x` unfolds to
+{lean}`_root_.UniversalEnvelopingAlgebra.mkAlgHom R L (TensorAlgebra.ι R x)`. -/
 @[simp]
 theorem mapEquiv_ι' (e : LieEquiv R L M) (x : L) :
     mapEquiv R e (_root_.UniversalEnvelopingAlgebra.mkAlgHom R L (TensorAlgebra.ι R x)) =
@@ -290,11 +296,12 @@ variable {R}
 variable {V : Type*} {W : Type*} [AddCommGroup V] [Module R V] [LieRingModule L V]
   [LieModule R L V] [AddCommGroup W] [Module R W] [LieRingModule M W] [LieModule R M W]
 
-/-- **Linear maps intertwining Lie actions along a Lie homomorphism intertwine the
-enveloping-algebra actions.** If `T : V → W` satisfies `T ⁅x, v⁆ = ⁅f x, T v⁆` for a Lie
-homomorphism `f : L → M`, then `T (u • v) = map f u • T v` for every `u ∈ U(L)`: the elements of
-`U(L)` for which this holds contain the canonical Lie generators and are closed under the algebra
-operations. -/
+/-- *Linear maps intertwining Lie actions along a Lie homomorphism intertwine the enveloping-algebra
+actions.* If $`T : V \to W` satisfies {lean}`∀ (x : L) (v : V), T ⁅x, v⁆ = ⁅f x, T v⁆` for a Lie
+homomorphism $`f : L \to M`, then
+{lean}`T (representation R L V u v) = representation R M W (map R f u) (T v)` for every
+$`u \in U(L)`: the elements of $`U(L)` for which this holds contain the canonical Lie generators and
+are closed under the algebra operations. -/
 theorem _root_.UniversalEnvelopingAlgebra.map_representation_of_map_lie
     (f : LieHom R L M) (T : V →ₗ[R] W)
     (hT : ∀ (x : L) (v : V), T ⁅x, v⁆ = ⁅f x, T v⁆)

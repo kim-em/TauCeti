@@ -10,29 +10,32 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Basis
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Classification
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Irreducible
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity of the split even orthogonal Lie algebra
 
-The split orthogonal Lie algebra on `Fin n ⊕ Fin n` is simple for `4 ≤ n` over a field of
-characteristic zero. Consequently its Killing form is nondegenerate.
+The split orthogonal Lie algebra on {forward_lean}`Fin n ⊕ Fin n` is simple for $`4 \le n` over a
+field of characteristic zero. Consequently its Killing form is nondegenerate.
 
 The Killing certificate makes the generic Borel and highest-weight APIs available for the concrete
-type-`D` basis `TypeDStd.lieBasis`. In particular,
-`LieAlgebra.Basis.borelSubalgebra_eq_sup_lieSpan_e` describes its compatible Borel using the
-diagonal Cartan and raising generators, while
-`LieAlgebra.Basis.isHighestWeightVector_iff_forall_e` reduces highest-weight conditions to the
-action of those generators.
+type-$`D` basis {name (full := TauCeti.TypeDStd.lieBasis)}`TypeDStd.lieBasis`. In particular,
+{name (scope := "TauCeti.Algebra.Lie.Basis.Borel")}`LieAlgebra.Basis.borelSubalgebra_eq_sup_lieSpan_e`
+describes its compatible Borel using the diagonal Cartan and raising generators, while
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.Basis")}`LieAlgebra.Basis.isHighestWeightVector_iff_forall_e`
+reduces highest-weight conditions to the action of those generators.
 
 ## Main results
 
-* `TauCeti.TypeDStd.isSimple_typeD`: the split type-`D` Lie algebra is simple.
-* `TauCeti.TypeDStd.isKilling_typeD`: its Killing form is nondegenerate.
+* {forward}`TauCeti.TypeDStd.isSimple_typeD`: the split type-$`D` Lie algebra is simple.
+* {forward}`TauCeti.TypeDStd.isKilling_typeD`: its Killing form is nondegenerate.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8, 14.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8, 14.
 -/
 
 public section
@@ -261,7 +264,7 @@ private theorem forall_lieBasis_e_mem_of_exists
     | .cons hadj p => alongWalk (lieBasis_e_mem_of_diagramGraph_adj n hn I ha hadj) p
   exact alongWalk hi p
 
-/-- The split even orthogonal Lie algebra of type `Dₙ` is simple in characteristic zero. -/
+/-- The split even orthogonal Lie algebra of type $`D_n` is simple in characteristic zero. -/
 theorem isSimple_typeD (n : ℕ) (hn : 4 ≤ n) :
     LieAlgebra.IsSimple K (LieAlgebra.Orthogonal.typeD (Fin n) K) where
   eq_bot_or_eq_top I := by
@@ -303,7 +306,7 @@ theorem isSimple_typeD (n : ℕ) (hn : 4 ≤ n) :
     exact trivial_lie_zero (LieAlgebra.Orthogonal.typeD (Fin n) K)
       (LieAlgebra.Orthogonal.typeD (Fin n) K) _ _
 
-/-- The Killing form of the split even orthogonal Lie algebra of type `Dₙ` is nondegenerate in
+/-- The Killing form of the split even orthogonal Lie algebra of type $`D_n` is nondegenerate in
 characteristic zero. -/
 theorem isKilling_typeD (n : ℕ) (hn : 4 ≤ n) :
     LieAlgebra.IsKilling K (LieAlgebra.Orthogonal.typeD (Fin n) K) := by

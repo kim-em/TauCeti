@@ -8,47 +8,51 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators
 public import Mathlib.Algebra.Lie.Sl2
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan action on the split type-B root generators
 
 This file records the coordinates of the Bourbaki simple coroots in the split diagonal Cartan and
-uses them to compute their action on both signs of every simple root. If `dᵢ` is the coordinate
-vector of the `i`th simple coroot, the formulas are
+uses them to compute their action on both signs of every simple root. If $`d_i` is the coordinate
+vector of the $`i`th simple coroot, the formulas are
 
-```text
+```
 [hᵢ, eⱼ] = dᵢ(j) eⱼ                         (j the short node),
 [hᵢ, eⱼ] = (dᵢ(j) - dᵢ(j+1)) eⱼ            (j a long node),
 ```
 
 with the negatives of these scalars on the negative-root generators. The results below identify
-these scalars uniformly with entries of Mathlib's type-`B` Cartan matrix; the transpose appears
+these scalars uniformly with entries of Mathlib's type-$`B` Cartan matrix; the transpose appears
 because the coroot index comes first in the Lie bracket. The mixed and higher Serre relations are
 subsequent steps.
 
 ## Main results
 
-* `TauCeti.typeBSimpleCorootCoordinate`: the diagonal coordinate of a simple coroot.
-* `TauCeti.typeBSimpleCorootGenerator_eq_diagonal`: the corresponding matrix identity.
-* `TauCeti.typeBSimpleCorootGenerator_lie_eq_zero`: simple coroots commute.
-* `TauCeti.typeBSimpleCorootGenerator_lie_root_last` and
-  `TauCeti.typeBSimpleCorootGenerator_lie_root_castSucc`: Cartan action on positive generators.
-* `TauCeti.typeBSimpleCorootGenerator_lie_negativeRoot_last` and
-  `TauCeti.typeBSimpleCorootGenerator_lie_negativeRoot_castSucc`: Cartan action on negative
+* {forward}`TauCeti.typeBSimpleCorootCoordinate`: the diagonal coordinate of a simple coroot.
+* {forward}`TauCeti.typeBSimpleCorootGenerator_eq_diagonal`: the corresponding matrix identity.
+* {forward}`TauCeti.typeBSimpleCorootGenerator_lie_eq_zero`: simple coroots commute.
+* {forward}`TauCeti.typeBSimpleCorootGenerator_lie_root_last` and
+  {forward}`TauCeti.typeBSimpleCorootGenerator_lie_root_castSucc`: Cartan action on positive
   generators.
-* `TauCeti.typeBSimpleCorootGenerator_lie_root` and
-  `TauCeti.typeBSimpleCorootGenerator_lie_negativeRoot`: the uniform integral
+* {forward}`TauCeti.typeBSimpleCorootGenerator_lie_negativeRoot_last` and
+  {forward}`TauCeti.typeBSimpleCorootGenerator_lie_negativeRoot_castSucc`: Cartan action on negative
+  generators.
+* {forward}`TauCeti.typeBSimpleCorootGenerator_lie_root` and
+  {forward}`TauCeti.typeBSimpleCorootGenerator_lie_negativeRoot`: the uniform integral
   Cartan-action relations.
-* `TauCeti.isSl2Triple_typeBSimpleRootGenerator`: the simple generators at each node form an
-  `sl₂` triple.
+* {forward}`TauCeti.isSl2Triple_typeBSimpleRootGenerator`: the simple generators at each node form
+  an $`sl_2` triple.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
-* R. W. Carter, *Simple Groups of Lie Type*, Section 4.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
+* R. W. Carter, _Simple Groups of Lie Type_, Section 4.2.
 
 These relations supply matrix-model input both to the Chevalley--Demazure construction and to a
-Chevalley-style basis of the split type-`B` Lie algebra.
+Chevalley-style basis of the split type-$`B` Lie algebra.
 -/
 
 public section
@@ -60,8 +64,9 @@ universe u
 variable {K : Type u} [CommRing K]
 variable {n : ℕ}
 
-/-- The coordinate vector of a Bourbaki simple coroot of `Bₙ₊₁` in the split diagonal Cartan.
-The first `n` nodes are `εᵢ - εᵢ₊₁`, while the final short node has coroot `2εₙ`. -/
+/-- The coordinate vector of a Bourbaki simple coroot of $`B_{n+1}` in the split diagonal Cartan.
+The first {lean}`n` nodes are $`\varepsilon_i - \varepsilon_{i+1}`, while the final short node has
+coroot $`2\varepsilon_n`. -/
 def typeBSimpleCorootCoordinate (i : Fin (n + 1)) : Fin (n + 1) → K :=
   Fin.lastCases (2 • Pi.single (Fin.last n) 1)
     (fun j => Pi.single j.castSucc 1 - Pi.single j.succ 1) i
@@ -89,7 +94,7 @@ theorem typeBSimpleCorootGenerator_eq_diagonal (i : Fin (n + 1)) :
   · simp [typeBShortCorootGenerator_eq_diagonal]
   · simp [typeBDifferenceCorootGenerator_eq_diagonal]
 
-/-- The simple coroot generators in the standard split type-`B` model commute. -/
+/-- The simple coroot generators in the standard split type-$`B` model commute. -/
 @[simp]
 theorem typeBSimpleCorootGenerator_lie_eq_zero (i j : Fin (n + 1)) :
     ⁅typeBSimpleCorootGenerator (K := K) i, typeBSimpleCorootGenerator (K := K) j⁆ = 0 := by
@@ -243,8 +248,8 @@ theorem typeBSimpleCorootGenerator_ne_zero [NeZero (2 : K)]
     apply NeZero.ne (2 : K)
     rw [← one_add_one_eq_two, h', zero_add]
 
-/-- The positive and negative simple-root generators at each type-`B` node, together with the
-simple coroot generator, form an `sl₂` triple. -/
+/-- The positive and negative simple-root generators at each type-$`B` node, together with the
+simple coroot generator, form an $`sl_2` triple. -/
 theorem isSl2Triple_typeBSimpleRootGenerator [NeZero (2 : K)]
     (i : Fin (n + 1)) :
     _root_.IsSl2Triple

@@ -6,33 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.SkewForm.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radical degrees of the skew Lie algebra
 
-Let `β` be an alternating form on an abelian group `Γ`. A degree `n` lies in the radical of
-`β` when `β(-, n) = 0`. In the skew Lie algebra the bracket `[X_a, X_b] = β(b, a) X_(a + b)`
-depends only on the total degree in this respect: `β(b, a) = β(b, a + b)`. Hence two
-homogeneous elements whose degrees add up to a radical degree commute
-(`SkewLieAlgebra.lie_eq_zero_of_flip_add_eq_zero`), even when neither degree is radical.
+Let $`\beta` be an alternating form on an abelian group $`\Gamma`. A degree $`n` lies in the radical
+of $`\beta` when $`\beta(-, n) = 0`. In the skew Lie algebra the bracket
+$`[X_a, X_b] = \beta(b, a) X_{a + b}` depends only on the total degree in this respect:
+$`\beta(b, a) = \beta(b, a + b)`. Hence two homogeneous elements whose degrees add up to a radical
+degree commute
+({forward (full := TauCeti.SkewLieAlgebra.lie_eq_zero_of_flip_add_eq_zero)}`SkewLieAlgebra.lie_eq_zero_of_flip_add_eq_zero`),
+even when neither degree is radical.
 
-The action `X_n(z^p) = β(p, n) z^(n + p)` on the monoid algebra kills every generator of radical
-degree (`SkewLieAlgebra.action_single_eq_zero_of_flip_eq_zero`). For the zero form the entire
-Poisson action vanishes (`SkewLieAlgebra.action_eq_zero_of_eq_zero`), although the skew Lie
-algebra keeps a free generator in every degree.
+The action $`X_n(z^p) = \beta(p, n) z^{n + p}` on the monoid algebra kills every generator of
+radical degree
+({forward (full := TauCeti.SkewLieAlgebra.action_single_eq_zero_of_flip_eq_zero)}`SkewLieAlgebra.action_single_eq_zero_of_flip_eq_zero`).
+For the zero form the entire Poisson action vanishes
+({forward (full := TauCeti.SkewLieAlgebra.action_eq_zero_of_eq_zero)}`SkewLieAlgebra.action_eq_zero_of_eq_zero`),
+although the skew Lie algebra keeps a free generator in every degree.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), 497–608, §1.1, arXiv:1411.1394v2.
 * M. Kontsevich and Y. Soibelman, *Stability structures, motivic Donaldson–Thomas invariants
   and cluster transformations*, arXiv:0811.2435v2; *Wall-crossing structures in Donaldson–Thomas
   invariants, integrable systems and mirror symmetry*, arXiv:1303.3253v2.
 
-Adapted from `Mei/Algebra/Lie/Skew/Radical.lean` in
+Adapted from [Mei/Algebra/Lie/Skew/Radical.lean][Radical] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Claude.
+
+[Radical]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Algebra/Lie/Skew/Radical.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section

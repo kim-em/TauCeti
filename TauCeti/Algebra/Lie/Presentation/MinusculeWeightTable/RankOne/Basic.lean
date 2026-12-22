@@ -7,41 +7,48 @@ module
 
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one representations on a minuscule weight basis
 
-At a fixed simple node, the weights split into pairs of weights `1, -1` and fixed weights of
-coordinate zero. A two-by-two matrix acts on every pair in that order and fixes the remaining
-basis vectors. This gives a multiplicative representation of the two-by-two matrices, hence of
-`GL₂` and `SL₂`: the upper and lower transvections with parameter `t` act by the root unipotents
-`1 + t • E_i` and `1 + t • F_i` built from the table's raising and lowering matrices, and a
-diagonal matrix acts diagonally through the weights. The resulting rank-one copies of `SL₂`
-supply a Weyl representative for each simple reflection (Carter's `n_i(-1) = n_i⁻¹`, the image
-of `ModularGroup.S`) and the rank-one Bruhat calculus used for root and torus computations in a
-carrier built on the table.
+At a fixed simple node, the weights split into pairs of weights $`1, -1` and fixed weights of
+coordinate zero. A two-by-two matrix acts on every pair in that order and fixes the remaining basis
+vectors. This gives a multiplicative representation of the two-by-two matrices, hence of
+$`\operatorname{GL}_2` and $`\operatorname{SL}_2`: the upper and lower transvections with parameter
+$`t` act by the root unipotents $`1 + t \cdot E_i` and $`1 + t \cdot F_i` built from the table's
+raising and lowering matrices, and a diagonal matrix acts diagonally through the weights. The
+resulting rank-one copies of $`\operatorname{SL}_2` supply a Weyl representative for each simple
+reflection (Carter's $`n_i(-1) = n_i^{-1}`, the image of {name}`ModularGroup.S`) and the rank-one
+Bruhat calculus used for root and torus computations in a carrier built on the table.
 
 ## Main definitions
 
-* `TauCeti.MinusculeWeightTable.sl2BlockMatrix`: the two-by-two block action at a node.
-* `TauCeti.MinusculeWeightTable.sl2BlockMatrixHom`, `sl2BlockGL`, `sl2BlockSL`: the resulting
-  homomorphisms from the two-by-two matrices, from `GL₂` and from `SL₂`.
+* {forward}`TauCeti.MinusculeWeightTable.sl2BlockMatrix`: the two-by-two block action at a node.
+* {forward}`TauCeti.MinusculeWeightTable.sl2BlockMatrixHom`,
+  {forward (full := TauCeti.MinusculeWeightTable.sl2BlockGL)}`sl2BlockGL`,
+  {forward (full := TauCeti.MinusculeWeightTable.sl2BlockSL)}`sl2BlockSL`: the resulting
+  homomorphisms from the two-by-two matrices, from $`\operatorname{GL}_2` and from
+  $`\operatorname{SL}_2`.
 
 ## Main results
 
-* `TauCeti.MinusculeWeightTable.sl2BlockMatrix_upper_transvection`,
-  `sl2BlockMatrix_lower_transvection`, `sl2BlockMatrix_diagonal`: the values on transvections and
-  on diagonal matrices.
-* `TauCeti.MinusculeWeightTable.sl2BlockSL_diag2nUnit`: a unit diagonal acts by the integral
-  weights in the general linear group.
-* `TauCeti.MinusculeWeightTable.sl2BlockSL_injective`: the representation is faithful as soon as
-  the node has a weight of coordinate `-1`.
+* {forward}`TauCeti.MinusculeWeightTable.sl2BlockMatrix_upper_transvection`,
+  {forward (full := TauCeti.MinusculeWeightTable.sl2BlockMatrix_lower_transvection)}`sl2BlockMatrix_lower_transvection`,
+  {forward (full := TauCeti.MinusculeWeightTable.sl2BlockMatrix_diagonal)}`sl2BlockMatrix_diagonal`:
+  the values on transvections and on diagonal matrices.
+* {forward}`TauCeti.MinusculeWeightTable.sl2BlockSL_diag2nUnit`: a unit diagonal acts by the
+  integral weights in the general linear group.
+* {forward}`TauCeti.MinusculeWeightTable.sl2BlockSL_injective`: the representation is faithful as
+  soon as the node has a weight of coordinate $`-1`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §13.4.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
 -/
 
 public section
@@ -55,8 +62,8 @@ variable [DecidableEq ι] {R : Type*} [CommRing R]
 
 /-! ### The block matrix and its entries -/
 
-/-- The two-by-two block action at a simple node: `g` acts on each pair of basis vectors whose
-coordinates at the node are `1` and `-1`, in that order, and fixes the weight-zero basis
+/-- The two-by-two block action at a simple node: {lean}`g` acts on each pair of basis vectors whose
+coordinates at the node are $`1` and $`-1`, in that order, and fixes the weight-zero basis
 vectors. -/
 def sl2BlockMatrix (i : B) (g : Matrix (Fin 2) (Fin 2) R) : Matrix ι ι R :=
   fun a b ↦
@@ -66,8 +73,8 @@ def sl2BlockMatrix (i : B) (g : Matrix (Fin 2) (Fin 2) R) : Matrix ι ι R :=
       g 0 1 * (1 : Matrix ι ι R) a (T.reflection i b) + g 1 1 * (1 : Matrix ι ι R) a b
     else (1 : Matrix ι ι R) a b
 
-/-- The entries of the block action: a column of weight `1` or `-1` carries the matching column
-of `g` on the weight pair, and a column of weight zero is the identity column. -/
+/-- The entries of the block action: a column of weight $`1` or $`-1` carries the matching column
+of {lean}`g` on the weight pair, and a column of weight zero is the identity column. -/
 theorem sl2BlockMatrix_apply (i : B) (g : Matrix (Fin 2) (Fin 2) R) (a b : ι) :
     T.sl2BlockMatrix i g a b =
       if T.weight b i = 1 then
@@ -84,7 +91,7 @@ theorem sl2BlockMatrix_one (i : B) : T.sl2BlockMatrix i (1 : Matrix (Fin 2) (Fin
   rcases T.weight_eq_neg_one_or_eq_zero_or_eq_one b i with h | h | h
   all_goals simp [sl2BlockMatrix_apply, h]
 
-/-- A weight of coordinate `-1` at the node makes the block action faithful. -/
+/-- A weight of coordinate $`-1` at the node makes the block action faithful. -/
 theorem sl2BlockMatrix_injective (i : B) (hi : ∃ a, T.weight a i = -1) :
     Function.Injective (T.sl2BlockMatrix i : Matrix (Fin 2) (Fin 2) R → Matrix ι ι R) := by
   obtain ⟨a, ha⟩ := hi
@@ -111,7 +118,7 @@ theorem map_sl2BlockMatrix {S : Type*} [CommRing S] (f : R →+* S) (i : B)
 
 /-! ### Values on transvections and diagonal matrices -/
 
-/-- The upper transvection of `SL₂` acts by the parameterized raising unipotent. -/
+/-- The upper transvection of $`\operatorname{SL}_2` acts by the parameterized raising unipotent. -/
 theorem sl2BlockMatrix_upper_transvection (i : B) (t : R) :
     T.sl2BlockMatrix i
         (Matrix.SpecialLinearGroup.transvection (by decide : (0 : Fin 2) ≠ 1) t :
@@ -122,7 +129,8 @@ theorem sl2BlockMatrix_upper_transvection (i : B) (t : R) :
   all_goals simp [sl2BlockMatrix_apply, Matrix.SpecialLinearGroup.transvection_coe,
     Matrix.one_apply, hb, Matrix.smul_apply, smul_eq_mul, add_comm]
 
-/-- The lower transvection of `SL₂` acts by the parameterized lowering unipotent. -/
+/-- The lower transvection of $`\operatorname{SL}_2` acts by the parameterized lowering unipotent.
+-/
 theorem sl2BlockMatrix_lower_transvection (i : B) (t : R) :
     T.sl2BlockMatrix i
         (Matrix.SpecialLinearGroup.transvection (by decide : (1 : Fin 2) ≠ 0) t :
@@ -205,7 +213,7 @@ theorem coe_sl2BlockGL (i : B) (g : GL (Fin 2) R) :
     (T.sl2BlockGL i g : Matrix ι ι R) = T.sl2BlockMatrix i (g : Matrix (Fin 2) (Fin 2) R) := by
   simp only [sl2BlockGL, Units.coe_map, sl2BlockMatrixHom_apply]
 
-/-- A weight of coordinate `-1` at the node makes the general-linear block representation
+/-- A weight of coordinate $`-1` at the node makes the general-linear block representation
 faithful. -/
 theorem sl2BlockGL_injective (i : B) (hi : ∃ a, T.weight a i = -1) :
     Function.Injective (T.sl2BlockGL i : GL (Fin 2) R → GL ι R) :=
@@ -234,7 +242,7 @@ theorem map_sl2BlockSL {S : Type*} [CommRing S] (f : R →+* S) (i : B)
     Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply] using
     congrFun (congrFun (T.map_sl2BlockMatrix f i (g : Matrix (Fin 2) (Fin 2) R)) a) b
 
-/-- A weight of coordinate `-1` at the node makes the special-linear block representation
+/-- A weight of coordinate $`-1` at the node makes the special-linear block representation
 faithful. -/
 theorem sl2BlockSL_injective (i : B) (hi : ∃ a, T.weight a i = -1) :
     Function.Injective (T.sl2BlockSL i : Matrix.SpecialLinearGroup (Fin 2) R → GL ι R) := by

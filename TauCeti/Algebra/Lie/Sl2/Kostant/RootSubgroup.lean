@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Algebra.Lie.Sl2.IntegralLattice
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kostant root subgroups for the standard `sl₂` representation
+# Kostant root subgroups for the standard $`sl_2` representation
 
 This file supplies a concrete rank-one witness for the general Kostant root-step criterion. Both
-roots in the standard two-dimensional `sl₂` representation have a unit root step on the integral
+roots in the standard two-dimensional $`sl_2` representation have a unit root step on the integral
 coordinate lattice, so both resulting root-subgroup morphisms are closed immersions.
 
 ## Main declarations
 
-* `TauCeti.Sl2Std.integralLatticeAddSubgroupBasis`: the coordinate basis of the standard integral
-  lattice, viewed as an additive subgroup.
-* `TauCeti.Sl2Std.repEnveloping_root_apply_basis`: each root operator maps one coordinate basis
-  vector to the other and annihilates the remaining vector.
-* `TauCeti.Sl2Std.kostantRootSubgroupPoints_apply_baseChange_basis_one`: the resulting class-two
-  root-subgroup action on the base-changed coordinate basis.
-* `TauCeti.Sl2Std.nilpotencyClass_repEnveloping_root`: both root operators are nilpotent of
+* {forward}`TauCeti.Sl2Std.integralLatticeAddSubgroupBasis`: the coordinate basis of the standard
+  integral lattice, viewed as an additive subgroup.
+* {forward}`TauCeti.Sl2Std.repEnveloping_root_apply_basis`: each root operator maps one coordinate
+  basis vector to the other and annihilates the remaining vector.
+* {forward}`TauCeti.Sl2Std.kostantRootSubgroupPoints_apply_baseChange_basis_one`: the resulting
+  class-two root-subgroup action on the base-changed coordinate basis.
+* {forward}`TauCeti.Sl2Std.nilpotencyClass_repEnveloping_root`: both root operators are nilpotent of
   class exactly two.
-* `TauCeti.Sl2Std.exists_unit_rootStep_repEnveloping_one`: both root operators have a unit root
-  step on the two-dimensional integral lattice.
-* `TauCeti.Sl2Std.isClosedImmersion_kostantRootSubgroup_one`: both associated root subgroups are
-  closed immersions.
+* {forward}`TauCeti.Sl2Std.exists_unit_rootStep_repEnveloping_one`: both root operators have a unit
+  root step on the two-dimensional integral lattice.
+* {forward}`TauCeti.Sl2Std.isClosedImmersion_kostantRootSubgroup_one`: both associated root
+  subgroups are closed immersions.
 -/
 
 public section
@@ -43,7 +46,7 @@ local notation "e" => ![slFinTwoBasis ℚ 0, slFinTwoBasis ℚ 1]
 local notation "h" => ![slFinTwoBasis ℚ 2]
 local notation "ρ" => repEnveloping ℚ 1
 
-/-- The coordinate basis of the standard integral `sl₂` lattice, viewed through its underlying
+/-- The coordinate basis of the standard integral $`sl_2` lattice, viewed through its underlying
 additive subgroup as required by the Kostant root-subgroup construction. -/
 noncomputable def integralLatticeAddSubgroupBasis (n : ℕ) :
     Module.Basis (Fin (n + 1)) ℤ (integralLattice n).toAddSubgroup :=
@@ -66,9 +69,10 @@ theorem coe_integralLatticeAddSubgroupBasis_apply (n : ℕ) (i : Fin (n + 1)) :
 
 local notation "b" => integralLatticeAddSubgroupBasis 1
 
-/-- **Each root operator maps one integral basis vector to the other.** In the standard
-two-dimensional `sl₂` representation the raising operator sends `v₁` to `v₀` and kills `v₀`, and
-the lowering operator sends `v₀` to `v₁` and kills `v₁`; both index changes are `Fin.rev`. -/
+/-- *Each root operator maps one integral basis vector to the other.* In the standard
+two-dimensional $`sl_2` representation the raising operator sends $`v_1` to $`v_0` and kills $`v_0`,
+and the lowering operator sends $`v_0` to $`v_1` and kills $`v_1`; both index changes are
+{name}`Fin.rev`. -/
 theorem repEnveloping_root_apply_basis (i s : Fin 2) :
     ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i)) (b s : Sl2Std ℚ 1) =
       if s = i.rev then (b i : Sl2Std ℚ 1) else 0 := by
@@ -84,7 +88,7 @@ theorem repEnveloping_root_apply_basis (i s : Fin 2) :
     · simp [coe_integralLatticeAddSubgroupBasis_apply, lower_basis]
     · simpa [coe_integralLatticeAddSubgroupBasis_apply] using lower_basis_last (K := ℚ) (n := 1)
 
-/-- Both root operators in the standard two-dimensional `sl₂` representation are nilpotent of
+/-- Both root operators in the standard two-dimensional $`sl_2` representation are nilpotent of
 class exactly two: their square vanishes, and they are themselves nonzero. -/
 theorem nilpotencyClass_repEnveloping_root (i : Fin 2) :
     nilpotencyClass (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))) = 2 := by
@@ -116,7 +120,7 @@ private theorem integralDividedPower_one_apply_basis (i s : Fin 2) :
   split <;> simp
 
 /-- A rank-one Kostant root-subgroup point acts on the base-changed integral basis by the
-class-two formula `v_s ↦ v_s + t v_i` when `s = i.rev`, and fixes `v_s` otherwise. -/
+class-two formula $`v_s \mapsto v_s + t v_i` when {lean}`s = i.rev`, and fixes $`v_s` otherwise. -/
 theorem kostantRootSubgroupPoints_apply_baseChange_basis_one {A : Type*} [CommRing A]
     (i s : Fin 2) (f : WithConv (SymmetricAlgebra ℤ ℤ →ₐ[ℤ] A)) :
     (kostantRootSubgroupPoints e h ρ (integralLattice 1).toAddSubgroup
@@ -129,9 +133,9 @@ theorem kostantRootSubgroupPoints_apply_baseChange_basis_one {A : Type*} [CommRi
     integralDividedPower_zero, integralDividedPower_one_apply_basis]
   split <;> simp [smul_tmul']
 
-/-- Every root operator in the standard two-dimensional `sl₂` representation has a unit root
-step on the integral coordinate basis. For the raising operator the step is `v₁ ↦ v₀`; for
-the lowering operator it is `v₀ ↦ v₁`. -/
+/-- Every root operator in the standard two-dimensional $`sl_2` representation has a unit root
+step on the integral coordinate basis. For the raising operator the step is $`v_1 \mapsto v_0`; for
+the lowering operator it is $`v_0 \mapsto v_1`. -/
 theorem exists_unit_rootStep_repEnveloping_one (i : Fin 2) :
     ∃ r s : Fin 2, ∃ c : ℤ, IsUnit c ∧
       ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i)) (b s : Sl2Std ℚ 1) =
@@ -144,7 +148,7 @@ theorem exists_unit_rootStep_repEnveloping_one (i : Fin 2) :
   · rw [repEnveloping_root_apply_basis, ite_eq_left rfl, repEnveloping_root_apply_basis,
       ite_eq_right hrev]
 
-/-- Both Kostant root subgroups in the standard two-dimensional integral `sl₂` representation
+/-- Both Kostant root subgroups in the standard two-dimensional integral $`sl_2` representation
 are closed immersions. This is a nondegenerate instance of the general root-step criterion. -/
 theorem isClosedImmersion_kostantRootSubgroup_one (i : Fin 2) :
     IsClosedImmersion

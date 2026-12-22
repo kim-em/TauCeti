@@ -9,14 +9,17 @@ public import TauCeti.Algebra.Lie.GeneralLinear.Finrank
 public import TauCeti.Algebra.Lie.SpecialLinear.Diagonal
 public import Mathlib.Data.Nat.Dist
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed root coordinates for the special linear Lie algebra
 
-Over a commutative ring, adjacent diagonal differences and signed off-diagonal matrix units
-form a basis of the trace-zero matrices. Its diagonal coordinates are initial sums; its root
-coordinates are signed matrix entries. The construction composes `specialLinearEntryEquiv`
-with a partition of its index set and `partialSumsLinearEquiv`.
+Over a commutative ring, adjacent diagonal differences and signed off-diagonal matrix units form a
+basis of the trace-zero matrices. Its diagonal coordinates are initial sums; its root coordinates
+are signed matrix entries. The construction composes {name}`TauCeti.specialLinearEntryEquiv` with a
+partition of its index set and {forward_lean (ns := TauCeti)}`partialSumsLinearEquiv`.
 -/
 
 public section
@@ -27,8 +30,8 @@ open LieAlgebra.SpecialLinear
 
 variable (r : ℕ) (A : Type*) [CommRing A]
 
-/-- The interval-root sign: positive roots have sign one, and a negative root of height `h`
-has sign `(-1) ^ (h - 1)`. -/
+/-- The interval-root sign: positive roots have sign one, and a negative root of height $`h`
+has sign $`(-1)^{h - 1}`. -/
 def specialLinearRootSign (i j : Fin (r + 1)) : A :=
   if i < j then 1 else (-1) ^ (i.val - j.val - 1)
 
@@ -97,8 +100,8 @@ theorem specialLinearRootSign_mul_swap_eq_neg_one_pow
   unfold Nat.dist
   omega
 
-/-- Over `ℤ`, the interval-root sign is `Int.negOnePow` of zero for a positive root and of the
-height minus one for a negative root. -/
+/-- Over $`\mathbb{Z}`, the interval-root sign is {name}`Int.negOnePow` of zero for a positive root
+and of the height minus one for a negative root. -/
 theorem specialLinearRootSign_eq_negOnePow (i j : Fin (r + 1)) :
     specialLinearRootSign r ℤ i j =
       (((if i < j then 0 else ((i : ℕ) - j - 1 : ℕ)) : ℤ).negOnePow : ℤ) := by
@@ -189,7 +192,8 @@ theorem specialLinearRootEquiv_inr (X : sl (Fin (r + 1)) A)
   rw [specialLinearEntryEquiv_apply]
   rfl
 
-/-- On diagonal matrices, `specialLinearRootEquiv` agrees with `specialLinearCorootEquiv`. -/
+/-- On diagonal matrices, {name}`specialLinearRootEquiv` agrees with
+{name}`specialLinearCorootEquiv`. -/
 theorem specialLinearRootEquiv_diagonal_inl (X : specialLinearDiagonal r A) (i : Fin r) :
     specialLinearRootEquiv r A X.val (.inl i) = specialLinearCorootEquiv r A X i := by
   rw [specialLinearRootEquiv_inl, specialLinearCorootEquiv_apply]
@@ -222,7 +226,7 @@ private theorem rootEquiv_basis
   rw [← specialLinearRootBasis_repr, Module.Basis.repr_self]
   simp only [Finsupp.single_apply, Pi.single_apply, eq_comm]
 
-/-- The first summand of `specialLinearRootBasis` is `specialLinearCorootBasis`. -/
+/-- The first summand of {name}`specialLinearRootBasis` is {name}`specialLinearCorootBasis`. -/
 @[simp]
 theorem specialLinearRootBasis_inl (i : Fin r) :
     specialLinearRootBasis r A (.inl i) = (specialLinearCorootBasis r A i).val := by

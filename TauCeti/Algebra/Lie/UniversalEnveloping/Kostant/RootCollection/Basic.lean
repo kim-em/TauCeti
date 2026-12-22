@@ -13,6 +13,8 @@ public import Mathlib.Algebra.Lie.BaseChange
 import TauCeti.Algebra.Ring.Opposite
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 
+set_option doc.verso true
+
 /-!
 # Collection of independent Chevalley root divided powers
 
@@ -24,25 +26,30 @@ noncommuting configurations are a central bracket and the two orientations of a 
 chain. The cocharacter lattice is the full lattice of the supplied root pairing; no
 irreducibility or integral splitting of its central directions is required.
 
-These cases exhaust independent pairs if the sum of the lower and upper string
-lengths is at most two for every independent pair. Indeed, if `γ = α + β` is a root,
-split according to the presence of `α + γ` and `β + γ`. In a double chain the given
-length bound excludes the other double root by `Finite.DoubleChain`. The formulas
-require only the local bound on the string actually used. The versions with
-`eq_swap_add` in their names isolate the leading swapped product. The degree lemmas in
-`NormalOrdering` and `RootString.Basic` bound each correction's total degree strictly below
-the input degree.
+These cases exhaust independent pairs if the sum of the lower and upper string lengths is at most
+two for every independent pair. Indeed, if $`\gamma = \alpha + \beta` is a root, split according to
+the presence of $`\alpha + \gamma` and $`\beta + \gamma`. In a double chain the given length bound
+excludes the other double root by {module}`TauCeti.LinearAlgebra.RootSystem.Finite.DoubleChain`.
+The formulas require only the local bound on the string actually used. The versions
+{forward}`RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_eq_swap_add_of_no_double`,
+{forward}`RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_eq_swap_add_of_double_chain`
+and
+{forward}`RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_eq_swap_add_of_reverse_double_chain`
+isolate the leading swapped product. The degree lemmas in
+{module}`TauCeti.RingTheory.DividedPowers.NormalOrdering` and
+{module}`TauCeti.RingTheory.DividedPowers.RootString.Basic` bound each correction's total degree
+strictly below the input degree.
 
 The formulas use the native Chevalley root brackets and string coefficients. The
 associative identities are the central-commutator rule in
-`TauCeti.RingTheory.DividedPowers.NormalOrdering` and the signed double-chain rule in
-`TauCeti.RingTheory.DividedPowers.RootString.Signed`.
+{module}`TauCeti.RingTheory.DividedPowers.NormalOrdering` and the signed double-chain rule in
+{module}`TauCeti.RingTheory.DividedPowers.RootString.Signed`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
 -/
 
 public section
@@ -121,8 +128,8 @@ theorem dividedPower_root_mul_dividedPower_root_of_no_double {α β γ : ι}
   intro k _
   simp only [dividedPower_zsmul, mul_smul_comm, smul_mul_assoc]
 
-/-- Isolate the swapped leading product in central-bracket collection.
-The corrections' degree decrease is given by `TauCeti.Associative.centralBracket_degree_lt`. -/
+/-- Isolate the swapped leading product in central-bracket collection. The corrections' degree
+decrease is given by {name}`TauCeti.Associative.centralBracket_degree_lt`. -/
 theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_no_double {α β γ : ι}
     (hγ : P.root γ = P.root α + P.root β)
     (hαγ : P.root α + P.root γ ∉ Set.range P.root)
@@ -151,9 +158,9 @@ private theorem double_chain_commute {α β γ δ : ι}
       (P.root_add_root_notMem_range_root_of_chainBotCoeff_eq_zero_of_chainTopCoeff_eq_two
         hγ hbot htop)⟩
 
-/-- Collection along `β, α + β, 2α + β`, with the full integral Chevalley table.
-The double-root coefficient is the product of the first bracket sign and the sign of
-the second bracket, whose absolute value is two. -/
+/-- Collection along $`\beta, \alpha + \beta, 2\alpha + \beta`, with the full integral Chevalley
+table. The double-root coefficient is the product of the first bracket sign and the sign of the
+second bracket, whose absolute value is two. -/
 theorem dividedPower_root_mul_dividedPower_root_of_double_chain {α β γ δ : ι}
     (hγ : P.root γ = P.root α + P.root β)
     (hδ : P.root δ = P.root α + P.root γ)
@@ -176,7 +183,7 @@ theorem dividedPower_root_mul_dividedPower_root_of_double_chain {α β γ δ : �
   · exact (double_chain_commute c hγ hδ hlen).1
   · exact (double_chain_commute c hγ hδ hlen).2
 
-/-- Collection in the reversed double chain `α, α + β, α + 2β`.
+/-- Collection in the reversed double chain $`\alpha, \alpha + \beta, \alpha + 2\beta`.
 The double-root coefficient acquires a minus sign, and the two middle factors occur
 in the reversed order. -/
 theorem dividedPower_root_mul_dividedPower_root_of_reverse_double_chain {α β γ δ : ι}
@@ -220,8 +227,9 @@ theorem dividedPower_root_mul_dividedPower_root_of_reverse_double_chain {α β �
   simpa only [MulOpposite.unop_mul, Finset.unop_sum, MulOpposite.unop_smul,
     MulOpposite.unop_dividedPower, MulOpposite.unop_op, mul_assoc] using congrArg MulOpposite.unop h
 
-/-- Isolate the swapped leading product, with double-chain corrections in `β, γ, δ, α` order.
-Their degree decrease is given by `TauCeti.Associative.chainLeTwoIndex_degree_lt`. -/
+/-- Isolate the swapped leading product, with double-chain corrections in
+$`\beta, \gamma, \delta, \alpha` order. Their degree decrease is given by
+{name}`TauCeti.Associative.chainLeTwoIndex_degree_lt`. -/
 theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_double_chain {α β γ δ : ι}
     (hγ : P.root γ = P.root α + P.root β)
     (hδ : P.root δ = P.root α + P.root γ)
@@ -238,8 +246,9 @@ theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_double_chain {α 
   simp only [pow_zero, dividedPower_zero, mul_one, one_smul,
     Nat.sub_zero, Nat.mul_zero]
 
-/-- Isolate the swapped leading product, with reverse-chain corrections in `β, δ, γ, α` order.
-Their degree decrease is given by `TauCeti.Associative.chainLeTwoIndex_reverse_degree_lt`. -/
+/-- Isolate the swapped leading product, with reverse-chain corrections in
+$`\beta, \delta, \gamma, \alpha` order. Their degree decrease is given by
+{name}`TauCeti.Associative.chainLeTwoIndex_reverse_degree_lt`. -/
 theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_reverse_double_chain {α β γ δ : ι}
     (hγ : P.root γ = P.root α + P.root β)
     (hδ : P.root δ = P.root β + P.root γ)

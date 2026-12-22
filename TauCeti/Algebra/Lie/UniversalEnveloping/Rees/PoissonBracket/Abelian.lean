@@ -8,12 +8,16 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.DividedCommutator.Abelian
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.PoissonBracket.Basic
 
+set_option doc.verso true
+
 /-!
 # Zero-fibre Poisson bracket of an abelian Lie algebra
 
-When `L` is an abelian Lie algebra free over a commutative ring `R`, the divided commutator on
-`reesAlgebra R L` vanishes (`reesDividedCommutator_eq_zero`), so the zero-fibre Poisson bracket
-`reesZeroFiberBracket R L` on `SymmetricAlgebra R L` vanishes identically.
+When $`L` is an abelian Lie algebra free over a commutative ring $`R`, the divided commutator on
+$`\operatorname{reesAlgebra}(R, L)` vanishes
+({name (full := TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator_eq_zero)}`reesDividedCommutator_eq_zero`),
+so the zero-fibre Poisson bracket $`\operatorname{reesZeroFiberBracket}(R, L)` on
+{name}`SymmetricAlgebra` $`R` $`L` vanishes identically.
 -/
 
 public section
@@ -22,7 +26,7 @@ namespace TauCeti.UniversalEnvelopingAlgebra
 
 universe u v
 
-/-- Over an abelian Lie algebra free over `R`, the zero-fibre Poisson bracket vanishes. -/
+/-- Over an abelian Lie algebra free over {lean}`R`, the zero-fibre Poisson bracket vanishes. -/
 @[simp]
 theorem reesZeroFiberBracket_eq_zero (R : Type u) (L : Type v) [CommRing R] [LieRing L]
     [LieAlgebra R L] [Module.Free R L] [IsLieAbelian L] (p q : SymmetricAlgebra R L) :

@@ -7,38 +7,45 @@ module
 
 public import TauCeti.Algebra.Lie.Weights.Positivity
 import TauCeti.LinearAlgebra.QuadraticForm.IntegerPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral weights on a sphere
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero and let `H` be a splitting Cartan subalgebra. The invariant form
-`TauCeti.invForm` is positive definite on the lattice of integral weights
-(`TauCeti.IsIntegralWeight.exists_pos_rat_invForm_self`). This file proves the corresponding
-finiteness statement: a sphere `⟨x, x⟩ = c` contains only finitely many points of that lattice, and
-of each of its translates. The translation is by an arbitrary linear form `a`, and neither `a` nor
-the scalar `c` of `K` is assumed to be rational. Translated by the Weyl vector, it bounds the
-weights at which the Casimir element takes a given value
-(`TauCeti/Algebra/Lie/HighestWeight/SimpleSubmodule.lean`).
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero and let $`H` be a splitting Cartan subalgebra. The invariant form
+{name}`TauCeti.invForm` is positive definite on the lattice of integral weights
+({name}`TauCeti.IsIntegralWeight.exists_pos_rat_invForm_self`). This file proves the corresponding
+finiteness statement: a sphere $`\langle x, x\rangle = c` contains only finitely many points of that
+lattice, and of each of its translates. The translation is by an arbitrary linear form $`a`, and
+neither $`a` nor the scalar $`c` of $`K` is assumed to be rational. Translated by the Weyl vector,
+it bounds the weights at which the Casimir element takes a given value
+({module -checked}`TauCeti.Algebra.Lie.HighestWeight.SimpleSubmodule`).
 
 ## The argument
 
-The form is a sum of squares over the roots, `⟨x, x⟩ = ∑_α ⟨α, x⟩²` (`TauCeti.invForm_eq_sum_root`).
-For an integral weight `u`, the number `⟨α, u⟩ = ⟨α, α⟩ u(α^∨) / 2` is an integer multiple of the
-positive rational number `⟨α, α⟩ / 2`. So the equation `⟨a + u, a + u⟩ = c` says that the integers
-`u(α^∨)` are the coordinates of a point on an ellipsoid with positive rational weights, whose centre
-is determined by `a`. Such an ellipsoid contains only finitely many integer points
-(`TauCeti.finite_setOf_sum_smul_intCast_add_sq_eq`), and the integers `u(α^∨)` determine `u`,
-because the coroots span `H`.
+The form is a sum of squares over the roots,
+$`\langle x, x\rangle = \sum_{\alpha} \langle\alpha, x\rangle^2`
+({name}`TauCeti.invForm_eq_sum_root`). For an integral weight $`u`, the number
+$`\langle\alpha, u\rangle = \langle\alpha, \alpha\rangle u(\alpha^\vee) / 2` is an integer multiple
+of the positive rational number $`\langle\alpha, \alpha\rangle / 2`. So the equation
+$`\langle a + u, a + u\rangle = c` says that the integers $`u(\alpha^\vee)` are the coordinates of a
+point on an ellipsoid with positive rational weights, whose centre is determined by $`a`. Such an
+ellipsoid contains only finitely many integer points
+({name}`TauCeti.finite_setOf_sum_smul_intCast_add_sq_eq`), and the integers $`u(\alpha^\vee)`
+determine $`u`, because the coroots span $`H`.
 
 ## Main results
 
-* `TauCeti.finite_setOf_isIntegralWeight_invForm_add_self_eq`: **for a linear form `a` and a scalar
-  `c`, only finitely many integral weights `u` satisfy `⟨a + u, a + u⟩ = c`**.
+* {forward}`TauCeti.finite_setOf_isIntegralWeight_invForm_add_self_eq`: *for a linear form $`a` and
+  a scalar $`c`, only finitely many integral weights $`u` satisfy
+  $`\langle a + u, a + u\rangle = c`*.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §8.5, for the
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §8.5, for the
   positive definite form on the rational span of the roots.
 -/
 
@@ -54,9 +61,9 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   [IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- **A sphere contains only finitely many points of a translate of the lattice of integral
-weights.** For a linear form `a` and a scalar `c`, only finitely many integral weights `u` satisfy
-`⟨a + u, a + u⟩ = c`. Neither `a` nor `c` is assumed to be rational. -/
+/-- *A sphere contains only finitely many points of a translate of the lattice of integral weights.*
+For a linear form {lean}`a` and a scalar {lean}`c`, only finitely many integral weights $`u` satisfy
+$`\langle a + u, a + u\rangle = c`. Neither {lean}`a` nor {lean}`c` is assumed to be rational. -/
 theorem finite_setOf_isIntegralWeight_invForm_add_self_eq (a : Dual K H) (c : K) :
     {u : Dual K H | IsIntegralWeight u ∧ invForm (a + u) (a + u) = c}.Finite := by
   choose r hr0 hr using fun α : H.root ↦ exists_pos_rat_invForm_root_self (H.isNonZero_coe_root α)

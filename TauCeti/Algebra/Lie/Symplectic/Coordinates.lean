@@ -10,32 +10,37 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Lie
 public import Mathlib.Data.Sym.Sym2
 import Mathlib.Data.Sym.Card
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix root coordinates for the symplectic Lie algebra
 
-A symplectic Lie matrix has the form `[[A, B], [C, -Aᵀ]]`, where `B` and `C` are symmetric.
-Its independent entries are therefore indexed by ordered pairs for `A` and unordered pairs
-for each of `B` and `C`. `rootEntryEquiv` gives these coordinates and `rootEntryBasis` their
-basis. The diagonal entries of `A` are the coordinate Cartan vectors; the remaining vectors
-are the difference roots and the positive and negative sum roots, including the long roots.
-A repeated unordered pair contributes one matrix entry, not twice that entry.
+A symplectic Lie matrix has the form $`[[A, B], [C, -A^T]]`, where $`B` and $`C` are symmetric. Its
+independent entries are therefore indexed by ordered pairs for $`A` and unordered pairs for each of
+$`B` and $`C`. {forward (full := TauCeti.LieAlgebra.Symplectic.rootEntryEquiv)}`rootEntryEquiv`
+gives these coordinates and
+{forward (full := TauCeti.LieAlgebra.Symplectic.rootEntryBasis)}`rootEntryBasis` their basis. The
+diagonal entries of $`A` are the coordinate Cartan vectors; the remaining vectors are the difference
+roots and the positive and negative sum roots, including the long roots. A repeated unordered pair
+contributes one matrix entry, not twice that entry.
 
-These coordinates give an integral matrix basis for symplectic realizations of folded Lie
-algebras. They work over every commutative ring, including characteristic two, and do not
-assert that distinct integral roots remain distinct as Lie algebra weights in that characteristic.
-Counting these coordinates gives `finrank_sp`, the dimension `n(2n + 1)`, without excluding
-characteristic two.
+These coordinates give an integral matrix basis for symplectic realizations of folded Lie algebras.
+They work over every commutative ring, including characteristic two, and do not assert that distinct
+integral roots remain distinct as Lie algebra weights in that characteristic. Counting these
+coordinates gives {forward (full := TauCeti.LieAlgebra.Symplectic.finrank_sp)}`finrank_sp`, the
+dimension $`n(2n + 1)`, without excluding characteristic two.
 
-The construction uses `Sym2.lift` for symmetric entries and `Module.Basis.ofEquivFun` for the
-basis, together with `Matrix.mem_symplecticLieAlgebra_iff` for the block equations.
-`TauCeti.GLSymplecticFin.RootSubgroupIndex.val_rootEntryBasis_rootEntryIndex` identifies all
-root vectors with the existing normalized root-subgroup tangent matrices.
+The construction uses {name}`Sym2.lift` for symmetric entries and {name}`Module.Basis.ofEquivFun`
+for the basis, together with {name}`Matrix.mem_symplecticLieAlgebra_iff` for the block equations.
+{forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.val_rootEntryBasis_rootEntryIndex` identifies
+all root vectors with the existing normalized root-subgroup tangent matrices.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
 -/
 
 public section
@@ -97,7 +102,7 @@ def rootEntryEquiv : sp l R ≃ₗ[R] (RootEntryIndex l → R) where
     · induction p using Sym2.inductionOn with | _ i j => rfl
     · induction p using Sym2.inductionOn with | _ i j => rfl
 
-/-- The symplectic Lie algebra on `2n` coordinates has rank `n(2n + 1)` over every
+/-- The symplectic Lie algebra on $`2n` coordinates has rank $`n(2n + 1)` over every
 nontrivial commutative ring, including characteristic two. -/
 @[simp]
 theorem finrank_sp (K : Type*) [CommRing K] [Nontrivial K] :

@@ -9,28 +9,33 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import TauCeti.Algebra.Lie.Subalgebra.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative conjugate transpose on the real matrix Lie algebra
 
-For `𝕜 = ℝ` or `ℂ`, negative conjugate transpose `X ↦ -Xᴴ` preserves the commutator bracket and is
-its own inverse, so it is an automorphism of `𝔤𝔩_n(𝕜)` viewed as a real Lie algebra. It restricts
-to every real Lie subalgebra closed under conjugate transpose. This is the conjugate-linear
-counterpart of `TauCeti.negTransposeLieEquiv`, and the candidate Cartan involution of matrix Lie
-algebras in `TauCeti.Algebra.Lie.CartanInvolution.Matrix`.
+For $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, negative conjugate transpose
+$`X \mapsto -X^{\mathsf{H}}` preserves the commutator bracket and is its own inverse, so it is an
+automorphism of $`\mathfrak{gl}_n(\mathbb{k})` viewed as a real Lie algebra. It restricts to every
+real Lie subalgebra closed under conjugate transpose. This is the conjugate-linear counterpart of
+{name (scope := "TauCeti.Algebra.Lie.Matrix.NegTranspose")}`TauCeti.negTransposeLieEquiv`, and the
+candidate Cartan involution of matrix Lie algebras in
+{module -checked}`TauCeti.Algebra.Lie.CartanInvolution.Matrix`.
 
 ## Main definitions
 
-* `TauCeti.negConjTransposeLieEquiv`: `X ↦ -Xᴴ` as an automorphism of the real Lie algebra
-  `𝔤𝔩_n(𝕜)`.
-* `LieSubalgebra.restrictNegConjTranspose`: its restriction to a real Lie subalgebra closed under
-  conjugate transpose.
+* {forward}`TauCeti.negConjTransposeLieEquiv`: $`X \mapsto -X^{\mathsf{H}}` as an automorphism of
+  the real Lie algebra $`\mathfrak{gl}_n(\mathbb{k})`.
+* {forward}`LieSubalgebra.restrictNegConjTranspose`: its restriction to a real Lie subalgebra closed
+  under conjugate transpose.
 
 ## Main results
 
-* `LieSubalgebra.restrictNegConjTranspose_involutive` and
-  `LieSubalgebra.restrictNegConjTranspose_symm`: the restriction is an involution, equal to its
-  inverse.
+* {forward}`LieSubalgebra.restrictNegConjTranspose_involutive` and
+  {forward}`LieSubalgebra.restrictNegConjTranspose_symm`: the restriction is an involution, equal to
+  its inverse.
 -/
 
 public section
@@ -43,8 +48,8 @@ namespace TauCeti
 
 variable (𝕜 n : Type*) [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
-/-- Negative conjugate transpose `X ↦ -Xᴴ` as an automorphism of `𝔤𝔩_n(𝕜)` viewed as a real Lie
-algebra. -/
+/-- Negative conjugate transpose $`X \mapsto -X^{\mathsf{H}}` as an automorphism of
+$`\mathfrak{gl}_n(\mathbb{k})` viewed as a real Lie algebra. -/
 noncomputable def negConjTransposeLieEquiv : Matrix n n 𝕜 ≃ₗ⁅ℝ⁆ Matrix n n 𝕜 where
   __ := ((conjTransposeLinearEquiv n n ℝ 𝕜).trans (LinearEquiv.neg ℝ) :
     Matrix n n 𝕜 ≃ₗ[ℝ] Matrix n n 𝕜)
@@ -76,31 +81,31 @@ open TauCeti
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
   (L : LieSubalgebra ℝ (Matrix n n 𝕜)) (hL : ∀ X ∈ L, Xᴴ ∈ L)
 
-/-- Negative conjugate transpose `X ↦ -Xᴴ` restricted to a real Lie subalgebra `L` of `𝔤𝔩_n(𝕜)`
-closed under conjugate transpose. -/
+/-- Negative conjugate transpose $`X \mapsto -X^{\mathsf{H}}` restricted to a real Lie subalgebra
+{lean}`L` of $`\mathfrak{gl}_n(\mathbb{k})` closed under conjugate transpose. -/
 noncomputable def restrictNegConjTranspose : L ≃ₗ⁅ℝ⁆ L :=
   (negConjTransposeLieEquiv 𝕜 n).ofSubalgebras L L
     (map_eq_self_of_involutive _ (fun X ↦ by simp) fun X hX ↦ by
       simpa using L.neg_mem (hL X hX))
 
-/-- The matrix value of `restrictNegConjTranspose` is negative conjugate transpose. -/
+/-- The matrix value of {name}`restrictNegConjTranspose` is negative conjugate transpose. -/
 @[simp]
 theorem coe_restrictNegConjTranspose_apply (X : L) :
     (L.restrictNegConjTranspose hL X : Matrix n n 𝕜) = -(X : Matrix n n 𝕜)ᴴ := by
   simp [restrictNegConjTranspose]
 
-/-- `X ↦ -Xᴴ` is an involution. -/
+/-- $`X \mapsto -X^{\mathsf{H}}` is an involution. -/
 theorem restrictNegConjTranspose_involutive :
     Function.Involutive (L.restrictNegConjTranspose hL) :=
   fun X ↦ Subtype.ext (by simp)
 
-/-- Applying `X ↦ -Xᴴ` twice gives back `X`. -/
+/-- Applying $`X \mapsto -X^{\mathsf{H}}` twice gives back {lean}`X`. -/
 @[simp]
 theorem restrictNegConjTranspose_restrictNegConjTranspose (X : L) :
     L.restrictNegConjTranspose hL (L.restrictNegConjTranspose hL X) = X :=
   L.restrictNegConjTranspose_involutive hL X
 
-/-- The inverse of `X ↦ -Xᴴ` is itself. -/
+/-- The inverse of $`X \mapsto -X^{\mathsf{H}}` is itself. -/
 @[simp]
 theorem restrictNegConjTranspose_symm :
     (L.restrictNegConjTranspose hL).symm = L.restrictNegConjTranspose hL :=

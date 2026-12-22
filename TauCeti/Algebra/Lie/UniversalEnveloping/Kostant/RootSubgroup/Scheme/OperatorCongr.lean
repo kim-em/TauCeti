@@ -8,26 +8,29 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Basic
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.LinearMap
 
+set_option doc.verso true
+
 /-!
 # Changing the Lie-algebra presentation of a represented toral closure
 
-The Kostant exponential on a fixed integral lattice depends only on the rational operator
-acting on it. Consequently, two actions of possibly different Lie algebras whose root operators
-match up to a bijection of root indices and whose weight-torus coordinate maps have the same
-kernel (for instance, when one weight family is pushed forward from the other along an injective
-map of character lattices) define the same integral closed subgroup of `GLₙ`. This permits
-replacing a Serre presentation or reindexing simple nodes on a pinned Lie algebra without changing
-the represented group scheme, including its nonreduced fibres.
+The Kostant exponential on a fixed integral lattice depends only on the rational operator acting on
+it. Consequently, two actions of possibly different Lie algebras whose root operators match up to a
+bijection of root indices and whose weight-torus coordinate maps have the same kernel (for instance,
+when one weight family is pushed forward from the other along an injective map of character
+lattices) define the same integral closed subgroup of $`\operatorname{GL}_n`. This permits replacing
+a Serre presentation or reindexing simple nodes on a pinned Lie algebra without changing the
+represented group scheme, including its nonreduced fibres.
 
-The coordinate-map comparison `kostantRootSubgroupCoordinateMap_eq_of_operator_eq` compares
-the polynomial coactions on the lattice. The common-kernel universal property then identifies
-the toral defining ideals. No faithfulness, field-valued
-point generation, or specialization equality is assumed.
+The coordinate-map comparison
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap_eq_of_operator_eq)}`kostantRootSubgroupCoordinateMap_eq_of_operator_eq`
+compares the polynomial coactions on the lattice. The common-kernel universal property then
+identifies the toral defining ideals. No faithfulness, field-valued point generation, or
+specialization equality is assumed.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2 and 3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2 and 3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -62,9 +65,10 @@ theorem kostantRootSubgroupMatrix_eq_of_operator_eq
       i i' hnil hnil' hop,
     pointsMulEquiv_kostantRootSubgroupCoordinateMap]
 
-/-- Two presentations on the same lattice whose root operators match along a bijection `σ : I ≃ I'`
-and whose weight-torus coordinate maps have the same kernel define the same integral toral closure,
-even if their Lie algebras, root index sets, or character lattices differ. -/
+/-- Two presentations on the same lattice whose root operators match along a bijection
+$`\sigma : I \simeq I'` and whose weight-torus coordinate maps have the same kernel define the same
+integral toral closure, even if their Lie algebras, root index sets, or character lattices differ.
+-/
 theorem kostantToralDefiningIdeal_eq_of_operator_equiv
     [Finite κ] [Finite κ'] (σ : I ≃ I')
     (hnil : ∀ i, IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
@@ -92,8 +96,9 @@ theorem kostantToralDefiningIdeal_eq_of_operator_equiv
     simpa only [← hroot i] using
       kostantToralDefiningIdeal_toIdeal_le_root_ker e' h' ρ' M hM' hnil' b wt' (σ i)
 
-/-- Companion to `kostantToralDefiningIdeal_eq_of_operator_equiv` when the weight family `wt` is
-pushed forward from `wt'` along an injective linear map of character lattices. -/
+/-- Companion to {name}`kostantToralDefiningIdeal_eq_of_operator_equiv` when the weight family
+{lean}`wt` is pushed forward from {lean}`wt'` along an injective linear map of character lattices.
+-/
 theorem kostantToralDefiningIdeal_eq_of_operator_equiv_linearMap
     [Finite κ] [Finite κ'] (σ : I ≃ I')
     (hnil : ∀ i, IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))

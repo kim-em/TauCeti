@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Basic
 public import Mathlib.Algebra.Lie.Solvable
 
+set_option doc.verso true
+
 /-!
 # The derived algebra of the full-Cartan signed shell algebra
 
@@ -22,8 +24,8 @@ in rank one, bracketing a coroot with a root vector gives twice that root vector
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8 and 19.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8 and 19.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
 -/
 
 public section
@@ -102,8 +104,9 @@ theorem tmul_root_mem_derivedSeries_one [Invertible (2 : R)] (a : B.normTwoShell
   rw [heq] at h
   exact h
 
-/-- For every root `a`, the coroot `1 ⊗ cartan (coroot a)` lies in the derived algebra after
-any scalar extension; neither two invertible nor `B i i = 2` is needed. -/
+/-- For every root {lean}`a`, the coroot
+$`1 \otimes \operatorname{cartan}(\operatorname{coroot}(a))` lies in the derived algebra after any
+scalar extension; neither two invertible nor {lean}`∀ i, B i i = 2` is needed. -/
 theorem tmul_cartan_coroot_mem_derivedSeries_one (a : B.normTwoShell) :
     letI := lieRing D hB heven
     (1 : R) ⊗ₜ[ℤ] cartan D (D.coroot a) ∈

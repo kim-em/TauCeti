@@ -8,13 +8,15 @@ module
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Products of families of Lie algebras
 
 A dependent product of Lie algebras carries the pointwise bracket. The coordinate projections
 and single-coordinate inclusions are Lie homomorphisms, and distinct factors commute.
 These maps allow invariant forms on finite products to be restricted to their factors.
-The API follows the binary-product constructions in `Mathlib.Algebra.Lie.Prod`.
+The API follows the binary-product constructions in {module -checked}`Mathlib.Algebra.Lie.Prod`.
 -/
 
 public section

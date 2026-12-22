@@ -8,30 +8,34 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism
 public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bracket generation of the pinned A₃ fixed algebra
 
-For the pinned reversal of `sl₄`, the fixed matrices have ten independent entries.
-`TauCeti.TypeAThreeFixed.coordinates` and `basis` give their coordinates and integral
-matrix basis over every commutative ring. The positive root vectors are
-`E₀₁ + E₂₃`, `E₁₂`, `E₀₂ - E₁₃`, `E₀₃`; the negative ones are
-`E₁₀ + E₃₂`, `E₂₁`, `-E₂₀ + E₃₁`, `E₃₀`.
-In signed interval-root notation these are the combinations
-`x_a + x_c`, `x_b`, `x_ab - x_bc`, `x_abc` and their negative counterparts.
-The other two basis vectors are the orbit sums of simple coroots.
+For the pinned reversal of $`sl_4`, the fixed matrices have ten independent entries.
+{forward}`TauCeti.TypeAThreeFixed.coordinates` and
+{forward (full := TauCeti.TypeAThreeFixed.basis)}`basis` give their coordinates and integral matrix
+basis over every commutative ring. The positive root vectors are $`E_{01} + E_{23}`, $`E_{12}`,
+$`E_{02} - E_{13}`, $`E_{03}`; the negative ones are $`E_{10} + E_{32}`, $`E_{21}`,
+$`-E_{20} + E_{31}`, $`E_{30}`. In signed interval-root notation these are the combinations
+$`x_a + x_c`, $`x_b`, $`x_{ab} - x_{bc}`, $`x_{abc}` and their negative counterparts. The other two
+basis vectors are the orbit sums of simple coroots.
 
-`lieSpan_simple_eq_top` proves generation by the four folded simple root vectors
-when two is invertible. The double brackets giving the highest and lowest root
-vectors have coefficient `-2`; this factor is retained in the integral equations.
-No assertion of generation in characteristic two is made.
+{forward (full := TauCeti.TypeAThreeFixed.lieSpan_simple_eq_top)}`lieSpan_simple_eq_top` proves
+generation by the four folded simple root vectors when two is invertible. The double brackets giving
+the highest and lowest root vectors have coefficient $`-2`; this factor is retained in the integral
+equations. No assertion of generation in characteristic two is made.
 
-The construction uses the native `typeASpecialLinearGraphAutomorphism` and its
+The construction uses the native
+{forward_lean (ns := TauCeti.TypeAThreeFixed.Fixed)}`typeASpecialLinearGraphAutomorphism` and its
 fixed Lie subalgebra, not a separately specified involution.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9, for
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9, for
   diagram folding and the orbit-sum generators.
 -/
 
@@ -45,7 +49,7 @@ variable (R : Type*) [CommRing R]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The fixed Lie algebra of the pinned reversal of `sl₄`. -/
+/-- The fixed Lie algebra of the pinned reversal of $`sl_4`. -/
 abbrev Fixed := (typeASpecialLinearGraphAutomorphism 3 R).toLieHom.fixedSubalgebra
 
 /-- Fixed elements are equal when all their matrix entries agree. -/
@@ -149,7 +153,7 @@ theorem basis_apply_val (i : Fin 10) :
   rw [basis, Module.Basis.coe_ofEquivFun]
   exact coordinates_symm_apply_val R _
 
-/-- The outer simple-coroot orbit sum is `H₀ + H₂`. -/
+/-- The outer simple-coroot orbit sum is $`H_0 + H_2`. -/
 @[simp]
 theorem basis_zero_val :
     (basis R 0).val.val =
@@ -158,60 +162,60 @@ theorem basis_zero_val :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The middle simple coroot is `H₁`. -/
+/-- The middle simple coroot is $`H_1`. -/
 @[simp]
 theorem basis_one_val :
     (basis R 1).val.val = Matrix.single 1 1 1 - Matrix.single 2 2 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The paired simple positive root vector is `E₀₁ + E₂₃`. -/
+/-- The paired simple positive root vector is $`E_{01} + E_{23}`. -/
 @[simp]
 theorem basis_two_val :
     (basis R 2).val.val = Matrix.single 0 1 1 + Matrix.single 2 3 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The middle simple positive root vector is `E₁₂`. -/
+/-- The middle simple positive root vector is $`E_{12}`. -/
 @[simp]
 theorem basis_three_val : (basis R 3).val.val = Matrix.single 1 2 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The height-two positive root vector is `E₀₂ - E₁₃`. -/
+/-- The height-two positive root vector is $`E_{02} - E_{13}`. -/
 @[simp]
 theorem basis_four_val :
     (basis R 4).val.val = Matrix.single 0 2 1 - Matrix.single 1 3 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The highest positive root vector is `E₀₃`. -/
+/-- The highest positive root vector is $`E_{03}`. -/
 @[simp]
 theorem basis_five_val : (basis R 5).val.val = Matrix.single 0 3 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The paired simple negative root vector is `E₁₀ + E₃₂`. -/
+/-- The paired simple negative root vector is $`E_{10} + E_{32}`. -/
 @[simp]
 theorem basis_six_val :
     (basis R 6).val.val = Matrix.single 1 0 1 + Matrix.single 3 2 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The middle simple negative root vector is `E₂₁`. -/
+/-- The middle simple negative root vector is $`E_{21}`. -/
 @[simp]
 theorem basis_seven_val : (basis R 7).val.val = Matrix.single 2 1 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The height-two negative root vector is `-E₂₀ + E₃₁`. -/
+/-- The height-two negative root vector is $`-E_{20} + E_{31}`. -/
 @[simp]
 theorem basis_eight_val :
     (basis R 8).val.val = -Matrix.single 2 0 1 + Matrix.single 3 1 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [basis_apply_val]
 
-/-- The lowest negative root vector is `E₃₀`. -/
+/-- The lowest negative root vector is $`E_{30}`. -/
 @[simp]
 theorem basis_nine_val : (basis R 9).val.val = Matrix.single 3 0 1 := by
   ext i j
@@ -229,7 +233,7 @@ local macro "fixed_matrix_bracket" : tactic =>
 theorem lie_basis_two_three : ⁅basis R 2, basis R 3⁆ = basis R 4 := by
   fixed_matrix_bracket
 
-/-- The highest root vector occurs with the integral root-string coefficient `-2`. -/
+/-- The highest root vector occurs with the integral root-string coefficient $`-2`. -/
 @[simp]
 theorem lie_basis_two_four : ⁅basis R 2, basis R 4⁆ = (-2 : R) • basis R 5 := by
   fixed_matrix_bracket
@@ -239,7 +243,7 @@ theorem lie_basis_two_four : ⁅basis R 2, basis R 4⁆ = (-2 : R) • basis R 5
 theorem lie_basis_six_seven : ⁅basis R 6, basis R 7⁆ = basis R 8 := by
   fixed_matrix_bracket
 
-/-- The lowest root vector has the same integral root-string coefficient `-2`. -/
+/-- The lowest root vector has the same integral root-string coefficient $`-2`. -/
 @[simp]
 theorem lie_basis_six_eight : ⁅basis R 6, basis R 8⁆ = (-2 : R) • basis R 9 := by
   fixed_matrix_bracket
@@ -309,8 +313,8 @@ theorem lie_basis_one_six : ⁅basis R 1, basis R 6⁆ = basis R 6 := by
 theorem lie_basis_one_seven : ⁅basis R 1, basis R 7⁆ = (-2 : R) • basis R 7 := by
   fixed_matrix_bracket
 
-/-- When two is invertible, the folded positive and negative simple root vectors
-`E₀₁ + E₂₃`, `E₁₂`, `E₁₀ + E₃₂`, `E₂₁` generate the actual fixed Lie algebra. -/
+/-- When two is invertible, the folded positive and negative simple root vectors $`E_{01} + E_{23}`,
+$`E_{12}`, $`E_{10} + E_{32}`, $`E_{21}` generate the actual fixed Lie algebra. -/
 theorem lieSpan_simple_eq_top [Invertible (2 : R)] :
     LieSubalgebra.lieSpan R (Fixed R) {basis R 2, basis R 3, basis R 6, basis R 7} = ⊤ := by
   let S := LieSubalgebra.lieSpan R (Fixed R) {basis R 2, basis R 3, basis R 6, basis R 7}

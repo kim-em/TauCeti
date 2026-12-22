@@ -8,77 +8,89 @@ module
 import Mathlib.RingTheory.Finiteness.Projective
 public import TauCeti.Algebra.Module.MinimalProjectivePresentation.Basic
 public import TauCeti.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander--Reiten transpose
 
-Given a projective presentation `P₁ → P₀ → M`, applying `Hom_A(-, A)` reverses the first map.
-The cokernel
+Given a projective presentation $`P_1 \to P_0 \to M`, applying $`\operatorname{Hom}_A(-, A)`
+reverses the first map. The cokernel
 
-`Hom_A(P₁, A) / range(Hom_A(P₀, A) → Hom_A(P₁, A))`
+$`\operatorname{Hom}_A(P_1, A) / \operatorname{range}(\operatorname{Hom}_A(P_0, A) \to \operatorname{Hom}_A(P_1, A))`
 
-is the **Auslander--Reiten transpose** of the presentation.  It is naturally a left module over the
-opposite ring `Aᵐᵒᵖ`: an element `op a` acts on a functional by multiplication by `a` on the right.
-Mathlib already supplies this opposite-ring module structure on `Module.Dual A P` and the
-precomposition map as `p.lcomp Aᵐᵒᵖ A`; this file forms its cokernel rather than rebuilding either.
+is the *Auslander--Reiten transpose* of the presentation. It is naturally a left module over the
+opposite ring $`A^{mop}`: an element $`\operatorname{op} a` acts on a functional by multiplication
+by $`a` on the right. Mathlib already supplies this opposite-ring module structure on
+`Module.Dual A P` and the precomposition map as $`\operatorname{lcomp}(p, A^{mop}, A)`; this file forms its cokernel
+rather than rebuilding either.
 
 The transpose is independent, up to linear equivalence, of the chosen minimal projective
-presentation.  More precisely, an isomorphism of presentation diagrams induces an equivalence of
-the two cokernels (`AuslanderReitenTranspose.linearEquiv`), characterized on representatives, and
-the uniqueness theorem for minimal presentations then gives
-`IsMinimalProjectivePresentation.nonempty_linearEquiv_auslanderReitenTranspose`.
+presentation. More precisely, an isomorphism of presentation diagrams induces an equivalence of the
+two cokernels
+({forward (full := TauCeti.AuslanderReitenTranspose.linearEquiv)}`AuslanderReitenTranspose.linearEquiv`),
+characterized on representatives, and the uniqueness theorem for minimal presentations then gives
+{forward (full := TauCeti.IsMinimalProjectivePresentation.nonempty_linearEquiv_auslanderReitenTranspose)}`IsMinimalProjectivePresentation.nonempty_linearEquiv_auslanderReitenTranspose`.
 
-The construction is additive in the presenting arrow: `AuslanderReitenTranspose.prodMapEquiv`
+The construction is additive in the presenting arrow:
+{forward (full := TauCeti.AuslanderReitenTranspose.prodMapEquiv)}`AuslanderReitenTranspose.prodMapEquiv`
 identifies the transpose of a direct sum with the product of the two transposes, while
-`AuslanderReitenTranspose.compFstEquiv` identifies the transpose of an arrow enlarged by a zero
-source summand with the product of its transpose and the dual of that summand.
+{forward (full := TauCeti.AuslanderReitenTranspose.compFstEquiv)}`AuslanderReitenTranspose.compFstEquiv`
+identifies the transpose of an arrow enlarged by a zero source summand with the product of its
+transpose and the dual of that summand.
 
 Vanishing of the transpose forces the presented module to be projective for any right-exact
-projective presentation `P₁ → P₀ → M → 0` with finitely generated `P₁`. For a minimal
+projective presentation $`P_1 \to P_0 \to M \to 0` with finitely generated $`P_1`. For a minimal
 presentation the converse holds as well, giving
-`IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_iff_projective`.
-The converse needs minimality: an extra zero source summand contributes its dual to the
-transpose, even when the presented module is projective.
+{forward (full := TauCeti.IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_iff_projective)}`IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_iff_projective`.
+The converse needs minimality: an extra zero source summand contributes its dual to the transpose,
+even when the presented module is projective.
 
-The Auslander--Reiten translate `τ = D Tr` applies the duality `D = Hom_k(-, k)` to this
-transpose. The base ring `k` of `A` acts on the transpose through `Aᵐᵒᵖ`; this scalar structure
-is supplied here alongside the opposite-ring module structure.
+The Auslander--Reiten translate $`\tau = D \operatorname{Tr}` applies the duality
+$`D = \operatorname{Hom}_k(-, k)` to this transpose. The base ring $`k` of $`A` acts on the
+transpose through $`A^{mop}`; this scalar structure is supplied here alongside the opposite-ring
+module structure.
 
 ## Main definitions
 
-* `AuslanderReitenTranspose`: the cokernel of the dual of the first map in a projective
-  presentation.
-* `AuslanderReitenTranspose.lift`: the universal property of that cokernel, descending an
-  opposite-linear map that kills the functionals factoring through `p₁`.
-* `AuslanderReitenTranspose.linearEquiv`: the equivalence induced by an isomorphism of presentation
-  diagrams.
-* `AuslanderReitenTranspose.prodMapEquiv`: the transpose of a direct sum of arrows is the direct
-  sum of their transposes.
-* `AuslanderReitenTranspose.compFstEquiv` and `AuslanderReitenTranspose.fstEquiv`: a zero source
-  summand contributes its dual to the transpose (and the transpose of a coordinate projection is the
-  dual of the discarded summand).
+* {forward (full := TauCeti.AuslanderReitenTranspose)}`AuslanderReitenTranspose`: the cokernel of
+  the dual of the first map in a projective presentation.
+* {forward (full := TauCeti.AuslanderReitenTranspose.lift)}`AuslanderReitenTranspose.lift`: the
+  universal property of that cokernel, descending an opposite-linear map that kills the functionals
+  factoring through $`p_1`.
+* {forward (full := TauCeti.AuslanderReitenTranspose.linearEquiv)}`AuslanderReitenTranspose.linearEquiv`:
+  the equivalence induced by an isomorphism of presentation diagrams.
+* {forward (full := TauCeti.AuslanderReitenTranspose.prodMapEquiv)}`AuslanderReitenTranspose.prodMapEquiv`:
+  the transpose of a direct sum of arrows is the direct sum of their transposes.
+* {forward (full := TauCeti.AuslanderReitenTranspose.compFstEquiv)}`AuslanderReitenTranspose.compFstEquiv`
+  and
+  {forward (full := TauCeti.AuslanderReitenTranspose.fstEquiv)}`AuslanderReitenTranspose.fstEquiv`:
+  a zero source summand contributes its dual to the transpose (and the transpose of a coordinate
+  projection is the dual of the discarded summand).
 
 ## Main results
 
-* `AuslanderReitenTranspose.subsingleton_iff_exists_comp_eq_id`: for a finitely generated
-  projective `P₁`, the transpose of `p₁` vanishes exactly when `p₁` is a split monomorphism.
-* `Function.Exact.projective_of_subsingleton_auslanderReitenTranspose`: a right-exact projective
-  presentation with finitely generated left-hand source and vanishing transpose presents a
-  projective module, without a minimality hypothesis.
-* `IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_iff_projective`: for a
-  minimal projective presentation with finitely generated left-hand source, **the transpose
-  vanishes exactly on the projective modules**. The implication from projectivity is
-  `IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_of_projective` and needs
-  no finiteness; the implication to projectivity is
-  `Function.Exact.projective_of_subsingleton_auslanderReitenTranspose`, and asks
-  the left-hand source of the presentation to be finitely generated, which it is over an Artin
-  algebra once the presented module is.
-* `IsMinimalProjectivePresentation.nonempty_linearEquiv_auslanderReitenTranspose`: the transpose
-  does not depend on the chosen minimal presentation.
+* {forward (full := TauCeti.AuslanderReitenTranspose.subsingleton_iff_exists_comp_eq_id)}`AuslanderReitenTranspose.subsingleton_iff_exists_comp_eq_id`:
+  for a finitely generated projective $`P_1`, the transpose of $`p_1` vanishes exactly when $`p_1`
+  is a split monomorphism.
+* {forward}`Function.Exact.projective_of_subsingleton_auslanderReitenTranspose`: a right-exact
+  projective presentation with finitely generated left-hand source and vanishing transpose presents
+  a projective module, without a minimality hypothesis.
+* {forward (full := TauCeti.IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_iff_projective)}`IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_iff_projective`:
+  for a minimal projective presentation with finitely generated left-hand source, *the transpose
+  vanishes exactly on the projective modules*. The implication from projectivity is
+  {forward (full := TauCeti.IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_of_projective)}`IsMinimalProjectivePresentation.subsingleton_auslanderReitenTranspose_of_projective`
+  and needs no finiteness; the implication to projectivity is
+  {forward}`Function.Exact.projective_of_subsingleton_auslanderReitenTranspose`, and asks the
+  left-hand source of the presentation to be finitely generated, which it is over an Artin algebra
+  once the presented module is.
+* {forward (full := TauCeti.IsMinimalProjectivePresentation.nonempty_linearEquiv_auslanderReitenTranspose)}`IsMinimalProjectivePresentation.nonempty_linearEquiv_auslanderReitenTranspose`:
+  the transpose does not depend on the chosen minimal presentation.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section IV.1.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, Cambridge University Press (2006), Section IV.2.
@@ -97,13 +109,13 @@ section Transpose
 variable {P₀ : Type v} {P₁ : Type w} [AddCommMonoid P₀] [Module A P₀]
   [AddCommMonoid P₁] [Module A P₁]
 
-/-- The **Auslander--Reiten transpose** attached to a projective presentation whose first map is
-`p₁ : P₁ → P₀`.  It is the cokernel of the opposite-linear precomposition map
-`Hom_A(P₀, A) → Hom_A(P₁, A)`.
+/-- The *Auslander--Reiten transpose* attached to a projective presentation whose first map is
+$`p_1 : P_1 \to P_0`.  It is the cokernel of the opposite-linear precomposition map
+$`\operatorname{Hom}_A(P_0, A) \to \operatorname{Hom}_A(P_1, A)`.
 
-Minimality is not needed to form the cokernel.  It is used by
-`IsMinimalProjectivePresentation.nonempty_linearEquiv_auslanderReitenTranspose` to show that the
-result is independent, up to equivalence, of the chosen presentation of a module. -/
+Minimality is not needed to form the cokernel. It is used by
+{forward}`IsMinimalProjectivePresentation.nonempty_linearEquiv_auslanderReitenTranspose` to show
+that the result is independent, up to equivalence, of the chosen presentation of a module. -/
 def AuslanderReitenTranspose (p₁ : P₁ →ₗ[A] P₀) : Type _ :=
   Module.Dual A P₁ ⧸ LinearMap.range (p₁.lcomp Aᵐᵒᵖ A)
 
@@ -121,8 +133,8 @@ section Scalars
 
 variable (k : Type*) [CommSemiring k] [Algebra k A]
 
-/-- A base ring `k` of `A` acts on the transpose, through the algebra map into `Aᵐᵒᵖ`.  This is the
-scalar structure the Auslander--Reiten translate dualizes over. -/
+/-- A base ring {lean}`k` of {lean}`A` acts on the transpose, through the algebra map into
+$`A^{mop}`. This is the scalar structure the Auslander--Reiten translate dualizes over. -/
 instance : Module k (AuslanderReitenTranspose p₁) :=
   inferInstanceAs (Module k (Module.Dual A P₁ ⧸ LinearMap.range (p₁.lcomp Aᵐᵒᵖ A)))
 
@@ -132,8 +144,8 @@ instance : IsScalarTower k Aᵐᵒᵖ (AuslanderReitenTranspose p₁) :=
 instance : SMulCommClass Aᵐᵒᵖ k (AuslanderReitenTranspose p₁) :=
   inferInstanceAs (SMulCommClass Aᵐᵒᵖ k (Module.Dual A P₁ ⧸ LinearMap.range (p₁.lcomp Aᵐᵒᵖ A)))
 
-/-- A scalar of `k`, viewed in `Aᵐᵒᵖ` through the algebra map, acts on the transpose as it does
-through the `k`-action itself. -/
+/-- A scalar of {lean}`k`, viewed in $`A^{mop}` through the algebra map, acts on the transpose as it
+does through the {lean}`k`-action itself. -/
 @[simp]
 theorem op_algebraMap_smul (c : k) (x : AuslanderReitenTranspose p₁) :
     MulOpposite.op (algebraMap k A c) • x = c • x := by
@@ -178,7 +190,7 @@ theorem mk_lcomp (φ : Module.Dual A P₀) :
   rw [mk_eq_zero_iff]
   exact LinearMap.mem_range_self _ φ
 
-/-- Every element of the transpose is represented by a functional on `P₁`. -/
+/-- Every element of the transpose is represented by a functional on {lean}`P₁`. -/
 theorem mk_surjective : Function.Surjective (mk p₁) :=
   Submodule.mkQ_surjective _
 
@@ -190,7 +202,7 @@ theorem mk_eq_mk_iff (φ ψ : Module.Dual A P₁) :
   Submodule.Quotient.eq _
 
 /-- To prove a property of every element of the transpose it suffices to prove it of the classes
-of functionals on `P₁`. -/
+of functionals on {lean}`P₁`. -/
 @[elab_as_elim]
 theorem induction_on {motive : AuslanderReitenTranspose p₁ → Prop}
     (x : AuslanderReitenTranspose p₁) (h : ∀ φ : Module.Dual A P₁, motive (mk p₁ φ)) :
@@ -203,8 +215,8 @@ variable {S N : Type*} [Ring S] [AddCommGroup N] [Module S N]
   {σ : Aᵐᵒᵖ →+* S} {σ' : S →+* Aᵐᵒᵖ}
   [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
 
-/-- A semilinear equivalence carrying the range of precomposition onto `Q` identifies the
-transpose with the quotient by `Q`. -/
+/-- A semilinear equivalence carrying the range of precomposition onto {lean}`Q` identifies the
+transpose with the quotient by {lean}`Q`. -/
 def quotientEquiv (Q : Submodule S N) (e : Module.Dual A P₁ ≃ₛₗ[σ] N)
     (he : (LinearMap.range (p₁.lcomp Aᵐᵒᵖ A)).map e.toLinearMap = Q) :
     AuslanderReitenTranspose p₁ ≃ₛₗ[σ] N ⧸ Q :=
@@ -234,8 +246,9 @@ end QuotientEquiv
 
 section DualMap
 
-/-- Over a commutative ring `S`, `p.dualMap` and `(mk p).restrictScalars S` form an exact pair,
-identifying `AuslanderReitenTranspose p` with the cokernel of `p.dualMap`. -/
+/-- Over a commutative ring {lean}`S`, {lean}`p.dualMap` and {lean}`(mk p).restrictScalars S` form
+an exact pair, identifying {lean}`AuslanderReitenTranspose p` with the cokernel of
+{lean}`p.dualMap`. -/
 theorem exact_dualMap_mk {S Q₀ Q₁ : Type*} [CommRing S]
     [AddCommMonoid Q₀] [Module S Q₀] [AddCommMonoid Q₁] [Module S Q₁]
     (p : Q₁ →ₗ[S] Q₀) :
@@ -244,16 +257,16 @@ theorem exact_dualMap_mk {S Q₀ Q₁ : Type*} [CommRing S]
   ext φ
   simp [LinearMap.dualMap_eq_lcomp, LinearMap.lcomp_apply']
 
-/-- Over a commutative ring `S`, the Auslander--Reiten transpose of `p : Q₁ →ₗ[S] Q₀` is
-`S`-linearly equivalent to the cokernel of `p.dualMap`. -/
+/-- Over a commutative ring {lean}`S`, the Auslander--Reiten transpose of {lean}`p : Q₁ →ₗ[S] Q₀` is
+{lean}`S`-linearly equivalent to the cokernel of {lean}`p.dualMap`. -/
 noncomputable def cokernelDualMapEquiv {S Q₀ Q₁ : Type*} [CommRing S]
     [AddCommMonoid Q₀] [Module S Q₀] [AddCommMonoid Q₁] [Module S Q₁]
     (p : Q₁ →ₗ[S] Q₀) :
     AuslanderReitenTranspose p ≃ₗ[S] Module.Dual S Q₁ ⧸ LinearMap.range p.dualMap :=
   ((exact_dualMap_mk p).linearEquivOfSurjective (mk_surjective p)).symm
 
-/-- `cokernelDualMapEquiv` sends the class of `φ` in the transpose to its class modulo
-`LinearMap.range p.dualMap`. -/
+/-- {name}`cokernelDualMapEquiv` sends the class of {lean}`φ` in the transpose to its class modulo
+{lean}`LinearMap.range p.dualMap`. -/
 @[simp]
 theorem cokernelDualMapEquiv_mk {S Q₀ Q₁ : Type*} [CommRing S]
     [AddCommMonoid Q₀] [Module S Q₀] [AddCommMonoid Q₁] [Module S Q₁]
@@ -261,8 +274,8 @@ theorem cokernelDualMapEquiv_mk {S Q₀ Q₁ : Type*} [CommRing S]
     cokernelDualMapEquiv p (mk p φ) = Submodule.Quotient.mk φ :=
   (exact_dualMap_mk p).linearEquivOfSurjective_symm_apply (mk_surjective p) φ
 
-/-- The inverse of `cokernelDualMapEquiv` sends the quotient class of `φ` modulo
-`LinearMap.range p.dualMap` to `mk p φ`. -/
+/-- The inverse of {name}`cokernelDualMapEquiv` sends the quotient class of {lean}`φ` modulo
+{lean}`LinearMap.range p.dualMap` to {lean}`mk p φ`. -/
 @[simp]
 theorem cokernelDualMapEquiv_symm_mk {S Q₀ Q₁ : Type*} [CommRing S]
     [AddCommMonoid Q₀] [Module S Q₀] [AddCommMonoid Q₁] [Module S Q₁]
@@ -277,8 +290,9 @@ section Lift
 
 variable {N : Type*} [AddCommGroup N] [Module Aᵐᵒᵖ N]
 
-/-- The universal property of the transpose: an opposite-linear map out of `Hom_A(P₁, A)` that
-kills every functional factoring through `p₁` descends to the cokernel. -/
+/-- The universal property of the transpose: an opposite-linear map out of
+$`\operatorname{Hom}_A(P_1, A)` that kills every functional factoring through {lean}`p₁` descends to
+the cokernel. -/
 def lift (f : Module.Dual A P₁ →ₗ[Aᵐᵒᵖ] N)
     (hf : ∀ φ : Module.Dual A P₀, f (p₁.lcomp Aᵐᵒᵖ A φ) = 0) :
     AuslanderReitenTranspose p₁ →ₗ[Aᵐᵒᵖ] N :=
@@ -292,7 +306,7 @@ theorem lift_mk (f : Module.Dual A P₁ →ₗ[Aᵐᵒᵖ] N)
     lift p₁ f hf (mk p₁ φ) = f φ :=
   Submodule.liftQ_apply _ f φ
 
-/-- `AuslanderReitenTranspose.lift` factors the given map through the quotient map. -/
+/-- {name}`AuslanderReitenTranspose.lift` factors the given map through the quotient map. -/
 @[simp]
 theorem lift_comp_mk (f : Module.Dual A P₁ →ₗ[Aᵐᵒᵖ] N)
     (hf : ∀ φ : Module.Dual A P₀, f (p₁.lcomp Aᵐᵒᵖ A φ) = 0) :
@@ -305,7 +319,7 @@ theorem hom_ext {f g : AuslanderReitenTranspose p₁ →ₗ[Aᵐᵒᵖ] N}
     (h : ∀ φ : Module.Dual A P₁, f (mk p₁ φ) = g (mk p₁ φ)) : f = g :=
   LinearMap.ext fun x => induction_on p₁ x h
 
-/-- `AuslanderReitenTranspose.lift` is the unique descent of `f` to the transpose. -/
+/-- {name}`AuslanderReitenTranspose.lift` is the unique descent of {lean}`f` to the transpose. -/
 theorem eq_lift (f : Module.Dual A P₁ →ₗ[Aᵐᵒᵖ] N)
     (hf : ∀ φ : Module.Dual A P₀, f (p₁.lcomp Aᵐᵒᵖ A φ) = 0)
     (g : AuslanderReitenTranspose p₁ →ₗ[Aᵐᵒᵖ] N)
@@ -323,9 +337,9 @@ variable {A₁ A₂ E₁ E₂ : Type*} [AddCommMonoid A₁] [Module A A₁] [Add
   [AddCommMonoid E₁] [Module A E₁] [AddCommMonoid E₂] [Module A E₂]
   (u : A₁ →ₗ[A] E₁) (w : A₂ →ₗ[A] E₂)
 
-/-- **The transpose is additive.** The transpose of the direct sum `u ⊕ w` of two arrows is the
-direct sum of their transposes. On representatives it restricts a functional on `A₁ × A₂` to the
-two summands. -/
+/-- *The transpose is additive.* The transpose of the direct sum $`u \oplus w` of two arrows is the
+direct sum of their transposes. On representatives it restricts a functional on $`A_1 \times A_2` to
+the two summands. -/
 def prodMapEquiv :
     AuslanderReitenTranspose (u.prodMap w) ≃ₗ[Aᵐᵒᵖ]
       AuslanderReitenTranspose u × AuslanderReitenTranspose w :=
@@ -350,15 +364,15 @@ def prodMapEquiv :
       congr 1
       ext <;> simp [← Prod.zero_eq_mk])
 
-/-- The equivalence `prodMapEquiv` restricts a representative to the two summands. -/
+/-- The equivalence {name}`prodMapEquiv` restricts a representative to the two summands. -/
 @[simp]
 theorem prodMapEquiv_mk (φ : Module.Dual A (A₁ × A₂)) :
     prodMapEquiv u w (mk (u.prodMap w) φ) =
       (mk u (φ ∘ₗ inl A A₁ A₂), mk w (φ ∘ₗ inr A A₁ A₂)) := by
   simp [prodMapEquiv, lcomp_apply']
 
-/-- The inverse of `prodMapEquiv` combines representatives using the canonical functional on the
-product. -/
+/-- The inverse of {name}`prodMapEquiv` combines representatives using the canonical functional on
+the product. -/
 @[simp]
 theorem prodMapEquiv_symm_mk (φ : Module.Dual A A₁) (ψ : Module.Dual A A₂) :
     (prodMapEquiv u w).symm (mk u φ, mk w ψ) = mk (u.prodMap w) (φ.coprod ψ) := by
@@ -367,9 +381,9 @@ theorem prodMapEquiv_symm_mk (φ : Module.Dual A A₁) (ψ : Module.Dual A A₂)
 
 variable (C : Type*) [AddCommMonoid C] [Module A C]
 
-/-- **A zero summand contributes its dual.** Enlarging the source of `u : A₁ → E₁` by a summand
-`C` on which the arrow vanishes adds `Hom_A(C, A)` to the transpose. On representatives it
-restricts a functional on `A₁ × C` to the two summands. -/
+/-- *A zero summand contributes its dual.* Enlarging the source of $`u : A_1 \to E_1` by a summand
+{lean}`C` on which the arrow vanishes adds $`\operatorname{Hom}_A(C, A)` to the transpose. On
+representatives it restricts a functional on $`A_1 \times C` to the two summands. -/
 def compFstEquiv :
     AuslanderReitenTranspose (u ∘ₗ fst A A₁ C) ≃ₗ[Aᵐᵒᵖ]
       AuslanderReitenTranspose u × Module.Dual A C :=
@@ -392,14 +406,14 @@ def compFstEquiv :
       congr 1
       ext <;> simp [← Prod.zero_eq_mk])
 
-/-- The equivalence `compFstEquiv` restricts a representative to the two summands. -/
+/-- The equivalence {name}`compFstEquiv` restricts a representative to the two summands. -/
 @[simp]
 theorem compFstEquiv_mk (φ : Module.Dual A (A₁ × C)) :
     compFstEquiv u C (mk (u ∘ₗ fst A A₁ C) φ) = (mk u (φ ∘ₗ inl A A₁ C), φ ∘ₗ inr A A₁ C) := by
   simp [compFstEquiv, lcomp_apply']
 
-/-- The inverse of `compFstEquiv` combines representatives using the canonical functional on the
-product. -/
+/-- The inverse of {name}`compFstEquiv` combines representatives using the canonical functional on
+the product. -/
 @[simp]
 theorem compFstEquiv_symm_mk (φ : Module.Dual A A₁) (ψ : Module.Dual A C) :
     (compFstEquiv u C).symm (mk u φ, ψ) = mk (u ∘ₗ fst A A₁ C) (φ.coprod ψ) := by
@@ -410,12 +424,12 @@ end Additivity
 
 section Split
 
-/-- **A split presenting map has vanishing transpose.**  If `p₁` admits a retraction, its
+/-- *A split presenting map has vanishing transpose.*  If {lean}`p₁` admits a retraction, its
 Auslander--Reiten transpose is a subsingleton.
 
 No finiteness or projectivity is needed for this direction;
-`TauCeti.AuslanderReitenTranspose.exists_comp_eq_id_of_subsingleton` is the converse, and it needs
-both. -/
+{forward}`TauCeti.AuslanderReitenTranspose.exists_comp_eq_id_of_subsingleton` is the converse, and
+it needs both. -/
 theorem subsingleton_of_comp_eq_id {r : P₀ →ₗ[A] P₁} (hr : r ∘ₗ p₁ = LinearMap.id) :
     Subsingleton (AuslanderReitenTranspose p₁) := by
   refine subsingleton_of_forall_eq 0 fun x => ?_
@@ -431,21 +445,23 @@ instance subsingleton_id :
   subsingleton_of_comp_eq_id _ (LinearMap.id_comp _)
 
 /-- The Auslander--Reiten transpose of a map out of a subsingleton module vanishes: it is a
-quotient of the dual of `P₁`. -/
+quotient of the dual of {lean}`P₁`. -/
 instance subsingleton_of_subsingleton [Subsingleton P₁] :
     Subsingleton (AuslanderReitenTranspose p₁) :=
   (mk_surjective p₁).subsingleton
 
-/-- The Auslander--Reiten transpose of the identity map is a `Unique` type. -/
+/-- The Auslander--Reiten transpose of the identity map is a {name}`Unique` type. -/
 instance instUniqueId :
     Unique (AuslanderReitenTranspose (LinearMap.id : P₁ →ₗ[A] P₁)) :=
   uniqueOfSubsingleton 0
 
-/-- **A vanishing transpose splits the presenting map.**  If `P₁` is a finitely generated
-projective module and the transpose of `p₁ : P₁ → P₀` vanishes, then `p₁` admits a retraction.
+/-- *A vanishing transpose splits the presenting map.* If {lean}`P₁` is a finitely generated
+projective module and the transpose of $`p_1 : P_1 \to P_0` vanishes, then {lean}`p₁` admits a
+retraction.
 
-Both hypotheses on `P₁` are needed, and they are needed together: they supply a *finite* dual
-basis of `P₁`, and only finitely many functionals may be assembled into a single map `P₀ → P₁`. -/
+Both hypotheses on {lean}`P₁` are needed, and they are needed together: they supply a _finite_ dual
+basis of {lean}`P₁`, and only finitely many functionals may be assembled into a single map
+$`P_0 \to P_1`. -/
 theorem exists_comp_eq_id_of_subsingleton [Module.Finite A P₁] [Module.Projective A P₁]
     (h : Subsingleton (AuslanderReitenTranspose p₁)) :
     ∃ r : P₀ →ₗ[A] P₁, r ∘ₗ p₁ = LinearMap.id := by
@@ -460,8 +476,8 @@ theorem exists_comp_eq_id_of_subsingleton [Module.Finite A P₁] [Module.Project
     simpa using LinearMap.congr_fun (hψ i) x
   simpa [hx] using LinearMap.congr_fun hfg x
 
-/-- **The transpose vanishes exactly when the presenting map splits**, for a finitely generated
-projective `P₁`. -/
+/-- *The transpose vanishes exactly when the presenting map splits*, for a finitely generated
+projective {lean}`P₁`. -/
 theorem subsingleton_iff_exists_comp_eq_id [Module.Finite A P₁] [Module.Projective A P₁] :
     Subsingleton (AuslanderReitenTranspose p₁) ↔ ∃ r : P₀ →ₗ[A] P₁, r ∘ₗ p₁ = LinearMap.id :=
   ⟨exists_comp_eq_id_of_subsingleton p₁, fun ⟨_, hr⟩ => subsingleton_of_comp_eq_id p₁ hr⟩
@@ -476,11 +492,12 @@ variable {Q₀ : Type v'} {Q₁ : Type w'} [AddCommMonoid Q₀] [Module A Q₀]
   [AddCommMonoid Q₁] [Module A Q₁]
 
 /-- An isomorphism of the first square of two projective presentations induces an equivalence of
-their Auslander--Reiten transposes.  On representatives it sends `φ : Hom_A(P₁, A)` to
-`φ ∘ e₁⁻¹ : Hom_A(Q₁, A)`.
+their Auslander--Reiten transposes. On representatives it sends
+$`\varphi : \operatorname{Hom}_A(P_1, A)` to
+$`\varphi \circ e_1^{-1} : \operatorname{Hom}_A(Q_1, A)`.
 
 The equivalence depends only on the two presentation isomorphisms and their commutative square; the
-maps from `P₀` and `Q₀` to the presented module do not enter the cokernel. -/
+maps from {lean}`P₀` and {lean}`Q₀` to the presented module do not enter the cokernel. -/
 def linearEquiv {q₁ : Q₁ →ₗ[A] Q₀} (e₀ : P₀ ≃ₗ[A] Q₀)
     (e₁ : P₁ ≃ₗ[A] Q₁)
     (hsquare : e₀.toLinearMap ∘ₗ p₁ = q₁ ∘ₗ e₁.toLinearMap) :
@@ -575,10 +592,10 @@ open LinearMap
 
 variable (A₁ C : Type*) [AddCommMonoid A₁] [Module A A₁] [AddCommMonoid C] [Module A C]
 
-/-- **The transpose of a coordinate projection is the dual of the discarded summand.**
-A `compFstEquiv`-style identification for `LinearMap.fst A A₁ C`: the transpose
-`AuslanderReitenTranspose (LinearMap.fst A A₁ C)` is opposite-linearly equivalent to
-`Module.Dual A C`. -/
+/-- *The transpose of a coordinate projection is the dual of the discarded summand.*
+A {name}`compFstEquiv`-style identification for {lean}`LinearMap.fst A A₁ C`: the transpose
+{lean}`AuslanderReitenTranspose (LinearMap.fst A A₁ C)` is opposite-linearly equivalent to
+{lean}`Module.Dual A C`. -/
 def fstEquiv :
     AuslanderReitenTranspose (fst A A₁ C) ≃ₗ[Aᵐᵒᵖ] Module.Dual A C :=
   (linearEquiv (q₁ := (LinearMap.id : A₁ →ₗ[A] A₁) ∘ₗ fst A A₁ C)
@@ -586,7 +603,8 @@ def fstEquiv :
     (LinearMap.ext fun _ ↦ rfl)).trans
     ((compFstEquiv (LinearMap.id : A₁ →ₗ[A] A₁) C).trans LinearEquiv.uniqueProd)
 
-/-- `fstEquiv` restricts a representative functional on `A₁ × C` to the second summand `C`. -/
+/-- {name}`fstEquiv` restricts a representative functional on $`A_1 \times C` to the second summand
+{lean}`C`. -/
 @[simp]
 theorem fstEquiv_mk (φ : Module.Dual A (A₁ × C)) :
     fstEquiv A₁ C (mk (fst A A₁ C) φ) = φ ∘ₗ inr A A₁ C := by
@@ -595,7 +613,8 @@ theorem fstEquiv_mk (φ : Module.Dual A (A₁ × C)) :
   ext x
   simp [lcomp_apply']
 
-/-- The inverse of `fstEquiv` lifts a functional on `C` to `A₁ × C` via `snd`. -/
+/-- The inverse of {name}`fstEquiv` lifts a functional on {lean}`C` to $`A_1 \times C` via
+{name}`snd`. -/
 @[simp]
 theorem fstEquiv_symm_apply (ψ : Module.Dual A C) :
     (fstEquiv A₁ C).symm ψ = mk (fst A A₁ C) (ψ ∘ₗ snd A A₁ C) := by
@@ -657,9 +676,10 @@ section Vanishing
 variable {P₁ : Type w} [AddCommGroup P₁] [Module A P₁]
 variable {p₁ : P₁ →ₗ[A] P₀} {p₀ : P₀ →ₗ[A] M}
 
-/-- **The Auslander--Reiten transpose vanishes exactly on the projective modules.**  This is what
-makes `Tr`, and with it the translate `τ = D Tr`, a construction on *non-projective* modules: it
-carries no information about a projective one and detects every other. -/
+/-- *The Auslander--Reiten transpose vanishes exactly on the projective modules.* This is what makes
+$`\operatorname{Tr}`, and with it the translate $`\tau = D \operatorname{Tr}`, a construction on
+_non-projective_ modules: it carries no information about a projective one and detects every other.
+-/
 theorem subsingleton_auslanderReitenTranspose_iff_projective [Module.Finite A P₁]
     (h : IsMinimalProjectivePresentation p₁ p₀) :
     Subsingleton (AuslanderReitenTranspose p₁) ↔ Module.Projective A M :=

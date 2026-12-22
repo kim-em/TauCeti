@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braid relations for minuscule Weyl matrices
 
-The pinned word `(1 + Eᵢ) (1 - Fᵢ) (1 + Eᵢ)` acts by a signed simple reflection
+The pinned word $`(1 + E_i) (1 - F_i) (1 + E_i)` acts by a signed simple reflection
 on any minuscule weight table. These matrices commute at orthogonal nodes and satisfy the
-length-three braid relation when both Cartan entries are `-1`. All signs are proved
+length-three braid relation when both Cartan entries are $`-1`. All signs are proved
 integrally and retained over every commutative coefficient ring.
 
 ## Main declarations
 
-* `TauCeti.MinusculeWeightTable.simpleWeylMatrix`
-* `TauCeti.MinusculeWeightTable.simpleWeylMatrix_mulVec_single`
-* `TauCeti.MinusculeWeightTable.simpleWeylMatrix_pow_two`: the square is the diagonal sign matrix,
-  `1` at weights with `λᵢ = 0` and `-1` elsewhere.
-* `TauCeti.MinusculeWeightTable.commute_simpleWeylMatrix_of_cartanMatrix_eq_zero`
-* `TauCeti.MinusculeWeightTable.simpleWeylMatrix_braid_of_cartanMatrix_eq_neg_one`
+* {forward}`TauCeti.MinusculeWeightTable.simpleWeylMatrix`
+* {forward}`TauCeti.MinusculeWeightTable.simpleWeylMatrix_mulVec_single`
+* {forward}`TauCeti.MinusculeWeightTable.simpleWeylMatrix_pow_two`: the square is the diagonal sign
+  matrix, $`1` at weights with $`\lambda_i = 0` and $`-1` elsewhere.
+* {forward}`TauCeti.MinusculeWeightTable.commute_simpleWeylMatrix_of_cartanMatrix_eq_zero`
+* {forward}`TauCeti.MinusculeWeightTable.simpleWeylMatrix_braid_of_cartanMatrix_eq_neg_one`
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -65,7 +68,7 @@ theorem map_simpleWeylMatrix {R S : Type*} [CommRing R] [CommRing S]
   simp only [simpleWeylMatrix, map_mul, map_add, map_sub, map_one, hcast]
 
 /-- The pinned Weyl matrix sends a weight vector to its reflection, negating it exactly
-when its simple-coroot coordinate is `1`. -/
+when its simple-coroot coordinate is $`1`. -/
 theorem simpleWeylMatrix_mulVec_single (i : B) (R : Type*) [CommRing R] (a : ι) :
     (T.simpleWeylMatrix i R).mulVec (Pi.single a 1) =
       (if T.weight a i = 1 then (-1 : R) else 1) • Pi.single (T.reflection i a) 1 := by
@@ -149,8 +152,8 @@ private theorem simpleWeylMatrix_braid_int (i j : B)
     Matrix.mulVec_smul, smul_smul, ← mul_assoc]
   rw [(Prod.mk.inj hc).1, (Prod.mk.inj hc).2]
 
-/-- **Squaring a pinned Weyl matrix gives the diagonal sign matrix**, with entry `1` at the
-weights fixed by the reflection and `-1` on each reflection orbit. -/
+/-- *Squaring a pinned Weyl matrix gives the diagonal sign matrix*, with entry $`1` at the
+weights fixed by the reflection and $`-1` on each reflection orbit. -/
 @[simp]
 theorem simpleWeylMatrix_pow_two (i : B) (R : Type*) [CommRing R] :
     T.simpleWeylMatrix i R ^ 2 =
@@ -170,7 +173,7 @@ theorem commute_simpleWeylMatrix_of_cartanMatrix_eq_zero (R : Type*) [CommRing R
   simpa only [RingHom.mapMatrix_apply, T.map_simpleWeylMatrix] using
     (T.simpleWeylMatrix_commute_int i j h).map (Int.castRingHom R).mapMatrix
 
-/-- Pinned Weyl matrices at nodes with both Cartan entries `-1` satisfy the length-three
+/-- Pinned Weyl matrices at nodes with both Cartan entries $`-1` satisfy the length-three
 braid relation, with integral signs retained over every commutative ring. -/
 theorem simpleWeylMatrix_braid_of_cartanMatrix_eq_neg_one (R : Type*) [CommRing R]
     (i j : B) (h : T.cartanMatrix i j = -1) (hji : T.cartanMatrix j i = -1) :

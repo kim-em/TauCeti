@@ -9,21 +9,26 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements of Lie submodules
 
-`LieSubmodule.orthogonalOfAdjointClosed` bundles the right orthogonal complement of a Lie
-submodule when each Lie action operator has a left adjoint given by another Lie action operator.
-It uses `LinearMap.IsAdjointPair.apply_mem_orthogonalBilin` to transfer stability under the action
-to the complement. For a Lie-invariant form the action of `-x` supplies the adjoint to the action
-of `x`, as in Mathlib's `LieAlgebra.InvariantForm.orthogonal`. The underlying `toSubmodule` is
-computed by `LieSubmodule.orthogonalOfAdjointClosed_toSubmodule`.
+{forward}`LieSubmodule.orthogonalOfAdjointClosed` bundles the right orthogonal complement of a Lie
+submodule when each Lie action operator has a left adjoint given by another Lie action operator. It
+uses {name}`LinearMap.IsAdjointPair.apply_mem_orthogonalBilin` to transfer stability under the
+action to the complement. For a Lie-invariant form the action of $`-x` supplies the adjoint to the
+action of $`x`, as in Mathlib's
+{name (scope := "Mathlib.Algebra.Lie.InvariantForm")}`LieAlgebra.InvariantForm.orthogonal`. The
+underlying {name (full := LieSubmodule.toSubmodule)}`toSubmodule` is computed by
+{forward}`LieSubmodule.orthogonalOfAdjointClosed_toSubmodule`.
 
-For a reflexive form with anisotropic diagonal on a finite-dimensional module, an inner product
-for instance, the complement is a complementary Lie submodule
-(`LieSubmodule.isCompl_orthogonalOfAdjointClosed`). This is the complete reducibility behind the
-reductivity criterion of `TauCeti.Algebra.Lie.Reductive.AdjointClosed`.
+For a reflexive form with anisotropic diagonal on a finite-dimensional module, an inner product for
+instance, the complement is a complementary Lie submodule
+({forward}`LieSubmodule.isCompl_orthogonalOfAdjointClosed`). This is the complete reducibility
+behind the reductivity criterion of {module -checked}`TauCeti.Algebra.Lie.Reductive.AdjointClosed`.
 -/
 
 public section
@@ -33,8 +38,8 @@ namespace LieSubmodule
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- Bracketing `z` on the left by `x` preserves right orthogonality to `N` if the action of
-`x` has a left adjoint given by the action of `x'`. -/
+/-- Bracketing {lean}`z` on the left by {lean}`x` preserves right orthogonality to {lean}`N` if the
+action of {lean}`x` has a left adjoint given by the action of {lean}`x'`. -/
 theorem lie_mem_orthogonal_of_isAdjointPair {B : LinearMap.BilinForm R M}
     (N : LieSubmodule R L M) {x x' : L}
     (h : LinearMap.IsAdjointPair B B (LieModule.toEnd R L M x') (LieModule.toEnd R L M x))
@@ -45,9 +50,10 @@ variable (N : LieSubmodule R L M) (B : LinearMap.BilinForm R M)
   (hAdj : ∀ x : L, ∃ x' : L, LinearMap.IsAdjointPair B B
     (LieModule.toEnd R L M x') (LieModule.toEnd R L M x))
 
-/-- The right `B`-orthogonal complement of `N` as a Lie submodule, provided each action operator
-has a left adjoint given by another action operator. This includes ideals in real inner-product
-Lie algebras satisfying that adjoint hypothesis, without a finite-dimensionality assumption. -/
+/-- The right {lean}`B`-orthogonal complement of {lean}`N` as a Lie submodule, provided each action
+operator has a left adjoint given by another action operator. This includes ideals in real
+inner-product Lie algebras satisfying that adjoint hypothesis, without a finite-dimensionality
+assumption. -/
 def orthogonalOfAdjointClosed : LieSubmodule R L M where
   __ := B.orthogonal N.toSubmodule
   lie_mem {x _} hz :=
@@ -57,7 +63,7 @@ def orthogonalOfAdjointClosed : LieSubmodule R L M where
 @[simp] theorem orthogonalOfAdjointClosed_toSubmodule :
     (N.orthogonalOfAdjointClosed B hAdj).toSubmodule = B.orthogonal N.toSubmodule := by rfl
 
-/-- Membership in the bundled complement is right orthogonality to every element of `N`. -/
+/-- Membership in the bundled complement is right orthogonality to every element of {lean}`N`. -/
 @[simp] theorem mem_orthogonalOfAdjointClosed {z : M} :
     z ∈ N.orthogonalOfAdjointClosed B hAdj ↔ ∀ y ∈ N, B y z = 0 := by
   rw [← LieSubmodule.mem_toSubmodule, orthogonalOfAdjointClosed_toSubmodule]

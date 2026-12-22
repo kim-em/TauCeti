@@ -15,67 +15,76 @@ import TauCeti.Algebra.Lie.Orthogonal.Basic
 import TauCeti.Algebra.Lie.SkewAdjoint.BaseChange
 import TauCeti.Algebra.Lie.SkewAdjoint.Killing
 import TauCeti.LinearAlgebra.Matrix.SkewAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Killing form of the orthogonal Lie algebras
 
-Let `J` be a symmetric invertible matrix over a field `K`, the Gram matrix of a nondegenerate
-symmetric bilinear form `B(u, v) = u ⬝ᵥ J v` on `n → K`, and let
-`skewAdjointMatricesLieSubalgebra J` be its orthogonal Lie algebra. When `n` has at least three
-elements the standard module `n → K` of this Lie algebra is irreducible, over every field. In
-characteristic zero it follows that the Lie algebra has trivial radical, so by Cartan's criterion
-its Killing form is nondegenerate. Over an algebraically closed field the standard module is
-faithful, trace-free and irreducible, and
-`LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful` applies; over an arbitrary field
-of characteristic zero, the orthogonal Lie algebra of `J` becomes that of the image of `J` over an
+Let $`J` be a symmetric invertible matrix over a field $`K`, the Gram matrix of a nondegenerate
+symmetric bilinear form $`B(u, v) = u \cdot J v` on $`n \to K`, and let
+$`\operatorname{skewAdjointMatricesLieSubalgebra}(J)` be its orthogonal Lie algebra. When $`n` has
+at least three elements the standard module $`n \to K` of this Lie algebra is irreducible, over
+every field. In characteristic zero it follows that the Lie algebra has trivial radical, so by
+Cartan's criterion its Killing form is nondegenerate. Over an algebraically closed field the
+standard module is faithful, trace-free and irreducible, and
+{name}`LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful` applies; over an arbitrary field
+of characteristic zero, the orthogonal Lie algebra of $`J` becomes that of the image of $`J` over an
 algebraic closure after extension of scalars
-(`TauCeti.skewAdjointMatricesLieSubalgebraBaseChangeEquiv`), and triviality of the radical
-descends (`LieAlgebra.hasTrivialRadical_baseChange_iff`).
+({name}`TauCeti.skewAdjointMatricesLieSubalgebraBaseChangeEquiv`), and triviality of the radical
+descends ({name}`LieAlgebra.hasTrivialRadical_baseChange_iff`).
 
-Mathlib's definite orthogonal Lie algebra `LieAlgebra.Orthogonal.so n K` (`J = 1`) and its
-indefinite orthogonal Lie algebra `LieAlgebra.Orthogonal.so' p q K` (`J` diagonal with `p` entries
-`1` and `q` entries `-1`) are the two instances recorded here. Over `ℝ` the second is `so(p, q)`,
-which therefore has trivial radical, and so is semisimple (`LieAlgebra.IsSemisimple`, through
-Mathlib's instances), as soon as `p + q ≥ 3`. Nothing here asserts simplicity, which fails for
-`so(2, 2) ≅ sl₂(ℝ) × sl₂(ℝ)`. The bound cannot be lowered: for `p + q = 2` the Lie algebra is
-one-dimensional, hence abelian.
+Mathlib's definite orthogonal Lie algebra {name}`LieAlgebra.Orthogonal.so` of $`n` and $`K`
+($`J = 1`) and its indefinite orthogonal Lie algebra {name}`LieAlgebra.Orthogonal.so'` of $`p`,
+$`q` and $`K` ($`J` diagonal with $`p` entries $`1` and $`q` entries $`-1`) are the two instances
+recorded here. Over $`\mathbb{R}` the second is $`\operatorname{so}(p, q)`, which therefore has
+trivial radical, and so is semisimple ({name}`LieAlgebra.IsSemisimple`, through Mathlib's
+instances), as soon as $`p + q \ge 3`. Nothing here asserts simplicity, which fails for
+$`so(2, 2) \cong sl_2(\mathbb{R}) \times sl_2(\mathbb{R})`. The bound cannot be lowered: for
+$`p + q = 2` the Lie algebra is one-dimensional, hence abelian.
 
-The irreducibility argument uses, for vectors `u` and `v`, the element of the orthogonal Lie
-algebra sending `x` to `B(u, x) v - B(v, x) u`. Applied to a vector `x` of a nonzero Lie submodule
-`N` with `B(u, x) ≠ 0`, it shows that `N` contains the whole hyperplane `x^⊥` of vectors orthogonal
-to `x`. If `N` also contains a vector `z` with `B(z, x) ≠ 0`, then `N = x^⊥ + K z` is everything.
-Otherwise `N` lies in `x^⊥`, so for every `y ∈ N` the hyperplane `y^⊥ ⊆ N` lies in `x^⊥`, and `x`
-is a multiple of `y`. With a third index, `x^⊥` contains two vectors that are not proportional,
-and `x ≠ 0` cannot be a multiple of both.
+The irreducibility argument uses, for vectors $`u` and $`v`, the element of the orthogonal Lie
+algebra sending $`x` to $`B(u, x) v - B(v, x) u`. Applied to a vector $`x` of a nonzero Lie
+submodule $`N` with $`B(u, x) \ne 0`, it shows that $`N` contains the whole hyperplane $`x^\perp` of
+vectors orthogonal to $`x`. If $`N` also contains a vector $`z` with $`B(z, x) \ne 0`, then
+$`N = x^\perp + K z` is everything. Otherwise $`N` lies in $`x^\perp`, so for every $`y \in N` the
+hyperplane $`y^\perp \subseteq N` lies in $`x^\perp`, and $`x` is a multiple of $`y`. With a third
+index, $`x^\perp` contains two vectors that are not proportional, and $`x \ne 0` cannot be a
+multiple of both.
 
-The Killing form itself is explicit: on `so(n)` it is `κ(X, Y) = (n - 2) trace (X * Y)`, and on
-`so(p, q)` it is `(p + q - 2) trace (X * Y)`, over every field of characteristic other than two.
-Both are the case `ε = 1` of the Killing form `(n - 2 ε) trace (X * Y)` of the Lie algebra of
-matrices skew-adjoint for an invertible `J` with `Jᵀ = ε • J`
-(`TauCeti.killingForm_skewAdjointMatricesLieSubalgebra_apply`).
+The Killing form itself is explicit: on $`\operatorname{so}(n)` it is
+$`\kappa(X, Y) = (n - 2) \operatorname{trace}(X Y)`, and on $`\operatorname{so}(p, q)` it is
+$`(p + q - 2) \operatorname{trace}(X Y)`, over every field of characteristic other than two. Both
+are the case $`\varepsilon = 1` of the Killing form $`(n - 2 \varepsilon) \operatorname{trace}(X Y)`
+of the Lie algebra of matrices skew-adjoint for an invertible $`J` with $`J^T = \varepsilon \cdot J`
+({name}`TauCeti.killingForm_skewAdjointMatricesLieSubalgebra_apply`).
 
 ## Main results
 
-* `TauCeti.isIrreducible_skewAdjointMatricesLieSubalgebra_standard`: the standard module of the
-  orthogonal Lie algebra of a symmetric invertible matrix is irreducible when the index type has
+* {forward}`TauCeti.isIrreducible_skewAdjointMatricesLieSubalgebra_standard`: the standard module of
+  the orthogonal Lie algebra of a symmetric invertible matrix is irreducible when the index type has
   at least three elements.
-* `TauCeti.hasTrivialRadical_skewAdjointMatricesLieSubalgebra`: in characteristic zero, the
+* {forward}`TauCeti.hasTrivialRadical_skewAdjointMatricesLieSubalgebra`: in characteristic zero, the
   orthogonal Lie algebra of a symmetric invertible matrix has trivial radical when the index type
   has at least three elements; in particular its Killing form is nondegenerate.
-* `TauCeti.isIrreducible_so_standard`, `TauCeti.hasTrivialRadical_so`: the definite case.
-* `TauCeti.isIrreducible_so'_standard`, `TauCeti.hasTrivialRadical_so'`: the indefinite case,
-  in particular the semisimplicity of `so(p, q)` for `p + q ≥ 3`.
-* `TauCeti.killingForm_so_apply`, `TauCeti.killingForm_so'_apply`: `κ(X, Y) = (n - 2) trace (X * Y)`
-  on `so(n)`, and `(p + q - 2) trace (X * Y)` on `so(p, q)`.
+* {forward}`TauCeti.isIrreducible_so_standard`, {forward}`TauCeti.hasTrivialRadical_so`: the
+  definite case.
+* {forward}`TauCeti.isIrreducible_so'_standard`, {forward}`TauCeti.hasTrivialRadical_so'`: the
+  indefinite case, in particular the semisimplicity of $`\operatorname{so}(p, q)` for
+  $`p + q \ge 3`.
+* {forward}`TauCeti.killingForm_so_apply`, {forward}`TauCeti.killingForm_so'_apply`:
+  $`\kappa(X, Y) = (n - 2) \operatorname{trace}(X Y)` on $`\operatorname{so}(n)`, and
+  $`(p + q - 2) \operatorname{trace}(X Y)` on $`\operatorname{so}(p, q)`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory*, Lecture 18 (the orthogonal Lie algebras).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§1.2, 5 and 19.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, Chapter I (the real forms `so(p, q)` among
-  the examples of semisimple Lie algebras).
-* Mathlib's `LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful` (faithful irreducible
-  modules and reductivity).
+* W. Fulton and J. Harris, _Representation Theory_, Lecture 18 (the orthogonal Lie algebras).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§1.2, 5 and 19.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, Chapter I (the real forms
+  $`\operatorname{so}(p, q)` among the examples of semisimple Lie algebras).
+* Mathlib's {name}`LieAlgebra.hasTrivialRadical_of_isIrreducible_of_isFaithful` (faithful
+  irreducible modules and reductivity).
 -/
 
 public section
@@ -91,8 +100,9 @@ section Symmetric
 
 variable {n : Type*} [DecidableEq n] [Fintype n] {K : Type*} [Field K] {J : Matrix n n K}
 
-/-- A Lie submodule of the standard module of the orthogonal Lie algebra of a symmetric matrix `J`
-that contains a vector `x` with `J x ≠ 0` contains every vector `v` with `v ⬝ᵥ J x = 0`. -/
+/-- A Lie submodule of the standard module of the orthogonal Lie algebra of a symmetric matrix
+{name}`J` that contains a vector {lean}`x` with $`J x \ne 0` contains every vector {lean}`v` with
+{lean}`v ⬝ᵥ J *ᵥ x = 0`. -/
 private theorem mem_of_dotProduct_mulVec_eq_zero (hJ : J.IsSymm)
     (N : LieSubmodule K (skewAdjointMatricesLieSubalgebra J) (n → K)) {x v : n → K} (hx : x ∈ N)
     (hJx : J *ᵥ x ≠ 0) (hv : v ⬝ᵥ J *ᵥ x = 0) : v ∈ N := by
@@ -104,9 +114,10 @@ private theorem mem_of_dotProduct_mulVec_eq_zero (hJ : J.IsSymm)
     zero_smul, sub_zero, single_one_dotProduct] at h
   exact (N.toSubmodule.smul_mem_iff hi).mp h
 
-/-- If every vector of a Lie submodule `N` is orthogonal to `x` for the form of a symmetric matrix
-`J`, then `J x` is a multiple of `J y` for every `y ∈ N` with `J y ≠ 0`: the hyperplane
-orthogonal to `y` lies in `N`, hence in the hyperplane orthogonal to `x`. -/
+/-- If every vector of a Lie submodule {lean}`N` is orthogonal to {lean}`x` for the form of a
+symmetric matrix {name}`J`, then {forward_lean}`J x` is a multiple of {forward_lean}`J y` for every
+$`y \in N` with $`J y \ne 0`: the hyperplane orthogonal to {lean}`y` lies in {lean}`N`, hence in the
+hyperplane orthogonal to {lean}`x`. -/
 private theorem exists_mulVec_eq_smul_mulVec (hJ : J.IsSymm)
     (N : LieSubmodule K (skewAdjointMatricesLieSubalgebra J) (n → K)) {x y : n → K}
     (hN : ∀ z ∈ N, z ⬝ᵥ J *ᵥ x = 0) (hy : y ∈ N) (hJy : J *ᵥ y ≠ 0) :
@@ -120,8 +131,8 @@ private theorem exists_mulVec_eq_smul_mulVec (hJ : J.IsSymm)
   rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff hk]
   linear_combination h
 
-/-- **The standard module of the orthogonal Lie algebra of a nondegenerate symmetric form is
-irreducible**, over every field, for an index type with at least three elements. -/
+/-- *The standard module of the orthogonal Lie algebra of a nondegenerate symmetric form is
+irreducible*, over every field, for an index type with at least three elements. -/
 theorem isIrreducible_skewAdjointMatricesLieSubalgebra_standard (hJ : J.IsSymm)
     (hJu : IsUnit J) (hn : 3 ≤ Fintype.card n) :
     IsIrreducible K (skewAdjointMatricesLieSubalgebra J) (n → K) := by
@@ -174,7 +185,7 @@ theorem isIrreducible_skewAdjointMatricesLieSubalgebra_standard (hJ : J.IsSymm)
 
 variable (K) [CharZero K]
 
-/-- **The orthogonal Lie algebra of a nondegenerate symmetric form has trivial radical** over every
+/-- *The orthogonal Lie algebra of a nondegenerate symmetric form has trivial radical* over every
 field of characteristic zero, for an index type with at least three elements. By Cartan's criterion
 its Killing form is then nondegenerate. -/
 theorem hasTrivialRadical_skewAdjointMatricesLieSubalgebra (hJ : J.IsSymm) (hJu : IsUnit J)
@@ -201,7 +212,7 @@ section Definite
 
 variable {l : Type*} [DecidableEq l] [Fintype l] {K : Type*} [Field K]
 
-/-- **The standard module of the orthogonal Lie algebra is irreducible** over every field, for an
+/-- *The standard module of the orthogonal Lie algebra is irreducible* over every field, for an
 index type with at least three elements. -/
 theorem isIrreducible_so_standard (hl : 3 ≤ Fintype.card l) :
     IsIrreducible K (Orthogonal.so l K) (l → K) :=
@@ -209,7 +220,7 @@ theorem isIrreducible_so_standard (hl : 3 ≤ Fintype.card l) :
 
 variable (K) [CharZero K]
 
-/-- **The orthogonal Lie algebra has trivial radical** over every field of characteristic zero,
+/-- *The orthogonal Lie algebra has trivial radical* over every field of characteristic zero,
 for an index type with at least three elements. By Cartan's criterion its Killing form is then
 nondegenerate. -/
 theorem hasTrivialRadical_so (hl : 3 ≤ Fintype.card l) :
@@ -223,8 +234,8 @@ section Indefinite
 variable {p q : Type*} [DecidableEq p] [DecidableEq q] [Fintype p] [Fintype q]
   {K : Type*} [Field K]
 
-/-- **The standard module of the indefinite orthogonal Lie algebra `so(p, q)` is irreducible**
-over every field, as soon as `p + q ≥ 3`. -/
+/-- *The standard module of the indefinite orthogonal Lie algebra $`\operatorname{so}(p, q)` is
+irreducible* over every field, as soon as $`p + q \ge 3`. -/
 theorem isIrreducible_so'_standard (hpq : 3 ≤ Fintype.card p + Fintype.card q) :
     IsIrreducible K (Orthogonal.so' p q K) (p ⊕ q → K) :=
   isIrreducible_skewAdjointMatricesLieSubalgebra_standard (isSymm_diagonal _)
@@ -233,9 +244,10 @@ theorem isIrreducible_so'_standard (hpq : 3 ≤ Fintype.card p + Fintype.card q)
 
 variable (K) [CharZero K]
 
-/-- **The indefinite orthogonal Lie algebra `so(p, q)` has trivial radical** over every field of
-characteristic zero, as soon as `p + q ≥ 3`. By Cartan's criterion its Killing form is then
-nondegenerate, and it is semisimple; over `ℝ` this is the semisimplicity of `so(p, q)`. -/
+/-- *The indefinite orthogonal Lie algebra $`\operatorname{so}(p, q)` has trivial radical* over
+every field of characteristic zero, as soon as $`p + q \ge 3`. By Cartan's criterion its Killing
+form is then nondegenerate, and it is semisimple; over $`\mathbb{R}` this is the semisimplicity of
+$`\operatorname{so}(p, q)`. -/
 theorem hasTrivialRadical_so' (hpq : 3 ≤ Fintype.card p + Fintype.card q) :
     HasTrivialRadical K (Orthogonal.so' p q K) :=
   hasTrivialRadical_skewAdjointMatricesLieSubalgebra K (isSymm_diagonal _)
@@ -247,8 +259,9 @@ section KillingForm
 
 variable {K : Type*} [Field K] [NeZero (2 : K)]
 
-/-- **The Killing form of `so(n)`**: `κ(X, Y) = (n - 2) trace (X * Y)` on
-`LieAlgebra.Orthogonal.so l K`, over every field of characteristic other than two. -/
+/-- *The Killing form of $`\operatorname{so}(n)`*:
+$`\kappa(X, Y) = (n - 2) \operatorname{trace}(X Y)` on {lean}`LieAlgebra.Orthogonal.so l K`, over
+every field of characteristic other than two. -/
 theorem killingForm_so_apply {l : Type*} [DecidableEq l] [Fintype l] (X Y : Orthogonal.so l K) :
     killingForm K (Orthogonal.so l K) X Y =
       (Fintype.card l - 2) * ((X : Matrix l l K) * Y).trace := by
@@ -256,8 +269,9 @@ theorem killingForm_so_apply {l : Type*} [DecidableEq l] [Fintype l] (X Y : Orth
     (by rw [transpose_one, one_smul]) isUnit_one X Y
   rwa [mul_one] at this
 
-/-- **The Killing form of `so(p, q)`**: `κ(X, Y) = (p + q - 2) trace (X * Y)` on
-`LieAlgebra.Orthogonal.so' p q K`, over every field of characteristic other than two. -/
+/-- *The Killing form of $`\operatorname{so}(p, q)`*:
+$`\kappa(X, Y) = (p + q - 2) \operatorname{trace}(X Y)` on {lean}`LieAlgebra.Orthogonal.so' p q K`,
+over every field of characteristic other than two. -/
 theorem killingForm_so'_apply {p q : Type*} [DecidableEq p] [DecidableEq q] [Fintype p]
     [Fintype q] (X Y : Orthogonal.so' p q K) :
     killingForm K (Orthogonal.so' p q K) X Y =

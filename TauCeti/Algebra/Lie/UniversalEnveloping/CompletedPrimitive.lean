@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.BCH
 public import TauCeti.RingTheory.FilteredAlgebra.Bialgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed primitive and group-like elements of a graded enveloping algebra
 
-Let `L` be a Lie algebra graded by `ℕ` over a commutative ring `R`, and let `Û` be the completion
-of its enveloping algebra `U` along the total-degree filtration `F`. The comultiplication of `U`
-preserves filtration orders (`TauCeti.UniversalEnvelopingAlgebra.comul_mem_tensorProduct_ideal`)
-and the counit vanishes on `F 1`, so `Û` carries the completed comultiplication and counit of
-`TauCeti.RingTheory.FilteredAlgebra.Bialgebra`, and with them completed primitive and group-like
-elements.
+Let $`L` be a Lie algebra graded by $`\mathbb{N}` over a commutative ring $`R`, and let
+{forward_lean}`Û` be the completion of its enveloping algebra $`U` along the total-degree filtration
+$`F`. The comultiplication of $`U` preserves filtration orders
+({name}`TauCeti.UniversalEnvelopingAlgebra.comul_mem_tensorProduct_ideal`) and the counit vanishes
+on $`F(1)`, so {forward_lean}`Û` carries the completed comultiplication and counit of
+{module}`TauCeti.RingTheory.FilteredAlgebra.Bialgebra`, and with them completed primitive and
+group-like elements.
 
-Over a commutative rational algebra this file identifies these elements levelwise with Lie
-elements. An element `x` of `Û` is completed primitive exactly when each of its finite-order
+Over a commutative rational algebra this file identifies these elements levelwise with Lie elements.
+An element $`x` of {forward_lean}`Û` is completed primitive exactly when each of its finite-order
 components is the class of a Lie element
-(`TauCeti.UniversalEnvelopingAlgebra.isCompletedPrimitive_iff_forall_exists_ι`); this is the
-completed form of Friedrichs' criterion. For a grading in strictly positive degrees, `u` is
-completed group-like exactly when each finite-order component of `u` is the exponential of the
+({forward}`TauCeti.UniversalEnvelopingAlgebra.isCompletedPrimitive_iff_forall_exists_ι`); this is
+the completed form of Friedrichs' criterion. For a grading in strictly positive degrees, $`u` is
+completed group-like exactly when each finite-order component of $`u` is the exponential of the
 class of a Lie element
-(`TauCeti.UniversalEnvelopingAlgebra.isCompletedGroupLike_iff_forall_exists_exp_ι`). These are the
-truncated forms of the description of the completed Lie algebra as the primitive elements, and of
-its exponential group as the group-like elements, of the completed enveloping algebra.
+({forward}`TauCeti.UniversalEnvelopingAlgebra.isCompletedGroupLike_iff_forall_exists_exp_ι`). These
+are the truncated forms of the description of the completed Lie algebra as the primitive elements,
+and of its exponential group as the group-like elements, of the completed enveloping algebra.
 
 ## References
 
-* K. O. Friedrichs, *Mathematical aspects of the quantum theory of fields V*, Comm. Pure Appl.
+* K. O. Friedrichs, _Mathematical aspects of the quantum theory of fields V_, Comm. Pure Appl.
   Math. 6 (1953).
-* D. Quillen, *Rational homotopy theory*, Ann. of Math. 90 (1969), Appendix A.
-* C. Reutenauer, *Free Lie Algebras*, Oxford University Press (1993), §3.1.
+* D. Quillen, _Rational homotopy theory_, Ann. of Math. 90 (1969), Appendix A.
+* C. Reutenauer, _Free Lie Algebras_, Oxford University Press (1993), §3.1.
 -/
 
 public section
@@ -65,7 +69,7 @@ theorem isCompletedPrimitive_of_forall_exists_ι {x : (𝓕).completion}
       rw [comul_ι, add_comm (ι y ⊗ₜ[R] 1), sub_self]
       exact Ideal.zero_mem _)
 
-/-- **Completed Friedrichs criterion.** Over a commutative rational algebra, an element of the
+/-- *Completed Friedrichs criterion.* Over a commutative rational algebra, an element of the
 completed enveloping algebra is completed primitive exactly when each of its finite-order
 components is the class of a Lie element. -/
 theorem isCompletedPrimitive_iff_forall_exists_ι [Algebra ℚ R] {x : (𝓕).completion} :

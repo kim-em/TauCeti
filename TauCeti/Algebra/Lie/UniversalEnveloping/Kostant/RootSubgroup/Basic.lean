@@ -8,38 +8,42 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.BaseChangeAction
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root subgroups from Kostant-stable integral modules
 
-Let `U_ℤ = kostantForm e h` be a Kostant integral form acting on a rational vector space `V`,
-and let `M ≤ V` be an additive subgroup preserved by `U_ℤ`. If a designated root vector `eᵢ`
-acts nilpotently, its integral divided powers define, over every commutative ring `A`, an
-additive one-parameter subgroup
+Let $`U_{\mathbb{Z}} = \operatorname{kostantForm}(e, h)` be a Kostant integral form acting on a
+rational vector space $`V`, and let $`M \le V` be an additive subgroup preserved by
+$`U_{\mathbb{Z}}`. If a designated root vector $`e_i` acts nilpotently, its integral divided powers
+define, over every commutative ring $`A`, an additive one-parameter subgroup
 
-```text
+```
 A⁺ → Aut_A(A ⊗[ℤ] M),    t ↦ ∑ₙ tⁿ ρ(eᵢ)⁽ⁿ⁾.
 ```
 
-This file proves that these homomorphisms are natural in `A`, turning the ring-by-ring exponential
-actions from `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.BaseChangeAction` into a natural
-root-subgroup map on points. Its realization in a finite base-changed basis is provided by
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Coordinate`. Integral PBW must still
-supply a finite free admissible lattice, after which the existing full-faithfulness theorem for the
-functor of points can recover the scheme morphism `𝔾ₐ → GLₙ`.
+This file proves that these homomorphisms are natural in $`A`, turning the ring-by-ring exponential
+actions from {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.BaseChangeAction` into a
+natural root-subgroup map on points. Its realization in a finite base-changed basis is provided by
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Coordinate`. Integral
+PBW must still supply a finite free admissible lattice, after which the existing full-faithfulness
+theorem for the functor of points can recover the scheme morphism
+$`\mathbb{G}_a \to \operatorname{GL}_n`.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints`: the root subgroup on
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints`: the root subgroup on
   algebra-valued points.
-* `TauCeti.UniversalEnvelopingAlgebra.map_kostantRootSubgroupPoints`: naturality under a
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_kostantRootSubgroupPoints`: naturality under a
   homomorphism of value rings.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -69,10 +73,10 @@ section Points
 variable {A : Type*} [CommRing A] [Algebra ℤ A]
 
 /-- The root subgroup attached to a nilpotent root-vector action, on points valued in a
-commutative ring `A`.
+commutative ring {lean}`A`.
 
-Under the usual equivalence `𝔾ₐ(A) ≃ A⁺`, the parameter `t` acts on `A ⊗[ℤ] M` by the finite
-divided-power exponential of `ρ(eᵢ)`. -/
+Under the usual equivalence $`\mathbb{G}_a(A) \simeq A^+`, the parameter $`t` acts on
+$`A \otimes_{\mathbb{Z}} M` by the finite divided-power exponential of $`\rho(e_i)`. -/
 noncomputable def kostantRootSubgroupPoints :
     WithConv (SymmetricAlgebra ℤ ℤ →ₐ[ℤ] A) →*
       LinearMap.GeneralLinearGroup A (A ⊗[ℤ] M) :=
@@ -81,7 +85,7 @@ noncomputable def kostantRootSubgroupPoints :
       (AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).toMonoidHom
 
 /-- The linear equivalence underlying a Kostant root-subgroup point is the integral
-divided-power exponential with the corresponding `𝔾ₐ` parameter. -/
+divided-power exponential with the corresponding $`\mathbb{G}_a` parameter. -/
 @[simp] theorem kostantRootSubgroupPoints_toLinearEquiv
     (f : WithConv (SymmetricAlgebra ℤ ℤ →ₐ[ℤ] A)) :
     (kostantRootSubgroupPoints e h ρ M hM i hnil f).toLinearEquiv =
@@ -126,8 +130,8 @@ section Naturality
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra ℤ A] [Algebra ℤ B]
 
-/-- Kostant root-subgroup points are natural between value rings carrying explicit `ℤ`-algebra
-structures. -/
+/-- Kostant root-subgroup points are natural between value rings carrying explicit
+$`\mathbb{Z}`-algebra structures. -/
 theorem map_kostantRootSubgroupPoints_algHom
     (φ : A →ₐ[ℤ] B)
     (f : WithConv (SymmetricAlgebra ℤ ℤ →ₐ[ℤ] A)) :
@@ -148,9 +152,9 @@ section CanonicalNaturality
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-/-- Kostant root-subgroup points are natural in the value ring. Applying `φ` to the scalar
-coordinate of every tensor intertwines the automorphism attached to `t : A` with the
-automorphism attached to `φ(t) : B`. -/
+/-- Kostant root-subgroup points are natural in the value ring. Applying {lean}`φ` to the scalar
+coordinate of every tensor intertwines the automorphism attached to $`t : A` with the
+automorphism attached to $`\varphi(t) : B`. -/
 theorem map_kostantRootSubgroupPoints
     (φ : A →+* B)
     (f : WithConv (SymmetricAlgebra ℤ ℤ →ₐ[ℤ] A)) :

@@ -8,27 +8,33 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Killing
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.Serre.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinned type-D algebra in orthogonal coordinates
 
-`TauCeti.TypeDStd.pinnedLieEquiv` identifies the rational pinned algebra
-`DynkinType.lieAlgebra (.D n)` with the split even orthogonal matrix Lie algebra. It sends the
-Cartan, raising and lowering generators to the native numbered matrices, including
-both fork nodes. The inverse equations make the identification usable without unfolding it.
+{forward}`TauCeti.TypeDStd.pinnedLieEquiv` identifies the rational pinned algebra
+{forward_lean (ns := TauCeti.TypeDStd)}`DynkinType.lieAlgebra (.D n)` with the split even orthogonal
+matrix Lie algebra. It sends the Cartan, raising and lowering generators to the native numbered
+matrices, including both fork nodes. The inverse equations make the identification usable without
+unfolding it.
 
 In particular, a representation of the native orthogonal algebra can be pulled back along this
 map to a representation of the pinned algebra. This is the Lie-algebra input for realizing
 Chevalley data on the existing spin modules; it does not identify any group schemes.
 
-The construction uses `DynkinType.serreLiftEquiv` for the pinned algebra and Serre's theorem
-`TypeDStd.serreRepresentation_injective` for the native matrix realization, together with its
-simple-root generation for surjectivity. Thus no dimension comparison is assumed.
+The construction uses {name (full := TauCeti.DynkinType.serreLiftEquiv)}`DynkinType.serreLiftEquiv`
+for the pinned algebra and Serre's theorem
+{name (full := TauCeti.TypeDStd.serreRepresentation_injective)}`TypeDStd.serreRepresentation_injective`
+for the native matrix realization, together with its simple-root generation for surjectivity. Thus
+no dimension comparison is assumed.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Plate IV.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, Appendix.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Plate IV.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, Appendix.
 -/
 
 public section
@@ -80,7 +86,7 @@ private theorem coe_matrixSerreEquiv :
     ⇑(matrixSerreEquiv n hn) = TauCeti.serreLift (pinnedSerreSystem n hn) :=
   (rfl)
 
-/-- The pinned rational type-`Dₙ` Lie algebra in split orthogonal matrix coordinates, matching
+/-- The pinned rational type-$`D_n` Lie algebra in split orthogonal matrix coordinates, matching
 all numbered Cartan, raising and lowering generators. -/
 def pinnedLieEquiv :
     (DynkinType.D n).lieAlgebra (DynkinType.valid_D.mpr hn) ≃ₗ⁅ℚ⁆

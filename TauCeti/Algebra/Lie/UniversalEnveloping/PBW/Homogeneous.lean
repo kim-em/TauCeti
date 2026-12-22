@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.AssociatedGraded
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous pieces of the PBW map
 
-The degree-`n` piece of a symmetric algebra is defined to be the `n`-th power of the range of its
-canonical generator map, and these pieces form an internal direct sum. For a Lie algebra `L` over a
-commutative ring `R`, the canonical map
+The degree-$`n` piece of a symmetric algebra is defined to be the $`n`-th power of the range of its
+canonical generator map, and these pieces form an internal direct sum. For a Lie algebra $`L` over a
+commutative ring $`R`, the canonical map
 
-`SymmetricAlgebra R L →ₐ[R] gr U(L)`
+an $`R`-algebra homomorphism from {name}`SymmetricAlgebra` of $`L` over $`R` to
+$`\operatorname{gr} U(L)`
 
-sends this submodule into the `n`-th PBW graded piece. This file packages the resulting degreewise
+sends this submodule into the $`n`-th PBW graded piece. This file packages the resulting degreewise
 linear map, proves that it is surjective, and deduces surjectivity of the ambient map.
 
-The proof uses the spanning half of PBW. A word of length exactly `n` maps to the corresponding
-product of degree-one classes. A shorter word represents zero in the `n`-th successive quotient.
+The proof uses the spanning half of PBW. A word of length exactly $`n` maps to the corresponding
+product of degree-one classes. A shorter word represents zero in the $`n`-th successive quotient.
 Consequently every class in that quotient has a homogeneous symmetric representative of degree
-`n`.
+$`n`.
 
 The component maps also govern injectivity. An element of the kernel of the canonical map
 decomposes into homogeneous terms, each of which lands in a distinct summand of the associated
@@ -34,23 +38,23 @@ while retaining the global associated-graded map.
 
 ## Main definitions and results
 
-* `TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousComponentMap`: the degreewise PBW map.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_apply_homogeneous`: a homogeneous
-  element maps to the corresponding direct-sum component.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousComponentMap_surjective`: every PBW graded
-  piece has a homogeneous symmetric representative of the same degree.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_surjective`: the canonical map is
-  onto.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_eq_map_decompose`: the canonical map
-  is the direct sum of its degreewise components, read through the internal homogeneous
-  decomposition of the symmetric algebra.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_injective_iff`: the canonical map is
-  injective exactly when every component map is.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousComponentMap`: the degreewise PBW map.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_apply_homogeneous`: a
+  homogeneous element maps to the corresponding direct-sum component.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousComponentMap_surjective`: every PBW
+  graded piece has a homogeneous symmetric representative of the same degree.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_surjective`: the canonical map
+  is onto.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_eq_map_decompose`: the
+  canonical map is the direct sum of its degreewise components, read through the internal
+  homogeneous decomposition of the symmetric algebra.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_injective_iff`: the canonical
+  map is injective exactly when every component map is.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section
@@ -69,8 +73,9 @@ variable (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The canonical map sends the degree-`n` homogeneous submodule into the degree-`n` summand of
-the associated graded. The target is a submodule, so only the spanning words need checking. -/
+/-- The canonical map sends the degree-{lean}`n` homogeneous submodule into the degree-{lean}`n`
+summand of the associated graded. The target is a submodule, so only the spanning words need
+checking. -/
 private theorem homogeneousSubmodule_le_comap_range_lof (n : ℕ) :
     homogeneousSubmodule R L n ≤
       (LinearMap.range (DirectSum.lof R ℕ (PBWGradedPiece R L) n)).comap
@@ -79,18 +84,20 @@ private theorem homogeneousSubmodule_le_comap_range_lof (n : ℕ) :
   rintro _ ⟨l, rfl, rfl⟩
   exact ⟨_, (pbwAssociatedGradedMap_prod_map_ι R L l).symm⟩
 
-/-- The degree-`n` component of the canonical PBW map. Its source is the homogeneous symmetric
-submodule, and its target is the `n`-th PBW graded quotient. -/
+/-- The degree-{lean}`n` component of the canonical PBW map. Its source is the homogeneous symmetric
+submodule, and its target is the {lean}`n`-th PBW graded quotient. -/
 noncomputable def pbwHomogeneousComponentMap (n : ℕ) :
     homogeneousSubmodule R L n →ₗ[R] PBWGradedPiece R L n :=
   (DirectSum.component R ℕ (PBWGradedPiece R L) n).comp <|
     (pbwAssociatedGradedMap R L).toLinearMap.comp
       (homogeneousSubmodule R L n).subtype
 
-/-- The degree-`n` component map is the `n`-th direct-sum component of the canonical PBW map.
+/-- The degree-{lean}`n` component map is the {lean}`n`-th direct-sum component of the canonical PBW
+map.
 
-This is not a `simp` lemma: together with `pbwAssociatedGradedMap_apply_homogeneous`, which
-rewrites in the opposite direction, it would cycle. -/
+This is not a {tactic}`simp` lemma: together with
+{forward}`pbwAssociatedGradedMap_apply_homogeneous`, which rewrites in the opposite direction, it
+would cycle. -/
 theorem pbwHomogeneousComponentMap_apply (n : ℕ) (p : homogeneousSubmodule R L n) :
     pbwHomogeneousComponentMap R L n p =
       DirectSum.component R ℕ (PBWGradedPiece R L) n
@@ -108,7 +115,7 @@ theorem pbwAssociatedGradedMap_apply_homogeneous (n : ℕ) (p : homogeneousSubmo
   apply congrArg (DirectSum.of (PBWGradedPiece R L) n)
   exact (DirectSum.of_eq_same (β := PBWGradedPiece R L) n x).symm
 
-/-- The degree-`n` component map sends a product of `n` symmetric-algebra generators to the class
+/-- The degree-$`n` component map sends a product of $`n` symmetric-algebra generators to the class
 of the corresponding word of Lie generators. -/
 @[simp]
 theorem pbwHomogeneousComponentMap_prod_map_ι (l : List L) :
@@ -124,7 +131,8 @@ theorem pbwHomogeneousComponentMap_prod_map_ι (l : List L) :
   rw [pbwHomogeneousComponentMap_apply, pbwAssociatedGradedMap_prod_map_ι]
   exact DirectSum.of_eq_same (β := PBWGradedPiece R L) l.length _
 
-/-- A product of generators of length `n` maps to the corresponding degree-`n` PBW class. -/
+/-- A product of generators of length {lean}`n` maps to the corresponding degree-{lean}`n` PBW
+class. -/
 theorem pbwHomogeneousComponentMap_prod_map_ι_of_length_eq {n : ℕ} (l : List L)
     (hl : l.length = n) :
     pbwHomogeneousComponentMap R L n
@@ -139,7 +147,7 @@ theorem pbwHomogeneousComponentMap_prod_map_ι_of_length_eq {n : ℕ} (l : List 
   exact pbwHomogeneousComponentMap_prod_map_ι R L l
 
 /-- Every PBW graded piece has a homogeneous symmetric representative of the same degree. This
-is the degreewise form of surjectivity of the canonical map `Sym(L) → gr U(L)`. -/
+is the degreewise form of surjectivity of the canonical map $`\operatorname{Sym}(L) \to gr U(L)`. -/
 theorem pbwHomogeneousComponentMap_surjective (n : ℕ) :
     Function.Surjective (pbwHomogeneousComponentMap R L n) := by
   intro x
@@ -169,8 +177,8 @@ theorem pbwAssociatedGradedMap_surjective :
   exact hx
 
 /-- The canonical map is the direct sum of its degreewise components: it first decomposes a
-symmetric element into its homogeneous parts and then applies `pbwHomogeneousComponentMap` in each
-degree. -/
+symmetric element into its homogeneous parts and then applies {name}`pbwHomogeneousComponentMap` in
+each degree. -/
 theorem pbwAssociatedGradedMap_eq_map_decompose (x : SymmetricAlgebra R L) :
     pbwAssociatedGradedMap R L x =
       DirectSum.map (fun n ↦ (pbwHomogeneousComponentMap R L n).toAddMonoidHom)
@@ -180,10 +188,11 @@ theorem pbwAssociatedGradedMap_eq_map_decompose (x : SymmetricAlgebra R L) :
   | homogeneous p => simp
   | add x y hx hy => rw [map_add, DirectSum.decompose_add, map_add, hx, hy]
 
-/-- The canonical map `Sym(L) → gr U(L)` is injective exactly when all of its degreewise components
-are. This is the degreewise reduction of the linear-independence half of the
+/-- The canonical map $`\operatorname{Sym}(L) \to gr U(L)` is injective exactly when all of its
+degreewise components are. This is the degreewise reduction of the linear-independence half of the
 Poincaré--Birkhoff--Witt theorem: the homogeneous submodules decompose the symmetric algebra, and
-the canonical map carries the degree-`n` piece into the `n`-th summand of the associated graded. -/
+the canonical map carries the degree-$`n` piece into the $`n`-th summand of the associated graded.
+-/
 theorem pbwAssociatedGradedMap_injective_iff :
     Function.Injective (pbwAssociatedGradedMap R L) ↔
       ∀ n, Function.Injective (pbwHomogeneousComponentMap R L n) := by

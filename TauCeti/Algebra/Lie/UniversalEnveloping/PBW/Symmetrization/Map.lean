@@ -11,19 +11,23 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 public import Mathlib.Data.Nat.Factorial.NatCast
 
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Powers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global PBW symmetrization and its filtered surjectivity
 
-For a Lie algebra over a commutative rational algebra, `pbwSymmetrizationMap` is
-the linear map from the symmetric algebra to the enveloping algebra obtained
-by averaging products over permutations. Every element of PBW filtration degree
-at most `k` has a symmetric preimage of degree at most `k`. In particular the map
-is surjective, without freeness or flatness assumptions on the Lie algebra.
+For a Lie algebra over a commutative rational algebra,
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap)}`pbwSymmetrizationMap` is
+the linear map from the symmetric algebra to the enveloping algebra obtained by averaging products
+over permutations. Every element of PBW filtration degree at most $`k` has a symmetric preimage of
+degree at most $`k`. In particular the map is surjective, without freeness or flatness assumptions
+on the Lie algebra.
 
 The restriction to each homogeneous symmetric component is the existing
-`pbwHomogeneousSymmetrization`. Thus the global map retains the permutation
-formula while providing a single map for coalgebra comparisons.
+{forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`pbwHomogeneousSymmetrization`. Thus the
+global map retains the permutation formula while providing a single map for coalgebra comparisons.
 
 The symmetrization construction is classical; see Dixmier, *Enveloping
 Algebras*, §2.4. For its role over rational algebras without a freeness
@@ -31,8 +35,10 @@ hypothesis, see Petracci, *Universal representations of Lie algebras by
 coderivations*, §8 (arXiv:math/0303020v1).
 
 Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0).
+commit [bac6f02d25746bc1c2ec808601d4e9284911c475][Mei-bac6f02] (Apache 2.0).
 Modified for the Tau Ceti API.
+
+[Mei-bac6f02]: https://github.com/yuma-mizuno-lean/Mei/tree/bac6f02d25746bc1c2ec808601d4e9284911c475
 -/
 
 public noncomputable section
@@ -148,8 +154,8 @@ theorem exists_sub_pbwSymmetrizationMap_mem_previous {k : ℕ} {a : U}
   simpa only [Submodule.coe_sub, pbwSymmetrizationMap_of_mem R L p.property,
     pbwFiltrationPrevious_def] using hsub
 
-/-- Every element in PBW filtration degree `k` has a symmetric preimage of
-word degree at most `k`, without a freeness assumption. -/
+/-- Every element in PBW filtration degree {lean}`k` has a symmetric preimage of
+word degree at most {lean}`k`, without a freeness assumption. -/
 theorem exists_pbwSymmetrizationMap_eq_of_mem {k : ℕ} {a : U}
     (ha : a ∈ pbwFiltration R L k) :
     ∃ p ∈ F k, pbwSymmetrizationMap R L p = a := by

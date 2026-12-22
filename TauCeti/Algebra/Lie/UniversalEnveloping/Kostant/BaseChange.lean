@@ -9,46 +9,51 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.HopfAlgebra
 public import TauCeti.Algebra.Coalgebra.BaseChange
 public import TauCeti.Algebra.HopfAlgebra.BaseChange
 public import TauCeti.RingTheory.Subring.RationalBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kostant form is an integral Hopf form of the enveloping algebra
 
-Let `L` be a Lie algebra over `ℚ` and let `e : ι → L` and `h : κ → L` be the two distinguished
-families out of which `TauCeti.UniversalEnvelopingAlgebra.kostantForm` is built. As soon as those
-families generate `L` as a Lie algebra, the resulting subring is an integral form of the whole
-enveloping algebra: extending its scalars to `ℚ` recovers `U(L)`,
+Let $`L` be a Lie algebra over $`\mathbb{Q}` and let $`e : \iota \to L` and $`h : \kappa \to L` be
+the two distinguished families out of which {name}`TauCeti.UniversalEnvelopingAlgebra.kostantForm`
+is built. As soon as those families generate $`L` as a Lie algebra, the resulting subring is an
+integral form of the whole enveloping algebra: extending its scalars to $`\mathbb{Q}` recovers
+$`U(L)`,
 
-```text
+```
 ℚ ⊗[ℤ] kostantForm e h ≃ₐc[ℚ] UniversalEnvelopingAlgebra ℚ L.
 ```
 
 The spanning half of that statement is
-`TauCeti.UniversalEnvelopingAlgebra.span_kostantForm_eq_top`, proved with the form itself. What
-this file adds is that the comparison map is an isomorphism and not merely a surjection: it is
-`Subring.ratBaseChangeEquiv` applied to the form, upgraded to a bialgebra equivalence using the
-integral coproduct and counit. The map out of `ℚ ⊗[ℤ] R` is injective for every subring `R` of a
-`ℚ`-algebra, so a rationally spanning subring is automatically a `ℤ`-form. The comparison also
-preserves the antipode, as every bialgebra homomorphism between Hopf algebras does.
+{name}`TauCeti.UniversalEnvelopingAlgebra.span_kostantForm_eq_top`, proved with the form itself.
+What this file adds is that the comparison map is an isomorphism and not merely a surjection: it is
+{name}`Subring.ratBaseChangeEquiv` applied to the form, upgraded to a bialgebra equivalence using
+the integral coproduct and counit. The map out of $`\mathbb{Q} \otimes_{\mathbb{Z}} R` is injective
+for every subring $`R` of a $`\mathbb{Q}`-algebra, so a rationally spanning subring is automatically
+a $`\mathbb{Z}`-form. The comparison also preserves the antipode, as every bialgebra homomorphism
+between Hopf algebras does.
 
-Nothing here bounds the form from the other side. That the form is a *free* `ℤ`-module on the
-ordered monomials in divided powers, the integral Poincaré--Birkhoff--Witt theorem, is a separate
-statement and is not proved here. The results below identify the rational Hopf algebra obtained
-from the form and allow denominators to be cleared.
+Nothing here bounds the form from the other side. That the form is a _free_ $`\mathbb{Z}`-module on
+the ordered monomials in divided powers, the integral Poincaré--Birkhoff--Witt theorem, is a
+separate statement and is not proved here. The results below identify the rational Hopf algebra
+obtained from the form and allow denominators to be cleared.
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantFormBaseChange`: the isomorphism
-  `ℚ ⊗[ℤ] kostantForm e h ≃ₐc[ℚ] UniversalEnvelopingAlgebra ℚ L`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantFormBaseChange`: the isomorphism
+  $`\mathbb{Q} \otimes_{\mathbb{Z}} \operatorname{kostantForm}(e, h) \simeq_{\mathrm{ac}[\mathbb{Q}]} \operatorname{UniversalEnvelopingAlgebra}(\mathbb{Q}, L)`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.exists_natCast_smul_mem_kostantForm`: every element of the
-  enveloping algebra is carried into the form by a nonzero natural number.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.exists_natCast_smul_mem_kostantForm`: every element
+  of the enveloping algebra is carried into the form by a nonzero natural number.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -117,9 +122,9 @@ private theorem kostantFormBaseChangeAlgEquiv_comul
     kostantFormBaseChangeAlgEquiv_tensor, kostantTensorMap_kostantFormComul_apply,
     kostantFormBaseChangeAlgEquiv_tmul, map_smul]
 
-/-- **The Kostant form is an integral Hopf form of the enveloping algebra.** Extending its scalars
-from `ℤ` to `ℚ` recovers `U(L)`, compatibly with multiplication, comultiplication, counit, and
-antipode. No integral PBW basis or freeness assertion is required. -/
+/-- *The Kostant form is an integral Hopf form of the enveloping algebra.* Extending its scalars
+from $`\mathbb{Z}` to $`\mathbb{Q}` recovers $`U(L)`, compatibly with multiplication,
+comultiplication, counit, and antipode. No integral PBW basis or freeness assertion is required. -/
 noncomputable def kostantFormBaseChange
     (hgen : LieSubalgebra.lieSpan ℚ L (Set.range e ∪ Set.range h) = ⊤) :
     ℚ ⊗[ℤ] (kostantForm e h) ≃ₐc[ℚ] U :=

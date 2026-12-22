@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Symplectic.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Lie
 
+set_option doc.verso true
+
 /-!
 # Recognition of symplectic root lines by matrix support
 
@@ -18,13 +20,14 @@ on the integral matrix, so the criterion remains valid in characteristic two and
 over rings with nilpotents. It is the matrix recognition step in identifying
 adjoint root spaces with the images of root-subgroup differentials.
 
-The normalization is `GLSymplecticFin.RootSubgroupIndex.tangentMatrix`; the block
-criterion is `Matrix.mem_symplecticLieAlgebra_iff`.
+The normalization is
+{name (full := TauCeti.GLSymplecticFin.RootSubgroupIndex.tangentMatrix)}`GLSymplecticFin.RootSubgroupIndex.tangentMatrix`;
+the block criterion is {name}`Matrix.mem_symplecticLieAlgebra_iff`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§21.1 and 24.6.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §§21.1 and 24.6.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
 -/
 
 public section
@@ -47,7 +50,8 @@ theorem tangentMatrix_apply_eq_zero_of_int_eq_zero (root : RootSubgroupIndex m) 
   have hsmul := congrFun (congrFun ((root.tangentMatrix (R := R)).map_smul c 1) a) b
   simpa [hone] using hsmul
 
-/-- The `positiveSum` case of `exists_eq_tangentMatrix_of_support`. -/
+/-- The {name}`positiveSum` case of
+{forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.exists_eq_tangentMatrix_of_support`. -/
 private theorem exists_eq_tangentMatrix_of_support_positiveSum {i j : Fin m} (hij : i < j)
     {A : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) R}
     (hA : A ∈ LieAlgebra.Symplectic.sp (Fin m) R)
@@ -66,7 +70,8 @@ private theorem exists_eq_tangentMatrix_of_support_positiveSum {i j : Fin m} (hi
   · have hz := hs a b (by simp [h₁, h₂])
     simp [h₁, h₂, hz]
 
-/-- The `negativeSum` case of `exists_eq_tangentMatrix_of_support`. -/
+/-- The {name}`negativeSum` case of
+{forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.exists_eq_tangentMatrix_of_support`. -/
 private theorem exists_eq_tangentMatrix_of_support_negativeSum {i j : Fin m} (hij : i < j)
     {A : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) R}
     (hA : A ∈ LieAlgebra.Symplectic.sp (Fin m) R)

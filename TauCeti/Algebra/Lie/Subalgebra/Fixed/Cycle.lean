@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 public import TauCeti.Algebra.Lie.Pi.Basic
 
+set_option doc.verso true
+
 /-!
 # Fixed Lie algebras of component cycles
 
@@ -21,9 +23,9 @@ components to the return automorphism on one component. No hypothesis on charact
 finite dimensionality, or the order of the return map is needed. A one-component cycle is
 allowed and retains its possibly nonidentity return map.
 
-The fixed carrier is `LieHom.fixedSubalgebra`, whose underlying module is Mathlib's
-`LinearMap.fixedSubmodule`. For the component reduction in diagram folding, see
-V. Kac, *Infinite-Dimensional Lie Algebras*, third edition, §§7.8–7.9.
+The fixed carrier is {name}`LieHom.fixedSubalgebra`, whose underlying module is Mathlib's
+{name}`LinearMap.fixedSubmodule`. For the component reduction in diagram folding, see
+V. Kac, _Infinite-Dimensional Lie Algebras_, third edition, §§7.8–7.9.
 -/
 
 public section
@@ -57,7 +59,7 @@ def returnMap (f : ∀ i : Fin n, L i.castSucc →ₗ⁅R⁆ L i.succ)
     returnMap f g x = g (transport f (Fin.last n) x) := (rfl)
 
 /-- If all arrows are bijective, the return map is bijective, so it defines a return
-Lie automorphism via `LieEquiv.ofBijective`. -/
+Lie automorphism via {name}`LieEquiv.ofBijective`. -/
 theorem returnMap_bijective (f : ∀ i : Fin n, L i.castSucc →ₗ⁅R⁆ L i.succ)
     (g : L (Fin.last n) →ₗ⁅R⁆ L 0) (hf : ∀ i, Function.Bijective (f i))
     (hg : Function.Bijective g) : Function.Bijective (returnMap f g) := by

@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Algebra.Lie.Basis.Root
 public import TauCeti.Algebra.Lie.Weights.Chevalley.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructing Chevalley systems from a Lie-algebra basis
 
 Let a Cartan-inverting automorphism act on a normalised root-vector system by
-`ω (x α) = c α • x (-α)`. If `-c α` is a square, rescaling `x α` makes the action equal to the
-signed Chevalley involution. This file reduces that square condition to the simple roots via
-`RootPairing.Base.induction_add`.
+$`\omega(x(\alpha)) = c(\alpha) \cdot x(-\alpha)`. If $`-c \alpha` is a square, rescaling
+$`x \alpha` makes the action equal to the signed Chevalley involution. This file reduces that square
+condition to the simple roots via {name}`RootPairing.Base.induction_add`.
 
-For a `LieAlgebra.Basis` whose simple generators satisfy `ω(eᵢ) = -fᵢ`, write a normalised simple
-root vector as `x αᵢ = aᵢ eᵢ`. Its opposite is `aᵢ⁻¹ fᵢ`, so `c αᵢ = -aᵢ²`. Thus the simple-root
-square condition holds automatically and a Chevalley system exists over the ground field.
+For a {name}`LieAlgebra.Basis` whose simple generators satisfy $`\omega(e_i) = -f_i`, write a
+normalised simple root vector as $`x \alpha_i = a_i e_i`. Its opposite is $`a_i^{-1} f_i`, so
+$`c \alpha_i = -a_i^2`. Thus the simple-root square condition holds automatically and a Chevalley
+system exists over the ground field.
 
 ## Main results
 
-* `TauCeti.IsSl2System.isSquare_neg_of_forall_mem_base`: square classes propagate from the simple
-  roots to every root.
-* `TauCeti.IsSl2System.isSquare_neg_on_lieBasis_base`: a basis exchanged by the automorphism gives
-  the required square class at each simple root.
-* `TauCeti.IsSl2System.exists_isChevalleySystem_of_lieBasis`: such a basis produces a Chevalley
-  system over the ground field.
-* `TauCeti.IsChevalleySystem.simple_eq_or_eq_neg_of_lieBasis`: a Chevalley system for the same
-  involution agrees with the basis at each simple root up to one simultaneous sign.
-* `TauCeti.IsChevalleySystem.exists_isChevalleySystem_simple_eq_lieBasis`: changing signs, a
-  Chevalley system for that involution can be made to agree with the basis at every simple root.
+* {forward}`TauCeti.IsSl2System.isSquare_neg_of_forall_mem_base`: square classes propagate from the
+  simple roots to every root.
+* {forward}`TauCeti.IsSl2System.isSquare_neg_on_lieBasis_base`: a basis exchanged by the
+  automorphism gives the required square class at each simple root.
+* {forward}`TauCeti.IsSl2System.exists_isChevalleySystem_of_lieBasis`: such a basis produces a
+  Chevalley system over the ground field.
+* {forward}`TauCeti.IsChevalleySystem.simple_eq_or_eq_neg_of_lieBasis`: a Chevalley system for the
+  same involution agrees with the basis at each simple root up to one simultaneous sign.
+* {forward}`TauCeti.IsChevalleySystem.exists_isChevalleySystem_simple_eq_lieBasis`: changing signs,
+  a Chevalley system for that involution can be made to agree with the basis at every simple root.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
 -/
 
 public section
@@ -163,8 +167,9 @@ theorem isSquare_neg_on_lieBasis_base
   rw [hscalar]
   exact ⟨a, by ring⟩
 
-/-- A basis exchanged by a Cartan-inverting automorphism produces a Chevalley system over the
-ground field. The simple-root calculation is propagated to all roots through `b.base`. -/
+/-- A basis exchanged by a Cartan-inverting automorphism produces a Chevalley system over the ground
+field. The simple-root calculation is propagated to all roots through {name}`LieAlgebra.Basis.base`
+of $`b`. -/
 theorem exists_isChevalleySystem_of_lieBasis
     {ι : Type*} [Finite ι] (b : LieAlgebra.Basis ι H)
     (he : ∀ i, omega (b.e i) = -b.f i) :
@@ -228,13 +233,13 @@ theorem simple_eq_or_eq_neg_of_lieBasis
   · have hd_neg : d = -1 := had_eq.symm.trans ha_neg
     exact .inr ⟨by simpa [ha_neg] using ha, by simpa [hd_neg] using hd⟩
 
-/-- **Pinning a Chevalley system to a Lie-algebra basis.** If the automorphism exchanges each
-simple raising generator of `b` with the negative of the matching lowering generator, a sign
-change turns any Chevalley system for it into one whose root vectors at `αᵢ` and `-αᵢ` are exactly
-the generators `eᵢ` and `fᵢ` of `b`.
+/-- *Pinning a Chevalley system to a Lie-algebra basis.* If the automorphism exchanges each simple
+raising generator of {lean}`b` with the negative of the matching lowering generator, a sign change
+turns any Chevalley system for it into one whose root vectors at $`\alpha_i` and $`-\alpha_i` are
+exactly the generators $`e_i` and $`f_i` of {lean}`b`.
 
 Two Chevalley systems for the same automorphism differ by signs
-(`TauCeti.IsChevalleySystem.eq_or_eq_neg`), so these simple-root equations fix the system only
+({name}`TauCeti.IsChevalleySystem.eq_or_eq_neg`), so these simple-root equations fix the system only
 up to signs at the non-simple roots. -/
 theorem exists_isChevalleySystem_simple_eq_lieBasis
     {ι : Type*} [Fintype ι] (b : LieAlgebra.Basis ι H)

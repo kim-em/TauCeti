@@ -13,61 +13,68 @@ public import TauCeti.Algebra.Lie.Weights.Diagonalizable
 public import TauCeti.Algebra.Lie.Weights.Integrality
 public import TauCeti.Algebra.Lie.Weights.Reflection
 public import TauCeti.LinearAlgebra.Eigenspace.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl invariance of the weight multiplicities of a module
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
-closed field of characteristic zero, let `H` be a Cartan subalgebra and let `M` be a
-finite-dimensional `L`-module. The weight spaces of `M` are honest simultaneous eigenspaces of `H`
-(`TauCeti.genWeightSpace_eq_weightSpace`), so `χ ↦ dim Mχ` counts honest multiplicities. This file
-proves that this multiplicity function is **invariant under the Weyl group** of the root system of
-`H`; in particular the set of weights of `M` is stable under every reflection `s_α`.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over an algebraically
+closed field of characteristic zero, let $`H` be a Cartan subalgebra and let $`M` be a
+finite-dimensional $`L`-module. The weight spaces of $`M` are honest simultaneous eigenspaces of
+$`H` ({name}`TauCeti.genWeightSpace_eq_weightSpace`), so $`\chi \mapsto \dim M_{\chi}` counts honest
+multiplicities. This file proves that this multiplicity function is *invariant under the Weyl group*
+of the root system of $`H`; in particular the set of weights of $`M` is stable under every
+reflection $`s_{\alpha}`.
 
-The proof is the **direct rank-one argument**, not a corollary of Weyl's complete reducibility
+The proof is the *direct rank-one argument*, not a corollary of Weyl's complete reducibility
 theorem. That matters for the order of the development: the highest-weight theory wants Weyl
-invariance of multiplicities *before* complete reducibility for `L`, whose usual proof consumes the
+invariance of multiplicities _before_ complete reducibility for $`L`, whose usual proof consumes the
 weight theory, and routing this statement through complete reducibility would make the dependency
-circular. Only complete reducibility for `sl₂` is used here, through
-`TauCeti.finrank_eigenspace_toEnd_neg`.
+circular. Only complete reducibility for $`sl_2` is used here, through
+{name}`TauCeti.finrank_eigenspace_toEnd_neg`.
 
-The argument, for a root `α` and a linear form `χ`, runs as follows.
+The argument, for a root $`\alpha` and a linear form $`\chi`, runs as follows.
 
-* Cut the `α`-string through `χ` off at both ends: choose indices `p` and `q` beyond the two of
-  interest, with `M_{p α + χ} = M_{q α + χ} = 0`, which is possible because a finite-dimensional
-  module has only finitely many weights (`LieModule.eventually_genWeightSpace_smul_add_eq_bot`).
-  Mathlib's `LieModule.genWeightSpaceChain` is then a module over the `sl₂` triple
-  `(α^∨, eₐ, fₐ)` attached to `α`: it is stable under `H`, and its two cut-off lemmas say exactly
-  that it is stable under `eₐ` and `fₐ`.
-* Inside the string the coroot `α^∨` separates the weights: it acts on `M_{k α + χ}` by
-  `2k + χ(α^∨)`, and these scalars are distinct, so each summand of the string is recovered from a
-  single eigenspace of `α^∨` (`Module.End.biSup_inf_genEigenspace_eq_of_mem`).
-* The `sl₂` engine says the `c`- and `(-c)`-eigenspaces of the Cartan element have equal dimension
-  on the string. Reading that back through the previous step turns it into the equality of the
-  multiplicities at `k α + χ` and at `(-k - χ(α^∨)) α + χ`, whose `k = 0` case is the reflection
-  `s_α χ = χ - χ(α^∨) • α`.
+* Cut the $`\alpha`-string through $`\chi` off at both ends: choose indices $`p` and $`q` beyond the
+  two of interest, with $`M_{p \alpha + \chi} = M_{q \alpha + \chi} = 0`, which is possible because
+  a finite-dimensional module has only finitely many weights
+  ({name}`LieModule.eventually_genWeightSpace_smul_add_eq_bot`). Mathlib's
+  {name}`LieModule.genWeightSpaceChain` is then a module over the $`sl_2` triple
+  $`(\alpha^\vee, e_a, f_a)` attached to $`\alpha`: it is stable under $`H`, and its two cut-off
+  lemmas say exactly that it is stable under $`e_a` and $`f_a`.
+* Inside the string the coroot $`\alpha^\vee` separates the weights: it acts on
+  $`M_{k \alpha + \chi}` by $`2k + \chi(\alpha^\vee)`, and these scalars are distinct, so each
+  summand of the string is recovered from a single eigenspace of $`\alpha^\vee`
+  ({name}`Module.End.biSup_inf_genEigenspace_eq_of_mem`).
+* The $`sl_2` engine says the $`c`- and $`(-c)`-eigenspaces of the Cartan element have equal
+  dimension on the string. Reading that back through the previous step turns it into the equality of
+  the multiplicities at $`k \alpha + \chi` and at $`(-k - \chi(\alpha^\vee)) \alpha + \chi`, whose
+  $`k = 0` case is the reflection $`s_{\alpha} \chi = \chi - \chi(\alpha^\vee) \cdot \alpha`.
 
-Integrality of `χ(α^∨)` enters only to know that the reflected form lies on the string at all; when
-it fails, neither form is a weight and both multiplicities are zero, by
-`TauCeti.genWeightSpaceOf_coroot_eq_bot_of_forall_ne_intCast`.
+Integrality of $`\chi(\alpha^\vee)` enters only to know that the reflected form lies on the string
+at all; when it fails, neither form is a weight and both multiplicities are zero, by
+{name}`TauCeti.genWeightSpaceOf_coroot_eq_bot_of_forall_ne_intCast`.
 
 ## Main results
 
-* `TauCeti.finrank_weightSpace_neg_sub_zsmul_add`: the multiplicities along an `α`-string are
-  symmetric about the midpoint of the reflection.
-* `TauCeti.finrank_weightSpace_sub_apply_coroot_smul`: **the reflection `s_α` preserves weight
-  multiplicities**, with no integrality hypothesis.
-* `TauCeti.weightSpace_sub_apply_coroot_smul_eq_bot_iff`: consequently the set of weights of `M` is
-  stable under the reflections.
-* `TauCeti.finrank_weightSpace_weylGroup_smul`: **Weyl invariance.** The multiplicity function on
-  the dual `Module.Dual K H` is invariant under the whole Weyl group of
-  `LieAlgebra.IsKilling.rootSystem H`, and `TauCeti.weightSpace_weylGroup_smul_eq_bot_iff` records
-  the resulting stability of the set of weights, and
-  `TauCeti.genWeightSpace_weylGroup_smul_ne_bot_of_ne_bot` states it for generalized weight spaces.
+* {forward}`TauCeti.finrank_weightSpace_neg_sub_zsmul_add`: the multiplicities along an
+  $`\alpha`-string are symmetric about the midpoint of the reflection.
+* {forward}`TauCeti.finrank_weightSpace_sub_apply_coroot_smul`: *the reflection $`s_{\alpha}`
+  preserves weight multiplicities*, with no integrality hypothesis.
+* {forward}`TauCeti.weightSpace_sub_apply_coroot_smul_eq_bot_iff`: consequently the set of weights
+  of $`M` is stable under the reflections.
+* {forward}`TauCeti.finrank_weightSpace_weylGroup_smul`: *Weyl invariance.* The multiplicity
+  function on the dual {name}`Module.Dual` of $`H` over $`K` is invariant under the whole Weyl group
+  of the root system {name}`LieAlgebra.IsKilling.rootSystem` of $`H`, and
+  {forward}`TauCeti.weightSpace_weylGroup_smul_eq_bot_iff` records the resulting stability of the
+  set of weights, and {forward}`TauCeti.genWeightSpace_weylGroup_smul_ne_bot_of_ne_bot` states it
+  for generalized weight spaces.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §21.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §21.2.
 -/
 
 public section
@@ -94,13 +101,13 @@ private theorem weightSpace_eq_bot_iff_finrank_eq_zero (ψ : H → K) :
   rw [← LieSubmodule.toSubmodule_eq_bot, ← Submodule.finrank_eq_zero,
     LieSubmodule.finrank_toSubmodule]
 
-/-! ### The `α`-string as a module over the `sl₂` triple attached to `α` -/
+/-! ### The $`\alpha`-string as a module over the $`sl_2` triple attached to $`\alpha` -/
 
 omit [IsAlgClosed K] [IsKilling K L] [FiniteDimensional K L] in
-/-- **Cutting a weight chain off beyond a given index.** Along a nonzero direction `β` the weight
-spaces `M_{j β + χ}` vanish for all large `j`, a finite-dimensional module having only finitely
-many weights. This is the `ℤ`-indexed form, beyond an arbitrary bound `b`, of Mathlib's
-`LieModule.eventually_genWeightSpace_smul_add_eq_bot`. -/
+/-- *Cutting a weight chain off beyond a given index.* Along a nonzero direction {lean}`β` the
+weight spaces $`M_{j \beta + \chi}` vanish for all large $`j`, a finite-dimensional module having
+only finitely many weights. This is the $`\mathbb{Z}`-indexed form, beyond an arbitrary bound
+{lean}`b`, of Mathlib's {name}`LieModule.eventually_genWeightSpace_smul_add_eq_bot`. -/
 private theorem exists_lt_genWeightSpace_zsmul_add_eq_bot {β : H → K} (hβ : β ≠ 0) (χ : H → K)
     (b : ℤ) : ∃ j : ℤ, b < j ∧ genWeightSpace M (j • β + χ) = ⊥ := by
   obtain ⟨j, hj, hj'⟩ :=
@@ -113,15 +120,16 @@ section Chain
 
 variable {α : Weight K H L} {χ : H → K} {p q : ℤ} {h e f : L}
 
-/-- **A cut-off root string is a module over the `sl₂` triple attached to the root.** If the weight
-spaces at the two ends `p` and `q` of the `α`-string through `χ` vanish, then Mathlib's
-`LieModule.genWeightSpaceChain M α χ p q` is stable under the raising and lowering elements of an
-`sl₂` triple `(h, e, f)` with `e` in the root space of `α` and `f` in that of `-α`, by the two
-cut-off lemmas `LieModule.lie_mem_genWeightSpaceChain_of_genWeightSpace_eq_bot_left` and
-`..._right`, and so is a Lie submodule for the subalgebra generated by the triple.
+/-- *A cut-off root string is a module over the $`sl_2` triple attached to the root.* If the weight
+spaces at the two ends {lean}`p` and {lean}`q` of the {lean}`α`-string through {lean}`χ` vanish,
+then Mathlib's {lean}`LieModule.genWeightSpaceChain M α χ p q` is stable under the raising and
+lowering elements of an $`sl_2` triple $`(h, e, f)` with {lean}`e` in the root space of {lean}`α`
+and {lean}`f` in that of $`-\alpha`, by the two cut-off lemmas
+{name}`LieModule.lie_mem_genWeightSpaceChain_of_genWeightSpace_eq_bot_left` and {name}`LieModule`,
+and so is a Lie submodule for the subalgebra generated by the triple.
 
 Its underlying submodule is the chain itself, recorded in
-`TauCeti.chainSl2LieSubmodule_toSubmodule`. -/
+{forward}`TauCeti.chainSl2LieSubmodule_toSubmodule`. -/
 private def chainSl2LieSubmodule (ht : IsSl2Triple h e f) (he : e ∈ rootSpace H α)
     (hf : f ∈ rootSpace H (-α)) (hp : genWeightSpace M (p • ⇑α + χ) = ⊥)
     (hq : genWeightSpace M (q • ⇑α + χ) = ⊥) :
@@ -132,7 +140,7 @@ private def chainSl2LieSubmodule (ht : IsSl2Triple h e f) (he : e ∈ rootSpace 
 
 omit [CharZero K] [IsAlgClosed K] [IsKilling K L] [FiniteDimensional K L]
   [FiniteDimensional K M] in
-/-- The submodule underlying `TauCeti.chainSl2LieSubmodule` is the weight chain itself. -/
+/-- The submodule underlying {name}`TauCeti.chainSl2LieSubmodule` is the weight chain itself. -/
 private theorem chainSl2LieSubmodule_toSubmodule (ht : IsSl2Triple h e f) (he : e ∈ rootSpace H α)
     (hf : f ∈ rootSpace H (-α)) (hp : genWeightSpace M (p • ⇑α + χ) = ⊥)
     (hq : genWeightSpace M (q • ⇑α + χ) = ⊥) :
@@ -140,11 +148,11 @@ private theorem chainSl2LieSubmodule_toSubmodule (ht : IsSl2Triple h e f) (he : 
       (genWeightSpaceChain M (⇑α) χ p q).toSubmodule :=
   ht.lieSubmoduleOfStable_toSubmodule _ _ _
 
-/-- **A weight space of a cut-off string is an eigenspace of the coroot on the string.** The coroot
-`α^∨` acts on `M_{j α + χ}` by the scalar `2 j + n`, where `n = χ(α^∨)`, and these scalars are
-distinct along the string; so each summand of the string is exactly the corresponding eigenspace of
-the restriction of `α^∨` to the string (`Module.End.biSup_inf_genEigenspace_eq_of_mem`), and in
-particular has its dimension. -/
+/-- *A weight space of a cut-off string is an eigenspace of the coroot on the string.* The coroot
+$`\alpha^\vee` acts on $`M_{j \alpha + \chi}` by the scalar $`2 j + n`, where
+$`n = \chi(\alpha^\vee)`, and these scalars are distinct along the string; so each summand of the
+string is exactly the corresponding eigenspace of the restriction of $`\alpha^\vee` to the string
+({name}`Module.End.biSup_inf_genEigenspace_eq_of_mem`), and in particular has its dimension. -/
 private theorem finrank_weightSpace_eq_finrank_eigenspace_restrict {n : ℤ} (hα : α.IsNonZero)
     (hn : χ (IsKilling.coroot α) = (n : K)) {N : Submodule K M}
     (hN : N = (genWeightSpaceChain M (⇑α) χ p q).toSubmodule)
@@ -182,14 +190,14 @@ end Chain
 
 /-! ### Reflection symmetry of the multiplicities -/
 
-/-- **Reflection symmetry of the weight multiplicities along a root string.** Let `α` be a weight
-of `L` and let `χ` be a function on the Cartan subalgebra whose value on the coroot `α^∨` is the
-integer `n`. Then along the whole `α`-string through `χ`, the multiplicities are symmetric about
-the midpoint of the reflection: the weight spaces at `(-k - n) • α + χ` and at `k • α + χ` have the
-same dimension.
+/-- *Reflection symmetry of the weight multiplicities along a root string.* Let {lean}`α` be a
+weight of {lean}`L` and let {lean}`χ` be a function on the Cartan subalgebra whose value on the
+coroot $`\alpha^\vee` is the integer {lean}`n`. Then along the whole {lean}`α`-string through
+{lean}`χ`, the multiplicities are symmetric about the midpoint of the reflection: the weight spaces
+at $`(-k - n) \cdot \alpha + \chi` and at $`k \cdot \alpha + \chi` have the same dimension.
 
-For `k = 0` this is the reflection `s_α χ = χ - χ(α^∨) • α`, which is
-`TauCeti.finrank_weightSpace_sub_apply_coroot_smul` below. -/
+For $`k = 0` this is the reflection $`s_{\alpha} \chi = \chi - \chi(\alpha^\vee) \cdot \alpha`,
+which is {forward}`TauCeti.finrank_weightSpace_sub_apply_coroot_smul` below. -/
 theorem finrank_weightSpace_neg_sub_zsmul_add {α : Weight K H L} {χ : H → K} {n : ℤ}
     (hn : χ (IsKilling.coroot α) = (n : K)) (k : ℤ) :
     finrank K (weightSpace M ((-k - n) • ⇑α + χ)) = finrank K (weightSpace M (k • ⇑α + χ)) := by
@@ -241,9 +249,9 @@ theorem finrank_weightSpace_neg_sub_zsmul_add {α : Weight K H L} {χ : H → K}
     finrank_weightSpace_eq_finrank_eigenspace_restrict hα hn hN'S hA hmemk,
     heigen, ← hsym]
 
-/-- A form taking a non-integral value on the coroot `α^∨` is not a weight: it fails integrality,
-`TauCeti.genWeightSpaceOf_coroot_eq_bot_of_forall_ne_intCast`, already for the single operator
-`α^∨`. -/
+/-- A form taking a non-integral value on the coroot $`\alpha^\vee` is not a weight: it fails
+integrality, {name}`TauCeti.genWeightSpaceOf_coroot_eq_bot_of_forall_ne_intCast`, already for the
+single operator $`\alpha^\vee`. -/
 private theorem weightSpace_eq_bot_of_forall_apply_coroot_ne_intCast (α : Weight K H L)
     {ψ : H → K} (hψ : ∀ z : ℤ, ψ (IsKilling.coroot α) ≠ (z : K)) :
     weightSpace M ψ = ⊥ :=
@@ -251,13 +259,14 @@ private theorem weightSpace_eq_bot_of_forall_apply_coroot_ne_intCast (α : Weigh
     (genWeightSpace_le_genWeightSpaceOf M (IsKilling.coroot α) ψ).trans_eq
       (genWeightSpaceOf_coroot_eq_bot_of_forall_ne_intCast hψ)
 
-/-- **The reflection in a root preserves weight multiplicities.** For a weight `α` of a
-Killing-semisimple Lie algebra and any function `χ` on the Cartan subalgebra, the weight spaces of
-a finite-dimensional module at `χ` and at its reflection `s_α χ = χ - χ(α^∨) • α` have the same
-dimension.
+/-- *The reflection in a root preserves weight multiplicities.* For a weight {lean}`α` of a
+Killing-semisimple Lie algebra and any function {lean}`χ` on the Cartan subalgebra, the weight
+spaces of a finite-dimensional module at {lean}`χ` and at its reflection
+$`s_{\alpha} \chi = \chi - \chi(\alpha^\vee) \cdot \alpha` have the same dimension.
 
-No integrality hypothesis is needed: if `χ(α^∨)` is not an integer then neither `χ` nor `s_α χ` is
-a weight of `M`, both weight spaces are trivial, and the statement is `0 = 0`. -/
+No integrality hypothesis is needed: if $`\chi(\alpha^\vee)` is not an integer then neither
+{lean}`χ` nor $`s_{\alpha} \chi` is a weight of {lean}`M`, both weight spaces are trivial, and the
+statement is $`0 = 0`. -/
 @[simp] theorem finrank_weightSpace_sub_apply_coroot_smul (α : Weight K H L) (χ : H → K) :
     finrank K (weightSpace M (χ - χ (IsKilling.coroot α) • ⇑α)) =
       finrank K (weightSpace M χ) := by
@@ -292,8 +301,8 @@ a weight of `M`, both weight spaces are trivial, and the statement is `0 = 0`. -
     rw [weightSpace_eq_bot_of_forall_apply_coroot_ne_intCast α hint,
       weightSpace_eq_bot_of_forall_apply_coroot_ne_intCast α hint']
 
-/-- **The set of weights is stable under the reflections.** A form `χ` on the Cartan subalgebra is
-a weight of a finite-dimensional module exactly when its reflection `s_α χ` is. -/
+/-- *The set of weights is stable under the reflections.* A form {lean}`χ` on the Cartan subalgebra
+is a weight of a finite-dimensional module exactly when its reflection $`s_{\alpha} \chi` is. -/
 @[simp] theorem weightSpace_sub_apply_coroot_smul_eq_bot_iff (α : Weight K H L) (χ : H → K) :
     weightSpace M (χ - χ (IsKilling.coroot α) • ⇑α) = ⊥ ↔ weightSpace M χ = ⊥ := by
   rw [weightSpace_eq_bot_iff_finrank_eq_zero, weightSpace_eq_bot_iff_finrank_eq_zero,
@@ -301,7 +310,7 @@ a weight of a finite-dimensional module exactly when its reflection `s_α χ` is
 
 /-! ### Invariance under the Weyl group -/
 
-/-- **The reflections of the root system preserve weight multiplicities.** -/
+/-- *The reflections of the root system preserve weight multiplicities.* -/
 @[simp] theorem finrank_weightSpace_rootSystem_reflection (i : H.root) (χ : Dual K H) :
     finrank K (weightSpace M ⇑((IsKilling.rootSystem H).reflection i χ)) =
       finrank K (weightSpace M ⇑χ) := by
@@ -319,31 +328,31 @@ private theorem finrank_weightSpace_weylGroup_smul_of_mem
   | one => rw [one_smul]
   | mul x y _ _ ihx ihy => rw [mul_smul, ihx, ihy]
 
-/-- **Weyl invariance of the weight multiplicities.** For a finite-dimensional module `M` over a
-Killing-semisimple Lie algebra, the function `χ ↦ dim Mχ` on the dual `Module.Dual K H` is
-invariant under the Weyl group of the root system of `H`.
+/-- *Weyl invariance of the weight multiplicities.* For a finite-dimensional module {lean}`M` over a
+Killing-semisimple Lie algebra, the function $`\chi \mapsto \dim M_{\chi}` on the dual
+{lean}`Module.Dual K H` is invariant under the Weyl group of the root system of {lean}`H`.
 
 This is the direct, rank-one proof: it descends through
-`TauCeti.finrank_weightSpace_sub_apply_coroot_smul` to the `sl₂` triple attached to each root, and
-so is available before — and independently of — Weyl's complete reducibility theorem. -/
+{name}`TauCeti.finrank_weightSpace_sub_apply_coroot_smul` to the $`sl_2` triple attached to each
+root, and so is available before — and independently of — Weyl's complete reducibility theorem. -/
 @[simp] theorem finrank_weightSpace_weylGroup_smul
     (w : (IsKilling.rootSystem H).weylGroup) (χ : Dual K H) :
     finrank K (weightSpace M ⇑(w • χ)) = finrank K (weightSpace M ⇑χ) :=
   finrank_weightSpace_weylGroup_smul_of_mem w.property χ
 
-/-- **The set of weights is stable under the Weyl group.** A form `χ` on the Cartan subalgebra is
-a weight of a finite-dimensional module exactly when its translate `w • χ` under an element of the
-Weyl group is. -/
+/-- *The set of weights is stable under the Weyl group.* A form {lean}`χ` on the Cartan subalgebra
+is a weight of a finite-dimensional module exactly when its translate $`w \cdot \chi` under an
+element of the Weyl group is. -/
 @[simp] theorem weightSpace_weylGroup_smul_eq_bot_iff
     (w : (IsKilling.rootSystem H).weylGroup) (χ : Dual K H) :
     weightSpace M ⇑(w • χ) = ⊥ ↔ weightSpace M ⇑χ = ⊥ := by
   rw [weightSpace_eq_bot_iff_finrank_eq_zero, weightSpace_eq_bot_iff_finrank_eq_zero,
     finrank_weightSpace_weylGroup_smul]
 
-/-- **The weights of a finite-dimensional module are stable under the Weyl group**, stated for
-generalized weight spaces: if a linear form is a weight of `M`, so is each of its Weyl translates.
-This is `TauCeti.weightSpace_weylGroup_smul_eq_bot_iff`, read through
-`TauCeti.genWeightSpace_eq_weightSpace`. -/
+/-- *The weights of a finite-dimensional module are stable under the Weyl group*, stated for
+generalized weight spaces: if a linear form is a weight of {lean}`M`, so is each of its Weyl
+translates. This is {name}`TauCeti.weightSpace_weylGroup_smul_eq_bot_iff`, read through
+{name}`TauCeti.genWeightSpace_eq_weightSpace`. -/
 theorem genWeightSpace_weylGroup_smul_ne_bot_of_ne_bot (w : (IsKilling.rootSystem H).weylGroup)
     {χ : Dual K H} (h : genWeightSpace M (χ : H → K) ≠ ⊥) :
     genWeightSpace M ((w • χ : Dual K H) : H → K) ≠ ⊥ := by

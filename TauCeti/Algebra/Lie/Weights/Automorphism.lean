@@ -9,55 +9,63 @@ public import TauCeti.Algebra.Lie.Sl2.Basic
 public import TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism
 public import TauCeti.Algebra.Lie.Subalgebra.Automorphism
 public import TauCeti.Algebra.Lie.Weights.Sl2System
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms normalising a Cartan subalgebra
 
-Let `σ` be an automorphism of a Lie algebra `L` which normalises a nilpotent subalgebra `H`, in
-the sense that `H.map σ = H`. Then Mathlib's `LieEquiv.ofSubalgebras` restricts `σ` to an
-automorphism `σ|H` of `H`, and it carries the root space of `χ : H → R` onto the root space of
-`χ ∘ (σ|H)⁻¹`: root-space membership is the condition `∀ y, ∃ k, ((ad y - χ y) ^ k) z = 0`, and it
-is transported by rewriting `y` as `σ (σ⁻¹ y)`. So `σ` permutes the weights, and in the Killing
-setting it also transports the `sl₂` data attached to a root, sending the coroot of `α` to the
-coroot of the permuted root and a normalised system of root vectors to a normalised system again.
+Let $`\sigma` be an automorphism of a Lie algebra $`L` which normalises a nilpotent subalgebra $`H`,
+in the sense that $`H.map(\sigma) = H`. Then Mathlib's {name}`LieEquiv.ofSubalgebras` restricts
+$`\sigma` to an automorphism $`\sigma|H` of $`H`, and it carries the root space of $`\chi : H \to R`
+onto the root space of $`\chi \circ (\sigma|H)^{-1}`: root-space membership is the condition
+$`\forall y, \exists k, ((\operatorname{ad}(y) - \chi(y))^k)(z) = 0`, and it is transported by
+rewriting $`y` as $`\sigma(\sigma^{-1}(y))`. So $`\sigma` permutes the weights, and in the Killing
+setting it also transports the $`sl_2` data attached to a root, sending the coroot of $`\alpha` to
+the coroot of the permuted root and a normalised system of root vectors to a normalised system
+again.
 
 This is the input the diagram automorphisms of a split semisimple Lie algebra need. A graph
 symmetry of the Dynkin diagram is realised on the Serre presentation as an automorphism permuting
 the Chevalley generators, hence normalising the Cartan subalgebra they span, and the
 Chevalley--Demazure construction has to know what it does to the remaining root vectors.
 
-The Weyl automorphism `TauCeti.weylAut` of an `sl₂` triple also permutes root spaces, by
-`TauCeti.weylAut_map_rootSpace`, which is proved directly from the exponential formula. For the
-triple `(α^∨, x α, x (-α))` of a normalised system of root vectors, the Weyl automorphism acts on
-`H` by the coreflection `y ↦ y - α(y) α^∨`, so it normalises `H` and the induced permutation of the
-weights is the reflection `s_α`.
+The Weyl automorphism {name}`TauCeti.weylAut` of an $`sl_2` triple also permutes root spaces, by
+{name}`TauCeti.weylAut_map_rootSpace`, which is proved directly from the exponential formula. For
+the triple $`(\alpha^\vee, x(\alpha), x(-\alpha))` of a normalised system of root vectors, the Weyl
+automorphism acts on $`H` by the coreflection $`y \mapsto y - \alpha(y) \alpha^\vee`, so it
+normalises $`H` and the induced permutation of the weights is the reflection $`s_{\alpha}`.
 
 ## Main definitions
 
-* `TauCeti.weightPerm`: the induced permutation of the weights of `H` acting on `L`.
+* {forward}`TauCeti.weightPerm`: the induced permutation of the weights of $`H` acting on $`L`.
 
 ## Main results
 
-* `TauCeti.map_mem_rootSpace` and `TauCeti.map_rootSpace_eq`: a normalising automorphism carries
-  the root space of `χ` onto the root space of `χ ∘ (σ|H)⁻¹`.
-* `TauCeti.weightPerm_neg`: the induced permutation commutes with negation of weights.
-* `TauCeti.weightPerm_eq_neg`: an automorphism acting by `-1` on `H` inverts every weight.
-* `TauCeti.map_coroot_weightPerm`: a normalising automorphism sends the coroot of a root to the
-  coroot of the permuted root.
-* `TauCeti.IsSl2System.map`: the family obtained by transporting a normalised system of root
-  vectors along a normalising automorphism is again a normalised system.
-* `TauCeti.IsSl2System.exists_map_eq_smul`: a normalising automorphism scales each root vector,
-  and `TauCeti.IsSl2System.mul_eq_one_of_map_eq_smul`: the scalars at `α` and `-α` are inverse.
-* `TauCeti.IsSl2System.weylAut_apply_coe`: the Weyl automorphism of the triple of a root acts on
-  the Cartan subalgebra by the coreflection.
-* `TauCeti.IsSl2System.map_weylAut_eq_self`: it normalises the Cartan subalgebra.
-* `TauCeti.IsSl2System.weightPerm_weylAut_apply`: it permutes the weights by the reflection in the
-  root.
+* {forward}`TauCeti.map_mem_rootSpace` and {forward}`TauCeti.map_rootSpace_eq`: a normalising
+  automorphism carries the root space of $`\chi` onto the root space of
+  $`\chi \circ (\sigma|H)^{-1}`.
+* {forward}`TauCeti.weightPerm_neg`: the induced permutation commutes with negation of weights.
+* {forward}`TauCeti.weightPerm_eq_neg`: an automorphism acting by $`-1` on $`H` inverts every
+  weight.
+* {forward}`TauCeti.map_coroot_weightPerm`: a normalising automorphism sends the coroot of a root to
+  the coroot of the permuted root.
+* {forward}`TauCeti.IsSl2System.map`: the family obtained by transporting a normalised system of
+  root vectors along a normalising automorphism is again a normalised system.
+* {forward}`TauCeti.IsSl2System.exists_map_eq_smul`: a normalising automorphism scales each root
+  vector, and {forward}`TauCeti.IsSl2System.mul_eq_one_of_map_eq_smul`: the scalars at $`\alpha` and
+  $`-\alpha` are inverse.
+* {forward}`TauCeti.IsSl2System.weylAut_apply_coe`: the Weyl automorphism of the triple of a root
+  acts on the Cartan subalgebra by the coreflection.
+* {forward}`TauCeti.IsSl2System.map_weylAut_eq_self`: it normalises the Cartan subalgebra.
+* {forward}`TauCeti.IsSl2System.weightPerm_weylAut_apply`: it permutes the weights by the reflection
+  in the root.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §16.5.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §16.5.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -73,8 +81,8 @@ section RootSpace
 variable {R : Type u} {L : Type v} [CommRing R] [LieRing L] [LieAlgebra R L]
   {H : LieSubalgebra R L}
 
-/-- A normalising automorphism intertwines the two `H`-endomorphisms cutting out the root spaces of
-`χ` and of `χ ∘ (σ|H)⁻¹`. -/
+/-- A normalising automorphism intertwines the two {lean}`H`-endomorphisms cutting out the root
+spaces of {lean}`χ` and of $`\chi \circ (\sigma|H)^{-1}`. -/
 private theorem comp_sub_smul_one (σ : L ≃ₗ⁅R⁆ L) (hσ : H.map (σ : L →ₗ⁅R⁆ L) = H)
     (χ : H → R) (y : H) :
     (toEnd R H L y - (χ ∘ (σ.ofSubalgebras H H hσ).symm) y • (1 : Module.End R L)) ∘ₗ
@@ -90,8 +98,8 @@ private theorem comp_sub_smul_one (σ : L ≃ₗ⁅R⁆ L) (hσ : H.map (σ : L 
 
 variable [LieRing.IsNilpotent H] (σ : L ≃ₗ⁅R⁆ L) (hσ : H.map (σ : L →ₗ⁅R⁆ L) = H)
 
-/-- A normalising automorphism carries the root space of `χ` into the root space of the weight
-`χ ∘ (σ|H)⁻¹` obtained by precomposing with the inverse of its restriction. -/
+/-- A normalising automorphism carries the root space of {lean}`χ` into the root space of the weight
+$`\chi \circ (\sigma|H)^{-1}` obtained by precomposing with the inverse of its restriction. -/
 theorem map_mem_rootSpace {χ : H → R} {z : L} (hz : z ∈ rootSpace H χ) :
     σ z ∈ rootSpace H (χ ∘ (σ.ofSubalgebras H H hσ).symm) := by
   rw [rootSpace, mem_genWeightSpace] at hz ⊢
@@ -101,9 +109,9 @@ theorem map_mem_rootSpace {χ : H → R} {z : L} (hz : z ∈ rootSpace H χ) :
   simpa [hk] using LinearMap.congr_fun
     (Module.End.commute_pow_left_of_commute (comp_sub_smul_one σ hσ χ y) k) z
 
-/-- A normalising automorphism carries the root space of `χ` **onto** the root space of
-`χ ∘ (σ|H)⁻¹`: the inverse automorphism normalises `H` too, and transports the second root space
-back into the first. -/
+/-- A normalising automorphism carries the root space of {lean}`χ` *onto* the root space of
+$`\chi \circ (\sigma|H)^{-1}`: the inverse automorphism normalises {lean}`H` too, and transports the
+second root space back into the first. -/
 theorem map_rootSpace_eq (χ : H → R) :
     (rootSpace H χ).toSubmodule.map (σ.toLinearEquiv : L →ₗ[R] L) =
       (rootSpace H (χ ∘ (σ.ofSubalgebras H H hσ).symm)).toSubmodule := by
@@ -120,7 +128,8 @@ theorem map_rootSpace_eq (χ : H → R) :
       ((LieSubalgebra.map_symm_eq_iff σ).2 hσ) hw
     rwa [hcomp] at h
 
-/-- The root space of `χ ∘ (σ|H)⁻¹` is nonzero whenever the root space of `χ` is. -/
+/-- The root space of $`\chi \circ (\sigma|H)^{-1}` is nonzero whenever the root space of {lean}`χ`
+is. -/
 private theorem genWeightSpace_comp_ofSubalgebras_symm_ne_bot (χ : Weight R H L) :
     genWeightSpace L ((χ : H → R) ∘ (σ.ofSubalgebras H H hσ).symm) ≠ ⊥ := by
   obtain ⟨z, hz, hz₀⟩ := χ.exists_ne_zero
@@ -130,14 +139,14 @@ private theorem genWeightSpace_comp_ofSubalgebras_symm_ne_bot (χ : Weight R H L
   rw [hbot, LieSubmodule.mem_bot] at hmem
   exact hz₀ (by simpa using congrArg σ.symm hmem)
 
-/-- The weight of `H` acting on `L` obtained from `χ` by precomposing with the inverse of the
-restriction of a normalising automorphism. -/
+/-- The weight of {lean}`H` acting on {lean}`L` obtained from {lean}`χ` by precomposing with the
+inverse of the restriction of a normalising automorphism. -/
 private def weightMap (χ : Weight R H L) : Weight R H L :=
   ⟨(χ : H → R) ∘ (σ.ofSubalgebras H H hσ).symm,
     genWeightSpace_comp_ofSubalgebras_symm_ne_bot σ hσ χ⟩
 
-/-- The permutation of the weights of `H` acting on `L` induced by an automorphism of `L`
-normalising `H`. -/
+/-- The permutation of the weights of {lean}`H` acting on {lean}`L` induced by an automorphism of
+{lean}`L` normalising {lean}`H`. -/
 def weightPerm : Equiv.Perm (Weight R H L) where
   toFun := weightMap σ hσ
   invFun := weightMap σ.symm ((LieSubalgebra.map_symm_eq_iff σ).2 hσ)
@@ -164,7 +173,7 @@ theorem weightPerm_symm :
       weightPerm σ.symm ((LieSubalgebra.map_symm_eq_iff σ).2 hσ) :=
   Equiv.ext fun _ => rfl
 
-/-- The inverse of the induced permutation precomposes a weight with the restriction of `σ`
+/-- The inverse of the induced permutation precomposes a weight with the restriction of {lean}`σ`
 itself. -/
 @[simp]
 theorem coe_weightPerm_symm (χ : Weight R H L) :
@@ -232,9 +241,9 @@ variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
 
 variable (ω : L ≃ₗ⁅K⁆ L) (hω : ∀ y ∈ H, ω y = -y)
 
-/-- **An automorphism acting by `-1` on the Cartan subalgebra inverts every weight.** The induced
-permutation of the weights is negation, so the automorphism carries the root space of `α` onto the
-root space of `-α`. -/
+/-- *An automorphism acting by $`-1` on the Cartan subalgebra inverts every weight.* The induced
+permutation of the weights is negation, so the automorphism carries the root space of {lean}`α` onto
+the root space of $`-\alpha`. -/
 theorem weightPerm_eq_neg (α : Weight K H L) :
     weightPerm ω (LieSubalgebra.map_eq_self_of_forall_mem_apply_eq_neg ω hω) α = -α := by
   have hsymm : ∀ y : H, ω.symm (y : L) = -(y : L) := by
@@ -322,11 +331,11 @@ variable {x : Weight K H L → L} (hx : IsSl2System x)
 include hx
 
 /-- Transporting a normalised family of root vectors along an automorphism normalising the Cartan
-subalgebra gives a normalised family again: the root vector at `α` is the image of the root vector
-at the preimage of `α`.
+subalgebra gives a normalised family again: the root vector at $`\alpha` is the image of the root
+vector at the preimage of $`\alpha`.
 
 The normalisation survives because a normalising automorphism sends the coroot of a root to the
-coroot of the permuted root, by `TauCeti.map_coroot_weightPerm`. -/
+coroot of the permuted root, by {name}`TauCeti.map_coroot_weightPerm`. -/
 theorem map : IsSl2System fun α => σ (x ((weightPerm σ hσ).symm α)) where
   mem_rootSpace α := by
     have h := map_mem_rootSpace_weightPerm σ hσ
@@ -339,16 +348,17 @@ theorem map : IsSl2System fun α => σ (x ((weightPerm σ hσ).symm α)) where
   eq_zero_of_isZero α hα := by
     rw [hx.eq_zero_of_isZero _ ((weightPerm_symm_isZero_iff σ hσ).mpr hα), map_zero]
 
-/-- A normalising automorphism scales each root vector: the image of `x α` is a nonzero multiple of
-the root vector at the permuted root, because the root spaces are lines. -/
+/-- A normalising automorphism scales each root vector: the image of {lean}`x α` is a nonzero
+multiple of the root vector at the permuted root, because the root spaces are lines. -/
 theorem exists_map_eq_smul {α : Weight K H L} (hα : α.IsNonZero) :
     ∃ c : K, c ≠ 0 ∧ σ (x α) = c • x (weightPerm σ hσ α) := by
   obtain ⟨c, hc₀, hc⟩ := hx.exists_ne_zero_eq_smul (weightPerm σ hσ α) (hx.map σ hσ)
     (weightPerm_isNonZero σ hσ hα)
   exact ⟨c, hc₀, by rwa [Equiv.symm_apply_apply] at hc⟩
 
-/-- The scalars by which a normalising automorphism scales the root vectors at `α` and at `-α` are
-inverse to one another. This is the only constraint the normalisation imposes on them. -/
+/-- The scalars by which a normalising automorphism scales the root vectors at {lean}`α` and at
+$`-\alpha` are inverse to one another. This is the only constraint the normalisation imposes on
+them. -/
 theorem mul_eq_one_of_map_eq_smul {α : Weight K H L} (hα : α.IsNonZero) {c d : K}
     (hc : σ (x α) = c • x (weightPerm σ hσ α))
     (hd : σ (x (-α)) = d • x (-weightPerm σ hσ α)) : c * d = 1 := by
@@ -375,11 +385,11 @@ variable {x : Weight K H L → L} (hx : IsSl2System x) {α : Weight K H L}
 
 include hx
 
-/-- An element of the Cartan subalgebra acts on the root vector of `α` by `α`. -/
+/-- An element of the Cartan subalgebra acts on the root vector of {lean}`α` by {lean}`α`. -/
 private theorem lie_coe_rootVector (y : H) : ⁅(y : L), x α⁆ = α y • x α :=
   lie_eq_smul_of_mem_rootSpace (hx.mem_rootSpace α) y
 
-/-- An element of the Cartan subalgebra acts on the root vector of `-α` by `-α`. -/
+/-- An element of the Cartan subalgebra acts on the root vector of $`-\alpha` by $`-\alpha`. -/
 private theorem lie_coe_rootVector_neg (y : H) : ⁅(y : L), x (-α)⁆ = -(α y • x (-α)) := by
   simpa using lie_eq_smul_of_mem_rootSpace (hx.mem_rootSpace (-α)) y
 
@@ -399,8 +409,8 @@ namespace IsSl2System
 
 variable {x : Weight K H L → L} (hx : IsSl2System x) {α : Weight K H L} (hα : α.IsNonZero)
 
-/-- **The Weyl automorphism of a root is the coreflection on the Cartan subalgebra.** It sends
-`y ∈ H` to `y - α(y) α^∨`. -/
+/-- *The Weyl automorphism of a root is the coreflection on the Cartan subalgebra.* It sends
+$`y \in H` to $`y - \alpha(y) \alpha^\vee`. -/
 theorem weylAut_apply_coe (y : H) :
     weylAut (hx.isSl2Triple α hα) (hx.isNilpotent_ad_rootVector α).exists_pow_apply_eq_zero
         (hx.isNilpotent_ad_rootVector (-α)).exists_pow_apply_eq_zero y =
@@ -409,7 +419,9 @@ theorem weylAut_apply_coe (y : H) :
     (hx.lie_coe_rootVector_neg y)]
   simp
 
-/-- The coreflection is an involution: the Weyl automorphism sends `y - α(y) α^∨` back to `y`. -/
+/-- The coreflection is an involution: the Weyl automorphism sends $`y - \alpha(y) \alpha^\vee` back
+to {lean}`y`.
+-/
 private theorem weylAut_apply_coe_sub_smul (y : H) :
     weylAut (hx.isSl2Triple α hα) (hx.isNilpotent_ad_rootVector α).exists_pow_apply_eq_zero
         (hx.isNilpotent_ad_rootVector (-α)).exists_pow_apply_eq_zero
@@ -417,7 +429,7 @@ private theorem weylAut_apply_coe_sub_smul (y : H) :
   push_cast
   exact weylAut_apply_sub_smul _ _ _ (hx.lie_coe_rootVector y) (hx.lie_coe_rootVector_neg y)
 
-/-- **The Weyl automorphism of a root normalises the Cartan subalgebra.** -/
+/-- *The Weyl automorphism of a root normalises the Cartan subalgebra.* -/
 theorem map_weylAut_eq_self :
     H.map (weylAut (hx.isSl2Triple α hα) (hx.isNilpotent_ad_rootVector α).exists_pow_apply_eq_zero
       (hx.isNilpotent_ad_rootVector (-α)).exists_pow_apply_eq_zero : L →ₗ⁅K⁆ L) = H := by
@@ -427,8 +439,8 @@ theorem map_weylAut_eq_self :
   · exact ⟨_, Subtype.property (⟨y, hy⟩ - α ⟨y, hy⟩ • coroot α : H),
       hx.weylAut_apply_coe_sub_smul hα ⟨y, hy⟩⟩
 
-/-- **The Weyl automorphism of a root permutes the weights by the reflection in the root**: the
-permuted weight of `β` is `β - β(α^∨) α`. -/
+/-- *The Weyl automorphism of a root permutes the weights by the reflection in the root*: the
+permuted weight of {lean}`β` is $`\beta - \beta(\alpha^\vee) \alpha`. -/
 theorem weightPerm_weylAut_apply (β : Weight K H L) (y : H) :
     weightPerm _ (hx.map_weylAut_eq_self hα) β y = β y - α y * β (coroot α) := by
   have hsymm : ((weylAut (hx.isSl2Triple α hα)

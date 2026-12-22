@@ -8,6 +8,8 @@ module
 import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Submodule.Range
 
+set_option doc.verso true
+
 /-!
 # Cotraces of families of modules
 
@@ -24,7 +26,7 @@ variable (R : Type*) [Semiring R] {J : Type*} (E : J → Type*)
   [∀ j, AddCommMonoid (E j)] [∀ j, Module R (E j)]
   (M : Type*) [AddCommMonoid M] [Module R M]
 
-/-- The intersection of the kernels of all linear maps from `M` to the family `E`. -/
+/-- The intersection of the kernels of all linear maps from {lean}`M` to the family {lean}`E`. -/
 def cotraceFamily : Submodule R M :=
   ⨅ (j : J) (f : M →ₗ[R] E j), LinearMap.ker f
 

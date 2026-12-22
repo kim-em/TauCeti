@@ -7,29 +7,31 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Antipode
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antipode on the Kostant integral form
 
-For a rational Lie algebra `L` and arbitrary families `e : I → L` and `h : J → L`, the antipode
-preserves `TauCeti.UniversalEnvelopingAlgebra.kostantForm e h`. It acts on the two families of
-generators as follows.
+For a rational Lie algebra $`L` and arbitrary families $`e : I \to L` and $`h : J \to L`, the
+antipode preserves {name}`TauCeti.UniversalEnvelopingAlgebra.kostantForm` of $`e` and $`h`. It acts
+on the two families of generators as follows.
 
-* A divided power of `e i` of degree `n` acquires the integer factor `(-1)^n`.
-* The binomial coefficient of `h j` of degree `n` becomes that of `-h j`, an integral linear
-  combination of the binomial coefficients of `h j` of degrees at most `n`.
+* A divided power of $`e(i)` of degree $`n` acquires the integer factor $`(-1)^n`.
+* The binomial coefficient of $`h(j)` of degree $`n` becomes that of $`-h(j)`, an integral linear
+  combination of the binomial coefficients of $`h(j)` of degrees at most $`n`.
 
 Membership is therefore invariant under the involutive antipode
-(`TauCeti.UniversalEnvelopingAlgebra.antipode_mem_kostantForm_iff`).
-The antipode reverses products, so its restriction
-`TauCeti.UniversalEnvelopingAlgebra.kostantFormAntipode` is a ring equivalence from the form
-to its opposite. It supplies the antipode in the integral Hopf algebra structure of
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.HopfAlgebra`.
+({forward}`TauCeti.UniversalEnvelopingAlgebra.antipode_mem_kostantForm_iff`). The antipode reverses
+products, so its restriction {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantFormAntipode` is a
+ring equivalence from the form to its opposite. It supplies the antipode in the integral Hopf
+algebra structure of {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.HopfAlgebra`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section

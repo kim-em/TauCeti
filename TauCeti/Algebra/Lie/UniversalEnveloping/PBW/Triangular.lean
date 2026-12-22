@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Decomposition
 
+set_option doc.verso true
+
 /-!
 # PBW multiplication for nested complements
 
-The relative PBW theorem gives `U(A) ⊗ U(B) ≃ U(L)` for complementary free subalgebras.
-Here we transport it along inclusions to obtain `U(H) ⊗ U(P) ≃ U(B)` when `H` and `P`
-complement each other inside `B`, and compose it with a complement `N` of `B` to obtain
-`U(N) ⊗ (U(H) ⊗ U(P)) ≃ U(L)`. Computation, inverse and extensionality rules are shared
-by the finite-type and Kac–Moody specializations.
+The relative PBW theorem gives $`U(A) \otimes U(B) \simeq U(L)` for complementary free subalgebras.
+Here we transport it along inclusions to obtain $`U(H) \otimes U(P) \simeq U(B)` when $`H` and $`P`
+complement each other inside $`B`, and compose it with a complement $`N` of $`B` to obtain
+$`U(N) \otimes (U(H) \otimes U(P)) \simeq U(L)`. Computation, inverse and extensionality rules are
+shared by the finite-type and Kac–Moody specializations.
 
 These constructions extract the hypothesis-independent assembly from
-`TauCeti.Algebra.Lie.UniversalEnveloping.Triangular`. They require only free factors over a
-commutative ring, with no finite-dimensionality or characteristic assumption.
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Triangular`. They require only free
+factors over a commutative ring, with no finite-dimensionality or characteristic assumption.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.4 and §20.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.4 and §20.3.
 -/
 
 public section
@@ -42,8 +44,8 @@ variable {H P B : LieSubalgebra R L} (hH : H ≤ B) (hP : P ≤ B)
   (hHP : IsCompl (H.ofLe hH).toSubmodule (P.ofLe hP).toSubmodule)
   [Module.Free R H] [Module.Free R P]
 
-/-- Multiplication identifies the enveloping algebras of two complementary subalgebras of `B`
-with `U(B)`, retaining their original carriers in the domain. -/
+/-- Multiplication identifies the enveloping algebras of two complementary subalgebras of {lean}`B`
+with $`U(B)`, retaining their original carriers in the domain. -/
 noncomputable def mulEquivOfLe : U H ⊗[R] U P ≃ₗ[R] U B :=
   letI := Module.Free.of_equiv (equivOfLe hH).toLinearEquiv
   letI := Module.Free.of_equiv (equivOfLe hP).toLinearEquiv
@@ -76,7 +78,7 @@ theorem mulEquivOfLe_symm_mul (h : U H) (p : U P) :
 variable (N : LieSubalgebra R L) (hNB : IsCompl N.toSubmodule B.toSubmodule)
   [Module.Free R N]
 
-/-- Two successive PBW decompositions identify three ordered enveloping factors with `U(L)`.
+/-- Two successive PBW decompositions identify three ordered enveloping factors with $`U(L)`.
 Freeness of the intermediate subalgebra follows from its complementary free factors. -/
 noncomputable def triangularMulEquiv : U N ⊗[R] (U H ⊗[R] U P) ≃ₗ[R] U L :=
   letI := Module.Free.of_equiv (equivOfLe hH).toLinearEquiv

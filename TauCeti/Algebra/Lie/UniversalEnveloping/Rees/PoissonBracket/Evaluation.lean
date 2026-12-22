@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.PoissonBracket.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear Poisson evaluation of the PBW Rees zero-fibre bracket
 
-For a Lie algebra `L` that is free as a module over a commutative ring `R`, evaluating the
-zero-fibre Poisson bracket `reesZeroFiberBracket R L p q` at `ξ : Module.Dual R L` gives the
-linear Kirillov–Kostant–Souriau Poisson formula `ξ ⁅gradient ξ p, gradient ξ q⁆`, where
-`gradient` is `SymmetricAlgebra.gradient`.
+For a Lie algebra $`L` that is free as a module over a commutative ring $`R`, evaluating the
+zero-fibre Poisson bracket $`\operatorname{reesZeroFiberBracket}(R, L, p, q)` at $`\xi` in
+{name}`Module.Dual` $`R` $`L` gives the linear Kirillov–Kostant–Souriau Poisson formula
+$`\xi([\operatorname{gradient}(\xi, p), \operatorname{gradient}(\xi, q)])`, where
+$`\operatorname{gradient}` is {name}`SymmetricAlgebra.gradient`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.lift_reesZeroFiberBracket_apply`: evaluation at `ξ ∈ L*`
-  equals `ξ ⁅gradient ξ p, gradient ξ q⁆`.
-* `TauCeti.UniversalEnvelopingAlgebra.lift_reesZeroFiberBracket_eq_lie_gradient`: same evaluation
-  formula for any bilinear bracket characterized by the divided-commutator equation.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.lift_reesZeroFiberBracket_apply`: evaluation at
+  $`\xi \in L^*` equals $`\xi([\operatorname{gradient}(\xi, p), \operatorname{gradient}(\xi, q)])`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.lift_reesZeroFiberBracket_eq_lie_gradient`: same
+  evaluation formula for any bilinear bracket characterized by the divided-commutator equation.
 
 ## References
 
-* S. Gutt, *Deformation Quantization and Symmetries*, Lecture 1, slide 14 (2019), solely for the
-  real characteristic-zero sign convention `{ℓ_x, ℓ_y}(ξ) = ξ([x, y])`; the arbitrary-ring divided
-  commutator, zero-fibre bracket, and polynomial evaluation identity are derived directly from the
-  PBW Rees algebra, injective multiplication by `reesParameter`, and the Leibniz rule.
+* S. Gutt, _Deformation Quantization and Symmetries_, Lecture 1, slide 14 (2019), solely for the
+  real characteristic-zero sign convention $`\{\ell_x, \ell_y\}(\xi) = \xi([x, y])`; the
+  arbitrary-ring divided commutator, zero-fibre bracket, and polynomial evaluation identity are
+  derived directly from the PBW Rees algebra, injective multiplication by
+  {forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`reesParameter`, and the Leibniz rule.
 -/
 
 public section
@@ -39,8 +44,8 @@ universe u v
 
 section LinearPoissonEvaluation
 
-/-- Evaluating `reesZeroFiberBracket R L p q` at `ξ : Module.Dual R L` gives the linear Poisson
-formula `ξ ⁅SymmetricAlgebra.gradient ξ p, SymmetricAlgebra.gradient ξ q⁆`. -/
+/-- Evaluating {lean}`reesZeroFiberBracket R L p q` at {lean}`ξ : Module.Dual R L` gives the linear
+Poisson formula {lean}`ξ ⁅SymmetricAlgebra.gradient ξ p, SymmetricAlgebra.gradient ξ q⁆`. -/
 theorem lift_reesZeroFiberBracket_apply {R : Type u} [CommRing R]
     (L : Type v) [LieRing L] [LieAlgebra R L] [Module.Free R L]
     (p q : SymmetricAlgebra R L) (ξ : Module.Dual R L) :
@@ -65,11 +70,13 @@ theorem lift_reesZeroFiberBracket_apply {R : Type u} [CommRing R]
     ring
   | add p₁ p₂ h₁ h₂ => simp [h₁, h₂]
 
-/-- Every `R`-bilinear bracket on `SymmetricAlgebra R L` satisfying the divided-commutator equation
-of `exists_reesZeroFiberBracket` evaluates at `ξ ∈ L*` by the linear Poisson formula
-`{p, q}(ξ) = ξ ⁅SymmetricAlgebra.gradient ξ p, SymmetricAlgebra.gradient ξ q⁆` (over `R = ℝ`,
-matching the sign convention `P_ξ(X, Y) = ξ([X, Y])` of Gutt, *Deformation Quantization and
-Symmetries*, Lecture 1, slide 14). -/
+/-- Every {lean}`R`-bilinear bracket on {lean}`SymmetricAlgebra R L` satisfying the
+divided-commutator equation of {name}`exists_reesZeroFiberBracket` evaluates at $`\xi \in L^*` by
+the linear Poisson formula
+$`\{p, q\}(\xi) = \xi([\operatorname{gradient}_{\xi} p, \operatorname{gradient}_{\xi} q])`, where
+$`\operatorname{gradient}` is {name}`SymmetricAlgebra.gradient` (over
+$`R = \mathbb{R}`, matching the sign convention $`P_{\xi}(X, Y) = \xi([X, Y])` of Gutt, *Deformation
+Quantization and Symmetries*, Lecture 1, slide 14). -/
 theorem lift_reesZeroFiberBracket_eq_lie_gradient {R : Type u} [CommRing R]
     (L : Type v) [LieRing L] [LieAlgebra R L] [Module.Free R L]
     (B : SymmetricAlgebra R L →ₗ[R] SymmetricAlgebra R L →ₗ[R] SymmetricAlgebra R L)

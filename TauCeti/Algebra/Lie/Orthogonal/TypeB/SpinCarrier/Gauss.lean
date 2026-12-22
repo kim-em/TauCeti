@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix
 public import TauCeti.Algebra.Lie.Sl2.Gauss
 import Mathlib.LinearAlgebra.Matrix.Integer
 
+set_option doc.verso true
+
 /-!
 # Opposite-root Gauss factorization in the type-B spin carrier
 
 The positive and negative simple-root points admit rank-one Gauss factorization over every
-commutative ring when `1 + a * b` is a unit. The middle factor is the corresponding coordinate
+commutative ring when $`1 + a \cdot b` is a unit. The middle factor is the corresponding coordinate
 of the existing spin weight torus, not an independently chosen diagonal element.
 
 The calculation includes the short terminal root and uses integral root-string identities
@@ -23,12 +25,13 @@ carrier with an independently pinned group scheme.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 
-The formal construction uses `TypeBSpinCarrier.rootIntMatrix` and its integral weight support,
-and the square-zero root-string identities of `TauCeti.Sl2`.
+The formal construction uses
+{name (full := TauCeti.TypeBSpinCarrier.rootIntMatrix)}`TypeBSpinCarrier.rootIntMatrix` and its
+integral weight support, and the square-zero root-string identities of TauCeti.Sl2.
 -/
 
 public section

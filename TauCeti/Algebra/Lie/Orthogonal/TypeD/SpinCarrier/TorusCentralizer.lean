@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus centralizer of the type-D spin carrier
 
-The full spin representation of the type-`Dₙ` carrier has one coordinate line for every spin
+The full spin representation of the type-$`D_n` carrier has one coordinate line for every spin
 weight, and those weights are pairwise distinct. Over an infinite field, a carrier point commuting
 with the weight torus must therefore be diagonal in the spin basis. Conversely every diagonal
 carrier point commutes with that torus.
@@ -23,28 +26,32 @@ identification is needed before this calculation yields a maximal torus.
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.mem_centralizer_range_weightTorusPoints_iff_isDiag`: the
+* {forward}`TauCeti.TypeDSpinCarrier.mem_centralizer_range_weightTorusPoints_iff_isDiag`: the
   pointwise diagonal characterization.
-* `TauCeti.TypeDSpinCarrier.centralizer_range_weightTorusPoints_eq_comap_diagonalTorus`: the
-  centralizer as the inverse image of the ambient diagonal torus.
-* `TauCeti.TypeDSpinCarrier.diagonalPoints`: the diagonal points of the spin carrier.
-* `centralizer_range_weightTorusPoints_eq_diagonalPoints_of_weightChar_basisWeight_injective`:
+* {forward}`TauCeti.TypeDSpinCarrier.centralizer_range_weightTorusPoints_eq_comap_diagonalTorus`:
+  the centralizer as the inverse image of the ambient diagonal torus.
+* {forward}`TauCeti.TypeDSpinCarrier.diagonalPoints`: the diagonal points of the spin carrier.
+* {forward (full := TauCeti.TypeDSpinCarrier.centralizer_range_weightTorusPoints_eq_diagonalPoints_of_weightChar_basisWeight_injective)}`centralizer_range_weightTorusPoints_eq_diagonalPoints_of_weightChar_basisWeight_injective`:
   the torus-centralizer calculation when the spin weight characters are distinct.
-* `TauCeti.TypeDSpinCarrier.eq_diagonalPoints_of_le_of_isMulCommutative`: maximality of the
+* {forward}`TauCeti.TypeDSpinCarrier.eq_diagonalPoints_of_le_of_isMulCommutative`: maximality of the
   diagonal carrier points among commutative point subgroups.
 
-Each infinite-field result is a corollary of an `_of_weightChar_basisWeight_injective` form over a
-commutative ring without zero divisors on which the spin weight characters are distinct.
+Each infinite-field result is a corollary of a form over a commutative ring without zero divisors
+on which the spin weight characters are distinct:
+{forward (full := TauCeti.TypeDSpinCarrier.centralizer_range_weightTorusPoints_eq_diagonalPoints_of_weightChar_basisWeight_injective)}`centralizer_range_weightTorusPoints_eq_diagonalPoints_of_weightChar_basisWeight_injective`,
+{forward (full := TauCeti.TypeDSpinCarrier.centralizer_diagonalPoints_eq_diagonalPoints_of_weightChar_basisWeight_injective)}`centralizer_diagonalPoints_eq_diagonalPoints_of_weightChar_basisWeight_injective`
+and
+{forward (full := TauCeti.TypeDSpinCarrier.eq_diagonalPoints_of_weightChar_basisWeight_injective_of_le_of_isMulCommutative)}`eq_diagonalPoints_of_weightChar_basisWeight_injective_of_le_of_isMulCommutative`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* `TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.TorusCentralizer`, whose character-separation
-  argument supplies the general pointwise criterion used below.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* {module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.TorusCentralizer`, whose
+  character-separation argument supplies the general pointwise criterion used below.
 
 The point-group argument follows
-`TauCeti.SlStd.centralizer_range_weightTorusPoints_eq_diagonalPoints`.
+{name (scope := "TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.MaximalTorus")}`TauCeti.SlStd.centralizer_range_weightTorusPoints_eq_diagonalPoints`.
 -/
 
 public section
@@ -61,11 +68,12 @@ variable (n : ℕ) (hn : 4 ≤ n)
 
 /-! ## Diagonal carrier points -/
 
-/-- The subgroup of type-`Dₙ` spin-carrier points whose ambient matrices are diagonal. -/
+/-- The subgroup of type-$`D_n` spin-carrier points whose ambient matrices are diagonal. -/
 def diagonalPoints (K : Type u) [CommRing K] : Subgroup (points n hn K) :=
   (diagonalTorus K (dimension n)).comap (points n hn K).subtype
 
-/-- A spin-carrier point belongs to `diagonalPoints` exactly when its ambient matrix is diagonal. -/
+/-- A spin-carrier point belongs to {name}`diagonalPoints` exactly when its ambient matrix is
+diagonal. -/
 @[simp]
 theorem mem_diagonalPoints_iff {K : Type u} [CommRing K] {g : points n hn K} :
     g ∈ diagonalPoints n hn K ↔ g.val.val.IsDiag := by
@@ -176,7 +184,7 @@ end
 
 variable (n : ℕ) (hn : 4 ≤ n) {k : Type*} [Field k] [Infinite k]
 
-/-- Over an infinite field, a point of the type-`Dₙ` spin carrier centralizes the weight torus
+/-- Over an infinite field, a point of the type-$`D_n` spin carrier centralizes the weight torus
 exactly when its matrix is diagonal. -/
 @[simp]
 theorem mem_centralizer_range_weightTorusPoints_iff_isDiag (g : points n hn k) :
@@ -189,8 +197,8 @@ theorem mem_centralizer_range_weightTorusPoints_iff_isDiag (g : points n hn k) :
       hij ((Fintype.equivFin (Finset (Fin n))).symm.injective
         (DynkinType.typeDSpinWeight_injective h))) g
 
-/-- Over an infinite field, the centralizer of the type-`Dₙ` spin weight torus is the inverse
-image of the diagonal torus of `GL_(2^n)`. -/
+/-- Over an infinite field, the centralizer of the type-$`D_n` spin weight torus is the inverse
+image of the diagonal torus of $`\operatorname{GL}_{2^n}`. -/
 theorem centralizer_range_weightTorusPoints_eq_comap_diagonalTorus :
     Subgroup.centralizer (Set.range (weightTorusPoints n hn k)) =
       (diagonalTorus k (dimension n)).comap (points n hn k).subtype := by

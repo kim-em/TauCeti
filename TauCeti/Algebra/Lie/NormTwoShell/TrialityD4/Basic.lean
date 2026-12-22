@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Algebra.Lie.NormTwoShell.Reindex
 public import TauCeti.LinearAlgebra.Matrix.NormTwoShell.TrialityD4
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed invariant root vectors of D₄ triality
 
-`TauCeti.D4Triality.invariantRoot` gives the twelve signed invariant root vectors of the
-pinned D₄ triality. Its six positive-root orbit vectors and six negative-root orbit vectors
-are fixed and linearly independent over the integers. Their root coordinates are explicit,
-and their Cartan coordinates vanish. `TauCeti.D4Triality.invariantRoot_eq` expands each vector
-as a singleton or a signed three-term sum, without repeating fixed roots. They permit bracket
+{forward}`TauCeti.D4Triality.invariantRoot` gives the twelve signed invariant root vectors of the
+pinned D₄ triality. Its six positive-root orbit vectors and six negative-root orbit vectors are
+fixed and linearly independent over the integers. Their root coordinates are explicit, and their
+Cartan coordinates vanish. {forward}`TauCeti.D4Triality.invariantRoot_eq` expands each vector as a
+singleton or a signed three-term sum, without repeating fixed roots. They permit bracket
 calculations in the fixed Lie algebra without choosing representatives of abstract orbit quotients.
 
 The construction uses the complete numbered root enumeration of
-`TauCeti.LinearAlgebra.Matrix.NormTwoShell.TrialityD4` and
-`Matrix.ShellLieAlgebra.reindex` for the actual pinned action, not a separately assumed action.
-In particular the height-two and height-three orbit vectors are signed sums. The negative
+{module}`TauCeti.LinearAlgebra.Matrix.NormTwoShell.TrialityD4` and
+{name}`Matrix.ShellLieAlgebra.reindex` for the actual pinned action, not a separately assumed
+action. In particular the height-two and height-three orbit vectors are signed sums. The negative
 root vectors use the ordered section, not inverse lifts of the positive root vectors.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
 -/
 
 public section
@@ -35,26 +38,28 @@ namespace TauCeti.D4Triality
 
 open _root_.Matrix
 
-/-- The overall sign `(-1) ^ (h + 1)` of the orbit vector of height `h`: `-1` on the orbits `2`
-and `4` of heights two and four, and `1` on the others. -/
+/-- The overall sign $`(-1)^{h + 1}` of the orbit vector of height $`h`: $`-1` on the orbits $`2`
+and $`4` of heights two and four, and $`1` on the others. -/
 @[expose] def orbitSign : Fin 6 → ℤ := ![1, 1, -1, 1, -1, 1]
 
 @[simp]
 theorem orbitSign_mul_self (o : Fin 6) : orbitSign o * orbitSign o = 1 := by
   decide +revert
 
-/-- The twelve signed invariant root vectors: six positive-root orbits and their negatives.
-The coefficient at the selected representative of orbit `o` is `orbitSign o`. The shell cocycle
-depends on the order of the nodes, and the sign `orbitSign` is chosen so that, in the numbering of
-`CartanMatrix.D`, the simple-orbit vectors are the folded Chevalley generators and the bracket
-relations of `TauCeti.Algebra.Lie.NormTwoShell.TrialityD4.Generation` hold as stated. -/
+/-- The twelve signed invariant root vectors: six positive-root orbits and their negatives. The
+coefficient at the selected representative of orbit {lean}`o` is {lean}`orbitSign o`. The shell
+cocycle depends on the order of the nodes, and the sign {name}`orbitSign` is chosen so that, in the
+numbering of {name}`CartanMatrix.D`, the simple-orbit vectors are the folded Chevalley generators
+and the bracket relations of
+{Lean.Doc.module -checked}`TauCeti.Algebra.Lie.NormTwoShell.TrialityD4.Generation`
+hold as stated. -/
 noncomputable def invariantRoot (negative : Bool) (o : Fin 6) :
     ShellLieAlgebra (CartanMatrix.D 4) :=
   orbitSign o • ∑ i : Fin 12 with orbit i = o,
     orbitCoeff i • ShellLieAlgebra.root (CartanMatrix.D 4) (root negative i)
 
-/-- Each signed root orbit vector `invariantRoot negative o` is `orbitSign o` times the
-`orbitCoeff`-weighted sum of the ambient root vectors along orbit `o`. -/
+/-- Each signed root orbit vector {lean}`invariantRoot negative o` is {lean}`orbitSign o` times the
+{name}`orbitCoeff`-weighted sum of the ambient root vectors along orbit {lean}`o`. -/
 theorem invariantRoot_eq_sum (negative : Bool) (o : Fin 6) :
     invariantRoot negative o =
       orbitSign o • ∑ i : Fin 12 with orbit i = o,

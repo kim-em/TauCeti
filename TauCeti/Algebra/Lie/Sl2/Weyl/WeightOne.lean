@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism
 
+set_option doc.verso true
+
 /-!
 # The Weyl automorphism on a two-dimensional root string
 
-For an `sl₂` triple, a lowest-weight vector of weight minus one whose raising string has
+For an $`sl_2` triple, a lowest-weight vector of weight minus one whose raising string has
 length two is sent to its raising bracket by the pinned Weyl automorphism. Dually, conjugation
 by the Weyl unit sends a highest-weight element of weight one to its negated lowering bracket.
 These formulas determine parameter signs when transporting root subgroups across a single bond.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §7.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §7.
 -/
 
 public section

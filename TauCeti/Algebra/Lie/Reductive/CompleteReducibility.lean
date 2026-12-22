@@ -12,6 +12,8 @@ import Mathlib.Algebra.Lie.LieTheorem
 public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Mathlib.Order.CompactlyGenerated.Intervals
 
+set_option doc.verso true
+
 /-!
 # Complete reducibility for reductive Lie algebras
 
@@ -29,10 +31,10 @@ supplement Weyl's theorem when the Lie algebra has nonzero center.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§6 and 19.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 22.
-* `TauCeti.Algebra.Lie.Reductive.Basic`, for the center/derived-ideal decomposition, and
-  `TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility`, for Weyl's theorem.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§6 and 19.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 22.
+* {module}`TauCeti.Algebra.Lie.Reductive.Basic`, for the center/derived-ideal decomposition, and
+  {module}`TauCeti.Algebra.Lie.HighestWeight.CompleteReducibility`, for Weyl's theorem.
 -/
 
 public section

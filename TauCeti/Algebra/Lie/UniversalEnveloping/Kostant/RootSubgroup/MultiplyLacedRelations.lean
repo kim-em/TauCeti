@@ -7,39 +7,48 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Commutator.DoublyLaced
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiply-laced Chevalley relations for represented Kostant root subgroups
 
-For roots `α` and `β` whose positive rank-two root string has length two, this file proves, under
-the displayed bracket and nilpotence hypotheses, Steinberg's element-commutator relations in both
-root orders: `⁅x_α(t), x_β(u)⁆ = x_{α+β}(c t u) x_{2α+β}(d t² u)` for `{α + β, 2α + β}`, and
-`⁅x_α(t), x_β(u)⁆ = x_{α+β}(c t u) x_{α+2β}(-d t u²)` for `{α + β, α + 2β}`.
+For roots $`\alpha` and $`\beta` whose positive rank-two root string has length two, this file
+proves, under the displayed bracket and nilpotence hypotheses, Steinberg's element-commutator
+relations in both root orders:
+$`[x_{\alpha}(t), x_{\beta}(u)] = x_{\alpha+\beta}(c t u)\, x_{2\alpha+\beta}(d t^2 u)` for
+$`\{\alpha + \beta, 2\alpha + \beta\}`, and
+$`[x_{\alpha}(t), x_{\beta}(u)] = x_{\alpha+\beta}(c t u)\, x_{\alpha+2\beta}(-d t u^2)` for
+$`\{\alpha + \beta, \alpha + 2\beta\}`.
 
-`TauCeti.Algebra.Lie.UniversalEnveloping.Commutator.DoublyLaced` proves the underlying divided-power
-one-parameter subgroup commutator identities; no `⁅e_β, e_{2α+β}⁆ = 0` or `⁅e_α, e_{α+2β}⁆ = 0`
-hypothesis is needed because `ρ(ι ℚ (e_β))` commutes with `d • ρ(ι ℚ (e_{2α+β}))` (and similarly in
-the reversed order) in `Module.End ℚ V`. This file transports those relations to Kostant
-root-subgroup points and through any finite integral basis to the represented general linear group;
-for the corresponding scheme relations see `RootSubgroup/Scheme/MultiplyLacedRelations.lean`.
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Commutator.DoublyLaced` proves the underlying
+divided-power one-parameter subgroup commutator identities; no $`[e_{\beta}, e_{2\alpha+\beta}] = 0`
+or $`[e_{\alpha}, e_{\alpha+2\beta}] = 0` hypothesis is needed because
+$`\rho(\iota \mathbb{Q} (e_{\beta}))` commutes with
+$`d \cdot \rho(\iota \mathbb{Q} (e_{2\alpha+\beta}))` (and similarly in the reversed order) in
+$`\operatorname{End}_{\mathbb{Q}}(V)`. This file transports those relations to Kostant root-subgroup
+points and through any finite integral basis to the represented general linear group; for the
+corresponding scheme relations see
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.MultiplyLacedRelations`.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_kostantRootSubgroupPoints_of_lie_lie_eq` and
-  `commutatorElement_kostantRootSubgroupPoints_of_lie_lie_rev_eq`: the multiply-laced relations for
-  divided-power root-subgroup actions in both root orders.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_eq` and
-  `commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_rev_eq`: the same relations in an
-  arbitrary finite integral basis.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupPoints_of_lie_lie_eq)}`commutatorElement_kostantRootSubgroupPoints_of_lie_lie_eq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupPoints_of_lie_lie_rev_eq)}`commutatorElement_kostantRootSubgroupPoints_of_lie_lie_rev_eq`:
+  the multiply-laced relations for divided-power root-subgroup actions in both root orders.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_eq)}`commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_eq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_rev_eq)}`commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_rev_eq`:
+  the same relations in an arbitrary finite integral basis.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Sections 26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Sections 26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -70,10 +79,10 @@ section Points
 
 variable {A : Type*} [CommRing A] [Algebra ℤ A]
 
-/-- **The multiply-laced Chevalley commutator relation for Kostant root-subgroup actions.**
-Suppose the distinguished root vectors form the chain `β`, `α + β`, `2α + β`, with the
-first and second iterated brackets scaled by `c` and `2 * d`. If `p` and `q` have parameters
-`c t u` and `d t² u`, then `⁅xᵢ(t), xⱼ(u)⁆ = xₖ(p) xₗ(q)`. -/
+/-- *The multiply-laced Chevalley commutator relation for Kostant root-subgroup actions.* Suppose
+the distinguished root vectors form the chain $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`, with
+the first and second iterated brackets scaled by {lean}`c` and $`2 \cdot d`. If {lean}`p` and
+{lean}`q` have parameters $`c t u` and $`d t^2 u`, then $`[x_i(t), x_j(u)] = x_k(p)\, x_l(q)`. -/
 theorem commutatorElement_kostantRootSubgroupPoints_of_lie_lie_eq
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
@@ -105,7 +114,7 @@ theorem commutatorElement_kostantRootSubgroupPoints_of_lie_lie_eq
         hi hj hk hl (gaPointsMulEquiv f) (gaPointsMulEquiv g))
 
 /-- The multiply-laced Chevalley commutator relation with the two output points written out at
-parameters `c t u` and `d t² u`. -/
+parameters $`c t u` and $`d t^2 u`. -/
 theorem commutatorElement_kostantRootSubgroupPoints_of_lie_lie_eq'
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
@@ -134,10 +143,11 @@ theorem commutatorElement_kostantRootSubgroupPoints_of_lie_lie_eq'
       (congrArg Multiplicative.toAdd
         ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).apply_symm_apply _))
 
-/-- **Steinberg's reversed multiply-laced Chevalley commutator relation for Kostant root-subgroup
-actions.** For `e i, e j, e k, e l` corresponding to `α, β, α + β, α + 2β` with
-`⁅e i, e j⁆ = c • e k`, `⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l`, and `⁅e j, e l⁆ = ⁅e i, e k⁆ = 0`, if
-`p` and `q` have parameters `c t u` and `-d t u²`, then `⁅xᵢ(f), xⱼ(g)⁆ = xₖ(p) xₗ(q)`. -/
+/-- *Steinberg's reversed multiply-laced Chevalley commutator relation for Kostant root-subgroup
+actions.* For {lean}`e i`, {lean}`e j`, {lean}`e k`, {lean}`e l` corresponding to
+$`\alpha, \beta, \alpha + \beta, \alpha + 2\beta` with {lean}`⁅e i, e j⁆ = c • e k`,
+{lean}`⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l`, and $`[e(j), e(l)] = [e(i), e(k)] = 0`, if {lean}`p` and
+{lean}`q` have parameters $`c t u` and $`-d t u^2`, then $`[x_i(f), x_j(g)] = x_k(p)\, x_l(q)`. -/
 theorem commutatorElement_kostantRootSubgroupPoints_of_lie_lie_rev_eq {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hjji : ⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l)
     (hjl : ⁅e j, e l⁆ = 0) (hik : ⁅e i, e k⁆ = 0)
@@ -163,7 +173,7 @@ theorem commutatorElement_kostantRootSubgroupPoints_of_lie_lie_rev_eq {i j k l :
         hi hj hk hl (gaPointsMulEquiv f) (gaPointsMulEquiv g))
 
 /-- The reversed multiply-laced Chevalley commutator relation with both output points written out
-at parameters `c t u` and `-d t u²`. -/
+at parameters $`c t u` and $`-d t u^2`. -/
 theorem commutatorElement_kostantRootSubgroupPoints_of_lie_lie_rev_eq' {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hjji : ⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l)
     (hjl : ⁅e j, e l⁆ = 0) (hik : ⁅e i, e k⁆ = 0)
@@ -187,9 +197,9 @@ section Matrices
 variable {A : Type*} [CommRing A]
 variable {η : Type*} [Fintype η] [DecidableEq η] (b : Module.Basis η ℤ M)
 
-/-- **The multiply-laced Chevalley commutator relation in an integral basis.** The matrix
+/-- *The multiply-laced Chevalley commutator relation in an integral basis.* The matrix
 commutator of the first two represented root subgroups is the product of the next two root
-subgroups, at parameters `c t u` and `d t² u`. -/
+subgroups, at parameters $`c t u` and $`d t^2 u`. -/
 theorem commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_eq
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
@@ -245,10 +255,12 @@ theorem commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_eq'
       (congrArg Multiplicative.toAdd
         ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).apply_symm_apply _))
 
-/-- **Steinberg's reversed multiply-laced Chevalley commutator relation in an integral basis.** For
-`e i, e j, e k, e l` corresponding to `α, β, α + β, α + 2β` with `⁅e i, e j⁆ = c • e k`,
-`⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l`, and `⁅e j, e l⁆ = ⁅e i, e k⁆ = 0`, if `p` and `q` have
-parameters `c t u` and `-d t u²`, then `⁅xᵢ(f), xⱼ(g)⁆ = xₖ(p) xₗ(q)` in `GL_η(A)`. -/
+/-- *Steinberg's reversed multiply-laced Chevalley commutator relation in an integral basis.* For
+{lean}`e i`, {lean}`e j`, {lean}`e k`, {lean}`e l` corresponding to
+$`\alpha, \beta, \alpha + \beta, \alpha + 2\beta` with {lean}`⁅e i, e j⁆ = c • e k`,
+{lean}`⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l`, and $`[e(j), e(l)] = [e(i), e(k)] = 0`, if {lean}`p` and
+{lean}`q` have parameters $`c t u` and $`-d t u^2`, then $`[x_i(f), x_j(g)] = x_k(p)\, x_l(q)` in
+$`\operatorname{GL}_{\eta}(A)`. -/
 theorem commutatorElement_kostantRootSubgroupMatrix_of_lie_lie_rev_eq {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hjji : ⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l)
     (hjl : ⁅e j, e l⁆ = 0) (hik : ⁅e i, e k⁆ = 0)

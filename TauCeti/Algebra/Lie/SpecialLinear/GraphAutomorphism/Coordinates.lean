@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.Root.Basis
 public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism
 
+set_option doc.verso true
+
 /-!
 # Signed root coordinates of the pinned type-A graph automorphism
 
 The native graph map reverses the simple-coroot coordinates and reverses and swaps the
-root indices. A root of height `h` acquires the sign `(-1) ^ (h - 1)`.
+root indices. A root of height $`h` acquires the sign $`(-1)^{h - 1}`.
 -/
 
 public section

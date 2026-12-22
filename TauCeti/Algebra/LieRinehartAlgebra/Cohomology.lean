@@ -8,23 +8,31 @@ module
 public import Mathlib.Algebra.LieRinehartAlgebra.Defs
 public import TauCeti.Algebra.Lie.Cohomology.ChevalleyEilenberg
 public import TauCeti.LinearAlgebra.Alternating.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley–Eilenberg complex of a Lie–Rinehart algebra
 
-For a Lie–Rinehart algebra `(R, A, L)`, the submodule `L [⋀^Fin n]→ₗ[A] A` inside
-`L [⋀^Fin n]→ₗ[R] A` is preserved by the Lie derivative action of `L` and by the
-Chevalley–Eilenberg differential `TauCeti.LieModule.Cohomology.d R L A n`. Scalar restriction from
-`A` to `R` is injective on alternating maps, so Cartan's identity `L_x = ι_x ∘ d + d ∘ ι_x`, the
-commutation rules `[L_x, ι_y] = ι_{[x, y]}`, `[L_x, L_y] = L_{[x, y]}`, `L_x ∘ d = d ∘ L_x`,
-nilpotency `d ∘ d = 0`, and the Chevalley–Eilenberg formula transfer from
-`TauCeti.LieModule.Cohomology`, assembling into `cochainComplex` and Rinehart `cohomology`.
+For a Lie–Rinehart algebra $`(R, A, L)`, the submodule the $`A`-linear alternating maps $`L^n \to A`
+(in Lean, $`A`-linear alternating maps indexed by $`\operatorname{Fin}(n)`) inside the $`R`-linear
+alternating maps $`L^n \to A` (in Lean, $`R`-linear alternating maps indexed by
+$`\operatorname{Fin}(n)`) is preserved by the Lie derivative action of $`L` and by the
+Chevalley–Eilenberg differential {name}`TauCeti.LieModule.Cohomology.d` $`R` $`L` $`A` $`n`. Scalar
+restriction from $`A` to $`R` is injective on alternating maps, so Cartan's identity
+$`L_x = \iota_x \circ d + d \circ \iota_x`, the commutation rules
+$`[L_x, \iota_y] = \iota_{[x, y]}`, $`[L_x, L_y] = L_{[x, y]}`, $`L_x \circ d = d \circ L_x`,
+nilpotency $`d \circ d = 0`, and the Chevalley–Eilenberg formula transfer from the Lie module
+cohomology development, assembling into
+{forward (full := TauCeti.LieRinehartAlgebra.Cohomology.cochainComplex)}`cochainComplex` and
+Rinehart {forward (full := TauCeti.LieRinehartAlgebra.Cohomology.cohomology)}`cohomology`.
 
 ## References
 
-* G. S. Rinehart, *Differential forms on general commutative algebras*, Trans. Amer. Math. Soc.
+* G. S. Rinehart, _Differential forms on general commutative algebras_, Trans. Amer. Math. Soc.
   108 (1963), 195–222.
-* J. Huebschmann, *Poisson cohomology and quantization*, J. Reine Angew. Math. 408 (1990), 57–113.
+* J. Huebschmann, _Poisson cohomology and quantization_, J. Reine Angew. Math. 408 (1990), 57–113.
 -/
 
 public section
@@ -84,8 +92,8 @@ private def lieDerivLinear {ι : Type*} [Fintype ι] [DecidableEq ι] (x : L) :
     simpa only [restrictScalars_lieDerivAux, restrictScalars_smul, RingHom.id_apply] using
       lie_smul c x (ω.restrictScalars R)
 
-/-- The Lie derivative of an `A`-multilinear alternating form `ω` along `x : L`, bundled as an
-`R`-bilinear map. -/
+/-- The Lie derivative of an {lean}`A`-multilinear alternating form $`\omega` along $`x : L`,
+bundled as an {lean}`R`-bilinear map. -/
 def lieDeriv {ι : Type*} [Fintype ι] [DecidableEq ι] :
     L →ₗ[R] (L [⋀^ι]→ₗ[A] A) →ₗ[R] L [⋀^ι]→ₗ[A] A where
   toFun := lieDerivLinear R
@@ -107,20 +115,22 @@ def lieDeriv {ι : Type*} [Fintype ι] [DecidableEq ι] :
     lieDeriv R x ω v = ⁅x, ω v⁆ - ∑ i, ω (Function.update v i ⁅x, v i⁆) := by
   rw [← restrictScalars_apply R (lieDeriv R x ω), restrictScalars_lieDeriv]
   simpa only [restrictScalars_apply] using AlternatingMap.lie_apply x (ω.restrictScalars R) v
-/-- The Lie derivative commutes with the Lie bracket: `L_{[x, y]} = [L_x, L_y]`. -/
+/-- The Lie derivative commutes with the Lie bracket: $`L_{[x, y]} = [L_x, L_y]`. -/
 theorem lieDeriv_lie {ι : Type*} [Fintype ι] [DecidableEq ι] (x y : L) (ω : L [⋀^ι]→ₗ[A] A) :
     lieDeriv R ⁅x, y⁆ ω = lieDeriv R x (lieDeriv R y ω) - lieDeriv R y (lieDeriv R x ω) :=
   restrictScalars_injective R <| by
     simpa only [restrictScalars_sub, restrictScalars_lieDeriv] using
       lie_lie x y (ω.restrictScalars R)
-/-- Commutator of Lie derivative and interior product: `ι_y (L_x ω) = L_x (ι_y ω) - ι_{[x,y]} ω`. -/
+/-- Commutator of Lie derivative and interior product:
+$`\iota_y (L_x \omega) = L_x (\iota_y \omega) - \iota_{[x,y]} \omega`. -/
 theorem curryLeft_lieDeriv {n : ℕ} (x y : L) (ω : L [⋀^Fin (n + 1)]→ₗ[A] A) :
     (lieDeriv R x ω).curryLeft y = lieDeriv R x (ω.curryLeft y) - ω.curryLeft ⁅x, y⁆ :=
   restrictScalars_injective R <| by
     simpa only [← curryLeft_restrictScalars, restrictScalars_lieDeriv, restrictScalars_sub] using
       AlternatingMap.curryLeft_lie x (ω.restrictScalars R) y
 variable {R} in
-/-- Scalar derivation formula for the Lie action on `R`-linear alternating maps `a • η`. -/
+/-- Scalar derivation formula for the Lie action on {lean}`R`-linear alternating maps
+$`a \cdot \eta`. -/
 theorem lie_smul_right {ι : Type*} [Fintype ι] [DecidableEq ι]
     (x : L) (a : A) (η : L [⋀^ι]→ₗ[R] A) :
     ⁅x, a • η⁆ = a • ⁅x, η⁆ + ⁅x, a⁆ • η := by
@@ -129,14 +139,15 @@ theorem lie_smul_right {ι : Type*} [Fintype ι] [DecidableEq ι]
     LieRinehartRing.leibniz_mul_right]
   rw [← Finset.mul_sum]
   ring
-/-- Scalar derivation formula for the Lie derivative on `a • ω`. -/
+/-- Scalar derivation formula for the Lie derivative on $`a \cdot \omega`. -/
 @[simp] theorem lieDeriv_smul_right {ι : Type*} [Fintype ι] [DecidableEq ι]
     (x : L) (a : A) (ω : L [⋀^ι]→ₗ[A] A) :
     lieDeriv R x (a • ω) = a • lieDeriv R x ω + ⁅x, a⁆ • ω :=
   restrictScalars_injective R <| by
     simp only [restrictScalars_lieDeriv, restrictScalars_smul, restrictScalars_add,
       lie_smul_right]
-/-- Scaling the differentiating element `x` by `a : A` in degree `0` scales the Lie derivative. -/
+/-- Scaling the differentiating element {lean}`x` by $`a : A` in degree $`0` scales the Lie
+derivative. -/
 @[simp] theorem lieDeriv_smul_left_zero (a : A) (x : L) (ω : L [⋀^Fin 0]→ₗ[A] A) :
     lieDeriv R (a • x) ω = a • lieDeriv R x ω := by
   ext v
@@ -148,7 +159,8 @@ variable (R A L : Type*) [CommRing R] [CommRing A] [Algebra R A]
   [LieRing L] [LieAlgebra R L] [Module A L] [LieRingModule L A]
   [LieRinehartRing A L] [LieRinehartAlgebra R A L]
 variable {R A L} in
-/-- Scalar derivation formula for the `R`-linear Chevalley–Eilenberg differential on `a • η`. -/
+/-- Scalar derivation formula for the {lean}`R`-linear Chevalley–Eilenberg differential on
+$`a \cdot \eta`. -/
 theorem lieModule_d_smul_apply :
     ∀ {n : ℕ} (a : A) (η : L [⋀^Fin n]→ₗ[R] A) (v : Fin (n + 1) → L),
       LieModule.Cohomology.d R L A n (a • η) v = a * LieModule.Cohomology.d R L A n η v +
@@ -187,7 +199,8 @@ private theorem curryLeft_d_restrictScalars_smul :
       lieModule_d_smul_apply a ((ω.curryLeft x).restrictScalars R) w, curryLeft_restrictScalars]
     simp only [restrictScalars_apply, smul_eq_mul, mul_sub]; abel
 
-/-- The Chevalley–Eilenberg differential on `A`-multilinear alternating cochains of `(R, A, L)`. -/
+/-- The Chevalley–Eilenberg differential on {lean}`A`-multilinear alternating cochains of
+$`(R, A, L)`. -/
 def d (n : ℕ) : (L [⋀^Fin n]→ₗ[A] A) →ₗ[R] L [⋀^Fin (n + 1)]→ₗ[A] A where
   toFun ω :=
     (LieModule.Cohomology.d R L A n (ω.restrictScalars R)).ofRestrictScalarsOfCurryLeftApplySMul
@@ -198,45 +211,47 @@ variable {R A L}
 @[simp] theorem restrictScalars_d (n : ℕ) (ω : L [⋀^Fin n]→ₗ[A] A) :
     (d R A L n ω).restrictScalars R = LieModule.Cohomology.d R L A n (ω.restrictScalars R) :=
   restrictScalars_ofRestrictScalarsOfCurryLeftApplySMul _ (curryLeft_d_restrictScalars_smul ω)
-/-- Evaluating the Lie–Rinehart differential `d` agrees with `TauCeti.LieModule.Cohomology.d`. -/
+/-- Evaluating the Lie–Rinehart differential {name}`d` agrees with
+{name}`TauCeti.LieModule.Cohomology.d`. -/
 theorem d_apply_eq_lieModule_d_apply (n : ℕ) (ω : L [⋀^Fin n]→ₗ[A] A) (v : Fin (n + 1) → L) :
     d R A L n ω v = LieModule.Cohomology.d R L A n (ω.restrictScalars R) v := by
   rw [← restrictScalars_apply R, restrictScalars_d]
-/-- Cartan's formula in degree zero: the interior product of `d ω` is the Lie derivative. -/
+/-- Cartan's formula in degree zero: the interior product of $`d \omega` is the Lie derivative. -/
 @[simp] theorem curryLeft_d_zero (ω : L [⋀^Fin 0]→ₗ[A] A) (x : L) :
     (d R A L 0 ω).curryLeft x = lieDeriv R x ω := restrictScalars_injective R <| by
   simpa only [← curryLeft_restrictScalars, restrictScalars_d, restrictScalars_lieDeriv] using
     LieModule.Cohomology.curryLeft_d_zero (ω.restrictScalars R) x
-/-- **Cartan's magic formula** for Lie–Rinehart cochains: `ι_x (d ω) = L_x ω - d (ι_x ω)`. -/
+/-- *Cartan's magic formula* for Lie–Rinehart cochains:
+$`\iota_x (d \omega) = L_x \omega - d (\iota_x \omega)`. -/
 @[simp] theorem curryLeft_d_succ {n : ℕ} (ω : L [⋀^Fin (n + 1)]→ₗ[A] A) (x : L) :
     (d R A L (n + 1) ω).curryLeft x = lieDeriv R x ω - d R A L n (ω.curryLeft x) :=
   restrictScalars_injective R <| by
     simpa only [← curryLeft_restrictScalars, restrictScalars_d, restrictScalars_sub,
       restrictScalars_lieDeriv] using LieModule.Cohomology.curryLeft_d_succ (ω.restrictScalars R) x
-/-- Scaling the differentiating element `x` by `a : A` in positive degree satisfies Cartan's
-formula `L_{a • x} ω = a • ι_x (d ω) + d (a • ι_x ω)`. -/
+/-- Scaling the differentiating element {lean}`x` by $`a : A` in positive degree satisfies Cartan's
+formula $`L_{a \cdot x} \omega = a \cdot \iota_x (d \omega) + d (a \cdot \iota_x \omega)`. -/
 theorem lieDeriv_smul_left_succ {n : ℕ} (a : A) (x : L) (ω : L [⋀^Fin (n + 1)]→ₗ[A] A) :
     lieDeriv R (a • x) ω =
       a • (d R A L (n + 1) ω).curryLeft x + d R A L n (a • ω.curryLeft x) := by
   rw [eq_add_of_sub_eq (curryLeft_d_succ ω (a • x)).symm, map_smul, map_smul]
-/-- The differential of a `0`-cochain evaluates to the anchor action on its value `ω ![]`. -/
+/-- The differential of a $`0`-cochain evaluates to the anchor action on its value {lean}`ω ![]`. -/
 @[simp] theorem d_zero_apply (ω : L [⋀^Fin 0]→ₗ[A] A) (v : Fin 1 → L) :
     d R A L 0 ω v = ⁅v 0, ω ![]⁆ := by
   rw [d_apply_eq_lieModule_d_apply, LieModule.Cohomology.d_zero_apply, restrictScalars_apply]
-/-- **The Chevalley–Eilenberg formula** for a Lie–Rinehart cochain in positive degree. -/
+/-- *The Chevalley–Eilenberg formula* for a Lie–Rinehart cochain in positive degree. -/
 theorem d_succ_apply {n : ℕ} (ω : L [⋀^Fin (n + 1)]→ₗ[A] A) (v : Fin (n + 2) → L) :
     d R A L (n + 1) ω v = ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • ⁅v i, ω (i.removeNth v)⁆ +
       ∑ i : Fin (n + 1), ∑ j ≥ i, (-1 : ℤ) ^ (i + j + 1 : ℕ) •
         ω (Matrix.vecCons ⁅v i.castSucc, v j.succ⁆ (j.removeNth (i.castSucc.removeNth v))) := by
   simpa only [d_apply_eq_lieModule_d_apply, restrictScalars_apply] using
     LieModule.Cohomology.d_succ_apply (ω.restrictScalars R) v
-/-- Scalar derivation rule for `d` on `A`-multilinear cochains. -/
+/-- Scalar derivation rule for {name}`d` on {lean}`A`-multilinear cochains. -/
 theorem d_smul_apply {n : ℕ} (a : A) (ω : L [⋀^Fin n]→ₗ[A] A) (v : Fin (n + 1) → L) :
     d R A L n (a • ω) v = a * d R A L n ω v +
         ∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) • (⁅v i, a⁆ * ω (i.removeNth v)) := by
   simpa only [d_apply_eq_lieModule_d_apply, restrictScalars_smul, restrictScalars_apply] using
     lieModule_d_smul_apply (R := R) a (ω.restrictScalars R) v
-/-- The Lie derivative commutes with the Chevalley–Eilenberg differential `d`. -/
+/-- The Lie derivative commutes with the Chevalley–Eilenberg differential {name}`d`. -/
 @[simp] theorem lieDeriv_d (n : ℕ) (x : L) (ω : L [⋀^Fin n]→ₗ[A] A) :
     lieDeriv R x (d R A L n ω) = d R A L n (lieDeriv R x ω) := restrictScalars_injective R <| by
   simpa only [restrictScalars_lieDeriv, restrictScalars_d] using
@@ -247,29 +262,29 @@ theorem d_smul_apply {n : ℕ} (a : A) (ω : L [⋀^Fin n]→ₗ[A] A) (v : Fin 
 variable (R A L)
 /-- The Chevalley–Eilenberg differential squares to zero as a composite of linear maps. -/
 @[simp] theorem d_comp_d (n : ℕ) : d R A L (n + 1) ∘ₗ d R A L n = 0 := LinearMap.ext (d_d n)
-/-- The Chevalley–Eilenberg cochain complex of `(R, A, L)` in `ModuleCat R`. -/
+/-- The Chevalley–Eilenberg cochain complex of $`(R, A, L)` in {lean}`ModuleCat R`. -/
 noncomputable def cochainComplex : CochainComplex (ModuleCat R) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (L [⋀^Fin n]→ₗ[A] A))
     (fun n ↦ ModuleCat.ofHom (d R A L n))
     fun n ↦ by rw [← ModuleCat.ofHom_comp, d_comp_d R A L, ModuleCat.ofHom_zero]
-/-- The degree-`n` term of `cochainComplex` is the `R`-module of `A`-multilinear alternating
-cochains `L [⋀^Fin n]→ₗ[A] A`. -/
+/-- The degree-{lean}`n` term of {name}`cochainComplex` is the {lean}`R`-module of
+{lean}`A`-multilinear alternating cochains {lean}`L [⋀^Fin n]→ₗ[A] A`. -/
 noncomputable def cochainComplexXIso (n : ℕ) :
     (cochainComplex R A L).X n ≅ ModuleCat.of R (L [⋀^Fin n]→ₗ[A] A) := Iso.refl _
-/-- Under the canonical identifications of terms, the successor differential of `cochainComplex`
-is `d`. -/
+/-- Under the canonical identifications of terms, the successor differential of
+{name}`cochainComplex` is {name}`d`. -/
 @[reassoc] theorem cochainComplex_d_succ (n : ℕ) :
     (cochainComplex R A L).d n (n + 1) ≫ (cochainComplexXIso R A L (n + 1)).hom =
       (cochainComplexXIso R A L n).hom ≫ ModuleCat.ofHom (d R A L n) := by
   simp [cochainComplex, cochainComplexXIso, CochainComplex.of_d]
 variable {R A L} in
-/-- The successor differential of `cochainComplex`, evaluated on an element. -/
+/-- The successor differential of {name}`cochainComplex`, evaluated on an element. -/
 theorem cochainComplex_d_succ_apply (n : ℕ) (ω : (cochainComplex R A L).X n) :
     (cochainComplex R A L).d n (n + 1) ω =
       (cochainComplexXIso R A L (n + 1)).inv (d R A L n ((cochainComplexXIso R A L n).hom ω)) := by
   rw [(Iso.eq_comp_inv _).mpr (cochainComplex_d_succ R A L n)]
   simp
-/-- The degree-`n` Rinehart cohomology `R`-module of `(R, A, L)`. -/
+/-- The degree-{lean}`n` Rinehart cohomology {lean}`R`-module of $`(R, A, L)`. -/
 noncomputable abbrev cohomology (n : ℕ) : ModuleCat R := (cochainComplex R A L).homology n
 end Differential
 end TauCeti.LieRinehartAlgebra.Cohomology

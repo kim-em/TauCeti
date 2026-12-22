@@ -8,16 +8,19 @@ module
 public import Mathlib.Algebra.Lie.SkewAdjoint
 public import Mathlib.Algebra.Lie.Prod
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-adjoint matrices commuting with a block involution
 
 On an orthogonal direct sum, the involution acting as the identity on the first summand and
 minus the identity on the second has block-diagonal centralizer, provided two is regular.
-`Matrix.skewAdjointBlockCentralizerEquiv` identifies its skew-adjoint centralizer with the
+{forward}`Matrix.skewAdjointBlockCentralizerEquiv` identifies its skew-adjoint centralizer with the
 product of the two skew-adjoint Lie algebras. Its forward map extends the two blocks by zero;
 its inverse restricts to the diagonal blocks. If the negative eigenspace is a regular line,
-`Matrix.skewAdjointBlockCentralizerLineEquiv` removes its zero skew-adjoint Lie algebra and
+{forward}`Matrix.skewAdjointBlockCentralizerLineEquiv` removes its zero skew-adjoint Lie algebra and
 identifies the centralizer with the skew-adjoint algebra of the positive eigenspace alone.
 
 This supplies the restriction and extension maps for fixed orthogonal Lie algebras after an
@@ -26,7 +29,7 @@ needed, and either summand may be empty.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters I–III, Chapter I, §6
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters I–III, Chapter I, §6
   (classical Lie algebras).
 -/
 
@@ -39,8 +42,8 @@ attribute [local instance] LieRing.ofAssociativeRing
 variable {R m n : Type*} [CommRing R] [Fintype m] [Fintype n]
   [DecidableEq m] [DecidableEq n]
 
-/-- The skew-adjoint centralizer of the involution with signs `+1` and `-1` on an orthogonal
-direct sum with Gram matrices `J` and `K`. -/
+/-- The skew-adjoint centralizer of the involution with signs $`+1` and $`-1` on an orthogonal
+direct sum with Gram matrices {lean}`J` and {lean}`K`. -/
 def skewAdjointBlockCentralizer (J : Matrix m m R) (K : Matrix n n R) :
     LieSubalgebra R (Matrix (m ⊕ n) (m ⊕ n) R) :=
   skewAdjointMatricesLieSubalgebra (fromBlocks J 0 0 K) ⊓

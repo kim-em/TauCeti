@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Algebra.Lie.Basic
 public import TauCeti.Algebra.Lie.SemiDirect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint nilpotence in a split ideal extension
 
-The projection from a semidirect sum `I ⋊⁅ψ⁆ H` onto `H` is a surjective Lie homomorphism.
-Consequently, if an element of the semidirect sum has nilpotent adjoint action, its right
-component has nilpotent adjoint action on `H`.
+The projection from a semidirect sum $`I \rtimes_{\psi} H` onto $`H` is a surjective Lie
+homomorphism. Consequently, if an element of the semidirect sum has nilpotent adjoint action, its
+right component has nilpotent adjoint action on $`H`.
 
-The internal form says that, for a Lie ideal `I` and a complementary Lie subalgebra `H` of `L`,
-nilpotence of `ad (i + h)` on `L` implies nilpotence of `ad h` on `H`. In a Levi decomposition,
-this extracts the adjoint-nilpotent semisimple component of an adjoint-nilpotent element. The
-argument only uses the split ideal extension; neither semisimplicity nor solvability, finite
-dimension, or characteristic zero is required.
+The internal form says that, for a Lie ideal $`I` and a complementary Lie subalgebra $`H` of $`L`,
+nilpotence of $`\operatorname{ad}(i + h)` on $`L` implies nilpotence of
+{forward_lean (ns := LieAlgebra.SemiDirectSum)}`ad h` on $`H`. In a Levi decomposition, this
+extracts the adjoint-nilpotent semisimple component of an adjoint-nilpotent element. The argument
+only uses the split ideal extension; neither semisimplicity nor solvability, finite dimension, or
+characteristic zero is required.
 
 ## Main results
 
-* `LieAlgebra.SemiDirectSum.isNilpotent_ad_right`: adjoint nilpotence passes to the right
+* {forward}`LieAlgebra.SemiDirectSum.isNilpotent_ad_right`: adjoint nilpotence passes to the right
   component of a semidirect sum.
-* `LieAlgebra.SemiDirectSum.isNilpotent_derivation_of_isNilpotent_ad_inr`: adjoint nilpotence
-  of a complementary element implies nilpotence of its derivation on the ideal.
-* `LieIdeal.isNilpotent_ad_right_of_isCompl`: the corresponding result for an internal split
-  ideal extension, stated on a sum of elements in the two complementary factors.
+* {forward}`LieAlgebra.SemiDirectSum.isNilpotent_derivation_of_isNilpotent_ad_inr`: adjoint
+  nilpotence of a complementary element implies nilpotence of its derivation on the ideal.
+* {forward}`LieIdeal.isNilpotent_ad_right_of_isCompl`: the corresponding result for an internal
+  split ideal extension, stated on a sum of elements in the two complementary factors.
 
 ## References
 
-* G. Hochschild, *An Addition to Ado's Theorem*, Proc. Amer. Math. Soc. **17** (1966),
+* G. Hochschild, _An Addition to Ado's Theorem_, Proc. Amer. Math. Soc. *17* (1966),
   531–533, for the use of this implication on the semisimple component.
 -/
 

@@ -8,39 +8,47 @@ module
 public import TauCeti.Algebra.Lie.Coadjoint.Height
 public import TauCeti.Algebra.Lie.Orthogonal.CrossProduct
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The root plane of `so(3)`
+# The root plane of $`\operatorname{so}(3)`
 
-The Lie algebra `so(3) ≅ (R³, ⨯₃)` with the dot product (`TauCeti.soThreeForm`) has the root
-plane `E = ẑ^⊥` of `t = R ẑ` (`TauCeti.IsRootPlane`), where `ẑ` is the hat matrix of the third
-standard basis vector, with rotation `J = ad ẑ` and root `α(c ẑ) = c`
-(`TauCeti.isRootPlane_soThree`). For `p = r ẑ` and `X = a ẑ` the root-plane formulas of
-`TauCeti.Algebra.Lie.Coadjoint.RootPlane` give the Hessian `-a B / r` of the height on the tangent
-plane of the coadjoint sphere of radius `r` (`TauCeti.soThreeForm_lie_lie_smul_soThreeZ`); here
-`t` is a line, hence abelian, and the dot product is symmetric and invariant.
+The Lie algebra $`\operatorname{so}(3) \cong (R^3, \times_3)` with the dot product
+({name}`TauCeti.soThreeForm`) has the root plane $`E = \hat{z}^\perp` of $`t = R \hat{z}`
+({name}`TauCeti.IsRootPlane`), where $`\hat{z}` is the hat matrix of the third standard basis
+vector, with rotation $`J = \operatorname{ad}(\hat{z})` and root $`\alpha(c \hat{z}) = c`
+({forward}`TauCeti.isRootPlane_soThree`). For $`p = r \hat{z}` and $`X = a \hat{z}` the root-plane
+formulas of {module}`TauCeti.Algebra.Lie.Coadjoint.RootPlane` give the Hessian $`-a B / r` of the
+height on the tangent plane of the coadjoint sphere of radius $`r`
+({forward}`TauCeti.soThreeForm_lie_lie_smul_soThreeZ`); here $`t` is a line, hence abelian, and the
+dot product is symmetric and invariant.
 
-The line and its orthogonal plane form a root-plane decomposition of `so(3)`
-(`TauCeti.isRootPlaneDecomposition_soThree`), so the index formulas of
-`TauCeti.Algebra.Lie.Coadjoint.Height` apply: writing `Z = soThreeZ` for the generator, the Morse
-index of the height `B(·, a Z)` at `r Z` is two when `r a > 0` and zero otherwise
-(`TauCeti.sigNeg_toQuadraticMap_heightHessian_soThree`).
+The line and its orthogonal plane form a root-plane decomposition of $`\operatorname{so}(3)`
+({forward}`TauCeti.isRootPlaneDecomposition_soThree`), so the index formulas of
+{module}`TauCeti.Algebra.Lie.Coadjoint.Height` apply: writing
+{forward_lean (ns := TauCeti)}`Z = soThreeZ` for the generator, the Morse index of the height
+$`B(\cdot, a Z)` at $`r Z` is two when $`r a > 0` and zero otherwise
+({forward}`TauCeti.sigNeg_toQuadraticMap_heightHessian_soThree`).
 
 ## Main definitions
 
-* `TauCeti.soThreeZ`: the generator `ẑ` of the rotations about the third axis.
-* `TauCeti.soThreeRotation`: the rotation `ad ẑ` of the plane `ẑ^⊥`.
+* {forward}`TauCeti.soThreeZ`: the generator $`\hat{z}` of the rotations about the third axis.
+* {forward}`TauCeti.soThreeRotation`: the rotation $`\operatorname{ad}(\hat{z})` of the plane
+  $`\hat{z}^\perp`.
 
 ## Main results
 
-* `TauCeti.isRootPlane_soThree`: the root plane of `so(3)`.
-* `TauCeti.soThreeForm_lie_lie_smul_soThreeZ`: its height Hessian.
-* `TauCeti.isRootPlaneDecomposition_soThree`: the root-plane decomposition of `so(3)`.
-* `TauCeti.sigNeg_toQuadraticMap_heightHessian_soThree`: the Morse index of the height.
+* {forward}`TauCeti.isRootPlane_soThree`: the root plane of $`\operatorname{so}(3)`.
+* {forward}`TauCeti.soThreeForm_lie_lie_smul_soThreeZ`: its height Hessian.
+* {forward}`TauCeti.isRootPlaneDecomposition_soThree`: the root-plane decomposition of
+  $`\operatorname{so}(3)`.
+* {forward}`TauCeti.sigNeg_toQuadraticMap_heightHessian_soThree`: the Morse index of the height.
 
 ## References
 
-* M. Audin, *Torus Actions on Symplectic Manifolds*, 2nd ed., Progress in Mathematics 93,
+* M. Audin, _Torus Actions on Symplectic Manifolds_, 2nd ed., Progress in Mathematics 93,
   Birkhäuser, 2004, Chapter II (coadjoint orbits and their height functions).
 -/
 
@@ -55,10 +63,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {R : Type*} [CommRing R] [NoZeroDivisors R] [NeZero (2 : R)]
 
 variable (R) in
-/-- The generator `ẑ ∈ so(3)` of the rotations about the third axis. -/
+/-- The generator $`\hat{z} \in so(3)` of the rotations about the third axis. -/
 abbrev soThreeZ : so (Fin 3) R := soThreeEquiv R ![0, 0, 1]
 
-/-- The rotation `ad ẑ` preserves the plane `ẑ^⊥`. -/
+/-- The rotation $`\operatorname{ad}(\hat{z})` preserves the plane $`\hat{z}^\perp`. -/
 private theorem lie_soThreeZ_mem_ker {x : so (Fin 3) R}
     (hx : x ∈ LinearMap.ker (soThreeForm R (soThreeZ R))) :
     ⁅soThreeZ R, x⁆ ∈ LinearMap.ker (soThreeForm R (soThreeZ R)) := by
@@ -67,7 +75,9 @@ private theorem lie_soThreeZ_mem_ker {x : so (Fin 3) R}
   exact dot_self_cross _ _
 
 variable (R) in
-/-- The rotation `J = ad ẑ` of the plane `ẑ^⊥` of `so(3)`. -/
+/-- The rotation $`J = \operatorname{ad}(\hat{z})` of the plane $`\hat{z}^\perp` of
+$`\operatorname{so}(3)`.
+-/
 def soThreeRotation : Module.End R (LinearMap.ker (soThreeForm R (soThreeZ R))) :=
   (LieAlgebra.ad R (so (Fin 3) R) (soThreeZ R)).restrict fun _ ↦ lie_soThreeZ_mem_ker
 
@@ -76,8 +86,9 @@ theorem coe_soThreeRotation_apply (v : LinearMap.ker (soThreeForm R (soThreeZ R)
     (soThreeRotation R v : so (Fin 3) R) = ⁅soThreeZ R, (v : so (Fin 3) R)⁆ :=
   (rfl)
 
-/-- **The root plane of `so(3)`.** For the dot product, the plane `ẑ^⊥` is a root plane of the
-line `t = R ẑ`, with rotation `ad ẑ` and root `α(c ẑ) = c`, the restriction of `B ẑ` to `t`. -/
+/-- *The root plane of $`\operatorname{so}(3)`.* For the dot product, the plane $`\hat{z}^\perp` is
+a root plane of the line $`t = R \hat{z}`, with rotation $`\operatorname{ad}(\hat{z})` and root
+$`\alpha(c \hat{z}) = c`, the restriction of $`B(\hat{z})` to $`t`. -/
 theorem isRootPlane_soThree :
     IsRootPlane (soThreeForm R) (R ∙ soThreeZ R) ((soThreeForm R (soThreeZ R)).domRestrict _)
       (LinearMap.ker (soThreeForm R (soThreeZ R))) (soThreeRotation R) where
@@ -103,12 +114,13 @@ theorem isRootPlane_soThree :
     obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hH
     simp [dotProduct, Fin.sum_univ_three]
 
-/-- **The height Hessian of the coadjoint sphere of `so(3)`.** For `p = r ẑ`, `X = a ẑ` and
-`u, w ⊥ e₃`, `B(q_p û, q_X ŵ) = r a (u ⬝ᵥ w)`. Since `p` and `X` commute and the dot product is
-symmetric and invariant (`TauCeti.isSymm_soThreeForm`, `TauCeti.lieInvariant_soThreeForm`), the
-Hessian at `p` of the height `B(·, X)` on the orbit of `p` is `-r a B` in the coordinates `û, ŵ`
-of `ẑ^⊥`, and `-a B / r` in the tangent vectors `q_p û, q_p ŵ`
-(`TauCeti.IsRootPlane.mul_apply_lie_lie`). -/
+/-- *The height Hessian of the coadjoint sphere of $`\operatorname{so}(3)`.* For $`p = r \hat{z}`,
+$`X = a \hat{z}` and $`u, w \bot e_3`, $`B(q_p \hat{u}, q_X \hat{w}) = r a (u \cdot w)`. Since $`p`
+and $`X` commute and the dot product is symmetric and invariant ({name}`TauCeti.isSymm_soThreeForm`,
+{name}`TauCeti.lieInvariant_soThreeForm`), the Hessian at $`p` of the height $`B(\cdot, X)` on the
+orbit of $`p` is $`-r a B` in the coordinates $`\hat{u}, \hat{w}` of $`\hat{z}^\perp`, and
+$`-a B / r` in the tangent vectors $`q_p \hat{u}, q_p \hat{w}`
+({name}`TauCeti.IsRootPlane.mul_apply_lie_lie`). -/
 theorem soThreeForm_lie_lie_smul_soThreeZ (r a : R) {u w : Fin 3 → R} (hu : u 2 = 0)
     (hw : w 2 = 0) :
     soThreeForm R ⁅soThreeEquiv R u, r • soThreeZ R⁆ ⁅soThreeEquiv R w, a • soThreeZ R⁆ =
@@ -124,11 +136,11 @@ theorem soThreeForm_lie_lie_smul_soThreeZ (r a : R) {u w : Fin 3 → R} (hu : u 
 
 /-! ### The root-plane decomposition and the Morse index of the height -/
 
-/-- `B(Z, Z) = 1` for the generator `Z = soThreeZ`. -/
+/-- $`B(Z, Z) = 1` for the generator {forward_lean}`Z = soThreeZ`. -/
 theorem soThreeForm_soThreeZ_soThreeZ : soThreeForm R (soThreeZ R) (soThreeZ R) = 1 := by
   simp [dotProduct, Fin.sum_univ_three]
 
-/-- The plane `Z^⊥` of `so(3)` has dimension two. -/
+/-- The plane $`Z^\perp` of $`\operatorname{so}(3)` has dimension two. -/
 theorem finrank_ker_soThreeForm_soThreeZ {K : Type*} [Field K] [NeZero (2 : K)] :
     Module.finrank K (LinearMap.ker (soThreeForm K (soThreeZ K))) = 2 := by
   have hne : soThreeForm K (soThreeZ K) ≠ 0 := fun h ↦ by
@@ -141,9 +153,9 @@ section Ordered
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **The root-plane decomposition of `so(3)`.** For the dot product, the line `t = K Z` and its
-orthogonal plane `Z^⊥`, with rotation `ad Z` and root `α(c Z) = c`, form a root-plane
-decomposition of `so(3)`. -/
+/-- *The root-plane decomposition of $`\operatorname{so}(3)`.* For the dot product, the line
+$`t = K Z` and its orthogonal plane $`Z^\perp`, with rotation $`\operatorname{ad}(Z)` and root
+$`\alpha(c Z) = c`, form a root-plane decomposition of $`\operatorname{so}(3)`. -/
 theorem isRootPlaneDecomposition_soThree :
     IsRootPlaneDecomposition (soThreeForm K) (K ∙ soThreeZ K)
       (fun _ : Unit ↦ (soThreeForm K (soThreeZ K)).domRestrict _)
@@ -168,9 +180,11 @@ theorem isRootPlaneDecomposition_soThree :
     rw [iSup_const, LinearMap.mem_ker, map_sub, map_smul, soThreeForm_soThreeZ_soThreeZ,
       smul_eq_mul, mul_one, sub_self]
 
-/-- **The Morse index of the height on a coadjoint sphere of `so(3)`.** For `p = r Z` and
-`X = a Z`, the Hessian at `p` of the height `B(·, X)` on the orbit of `p` has negative index two
-when `r a > 0`, where `p` is the maximum of the height on its sphere, and zero otherwise. -/
+/-- *The Morse index of the height on a coadjoint sphere of $`\operatorname{so}(3)`.* For $`p = r Z`
+and $`X = a Z`, the Hessian at $`p` of the height $`B(\cdot, X)` on the orbit of $`p` has negative
+index two when $`r a > 0`, where $`p` is the maximum of the height on its sphere, and zero
+otherwise.
+-/
 theorem sigNeg_toQuadraticMap_heightHessian_soThree (r a : K) :
     sigNeg ((soThreeForm K).heightHessian (r • soThreeZ K) (a • soThreeZ K)).toQuadraticMap =
       if 0 < r * a then 2 else 0 := by

@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Commutator.G2.ShortPair
 
+set_option doc.verso true
+
 /-!
 # The G₂ short-pair relation for Kostant root subgroups
 
-For the roots `α`, `α + β`, `2α + β`, `3α + β`, `3α + 2β`, the scaled brackets
-`[eᵢ,eⱼ] = 2c eₖ`, `c[eᵢ,eₖ] = 3d eₗ`, and `c[eₖ,eⱼ] = 3a eₘ` give
+For the roots $`\alpha`, $`\alpha + \beta`, $`2\alpha + \beta`, $`3\alpha + \beta`,
+$`3\alpha + 2\beta`, the scaled brackets $`[e_i,e_j] = 2c e_k`, $`c[e_i,e_k] = 3d e_l`, and
+$`c[e_k,e_j] = 3a e_m` give
 
-```text
+```
 xᵢ(t) xⱼ(u) = xⱼ(u) xₖ(2ctu) xₗ(3dt²u) xₘ(3atu²) xᵢ(t).
 ```
 
-Only the brackets `[eᵢ,eₗ]`, `[eᵢ,eₘ]`, and `[eⱼ,eₘ]` need to vanish explicitly. The parameters
-belong to any commutative ring, including rings of characteristics two and three.
-The integral coefficients allow different choices of signs for the distinguished root vectors.
+Only the brackets $`[e_i,e_l]`, $`[e_i,e_m]`, and $`[e_j,e_m]` need to vanish explicitly. The
+parameters belong to any commutative ring, including rings of characteristics two and three. The
+integral coefficients allow different choices of signs for the distinguished root vectors.
 
-This is the Kostant-lattice form of `baseChangeExp_mul_baseChangeExp_of_g2_short_pair`
+This is the Kostant-lattice form of
+{name (full := TauCeti.baseChangeExp_mul_baseChangeExp_of_g2_short_pair)}`baseChangeExp_mul_baseChangeExp_of_g2_short_pair`
 and the short-pair input for the relations of the represented root-subgroup morphisms.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -53,9 +57,9 @@ attribute [local instance high] Algebra.toModule
 
 variable {A : Type*} [CommRing A] [Algebra ℤ A]
 
-/-- The G₂ short-pair product relation on an admissible Kostant lattice, with the three
-output points supplied at parameters `2ctu`, `3dt²u`, and `3atu²`. The indices
-`i, j, k, l, m` correspond to `α, α + β, 2α + β, 3α + β, 3α + 2β`. -/
+/-- The G₂ short-pair product relation on an admissible Kostant lattice, with the three output
+points supplied at parameters $`2ctu`, $`3dt^2u`, and $`3atu^2`. The indices $`i, j, k, l, m`
+correspond to $`\alpha, \alpha + \beta, 2\alpha + \beta, 3\alpha + \beta, 3\alpha + 2\beta`. -/
 theorem kostantRootSubgroupPoints_mul_of_g2_short_pair
     {i j k l m : ι} {c d a : ℤ}
     (hij : ⁅e i, e j⁆ = (2 * c) • e k)
@@ -91,7 +95,7 @@ theorem kostantRootSubgroupPoints_mul_of_g2_short_pair
     hij hik hkj hil him hjm (fun _ => hk) (fun _ => hl) (fun _ => hm) _ _ _ _ _ _ _
 
 /-- The G₂ short-pair product relation on an admissible Kostant lattice, with the three output
-points written explicitly at parameters `2ctu`, `3dt²u`, and `3atu²`. -/
+points written explicitly at parameters $`2ctu`, $`3dt^2u`, and $`3atu^2`. -/
 theorem kostantRootSubgroupPoints_mul_of_g2_short_pair'
     {i j k l m : ι} {c d a : ℤ}
     (hij : ⁅e i, e j⁆ = (2 * c) • e k)

@@ -8,23 +8,29 @@ module
 public import Mathlib.Algebra.Lie.Loop
 public import TauCeti.Algebra.Lie.HahnModule.Basic
 public import TauCeti.RingTheory.HahnSeries.Addition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial loops as Hahn series
 
-The polynomial loop algebra `loopAlgebra R Γ L = R[Γ] ⊗[R] L` of a Lie algebra `L` over a
-commutative ring `R` embeds into the Lie algebra `HahnModule Γ R L` of `L`-valued Hahn series,
-sending `t ^ a ⊗ x` to the monomial `x t ^ a`. For `Γ = ℤ` this is the inclusion of the polynomial
-loop algebra `L[t, t⁻¹]` into the formal loop algebra `L((t))`.
+The polynomial loop algebra $`\operatorname{loopAlgebra}(R, \Gamma, L) = R[\Gamma] \otimes_{R} L` of
+a Lie algebra $`L` over a commutative ring $`R` embeds into the Lie algebra
+$`\operatorname{HahnModule}(\Gamma, R, L)` of $`L`-valued Hahn series, sending $`t^a \otimes x` to
+the monomial $`x t^a`. For $`\Gamma = \mathbb{Z}` this is the inclusion of the polynomial loop
+algebra $`L[t, t^{-1}]` into the formal loop algebra $`L((t))`.
 
 ## Main definitions and results
 
-* `LieAlgebra.LoopAlgebra.toHahnModule`: the embedding, as a morphism of Lie algebras over `R`.
-* `LieAlgebra.LoopAlgebra.coeff_toHahnModule`: its coefficients are those of
-  `LieAlgebra.LoopAlgebra.toFinsupp`.
-* `LieAlgebra.LoopAlgebra.toHahnModule_single_tmul`: `t ^ a ⊗ x` goes to the monomial `x t ^ a`.
-* `LieAlgebra.LoopAlgebra.toHahnModule_injective`: the embedding is injective.
-* `LieHom.hahnModuleMap_toHahnModule`: the embedding is natural in the Lie algebra `L`.
+* {forward}`LieAlgebra.LoopAlgebra.toHahnModule`: the embedding, as a morphism of Lie algebras over
+  $`R`.
+* {forward}`LieAlgebra.LoopAlgebra.coeff_toHahnModule`: its coefficients are those of
+  {name}`LieAlgebra.LoopAlgebra.toFinsupp`.
+* {forward}`LieAlgebra.LoopAlgebra.toHahnModule_single_tmul`: $`t^a \otimes x` goes to the monomial
+  $`x t^a`.
+* {forward}`LieAlgebra.LoopAlgebra.toHahnModule_injective`: the embedding is injective.
+* {forward}`LieHom.hahnModuleMap_toHahnModule`: the embedding is natural in the Lie algebra $`L`.
 -/
 
 public section
@@ -38,8 +44,8 @@ namespace LieAlgebra.LoopAlgebra
 variable (R Γ L : Type*) [CommRing R] [AddCommMonoid Γ] [PartialOrder Γ]
   [IsOrderedCancelAddMonoid Γ] [LieRing L] [LieAlgebra R L]
 
-/-- The embedding of polynomial loops into `L`-valued Hahn series, sending `t ^ a ⊗ x` to the
-monomial `x t ^ a`. -/
+/-- The embedding of polynomial loops into {lean}`L`-valued Hahn series, sending $`t^a \otimes x` to
+the monomial $`x t^a`. -/
 def toHahnModule : loopAlgebra R Γ L →ₗ⁅R⁆ HahnModule Γ R L where
   toFun p := of R (HahnSeries.ofFinsuppLinearMap R (toFinsupp R Γ L p))
   map_add' p q := by
@@ -75,7 +81,7 @@ theorem coeff_toHahnModule (p : loopAlgebra R Γ L) (a : Γ) :
     ((of R).symm (toHahnModule R Γ L p)).coeff a = toFinsupp R Γ L p a := by
   simp [toHahnModule]
 
-/-- The loop `t ^ a ⊗ x` is sent to the monomial `x t ^ a`. -/
+/-- The loop $`t^a \otimes x` is sent to the monomial $`x t^a`. -/
 @[simp]
 theorem toHahnModule_single_tmul (a : Γ) (x : L) :
     toHahnModule R Γ L (AddMonoidAlgebra.single a 1 ⊗ₜ[R] x) = of R (HahnSeries.single a x) := by
@@ -86,8 +92,9 @@ theorem toHahnModule_injective : Function.Injective (toHahnModule R Γ L) := fun
   (toFinsupp R Γ L).injective <| Finsupp.ext fun a ↦ by
     rw [← coeff_toHahnModule, ← coeff_toHahnModule, h]
 
-/-- The embedding is natural in the Lie algebra: applying a morphism `f : L → L'` to the
-coefficients of the image of a polynomial loop gives the image of the loop transformed by `f`. -/
+/-- The embedding is natural in the Lie algebra: applying a morphism $`f : L \to L'` to the
+coefficients of the image of a polynomial loop gives the image of the loop transformed by {lean}`f`.
+-/
 theorem _root_.LieHom.hahnModuleMap_toHahnModule {L' : Type*} [LieRing L'] [LieAlgebra R L']
     (f : L →ₗ⁅R⁆ L') (p : loopAlgebra R Γ L) :
     f.hahnModuleMap Γ (toHahnModule R Γ L p) =

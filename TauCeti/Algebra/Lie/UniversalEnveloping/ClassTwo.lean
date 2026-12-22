@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 public import TauCeti.Algebra.Ring.Commutator
 
+set_option doc.verso true
+
 /-!
 # Nilpotency of represented brackets
 
 A bracket commuting with its second factor has nilpotent image in a ring without
 additive torsion whenever the first factor does. This is the enveloping-algebra form of
-`TauCeti.Associative.isNilpotent_of_commutator_eq`. It supplies nilpotency for the
+{name}`TauCeti.Associative.isNilpotent_of_commutator_eq`. It supplies nilpotency for the
 class-two root-subgroup exponential without requiring the bracket to be a root generator.
 -/
 

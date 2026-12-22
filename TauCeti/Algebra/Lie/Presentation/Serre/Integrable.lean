@@ -8,63 +8,69 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Pi
 public import TauCeti.Algebra.Lie.Presentation.Serre
 public import TauCeti.Algebra.Lie.Weights.Eigenvector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint representation of a Serre system is integrable
 
-Let `(H, E, F)` be a Serre system for a matrix of integers `CM` in a Lie algebra `L`
-(`TauCeti.IsSerreSystem`), and suppose the raising and lowering families `E` and `F` generate `L`.
-The motivating example is the Lie algebra `Matrix.ToLieAlgebra R CM` presented by Serre's
-relations, with its own generators. This file proves that the adjoint representation of `L` is
-**integrable** in the sense of Kac: the `Hᵢ` act diagonalizably with integral eigenvalues, and
-the `Eᵢ` and `Fᵢ` act locally nilpotently.
+Let $`(H, E, F)` be a Serre system for a matrix of integers $`CM` in a Lie algebra $`L`
+({name}`TauCeti.IsSerreSystem`), and suppose the raising and lowering families $`E` and $`F`
+generate $`L`. The motivating example is the Lie algebra {name}`Matrix.ToLieAlgebra` $`R` $`CM`
+presented by Serre's relations, with its own generators. This file proves that the adjoint
+representation of $`L` is *integrable* in the sense of Kac: the $`H_i` act diagonalizably with
+integral eigenvalues, and the $`E_i` and $`F_i` act locally nilpotently.
 
-* **Local nilpotence.** Each `ad Eᵢ` kills every element of `L` after finitely many steps; that
-  is, the Engel subalgebra `LieSubalgebra.engel R (E i)` is all of `L`. The Engel subalgebra is a
-  Lie subalgebra, so it suffices to check the generators. On `Eⱼ` this is the higher Serre
-  relation `(ad Eᵢ) ^ (-CMᵢⱼ).toNat ⁅Eᵢ, Eⱼ⁆ = 0`, one step later. On `Fⱼ` with `j ≠ i` a single
-  step suffices, since `⁅Eᵢ, Fⱼ⁆ = 0`; and `Fᵢ` is carried to `Hᵢ`, then to a multiple of `Eᵢ`,
-  then to `0`. The statement for `ad Fᵢ` follows by the symmetry of Serre's relations exchanging
-  the two families (`TauCeti.IsSerreSystem.neg_swap`), since `ad (-Fᵢ)` and `ad Fᵢ` have the same
-  Engel subalgebra (`LieSubalgebra.engel_neg`).
-* **Integral weights.** Write `L_χ` for the simultaneous eigenspace
-  `⨅ i, (ad R L (H i)).eigenspace (χ i)` of the `ad Hᵢ` with integral eigenvalues `χ : B → ℤ`.
-  The bracket carries `L_χ × L_ψ` into `L_{χ + ψ}` by the Leibniz rule, so the sum of the `L_χ` is
-  a Lie subalgebra; it contains `Eⱼ` and `Fⱼ`, whose eigenvalues are the `j`-th column of `CM` and
-  its negative, so it is all of `L`. Over an integral domain of characteristic zero on which `L` is
-  torsion-free, the eigenspaces of the commuting operators `ad Hᵢ` for distinct integral
-  eigenvalues are independent, and `L` is the internal direct sum of the `L_χ`.
+* *Local nilpotence.* Each $`ad E_i` kills every element of $`L` after finitely many steps; that is,
+  the Engel subalgebra {name}`LieSubalgebra.engel` of $`E(i)` over $`R` is all of $`L`. The Engel
+  subalgebra is a Lie subalgebra, so it suffices to check the generators. On $`E_j` this is the
+  higher Serre relation $`(\operatorname{ad} E_i)^{\max(-CM_{ij}, 0)}([E_i, E_j]) = 0`, one step
+  later. On $`F_j` with $`j \ne i` a single step suffices, since $`[E_i, F_j] = 0`; and $`F_i` is
+  carried to $`H_i`, then to a multiple of $`E_i`, then to $`0`. The statement for $`ad F_i` follows
+  by the symmetry of Serre's relations exchanging the two families
+  ({name}`TauCeti.IsSerreSystem.neg_swap`), since $`ad (-F_i)` and $`ad F_i` have the same Engel
+  subalgebra ({name}`LieSubalgebra.engel_neg`).
+* *Integral weights.* Write $`L_{\chi}` for the simultaneous eigenspace
+  $`\bigcap_i \ker(\operatorname{ad}(H_i) - \chi(i))` of the $`ad H_i` with integral eigenvalues
+  $`\chi : B \to \mathbb{Z}`. The bracket carries $`L_{\chi} \times L_{\psi}` into
+  $`L_{\chi + \psi}` by the Leibniz rule, so the sum of the $`L_{\chi}` is a Lie subalgebra; it
+  contains $`E_j` and $`F_j`, whose eigenvalues are the $`j`-th column of $`CM` and its negative, so
+  it is all of $`L`. Over an integral domain of characteristic zero on which $`L` is torsion-free,
+  the eigenspaces of the commuting operators $`ad H_i` for distinct integral eigenvalues are
+  independent, and $`L` is the internal direct sum of the $`L_{\chi}`.
 
-Nothing here assumes that `CM` is a Cartan matrix. Integrability of the adjoint representation is
-the first step of Serre's theorem identifying `Matrix.ToLieAlgebra K CM`, for a Cartan matrix `CM`
-over a field `K` of characteristic zero, with the finite-dimensional split semisimple Lie algebra
-of that Cartan matrix: local nilpotence is what makes `exp (ad Eᵢ)` and `exp (ad Fᵢ)` defined on
-the presented algebra. Suitable composites of these exponentials implement simple reflections and
-permute the weight spaces.
+Nothing here assumes that $`CM` is a Cartan matrix. Integrability of the adjoint representation is
+the first step of Serre's theorem identifying {name}`Matrix.ToLieAlgebra` $`K` $`CM`, for a Cartan
+matrix $`CM` over a field $`K` of characteristic zero, with the finite-dimensional split semisimple
+Lie algebra of that Cartan matrix: local nilpotence is what makes $`\exp(ad(E_i))` and
+$`\exp(ad(F_i))` defined on the presented algebra. Suitable composites of these exponentials
+implement simple reflections and permute the weight spaces.
 
 ## Main results
 
-* `TauCeti.IsSerreSystem.engel_E_eq_top` and `TauCeti.IsSerreSystem.engel_F_eq_top`: in a Lie
-  algebra generated by a Serre system, `ad Eᵢ` and `ad Fᵢ` are locally nilpotent.
-* `TauCeti.IsSerreSystem.iSup_iInf_eigenspace_ad_eq_top`: the `ad Hᵢ` are simultaneously
+* {forward}`TauCeti.IsSerreSystem.engel_E_eq_top` and
+  {forward}`TauCeti.IsSerreSystem.engel_F_eq_top`: in a Lie algebra generated by a Serre system,
+  $`ad E_i` and $`ad F_i` are locally nilpotent.
+* {forward}`TauCeti.IsSerreSystem.iSup_iInf_eigenspace_ad_eq_top`: the $`ad H_i` are simultaneously
   diagonalizable with integral eigenvalues.
-* `TauCeti.IsSerreSystem.iSupIndep_iInf_eigenspace_ad` and
-  `TauCeti.IsSerreSystem.isInternal_iInf_eigenspace_ad`: over a characteristic-zero domain, the
-  integral simultaneous eigenspaces are independent, and the Lie algebra is their internal direct
-  sum.
-* `TauCeti.IsSerreSystem.map_iInf_eigenspace_ad_of_surjective`: a surjective homomorphism out of a
-  Lie algebra generated by a Serre system carries weight spaces onto weight spaces.
-* `TauCeti.engel_serreE_eq_top`, `TauCeti.engel_serreF_eq_top`,
-  `TauCeti.iSup_iInf_eigenspace_ad_serreH_eq_top` and
-  `TauCeti.isInternal_iInf_eigenspace_ad_serreH`: the same statements for the generators of
-  `Matrix.ToLieAlgebra R CM`.
+* {forward}`TauCeti.IsSerreSystem.iSupIndep_iInf_eigenspace_ad` and
+  {forward}`TauCeti.IsSerreSystem.isInternal_iInf_eigenspace_ad`: over a characteristic-zero domain,
+  the integral simultaneous eigenspaces are independent, and the Lie algebra is their internal
+  direct sum.
+* {forward}`TauCeti.IsSerreSystem.map_iInf_eigenspace_ad_of_surjective`: a surjective homomorphism
+  out of a Lie algebra generated by a Serre system carries weight spaces onto weight spaces.
+* {forward}`TauCeti.engel_serreE_eq_top`, {forward}`TauCeti.engel_serreF_eq_top`,
+  {forward}`TauCeti.iSup_iInf_eigenspace_ad_serreH_eq_top` and
+  {forward}`TauCeti.isInternal_iInf_eigenspace_ad_serreH`: the same statements for the generators of
+  {name}`Matrix.ToLieAlgebra` $`R` $`CM`.
 
 ## References
 
-* [J.P. Serre, *Complex Semisimple Lie Algebras*][serre1965], chapter VI, appendix
-* [J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972],
+* {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_], chapter VI, appendix
+* {cite "humphreys1972"}[J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_],
   §18
-* V. G. Kac, *Infinite Dimensional Lie Algebras*, 3rd ed., §1.3 and Lemma 3.5.
+* V. G. Kac, _Infinite Dimensional Lie Algebras_, 3rd ed., §1.3 and Lemma 3.5.
 -/
 
 public section
@@ -85,18 +91,18 @@ section Engel
 variable (h : IsSerreSystem R CM H E F)
 include h
 
-/-- `ad Eᵢ` kills each `Hⱼ` in two steps: `⁅Eᵢ, Hⱼ⁆` is a multiple of `Eᵢ`. -/
+/-- $`ad E_i` kills each $`H_j` in two steps: $`[E_i, H_j]` is a multiple of $`E_i`. -/
 private theorem H_mem_engel_E (i j : B) : H j ∈ LieSubalgebra.engel R (E i) := by
   refine (LieSubalgebra.mem_engel_iff R _ _).2 ⟨2, ?_⟩
   rw [ad_pow_succ_apply, pow_one, ad_apply, ← lie_skew (E i) (H j), h.lie_H_E j i]
   simp
 
-/-- The higher Serre relation, one step later: `ad Eᵢ` kills each `Eⱼ`. -/
+/-- The higher Serre relation, one step later: $`ad E_i` kills each $`E_j`. -/
 private theorem E_mem_engel_E (i j : B) : E j ∈ LieSubalgebra.engel R (E i) :=
   (LieSubalgebra.mem_engel_iff R _ _).2
     ⟨(-CM i j).toNat + 1, by rw [ad_pow_succ_apply, h.ad_pow_lie_E_E i j]⟩
 
-/-- `ad Eᵢ` kills `Fⱼ` in one step for `j ≠ i`, and carries `Fᵢ` to `Hᵢ`. -/
+/-- $`ad E_i` kills $`F_j` in one step for $`j \ne i`, and carries $`F_i` to $`H_i`. -/
 private theorem F_mem_engel_E (i j : B) : F j ∈ LieSubalgebra.engel R (E i) := by
   rcases eq_or_ne j i with rfl | hji
   · obtain ⟨n, hn⟩ := (LieSubalgebra.mem_engel_iff R _ _).1 (h.H_mem_engel_E j j)
@@ -105,8 +111,8 @@ private theorem F_mem_engel_E (i j : B) : F j ∈ LieSubalgebra.engel R (E i) :=
   · exact (LieSubalgebra.mem_engel_iff R _ _).2
       ⟨1, by rw [pow_one, ad_apply, h.lie_E_F_of_ne i j hji.symm]⟩
 
-/-- **The raising generators act locally nilpotently.** In a Lie algebra generated by the raising
-and lowering families of a Serre system, every element is killed by some power of `ad Eᵢ`. -/
+/-- *The raising generators act locally nilpotently.* In a Lie algebra generated by the raising
+and lowering families of a Serre system, every element is killed by some power of $`ad E_i`. -/
 theorem engel_E_eq_top (hspan : LieSubalgebra.lieSpan R L (Set.range E ∪ Set.range F) = ⊤)
     (i : B) : LieSubalgebra.engel R (E i) = ⊤ := by
   rw [eq_top_iff, ← hspan, LieSubalgebra.lieSpan_le]
@@ -114,8 +120,8 @@ theorem engel_E_eq_top (hspan : LieSubalgebra.lieSpan R L (Set.range E ∪ Set.r
   · exact h.E_mem_engel_E i j
   · exact h.F_mem_engel_E i j
 
-/-- **The lowering generators act locally nilpotently.** In a Lie algebra generated by the raising
-and lowering families of a Serre system, every element is killed by some power of `ad Fᵢ`. -/
+/-- *The lowering generators act locally nilpotently.* In a Lie algebra generated by the raising
+and lowering families of a Serre system, every element is killed by some power of $`ad F_i`. -/
 theorem engel_F_eq_top (hspan : LieSubalgebra.lieSpan R L (Set.range E ∪ Set.range F) = ⊤)
     (i : B) : LieSubalgebra.engel R (F i) = ⊤ := by
   -- The signed exchange of the two families is again a Serre system, generating the same algebra.
@@ -136,7 +142,7 @@ end Engel
 section Weights
 
 variable (R H) in
-/-- The sum of the simultaneous eigenspaces of the `ad Hᵢ` with integral eigenvalues, as a Lie
+/-- The sum of the simultaneous eigenspaces of the $`ad H_i` with integral eigenvalues, as a Lie
 subalgebra. -/
 private def iSupEigenspace : LieSubalgebra R L where
   toSubmodule := ⨆ χ : B → ℤ, ⨅ i, (ad R L (H i)).eigenspace (χ i : R)
@@ -147,9 +153,9 @@ private def iSupEigenspace : LieSubalgebra R L where
 variable (h : IsSerreSystem R CM H E F)
 include h
 
-/-- **The Cartan generators act diagonalizably with integral eigenvalues.** In a Lie algebra
+/-- *The Cartan generators act diagonalizably with integral eigenvalues.* In a Lie algebra
 generated by the raising and lowering families of a Serre system, every element is a sum of
-simultaneous eigenvectors of the `ad Hᵢ` whose eigenvalues are integers. -/
+simultaneous eigenvectors of the $`ad H_i` whose eigenvalues are integers. -/
 theorem iSup_iInf_eigenspace_ad_eq_top
     (hspan : LieSubalgebra.lieSpan R L (Set.range E ∪ Set.range F) = ⊤) :
     ⨆ χ : B → ℤ, ⨅ i, (ad R L (H i)).eigenspace (χ i : R) = ⊤ := by
@@ -165,8 +171,9 @@ theorem iSup_iInf_eigenspace_ad_eq_top
   · refine Submodule.mem_iSup_of_mem (fun i => -CM i j) ?_
     simp [h.lie_H_F, Int.cast_smul_eq_zsmul]
 
-/-- Over a characteristic-zero domain on which `L` is torsion-free, the simultaneous eigenspaces
-of the `ad Hᵢ` for distinct integral eigenvalues are independent: the `ad Hᵢ` commute. -/
+/-- Over a characteristic-zero domain on which {lean}`L` is torsion-free, the simultaneous
+eigenspaces of the $`ad H_i` for distinct integral eigenvalues are independent: the $`ad H_i`
+commute. -/
 theorem iSupIndep_iInf_eigenspace_ad [IsDomain R] [CharZero R] [Module.IsTorsionFree R L] :
     iSupIndep fun χ : B → ℤ => ⨅ i, (ad R L (H i)).eigenspace (χ i : R) := by
   have hcomm : ∀ i j, Commute (ad R L (H i)) (ad R L (H j)) := fun i j =>
@@ -180,9 +187,9 @@ theorem iSupIndep_iInf_eigenspace_ad [IsDomain R] [CharZero R] [Module.IsTorsion
   funext i
   exact Int.cast_injective (congr_fun hχψ i)
 
-/-- **The integral weight decomposition.** Over a characteristic-zero domain on which `L` is
+/-- *The integral weight decomposition.* Over a characteristic-zero domain on which {lean}`L` is
 torsion-free, a Lie algebra generated by the raising and lowering families of a Serre system is
-the internal direct sum of the simultaneous eigenspaces of the `ad Hᵢ` with integral eigenvalues.
+the internal direct sum of the simultaneous eigenspaces of the $`ad H_i` with integral eigenvalues.
 -/
 theorem isInternal_iInf_eigenspace_ad [IsDomain R] [CharZero R] [Module.IsTorsionFree R L]
     [DecidableEq (B → ℤ)] (hspan : LieSubalgebra.lieSpan R L (Set.range E ∪ Set.range F) = ⊤) :
@@ -190,7 +197,7 @@ theorem isInternal_iInf_eigenspace_ad [IsDomain R] [CharZero R] [Module.IsTorsio
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top h.iSupIndep_iInf_eigenspace_ad
     (h.iSup_iInf_eigenspace_ad_eq_top hspan)
 
-/-- **A surjection of Lie algebras preserves weight spaces.** A surjective homomorphism out of a Lie
+/-- *A surjection of Lie algebras preserves weight spaces.* A surjective homomorphism out of a Lie
 algebra generated by a Serre system carries each weight space onto the weight space of the same
 weight for the images of the Cartan generators. -/
 theorem map_iInf_eigenspace_ad_of_surjective [IsDomain R] [CharZero R] {L' : Type*} [LieRing L']
@@ -224,16 +231,16 @@ section Presented
 
 variable [DecidableEq B] (R CM)
 
-/-- In the Lie algebra presented by Serre's relations, `ad Eᵢ` is locally nilpotent. -/
+/-- In the Lie algebra presented by Serre's relations, $`ad E_i` is locally nilpotent. -/
 theorem engel_serreE_eq_top (i : B) : LieSubalgebra.engel R (serreE R CM i) = ⊤ :=
   (isSerreSystem_serre R CM).engel_E_eq_top (lieSpan_serreE_union_serreF_eq_top R CM) i
 
-/-- In the Lie algebra presented by Serre's relations, `ad Fᵢ` is locally nilpotent. -/
+/-- In the Lie algebra presented by Serre's relations, $`ad F_i` is locally nilpotent. -/
 theorem engel_serreF_eq_top (i : B) : LieSubalgebra.engel R (serreF R CM i) = ⊤ :=
   (isSerreSystem_serre R CM).engel_F_eq_top (lieSpan_serreE_union_serreF_eq_top R CM) i
 
 /-- The Lie algebra presented by Serre's relations is spanned by simultaneous eigenvectors of the
-`ad Hᵢ` with integral eigenvalues. -/
+$`ad H_i` with integral eigenvalues. -/
 theorem iSup_iInf_eigenspace_ad_serreH_eq_top :
     ⨆ χ : B → ℤ, ⨅ i, (ad R (Matrix.ToLieAlgebra R CM) (serreH R CM i)).eigenspace (χ i : R) =
       ⊤ :=
@@ -241,7 +248,7 @@ theorem iSup_iInf_eigenspace_ad_serreH_eq_top :
     (lieSpan_serreE_union_serreF_eq_top R CM)
 
 /-- Over a field of characteristic zero, the Lie algebra presented by Serre's relations is the
-internal direct sum of the simultaneous eigenspaces of the `ad Hᵢ` with integral eigenvalues. -/
+internal direct sum of the simultaneous eigenspaces of the $`ad H_i` with integral eigenvalues. -/
 theorem isInternal_iInf_eigenspace_ad_serreH (K : Type*) [Field K] [CharZero K]
     [DecidableEq (B → ℤ)] :
     DirectSum.IsInternal fun χ : B → ℤ =>

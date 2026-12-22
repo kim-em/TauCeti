@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Algebra.Lie.Classical
 public import TauCeti.LinearAlgebra.Matrix.TracelessAnticommutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The traceless symmetric product on the special linear Lie algebra
 
-`Matrix.tracelessAnticommutator` is bilinear on all square matrices. When the size `n` is
-a unit in the scalar ring, it maps pairs in `slₙ` into `slₙ`, giving the bilinear map
-`symmetricProduct`. In size three, its trace transpose gives the symmetric octet embedding.
+{name}`Matrix.tracelessAnticommutator` is bilinear on all square matrices. When the size $`n` is a
+unit in the scalar ring, it maps pairs in $`sl_n` into $`sl_n`, giving the bilinear map
+{forward (full := LieAlgebra.SpecialLinear.symmetricProduct)}`symmetricProduct`. In size three, its
+trace transpose gives the symmetric octet embedding.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lectures 12 and 13.
-* Jeromie Beasley, `yang-mills-lean`, `AdjointWitnessSU3.lean`, the commutator
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lectures 12 and 13.
+* Jeromie Beasley, yang-mills-lean, file AdjointWitnessSU3.lean, the commutator
   and anticommutator trace forms.
 -/
 

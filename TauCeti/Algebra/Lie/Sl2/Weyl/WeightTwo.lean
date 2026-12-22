@@ -8,10 +8,12 @@ module
 public import TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism
 public import TauCeti.Algebra.Lie.Sl2.WeightString
 
+set_option doc.verso true
+
 /-!
 # Weyl reflection on a three-element root string
 
-For an `sl₂` triple, the pinned Weyl automorphism carries a lowest-weight vector of weight
+For an $`sl_2` triple, the pinned Weyl automorphism carries a lowest-weight vector of weight
 minus two to its second raising bracket divided by two. A highest-weight vector of weight
 two is sent to its second lowering bracket divided by two. This fixes the normalization of
 both signs of the reflected root vector at a double bond, rather than only identifying its
@@ -19,11 +21,11 @@ weight space. The associative forms express these actions as conjugation by the 
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §7.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §7.
 
-The exponential calculations use `TauCeti.expAd` and the pinned Weyl convention of
-`TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism`.
+The exponential calculations use {name}`TauCeti.expAd` and the pinned Weyl convention of
+{module}`TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism`.
 -/
 
 public section

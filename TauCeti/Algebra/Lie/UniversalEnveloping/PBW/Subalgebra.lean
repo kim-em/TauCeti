@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Subalgebra
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Injective
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Enveloping algebras of Lie subalgebras and PBW degree
 
@@ -20,7 +22,7 @@ the filtration inherited from the ambient enveloping algebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.2.
 -/
 
 public section

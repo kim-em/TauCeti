@@ -8,33 +8,42 @@ module
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Basic
 public import TauCeti.Algebra.Lie.Symplectic.Cartan.Basic
 public import TauCeti.Algebra.Lie.Symplectic.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real symplectic Lie algebra is split
 
-On the symplectic Lie algebra `𝔰𝔭(2n, R)` = `LieAlgebra.Symplectic.sp l R`, with the Cartan
-involution `θ X = -Xᵀ` (`LieAlgebra.Symplectic.cartanInvolution`), the diagonal matrices
-`𝔞 = {diag(D, -D)}` (`LieAlgebra.Symplectic.diagonalSubalgebra`) form a maximal abelian subspace
-of the `-1`-eigenspace `𝔭` (the symmetric matrices). Since `𝔞` is self-normalizing
-(`LieAlgebra.Symplectic.diagonalSubalgebra_normalizer_eq_self`):
+On the symplectic Lie algebra $`\mathfrak{sp}(2n, R)` = {name}`LieAlgebra.Symplectic.sp` applied to
+$`l` and $`R`, with the Cartan involution $`\theta X = -X^T`
+({name}`LieAlgebra.Symplectic.cartanInvolution`), the diagonal matrices
+$`\mathfrak{a} = \{\operatorname{diag}(D, -D)\}` ({name}`LieAlgebra.Symplectic.diagonalSubalgebra`)
+form a maximal abelian subspace of the $`-1`-eigenspace $`\mathfrak{p}` (the symmetric matrices).
+Since $`\mathfrak{a}` is self-normalizing
+({name}`LieAlgebra.Symplectic.diagonalSubalgebra_normalizer_eq_self`):
 
-* the centralizer `𝔤_0` of `𝔞` is `𝔞` itself, and `𝔪 = 𝔤_0 ∩ 𝔨 = 0`;
-* so **`𝔰𝔭(2n, ℝ)` is split**, in the sense of
-  `LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff`: `𝔞` is a Cartan subalgebra
-  (`LieAlgebra.Symplectic.instIsCartanSubalgebraDiagonalSubalgebra`).
+* the centralizer $`\mathfrak{g}_0` of $`\mathfrak{a}` is $`\mathfrak{a}` itself, and
+  $`\mathfrak{m} = \mathfrak{g}_0 \cap \mathfrak{k} = 0`;
+* so *$`\mathfrak{sp}(2n, \mathbb{R})` is split*, in the sense of
+  {name (scope := "TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Split")}`LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff`:
+  $`\mathfrak{a}` is a Cartan subalgebra
+  ({name}`LieAlgebra.Symplectic.instIsCartanSubalgebraDiagonalSubalgebra`).
 
-These results hold over every commutative ring in which multiplication by `2` is injective.
+These results hold over every commutative ring in which multiplication by $`2` is injective.
 
 ## Main results
 
-* `LieAlgebra.Symplectic.restrictedRootSpace_zero_diagonalSubalgebra`: `𝔤_0 = 𝔞`.
-* `LieAlgebra.Symplectic.isMaximalAbelianInP_diagonalSubalgebra`: `𝔞` is maximal abelian in `𝔭`.
-* `LieAlgebra.Symplectic.restrictedRootSpace_zero_inf_fixedSubalgebra_diagonalSubalgebra`:
-  `𝔪 = 0`.
+* {forward}`LieAlgebra.Symplectic.restrictedRootSpace_zero_diagonalSubalgebra`:
+  $`\mathfrak{g}_0 = \mathfrak{a}`.
+* {forward}`LieAlgebra.Symplectic.isMaximalAbelianInP_diagonalSubalgebra`: $`\mathfrak{a}` is
+  maximal abelian in $`\mathfrak{p}`.
+* {forward}`LieAlgebra.Symplectic.restrictedRootSpace_zero_inf_fixedSubalgebra_diagonalSubalgebra`:
+  $`\mathfrak{m} = 0`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §§5–6.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §§5–6.
 -/
 
 public section
@@ -47,14 +56,16 @@ namespace LieAlgebra.Symplectic
 
 variable {l : Type*} [Fintype l] [DecidableEq l] {R : Type*} [CommRing R]
 
-/-- `𝔞` lies in the `-1`-eigenspace `𝔭` of `θ X = -Xᵀ`: diagonal matrices are symmetric. -/
+/-- $`\mathfrak{a}` lies in the $`-1`-eigenspace $`\mathfrak{p}` of $`\theta X = -X^T`: diagonal
+matrices are symmetric. -/
 theorem diagonalSubalgebra_le_cartanP :
     (diagonalSubalgebra l R).toSubmodule ≤ (cartanInvolution l R).cartanP := fun X hX ↦
   LieEquiv.mem_cartanP.mpr ((cartanInvolution_eq_neg_iff X).mpr
     (mem_diagonalSubalgebra.mp hX).isSymm.eq)
 
-/-- **The centralizer `𝔤_0` of `𝔞` in `𝔰𝔭(2n, R)` is `𝔞` itself** once multiplication by `2` is
-injective: it lies in the normalizer, which is `𝔞`. -/
+/-- *The centralizer $`\mathfrak{g}_0` of $`\mathfrak{a}` in $`\mathfrak{sp}(2n, R)` is
+$`\mathfrak{a}` itself* once multiplication by $`2` is injective: it lies in the normalizer, which
+is $`\mathfrak{a}`. -/
 theorem restrictedRootSpace_zero_diagonalSubalgebra (h2 : IsRegular (2 : R)) :
     (diagonalSubalgebra l R).toSubmodule.restrictedRootSpace 0 =
       (diagonalSubalgebra l R).toSubmodule := by
@@ -65,8 +76,8 @@ theorem restrictedRootSpace_zero_diagonalSubalgebra (h2 : IsRegular (2 : R)) :
     LieSubalgebra.mem_normalizer_iff']
   exact fun Y hY ↦ hX ⟨Y, hY⟩ ▸ zero_mem _
 
-/-- **The diagonal matrices are a maximal abelian subspace of `𝔭`** in `𝔰𝔭(2n, R)`, once
-multiplication by `2` is injective. -/
+/-- *The diagonal matrices are a maximal abelian subspace of $`\mathfrak{p}`* in
+$`\mathfrak{sp}(2n, R)`, once multiplication by $`2` is injective. -/
 theorem isMaximalAbelianInP_diagonalSubalgebra (h2 : IsRegular (2 : R)) :
     (cartanInvolution l R).IsMaximalAbelianInP (diagonalSubalgebra l R).toSubmodule := by
   refine LieEquiv.isMaximalAbelianInP_iff_isMaximalAbelianIn.mpr <|
@@ -75,10 +86,11 @@ theorem isMaximalAbelianInP_diagonalSubalgebra (h2 : IsRegular (2 : R)) :
   rw [← restrictedRootSpace_zero_diagonalSubalgebra h2, mem_restrictedRootSpace_zero]
   exact fun H ↦ h𝔟ab _ (hle H.property) Y hY
 
-/-- **`𝔪 = 0`** for `𝔰𝔭(2n, R)` once multiplication by `2` is injective: no nonzero element of
-the fixed subalgebra `𝔨` (the skew-symmetric matrices) centralizes `𝔞`. By
-`LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff` this is the statement that `𝔰𝔭(2n, ℝ)` is
-split. -/
+/-- *$`\mathfrak{m} = 0`* for $`\mathfrak{sp}(2n, R)` once multiplication by $`2` is injective: no
+nonzero element of the fixed subalgebra $`\mathfrak{k}` (the skew-symmetric matrices) centralizes
+$`\mathfrak{a}`. By
+{name (scope := "TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Split")}`LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff`
+this is the statement that $`\mathfrak{sp}(2n, \mathbb{R})` is split. -/
 theorem restrictedRootSpace_zero_inf_fixedSubalgebra_diagonalSubalgebra (h2 : IsRegular (2 : R)) :
     (diagonalSubalgebra l R).toSubmodule.restrictedRootSpace 0 ⊓
       (cartanInvolution l R).toLieHom.fixedSubalgebra.toSubmodule = ⊥ := by

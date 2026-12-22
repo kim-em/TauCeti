@@ -7,24 +7,31 @@ module
 
 public import Mathlib.Algebra.Lie.Weights.Linear
 public import TauCeti.Algebra.Lie.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight spaces of a product of Lie modules
 
-For two modules `M` and `N` over a nilpotent Lie algebra, the generalized `χ`-weight space of
-`M × N` is the product of the generalized `χ`-weight spaces of the factors. Consequently a linear
-form is a weight of the product exactly when it is a weight of at least one factor, and a product of
-modules with linear weights again has linear weights.
+For two modules $`M` and $`N` over a nilpotent Lie algebra, the generalized $`\chi`-weight space of
+$`M \times N` is the product of the generalized $`\chi`-weight spaces of the factors. Consequently a
+linear form is a weight of the product exactly when it is a weight of at least one factor, and a
+product of modules with linear weights again has linear weights.
 
 ## Main results
 
-* `TauCeti.mem_genWeightSpace_prod_iff`: membership in a generalized weight space is componentwise.
-* `TauCeti.genWeightSpace_prod_eq_bot_iff`: a generalized weight space is trivial exactly when both
-  corresponding spaces in the factors are trivial.
-* `TauCeti.instLinearWeightsProd`: products of modules with linear weights have linear weights.
-* `TauCeti.finrank_genWeightSpace_prod`: over a field, generalized weight-space dimensions add.
+* {forward}`TauCeti.mem_genWeightSpace_prod_iff`: membership in a generalized weight space is
+  componentwise.
+* {forward}`TauCeti.genWeightSpace_prod_eq_bot_iff`: a generalized weight space is trivial exactly
+  when both corresponding spaces in the factors are trivial.
+* {forward}`TauCeti.instLinearWeightsProd`: products of modules with linear weights have linear
+  weights.
+* {forward}`TauCeti.finrank_genWeightSpace_prod`: over a field, generalized weight-space dimensions
+  add.
 
-`TauCeti.formalCharacter_prod` uses it to show that formal characters are additive on products.
+{name (scope := "TauCeti.Algebra.Lie.Weights.FormalCharacter")}`TauCeti.formalCharacter_prod` uses
+it to show that formal characters are additive on products.
 -/
 
 public section
@@ -42,9 +49,9 @@ variable {R : Type u} {L : Type v} {M : Type w} {N : Type w₁} [CommRing R] [Li
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
   [AddCommGroup N] [Module R N] [LieRingModule L N] [LieModule R L N]
 
-/-- **Membership in a generalized weight space of a product is componentwise.** A vector lies in
-the generalized `χ`-weight space of a product exactly when each component lies in the corresponding
-generalized `χ`-weight space of its factor. -/
+/-- *Membership in a generalized weight space of a product is componentwise.* A vector lies in the
+generalized {lean}`χ`-weight space of a product exactly when each component lies in the
+corresponding generalized {lean}`χ`-weight space of its factor. -/
 @[simp]
 theorem mem_genWeightSpace_prod_iff {χ : L → R} {p : M × N} :
     p ∈ genWeightSpace (M × N) χ ↔ p.1 ∈ genWeightSpace M χ ∧ p.2 ∈ genWeightSpace N χ := by
@@ -60,7 +67,7 @@ theorem mem_genWeightSpace_prod_iff {χ : L → R} {p : M × N} :
       ((LieSubmodule.mem_map _).mpr ⟨p.2, h₂, by simp⟩)
   simpa using add_mem hl hr
 
-/-- **A linear form is a weight of a product exactly when it is a weight of one factor.** -/
+/-- *A linear form is a weight of a product exactly when it is a weight of one factor.* -/
 @[simp]
 theorem genWeightSpace_prod_eq_bot_iff {χ : L → R} :
     genWeightSpace (M × N) χ = ⊥ ↔ genWeightSpace M χ = ⊥ ∧ genWeightSpace N χ = ⊥ := by
@@ -86,7 +93,7 @@ private theorem genWeightSpace_ne_bot_or {χ : L → R} (h : genWeightSpace (M �
     genWeightSpace M χ ≠ ⊥ ∨ genWeightSpace N χ ≠ ⊥ :=
   not_and_or.mp ((not_congr genWeightSpace_prod_eq_bot_iff).mp h)
 
-/-- **The weights of a product of Lie modules are linear** as soon as those of both factors are,
+/-- *The weights of a product of Lie modules are linear* as soon as those of both factors are,
 since a weight of the product is a weight of one of the factors. -/
 instance instLinearWeightsProd [LinearWeights R L M] [LinearWeights R L N] :
     LinearWeights R L (M × N) where
@@ -121,7 +128,7 @@ private noncomputable def genWeightSpaceProdEquiv (χ : L → K) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **Generalized weight-space dimensions of a product add.** -/
+/-- *Generalized weight-space dimensions of a product add.* -/
 @[simp]
 theorem finrank_genWeightSpace_prod (χ : L → K) :
     finrank K (genWeightSpace (M × N) χ)

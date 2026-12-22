@@ -6,38 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.Root.KostantStability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral divided root-string coefficients
 
-For a Chevalley system `x`, the coefficient of `x γ` in
-`(ad (x α)) ^ n (x β) / n!`, where `γ = β + n α`, is an integer. These are the
-coefficients usually denoted `M_{α,β,n}` in the Chevalley commutator formula. Keeping
-the coefficient in `ℤ` permits reduction in characteristics dividing `n!`; division
-in the value field would lose precisely that information.
+For a Chevalley system $`x`, the coefficient of $`x \gamma` in $`(ad (x \alpha))^n (x \beta) / n!`,
+where $`\gamma = \beta + n \alpha`, is an integer. These are the coefficients usually denoted
+$`M_{\alpha,\beta,n}` in the Chevalley commutator formula. Keeping the coefficient in $`\mathbb{Z}`
+permits reduction in characteristics dividing $`n!`; division in the value field would lose
+precisely that information.
 
-This file defines `IsChevalleySystem.intDividedStructureConstant`, characterizes it
-by its action on root vectors, and proves the recurrence
-`(n + 1) M_{α,β,n+1} = M_{α,β,n} N_{α,β+nα}`. The finite-string product theorem
-identifies `n! M_{α,β,n}` with the product of its successive bracket coefficients.
-Degree zero gives `1`, and degree one recovers `IsChevalleySystem.intStructureConstant`.
-The source roots are nonopposite;
-the exceptional string through `-α`, which passes through the Cartan subalgebra,
-is not part of this interface.
+This file defines
+{forward (full := TauCeti.IsChevalleySystem.intDividedStructureConstant)}`IsChevalleySystem.intDividedStructureConstant`,
+characterizes it by its action on root vectors, and proves the recurrence
+$`(n + 1) M_{\alpha,\beta,n+1} = M_{\alpha,\beta,n} N_{\alpha,\beta+n\alpha}`. The finite-string
+product theorem identifies $`n! M_{\alpha,\beta,n}` with the product of its successive bracket
+coefficients. Degree zero gives $`1`, and degree one recovers
+{name (full := TauCeti.IsChevalleySystem.intStructureConstant)}`IsChevalleySystem.intStructureConstant`.
+The source roots are nonopposite; the exceptional string through $`-\alpha`, which passes through
+the Cartan subalgebra, is not part of this interface.
 
 The construction uses the rising-factorial computation
-`IsChevalleySystem.ad_pow_rootVector_eq_zero_or_exists` from
-`TauCeti.Algebra.Lie.Weights.Root.KostantStability`, rather than a new proof of
-factorial cancellation. The defining bracket equation always holds. When the target weight `γ`
-is nonzero, so that its root vector `x γ` is nonzero, uniqueness makes the resulting integer
-independent of the existence witness used in the definition; when `x γ` vanishes the integer is
-unspecified.
+{name (full := TauCeti.IsChevalleySystem.ad_pow_rootVector_eq_zero_or_exists)}`IsChevalleySystem.ad_pow_rootVector_eq_zero_or_exists`
+from {module}`TauCeti.Algebra.Lie.Weights.Root.KostantStability`, rather than a new proof of
+factorial cancellation. The defining bracket equation always holds. When the target weight $`\gamma`
+is nonzero, so that its root vector $`x \gamma` is nonzero, uniqueness makes the resulting integer
+independent of the existence witness used in the definition; when $`x \gamma` vanishes the integer
+is unspecified.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.5.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4 and Theorem 5.2.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.5.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4 and Theorem 5.2.2.
 -/
 
 public section
@@ -54,11 +58,13 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   {ω : L ≃ₗ⁅K⁆ L} {x : Weight K H L → L} (hx : IsChevalleySystem ω x)
   (α β : Weight K H L) (hβ : β.IsNonZero) (hab : (α : H → K) + β ≠ 0)
 
-/-- The integer coefficient `M_{α,β,n}` of the divided iterated bracket at `γ = β + n α`, for
-nonopposite source weights. The bracket equation `(ad (x α)) ^ n (x β) / n! = M_{α,β,n} • x γ`
-always holds (`inv_factorial_smul_ad_pow_eq_intDividedStructureConstant_zsmul`). It determines
-the coefficient when `γ` is nonzero, so that `x γ ≠ 0`
-(`eq_intDividedStructureConstant_iff`); when `x γ` vanishes the coefficient is unspecified. -/
+/-- The integer coefficient $`M_{\alpha,\beta,n}` of the divided iterated bracket at
+$`\gamma = \beta + n \alpha`, for nonopposite source weights. The bracket equation
+$`(ad (x \alpha))^n (x \beta) / n! = M_{\alpha,\beta,n} \cdot x \gamma` always holds
+({forward}`inv_factorial_smul_ad_pow_eq_intDividedStructureConstant_zsmul`). It determines the
+coefficient when {lean}`γ` is nonzero, so that {lean}`x γ ≠ 0`
+({forward}`eq_intDividedStructureConstant_iff`); when {lean}`x γ` vanishes the coefficient is
+unspecified. -/
 noncomputable def intDividedStructureConstant
     (γ : Weight K H L) (n : ℕ) (hγ : (γ : H → K) = (β : H → K) + (n : K) • (α : H → K)) : ℤ :=
   Classical.choose (hx.exists_int_inv_factorial_smul_ad_pow_eq_zsmul α β hab γ n hγ)
@@ -70,7 +76,7 @@ theorem inv_factorial_smul_ad_pow_eq_intDividedStructureConstant_zsmul
       hx.intDividedStructureConstant α β hab γ n hγ • x γ :=
   Classical.choose_spec (hx.exists_int_inv_factorial_smul_ad_pow_eq_zsmul α β hab γ n hγ)
 
-/-- For a nonzero target weight `γ`, the coefficient is uniquely determined by the divided
+/-- For a nonzero target weight {lean}`γ`, the coefficient is uniquely determined by the divided
 iterated bracket equation. -/
 theorem eq_intDividedStructureConstant_iff
     (γ : Weight K H L) (n : ℕ) (hγ : (γ : H → K) = (β : H → K) + (n : K) • (α : H → K))
@@ -105,8 +111,9 @@ theorem intDividedStructureConstant_one
     hx.lie_eq_intStructureConstant_zsmul α β γ hγnz hγ
 
 /-- Consecutive divided root-string coefficients satisfy
-`(n + 1) M_{α,β,n+1} = M_{α,β,n} N_{α,γ}`, with `γ = β + n α`.
-This equation takes place in `ℤ`, before any reduction of the coefficients. -/
+$`(n + 1) M_{\alpha,\beta,n+1} = M_{\alpha,\beta,n} N_{\alpha,\gamma}`, with
+$`\gamma = \beta + n \alpha`. This equation takes place in $`\mathbb{Z}`, before any reduction of
+the coefficients. -/
 theorem succ_mul_intDividedStructureConstant
     (γ δ : Weight K H L) (n : ℕ)
     (hγ : (γ : H → K) = (β : H → K) + (n : K) • (α : H → K))
@@ -134,8 +141,8 @@ theorem succ_mul_intDividedStructureConstant
 
 include hβ in
 /-- Along a finite root string, the product of the successive integral bracket
-coefficients is `n!` times the divided coefficient. Only the portion `0, …, n` of
-`γ` is required to be a root string. In particular, this does not assert the
+coefficients is $`n!` times the divided coefficient. Only the portion $`0, \ldots, n` of
+{lean}`γ` is required to be a root string. In particular, this does not assert the
 existence of an infinite string of roots. -/
 theorem factorial_mul_intDividedStructureConstant_eq_prod
     (γ : ℕ → Weight K H L) (N : ℕ → ℤ) (n : ℕ)

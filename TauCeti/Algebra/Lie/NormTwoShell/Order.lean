@@ -9,10 +9,12 @@ public import TauCeti.Algebra.Lie.NormTwoShell.Reindex
 public import TauCeti.LinearAlgebra.Matrix.Reindex
 public import Mathlib.GroupTheory.OrderOfElement
 
+set_option doc.verso true
+
 /-!
 # Exact periods of pinned actions on the signed shell Lie algebra
 
-The pinned relabelling `Matrix.ShellLieAlgebra.reindex` of a symmetric integral
+The pinned relabelling {name}`Matrix.ShellLieAlgebra.reindex` of a symmetric integral
 Gram matrix has the same order as its vertex permutation. Iterating it produces
 the pinned relabelling of the permutation power, including its root-vector signs.
 The Cartan coordinate vectors detect the permutation, even for an empty root shell.
@@ -24,7 +26,7 @@ They apply to disconnected diagrams and the empty diagram as well.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.8.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.8.
 -/
 
 public section

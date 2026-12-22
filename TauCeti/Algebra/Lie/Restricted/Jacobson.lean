@@ -16,71 +16,84 @@ import Mathlib.LinearAlgebra.Matrix.CharP
 import TauCeti.Algebra.CharP.Lemmas
 import TauCeti.Algebra.Lie.AdjointAction.Frobenius
 import TauCeti.Algebra.Polynomial.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobson's formula
 
-In an associative algebra of prime characteristic `p`, the Frobenius `a ↦ a ^ p` can fail to be
-additive, but its failure to be additive is a Lie polynomial: Jacobson's formula reads
+In an associative algebra of prime characteristic $`p`, the Frobenius $`a \mapsto a^p` can fail to
+be additive, but its failure to be additive is a Lie polynomial: Jacobson's formula reads
 
-`(a + b) ^ p = a ^ p + b ^ p + Λ_p(a, b)`,
+$`(a + b)^p = a^p + b^p + \Lambda_p(a, b)`,
 
-where `Λ_p(x, y) = ∑_{0 < i < p} s_i(x, y)` and `i • s_i(x, y)` is the coefficient of `t ^ (i - 1)`
-in `ad(t x + y) ^ (p - 1) (x)`. This is the identity behind the axioms of a restricted Lie algebra,
-whose `p`-map satisfies `(x + y)^[p] = x^[p] + y^[p] + Λ_p(x, y)`, and behind the additivity of
-the `p`-th power of derivations and of the `p`-curvature of a flat connection.
+where $`\Lambda_p(x, y) = \sum_{0 < i < p} s_i(x, y)` and $`i \cdot s_i(x, y)` is the coefficient of
+$`t^{i - 1}` in $`ad(t x + y)^{p - 1} (x)`. This is the identity behind the axioms of a restricted
+Lie algebra, whose $`p`-map satisfies $`(x + y)^p = x^p + y^p + \Lambda_p(x, y)`, and behind the
+additivity of the $`p`-th power of derivations and of the $`p`-curvature of a flat connection.
 
-We work in an arbitrary Lie ring `L`. `jacobsonCoeff x y k j` is the coefficient of `t ^ j` in
-`ad(t x + y) ^ k (x)`, defined by the recursion that `ad(t x + y)` induces on coefficients;
-equivalently it is the sum, over the words `z_1 ⋯ z_k` in the letters `x, y` with exactly `j`
-letters `x`, of the brackets `⁅z_1, ⁅z_2, … ⁅z_k, x⁆ …⁆⁆`. The value of Jacobson's polynomial is
-`jacobson p x y = ∑_{j < p - 1} c_j • jacobsonCoeff x y (p - 1) j`, where `c_j` is the
-natural-number representative of `(j + 1)⁻¹` modulo `p`. Since the coefficients are natural
-numbers, `jacobson p x y` makes sense in every Lie ring, and `jacobsonLie R p` is the universal
-case, the Lie polynomial in the free Lie algebra on two generators over any commutative ring `R`.
+We work in an arbitrary Lie ring $`L`. $`\operatorname{jacobsonCoeff}(x, y, k, j)` is the
+coefficient of $`t^j` in $`ad(t x + y)^k (x)`, defined by the recursion that
+$`\operatorname{ad}(t(x) + y)` induces on coefficients; equivalently it is the sum, over the words
+$`z_1 \cdots z_k` in the letters $`x, y` with exactly $`j` letters $`x`, of the brackets
+$`[z_1, [z_2, \ldots [z_k, x] \ldots]]`. The value of Jacobson's polynomial is
+$`\operatorname{jacobson}(p, x, y) = \sum_{j < p - 1} c_j \cdot \operatorname{jacobsonCoeff}(x, y, p - 1, j)`,
+where $`c_j` is the natural-number representative of $`(j + 1)^{-1}` modulo $`p`. Since the
+coefficients are natural numbers, $`\operatorname{jacobson}(p, x, y)` makes sense in every Lie ring,
+and $`\operatorname{jacobsonLie}(R, p)` is the universal case, the Lie polynomial in the free Lie
+algebra on two generators over any commutative ring $`R`.
 
 ## Main definitions
 
-* `TauCeti.LieAlgebra.jacobsonCoeff`: the coefficients of `t ↦ ad(t x + y) ^ k (x)`.
-* `TauCeti.LieAlgebra.jacobson`: the value `Λ_p(x, y)` of Jacobson's Lie polynomial.
-* `TauCeti.LieAlgebra.jacobsonLie`: Jacobson's Lie polynomial in `FreeLieAlgebra R (Fin 2)`.
+* {forward}`TauCeti.LieAlgebra.jacobsonCoeff`: the coefficients of $`t \mapsto ad(t x + y)^k (x)`.
+* {forward}`TauCeti.LieAlgebra.jacobson`: the value $`\Lambda_p(x, y)` of Jacobson's Lie polynomial.
+* {forward}`TauCeti.LieAlgebra.jacobsonLie`: Jacobson's Lie polynomial in
+  {name}`FreeLieAlgebra` over $`R` on the index type {lean}`Fin 2`.
 
 ## Main statements
 
-* `TauCeti.LieAlgebra.add_pow_eq_jacobson`: **Jacobson's formula**,
-  `(a + b) ^ p = a ^ p + b ^ p + jacobson p a b` in a ring of exponential characteristic `p`.
-* `LieHom.map_jacobson`, `TauCeti.LieAlgebra.lift_jacobsonLie`: `Λ_p` is natural for Lie algebra
-  morphisms, and is the value of the Lie polynomial `jacobsonLie R p`.
-* `TauCeti.LieAlgebra.jacobson_eq_zero_of_lie_eq_zero`: `Λ_p(x, y) = 0` when `⁅x, y⁆ = 0`.
-* `TauCeti.LieAlgebra.jacobson_smul_smul`: `p`-homogeneity `Λ_p(c • x, c • y) = c ^ p • Λ_p(x, y)`.
-* `TauCeti.LieAlgebra.jacobson_eq_ad_pow_of_lie_ad_pow_eq_zero`: rank-one collapse
-  `Λ_p(x, y) = (ad R L y ^ (p - 1)) x` when `⁅x, (ad R L y ^ k) x⁆ = 0` for all `k < p - 1`
-  (`1 < p`).
-* `TauCeti.LieAlgebra.sum_nsmul_jacobsonCoeff_eq_jacobson`: when `p • z = 0` for every `z`, any
-  choice of representatives of the inverses `(j + 1)⁻¹` modulo `p` gives the same value.
-* `TauCeti.LieAlgebra.jacobson_two`, `TauCeti.LieAlgebra.jacobson_three`:
-  `Λ_2(x, y) = ⁅y, x⁆` and `Λ_3(x, y) = ⁅y, ⁅y, x⁆⁆ + 2 • ⁅x, ⁅y, x⁆⁆`.
-* `TauCeti.LieAlgebra.jacobson_single_single`: for `2 × 2` matrices over `ZMod p` with `p` an odd
-  prime, `Λ_p(E₀₁, E₁₀) = E₀₁ + E₁₀`, giving a counterexample where the Lie term does not vanish.
+* {forward}`TauCeti.LieAlgebra.add_pow_eq_jacobson`: *Jacobson's formula*,
+  $`(a + b)^p = a^p + b^p + \operatorname{jacobson}(p, a, b)` in a ring of exponential
+  characteristic $`p`.
+* {forward}`LieHom.map_jacobson`, {forward}`TauCeti.LieAlgebra.lift_jacobsonLie`: $`\Lambda_p` is
+  natural for Lie algebra morphisms, and is the value of the Lie polynomial
+  $`\operatorname{jacobsonLie}(R, p)`.
+* {forward}`TauCeti.LieAlgebra.jacobson_eq_zero_of_lie_eq_zero`: $`\Lambda_p(x, y) = 0` when
+  $`[x, y] = 0`.
+* {forward}`TauCeti.LieAlgebra.jacobson_smul_smul`: $`p`-homogeneity
+  $`\Lambda_p(c \cdot x, c \cdot y) = c^p \cdot \Lambda_p(x, y)`.
+* {forward}`TauCeti.LieAlgebra.jacobson_eq_ad_pow_of_lie_ad_pow_eq_zero`: rank-one collapse
+  $`\Lambda_p(x, y) = (ad R L y^{p - 1}) x` when $`[x, (\operatorname{ad}_{R, L}(y)^k)(x)] = 0` for
+  all $`k < p - 1` ($`1 < p`).
+* {forward}`TauCeti.LieAlgebra.sum_nsmul_jacobsonCoeff_eq_jacobson`: when $`p \cdot z = 0` for every
+  $`z`, any choice of representatives of the inverses $`(j + 1)^{-1}` modulo $`p` gives the same
+  value.
+* {forward}`TauCeti.LieAlgebra.jacobson_two`, {forward}`TauCeti.LieAlgebra.jacobson_three`:
+  $`\Lambda_2(x, y) = [y, x]` and $`\Lambda_3(x, y) = [y, [y, x]] + 2 \cdot [x, [y, x]]`.
+* {forward}`TauCeti.LieAlgebra.jacobson_single_single`: for $`2 \times 2` matrices over
+  {forward_lean}`ZMod p` with $`p` an odd prime, $`\Lambda_p(E_{01}, E_{10}) = E_{01} + E_{10}`,
+  giving a counterexample where the Lie term does not vanish.
 
 ## Implementation notes
 
-The proof of Jacobson's formula is the classical one. In the polynomial ring `A[t]`, put
-`P = (C a * t + C b) ^ p`. Its coefficients in degrees `0` and `p` are `b ^ p` and `a ^ p`, and the
-sum of all its coefficients is `(a + b) ^ p`. Its derivative is
-`∑_{m < p} (C a * t + C b) ^ m * C a * (C a * t + C b) ^ (p - 1 - m)`, which in characteristic `p`
-is the `(p - 1)`-fold commutator of `C a * t + C b` with `C a`
-(`TauCeti.LieAlgebra.ad_pow_sub_one_apply`); its coefficients are the `jacobsonCoeff a b (p - 1) j`.
-Comparing coefficients, `(j + 1) • P_{j + 1} = jacobsonCoeff a b (p - 1) j`, and `j + 1` is
-invertible modulo `p` for `j < p - 1`.
+The proof of Jacobson's formula is the classical one. In the polynomial ring $`A[t]`, put
+$`P = (C(a) \cdot t + C(b))^p`. Its coefficients in degrees $`0` and $`p` are $`b^p` and $`a^p`, and
+the sum of all its coefficients is $`(a + b)^p`. Its derivative is
+$`\sum_{m < p} (C(a) \cdot t + C(b))^m \cdot C(a) \cdot (C(a) \cdot t + C(b))^{p - 1 - m}`, which in
+characteristic $`p` is the $`(p - 1)`-fold commutator of $`C(a) \cdot t + C(b)` with $`C(a)`
+({name}`TauCeti.LieAlgebra.ad_pow_sub_one_apply`); its coefficients are the
+$`\operatorname{jacobsonCoeff}(a, b, p - 1, j)`. Comparing coefficients,
+$`(j + 1) \cdot P_{j + 1} = \operatorname{jacobsonCoeff}(a, b, p - 1, j)`, and $`j + 1` is
+invertible modulo $`p` for $`j < p - 1`.
 
 ## References
 
-* N. Jacobson, *Abstract derivation and Lie algebras*, Trans. Amer. Math. Soc. **42** (1937),
+* N. Jacobson, _Abstract derivation and Lie algebras_, Trans. Amer. Math. Soc. *42* (1937),
   206–224.
 * N. M. Katz, *Nilpotent connections and the monodromy theorem: applications of a result of
-  Turrittin*, Publ. Math. IHÉS **39** (1970), 175–232, (5.2.4)–(5.2.5).
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter V, §7.
+  Turrittin*, Publ. Math. IHÉS *39* (1970), 175–232, (5.2.4)–(5.2.5).
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter V, §7.
 -/
 
 public section
@@ -93,9 +106,9 @@ section LieRing
 
 variable {L : Type*} [LieRing L]
 
-/-- The coefficient of `t ^ j` in `ad(t x + y) ^ k (x)`: the sum, over the words `z_1 ⋯ z_k` in
-the letters `x, y` containing exactly `j` letters `x`, of the brackets
-`⁅z_1, ⁅z_2, … ⁅z_k, x⁆ …⁆⁆`. -/
+/-- The coefficient of $`t^j` in $`ad(t x + y)^k (x)`: the sum, over the words $`z_1 \cdots z_k` in
+the letters $`x, y` containing exactly $`j` letters {lean}`x`, of the brackets
+$`[z_1, [z_2, \ldots [z_k, x] \ldots]]`. -/
 def jacobsonCoeff (x y : L) : ℕ → ℕ → L
   | 0, 0 => x
   | 0, _ + 1 => 0
@@ -121,9 +134,9 @@ theorem jacobsonCoeff_succ_succ (x y : L) (k j : ℕ) :
       ⁅x, jacobsonCoeff x y k j⁆ + ⁅y, jacobsonCoeff x y k (j + 1)⁆ := by
   simp [jacobsonCoeff]
 
-/-- The value `Λ_p(x, y)` of Jacobson's Lie polynomial: the sum over `j < p - 1` of
-`jacobsonCoeff x y (p - 1) j`, weighted by the natural-number representative of `(j + 1)⁻¹`
-modulo `p`. -/
+/-- The value $`\Lambda_p(x, y)` of Jacobson's Lie polynomial: the sum over $`j < p - 1` of
+$`\operatorname{jacobsonCoeff}(x, y, p - 1, j)`, weighted by the natural-number representative of
+$`(j + 1)^{-1}` modulo {lean}`p`. -/
 def jacobson (p : ℕ) (x y : L) : L :=
   ∑ j ∈ range (p - 1), ((j + 1 : ZMod p)⁻¹).val • jacobsonCoeff x y (p - 1) j
 
@@ -132,7 +145,8 @@ theorem jacobson_def (p : ℕ) (x y : L) :
       ∑ j ∈ range (p - 1), ((j + 1 : ZMod p)⁻¹).val • jacobsonCoeff x y (p - 1) j := by
   simp [jacobson]
 
-/-- If `x` and `y` commute, every bracket `⁅z_1, … ⁅z_k, x⁆ …⁆` with `k ≥ 1` vanishes. -/
+/-- If {lean}`x` and {lean}`y` commute, every bracket $`[z_1, \ldots [z_k, x] \ldots]` with
+$`k \ge 1` vanishes. -/
 theorem jacobsonCoeff_succ_eq_zero_of_lie_eq_zero {x y : L} (h : ⁅x, y⁆ = 0) (k j : ℕ) :
     jacobsonCoeff x y (k + 1) j = 0 := by
   induction k generalizing j with
@@ -150,38 +164,38 @@ theorem jacobson_eq_zero_of_lie_eq_zero (p : ℕ) {x y : L} (h : ⁅x, y⁆ = 0)
   obtain ⟨k, hk⟩ : ∃ k, p - 1 = k + 1 := ⟨p - 2, by grind⟩
   rw [hk, jacobsonCoeff_succ_eq_zero_of_lie_eq_zero h, smul_zero]
 
-/-- `Λ_0(x, y) = 0`. -/
+/-- $`\Lambda_0(x, y) = 0`. -/
 @[simp]
 theorem jacobson_zero (x y : L) : jacobson 0 x y = 0 := by
   simp [jacobson_def]
 
-/-- `Λ_1(x, y) = 0`. -/
+/-- $`\Lambda_1(x, y) = 0`. -/
 @[simp]
 theorem jacobson_one (x y : L) : jacobson 1 x y = 0 := by
   simp [jacobson_def]
 
-/-- `Λ_p(0, y) = 0` for every `p : ℕ`. -/
+/-- $`\Lambda_p(0, y) = 0` for every $`p : \mathbb{N}`. -/
 @[simp]
 theorem jacobson_zero_left (p : ℕ) (y : L) : jacobson p 0 y = 0 :=
   jacobson_eq_zero_of_lie_eq_zero p (zero_lie y)
 
-/-- `Λ_p(x, 0) = 0` for every `p : ℕ`. -/
+/-- $`\Lambda_p(x, 0) = 0` for every $`p : \mathbb{N}`. -/
 @[simp]
 theorem jacobson_zero_right (p : ℕ) (x : L) : jacobson p x 0 = 0 :=
   jacobson_eq_zero_of_lie_eq_zero p (lie_zero x)
 
-/-- `Λ_p(x, x) = 0` for every `p : ℕ`. -/
+/-- $`\Lambda_p(x, x) = 0` for every $`p : \mathbb{N}`. -/
 @[simp]
 theorem jacobson_self (p : ℕ) (x : L) : jacobson p x x = 0 :=
   jacobson_eq_zero_of_lie_eq_zero p (lie_self x)
 
-/-- `Λ_2(x, y) = ⁅y, x⁆`. -/
+/-- $`\Lambda_2(x, y) = [y, x]`. -/
 @[simp]
 theorem jacobson_two (x y : L) : jacobson 2 x y = ⁅y, x⁆ := by
   simp [jacobson_def, show (1 : ZMod 2).val = 1 by decide]
 
-/-- `Λ_3(x, y) = ⁅y, ⁅y, x⁆⁆ + 2 • ⁅x, ⁅y, x⁆⁆`: the word `y y` has weight `1⁻¹ = 1` and the
-words `x y`, `y x` have weight `2⁻¹ = 2` modulo `3`. -/
+/-- $`\Lambda_3(x, y) = [y, [y, x]] + 2 \cdot [x, [y, x]]`: the word $`y\,y` has weight
+$`1^{-1} = 1` and the words $`x\,y`, $`y\,x` have weight $`2^{-1} = 2` modulo $`3`. -/
 theorem jacobson_three (x y : L) : jacobson 3 x y = ⁅y, ⁅y, x⁆⁆ + 2 • ⁅x, ⁅y, x⁆⁆ := by
   have h2 : ((1 + 1 : ZMod 3)⁻¹).val = 2 := by
     rw [ZMod.inv_eq_of_mul_eq_one 3 (1 + 1) 2 (by decide)]
@@ -189,9 +203,9 @@ theorem jacobson_three (x y : L) : jacobson 3 x y = ⁅y, ⁅y, x⁆⁆ + 2 • 
   rw [jacobson_def, show 3 - 1 = 1 + 1 from rfl]
   simp [sum_range_succ, h2, show (1 : ZMod 3).val = 1 by decide]
 
-/-- **Independence of the representatives.**  If `p • z = 0` for every `z : L`, the value of
+/-- *Independence of the representatives.*  If $`p \cdot z = 0` for every $`z : L`, the value of
 Jacobson's polynomial does not depend on the natural numbers chosen to represent the inverses
-`(j + 1)⁻¹` modulo `p`. -/
+$`(j + 1)^{-1}` modulo {lean}`p`. -/
 theorem sum_nsmul_jacobsonCoeff_eq_jacobson {p : ℕ} (hL : ∀ z : L, p • z = 0) (c : ℕ → ℕ)
     (hc : ∀ j < p - 1, (c j : ZMod p) * (j + 1) = 1) (x y : L) :
     ∑ j ∈ range (p - 1), c j • jacobsonCoeff x y (p - 1) j = jacobson p x y := by
@@ -214,7 +228,7 @@ section LieAlgebra
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
 /-- Homogeneity of the Jacobson coefficients:
-`jacobsonCoeff (c • x) (c • y) k j = c ^ (k + 1) • jacobsonCoeff x y k j`. -/
+{lean}`jacobsonCoeff (c • x) (c • y) k j = c ^ (k + 1) • jacobsonCoeff x y k j`. -/
 theorem jacobsonCoeff_smul_smul (c : R) (x y : L) (k j : ℕ) :
     jacobsonCoeff (c • x) (c • y) k j = c ^ (k + 1) • jacobsonCoeff x y k j := by
   induction k generalizing j with
@@ -225,7 +239,7 @@ theorem jacobsonCoeff_smul_smul (c : R) (x y : L) (k j : ℕ) :
         mul_comm]
 
 /-- Homogeneity of Jacobson's Lie polynomial:
-`Λ_p(c • x, c • y) = c ^ p • Λ_p(x, y)`. -/
+$`\Lambda_p(c \cdot x, c \cdot y) = c^p \cdot \Lambda_p(x, y)`. -/
 theorem jacobson_smul_smul (p : ℕ) (c : R) (x y : L) :
     jacobson p (c • x) (c • y) = c ^ p • jacobson p x y := by
   rcases p with _ | p
@@ -234,7 +248,7 @@ theorem jacobson_smul_smul (p : ℕ) (c : R) (x y : L) :
     refine sum_congr rfl fun j _ ↦ ?_
     rw [jacobsonCoeff_smul_smul, Nat.add_sub_cancel, smul_comm]
 
-/-- The `j = 0` Jacobson coefficient `jacobsonCoeff x y k 0` is `(ad R L y ^ k) x`. -/
+/-- The $`j = 0` Jacobson coefficient {lean}`jacobsonCoeff x y k 0` is $`(ad R L y^k) x`. -/
 theorem jacobsonCoeff_zero_eq_ad_pow (x y : L) (k : ℕ) :
     jacobsonCoeff x y k 0 = (LieAlgebra.ad R L y ^ k) x := by
   induction k with
@@ -256,9 +270,9 @@ private theorem jacobsonCoeff_succ_eq_zero_of_lie_ad_pow_eq_zero {x y : L} {n : 
       rw [jacobsonCoeff_succ_succ, ih (by omega) j, ih (by omega) (j + 1), lie_zero, lie_zero,
         add_zero]
 
-/-- **Rank-one collapse of Jacobson's Lie polynomial.** If `1 < p` and `x` commutes with
-`(ad R L y ^ k) x` for every `k < p - 1`, then only `jacobsonCoeff x y (p - 1) 0` survives in
-`Λ_p(x, y)`, yielding `jacobson p x y = (LieAlgebra.ad R L y ^ (p - 1)) x`. -/
+/-- *Rank-one collapse of Jacobson's Lie polynomial.* If $`1 < p` and {lean}`x` commutes with
+$`(ad R L y^k) x` for every $`k < p - 1`, then only {lean}`jacobsonCoeff x y (p - 1) 0` survives in
+$`\Lambda_p(x, y)`, yielding {lean}`jacobson p x y = (LieAlgebra.ad R L y ^ (p - 1)) x`. -/
 theorem jacobson_eq_ad_pow_of_lie_ad_pow_eq_zero {p : ℕ} (hp : 1 < p) {x y : L}
     (h : ∀ k < p - 1, ⁅x, (LieAlgebra.ad R L y ^ k) x⁆ = 0) :
     jacobson p x y = (LieAlgebra.ad R L y ^ (p - 1)) x := by
@@ -275,7 +289,7 @@ end LieAlgebra
 end TauCeti.LieAlgebra
 
 open TauCeti.LieAlgebra in
-/-- The coefficients `jacobsonCoeff` are natural for Lie algebra morphisms. -/
+/-- The coefficients {name}`jacobsonCoeff` are natural for Lie algebra morphisms. -/
 @[simp]
 theorem LieHom.map_jacobsonCoeff {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
     [LieRing L'] [LieAlgebra R L'] (f : L →ₗ⁅R⁆ L') (x y : L) (k j : ℕ) :
@@ -285,8 +299,8 @@ theorem LieHom.map_jacobsonCoeff {R L L' : Type*} [CommRing R] [LieRing L] [LieA
   | succ k ih => cases j <;> simp [ih]
 
 open TauCeti.LieAlgebra in
-/-- **Naturality of Jacobson's polynomial.**  A Lie algebra morphism maps `Λ_p(x, y)` to
-`Λ_p(f x, f y)`. -/
+/-- *Naturality of Jacobson's polynomial.*  A Lie algebra morphism maps $`\Lambda_p(x, y)` to
+$`\Lambda_p(f x, f y)`. -/
 @[simp]
 theorem LieHom.map_jacobson {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
     [LieRing L'] [LieAlgebra R L'] (f : L →ₗ⁅R⁆ L') (p : ℕ) (x y : L) :
@@ -295,8 +309,8 @@ theorem LieHom.map_jacobson {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebr
 
 namespace TauCeti.LieAlgebra
 
-/-- **Jacobson's Lie polynomial** `Λ_p(x, y)` in the free Lie algebra over `R` on the two
-generators `x = of R 0` and `y = of R 1`. -/
+/-- *Jacobson's Lie polynomial* $`\Lambda_p(x, y)` in the free Lie algebra over {lean}`R` on the two
+generators $`x` = {lean}`FreeLieAlgebra.of R 0` and $`y` = {lean}`FreeLieAlgebra.of R 1`. -/
 noncomputable def jacobsonLie (R : Type*) [CommRing R] (p : ℕ) : FreeLieAlgebra R (Fin 2) :=
   jacobson p (FreeLieAlgebra.of R 0) (FreeLieAlgebra.of R 1)
 
@@ -304,7 +318,7 @@ theorem jacobsonLie_def (R : Type*) [CommRing R] (p : ℕ) :
     jacobsonLie R p = jacobson p (FreeLieAlgebra.of R 0) (FreeLieAlgebra.of R 1) := by
   rw [jacobsonLie]
 
-/-- Evaluating the Lie polynomial `jacobsonLie R p` at `x, y` gives `Λ_p(x, y)`. -/
+/-- Evaluating the Lie polynomial {lean}`jacobsonLie R p` at $`x, y` gives $`\Lambda_p(x, y)`. -/
 @[simp]
 theorem lift_jacobsonLie {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] (p : ℕ)
     (x y : L) : FreeLieAlgebra.lift R ![x, y] (jacobsonLie R p) = jacobson p x y := by
@@ -316,7 +330,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {A : Type*} [Ring A]
 
-/-- The coefficients of `ad(C a * t + C b) ^ k (C a)` in `A[t]` are the `jacobsonCoeff a b k j`. -/
+/-- The coefficients of $`\operatorname{ad}(C(a) \cdot t + C(b))^k (C(a))` in $`A[t]` are the
+{lean}`jacobsonCoeff a b k j`. -/
 private theorem coeff_ad_pow_apply (a b : A) (k j : ℕ) :
     ((LieAlgebra.ad ℤ A[X] (C a * X + C b) ^ k) (C a)).coeff j = jacobsonCoeff a b k j := by
   induction k generalizing j with
@@ -332,7 +347,7 @@ private theorem coeff_ad_pow_apply (a b : A) (k j : ℕ) :
         jacobsonCoeff_succ_succ, Ring.lie_def]
       abel
 
-/-- The coefficients of `(C a * t + C b) ^ p` strictly between degrees `0` and `p`. -/
+/-- The coefficients of $`(C(a) \cdot t + C(b))^p` strictly between degrees $`0` and {lean}`p`. -/
 private theorem coeff_pow_succ_eq (p : ℕ) [hp : Fact p.Prime] [CharP A p] (a b : A) {j : ℕ}
     (hj : j < p - 1) :
     ((C a * X + C b) ^ p).coeff (j + 1) =
@@ -348,8 +363,8 @@ private theorem coeff_pow_succ_eq (p : ℕ) [hp : Fact p.Prime] [CharP A p] (a b
       (Nat.coprime_comm.1 (Nat.coprime_of_lt_prime (n := j + 1) (by omega) (by omega) hp.out))
   rw [nsmul_eq_mul, ← hder, Nat.cast_comm, mul_assoc, hinv, mul_one]
 
-/-- **Jacobson's formula.**  In a ring of exponential characteristic `p`,
-`(a + b) ^ p = a ^ p + b ^ p + Λ_p(a, b)` for the ring commutator. -/
+/-- *Jacobson's formula.*  In a ring of exponential characteristic {lean}`p`,
+$`(a + b)^p = a^p + b^p + \Lambda_p(a, b)` for the ring commutator. -/
 theorem add_pow_eq_jacobson (p : ℕ) [hp : ExpChar A p] (a b : A) :
     (a + b) ^ p = a ^ p + b ^ p + jacobson p a b := by
   obtain _ | ⟨hprime⟩ := hp
@@ -374,10 +389,10 @@ theorem add_pow_eq_jacobson (p : ℕ) [hp : ExpChar A p] (a b : A) :
       sum_congr rfl fun j hj ↦ coeff_pow_succ_eq (q + 1) a b (by simpa using hj)]
     ac_rfl
 
-/-- For an odd prime `p`, `Λ_p(E₀₁, E₁₀) = E₀₁ + E₁₀ ≠ 0` for the matrix units of `2 × 2` matrices
-over `ZMod p`: their `p`-th powers vanish while `(E₀₁ + E₁₀) ^ p = E₀₁ + E₁₀`, so the Frobenius of
-a noncommutative ring of characteristic `p` is not additive and the Lie term of Jacobson's formula
-is needed. -/
+/-- For an odd prime {lean}`p`, $`\Lambda_p(E_{01}, E_{10}) = E_{01} + E_{10} \ne 0` for the matrix
+units of $`2 \times 2` matrices over {lean}`ZMod p`: their {lean}`p`-th powers vanish while
+$`(E_{01} + E_{10})^p = E_{01} + E_{10}`, so the Frobenius of a noncommutative ring of
+characteristic {lean}`p` is not additive and the Lie term of Jacobson's formula is needed. -/
 theorem jacobson_single_single (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) :
     jacobson p (Matrix.single (0 : Fin 2) (1 : Fin 2) (1 : ZMod p)) (Matrix.single 1 0 1) =
       Matrix.single 0 1 1 + Matrix.single 1 0 1 := by

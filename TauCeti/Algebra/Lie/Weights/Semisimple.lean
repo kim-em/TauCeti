@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.Weights.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 
+set_option doc.verso true
+
 /-!
 # Weight spaces for finitely semisimple actions
 

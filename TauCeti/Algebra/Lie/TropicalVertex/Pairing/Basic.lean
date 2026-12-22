@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import TauCeti.Algebra.PositiveDegrees.Map
 
+set_option doc.verso true
+
 /-!
 # Tropical vertex pairings
 
@@ -18,9 +20,12 @@ linearly, preserving their evaluations on the corresponding spatial degrees. The
 is defined on a chosen submodule of characters.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean` at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean][Basic] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

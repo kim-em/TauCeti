@@ -10,51 +10,63 @@ public import TauCeti.Algebra.Lie.AdjointAction.Basic
 public import TauCeti.Algebra.Lie.AdjointAction.InvariantZeroLocus
 import TauCeti.Algebra.Lie.Killing.AdNilpotent
 import TauCeti.Algebra.Lie.TracePowerPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The common zeros of the invariants of a reductive Lie algebra
 
-Let `L` be a finite-dimensional reductive Lie algebra over a field `K` of characteristic zero, so
-that `L = Z(L) ⊕ ⁅L, L⁆` with `⁅L, L⁆` semisimple. The invariant polynomial functions on `L`
-(`TauCeti.SymmetricAlgebra.lieInvariants`) of positive degree include the linear functions
-vanishing on `⁅L, L⁆`, the *central coordinates*, and their common zero locus is therefore
-smaller than the set of `ad`-nilpotent elements. This file computes the common zero locus and
-compares it with the `ad`-nilpotent elements.
+Let $`L` be a finite-dimensional reductive Lie algebra over a field $`K` of characteristic zero, so
+that $`L = Z(L) \oplus [L, L]` with $`[L, L]` semisimple. The invariant polynomial functions on $`L`
+({name}`TauCeti.SymmetricAlgebra.lieInvariants`) of positive degree include the linear functions
+vanishing on $`[L, L]`, the _central coordinates_, and their common zero locus is therefore smaller
+than the set of {name (full := LieAlgebra.ad)}`ad`-nilpotent elements. This file computes the common
+zero locus and compares it with the {name (full := LieAlgebra.ad)}`ad`-nilpotent elements.
 
-* The common zeros of the invariants of positive degree are the `ad`-nilpotent elements of the
-  derived ideal (`TauCeti.mem_derivedSeries_and_isNilpotent_ad_iff_forall_lift_eval_eq_zero`).
-  Writing `x = z + y` with `z` central and `y ∈ ⁅L, L⁆`, the element `x` is a common zero exactly
-  when its central coordinate `z` vanishes and `y` is `ad`-nilpotent
-  (`TauCeti.forall_lift_eval_add_eq_zero_iff`).
-* The `ad`-nilpotent elements are the sums `z + y` of an arbitrary central element `z` and an
-  `ad`-nilpotent element `y` of `⁅L, L⁆` (`TauCeti.isNilpotent_ad_iff_exists_mem_center_add`, in
-  `TauCeti.Algebra.Lie.Reductive.Basic`), and `y` is `ad`-nilpotent in `L` exactly when it is
-  `ad`-nilpotent in the semisimple Lie algebra `⁅L, L⁆` (`LieIdeal.isNilpotent_ad_iff`).
+* The common zeros of the invariants of positive degree are the
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent elements of the derived ideal
+  ({forward}`TauCeti.mem_derivedSeries_and_isNilpotent_ad_iff_forall_lift_eval_eq_zero`). Writing
+  $`x = z + y` with $`z` central and $`y \in [L, L]`, the element $`x` is a common zero exactly when
+  its central coordinate $`z` vanishes and $`y` is {name (full := LieAlgebra.ad)}`ad`-nilpotent
+  ({forward}`TauCeti.forall_lift_eval_add_eq_zero_iff`).
+* The {name (full := LieAlgebra.ad)}`ad`-nilpotent elements are the sums $`z + y` of an arbitrary
+  central element $`z` and an {name (full := LieAlgebra.ad)}`ad`-nilpotent element $`y` of $`[L, L]`
+  ({name}`TauCeti.isNilpotent_ad_iff_exists_mem_center_add`, in
+  {module}`TauCeti.Algebra.Lie.Reductive.Basic`), and $`y` is
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent in $`L` exactly when it is
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent in the semisimple Lie algebra $`[L, L]`
+  ({name}`LieIdeal.isNilpotent_ad_iff`).
 
-So the zero locus of the invariants of positive degree is `{0} × 𝒩(⁅L, L⁆)`, while the
-`ad`-nilpotent locus is the larger set `Z(L) × 𝒩(⁅L, L⁆)`, where `𝒩(⁅L, L⁆)` is the set of
-`ad`-nilpotent elements of the derived ideal. For a semisimple Lie algebra the centre vanishes and
-both are the `ad`-nilpotent elements (`TauCeti.isNilpotent_ad_iff_forall_lift_eval_eq_zero`).
+So the zero locus of the invariants of positive degree is $`\{0\} \times \mathcal{N}([L, L])`, while
+the {name (full := LieAlgebra.ad)}`ad`-nilpotent locus is the larger set
+$`Z(L) \times \mathcal{N}([L, L])`, where $`\mathcal{N}([L, L])` is the set of
+{name (full := LieAlgebra.ad)}`ad`-nilpotent elements of the derived ideal. For a semisimple Lie
+algebra the centre vanishes and both are the {name (full := LieAlgebra.ad)}`ad`-nilpotent elements
+({name}`TauCeti.isNilpotent_ad_iff_forall_lift_eval_eq_zero`).
 
-A common zero lies in `⁅L, L⁆` because the central coordinates are invariants
-(`TauCeti.mem_derivedSeries_of_forall_lift_eval_eq_zero`), and it is `ad`-nilpotent by the trace
-criterion. Conversely an `ad`-nilpotent element `x` of the semisimple Lie algebra `⁅L, L⁆` is a
-bracket `x = ⁅x, t⁆` with some `t ∈ ⁅L, L⁆` (`TauCeti.exists_lie_eq_self_of_isNilpotent_ad`), that
-is an eigenvector of `ad t` for the eigenvalue `-1`, and invariants of positive degree vanish at
-such eigenvectors.
+A common zero lies in $`[L, L]` because the central coordinates are invariants
+({name}`TauCeti.mem_derivedSeries_of_forall_lift_eval_eq_zero`), and it is
+{name (full := LieAlgebra.ad)}`ad`-nilpotent by the trace criterion. Conversely an
+{name (full := LieAlgebra.ad)}`ad`-nilpotent element $`x` of the semisimple Lie algebra $`[L, L]` is
+a bracket $`x = [x, t]` with some $`t \in [L, L]`
+({name}`TauCeti.exists_lie_eq_self_of_isNilpotent_ad`), that is an eigenvector of
+$`\operatorname{ad}(t)` for the eigenvalue $`-1`, and invariants of positive degree vanish at such
+eigenvectors.
 
 ## Main results
 
-* `TauCeti.mem_derivedSeries_and_isNilpotent_ad_iff_forall_lift_eval_eq_zero`: in a reductive Lie
-  algebra, the common zeros of the invariants of positive degree are the `ad`-nilpotent elements
-  of the derived ideal.
-* `TauCeti.forall_lift_eval_add_eq_zero_iff`: the same in the coordinates of `Z(L) ⊕ ⁅L, L⁆`.
+* {forward}`TauCeti.mem_derivedSeries_and_isNilpotent_ad_iff_forall_lift_eval_eq_zero`: in a
+  reductive Lie algebra, the common zeros of the invariants of positive degree are the
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent elements of the derived ideal.
+* {forward}`TauCeti.forall_lift_eval_add_eq_zero_iff`: the same in the coordinates of
+  $`Z(L) \oplus [L, L]`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §6.4.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1.
-* B. Kostant, *Lie group representations on polynomial rings*, Amer. J. Math. 85 (1963),
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §6.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1.
+* B. Kostant, _Lie group representations on polynomial rings_, Amer. J. Math. 85 (1963),
   327–404.
 -/
 
@@ -71,11 +83,11 @@ section Reductive
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
   [HasCentralRadical K L]
 
-/-- **The common zeros of the invariants of a reductive Lie algebra.** In a finite-dimensional
+/-- *The common zeros of the invariants of a reductive Lie algebra.* In a finite-dimensional
 reductive Lie algebra over a field of characteristic zero, every invariant polynomial function with
-zero constant term vanishes at `x` exactly when `x` lies in the derived ideal `⁅L, L⁆` and `ad x` is
-nilpotent. The central elements, which are `ad`-nilpotent, are not common zeros unless they vanish
-(`TauCeti.forall_lift_eval_add_eq_zero_iff`). -/
+zero constant term vanishes at {lean}`x` exactly when {lean}`x` lies in the derived ideal $`[L, L]`
+and {forward_lean}`ad x` is nilpotent. The central elements, which are {name}`ad`-nilpotent, are not
+common zeros unless they vanish ({forward}`TauCeti.forall_lift_eval_add_eq_zero_iff`). -/
 theorem mem_derivedSeries_and_isNilpotent_ad_iff_forall_lift_eval_eq_zero {x : L} :
     x ∈ derivedSeries K L 1 ∧ IsNilpotent (ad K L x) ↔
       ∀ p ∈ lieInvariants K L (Dual K L), algebraMapInv p = 0 → lift (Dual.eval K L x) p = 0 := by
@@ -89,10 +101,11 @@ theorem mem_derivedSeries_and_isNilpotent_ad_iff_forall_lift_eval_eq_zero {x : L
   rw [← lie_skew, neg_one_smul]
   exact congrArg (fun w : derivedSeries K L 1 ↦ -(w : L)) ht
 
-/-- **The zero locus of the invariants in the coordinates `Z(L) ⊕ ⁅L, L⁆`.** In a
-finite-dimensional reductive Lie algebra over a field of characteristic zero, let `z` be central
-and `y ∈ ⁅L, L⁆`. Every invariant polynomial function with zero constant term vanishes at `z + y`
-exactly when the central coordinate `z` is zero and `ad y` is nilpotent. -/
+/-- *The zero locus of the invariants in the coordinates $`Z(L) \oplus [L, L]`.* In a
+finite-dimensional reductive Lie algebra over a field of characteristic zero, let {lean}`z` be
+central and $`y \in [L, L]`. Every invariant polynomial function with zero constant term vanishes at
+$`z + y` exactly when the central coordinate {lean}`z` is zero and {forward_lean}`ad y` is
+nilpotent. -/
 theorem forall_lift_eval_add_eq_zero_iff {z y : L} (hz : z ∈ center K L)
     (hy : y ∈ derivedSeries K L 1) :
     (∀ p ∈ lieInvariants K L (Dual K L), algebraMapInv p = 0 →

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Weighted.Basic
 
+set_option doc.verso true
+
 /-!
 # Coordinates on weighted PBW quotients
 
@@ -15,12 +17,12 @@ truncation quotient. Its coordinates are exactly the surviving PBW coefficients.
 This makes dimensions and explicit quotient calculations accessible without choosing
 an arbitrary basis of the finite target.
 
-The construction uses `Module.Basis.pbwBasis` and Mathlib's
-`LinearIndependent.disjoint_span_image` and `Module.Basis.mk`.
+The construction uses {name}`Module.Basis.pbwBasis` and Mathlib's
+{name}`LinearIndependent.disjoint_span_image` and {name}`Module.Basis.mk`.
 
 ## References
 
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter V.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter V.
 -/
 
 public section

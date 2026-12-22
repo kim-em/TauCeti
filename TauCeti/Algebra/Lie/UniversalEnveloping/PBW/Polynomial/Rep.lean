@@ -8,61 +8,67 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 import TauCeti.Data.Finsupp.Order
 public import TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PBW representation of a Lie algebra on a polynomial algebra
 
-Let `L` be a Lie algebra over a commutative ring `R`, free with a basis `b` indexed by a linearly
-ordered type `ι`, and let `S = R[zᵢ | i ∈ ι]` be the polynomial algebra on the same index set.
-This file constructs the representation of `L` on `S` that proves the linear-independence half
-of the Poincaré--Birkhoff--Witt theorem: a Lie algebra homomorphism
+Let $`L` be a Lie algebra over a commutative ring $`R`, free with a basis $`b` indexed by a linearly
+ordered type $`\iota`, and let $`S = R[z_i | i \in \iota]` be the polynomial algebra on the same
+index set. This file constructs the representation of $`L` on $`S` that proves the
+linear-independence half of the Poincaré--Birkhoff--Witt theorem: a Lie algebra homomorphism
 
-`b.pbwPolynomialRep : L →ₗ⁅R⁆ Module.End R S`
+the map {forward}`Module.Basis.pbwPolynomialRep` of $`b`, an $`R`-linear Lie algebra homomorphism
+from $`L` to $`\operatorname{End}_R(S)`
 
 such that
 
-* `bᵢ` acts on a monomial `z^σ` all of whose variables are at least `i` by multiplication by
-  `zᵢ`;
-* every `x : L` acts on a polynomial of total degree at most `d` as multiplication by the linear
-  form `zₓ = ∑ᵢ (b.repr x i) zᵢ`, up to an error of total degree at most `d`.
+* $`b_i` acts on a monomial $`z^{\sigma}` all of whose variables are at least $`i` by multiplication
+  by $`z_i`;
+* every $`x : L` acts on a polynomial of total degree at most $`d` as multiplication by the linear
+  form $`z_x = \sum_i \operatorname{repr}_b(x)(i)\, z_i`, up to an error of total degree at most
+  $`d`.
 
-Given a word `x₁ ⋯ xₙ` in `L`, the induced action of `U(L)` therefore sends `1` to `zₓ₁ ⋯ zₓₙ`
-up to lower-degree terms, and sends an ordered monomial `bᵢ₁ ⋯ bᵢₙ` (`i₁ ≤ ⋯ ≤ iₙ`) to the monomial
-`zᵢ₁ ⋯ zᵢₙ` exactly. This is what separates the graded pieces of the PBW filtration from each
-other.
+Given a word $`x_1 \cdots x_n` in $`L`, the induced action of $`U(L)` therefore sends $`1` to
+$`z_{x1} \cdots z_{xn}` up to lower-degree terms, and sends an ordered monomial
+$`b_{i1} \cdots b_{in}` ($`i_1 \le \cdots \le i_n`) to the monomial $`z_{i1} \cdots z_{in}` exactly.
+This is what separates the graded pieces of the PBW filtration from each other.
 
 ## The construction
 
-The action of `bₗ` on a monomial `z^σ` is defined by induction on the degree of `σ`. If every
-variable of `σ` is at least `l`, it is multiplication by `zₗ`. Otherwise `σ = eμ + τ` where `μ` is
-the least variable of `σ` and `μ < l`, and the value is forced by the commutator relation that the
-representation must satisfy:
+The action of $`b_l` on a monomial $`z^{\sigma}` is defined by induction on the degree of $`\sigma`.
+If every variable of $`\sigma` is at least $`l`, it is multiplication by $`z_l`. Otherwise
+$`\sigma = e_\mu + \tau` where $`\mu` is the least variable of $`\sigma` and $`\mu < l`, and the
+value is forced by the commutator relation that the representation must satisfy:
 
-`bₗ · z^σ = zμ zₗ z^τ + bμ · (bₗ · z^τ - zₗ z^τ) + ⁅bₗ, bμ⁆ · z^τ`,
+$`b_l \cdot z^{\sigma} = z_\mu z_l z^{\tau} + b_\mu \cdot (b_l \cdot z^{\tau} - z_l z^{\tau}) + [b_l, b_\mu] \cdot z^{\tau}`,
 
-where all actions on the right are on polynomials of degree less than that of `σ`. The induction
-is carried out by iterating a single step on bilinear maps `L → S → S`; the iterates agree on
-polynomials of degree at most `n` from the `n`-th one onwards, and their limit is the action.
-Verifying that the result is a Lie algebra homomorphism is again an induction on degree, whose
-only nontrivial case uses the Jacobi identity. The recursive construction and its degree estimates
-use only a module with a bracket; the Lie identities enter when proving the representation law.
+where all actions on the right are on polynomials of degree less than that of $`\sigma`. The
+induction is carried out by iterating a single step on bilinear maps $`L \to S \to S`; the iterates
+agree on polynomials of degree at most $`n` from the $`n`-th one onwards, and their limit is the
+action. Verifying that the result is a Lie algebra homomorphism is again an induction on degree,
+whose only nontrivial case uses the Jacobi identity. The recursive construction and its degree
+estimates use only a module with a bracket; the Lie identities enter when proving the representation
+law.
 
 ## Main definitions and results
 
-* `Module.Basis.pbwPolynomialRep`: the representation.
-* `Module.Basis.pbwPolynomialRep_basis_monomial_of_le`: the action of `bₗ` on a monomial in
-  variables at least `l` is multiplication by `zₗ`.
-* `Module.Basis.pbwPolynomialRep_sub_mul_mem_restrictTotalDegree`: up to terms of total degree at
-  most `d`, the action on a polynomial of total degree at most `d` is multiplication by the
-  corresponding linear form.
-* `Module.Basis.pbwPolynomialRep_mem_restrictTotalDegree`: the action raises total degree by at
-  most one.
+* {forward}`Module.Basis.pbwPolynomialRep`: the representation.
+* {forward}`Module.Basis.pbwPolynomialRep_basis_monomial_of_le`: the action of $`b_l` on a monomial
+  in variables at least $`l` is multiplication by $`z_l`.
+* {forward}`Module.Basis.pbwPolynomialRep_sub_mul_mem_restrictTotalDegree`: up to terms of total
+  degree at most $`d`, the action on a polynomial of total degree at most $`d` is multiplication by
+  the corresponding linear form.
+* {forward}`Module.Basis.pbwPolynomialRep_mem_restrictTotalDegree`: the action raises total degree
+  by at most one.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.4,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.4,
   Lemma A, whose proof this file follows.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section
@@ -94,7 +100,8 @@ section Semiring
 
 variable [CommSemiring R] [AddCommMonoid L] [Module R L] (b : Basis ι R L)
 
-/-- Multiplication by the linear form `zₓ = b.constr R X x`. -/
+/-- Multiplication by the linear form $`z_x`, the image of $`x` under
+{lean}`(b.constr R X : L →ₗ[R] MvPolynomial ι R)`. -/
 private noncomputable def naive : L →ₗ[R] S →ₗ[R] S :=
   (LinearMap.mul R S).comp (b.constr R X)
 
@@ -107,7 +114,7 @@ section DegreeBound
 
 variable [CommRing R] [AddCommGroup L] [Module R L] (b : Basis ι R L)
 
-/-- The degree estimate `g x p - zₓ p ∈ S≤ d` for `p ∈ S≤ d`, in every degree. -/
+/-- The degree estimate $`g x p - z_x p \in S\le d` for $`p \in S\le d`, in every degree. -/
 private def DegreeBound (g : L →ₗ[R] S →ₗ[R] S) : Prop :=
   ∀ (d : ℕ) (x : L) (p : S), p ∈ (S≤ d) → g x p - b.constr R X x * p ∈ S≤ d
 
@@ -127,8 +134,8 @@ section Construction
 
 variable [AddCommGroup L] [Module R L] (b : Basis ι R L) [Bracket L L]
 
-/-- One step of the inductive construction: from an action `g`, valid in degrees below that of
-`σ`, define the action of `bₗ` on `z^σ`. -/
+/-- One step of the inductive construction: from an action {lean}`g`, valid in degrees below that of
+$`\sigma`, define the action of $`b_l` on $`z^{\sigma}`. -/
 private noncomputable def step (g : L →ₗ[R] S →ₗ[R] S) : L →ₗ[R] S →ₗ[R] S :=
   b.constr R fun l ↦ (basisMonomials ι R).constr R fun σ ↦
     if h : ∀ i ∈ σ.support, l ≤ i then X l * monomial σ 1
@@ -186,8 +193,8 @@ private theorem degreeBound_step {g : L →ₗ[R] S →ₗ[R] S} (hg : DegreeBou
   have := hg _ (b l) _ hτmem
   rwa [Basis.constr_basis] at this
 
-/-- `step` only looks one degree down: actions agreeing in degree at most `d` give the same next
-step in degree at most `d + 1`. -/
+/-- {name}`step` only looks one degree down: actions agreeing in degree at most {lean}`d` give the
+same next step in degree at most $`d + 1`. -/
 private theorem step_congr {g g' : L →ₗ[R] S →ₗ[R] S} (hg : DegreeBound b g) {d : ℕ}
     (hgg' : ∀ (x : L) (p : S), p ∈ (S≤ d) → g x p = g' x p) (x : L) {p : S}
     (hp : p ∈ S≤ (d + 1)) : step b g x p = step b g' x p := by
@@ -206,7 +213,7 @@ private theorem step_congr {g g' : L →ₗ[R] S →ₗ[R] S} (hg : DegreeBound 
   rw [step_of_lt b g hμl hμτ, step_of_lt b g' hμl hμτ, hgg' _ _ hq, hgg' _ _ hτmem,
     hgg' _ _ hτmem]
 
-/-- The iterates of `step`, starting from multiplication by the linear form. -/
+/-- The iterates of {name}`step`, starting from multiplication by the linear form. -/
 private noncomputable def approx : ℕ → L →ₗ[R] S →ₗ[R] S
   | 0 => naive b
   | n + 1 => step b (approx n)
@@ -242,7 +249,7 @@ private theorem approx_add_eq (n k : ℕ) (x : L) {p : S} (hp : p ∈ S≤ n) :
 
 /-! ### The limit action -/
 
-/-- The limit of the iterates: on monomials of degree `n`, the `n`-th iterate. -/
+/-- The limit of the iterates: on monomials of degree $`n`, the $`n`-th iterate. -/
 private noncomputable def act : L →ₗ[R] S →ₗ[R] S :=
   b.constr R fun l ↦ (basisMonomials ι R).constr R fun σ ↦ approx b σ.degree (b l) (monomial σ 1)
 
@@ -283,8 +290,8 @@ private theorem act_of_lt {l μ : ι} {τ : ι →₀ ℕ} (hμl : μ < l) (hμ�
     act_eq_approx b le_rfl _ hτmem,
     act_eq_approx b le_rfl _ hτmem, act_eq_approx b le_rfl _ hq]
 
-/-- The defining case of the commutator relation: `μ < l` and `μ` is at most every variable
-of `τ`. -/
+/-- The defining case of the commutator relation: $`\mu < l` and {lean}`μ` is at most every variable
+of {lean}`τ`. -/
 private theorem act_comm_of_lt {l μ : ι} {τ : ι →₀ ℕ} (hμl : μ < l)
     (hμτ : ∀ i ∈ τ.support, μ ≤ i) :
     act b (b l) (act b (b μ) (monomial τ 1)) =
@@ -300,12 +307,12 @@ private theorem act_comm_of_lt {l μ : ι} {τ : ι →₀ ℕ} (hμl : μ < l)
 
 /-! ### The commutator relation -/
 
-/-- The commutator relation for the action, in total degree at most `d`. -/
+/-- The commutator relation for the action, in total degree at most {lean}`d`. -/
 private def CommRel (d : ℕ) : Prop :=
   ∀ (x y : L) (p : S), p ∈ (S≤ d) → act b x (act b y p) = act b y (act b x p) + act b ⁅x, y⁆ p
 
-/-- The expansion of `bₗ bₘ z^τ` when the least variable `ν` of `τ` is less than both `l` and `m`,
-assuming the commutator relation one degree down. -/
+/-- The expansion of $`b_l b_m z^{\tau}` when the least variable {lean}`ν` of $`\tau` is less than
+both {lean}`l` and {lean}`m`, assuming the commutator relation one degree down. -/
 private theorem act_act_eq_of_lt {l m ν : ι} {Ψ : ι →₀ ℕ} (hνl : ν < l) (hνm : ν < m)
     (hνΨ : ∀ i ∈ Ψ.support, ν ≤ i) (ih : CommRel b Ψ.degree) :
     act b (b l) (act b (b m) (monomial (Finsupp.single ν 1 + Ψ) 1)) =
@@ -340,7 +347,8 @@ end Construction
 
 variable [LieRing L] [LieAlgebra R L] (b : Basis ι R L)
 
-/-- The defect `x ↦ y ↦ [act x, act y] - act ⁅x, y⁆`, as a bilinear map. -/
+/-- The defect {lean}`fun x y => act b x * act b y - act b y * act b x - act b ⁅x, y⁆`, as a
+bilinear map. -/
 private noncomputable def defect : L →ₗ[R] L →ₗ[R] Module.End R S :=
   LinearMap.mk₂ R (fun x y ↦ act b x * act b y - act b y * act b x - act b ⁅x, y⁆)
     (fun x₁ x₂ y ↦ by simp only [map_add, add_lie, add_mul, mul_add]; abel)
@@ -369,7 +377,7 @@ private theorem commRel_of_basis {d : ℕ}
   rw [← sub_eq_zero, ← this]
   abel
 
-/-- The commutator relation in total degree at most `d`, by strong induction on `d`. -/
+/-- The commutator relation in total degree at most {lean}`d`, by strong induction on {lean}`d`. -/
 private theorem commRel (d : ℕ) : CommRel b d := by
   induction d using Nat.strong_induction_on with
   | _ d ih =>
@@ -411,12 +419,12 @@ open PBWPolynomialRep
 
 variable [CommRing R] [LinearOrder ι] [LieRing L] [LieAlgebra R L] (b : Basis ι R L)
 
-/-- **The PBW representation.** For a Lie algebra `L` with a basis `b` indexed by a linearly
-ordered type `ι`, the representation of `L` on the polynomial algebra `R[zᵢ | i ∈ ι]` in which
-`bₗ` acts on a monomial in variables at least `l` by multiplication by `zₗ`
-(`Module.Basis.pbwPolynomialRep_basis_monomial_of_le`), and every element acts as multiplication
-by its linear form up to lower-degree terms
-(`Module.Basis.pbwPolynomialRep_sub_mul_mem_restrictTotalDegree`). -/
+/-- *The PBW representation.* For a Lie algebra {lean}`L` with a basis {lean}`b` indexed by a
+linearly ordered type {lean}`ι`, the representation of {lean}`L` on the polynomial algebra
+$`R[z_i | i \in \iota]` in which $`b_l` acts on a monomial in variables at least $`l` by
+multiplication by $`z_l` ({forward}`Module.Basis.pbwPolynomialRep_basis_monomial_of_le`), and every
+element acts as multiplication by its linear form up to lower-degree terms
+({forward}`Module.Basis.pbwPolynomialRep_sub_mul_mem_restrictTotalDegree`). -/
 noncomputable def pbwPolynomialRep : L →ₗ⁅R⁆ Module.End R (MvPolynomial ι R) where
   toLinearMap := act b
   map_lie' {x y} := by
@@ -426,8 +434,8 @@ noncomputable def pbwPolynomialRep : L →ₗ⁅R⁆ Module.End R (MvPolynomial 
       commRel b p.totalDegree x y p ((mem_restrictTotalDegree ι _ p).2 le_rfl)]
     abel
 
-/-- A basis vector `bₗ` acts on a monomial with any coefficient, all of whose variables are at
-least `l`, as multiplication by the variable `zₗ`. -/
+/-- A basis vector $`b_l` acts on a monomial with any coefficient, all of whose variables are at
+least {lean}`l`, as multiplication by the variable $`z_l`. -/
 @[simp↓]
 theorem pbwPolynomialRep_basis_monomial_of_le {l : ι} {σ : ι →₀ ℕ} (r : R)
     (h : ∀ i ∈ σ.support, l ≤ i) :
@@ -437,8 +445,9 @@ theorem pbwPolynomialRep_basis_monomial_of_le {l : ι} {σ : ι →₀ ℕ} (r :
     act_of_le b h
   rw [hr, map_smul, h1, mul_smul_comm]
 
-/-- On polynomials of total degree at most `d`, the action of `x` is multiplication by the linear
-form `zₓ = b.constr R X x`, up to an error of total degree at most `d`. -/
+/-- On polynomials of total degree at most {lean}`d`, the action of {lean}`x` is multiplication by
+the linear form $`z_x`, the image of $`x` under {lean}`(b.constr R X : L →ₗ[R] MvPolynomial ι R)`,
+up to an error of total degree at most {lean}`d`. -/
 theorem pbwPolynomialRep_sub_mul_mem_restrictTotalDegree {d : ℕ} (x : L) {p : MvPolynomial ι R}
     (hp : p ∈ restrictTotalDegree ι R d) :
     b.pbwPolynomialRep x p - b.constr R X x * p ∈ restrictTotalDegree ι R d :=

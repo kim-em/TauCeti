@@ -6,49 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.Chevalley.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl automorphisms of a Chevalley system
 
-Let `x` be a normalised family of root vectors in a Lie algebra `L` with nondegenerate Killing
-form, and `α` a root. The vectors `(α^∨, x α, x (-α))` form an `sl₂` triple, and its Weyl
-automorphism
+Let $`x` be a normalised family of root vectors in a Lie algebra $`L` with nondegenerate Killing
+form, and $`\alpha` a root. The vectors $`(\alpha^\vee, x(\alpha), x(-\alpha))` form an $`sl_2`
+triple, and its Weyl automorphism
 
-```text
-w_α = exp (ad (x α)) ∘ exp (ad (-x (-α))) ∘ exp (ad (x α))
+$$`w_{\alpha} = e^{\mathrm{ad}\,x(\alpha)} e^{\mathrm{ad}(-x(-\alpha))} e^{\mathrm{ad}\,x(\alpha)}`
+
+({name}`TauCeti.weylAut`) is the Lie-algebra form of Chevalley's group element
+$`n_{\alpha} = x_{\alpha}(1) x_{-\alpha}(-1) x_{\alpha}(1)`. On the Cartan subalgebra $`H` it is the
+coreflection $`y \mapsto y - \alpha(y) \alpha^\vee`, so it normalises $`H` and permutes the weights
+by the reflection $`s_{\alpha}` ({name}`TauCeti.IsSl2System.map_weylAut_eq_self` and
+{name}`TauCeti.IsSl2System.weightPerm_weylAut_apply`).
+
+If $`x` is moreover a Chevalley system for an involution $`\omega`, then $`\omega` exchanges
+$`x \alpha` with $`-x (-\alpha)` and therefore commutes with $`w_{\alpha}`
+({name}`LieHom.map_weylAut`). The general sign theorem for normalising automorphisms commuting with
+$`\omega` ({name}`TauCeti.IsChevalleySystem.aut_apply_eq_or_eq_neg`) then gives
+
 ```
-
-(`TauCeti.weylAut`) is the Lie-algebra form of Chevalley's group element
-`n_α = x_α(1) x_{-α}(-1) x_α(1)`. On the Cartan subalgebra `H` it is the coreflection
-`y ↦ y - α(y) α^∨`, so it normalises `H` and permutes the weights by the reflection `s_α`
-(`TauCeti.IsSl2System.map_weylAut_eq_self` and `TauCeti.IsSl2System.weightPerm_weylAut_apply`).
-
-If `x` is moreover a Chevalley system for an involution `ω`, then `ω` exchanges `x α` with
-`-x (-α)` and therefore commutes with `w_α` (`LieHom.map_weylAut`). The general sign theorem for
-normalising automorphisms commuting with `ω`
-(`TauCeti.IsChevalleySystem.aut_apply_eq_or_eq_neg`) then gives
-
-```text
 w_α (x β) = ± x (s_α β)
 ```
 
-for every root `β`: the Weyl automorphisms permute the root vectors of a Chevalley system up to
+for every root $`\beta`: the Weyl automorphisms permute the root vectors of a Chevalley system up to
 sign. This is the Lie-algebra identity behind the root subgroups of a Chevalley group at
 non-simple roots: every root is a Weyl translate of a simple root, so every root vector is, up to
 sign, the image of a simple root vector under a composite of Weyl automorphisms of simple roots,
-and in a representation such a composite is conjugation by a product of the elements `n_α`.
+and in a representation such a composite is conjugation by a product of the elements $`n_{\alpha}`.
 
 ## Main results
 
-* `TauCeti.IsChevalleySystem.weylAut_apply_eq_or_eq_neg`: for a Chevalley system the Weyl
-  automorphism of the triple of a root `α` carries the root vector of `β` to the root vector of
-  `s_α β`, up to sign.
+* {forward}`TauCeti.IsChevalleySystem.weylAut_apply_eq_or_eq_neg`: for a Chevalley system the Weyl
+  automorphism of the triple of a root $`\alpha` carries the root vector of $`\beta` to the root
+  vector of $`s_{\alpha} \beta`, up to sign.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4, where the signs are the constants `η_{r,s}`.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4, where the signs are the constants $`\eta_{r,s}`.
 -/
 
 public section
@@ -67,11 +69,12 @@ variable {ω : L ≃ₗ⁅K⁆ L} {x : Weight K H L → L} (hx : IsChevalleySyst
 
 include hx
 
-/-- **The Weyl automorphisms permute the root vectors of a Chevalley system up to sign.** For
-roots `α` and `β`, the Weyl automorphism of the triple `(α^∨, x α, x (-α))` sends `x β` to
-`x (s_α β)` or to `-x (s_α β)`, where `s_α β` is the reflection of `β` in `α`.
+/-- *The Weyl automorphisms permute the root vectors of a Chevalley system up to sign.* For roots
+$`\alpha` and $`\beta`, the Weyl automorphism of the triple $`(\alpha^\vee, x(\alpha), x(-\alpha))`
+sends $`x \beta` to $`x(s_{\alpha} \beta)` or to $`-x(s_{\alpha} \beta)`, where $`s_{\alpha} \beta`
+is the reflection of $`\beta` in $`\alpha`.
 
-The Chevalley involution exchanges `x α` with `-x (-α)`, so it commutes with the Weyl
+The Chevalley involution exchanges $`x \alpha` with $`-x (-\alpha)`, so it commutes with the Weyl
 automorphism, and the sign theorem for normalising automorphisms applies. -/
 theorem weylAut_apply_eq_or_eq_neg (i j : H.root) :
     weylAut (hx.toIsSl2System.isSl2Triple i (LieSubalgebra.isNonZero_coe_root i))

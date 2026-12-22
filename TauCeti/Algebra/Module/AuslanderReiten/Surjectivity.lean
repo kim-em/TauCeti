@@ -14,13 +14,16 @@ import TauCeti.Algebra.Category.ModuleCat.ProjectiveStable.Reflection
 import Mathlib.Algebra.Category.ModuleCat.Injective
 import Mathlib.RingTheory.HopkinsLevitzki
 
+set_option doc.verso true
+
 /-!
 # Surjectivity of the Auslander–Reiten translate
 
-Every finitely generated non-injective indecomposable module `M` over an Artin algebra is the
-Auslander–Reiten translate of a finitely generated non-projective indecomposable: `τ (τ⁻ M) ≅ M`,
-where the inverse translate `τ⁻ M = Tr D M` is the right transpose of a presentation of the Matlis
-dual `D M`. A minimal presentation of this preimage then computes its translate.
+Every finitely generated non-injective indecomposable module $`M` over an Artin algebra is the
+Auslander–Reiten translate of a finitely generated non-projective indecomposable:
+$`\tau (\tau^- M) \cong M`, where the inverse translate $`\tau^- M = \operatorname{Tr} D M` is the
+right transpose of a presentation of the Matlis dual $`D M`. A minimal presentation of this preimage
+then computes its translate.
 
 The result concerns actual modules, rather than objects modulo injectives or projectives.
 It supplies the surjectivity half of the correspondence on indecomposable isomorphism
@@ -28,7 +31,7 @@ classes. The algebra may be noncommutative.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -45,9 +48,10 @@ attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_mod
 variable {R : Type u} {A : Type v} {E : Type u} [CommRing R] [IsArtinianRing R] [Ring A]
   [Algebra R A] [Module.Finite R A] [AddCommGroup E] [Module R E] [Module.Injective R E]
 
-/-- **`τ τ⁻ M ≅ M`.** Over an Artin algebra, `D Tr` of a minimal presentation of the inverse
-translate `Tr D M` of a finitely generated non-injective indecomposable module `M` recovers `M`.
-The presentation `Q` of the Matlis dual `D M` need not be minimal. -/
+/-- *$`\tau \tau^- M \cong M`.* Over an Artin algebra, $`D \operatorname{Tr}` of a minimal
+presentation of the inverse translate $`\operatorname{Tr}(D, M)` of a finitely generated
+non-injective indecomposable module {lean}`M` recovers {lean}`M`. The presentation {lean}`Q` of the
+Matlis dual $`D M` need not be minimal. -/
 theorem nonempty_linearEquiv_translate_rightTranspose_matlisDual
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     {M : ModuleCat.{max u v w} A} [Module.Finite A M] (hiM : IsIndecomposableModule A M)

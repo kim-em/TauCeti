@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Reductive.Basic
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.SpecialLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductivity of the type A standard carrier
 
-The full-weight type `A_r` standard carrier is an explicit closed subgroup of `GL_{r+1}` over
-`ℤ`, constructed from its numbered root subgroups and weight torus. After specialization to an
-algebraically closed field, its defining Hopf ideal is the determinant-one ideal by
-`TauCeti.SlStd.baseChangeDefiningIdeal_eq_specialLinearDefiningHopfIdeal`. Thus its coordinate
-Hopf algebra is isomorphic to that of `SL_{r+1}`.
+The full-weight type $`A_r` standard carrier is an explicit closed subgroup of
+$`\operatorname{GL}_{r+1}` over $`\mathbb{Z}`, constructed from its numbered root subgroups and
+weight torus. After specialization to an algebraically closed field, its defining Hopf ideal is the
+determinant-one ideal by
+{name}`TauCeti.SlStd.baseChangeDefiningIdeal_eq_specialLinearDefiningHopfIdeal`. Thus its coordinate
+Hopf algebra is isomorphic to that of $`\operatorname{SL}_{r+1}`.
 
 This file packages the specialized carrier as a finite-type commutative Hopf algebra, lifts the
-coordinate isomorphism to that category, and transports the reductivity of `SL_{r+1}` across it.
-Consequently the explicit type `A` carrier has the substantive reductive-group property required
-of a Chevalley--Demazure carrier over every algebraically closed field, in arbitrary
-characteristic.
+coordinate isomorphism to that category, and transports the reductivity of
+$`\operatorname{SL}_{r+1}` across it. Consequently the explicit type $`A` carrier has the
+substantive reductive-group property required of a Chevalley--Demazure carrier over every
+algebraically closed field, in arbitrary characteristic.
 
 ## Main declarations
 
-* `TauCeti.SlStd.finiteTypeSpecialization`: the specialized type `A_r` carrier as a finite-type
-  commutative Hopf algebra.
-* `TauCeti.SlStd.finiteTypeSpecializationSpecialLinearIso`: its canonical isomorphism with the
-  coordinate Hopf algebra of `SL_{r+1}` over an algebraically closed field.
-* `TauCeti.SlStd.reductiveCommHopfAlgProperty_finiteTypeSpecialization`: the specialized type
-  `A_r` carrier is reductive.
+* {forward}`TauCeti.SlStd.finiteTypeSpecialization`: the specialized type $`A_r` carrier as a
+  finite-type commutative Hopf algebra.
+* {forward}`TauCeti.SlStd.finiteTypeSpecializationSpecialLinearIso`: its canonical isomorphism with
+  the coordinate Hopf algebra of $`\operatorname{SL}_{r+1}` over an algebraically closed field.
+* {forward}`TauCeti.SlStd.reductiveCommHopfAlgProperty_finiteTypeSpecialization`: the specialized
+  type $`A_r` carrier is reductive.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3--4.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3--4.
 -/
 
 public section
@@ -54,8 +58,9 @@ section
 
 variable (k : Type u) [CommRing k]
 
-/-- The specialization of the full-weight type `A_r` carrier to `k`, bundled with its finite-type
-property. It is the quotient of `O(GL_{r+1}/k)` by the transported integral carrier equations. -/
+/-- The specialization of the full-weight type $`A_r` carrier to {lean}`k`, bundled with its
+finite-type property. It is the quotient of $`O(\operatorname{GL}_{r+1}/k)` by the transported
+integral carrier equations. -/
 noncomputable def finiteTypeSpecialization : FiniteTypeCommHopfAlgCat k :=
   FiniteTypeCommHopfAlgCat.quotient
     (⟨GeneralLinear.coordinateHopfAlgebra k (r + 1),
@@ -77,8 +82,8 @@ end
 
 variable (k : Type u) [Field k] [IsAlgClosed k]
 
-/-- Over an algebraically closed field, the specialized full-weight type `A_r` carrier is
-canonically isomorphic to the finite-type coordinate Hopf algebra of `SL_{r+1}`. -/
+/-- Over an algebraically closed field, the specialized full-weight type $`A_r` carrier is
+canonically isomorphic to the finite-type coordinate Hopf algebra of $`\operatorname{SL}_{r+1}`. -/
 noncomputable def finiteTypeSpecializationSpecialLinearIso :
     finiteTypeSpecialization r k ≅
       SpecialLinear.finiteTypeCoordinateHopfAlgebra k (r + 1) :=
@@ -98,10 +103,11 @@ theorem finiteTypeSpecializationSpecialLinearIso_hom_hom :
   simp only [finiteTypeSpecializationSpecialLinearIso, ObjectProperty.isoMk_hom,
     ObjectProperty.homMk_hom]
 
-/-- **The full-weight type `A_r` carrier is reductive over every algebraically closed field.**
+/-- *The full-weight type $`A_r` carrier is reductive over every algebraically closed field.*
 
 The statement is valid in arbitrary characteristic. It transports the reductivity of
-`SL_{r+1}` across the scheme-theoretic identification of the explicit carrier with `SL_{r+1}`. -/
+$`\operatorname{SL}_{r+1}` across the scheme-theoretic identification of the explicit carrier with
+$`\operatorname{SL}_{r+1}`. -/
 theorem reductiveCommHopfAlgProperty_finiteTypeSpecialization :
     reductiveCommHopfAlgProperty k (finiteTypeSpecialization r k) :=
   (reductiveCommHopfAlgProperty k).prop_of_iso

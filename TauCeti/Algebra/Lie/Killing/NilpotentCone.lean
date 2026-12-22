@@ -74,21 +74,23 @@ in $`S(L^*)`
   ({forward}`TauCeti.isRegular_of_ofList_eq_symmetricAlgebraHilbertIdeal_lieInvariants`).
 
 It also proves that the nilpotent cone is *irreducible*: the radical of its ideal, which by the
-Nullstellensatz is the ideal of the polynomial functions vanishing at every `ad`-nilpotent element
+Nullstellensatz is the ideal of the polynomial functions vanishing at every
+{name (full := LieAlgebra.ad)}`ad`-nilpotent element
 ({forward}`TauCeti.radical_symmetricAlgebraHilbertIdeal_lieInvariants`), is prime
 ({forward}`TauCeti.isPrime_radical_symmetricAlgebraHilbertIdeal_lieInvariants`). Fix a Cartan
-subalgebra $`H` and a base $`b` of its root system. Every `ad`-nilpotent element is carried into the
-positive nilradical $`n^+` of $`b` by an inner automorphism
+subalgebra $`H` and a base $`b` of its root system. Every
+{name (full := LieAlgebra.ad)}`ad`-nilpotent element is carried into the positive nilradical $`n^+`
+of $`b` by an inner automorphism
 ({name}`TauCeti.exists_mem_intLieAlgebra_smul_mem_positiveNilradical`), and every inner automorphism
 lies on a polynomial path of inner automorphisms from the identity
 ({name}`TauCeti.exists_polynomial_path_of_mem_intLieAlgebra`). So two nilpotent elements
-$`g_1 \cdot v_1` and $`g_2 \cdot v_2`, with $`v_1, v_2 \in n^+` and `gᵢ ∈ Int(L)` on polynomial
-paths $`\Gamma_i` from the identity, are joined by the polynomial curve
+$`g_1 \cdot v_1` and $`g_2 \cdot v_2`, with $`v_1, v_2 \in n^+` and $`g_i \in \operatorname{Int}(L)`
+on polynomial paths $`\Gamma_i` from the identity, are joined by the polynomial curve
 $`t \mapsto \Gamma_1 (1 - t) \cdot \Gamma_2 t \cdot ((1 - t) \cdot v_1 + t \cdot v_2)` of nilpotent
 elements ({forward}`TauCeti.exists_polynomial_curve_of_isNilpotent_ad`), and the vanishing ideal of
 a set any two of whose points are joined by a polynomial curve inside it is prime
 ({name}`TauCeti.SymmetricAlgebra.isPrime_iInf_ker_lift`). In geometric terms the nilpotent cone is
-the union of the `Int(L)`-translates of the linear subspace $`n^+`.
+the union of the $`\operatorname{Int}(L)`-translates of the linear subspace $`n^+`.
 
 ## Main results
 
@@ -105,10 +107,11 @@ the union of the `Int(L)`-translates of the linear subspace $`n^+`.
   positive degree of its ideal, at most $`\operatorname{rank} L` of them, form a regular sequence,
   and $`\operatorname{rank} L` basic invariants are such generators.
 * {forward}`TauCeti.radical_symmetricAlgebraHilbertIdeal_lieInvariants`: the radical of the ideal of
-  the nilpotent cone is the ideal of the polynomial functions vanishing at every `ad`-nilpotent
-  element.
-* {forward}`TauCeti.exists_polynomial_curve_of_isNilpotent_ad`: any two `ad`-nilpotent elements are
-  joined by a polynomial curve of `ad`-nilpotent elements.
+  the nilpotent cone is the ideal of the polynomial functions vanishing at every
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent element.
+* {forward}`TauCeti.exists_polynomial_curve_of_isNilpotent_ad`: any two
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent elements are joined by a polynomial curve of
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent elements.
 * {forward}`TauCeti.isPrime_radical_symmetricAlgebraHilbertIdeal_lieInvariants`: the nilpotent cone
   is irreducible, that is, the radical of its ideal is prime.
 
@@ -402,7 +405,8 @@ theorem radical_symmetricAlgebraHilbertIdeal_lieInvariants :
 /-- *The nilpotent cone is polynomially path-connected.* For a finite-dimensional Lie algebra
 {lean}`L` with nondegenerate Killing form over an algebraically closed field of characteristic zero,
 any two {name}`ad`-nilpotent elements {lean}`x₁` and {lean}`x₂` are the values at $`0` and $`1` of a
-polynomial curve `γ : PolynomialModule K L` all of whose values are {name}`ad`-nilpotent. -/
+polynomial curve $`\gamma` of type {lean}`PolynomialModule K L` all of whose values are
+{name}`ad`-nilpotent. -/
 theorem exists_polynomial_curve_of_isNilpotent_ad {x₁ x₂ : L} (hx₁ : IsNilpotent (ad K L x₁))
     (hx₂ : IsNilpotent (ad K L x₂)) :
     ∃ γ : PolynomialModule K L, PolynomialModule.eval 0 γ = x₁ ∧

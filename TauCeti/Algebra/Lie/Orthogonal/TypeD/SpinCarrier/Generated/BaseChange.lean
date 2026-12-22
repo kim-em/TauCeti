@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arbitrary scalar extension of the generated type-D spin subgroup
@@ -23,18 +26,18 @@ subgroup with the specialized integral spin carrier or with a pinned simply conn
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.map_baseChangeHopfIdeal_generatedDefiningIdeal_le`: containment of
-  the transported defining ideals.
-* `TauCeti.TypeDSpinCarrier.generatedCoordinateHopfAlgebraBaseChangeMap`: the surjective
+* {forward}`TauCeti.TypeDSpinCarrier.map_baseChangeHopfIdeal_generatedDefiningIdeal_le`: containment
+  of the transported defining ideals.
+* {forward}`TauCeti.TypeDSpinCarrier.generatedCoordinateHopfAlgebraBaseChangeMap`: the surjective
   coordinate comparison, with its ambient square, uniqueness and generator compatibility.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 
 The generator compatibility argument follows the free-extension construction in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RelativeBaseChange`.
 -/
 
 public section
@@ -160,9 +163,9 @@ theorem generatedCoordinateHopfAlgebraBaseChangeMap_surjective :
   rw [← hcomp, _root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp] at hsurj
   exact hsurj.of_comp
 
-/-- Every numbered root subgroup and the weight torus commute with the comparison. This is the
-form of `baseChangeMap_generatedCoordinateLift_comp_generatorCoordinateAlgebraBaseChangeIso_hom`
-for the comparison map, which needs no freeness of `K` over `k`. -/
+/-- Every numbered root subgroup and the weight torus commute with the comparison. This is the form
+of {name}`baseChangeMap_generatedCoordinateLift_comp_generatorCoordinateAlgebraBaseChangeIso_hom`
+for the comparison map, which needs no freeness of {lean}`K` over {lean}`k`. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMap_generatedCoordinateLift_comp_generatorCoordinateAlgebraBaseChangeIso_hom'
     (j : (Fin n ⊕ Fin n) ⊕ Unit) :

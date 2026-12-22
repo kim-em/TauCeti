@@ -11,58 +11,71 @@ public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Datum
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Frobenius
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.OperatorCongr
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing the pinned B₂ Chevalley datum on the rank-two symplectic carrier
 
-The full-weight Chevalley datum `TauCeti.SpStd.b2ChevalleyDatum` and the rank-two standard
-symplectic carrier `TauCeti.SpStd.groupScheme 1` act on the same four-dimensional lattice
-`TauCeti.SpStd.lattice 1` in the same coordinate basis `TauCeti.SpStd.latticeBasis 1`. Their signed
-simple-root operators are reindexed by `TauCeti.lengthPermRankTwo`, and their coordinate weights
-are pushed forward along the invertible character-lattice map induced by `lengthPermRankTwo`.
+The full-weight Chevalley datum {name}`TauCeti.SpStd.b2ChevalleyDatum` and the rank-two standard
+symplectic carrier {lean}`TauCeti.SpStd.groupScheme 1` act on the same four-dimensional lattice
+{lean}`TauCeti.SpStd.lattice 1` in the same coordinate basis {lean}`TauCeti.SpStd.latticeBasis 1`.
+Their signed simple-root operators are reindexed by {name}`TauCeti.lengthPermRankTwo`, and their
+coordinate weights are pushed forward along the invertible character-lattice map induced by
+{forward_lean (ns := TauCeti.SpStd)}`lengthPermRankTwo`.
 
-Consequently, their integral toral defining Hopf ideals inside `O(GL₄)` are equal over `ℤ`
-(`TauCeti.SpStd.kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal`), so their affine
-group schemes over `ℤ` and their subgroups of `GL₄(A)` for every commutative ring `A` coincide at
-the integral scheme level without passing to reduced subschemes or field points, retaining points
-over nonreduced rings and rings of characteristic two.
+Consequently, their integral toral defining Hopf ideals inside $`O(\operatorname{GL}_4)` are equal
+over $`\mathbb{Z}`
+({forward}`TauCeti.SpStd.kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal`), so their
+affine group schemes over $`\mathbb{Z}` and their subgroups of $`\operatorname{GL}_4(A)` for every
+commutative ring $`A` coincide at the integral scheme level without passing to reduced subschemes or
+field points, retaining points over nonreduced rings and rings of characteristic two.
 
-`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv` packages the resulting group isomorphism
-`b2ChevalleyDatum.points A ≃* points 1 A`. Across this identification:
+{forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv` packages the resulting group
+isomorphism {forward_lean (ns := TauCeti.SpStd)}`b2ChevalleyDatum.points A ≃* points 1 A`. Across
+this identification:
 * positive and negative simple root subgroups match the numbered raising and lowering subgroups of
-  `SpStd 1` across `lengthPermRankTwo`, with the additive parameter unchanged;
-* torus points `b2ChevalleyDatum.torusPoints A s` match
-  `weightTorusPoints 1 A (s ∘ lengthPermRankTwo)`; and
-* functorial ring-change maps and `p ^ k`-power Frobenius endomorphisms commute with the
+  $`\operatorname{SpStd}(1)` across {forward_lean (ns := TauCeti.SpStd)}`lengthPermRankTwo`, with
+  the additive parameter unchanged;
+* torus points {forward_lean (ns := TauCeti.SpStd)}`b2ChevalleyDatum.torusPoints A s` match
+  {forward_lean (ns := TauCeti.SpStd)}`weightTorusPoints 1 A (s ∘ lengthPermRankTwo)`; and
+* functorial ring-change maps and $`p^k`-power Frobenius endomorphisms commute with the
   identification.
 
 ## Main definitions
 
-* `TauCeti.SpStd.b2ChevalleyDatumPointsEquiv`: the canonical multiplicative isomorphism between
-  `b2ChevalleyDatum.points A` and `SpStd.points 1 A` over any commutative ring `A`.
+* {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv`: the canonical multiplicative isomorphism
+  between {forward_lean (ns := TauCeti.SpStd)}`b2ChevalleyDatum.points A` and
+  {forward_lean (ns := TauCeti.SpStd)}`SpStd.points 1 A` over any commutative ring $`A`.
 
 ## Main results
 
-* `TauCeti.SpStd.kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal`,
-  `TauCeti.SpStd.b2ChevalleyDatum_groupScheme`, and `TauCeti.SpStd.b2ChevalleyDatum_points`: exact
-  equality of the integral defining Hopf ideals, affine group schemes over `ℤ`, and matrix-point
-  subgroups over every commutative ring.
-* `TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex`,
-  `TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleIndex`,
-  `TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_torusPoints`, and their `*_symm_*` inverses: the
-  forward and inverse transport equations on simple root subgroups and torus points.
-* `TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_map` and
-  `TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_frobenius`: naturality in the value ring and
+* {forward}`TauCeti.SpStd.kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal`,
+  {forward}`TauCeti.SpStd.b2ChevalleyDatum_groupScheme`, and
+  {forward}`TauCeti.SpStd.b2ChevalleyDatum_points`: exact equality of the integral defining Hopf
+  ideals, affine group schemes over $`\mathbb{Z}`, and matrix-point subgroups over every commutative
+  ring.
+* {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex`,
+  {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleIndex`,
+  and {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_torusPoints`, with their inverses
+  {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inl`,
+  {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inr`, and
+  {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_symm_weightTorusPoints`: the forward and
+  inverse transport equations on simple root subgroups and torus points.
+* {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_map` and
+  {forward}`TauCeti.SpStd.b2ChevalleyDatumPointsEquiv_frobenius`: naturality in the value ring and
   intertwining of Frobenius endomorphisms.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2 and 3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2 and 3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
 
-The `ChevalleyDatumPointsEquiv` realization API and theorem layout follow
-`TauCeti.Algebra.AlgebraicGroup.Chevalley.Geck.Realization`.
+The realization API and theorem layout follow
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Chevalley.Geck.Realization` and its equivalence
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.Geck.Realization")}`TauCeti.DynkinType.geckChevalleyDatumPointsEquiv`.
 -/
 
 public section
@@ -78,10 +91,10 @@ noncomputable section
 
 /-! ## Equality of the integral defining ideals, group schemes, and point subgroups -/
 
-/-- **The integral defining Hopf ideal of `b2ChevalleyDatum` is `definingIdeal 1`.** Reindexing the
-signed simple-root operators by `lengthPermRankTwo` permutes the root-subgroup coordinate maps, and
-reindexing the character lattice by `lengthPermRankTwo` preserves the kernel of the weight-torus
-coordinate map. -/
+/-- *The integral defining Hopf ideal of {name}`b2ChevalleyDatum` is {lean}`definingIdeal 1`.*
+Reindexing the signed simple-root operators by {name}`lengthPermRankTwo` permutes the root-subgroup
+coordinate maps, and reindexing the character lattice by {name}`lengthPermRankTwo` preserves the
+kernel of the weight-torus coordinate map. -/
 theorem kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal :
     kostantToralDefiningIdeal
         ((DynkinType.B 2).lieBasis (DynkinType.valid_B.mpr le_rfl)).rootGenerator
@@ -109,15 +122,15 @@ theorem kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal :
     (LinearEquiv.funCongrLeft ℤ ℤ lengthPermRankTwo).injective
     b2BasisWeight_eq_funCongrLeft
 
-/-- **The integral group scheme of `b2ChevalleyDatum` is `SpStd.groupScheme 1`.** -/
+/-- *The integral group scheme of {name}`b2ChevalleyDatum` is {lean}`SpStd.groupScheme 1`.* -/
 theorem b2ChevalleyDatum_groupScheme : b2ChevalleyDatum.groupScheme = groupScheme 1 := by
   have h := kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal
   rw [DynkinType.ChevalleyDatum.groupScheme, kostantToralGroupScheme, groupScheme_def]
   dsimp only [b2ChevalleyDatum] at h ⊢
   rw [h]
 
-/-- The closed immersion of `b2ChevalleyDatum.groupScheme` into `GL₄` agrees with `carrierι 1`
-across `b2ChevalleyDatum_groupScheme`. -/
+/-- The closed immersion of {lean}`b2ChevalleyDatum.groupScheme` into $`\operatorname{GL}_4` agrees
+with {lean}`carrierι 1` across {name}`b2ChevalleyDatum_groupScheme`. -/
 theorem b2ChevalleyDatum_groupSchemeι :
     b2ChevalleyDatum.groupSchemeι = eqToHom b2ChevalleyDatum_groupScheme ≫ carrierι 1 := by
   have h := kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal.trans (definingIdeal_def 1)
@@ -126,7 +139,8 @@ theorem b2ChevalleyDatum_groupSchemeι :
   exact congrArg (· ≫ eqToHom (GeneralLinear.groupScheme_def ℤ ((1 + 1) + (1 + 1))).symm)
     (CommHopfAlgCat.eqToHom_comp_quotientSpecι _ h).symm
 
-/-- **The point subgroup of `b2ChevalleyDatum` over any commutative ring `A` is `points 1 A`.** -/
+/-- *The point subgroup of {name}`b2ChevalleyDatum` over any commutative ring {lean}`A` is
+{lean}`points 1 A`.* -/
 theorem b2ChevalleyDatum_points (A : Type v) [CommRing A] :
     b2ChevalleyDatum.points A = points 1 A := by
   have h := kostantToralDefiningIdeal_b2ChevalleyDatum_eq_definingIdeal
@@ -136,13 +150,15 @@ theorem b2ChevalleyDatum_points (A : Type v) [CommRing A] :
 
 /-! ## The bundled isomorphism on points and its action on generators -/
 
-/-- **The canonical group isomorphism between `b2ChevalleyDatum.points A` and `SpStd.points 1 A`**
-over any commutative ring `A`, induced by the equality of matrix subgroups in `GL₄(A)`. -/
+/-- *The canonical group isomorphism between {lean}`b2ChevalleyDatum.points A` and
+{lean}`SpStd.points 1 A`* over any commutative ring {lean}`A`, induced by the equality of matrix
+subgroups in $`\operatorname{GL}_4(A)`. -/
 def b2ChevalleyDatumPointsEquiv (A : Type v) [CommRing A] :
     b2ChevalleyDatum.points A ≃* points 1 A :=
   MulEquiv.subgroupCongr (b2ChevalleyDatum_points A)
 
-/-- `b2ChevalleyDatumPointsEquiv` is the identity on underlying invertible `4 × 4` matrices. -/
+/-- {name}`b2ChevalleyDatumPointsEquiv` is the identity on underlying invertible $`4 \times 4`
+matrices. -/
 @[simp]
 theorem coe_b2ChevalleyDatumPointsEquiv (A : Type v) [CommRing A]
     (g : b2ChevalleyDatum.points A) :
@@ -150,16 +166,16 @@ theorem coe_b2ChevalleyDatumPointsEquiv (A : Type v) [CommRing A]
       (g : GeneralLinearGroup (Fin b2ChevalleyDatum.dim) A) :=
   (rfl)
 
-/-- The inverse of `b2ChevalleyDatumPointsEquiv` is the identity on underlying invertible `4 × 4`
-matrices. -/
+/-- The inverse of {name}`b2ChevalleyDatumPointsEquiv` is the identity on underlying invertible
+$`4 \times 4` matrices. -/
 @[simp]
 theorem coe_b2ChevalleyDatumPointsEquiv_symm (A : Type v) [CommRing A] (g : points 1 A) :
     ((b2ChevalleyDatumPointsEquiv A).symm g : GeneralLinearGroup (Fin b2ChevalleyDatum.dim) A) =
       (g : GeneralLinearGroup (Fin ((1 + 1) + (1 + 1))) A) :=
   (rfl)
 
-/-- **Positive simple root subgroups of `b2ChevalleyDatum` correspond to the numbered raising
-subgroups of `SpStd 1` across `lengthPermRankTwo`.** -/
+/-- *Positive simple root subgroups of {name}`b2ChevalleyDatum` correspond to the numbered raising
+subgroups of $`\operatorname{SpStd}(1)` across {name}`lengthPermRankTwo`.* -/
 @[simp↓]
 theorem b2ChevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex {ht : (DynkinType.B 2).Valid}
     (i : Fin (DynkinType.B 2).rank) (A : Type v) [CommRing A] (u : Multiplicative A) :
@@ -172,8 +188,9 @@ theorem b2ChevalleyDatumPointsEquiv_rootSubgroupPoints_simpleIndex {ht : (Dynkin
   exact kostantRootSubgroupMatrix_eq_of_operator_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (b2PinnedRepresentation_ι_rootGenerator (.inl i)) _
 
-/-- The inverse point isomorphism carries the `i`-th raising subgroup of `SpStd 1` to the positive
-simple root subgroup of `b2ChevalleyDatum` at `lengthPermRankTwo i`. -/
+/-- The inverse point isomorphism carries the {lean}`i`-th raising subgroup of
+$`\operatorname{SpStd}(1)` to the positive simple root subgroup of {name}`b2ChevalleyDatum` at
+{lean}`lengthPermRankTwo i`. -/
 @[simp]
 theorem b2ChevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inl
     (i : Fin (1 + 1)) (A : Type v) [CommRing A] (u : Multiplicative A) :
@@ -187,8 +204,8 @@ theorem b2ChevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inl
     (congrArg (fun j => rootSubgroupPoints 1 (.inl j) A u)
       (lengthPermRankTwo_lengthPermRankTwo i))).symm
 
-/-- **Negative simple root subgroups of `b2ChevalleyDatum` correspond to the numbered lowering
-subgroups of `SpStd 1` across `lengthPermRankTwo`.** -/
+/-- *Negative simple root subgroups of {name}`b2ChevalleyDatum` correspond to the numbered lowering
+subgroups of $`\operatorname{SpStd}(1)` across {name}`lengthPermRankTwo`.* -/
 @[simp↓]
 theorem b2ChevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleIndex
     {ht : (DynkinType.B 2).Valid} (i : Fin (DynkinType.B 2).rank)
@@ -205,8 +222,9 @@ theorem b2ChevalleyDatumPointsEquiv_rootSubgroupPoints_reflectionPerm_simpleInde
   exact kostantRootSubgroupMatrix_eq_of_operator_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (b2PinnedRepresentation_ι_rootGenerator (.inr i)) _
 
-/-- The inverse point isomorphism carries the `i`-th lowering subgroup of `SpStd 1` to the negative
-simple root subgroup of `b2ChevalleyDatum` at `lengthPermRankTwo i`. -/
+/-- The inverse point isomorphism carries the {lean}`i`-th lowering subgroup of
+$`\operatorname{SpStd}(1)` to the negative simple root subgroup of {name}`b2ChevalleyDatum` at
+{lean}`lengthPermRankTwo i`. -/
 @[simp]
 theorem b2ChevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inr
     (i : Fin (1 + 1)) (A : Type v) [CommRing A] (u : Multiplicative A) :
@@ -222,8 +240,8 @@ theorem b2ChevalleyDatumPointsEquiv_symm_rootSubgroupPoints_inr
     (congrArg (fun j => rootSubgroupPoints 1 (.inr j) A u)
       (lengthPermRankTwo_lengthPermRankTwo i))).symm
 
-/-- **Torus points of `b2ChevalleyDatum` correspond to `weightTorusPoints 1` with the two
-fundamental-weight parameters swapped by `lengthPermRankTwo`.** -/
+/-- *Torus points of {name}`b2ChevalleyDatum` correspond to {lean}`weightTorusPoints 1` with the two
+fundamental-weight parameters swapped by {name}`lengthPermRankTwo`.* -/
 @[simp↓]
 theorem b2ChevalleyDatumPointsEquiv_torusPoints (A : Type v) [CommRing A]
     (s : Fin (DynkinType.B 2).rank → Aˣ) :
@@ -247,8 +265,8 @@ theorem b2ChevalleyDatumPointsEquiv_torusPoints (A : Type v) [CommRing A]
       (congrArg (kostantTorusMatrix (lattice 1).toAddSubgroup (latticeBasis 1) (basisWeight 1))
         htpm))
 
-/-- The inverse point isomorphism sends `weightTorusPoints 1 A s` to `b2ChevalleyDatum.torusPoints`
-with parameters reindexed by `lengthPermRankTwo`. -/
+/-- The inverse point isomorphism sends {lean}`weightTorusPoints 1 A s` to
+{lean}`b2ChevalleyDatum.torusPoints` with parameters reindexed by {name}`lengthPermRankTwo`. -/
 @[simp]
 theorem b2ChevalleyDatumPointsEquiv_symm_weightTorusPoints (A : Type v) [CommRing A]
     (s : Fin (1 + 1) → Aˣ) :
@@ -261,7 +279,8 @@ theorem b2ChevalleyDatumPointsEquiv_symm_weightTorusPoints (A : Type v) [CommRin
 
 /-! ## Functoriality in the value ring and Frobenius compatibility -/
 
-/-- `b2ChevalleyDatumPointsEquiv` is natural with respect to ring homomorphisms `A →+* B`. -/
+/-- {name}`b2ChevalleyDatumPointsEquiv` is natural with respect to ring homomorphisms
+{lean}`A →+* B`. -/
 theorem b2ChevalleyDatumPointsEquiv_map {A : Type v} {B : Type v'} [CommRing A] [CommRing B]
     (f : A →+* B) (g : b2ChevalleyDatum.points A) :
     b2ChevalleyDatumPointsEquiv B
@@ -275,8 +294,8 @@ theorem b2ChevalleyDatumPointsEquiv_map {A : Type v} {B : Type v'} [CommRing A] 
   -- Match the exposed datum dimension `b2ChevalleyDatum.dim` with `(1 + 1) + (1 + 1)`.
   rfl
 
-/-- **The point isomorphism intertwines the `p ^ k`-power Frobenius endomorphism of
-`b2ChevalleyDatum` with `SpStd.frobenius 1 p k A`.** -/
+/-- *The point isomorphism intertwines the $`p^k`-power Frobenius endomorphism of
+{name}`b2ChevalleyDatum` with {lean}`SpStd.frobenius 1 p k A`.* -/
 @[simp]
 theorem b2ChevalleyDatumPointsEquiv_frobenius (p k : ℕ) (A : Type v) [CommRing A] [ExpChar A p]
     (g : b2ChevalleyDatum.points A) :
@@ -284,8 +303,8 @@ theorem b2ChevalleyDatumPointsEquiv_frobenius (p k : ℕ) (A : Type v) [CommRing
       frobenius 1 p k A (b2ChevalleyDatumPointsEquiv A g) := by
   rw [DynkinType.ChevalleyDatum.frobenius_def, frobenius_eq_map, b2ChevalleyDatumPointsEquiv_map]
 
-/-- The inverse point isomorphism intertwines `SpStd.frobenius 1 p k A` with the Frobenius of
-`b2ChevalleyDatum`. -/
+/-- The inverse point isomorphism intertwines {lean}`SpStd.frobenius 1 p k A` with the Frobenius of
+{name}`b2ChevalleyDatum`. -/
 @[simp]
 theorem b2ChevalleyDatumPointsEquiv_symm_frobenius (p k : ℕ) (A : Type v) [CommRing A]
     [ExpChar A p] (g : points 1 A) :

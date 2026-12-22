@@ -8,47 +8,54 @@ module
 public import TauCeti.Algebra.Module.AuslanderReiten.Functor
 public import TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Stable.Basic
 import Mathlib.Algebra.Category.ModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander–Reiten translate as a functor
 
-Let `A` be an algebra over a commutative ring `R` and `E` an injective `R`-module, with
-`D = Hom_R(-, E)`. The Auslander–Reiten translate `τ = D Tr` is a functor from finitely presented
-`A`-modules modulo maps through projectives to `A`-modules modulo maps through injectives:
+Let $`A` be an algebra over a commutative ring $`R` and $`E` an injective $`R`-module, with
+$`D = \operatorname{Hom}_R(-, E)`. The Auslander–Reiten translate $`\tau = D \operatorname{Tr}` is a
+functor from finitely presented $`A`-modules modulo maps through projectives to $`A`-modules modulo
+maps through injectives:
 
-* the Auslander–Bridger transpose `Tr` is a functor from finitely presented left modules modulo
-  projectives to the opposite of finitely presented right modules modulo projectives
-  (`TauCeti.stableTranspose`);
-* `D` sends projective right modules to injective left modules, so it carries maps through
+* the Auslander–Bridger transpose $`\operatorname{Tr}` is a functor from finitely presented left
+  modules modulo projectives to the opposite of finitely presented right modules modulo projectives
+  ({name}`TauCeti.stableTranspose`);
+* $`D` sends projective right modules to injective left modules, so it carries maps through
   projectives to maps through injectives, and descends to a functor from the opposite of right
-  modules modulo projectives to left modules modulo injectives (`TauCeti.stableMatlisDualOp`, in
-  `TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Stable.Basic`).
+  modules modulo projectives to left modules modulo injectives ({name}`TauCeti.stableMatlisDualOp`,
+  in {module}`TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Stable.Basic`).
 
-Defining `τ` as the composite of these functors makes it a functor without choices beyond the
-presentations defining `Tr`; changing them gives an isomorphic functor. On objects it is the class
-of the presentation-level translate `TauCeti.AuslanderReitenTranslate R E p₁`, which is by
-definition the Matlis dual `MatlisDual R E (Tr p₁)`.
+Defining $`\tau` as the composite of these functors makes it a functor without choices beyond the
+presentations defining $`\operatorname{Tr}`; changing them gives an isomorphic functor. On objects
+it is the class of the presentation-level translate $`\operatorname{AuslanderReitenTranslate}(R, E, p_1)`, which
+is by definition the Matlis dual $`\operatorname{MatlisDual}(R, E, \operatorname{Tr}(p_1))`.
 
 ## Main definitions
 
-* `TauCeti.stableTranslateFunctor` and `TauCeti.stableTranslate`: the translate `τ = D Tr`, from
-  chosen presentations, and from the presentations of `TauCeti.stableTranspose`.
+* {forward}`TauCeti.stableTranslateFunctor` and {forward}`TauCeti.stableTranslate`: the translate
+  $`\tau = D \operatorname{Tr}`, from chosen presentations, and from the presentations of
+  {name}`TauCeti.stableTranspose`.
 
 ## Main results
 
-* `TauCeti.stableTranslateFunctorIso`: the translate does not depend on the presentations, with
-  components `TauCeti.stableTranslateFunctorIso_hom_app`.
-* `TauCeti.stableTranslateFunctorObjIso` and `TauCeti.stableTranslateFunctor_map`: on objects and
-  maps, the translate is the class of `D Tr`.
-* `TauCeti.stableTranslate_def`: the translate is `stableTranslateFunctor` for the presentations of
-  `TauCeti.stableTranspose`.
-* `TauCeti.isZero_stableTranslateFunctor_obj`: the translate of a projective module vanishes.
+* {forward}`TauCeti.stableTranslateFunctorIso`: the translate does not depend on the presentations,
+  with components {forward}`TauCeti.stableTranslateFunctorIso_hom_app`.
+* {forward}`TauCeti.stableTranslateFunctorObjIso` and {forward}`TauCeti.stableTranslateFunctor_map`:
+  on objects and maps, the translate is the class of $`D \operatorname{Tr}`.
+* {forward}`TauCeti.stableTranslate_def`: the translate is
+  {forward (full := TauCeti.stableTranslateFunctor)}`stableTranslateFunctor` for the presentations
+  of {name}`TauCeti.stableTranspose`.
+* {forward}`TauCeti.isZero_stableTranslateFunctor_obj`: the translate of a projective module
+  vanishes.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section IV.1.
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. **94** (1969),
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. *94* (1969),
   Section 2.1.
 -/
 
@@ -70,8 +77,8 @@ variable (R : Type*) [CommRing R] {A : Type u} [Ring A] [Algebra R A] (E : Type 
 variable {R E}
 
 variable (R E) in
-/-- **The Auslander–Reiten translate** `τ = D Tr` determined by a choice of finite projective
-presentations: the stable transpose followed by the Matlis dual on stable categories. -/
+/-- *The Auslander–Reiten translate* $`\tau = D \operatorname{Tr}` determined by a choice of finite
+projective presentations: the stable transpose followed by the Matlis dual on stable categories. -/
 def stableTranslateFunctor (P : ∀ M : FinitelyPresentedStableModule.{u, max u v} A,
     FiniteProjectivePresentation M.obj.as) :
     FinitelyPresentedStableModule.{u, max u v} A ⥤
@@ -104,7 +111,7 @@ instance (P : ∀ M : FinitelyPresentedStableModule.{u, max u v} A,
   infer_instance
 
 variable (R E) in
-/-- **The translate does not depend on the presentations**: two choices of finite projective
+/-- *The translate does not depend on the presentations*: two choices of finite projective
 presentations give isomorphic translates. -/
 def stableTranslateFunctorIso (P Q : ∀ M : FinitelyPresentedStableModule.{u, max u v} A,
     FiniteProjectivePresentation M.obj.as) :
@@ -129,8 +136,8 @@ theorem stableTranslateFunctorIso_def (P Q : ∀ M : FinitelyPresentedStableModu
   erw [eqToHom_refl, eqToHom_refl, Category.id_comp, Category.comp_id]
 
 variable (R E) in
-/-- On objects, the translate is the class of `D Tr M`, the Matlis dual of the transpose of the
-chosen presentation of `M`. -/
+/-- On objects, the translate is the class of $`D \operatorname{Tr}(M)`, the Matlis dual of the transpose of the
+chosen presentation of {lean}`M`. -/
 def stableTranslateFunctorObjIso (P : ∀ M : FinitelyPresentedStableModule.{u, max u v} A,
     FiniteProjectivePresentation M.obj.as) (M : FinitelyPresentedStableModule.{u, max u v} A) :
     (stableTranslateFunctor R E P).obj M ≅
@@ -147,9 +154,10 @@ theorem stableTranslateFunctorObjIso_def (P : ∀ M : FinitelyPresentedStableMod
       eqToIso (stableTranslateFunctor_obj R E P M) ≪≫ stableMatlisDualOpObjIso R E _ :=
   (rfl)
 
-/-- **The translate of a map is the Matlis dual of its transpose**, through
-`stableTranslateFunctorObjIso`: if a map `t` of right modules represents the stable transpose of
-`g` (`AuslanderReitenTranspose.stableMap`), then the translate of `g` is the class of `D t`. -/
+/-- *The translate of a map is the Matlis dual of its transpose*, through
+{name}`stableTranslateFunctorObjIso`: if a map {lean}`t` of right modules represents the stable
+transpose of {lean}`g` ({name}`AuslanderReitenTranspose.stableMap`), then the translate of {lean}`g`
+is the class of $`D(t)`. -/
 theorem stableTranslateFunctor_map (P : ∀ M : FinitelyPresentedStableModule.{u, max u v} A,
     FiniteProjectivePresentation M.obj.as) {M N : FinitelyPresentedStableModule.{u, max u v} A}
     (g : M ⟶ N) (t : ModuleCat.of Aᵐᵒᵖ (AuslanderReitenTranspose (P N).p) ⟶
@@ -172,9 +180,10 @@ theorem stableTranslateFunctor_map (P : ∀ M : FinitelyPresentedStableModule.{u
   -- Both sides are now the same composite, up to the proofs inside the `eqToHom`s.
   rfl
 
-/-- **The comparison of translates is the Matlis dual of the comparison of transposes**: if a map
-`t` of right modules represents the comparison `Tr (Q M) ≅ Tr (P M)` of the two transposes of `M`,
-then the component at `M` of the comparison of translates is the class of `D t`. -/
+/-- *The comparison of translates is the Matlis dual of the comparison of transposes*: if a map
+{lean}`t` of right modules represents the comparison
+$`\operatorname{Tr}(Q(M)) \cong \operatorname{Tr}(P(M))` of the two transposes of {lean}`M`, then
+the component at {lean}`M` of the comparison of translates is the class of $`D(t)`. -/
 theorem stableTranslateFunctorIso_hom_app
     (P Q : ∀ M : FinitelyPresentedStableModule.{u, max u v} A,
       FiniteProjectivePresentation M.obj.as) (M : FinitelyPresentedStableModule.{u, max u v} A)
@@ -226,7 +235,7 @@ theorem stableTranslateFunctorIso_symm (P Q : ∀ M : FinitelyPresentedStableMod
   exact (Functor.isoWhiskerRight_symm _ _).trans
     (congrArg (Functor.isoWhiskerRight · _) (stableTransposeFunctorIso_symm P Q))
 
-/-- **The translate of a projective module vanishes.** -/
+/-- *The translate of a projective module vanishes.* -/
 theorem isZero_stableTranslateFunctor_obj (P : ∀ M : FinitelyPresentedStableModule.{u, max u v} A,
     FiniteProjectivePresentation M.obj.as) {M : FinitelyPresentedStableModule.{u, max u v} A}
     (hM : Module.Projective A M.obj.as) : IsZero ((stableTranslateFunctor R E P).obj M) := by
@@ -237,17 +246,18 @@ theorem isZero_stableTranslateFunctor_obj (P : ∀ M : FinitelyPresentedStableMo
   exact Functor.map_isZero _ (IsZero.of_full_of_faithful_of_isZero (ObjectProperty.ι _) M hM')
 
 variable (R E A) in
-/-- **The Auslander–Reiten translate** `τ = D Tr`, from finitely presented `A`-modules modulo
-projectives to `A`-modules modulo injectives, with the presentations of
-`TauCeti.stableTranspose`. -/
+/-- *The Auslander–Reiten translate* $`\tau = D \operatorname{Tr}`, from finitely presented
+{lean}`A`-modules modulo projectives to {lean}`A`-modules modulo injectives, with the presentations
+of {name}`TauCeti.stableTranspose`. -/
 def stableTranslate :
     FinitelyPresentedStableModule.{u, max u v} A ⥤
       (ExactStructure.abelian (ModuleCat.{max u v} A)).InjectiveStableCategory :=
   stableTranspose.{u, v} A ⋙ (ObjectProperty.ι _).op ⋙ stableMatlisDualOp R E
 
-/-- The translate is `stableTranslateFunctor` for the presentations of `TauCeti.stableTranspose`, so
-`stableTranslateFunctorObjIso`, `stableTranslateFunctor_map`, `stableTranslateFunctorIso` and
-`isZero_stableTranslateFunctor_obj` apply to it. -/
+/-- The translate is {name}`stableTranslateFunctor` for the presentations of
+{name}`TauCeti.stableTranspose`, so {name}`stableTranslateFunctorObjIso`,
+{name}`stableTranslateFunctor_map`, {name}`stableTranslateFunctorIso` and
+{name}`isZero_stableTranslateFunctor_obj` apply to it. -/
 theorem stableTranslate_def :
     stableTranslate R A E = stableTranslateFunctor R E (fun M ↦
       letI := M.property

@@ -7,42 +7,45 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Generated.Relations
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley relations in the toral Kostant group scheme
 
-The represented root subgroups first generate a closed group scheme inside `GLₙ`, and that
-root-generated carrier includes as a closed subgroup of the larger carrier generated jointly by
-the root subgroups and the represented weight torus. This file transports the intrinsic Chevalley
-relations from the root-generated carrier through that inclusion. Consequently the root subgroups
-of the toral carrier satisfy the same commuting, class-two, multiply-laced, and type-`G₂`
-relations on points over every commutative ring.
+The represented root subgroups first generate a closed group scheme inside $`\operatorname{GL}_n`,
+and that root-generated carrier includes as a closed subgroup of the larger carrier generated
+jointly by the root subgroups and the represented weight torus. This file transports the intrinsic
+Chevalley relations from the root-generated carrier through that inclusion. Consequently the root
+subgroups of the toral carrier satisfy the same commuting, class-two, multiply-laced, and
+type-$`G_2` relations on points over every commutative ring.
 
 The transport uses
-`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToGenerated_comp_kostantGeneratedToToral`;
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToGenerated_comp_kostantGeneratedToToral`;
 no relation is reproved at matrix level. The resulting statements are on
-`kostantRootSubgroupToToral`, the root-subgroup interface of the carrier used by the
-Chevalley--Demazure construction.
+{forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral`, the root-subgroup
+interface of the carrier used by the Chevalley--Demazure construction.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupToToral`: commuting root
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupToToral`: commuting root
   vectors give commuting points of the toral group scheme.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_kostantRootSubgroupToToral_of_lie_eq`: the class-two Chevalley relation.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_kostantRootSubgroupToToral_of_lie_lie_eq` and
-  `commutatorElement_kostantRootSubgroupToToral_of_lie_lie_rev_eq`: the multiply-laced relations in
-  both root orders.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  kostantRootSubgroupToToral_mul_of_lie_eq_three_nsmul`: the type-`G₂` relation.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupToToral_of_lie_eq`:
+  the class-two Chevalley relation.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupToToral_of_lie_lie_eq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupToToral_of_lie_lie_rev_eq)}`commutatorElement_kostantRootSubgroupToToral_of_lie_lie_rev_eq`:
+  the multiply-laced relations in both root orders.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral_mul_of_lie_eq_three_nsmul`:
+  the type-$`G_2` relation.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Sections 26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Sections 26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -87,10 +90,12 @@ theorem commute_kostantRootSubgroupToToral {i j : I} (hij : ⁅e i, e j⁆ = 0)
   simpa only [IsMonHom.monoidHom_apply, Category.assoc, ← Grp.comp_hom_hom,
     kostantRootSubgroupToGenerated_comp_kostantGeneratedToToral] using hcomm
 
-/-- **The class-two Chevalley commutator relation inside the toral Kostant group scheme.**
-Suppose `⁅eᵢ, eⱼ⁆ = c • eₖ`, with `eₖ` commuting with both input vectors. If the additive
-parameter of `r` is `c` times the product of those of `p` and `q`, then the commutator of the
-factored `i`- and `j`-root points is the factored `k`-root point at `r`. -/
+/-- *The class-two Chevalley commutator relation inside the toral Kostant group scheme.* Suppose
+$`[e_i, e_j] = c \cdot e_k`, with $`e_k` commuting with both input vectors. If the additive
+parameter of {lean}`r` is {lean}`c` times the product of those of {lean}`p` and {lean}`q`, then the
+commutator of the factored {lean}`i`- and {lean}`j`-root points is the factored {lean}`k`-root point
+at {lean}`r`.
+-/
 theorem commutatorElement_kostantRootSubgroupToToral_of_lie_eq
     {i j k : I} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
@@ -112,10 +117,10 @@ theorem commutatorElement_kostantRootSubgroupToToral_of_lie_eq
     ← Grp.comp_hom_hom,
     kostantRootSubgroupToGenerated_comp_kostantGeneratedToToral] using hrel
 
-/-- **The multiply-laced Chevalley commutator relation inside the toral Kostant group scheme.**
-The indices `i, j, k, l` correspond to `α, β, α + β, 2α + β`. If `r` and `s` have parameters
-`c t u` and `d t² u`, then the commutator of the factored input points is the product of the two
-factored output points. -/
+/-- *The multiply-laced Chevalley commutator relation inside the toral Kostant group scheme.* The
+indices $`i, j, k, l` correspond to $`\alpha, \beta, \alpha + \beta, 2\alpha + \beta`. If {lean}`r`
+and {lean}`s` have parameters $`c t u` and $`d t^2 u`, then the commutator of the factored input
+points is the product of the two factored output points. -/
 theorem commutatorElement_kostantRootSubgroupToToral_of_lie_lie_eq
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
@@ -142,10 +147,11 @@ theorem commutatorElement_kostantRootSubgroupToToral_of_lie_lie_eq
     ← Grp.comp_hom_hom,
     kostantRootSubgroupToGenerated_comp_kostantGeneratedToToral] using hrel
 
-/-- **Steinberg's reversed multiply-laced Chevalley commutator relation inside the toral Kostant
-group scheme.** The indices `i, j, k, l` correspond to `α, β, α + β, α + 2β`. If `r` and `s` have
-parameters `c t u` and `-d t u²`, then the commutator of the factored input points is the product of
-the two factored output points. -/
+/-- *Steinberg's reversed multiply-laced Chevalley commutator relation inside the toral Kostant
+group scheme.* The indices $`i, j, k, l` correspond to
+$`\alpha, \beta, \alpha + \beta, \alpha + 2\beta`. If {lean}`r` and {lean}`s` have parameters
+$`c t u` and $`-d t u^2`, then the commutator of the factored input points is the product of the two
+factored output points. -/
 theorem commutatorElement_kostantRootSubgroupToToral_of_lie_lie_rev_eq
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hjji : ⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l)
@@ -172,10 +178,10 @@ theorem commutatorElement_kostantRootSubgroupToToral_of_lie_lie_rev_eq
     ← Grp.comp_hom_hom,
     kostantRootSubgroupToGenerated_comp_kostantGeneratedToToral] using hrel
 
-/-- **The type-`G₂` Chevalley product relation inside the toral Kostant group scheme.**
-The indices `i, j, k, l, m, o` correspond to
-`α, β, α + β, 2α + β, 3α + β, 3α + 2β`. The four supplied output points have parameters
-`c t u`, `d t² u`, `a t³ u`, and `b t³ u²`. -/
+/-- *The type-$`G_2` Chevalley product relation inside the toral Kostant group scheme.* The indices
+$`i, j, k, l, m, o` correspond to
+$`\alpha, \beta, \alpha + \beta, 2\alpha + \beta, 3\alpha + \beta, 3\alpha + 2\beta`. The four
+supplied output points have parameters $`c t u`, $`d t^2 u`, $`a t^3 u`, and $`b t^3 u^2`. -/
 theorem kostantRootSubgroupToToral_mul_of_lie_eq_three_nsmul
     {i j k l m o : I} {c d a b' : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k)

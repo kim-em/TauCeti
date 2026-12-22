@@ -9,51 +9,60 @@ public import TauCeti.Algebra.Lie.Sl2.ClebschGordan
 public import TauCeti.Algebra.Lie.Sl2.HighestWeight
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Multiplicity
 import TauCeti.Algebra.Lie.Sl2.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Isotypic multiplicities of `sl₂`-modules against their characters
+# Isotypic multiplicities of $`sl_2`-modules against their characters
 
-For `L = sl (Fin 2) K` over a field of characteristic zero, with the diagonal Cartan and the
-positive base selecting `e = E₀₁`, this file computes the isotypic decomposition of the module
+For $`L = \mathfrak{sl}_2(K)` (the Lie algebra {name}`LieAlgebra.SpecialLinear.sl` of $`2 \times 2`
+traceless matrices indexed by $`\operatorname{Fin} 2`) over a field of characteristic zero, with the
+diagonal Cartan and the positive base selecting $`e = E_{01}`, this file computes the isotypic
+decomposition of the module
 
-`M = (V(1) ⊗ V(1)) × V(0)`
+$`M = (V(1) \otimes V(1)) \times V(0)`
 
 in two independent ways and checks that they agree.
 
-* **By Clebsch-Gordan.** `V(m) ⊗ V(n)` is the internal direct sum of copies of `V(m + n - 2k)`
-  for `k ≤ min m n` (`TauCeti.Sl2Std.isInternal_cgSummand`), and `V(p)` is `L(p)`, so by
-  `TauCeti.Sl2Std.isotypicMultiplicity_irreducibleQuotient` the multiplicity of `L(p)` in
-  `V(m) ⊗ V(n)` counts the `k` with `m + n - 2k = p`
-  (`TauCeti.Sl2Std.isotypicMultiplicity_tensor_irreducibleQuotient`). For `M` the multiplicities of
-  `L(2)`, `L(1)`, `L(0)` are therefore `1`, `0`, `2`
-  (`TauCeti.Sl2Std.isotypicMultiplicity_one_tensor_one_prod_zero`).
-* **By characters.** The formal character of `M` is `e^{2} + 3 + e^{-2}`
-  (`TauCeti.Sl2Std.formalCharacter_one_tensor_one_prod_zero`), and multiplying it by the Weyl
-  denominator `1 - e^{-2}` leaves the coefficients `1`, `0`, `2` at the weights `2`, `1`, `0`
-  (`TauCeti.Sl2Std.coeff_formalCharacter_one_tensor_one_prod_zero_mul_weylDenominator`). These are
-  the multiplicities again, as Weyl-alternating inversion
-  (`TauCeti.coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity`, stated over an
+* *By Clebsch-Gordan.* $`V(m) \otimes V(n)` is the internal direct sum of copies of $`V(m + n - 2k)`
+  for $`k \le \min m n` ({name}`TauCeti.Sl2Std.isInternal_cgSummand`), and $`V(p)` is $`L(p)`, so by
+  {name}`TauCeti.Sl2Std.isotypicMultiplicity_irreducibleQuotient` the multiplicity of $`L(p)` in
+  $`V(m) \otimes V(n)` counts the $`k` with $`m + n - 2k = p`
+  ({forward}`TauCeti.Sl2Std.isotypicMultiplicity_tensor_irreducibleQuotient`). For $`M` the
+  multiplicities of $`L(2)`, $`L(1)`, $`L(0)` are therefore $`1`, $`0`, $`2`
+  ({forward}`TauCeti.Sl2Std.isotypicMultiplicity_one_tensor_one_prod_zero`).
+* *By characters.* The formal character of $`M` is $`e^2 + 3 + e^{-2}`
+  ({forward}`TauCeti.Sl2Std.formalCharacter_one_tensor_one_prod_zero`), and multiplying it by the
+  Weyl denominator $`1 - e^{-2}` leaves the coefficients $`1`, $`0`, $`2` at the weights $`2`, $`1`,
+  $`0`
+  ({forward}`TauCeti.Sl2Std.coeff_formalCharacter_one_tensor_one_prod_zero_mul_weylDenominator`).
+  These are the multiplicities again, as Weyl-alternating inversion
+  ({name}`TauCeti.coeff_formalCharacter_mul_weylDenominator_eq_isotypicMultiplicity`, stated over an
   algebraically closed field) predicts; here the coefficients are computed directly. Read on
-  characters the decomposition is `ch M = ch V(2) + 2 ch V(0)`
-  (`TauCeti.Sl2Std.formalCharacter_one_tensor_one_prod_zero_eq_add`).
+  characters the decomposition is
+  $`\operatorname{ch} M = \operatorname{ch} V(2) + 2 \operatorname{ch} V(0)`
+  ({forward}`TauCeti.Sl2Std.formalCharacter_one_tensor_one_prod_zero_eq_add`).
 
-The isotypic components of `M` then have dimensions `3`, `0`, `2`, the multiplicity times
-`dim L(p) = p + 1` (`TauCeti.Sl2Std.finrank_isotypicComponent_one_tensor_one_prod_zero`), and these
-add up to `dim M = 5` (`TauCeti.Sl2Std.sum_finrank_isotypicComponent_one_tensor_one_prod_zero`).
-Only these dimension statements assume the field is algebraically closed, as
-`LieModule.finrank_isotypicComponent` does.
+The isotypic components of $`M` then have dimensions $`3`, $`0`, $`2`, the multiplicity times
+$`\dim L(p) = p + 1` ({forward}`TauCeti.Sl2Std.finrank_isotypicComponent_one_tensor_one_prod_zero`),
+and these add up to $`\dim M = 5`
+({forward}`TauCeti.Sl2Std.sum_finrank_isotypicComponent_one_tensor_one_prod_zero`). Only these
+dimension statements assume the field is algebraically closed, as
+{name}`LieModule.finrank_isotypicComponent` does.
 
-Finally, characters decide equivalence. `V(1) ⊗ V(1)` has character `e^{2} + 2 + e^{-2}`
-(`TauCeti.Sl2Std.formalCharacter_one_tensor_one`), which is also the character of `V(2) × V(0)`,
-so the two are equivalent because the formal character determines a finite-dimensional module
-(`TauCeti.Sl2Std.nonempty_lieModuleEquiv_one_tensor_one_two_prod_zero`). The module
-`V(1) × V(1)` has the same dimension `4` but the character `2e^{1} + 2e^{-1}`, so it is not
-equivalent to `V(1) ⊗ V(1)`
-(`TauCeti.Sl2Std.not_nonempty_lieModuleEquiv_one_tensor_one_one_prod_one`).
+Finally, characters decide equivalence. $`V(1) \otimes V(1)` has character $`e^2 + 2 + e^{-2}`
+({forward}`TauCeti.Sl2Std.formalCharacter_one_tensor_one`), which is also the character of
+$`V(2) \times V(0)`, so the two are equivalent because the formal character determines a
+finite-dimensional module
+({forward}`TauCeti.Sl2Std.nonempty_lieModuleEquiv_one_tensor_one_two_prod_zero`). The module
+$`V(1) \times V(1)` has the same dimension $`4` but the character $`2e^1 + 2e^{-1}`, so it is not
+equivalent to $`V(1) \otimes V(1)`
+({forward}`TauCeti.Sl2Std.not_nonempty_lieModuleEquiv_one_tensor_one_one_prod_one`).
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §7.2, §22.5 and
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §7.2, §22.5 and
   §24.
 -/
 
@@ -75,8 +84,8 @@ variable {K : Type*} [Field K] [CharZero K]
 
 section Multiplicity
 
-/-- **The Clebsch-Gordan multiplicities.** The multiplicity of `L(p)` in `V(m) ⊗ V(n)` is the
-number of `k ≤ min m n` with `m + n - 2k = p`. -/
+/-- *The Clebsch-Gordan multiplicities.* The multiplicity of $`L(p)` in $`V(m) \otimes V(n)` is the
+number of $`k \le \min m n` with $`m + n - 2k = p`. -/
 theorem isotypicMultiplicity_tensor_irreducibleQuotient (m n p : ℕ) :
     LieModule.isotypicMultiplicity K (SpecialLinear.sl (Fin 2) K) (Sl2Std K m ⊗[K] Sl2Std K n)
         (irreducibleQuotient (slTwoPositiveBase K) (slTwoWeight (p : K))) =
@@ -89,8 +98,8 @@ theorem isotypicMultiplicity_tensor_irreducibleQuotient (m n p : ℕ) :
     isotypicMultiplicity_irreducibleQuotient]
   simp only [slTwoWeight_inj, Nat.cast_inj]
 
-/-- **The multiplicities of `(V(1) ⊗ V(1)) × V(0)`**, read off from Clebsch-Gordan:
-`L(0)` occurs twice, `L(2)` once and every other `L(p)` not at all. -/
+/-- *The multiplicities of $`(V(1) \otimes V(1)) \times V(0)`*, read off from Clebsch-Gordan:
+$`L(0)` occurs twice, $`L(2)` once and every other $`L(p)` not at all. -/
 theorem isotypicMultiplicity_one_tensor_one_prod_zero (p : ℕ) :
     LieModule.isotypicMultiplicity K (SpecialLinear.sl (Fin 2) K)
         ((Sl2Std K 1 ⊗[K] Sl2Std K 1) × Sl2Std K 0)
@@ -115,7 +124,7 @@ end Multiplicity
 
 section Character
 
-/-- **The formal character of `V(1) ⊗ V(1)`** is `e^{2} + 2 + e^{-2}`. -/
+/-- *The formal character of $`V(1) \otimes V(1)`* is $`e^2 + 2 + e^{-2}`. -/
 theorem formalCharacter_one_tensor_one :
     formalCharacter K (slTwoDiagonalCartan K) (Sl2Std K 1 ⊗[K] Sl2Std K 1) =
       AddMonoidAlgebra.single (slTwoWeight (2 : K)) 1 +
@@ -135,7 +144,7 @@ theorem formalCharacter_one_tensor_one :
   norm_num only [Fin.val_zero, Fin.val_succ]
   abel
 
-/-- **The formal character of `(V(1) ⊗ V(1)) × V(0)`** is `e^{2} + 3 + e^{-2}`. -/
+/-- *The formal character of $`(V(1) \otimes V(1)) \times V(0)`* is $`e^2 + 3 + e^{-2}`. -/
 theorem formalCharacter_one_tensor_one_prod_zero :
     formalCharacter K (slTwoDiagonalCartan K) ((Sl2Std K 1 ⊗[K] Sl2Std K 1) × Sl2Std K 0) =
       AddMonoidAlgebra.single (slTwoWeight (2 : K)) 1 +
@@ -147,8 +156,9 @@ theorem formalCharacter_one_tensor_one_prod_zero :
   norm_num only [Fin.val_zero]
   abel
 
-/-- **The character of `(V(1) ⊗ V(1)) × V(0)` is `ch V(2) + 2 ch V(0)`**, the Clebsch-Gordan
-decomposition read on characters. -/
+/-- *The character of $`(V(1) \otimes V(1)) \times V(0)` is
+$`\operatorname{ch} V(2) + 2 \operatorname{ch} V(0)`*, the Clebsch-Gordan decomposition read on
+characters. -/
 theorem formalCharacter_one_tensor_one_prod_zero_eq_add :
     formalCharacter K (slTwoDiagonalCartan K) ((Sl2Std K 1 ⊗[K] Sl2Std K 1) × Sl2Std K 0) =
       formalCharacter K (slTwoDiagonalCartan K) (Sl2Std K 2) +
@@ -160,10 +170,10 @@ theorem formalCharacter_one_tensor_one_prod_zero_eq_add :
   norm_num only [Fin.val_zero, Fin.val_succ]
   abel
 
-/-- **The multiplicities of `(V(1) ⊗ V(1)) × V(0)` read off its character.** Multiplying the
-character by the Weyl denominator `1 - e^{-2}` gives `e^{2} + 2 - 2e^{-2} - e^{-4}`, whose
-coefficients at the dominant weights `p = 0, 1, 2, …` are the multiplicities `2, 0, 1, 0, …` of
-`TauCeti.Sl2Std.isotypicMultiplicity_one_tensor_one_prod_zero`. -/
+/-- *The multiplicities of $`(V(1) \otimes V(1)) \times V(0)` read off its character.* Multiplying
+the character by the Weyl denominator $`1 - e^{-2}` gives $`e^2 + 2 - 2e^{-2} - e^{-4}`, whose
+coefficients at the dominant weights $`p = 0, 1, 2, \ldots` are the multiplicities
+$`2, 0, 1, 0, \ldots` of {name}`TauCeti.Sl2Std.isotypicMultiplicity_one_tensor_one_prod_zero`. -/
 theorem coeff_formalCharacter_one_tensor_one_prod_zero_mul_weylDenominator (p : ℕ) :
     (formalCharacter K (slTwoDiagonalCartan K) ((Sl2Std K 1 ⊗[K] Sl2Std K 1) × Sl2Std K 0) *
         weylDenominator (IsKilling.rootSystem (slTwoDiagonalCartan K))
@@ -193,9 +203,9 @@ section IsotypicComponent
 
 variable [IsAlgClosed K]
 
-/-- **The isotypic components of `(V(1) ⊗ V(1)) × V(0)`**: the `L(0)`-component has dimension `2`,
-the `L(2)`-component dimension `3`, and all others are zero. Each is the multiplicity times
-`dim L(p) = p + 1`. -/
+/-- *The isotypic components of $`(V(1) \otimes V(1)) \times V(0)`*: the $`L(0)`-component has
+dimension $`2`, the $`L(2)`-component dimension $`3`, and all others are zero. Each is the
+multiplicity times $`\dim L(p) = p + 1`. -/
 theorem finrank_isotypicComponent_one_tensor_one_prod_zero (p : ℕ) :
     finrank K (LieModule.isotypicComponent K (SpecialLinear.sl (Fin 2) K)
         ((Sl2Std K 1 ⊗[K] Sl2Std K 1) × Sl2Std K 0)
@@ -205,8 +215,8 @@ theorem finrank_isotypicComponent_one_tensor_one_prod_zero (p : ℕ) :
     finrank_irreducibleQuotient_slTwoWeight]
   rcases p with _ | _ | _ | p <;> simp
 
-/-- **The dimensions of the isotypic components of `M = (V(1) ⊗ V(1)) × V(0)` add up to
-`dim M`**: `3 + 0 + 2 = 5` at the weights `2`, `1`, `0`. -/
+/-- *The dimensions of the isotypic components of $`M = (V(1) \otimes V(1)) \times V(0)` add up to
+$`\dim M`*: $`3 + 0 + 2 = 5` at the weights $`2`, $`1`, $`0`. -/
 theorem sum_finrank_isotypicComponent_one_tensor_one_prod_zero :
     ∑ p ∈ Finset.range 3, finrank K (LieModule.isotypicComponent K (SpecialLinear.sl (Fin 2) K)
         ((Sl2Std K 1 ⊗[K] Sl2Std K 1) × Sl2Std K 0)
@@ -222,9 +232,9 @@ end IsotypicComponent
 
 section Equivalence
 
-/-- **`V(1) ⊗ V(1) ≃ V(2) × V(0)`, read off characters.** Both modules have the character
-`e^{2} + 2 + e^{-2}`, so they are equivalent because the formal character determines a
-finite-dimensional module (`TauCeti.nonempty_lieModuleEquiv_iff_formalCharacter_eq`). -/
+/-- *$`V(1) \otimes V(1) \simeq V(2) \times V(0)`, read off characters.* Both modules have the
+character $`e^2 + 2 + e^{-2}`, so they are equivalent because the formal character determines a
+finite-dimensional module ({name}`TauCeti.nonempty_lieModuleEquiv_iff_formalCharacter_eq`). -/
 theorem nonempty_lieModuleEquiv_one_tensor_one_two_prod_zero [IsAlgClosed K] :
     Nonempty ((Sl2Std K 1 ⊗[K] Sl2Std K 1) ≃ₗ⁅K,SpecialLinear.sl (Fin 2) K⁆
       (Sl2Std K 2 × Sl2Std K 0)) := by
@@ -235,9 +245,9 @@ theorem nonempty_lieModuleEquiv_one_tensor_one_two_prod_zero [IsAlgClosed K] :
   norm_num only [Fin.val_zero, Fin.val_succ]
   abel
 
-/-- **`V(1) ⊗ V(1)` and `V(1) × V(1)` are not equivalent**, although both have dimension `4`:
-the weight `0` occurs twice in `V(1) ⊗ V(1)` but not in `V(1) × V(1)`, whose character is
-`2e^{1} + 2e^{-1}`. -/
+/-- *$`V(1) \otimes V(1)` and $`V(1) \times V(1)` are not equivalent*, although both have dimension
+$`4`: the weight $`0` occurs twice in $`V(1) \otimes V(1)` but not in $`V(1) \times V(1)`, whose
+character is $`2e^1 + 2e^{-1}`. -/
 theorem not_nonempty_lieModuleEquiv_one_tensor_one_one_prod_one :
     ¬ Nonempty ((Sl2Std K 1 ⊗[K] Sl2Std K 1) ≃ₗ⁅K,SpecialLinear.sl (Fin 2) K⁆
       (Sl2Std K 1 × Sl2Std K 1)) := by

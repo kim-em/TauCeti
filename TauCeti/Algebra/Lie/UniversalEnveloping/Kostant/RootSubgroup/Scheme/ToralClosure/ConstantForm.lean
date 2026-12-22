@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.ConstantForm.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The toral Kostant carrier inside a constant-form subgroup scheme
 
-Fix an integral form matrix `C`. If every represented root subgroup and the represented weight
-torus preserve `C` by congruence, their coordinate maps kill the constant-form defining ideal.
+Fix an integral form matrix $`C`. If every represented root subgroup and the represented weight
+torus preserve $`C` by congruence, their coordinate maps kill the constant-form defining ideal.
 The largest Hopf ideal killed by those maps is the toral carrier's defining ideal, so it contains
 the form ideal. Equivalently, the carrier is a closed subgroup scheme of the form-preserving
 subgroup scheme.
 
 ## Main result
 
-* `TauCeti.UniversalEnvelopingAlgebra.constantFormDefiningHopfIdeal_le_kostantToralDefiningIdeal`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.constantFormDefiningHopfIdeal_le_kostantToralDefiningIdeal`:
   containment of defining Hopf ideals from the generic matrices of the generating coordinate maps.
 
 Only this containment is proved; no equality of subgroup schemes is asserted.
@@ -48,11 +51,11 @@ variable (hnil : ∀ i, IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι �
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (wt : Fin n → κ → ℤ)
 
-/-- **The generators of the toral Kostant carrier cut out a form they preserve.** If the generic
+/-- *The generators of the toral Kostant carrier cut out a form they preserve.* If the generic
 matrix of every represented root-subgroup coordinate map and of the represented weight-torus
-coordinate map preserves the constant form `C` by congruence, then the Hopf ideal cutting out the
-subgroup scheme preserving `C` is contained in the toral defining ideal. Equivalently, the toral
-carrier is a closed subgroup scheme of the group scheme preserving the form. -/
+coordinate map preserves the constant form {lean}`C` by congruence, then the Hopf ideal cutting out
+the subgroup scheme preserving {lean}`C` is contained in the toral defining ideal. Equivalently, the
+toral carrier is a closed subgroup scheme of the group scheme preserving the form. -/
 theorem constantFormDefiningHopfIdeal_le_kostantToralDefiningIdeal
     (C : Matrix (Fin n) (Fin n) ℤ)
     (hroot : ∀ i, (GeneralLinear.genericMatrix ℤ n).map

@@ -8,20 +8,22 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Weighted.Basis
 public import TauCeti.Algebra.Lie.Heisenberg.Basic
 
+set_option doc.verso true
+
 /-!
 # The seven-dimensional weighted Heisenberg quotient
 
-Give the standard Heisenberg generators `x, y, z` weights `1, 1, 2` and truncate at
+Give the standard Heisenberg generators $`x, y, z` weights $`1, 1, 2` and truncate at
 weight three. The resulting associative algebra has ordered basis
-`1, x, y, x², xy, y², z`, over any commutative coefficient ring. In particular the
+$`1, x, y, x^2, xy, y^2, z`, over any commutative coefficient ring. In particular the
 central bracket survives in this finite target, including in characteristics two and three.
 
-The coordinates are inherited from `Module.Basis.weightedPBWQuotientBasis`.
+The coordinates are inherited from {name}`Module.Basis.weightedPBWQuotientBasis`.
 
 ## References
 
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter V.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§1.2 and 17.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter V.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§1.2 and 17.
 -/
 
 public section
@@ -32,13 +34,13 @@ open Module
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Lower-central weights on the standard Heisenberg generators `x, y, z`. -/
+/-- Lower-central weights on the standard Heisenberg generators $`x, y, z`. -/
 def weight : Fin 3 → ℕ := ![1, 1, 2]
 
-/-- The lower-central weight vector is `(1, 1, 2)`. -/
+/-- The lower-central weight vector is $`(1, 1, 2)`. -/
 theorem weight_def : weight = ![1, 1, 2] := (rfl)
 
-/-- The weight of an exponent vector is `a + b + 2c`. -/
+/-- The weight of an exponent vector is $`a + b + 2c`. -/
 @[simp]
 theorem weight_eq {n : Fin 3 →₀ ℕ} :
     Finsupp.weight weight n = n 0 + n 1 + 2 * n 2 := by
@@ -58,7 +60,7 @@ noncomputable abbrev Quotient :=
   _root_.UniversalEnvelopingAlgebra R (heisenberg R) ⧸
     (heisenbergBasis R).weightedPBWIdeal weight (bracket_weight R) 3
 
-/-- The seven surviving exponent vectors, ordered as `1, x, y, x², xy, y², z`. -/
+/-- The seven surviving exponent vectors, ordered as $`1, x, y, x^2, xy, y^2, z`. -/
 noncomputable def exponent : Fin 7 → (Fin 3 →₀ ℕ) :=
   ![0, Finsupp.single 0 1, Finsupp.single 1 1, Finsupp.single 0 2,
     Finsupp.single 0 1 + Finsupp.single 1 1, Finsupp.single 1 2, Finsupp.single 2 1]
@@ -135,7 +137,7 @@ local notation "q" => Ideal.Quotient.mk
   (Module.Basis.weightedPBWIdeal (heisenbergBasis R) weight (bracket_weight R) 3)
 local notation "ιL" => _root_.UniversalEnvelopingAlgebra.ι R (L := heisenberg R)
 
-/-- The basis consists of `1, x, y, x², xy, y², z`, in that order. -/
+/-- The basis consists of $`1, x, y, x^2, xy, y^2, z`, in that order. -/
 theorem basis_eq : (basis R : Fin 7 → Quotient R) =
     ![1, q (ιL (heisenbergX R)), q (ιL (heisenbergY R)),
       q (ιL (heisenbergX R)) ^ 2, q (ιL (heisenbergX R)) * q (ιL (heisenbergY R)),
@@ -148,7 +150,7 @@ theorem basis_eq : (basis R : Fin 7 → Quotient R) =
   funext i
   fin_cases i <;> simp [basis_apply, exponent, hxy, ← map_pow, ← map_mul]
 
-/-- In the weighted quotient the reverse product is `yx = xy - z`. -/
+/-- In the weighted quotient the reverse product is $`yx = xy - z`. -/
 theorem basis_two_mul_one : basis R 2 * basis R 1 = basis R 4 - basis R 6 := by
   have h := congrArg q ((ιL).map_lie (heisenbergX R) (heisenbergY R))
   simp only [lie_heisenbergX_heisenbergY, LieRing.of_associative_ring_bracket,

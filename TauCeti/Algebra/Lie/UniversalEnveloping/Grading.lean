@@ -12,6 +12,8 @@ public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Bialgebra
 public import TauCeti.RingTheory.GradedAlgebra.Generators
 
+set_option doc.verso true
+
 /-!
 # The Lie-degree grading of a universal enveloping algebra
 
@@ -24,12 +26,16 @@ multiplicative degree filtrations and completions, independently of the PBW word
 filtration. For a natural-number grading with zero Lie component in degree zero, the
 zeroth enveloping component is exactly the scalar counit.
 
-Adapted from `Mei/Algebra/Lie/UniversalEnveloping/Grading.lean` in
+Adapted from [Mei/Algebra/Lie/UniversalEnveloping/Grading.lean][Grading] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2`, under Apache 2.0.
-The construction follows the universal-property realization of
-`TensorAlgebra.gradedAlgebra`: lift homogeneous generators into the external direct sum,
-then prove that recomposition and decomposition are inverse.
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612], under Apache 2.0. The construction follows
+the universal-property realization of
+{name (scope := "Mathlib.LinearAlgebra.TensorAlgebra.Grading")}`TensorAlgebra.gradedAlgebra`: lift
+homogeneous generators into the external direct sum, then prove that recomposition and decomposition
+are inverse.
+
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/UniversalEnveloping/Grading.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -48,7 +54,7 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The span of words in homogeneous Lie elements whose total degree is `n`. -/
+/-- The span of words in homogeneous Lie elements whose total degree is {lean}`n`. -/
 def homogeneousSubmodule (n : Γ) : Submodule R U :=
   TauCeti.GradedAlgebra.wordSpan R (fun x : Σ i, ℒ i => ι R (x.2 : L)) Sigma.fst n
 

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import TauCeti.Algebra.Module.AuslanderReiten.Morphism
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.LinearAlgebra.Dual.FiniteProjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transpose on stable morphisms
@@ -25,20 +28,20 @@ Presentations are explicit parameters; the construction does not choose presenta
 modules or assert the stable equivalence itself.
 
 The stable categories used here are the existing projective stable quotients for the canonical
-exact structures on `ModuleCat`. The source diagram needs only a zero composite;
+exact structures on {name}`ModuleCat`. The source diagram needs only a zero composite;
 exactness and surjectivity are required of the target presentation. No minimality, finite length,
 commutativity, or field hypothesis is needed.
 
 ## Main results
 
-* `TauCeti.AuslanderReitenTranspose.stableMap`: the additive map on stable Hom groups.
-* `TauCeti.AuslanderReitenTranspose.stableMap_quotient_map`: computation using any lift.
-* `TauCeti.AuslanderReitenTranspose.stableMap_id`: identities are preserved.
-* `TauCeti.AuslanderReitenTranspose.stableMap_comp`: composition is reversed.
+* {forward}`TauCeti.AuslanderReitenTranspose.stableMap`: the additive map on stable Hom groups.
+* {forward}`TauCeti.AuslanderReitenTranspose.stableMap_quotient_map`: computation using any lift.
+* {forward}`TauCeti.AuslanderReitenTranspose.stableMap_id`: identities are preserved.
+* {forward}`TauCeti.AuslanderReitenTranspose.stableMap_comp`: composition is reversed.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
 -/
 
 public section
@@ -142,8 +145,8 @@ private theorem stableLiftAddHom_kills (hp : π ∘ₗ p = 0) (hq : Function.Exa
   simpa only [hh, ModuleCat.ofHom_comp] using
     ObjectProperty.factorsThrough_comp _ hdual (ModuleCat.ofHom h) (ModuleCat.ofHom (mk p))
 
-/-- The transpose on stable morphisms, as an additive map from stable maps `M → N` to stable
-maps `Tr q → Tr p`. The presentations need not be minimal. -/
+/-- The transpose on stable morphisms, as an additive map from stable maps $`M \to N` to stable
+maps $`\operatorname{Tr} q \to \operatorname{Tr} p`. The presentations need not be minimal. -/
 noncomputable def stableMap (hp : π ∘ₗ p = 0) (hq : Function.Exact q ρ)
     (hρ : Function.Surjective ρ) :
     ((S).obj (ModuleCat.of A M) ⟶ (S).obj (ModuleCat.of A N)) →+

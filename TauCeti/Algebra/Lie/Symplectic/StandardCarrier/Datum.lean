@@ -9,56 +9,63 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Datum
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Basic
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Pinned
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The standard symplectic Chevalley datum of type `C_(n+1)`
+# The standard symplectic Chevalley datum of type $`C_{n+1}`
 
-Pulling the standard representation `TauCeti.SpStd.rep n` of `sp₂ₙ₊₂` back along
-`TauCeti.SpStd.pinnedLieEquiv` makes the standard rational module `(Fin (n + 1) ⊕ Fin (n + 1)) → ℚ`
-and its coordinate `ℤ`-lattice `TauCeti.SpStd.lattice n` an admissible faithful representation of
-the pinned rational Lie algebra of type `C_(n+1)`. With the coordinate weights `±ε_a` of
-`TauCeti.SpStd.basisWeight`, this is a Chevalley datum `TauCeti.SpStd.chevalleyDatum n ht` of type
-`C_(n+1)`.
+Pulling the standard representation {forward_lean}`TauCeti.SpStd.rep n` of $`sp_{2n+2}` back along
+{name}`TauCeti.SpStd.pinnedLieEquiv` makes the standard rational module
+{forward_lean}`(Fin (n + 1) ⊕ Fin (n + 1)) → ℚ` and its coordinate $`\mathbb{Z}`-lattice
+{forward_lean}`TauCeti.SpStd.lattice n` an admissible faithful representation of the pinned rational
+Lie algebra of type $`C_{n+1}`. With the coordinate weights $`\pm\varepsilon_a` of
+{name}`TauCeti.SpStd.basisWeight`, this is a Chevalley datum {forward}`TauCeti.SpStd.chevalleyDatum`
+applied to $`n` and the validity hypothesis $`ht` of type $`C_{n+1}`.
 
-The pinned equivalence matches the numbered generators in Bourbaki order without renumbering, so
-the datum uses the same weight basis, the same weights and the same numbered root operators as the
-explicit full-weight carrier `TauCeti.SpStd.groupScheme n`. Since the weights `±ε_a` span the full
-fundamental-weight lattice `Fin (n + 1) → ℤ`, the chosen basis of the weight lattice of the datum
-is the standard basis of fundamental weights: its coordinate weights are the weights themselves,
-its coordinate roots are the roots of the simply connected root datum, and restriction from the
-full weight lattice is the identity on torus parameters. The comparison of its group scheme and
-points with `TauCeti.SpStd.groupScheme n` and `TauCeti.SpStd.points n` is
-`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Realization`.
+The pinned equivalence matches the numbered generators in Bourbaki order without renumbering, so the
+datum uses the same weight basis, the same weights and the same numbered root operators as the
+explicit full-weight carrier the explicit full-weight group scheme of rank $`n+1`. Since the weights
+$`\pm\varepsilon_a` span the full fundamental-weight lattice {forward_lean}`Fin (n + 1) → ℤ`, the
+chosen basis of the weight lattice of the datum is the standard basis of fundamental weights: its
+coordinate weights are the weights themselves, its coordinate roots are the roots of the simply
+connected root datum, and restriction from the full weight lattice is the identity on torus
+parameters. The comparison of its group scheme and points with the explicit full-weight group scheme
+of rank $`n+1` and its explicit points of rank $`n+1` is
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Realization`.
 
-Type `C₂` is excluded by `TauCeti.DynkinType.Valid` in favour of `B₂`; the rank-two symplectic
-datum, with its renumbering of nodes, is `TauCeti.SpStd.b2ChevalleyDatum`.
+Type $`C_2` is excluded by {name}`TauCeti.DynkinType.Valid` in favour of $`B_2`; the rank-two
+symplectic datum, with its renumbering of nodes, is
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Datum")}`TauCeti.SpStd.b2ChevalleyDatum`.
 
 ## Main definitions
 
-* `TauCeti.SpStd.pinnedRepresentation`: the standard representation of the pinned type-`C_(n+1)`
-  Lie algebra, extended to its universal enveloping algebra.
-* `TauCeti.SpStd.chevalleyDatum`: the full-weight Chevalley datum of type `C_(n+1)` on the
+* {forward}`TauCeti.SpStd.pinnedRepresentation`: the standard representation of the pinned
+  type-$`C_{n+1}` Lie algebra, extended to its universal enveloping algebra.
+* {forward}`TauCeti.SpStd.chevalleyDatum`: the full-weight Chevalley datum of type $`C_{n+1}` on the
   standard symplectic lattice.
 
 ## Main results
 
-* `TauCeti.SpStd.pinnedRepresentation_ι_injective`: the standard representation of the pinned
-  algebra is faithful.
-* `TauCeti.SpStd.pinnedRepresentation_kostantForm_mem_lattice`: the standard coordinate lattice is
-  stable under the Kostant form of the pinned generators.
-* `TauCeti.SpStd.chevalleyDatum_weightLattice`: the datum has the full weight lattice.
-* `TauCeti.SpStd.chevalleyDatum_coordinateWeight`,
-  `TauCeti.SpStd.chevalleyDatum_fullWeightTorusRestriction` and
-  `TauCeti.SpStd.chevalleyDatum_coordinateRoot`: weights, torus parameters and roots are read in
-  fundamental-weight coordinates without a change of basis.
+* {forward}`TauCeti.SpStd.pinnedRepresentation_ι_injective`: the standard representation of the
+  pinned algebra is faithful.
+* {forward}`TauCeti.SpStd.pinnedRepresentation_kostantForm_mem_lattice`: the standard coordinate
+  lattice is stable under the Kostant form of the pinned generators.
+* {forward}`TauCeti.SpStd.chevalleyDatum_weightLattice`: the datum has the full weight lattice.
+* {forward}`TauCeti.SpStd.chevalleyDatum_coordinateWeight`,
+  {forward}`TauCeti.SpStd.chevalleyDatum_fullWeightTorusRestriction` and
+  {forward}`TauCeti.SpStd.chevalleyDatum_coordinateRoot`: weights, torus parameters and roots are
+  read in fundamental-weight coordinates without a change of basis.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate III.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2 and 3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate III.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2 and 3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
-The datum assembly follows `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Datum`.
+The datum assembly follows
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Datum`.
 -/
 
 public section
@@ -75,23 +82,23 @@ variable (n : ℕ) (ht : (DynkinType.C (n + 1)).Valid)
 
 /-! ## The standard representation of the pinned algebra -/
 
-/-- The standard representation of the pinned rational Lie algebra of type `C_(n+1)` on
-`(Fin (n + 1) ⊕ Fin (n + 1)) → ℚ`, extended to its universal enveloping algebra via
-`TauCeti.SpStd.pinnedLieEquiv`. -/
+/-- The standard representation of the pinned rational Lie algebra of type $`C_{n+1}` on
+{lean}`(Fin (n + 1) ⊕ Fin (n + 1)) → ℚ`, extended to its universal enveloping algebra via
+{name}`TauCeti.SpStd.pinnedLieEquiv`. -/
 def pinnedRepresentation :
     _root_.UniversalEnvelopingAlgebra ℚ ((DynkinType.C (n + 1)).lieAlgebra ht) →ₐ[ℚ]
       Module.End ℚ ((Fin (n + 1) ⊕ Fin (n + 1)) → ℚ) :=
   (rep n).comp (UniversalEnvelopingAlgebra.map ℚ (pinnedLieEquiv n ht).toLieHom)
 
-/-- `pinnedRepresentation` factors `TauCeti.SpStd.rep n` through the enveloping-algebra map of
-`TauCeti.SpStd.pinnedLieEquiv`. -/
+/-- {name}`pinnedRepresentation` factors {lean}`TauCeti.SpStd.rep n` through the enveloping-algebra
+map of {name}`TauCeti.SpStd.pinnedLieEquiv`. -/
 theorem pinnedRepresentation_def :
     pinnedRepresentation n ht =
       (rep n).comp (UniversalEnvelopingAlgebra.map ℚ (pinnedLieEquiv n ht).toLieHom) :=
   (rfl)
 
-/-- On an element of the pinned Lie algebra, `pinnedRepresentation` acts as `rep n` at the
-corresponding element of `sp₂ₙ₊₂`. -/
+/-- On an element of the pinned Lie algebra, {name}`pinnedRepresentation` acts as {lean}`rep n` at
+the corresponding element of $`sp_{2n+2}`. -/
 theorem pinnedRepresentation_ι (x : (DynkinType.C (n + 1)).lieAlgebra ht) :
     pinnedRepresentation n ht (_root_.UniversalEnvelopingAlgebra.ι ℚ x) =
       rep n (_root_.UniversalEnvelopingAlgebra.ι ℚ (pinnedLieEquiv n ht x)) := by
@@ -106,8 +113,8 @@ theorem pinnedRepresentation_ι_matrix (x : (DynkinType.C (n + 1)).lieAlgebra ht
   rw [pinnedRepresentation_ι, rep_def]
   exact UniversalEnvelopingAlgebra.representation_ι_matrix (pinnedLieEquiv n ht x)
 
-/-- On the Lie algebra, `pinnedRepresentation` multiplies a coordinate vector by the symplectic
-matrix `pinnedLieEquiv n ht x`. -/
+/-- On the Lie algebra, {name}`pinnedRepresentation` multiplies a coordinate vector by the
+symplectic matrix {lean}`pinnedLieEquiv n ht x`. -/
 theorem pinnedRepresentation_ι_apply (x : (DynkinType.C (n + 1)).lieAlgebra ht)
     (v : (Fin (n + 1) ⊕ Fin (n + 1)) → ℚ) :
     pinnedRepresentation n ht (_root_.UniversalEnvelopingAlgebra.ι ℚ x) v =
@@ -161,7 +168,7 @@ theorem pinnedRepresentation_ι_rootGenerator
     (congrArg (fun x => rep n (_root_.UniversalEnvelopingAlgebra.ι ℚ x))
       (pinnedLieEquiv_lieBasis_rootGenerator n ht k))
 
-/-- **The standard representation of the pinned type-`C_(n+1)` Lie algebra is faithful.** -/
+/-- *The standard representation of the pinned type-$`C_{n+1}` Lie algebra is faithful.* -/
 theorem pinnedRepresentation_ι_injective :
     Function.Injective fun x : (DynkinType.C (n + 1)).lieAlgebra ht =>
       pinnedRepresentation n ht (_root_.UniversalEnvelopingAlgebra.ι ℚ x) := by
@@ -171,8 +178,8 @@ theorem pinnedRepresentation_ι_injective :
     (UniversalEnvelopingAlgebra.representation_ι_injective ℚ (sp (Fin (n + 1)) ℚ)
       ((Fin (n + 1) ⊕ Fin (n + 1)) → ℚ) hxy)
 
-/-- **The standard coordinate lattice is stable under the Kostant integral form of the pinned
-type-`C_(n+1)` generators.** -/
+/-- *The standard coordinate lattice is stable under the Kostant integral form of the pinned
+type-$`C_{n+1}` generators.* -/
 theorem pinnedRepresentation_kostantForm_mem_lattice :
     ∀ u ∈ TauCeti.UniversalEnvelopingAlgebra.kostantForm
         ((DynkinType.C (n + 1)).lieBasis ht).rootGenerator ((DynkinType.C (n + 1)).lieBasis ht).h,
@@ -195,8 +202,8 @@ theorem pinnedRepresentation_kostantForm_mem_lattice :
   rw [← hmap]
   exact Subring.mem_map.mpr ⟨u, hu, rfl⟩
 
-/-- Every vector of `latticeBasis n` is a Cartan weight vector for the pinned Cartan generators,
-of the weight recorded by `TauCeti.SpStd.basisWeight`. -/
+/-- Every vector of {lean}`latticeBasis n` is a Cartan weight vector for the pinned Cartan
+generators, of the weight recorded by {name}`TauCeti.SpStd.basisWeight`. -/
 theorem isCartanWeightVector_pinnedRepresentation_latticeBasis (a : Fin ((n + 1) + (n + 1))) :
     TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector
       ((DynkinType.C (n + 1)).lieBasis ht).h (pinnedRepresentation n ht) (basisWeight n a)
@@ -206,12 +213,13 @@ theorem isCartanWeightVector_pinnedRepresentation_latticeBasis (a : Fin ((n + 1)
   exact (TauCeti.UniversalEnvelopingAlgebra.isCartanWeightVector_iff _ _).mp
     (isCartanWeightVector_latticeBasis n a) i
 
-/-! ## The full-weight Chevalley datum of type `C_(n+1)` -/
+/-! ## The full-weight Chevalley datum of type $`C_{n+1}` -/
 
-/-- **The standard symplectic Chevalley datum of type `C_(n+1)`**: the standard representation of
-the pinned algebra on `(Fin (n + 1) ⊕ Fin (n + 1)) → ℚ`, the coordinate lattice with its
-coordinate basis `TauCeti.SpStd.latticeBasis n`, the weights `±ε_a` of
-`TauCeti.SpStd.basisWeight`, and the fundamental weights as the basis of its weight lattice. -/
+/-- *The standard symplectic Chevalley datum of type $`C_{n+1}`*: the standard representation of the
+pinned algebra on {lean}`(Fin (n + 1) ⊕ Fin (n + 1)) → ℚ`, the coordinate lattice with its
+coordinate basis {lean}`TauCeti.SpStd.latticeBasis n`, the weights $`\pm\varepsilon_a` of
+{name}`TauCeti.SpStd.basisWeight`, and the fundamental weights as the basis of its weight lattice.
+-/
 -- The carrier, lattice and dimension are exposed so that dependent equations on representations,
 -- basis vectors and matrix-valued points match `TauCeti.SpStd` directly.
 @[expose] def chevalleyDatum : (DynkinType.C (n + 1)).ChevalleyDatum ht where
@@ -229,17 +237,18 @@ coordinate basis `TauCeti.SpStd.latticeBasis n`, the weights `±ε_a` of
   weightLatticeBasis := (Pi.basisFun ℤ (Fin (DynkinType.C (n + 1)).rank)).map
     (LinearEquiv.ofTop _ (span_range_basisWeight_eq_top n)).symm
 
-/-- The standard symplectic datum of type `C_(n+1)` has dimension `2n + 2`. -/
+/-- The standard symplectic datum of type $`C_{n+1}` has dimension $`2n + 2`. -/
 theorem chevalleyDatum_dim : (chevalleyDatum n ht).dim = (n + 1) + (n + 1) :=
   (rfl)
 
-/-- The representation of the datum is `TauCeti.SpStd.pinnedRepresentation`. -/
+/-- The representation of the datum is {name}`TauCeti.SpStd.pinnedRepresentation`. -/
 @[simp]
 theorem chevalleyDatum_representation :
     (chevalleyDatum n ht).representation = pinnedRepresentation n ht :=
   (rfl)
 
-/-- The datum acts through `TauCeti.SpStd.pinnedRepresentation` on enveloping algebra elements. -/
+/-- The datum acts through {name}`TauCeti.SpStd.pinnedRepresentation` on enveloping algebra
+elements. -/
 -- Rewrite before simplifying the argument, since the generator equations are keyed on `ι`.
 @[simp↓]
 theorem chevalleyDatum_representation_apply
@@ -247,12 +256,12 @@ theorem chevalleyDatum_representation_apply
     (chevalleyDatum n ht).representation u = pinnedRepresentation n ht u :=
   DFunLike.congr_fun (chevalleyDatum_representation n ht) u
 
-/-- The admissible lattice of the datum is `(TauCeti.SpStd.lattice n).toAddSubgroup`. -/
+/-- The admissible lattice of the datum is {lean}`(TauCeti.SpStd.lattice n).toAddSubgroup`. -/
 @[simp]
 theorem chevalleyDatum_lattice : (chevalleyDatum n ht).lattice = (lattice n).toAddSubgroup :=
   (rfl)
 
-/-- The weight basis of the datum is `TauCeti.SpStd.latticeBasis n`. -/
+/-- The weight basis of the datum is {lean}`TauCeti.SpStd.latticeBasis n`. -/
 @[simp]
 theorem chevalleyDatum_basis : (chevalleyDatum n ht).basis = latticeBasis n :=
   (rfl)
@@ -264,17 +273,18 @@ theorem coe_chevalleyDatum_basis (a : Fin ((n + 1) + (n + 1))) :
       Pi.single (finSumFinEquiv.symm a) 1 :=
   coe_latticeBasis n a
 
-/-- The basis weights of the datum are the standard-module weights `TauCeti.SpStd.basisWeight n`. -/
+/-- The basis weights of the datum are the standard-module weights
+{lean}`TauCeti.SpStd.basisWeight n`. -/
 @[simp]
 theorem chevalleyDatum_weight : (chevalleyDatum n ht).weight = basisWeight n :=
   (rfl)
 
-/-- **The standard symplectic datum of type `C_(n+1)` has the full weight lattice.** -/
+/-- *The standard symplectic datum of type $`C_{n+1}` has the full weight lattice.* -/
 @[simp]
 theorem chevalleyDatum_weightLattice : (chevalleyDatum n ht).weightLattice = ⊤ :=
   (chevalleyDatum n ht).weightLattice_def.trans (span_range_basisWeight_eq_top n)
 
-/-- The chosen weight-lattice basis of the datum is transported from `Pi.basisFun`. -/
+/-- The chosen weight-lattice basis of the datum is transported from {name}`Pi.basisFun`. -/
 theorem chevalleyDatum_weightLatticeBasis :
     (chevalleyDatum n ht).weightLatticeBasis =
       (Pi.basisFun ℤ (Fin (DynkinType.C (n + 1)).rank)).map
@@ -307,7 +317,7 @@ theorem chevalleyDatum_fullWeightTorusRestriction {A : Type v} [CommRing A]
     (coe_chevalleyDatum_weightLatticeBasis n ht) s
 
 /-- The coordinate roots of the datum are the roots of the simply connected root datum of type
-`C_(n+1)` in fundamental-weight coordinates. -/
+$`C_{n+1}` in fundamental-weight coordinates. -/
 @[simp]
 theorem chevalleyDatum_coordinateRoot (γ : Fin (DynkinType.C (n + 1)).numRoots) :
     (chevalleyDatum n ht).coordinateRoot γ =

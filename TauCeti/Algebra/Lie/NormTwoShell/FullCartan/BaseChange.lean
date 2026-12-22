@@ -8,28 +8,31 @@ module
 public import TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Basic
 public import Mathlib.Algebra.Lie.BaseChange
 import Mathlib.LinearAlgebra.Dual.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full-Cartan shell brackets after scalar extension
 
 The scalar extension of the full-Cartan shell algebra has coordinates
-`(A ⊗[ℤ] Y) × (B.normTwoShell →₀ A)`. The Cartan factor is the actual scalar extension of `Y`,
-not a chosen central/coroot splitting. These coordinates work over every commutative ring,
-including nonflat coefficient rings. They give a bracket formula for arbitrary Cartan tensors
-and finite root combinations. In particular the formulas still apply to Cartan torsion and to
-signed root-cycle torsion appearing after reduction.
+$`(A \otimes_{\mathbb{Z}} Y) \times (\operatorname{normTwoShell}(B) \to_0 A)`. The Cartan factor is
+the actual scalar extension of $`Y`, not a chosen central/coroot splitting. These coordinates work
+over every commutative ring, including nonflat coefficient rings. They give a bracket formula for
+arbitrary Cartan tensors and finite root combinations. In particular the formulas still apply to
+Cartan torsion and to signed root-cycle torsion appearing after reduction.
 
-`baseChangeEquiv` is the generic full-Cartan coordinate equivalence
-`TauCeti.FullCartan.baseChangeEquiv`, built from Mathlib's tensor/product and tensor/finsupp
-equivalences. The bracket is Mathlib's scalar-extended Lie bracket on
-`A ⊗[ℤ] FullShellLieAlgebra D`; the coordinate product is only a module product, not a product
-of Lie algebras. Opposite roots contribute to its Cartan factor through the actual coroot map of
-`D`.
+{forward (full := Matrix.FullShellLieAlgebra.baseChangeEquiv)}`baseChangeEquiv` is the generic
+full-Cartan coordinate equivalence {name}`TauCeti.FullCartan.baseChangeEquiv`, built from Mathlib's
+tensor/product and tensor/finsupp equivalences. The bracket is Mathlib's scalar-extended Lie bracket
+on $`A \otimes_{\mathbb{Z}} \operatorname{FullShellLieAlgebra}(D)`; the coordinate product is only a
+module product, not a product of Lie algebras. Opposite roots contribute to its Cartan factor
+through the actual coroot map of $`D`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, Part II, Chapter 1.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §§7.8–7.9.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, Part II, Chapter 1.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §§7.8–7.9.
 -/
 
 public section
@@ -44,8 +47,8 @@ variable {I : Type*} [Fintype I] {B : Matrix I I ℤ} {Y : Type*} [AddCommGroup 
   (D : ShellCartanDatum B Y) (A : Type*) [CommRing A]
 
 /-- Cartan tensors and finitely supported root coefficients of the scalar-extended algebra: the
-generic full-Cartan coordinates `TauCeti.FullCartan.baseChangeEquiv` of `equivProd D`, from
-whose lemmas the coordinate lemmas below are specialized. -/
+generic full-Cartan coordinates {name}`TauCeti.FullCartan.baseChangeEquiv` of {lean}`equivProd D`,
+from whose lemmas the coordinate lemmas below are specialized. -/
 def baseChangeEquiv :
     A ⊗[ℤ] FullShellLieAlgebra D ≃ₗ[A] (A ⊗[ℤ] Y) × (B.normTwoShell →₀ A) :=
   TauCeti.FullCartan.baseChangeEquiv (equivProd D) A

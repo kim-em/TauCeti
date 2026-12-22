@@ -10,10 +10,12 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Basis
 import TauCeti.Algebra.Lie.Orthogonal.TypeB.Killing
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 
+set_option doc.verso true
+
 /-!
 # The pinned type-B Lie algebra as split odd orthogonal matrices
 
-The rational pinned Lie algebra of type `B` and the native split odd orthogonal matrix Lie
+The rational pinned Lie algebra of type $`B` and the native split odd orthogonal matrix Lie
 algebra have the same numbered Serre presentation. This file identifies them, preserving the
 Cartan, raising and lowering generators in Bourbaki order, including the terminal short root.
 The inverse equations retain that pinning as well.
@@ -22,14 +24,14 @@ This identification allows representations of the native orthogonal algebra, in 
 spin representation and admissible lattice, to be read as representations of the independently
 pinned Lie algebra. It does not assert a comparison of the associated group schemes.
 
-The construction uses `TauCeti.typeBLieBasis`, its nondegenerate Killing form, and
-`TauCeti.DynkinType.lieEquivOfBasis`; injectivity is the existing Serre theorem for a Lie basis,
-not a dimension assumption or a choice of a matrix realization.
+The construction uses {name}`TauCeti.typeBLieBasis`, its nondegenerate Killing form, and
+{name}`TauCeti.DynkinType.lieEquivOfBasis`; injectivity is the existing Serre theorem for a Lie
+basis, not a dimension assumption or a choice of a matrix realization.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4–6, Plate II.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, appendix.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4–6, Plate II.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, appendix.
 -/
 
 public section
@@ -44,7 +46,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (n : ℕ)
 
-/-- The independently pinned rational type-`Bₙ₊₁` Lie algebra is the split odd orthogonal
+/-- The independently pinned rational type-$`B_{n+1}` Lie algebra is the split odd orthogonal
 matrix Lie algebra, with the same numbered Cartan, raising and lowering generators. -/
 def typeBPinnedLieEquiv (ht : (DynkinType.B (n + 1)).Valid) :
     (DynkinType.B (n + 1)).lieAlgebra ht ≃ₗ⁅ℚ⁆

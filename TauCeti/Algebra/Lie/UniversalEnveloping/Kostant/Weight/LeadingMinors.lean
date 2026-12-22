@@ -9,30 +9,31 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus
 public import TauCeti.LinearAlgebra.Matrix.Determinant.Block.Permutation
 import Mathlib.LinearAlgebra.Determinant
 
+set_option doc.verso true
+
 /-!
 # Leading weight-block minors detect the weight action
 
-Let an automorphism of an integral lattice carry weight vectors of weight `μ` to weight
-vectors of weight `φ μ`, where `φ` is injective on the occurring weights. In a weight basis
-its matrix permutes the
-weight spaces, but need not permute the individual basis vectors. Over any nontrivial
-commutative ring, all its leading weight-block minors are units exactly when it fixes every
-occurring weight. If the weights span the character lattice, this forces `φ = 1`.
+Let an automorphism of an integral lattice carry weight vectors of weight $`\mu` to weight vectors
+of weight $`\varphi \mu`, where $`\varphi` is injective on the occurring weights. In a weight basis
+its matrix permutes the weight spaces, but need not permute the individual basis vectors. Over any
+nontrivial commutative ring, all its leading weight-block minors are units exactly when it fixes
+every occurring weight. If the weights span the character lattice, this forces $`\varphi = 1`.
 
 This is the weight-space step in the big-cell argument: a Weyl representative can have all
 leading weight-block minors invertible only if its action on the weights is trivial. The
 ordering is supplied as an equivalence from the distinct occurring weights to an ordered
 label type; repeated weights form a single block, of unrestricted dimension. No compatibility
-of the weight order with `φ` is assumed, and reduction may have arbitrary characteristic.
+of the weight order with $`\varphi` is assumed, and reduction may have arbitrary characteristic.
 
 The coordinate-support argument uses
-`TauCeti.UniversalEnvelopingAlgebra.repr_eq_zero_of_isCartanWeightVector`; the determinant
-argument uses `Matrix.isUnit_det_toSquareBlockProp_le_iff_eqOn_range`.
+{name}`TauCeti.UniversalEnvelopingAlgebra.repr_eq_zero_of_isCartanWeightVector`; the determinant
+argument uses {name}`Matrix.isUnit_det_toSquareBlockProp_le_iff_eqOn_range`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 5, Theorem 7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
 -/
 
 public section
@@ -49,7 +50,7 @@ variable {L V κ η β A : Type*} [LieRing L] [LieAlgebra ℚ L]
 include hwt
 
 omit [Nontrivial A] in
-/-- A lattice map carrying basis weight vectors to their `φ`-weights has matrix support only
+/-- A lattice map carrying basis weight vectors to their {lean}`φ`-weights has matrix support only
 between the corresponding weight spaces, also after arbitrary change of coefficients. -/
 theorem toMatrix_map_eq_zero_of_weight_ne (θ : M →ₗ[ℤ] M) (φ : (κ → ℤ) → (κ → ℤ))
     (hθ : ∀ j, IsCartanWeightVector h ρ (φ (wt j)) (θ (b j) : V))
@@ -58,10 +59,10 @@ theorem toMatrix_map_eq_zero_of_weight_ne (θ : M →ₗ[ℤ] M) (φ : (κ → �
   simp only [Matrix.map_apply, LinearMap.toMatrix_apply,
     repr_eq_zero_of_isCartanWeightVector h ρ M b wt hwt (hθ j) hij, map_zero]
 
-/-- All leading weight-block minors of a lattice automorphism are units exactly when its
-weight action, assumed injective on the occurring weights, fixes every occurring weight `wt j`.
-This holds over every nontrivial commutative ring, including rings in which some nonzero entries
-of the integral matrix vanish. -/
+/-- All leading weight-block minors of a lattice automorphism are units exactly when its weight
+action, assumed injective on the occurring weights, fixes every occurring weight
+$`\operatorname{wt}(j)`. This holds over every nontrivial commutative ring, including rings in which
+some nonzero entries of the integral matrix vanish. -/
 theorem isUnit_leading_weight_minors_iff (θ : M ≃ₗ[ℤ] M) (φ : (κ → ℤ) → (κ → ℤ))
     (hφ : Set.InjOn φ (Set.range wt))
     (hθ : ∀ j, IsCartanWeightVector h ρ (φ (wt j)) (θ (b j) : V))

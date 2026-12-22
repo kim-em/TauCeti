@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting the enveloping action to a Lie subalgebra
 
-Let `A` be a Lie subalgebra of a Lie algebra `L`, and let `U(A)` act on Lie modules `M` and `N`
-of `L` through the bracket: the canonical generator `ι x` of `U(A)` acts as `⁅x, ·⁆`. This is
-the case of the action through `U(A) → U(L)` on a `U(L)`-module whose action extends the bracket.
+Let $`A` be a Lie subalgebra of a Lie algebra $`L`, and let $`U(A)` act on Lie modules $`M` and $`N`
+of $`L` through the bracket: the canonical generator $`\iota x` of $`U(A)` acts as $`[x, \cdot]`.
+This is the case of the action through $`U(A) \to U(L)` on a $`U(L)`-module whose action extends the
+bracket.
 
-An element `h` of `L` normalizing `A` does not commute with `U(A)`, but moving it past a
-generator `ι x` only costs the generator `ι ⁅h, x⁆`. Hence a `U(A)`-linear map `M → N` commutes
-with `⁅h, ·⁆` as soon as it does on a set generating `M` over `U(A)`.
+An element $`h` of $`L` normalizing $`A` does not commute with $`U(A)`, but moving it past a
+generator $`\iota x` only costs the generator $`\iota [h, x]`. Hence a $`U(A)`-linear map $`M \to N`
+commutes with $`[h, \cdot]` as soon as it does on a set generating $`M` over $`U(A)`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.ι_smul_eq_lie_of_smul_eq_map_smul`: `U(A)` acts through the
-  bracket when it acts through `U(L)` on a `U(L)`-module whose action extends the bracket.
-* `LinearMap.map_lie_of_span_eq_top`: a `U(A)`-linear map commutes with an element normalizing
-  `A` as soon as it does on a generating set.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.ι_smul_eq_lie_of_smul_eq_map_smul`: $`U(A)` acts
+  through the bracket when it acts through $`U(L)` on a $`U(L)`-module whose action extends the
+  bracket.
+* {forward}`LinearMap.map_lie_of_span_eq_top`: a $`U(A)`-linear map commutes with an element
+  normalizing $`A` as soon as it does on a generating set.
 -/
 
 public section
@@ -37,8 +42,8 @@ variable {R L M N : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] {A : LieSub
   [Module (_root_.UniversalEnvelopingAlgebra R A) N]
 
 omit [Module R M] [LieModule R L M] in
-/-- **The generators of `U(A)` act through the bracket**, when `U(A)` acts through `U(A) → U(L)` on
-a `U(L)`-module whose action extends the bracket. -/
+/-- *The generators of $`U(A)` act through the bracket*, when $`U(A)` acts through $`U(A) \to U(L)`
+on a $`U(L)`-module whose action extends the bracket. -/
 theorem UniversalEnvelopingAlgebra.ι_smul_eq_lie_of_smul_eq_map_smul
     [Module (_root_.UniversalEnvelopingAlgebra R L) M]
     (hM : ∀ (x : L) (m : M), _root_.UniversalEnvelopingAlgebra.ι R x • m = ⁅x, m⁆)
@@ -50,11 +55,12 @@ theorem UniversalEnvelopingAlgebra.ι_smul_eq_lie_of_smul_eq_map_smul
 variable [IsScalarTower R (_root_.UniversalEnvelopingAlgebra R A) M]
   [IsScalarTower R (_root_.UniversalEnvelopingAlgebra R A) N]
 
-/-- **A `U(A)`-linear map commutes with an element normalizing `A` as soon as it does on a
-generating set.** Let `U(A)` act on `M` and `N` through the bracket, and let `h ∈ L` normalize the
-Lie subalgebra `A`. A `U(A)`-linear map `f : M → N` with `f ⁅h, m⁆ = ⁅h, f m⁆` for `m` in a set
-generating `M` over `U(A)` satisfies it for every `m`: moving `h` past a generator `x` of `U(A)`
-costs the generator `⁅h, x⁆`, which `f` commutes with. -/
+/-- *A $`U(A)`-linear map commutes with an element normalizing {lean}`A` as soon as it does on a
+generating set.* Let $`U(A)` act on {lean}`M` and {lean}`N` through the bracket, and let $`h \in L`
+normalize the Lie subalgebra {lean}`A`. A $`U(A)`-linear map $`f : M \to N` with
+{lean}`f ⁅h, m⁆ = ⁅h, f m⁆` for {lean}`m` in a set generating {lean}`M` over $`U(A)` satisfies it
+for every {lean}`m`: moving {lean}`h` past a generator $`x` of $`U(A)` costs the generator
+$`[h, x]`, which {lean}`f` commutes with. -/
 theorem _root_.LinearMap.map_lie_of_span_eq_top (f : M →ₗ[_root_.UniversalEnvelopingAlgebra R A] N)
     (hM : ∀ (x : A) (m : M), _root_.UniversalEnvelopingAlgebra.ι R x • m = ⁅(x : L), m⁆)
     (hN : ∀ (x : A) (n : N), _root_.UniversalEnvelopingAlgebra.ι R x • n = ⁅(x : L), n⁆)

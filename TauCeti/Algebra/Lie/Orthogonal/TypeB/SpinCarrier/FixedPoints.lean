@@ -7,42 +7,45 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Frobenius
 public import TauCeti.FieldTheory.Finite.SepClosedSubfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-fixed points of the full-weight type-B spin carrier
 
-`TauCeti.TypeBSpinCarrier.frobenius n p k A` is the `p ^ k`-power Frobenius endomorphism of the
-full-weight type-`Bₙ₊₁` spin carrier over a commutative ring `A` of exponential characteristic
-`p`. This file identifies its fixed-point group with the carrier's points over the
-Frobenius-fixed subring:
+{name}`TauCeti.TypeBSpinCarrier.frobenius` applied to $`n`, $`p`, $`k` and $`A` is the $`p^k`-power
+Frobenius endomorphism of the full-weight type-$`B_{n+1}` spin carrier over a commutative ring $`A`
+of exponential characteristic $`p`. This file identifies its fixed-point group with the carrier's
+points over the Frobenius-fixed subring:
 
-```text
+```
 G(A^F) ≃* G(A)^F.
 ```
 
-The underlying map applies the inclusion `A^F → A` to every matrix entry. Its inverse reads the
-entries of a fixed point in `A^F`. Consequently the fixed-point group is finite whenever `A^F` is
-finite; in particular this holds over a field of characteristic `p` for every nonzero Frobenius
+The underlying map applies the inclusion $`A^F \to A` to every matrix entry. Its inverse reads the
+entries of a fixed point in $`A^F`. Consequently the fixed-point group is finite whenever $`A^F` is
+finite; in particular this holds over a field of characteristic $`p` for every nonzero Frobenius
 exponent.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.pointsMulEquivFixedSubgroupFrobenius`: the fixed-point group
+* {forward}`TauCeti.TypeBSpinCarrier.pointsMulEquivFixedSubgroupFrobenius`: the fixed-point group
   equivalence.
-* `TauCeti.TypeBSpinCarrier.coe_pointsMulEquivFixedSubgroupFrobenius_eq_map`: the forward
-  map is the functorial map on carrier points induced by `A^F → A`.
-* `TauCeti.TypeBSpinCarrier.map_pointsMulEquivFixedSubgroupFrobenius_symm_apply`: the inverse
-  map recovers a fixed point after applying that inclusion.
-* `TauCeti.TypeBSpinCarrier.finite_fixedSubgroup_frobenius_of_charP`: the fixed-point group over a
-  field of characteristic `p` is finite for every nonzero exponent.
+* {forward}`TauCeti.TypeBSpinCarrier.coe_pointsMulEquivFixedSubgroupFrobenius_eq_map`: the forward
+  map is the functorial map on carrier points induced by $`A^F \to A`.
+* {forward}`TauCeti.TypeBSpinCarrier.map_pointsMulEquivFixedSubgroupFrobenius_symm_apply`: the
+  inverse map recovers a fixed point after applying that inclusion.
+* {forward}`TauCeti.TypeBSpinCarrier.finite_fixedSubgroup_frobenius_of_charP`: the fixed-point group
+  over a field of characteristic $`p` is finite for every nonzero exponent.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
-The statement and interface parallel the fixed-point descriptions for the full-weight type-`A`,
-type-`C`, and type-`D` carriers.
+The statement and interface parallel the fixed-point descriptions for the full-weight type-$`A`,
+type-$`C`, and type-$`D` carriers.
 -/
 
 public section
@@ -59,9 +62,9 @@ variable (A : Type v) [CommRing A] [ExpChar A p]
 
 /-! ## The fixed points as points over the fixed subring -/
 
-/-- **The Frobenius-fixed points of the full-weight type-`Bₙ₊₁` spin carrier are its points
-over the Frobenius-fixed subring.** For `p` prime, `0 < k`, and `A` an algebraic closure of
-`ZMod p`, this is the group isomorphism `G(𝔽_(p^k)) ≃* G(A)^F`. -/
+/-- *The Frobenius-fixed points of the full-weight type-$`B_{n+1}` spin carrier are its points over
+the Frobenius-fixed subring.* For {lean}`p` prime, $`0 < k`, and {lean}`A` an algebraic closure of
+{lean}`ZMod p`, this is the group isomorphism $`G(\mathbb{F}_{p^k}) \simeq_{*} G(A)^F`. -/
 def pointsMulEquivFixedSubgroupFrobenius :
     points n ↥(frobeniusFixedSubring A p k) ≃*
       ↥(fixedSubgroup (frobenius n p k A)) :=
@@ -142,14 +145,14 @@ theorem map_pointsMulEquivFixedSubgroupFrobenius_symm_apply
 
 /-! ## Finiteness -/
 
-/-- The Frobenius-fixed points of the full-weight type-`Bₙ₊₁` spin carrier form a finite group
+/-- The Frobenius-fixed points of the full-weight type-$`B_{n+1}` spin carrier form a finite group
 whenever the Frobenius-fixed subring is finite. -/
 theorem finite_fixedSubgroup_frobenius [Finite ↥(frobeniusFixedSubring A p k)] :
     Finite ↥(fixedSubgroup (frobenius n p k A)) :=
   .of_equiv _ (pointsMulEquivFixedSubgroupFrobenius n p k A).toEquiv
 
-/-- The Frobenius-fixed points of the full-weight type-`Bₙ₊₁` spin carrier over a field of
-characteristic `p` form a finite group for every nonzero Frobenius exponent. -/
+/-- The Frobenius-fixed points of the full-weight type-$`B_{n+1}` spin carrier over a field of
+characteristic {lean}`p` form a finite group for every nonzero Frobenius exponent. -/
 theorem finite_fixedSubgroup_frobenius_of_charP (K : Type v) [Field K]
     [Fact p.Prime] [CharP K p] (hk : k ≠ 0) :
     Finite ↥(fixedSubgroup (frobenius n p k K)) :=

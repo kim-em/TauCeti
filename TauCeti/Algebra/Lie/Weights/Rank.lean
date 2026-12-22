@@ -15,60 +15,69 @@ import TauCeti.Algebra.Lie.CartanExists
 import TauCeti.Algebra.Lie.Subalgebra.Engel
 import TauCeti.Algebra.Lie.Weights.Basic
 import TauCeti.Algebra.Lie.Weights.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a Lie algebra and the dimension of a Cartan subalgebra
 
-Let `L` be a finite-dimensional Lie algebra over an infinite field, and let `H` be a Cartan
-subalgebra whose action on `L` is triangularizable with linear weights. This file chooses an
-element `h : H` on which no root vanishes and proves that its Engel subalgebra is exactly `H`.
-Mathlib's lower bound on the dimension of each Engel subalgebra then gives
+Let $`L` be a finite-dimensional Lie algebra over an infinite field, and let $`H` be a Cartan
+subalgebra whose action on $`L` is triangularizable with linear weights. This file chooses an
+element $`h \in H` on which no root vanishes and proves that its Engel subalgebra is exactly
+$`H`. Mathlib's lower bound on the dimension of each Engel subalgebra then gives
 
-`LieAlgebra.rank K L ≤ Module.finrank K H`.
+$$`\operatorname{rank}_K L \le \dim_K H.`
 
 The construction has two ingredients. First, finitely many nonzero linear functionals cannot
-cover a vector space over an infinite field, so there is an `h` outside every root hyperplane.
-Second, the generalized Cartan weight spaces span `L`. The generalized zero eigenspace of `ad h`
-therefore receives only the zero weight space: every nonzero weight is a root, and its value at `h`
-is nonzero by construction. The zero root space is the Cartan subalgebra.
+cover a vector space over an infinite field, so there is an $`h` outside every root hyperplane.
+Second, the generalized Cartan weight spaces span $`L`. The generalized zero eigenspace of
+$`\operatorname{ad} h` therefore receives only the zero weight space: every nonzero weight is a
+root, and its value at $`h` is nonzero by construction. The zero root space is the Cartan
+subalgebra.
 
 When the Killing form is non-degenerate and the characteristic is zero the two numbers are equal.
-The coefficient of index `LieAlgebra.rank K L` of the characteristic polynomial of `ad x` is a
-nonzero polynomial function of `x` that is invariant under inner automorphisms, and the conjugates
-of `H` under inner automorphisms are Zariski dense
-(`LieSubalgebra.polynomial_eq_zero_of_intCartan`). So this coefficient is nonzero at some element
-of `H`, whereas for `h ∈ H` the characteristic polynomial of `ad h` is divisible by
-`X ^ finrank K H`.
+The coefficient of index $`\operatorname{rank}_K L` of the characteristic polynomial of
+$`\operatorname{ad} x` is a nonzero polynomial function of $`x` that is invariant under inner
+automorphisms, and the conjugates of $`H` under inner automorphisms are Zariski dense
+({name}`LieSubalgebra.polynomial_eq_zero_of_intCartan`). So this coefficient is nonzero at some
+element of $`H`, whereas for $`h \in H` the characteristic polynomial of $`\operatorname{ad} h`
+is divisible by $`X^{\dim_K H}`.
 
 The equality turns quantities phrased through the rank into root-system data: the exponents
-`(dim L ± rank L) / 2` in Kostant's description of the Clifford algebra of the Killing form are
-exact divisions by the parity identity `dim L = rank L + 2 · #Δ⁺`.
+$`(\dim L \pm \operatorname{rank} L) / 2` in Kostant's description of the Clifford algebra of the
+Killing form are exact divisions by the parity identity
+$`\dim L = \operatorname{rank} L + 2 \cdot |\Delta^+|`.
 
 ## Main results
 
-* `LieSubalgebra.engel_eq_cartan_iff_forall_root_apply_ne_zero`: an element has Engel
-  subalgebra `H` exactly when every root is nonzero on it.
-* `LieSubalgebra.ker_ad_eq_toSubmodule_of_forall_root_apply_ne_zero`: for abelian `H`, an element
-  of `H` on which no root vanishes has centralizer `H`.
-* `LieSubalgebra.exists_engel_eq_cartan`: a Cartan subalgebra is the Engel subalgebra of one of its
-  elements.
-* `LieSubalgebra.rank_le_finrank_cartan`: the rank of `L` is at most the dimension of `H`.
-* `LieSubalgebra.engel_eq_cartan_of_isRegular`: a regular element of `H` has Engel subalgebra `H`.
-* `LieSubalgebra.engel_eq_map_of_isRegular`: if the image `e h` of `h ∈ H` under an automorphism
-  `e` is regular, then its Engel subalgebra is `e H`.
-* `LieSubalgebra.rank_eq_finrank_cartan`: for non-degenerate Killing form in characteristic zero,
-  the rank of `L` is the dimension of every splitting Cartan subalgebra.
-* `LieSubalgebra.finrank_eq_rank_add_two_mul_card_isPos`: the parity identity
-  `dim L = rank L + 2 · #Δ⁺`.
-* `TauCeti.rank_eq_one_of_finrank_eq_three`: over an algebraically closed field of characteristic
-  zero, a three-dimensional Lie algebra with non-degenerate Killing form has rank one.
+* {forward}`LieSubalgebra.engel_eq_cartan_iff_forall_root_apply_ne_zero`: an element has Engel
+  subalgebra $`H` exactly when every root is nonzero on it.
+* {forward}`LieSubalgebra.ker_ad_eq_toSubmodule_of_forall_root_apply_ne_zero`: for abelian $`H`,
+  an element of $`H` on which no root vanishes has centralizer $`H`.
+* {forward}`LieSubalgebra.exists_engel_eq_cartan`: a Cartan subalgebra is the Engel subalgebra of
+  one of its elements.
+* {forward}`LieSubalgebra.rank_le_finrank_cartan`: the rank of $`L` is at most the dimension of
+  $`H`.
+* {forward}`LieSubalgebra.engel_eq_cartan_of_isRegular`: a regular element of $`H` has Engel
+  subalgebra $`H`.
+* {forward}`LieSubalgebra.engel_eq_map_of_isRegular`: if the image $`e(h)` of $`h \in H` under an
+  automorphism $`e` is regular, then its Engel subalgebra is $`e(H)`.
+* {forward}`LieSubalgebra.rank_eq_finrank_cartan`: for non-degenerate Killing form in
+  characteristic zero, the rank of $`L` is the dimension of every splitting Cartan subalgebra.
+* {forward}`LieSubalgebra.finrank_eq_rank_add_two_mul_card_isPos`: the parity identity
+  $`\dim L = \operatorname{rank} L + 2 \cdot |\Delta^+|`.
+* {forward}`TauCeti.rank_eq_one_of_finrank_eq_three`: over an algebraically closed field of
+  characteristic zero, a three-dimensional Lie algebra with non-degenerate Killing form has rank
+  one.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Springer GTM 9
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Springer GTM 9
   (1972), §15.1--15.3, and §23.1 for the density of the conjugates of a Cartan subalgebra.
-* B. Kostant, *Clifford algebra analogue of the Hopf-Koszul-Samelson theorem, the ρ-decomposition
-  C(g) = End V_ρ ⊗ C(P), and the g-module structure of ⋀g*, Adv. Math. 125 (1997).
+* B. Kostant, _Clifford algebra analogue of the Hopf-Koszul-Samelson theorem, the ρ-decomposition
+  $`C(\mathfrak{g}) = \operatorname{End} V_\rho \otimes C(P)`, and the $`\mathfrak{g}`-module
+  structure of $`\bigwedge \mathfrak{g}`_, Adv. Math. 125 (1997).
 -/
 
 public section
@@ -111,8 +120,9 @@ theorem engel_eq_cartan_iff_forall_root_apply_ne_zero {h : H}
       exact hh χ (by simpa [LieSubalgebra.root] using hχ) hχh
     rw [hχ.eq]
 
-/-- **The centralizer of an element of `H` at which no root vanishes is `H`**, when `H` is abelian:
-the centralizer lies in the Engel subalgebra, which is `H`, and `H` commutes with its elements. -/
+/-- *The centralizer of an element of {lean}`H` at which no root vanishes is {lean}`H`*, when
+{lean}`H` is abelian: the centralizer lies in the Engel subalgebra, which is {lean}`H`, and
+{lean}`H` commutes with its elements. -/
 theorem ker_ad_eq_toSubmodule_of_forall_root_apply_ne_zero [IsLieAbelian H]
     [LieModule.IsTriangularizable K H L] {h : H} (hh : ∀ α ∈ H.root, (α : H → K) h ≠ 0) :
     LinearMap.ker (ad K L (h : L)) = H.toSubmodule := by
@@ -123,7 +133,7 @@ theorem ker_ad_eq_toSubmodule_of_forall_root_apply_ne_zero [IsLieAbelian H]
   · rw [LinearMap.mem_ker, ad_apply]
     exact LieSubalgebra.lie_eq_zero_of_mem (Subtype.prop _) hy
 
-/-- **Every Cartan subalgebra is the Engel subalgebra of one of its elements** when its action has
+/-- *Every Cartan subalgebra is the Engel subalgebra of one of its elements* when its action has
 linear weights and is triangularizable over an infinite field. -/
 theorem exists_engel_eq_cartan [Infinite K] [LieModule.LinearWeights K H L]
     [LieModule.IsTriangularizable K H L] :
@@ -131,7 +141,7 @@ theorem exists_engel_eq_cartan [Infinite K] [LieModule.LinearWeights K H L]
   obtain ⟨h, hh⟩ := exists_forall_root_apply_ne_zero H
   exact ⟨h, (H.engel_eq_cartan_iff_forall_root_apply_ne_zero).mpr hh⟩
 
-/-- **The rank is at most the dimension of a Cartan subalgebra** whose action has linear weights
+/-- *The rank is at most the dimension of a Cartan subalgebra* whose action has linear weights
 and is triangularizable, over an infinite field. -/
 theorem rank_le_finrank_cartan [Infinite K] [LieModule.LinearWeights K H L]
     [LieModule.IsTriangularizable K H L] :
@@ -140,8 +150,9 @@ theorem rank_le_finrank_cartan [Infinite K] [LieModule.LinearWeights K H L]
   rw [← hh]
   exact LieAlgebra.rank_le_finrank_engel K (h : L)
 
-/-- **A regular element of a Cartan subalgebra has Engel subalgebra equal to it.** If `h ∈ H` is
-regular in `L`, in the sense of `LieAlgebra.IsRegular`, then the Engel subalgebra of `h` is `H`. -/
+/-- *A regular element of a Cartan subalgebra has Engel subalgebra equal to it.* If $`h \in H` is
+regular in {lean}`L`, in the sense of {name}`LieAlgebra.IsRegular`, then the Engel subalgebra of
+{lean}`h` is {lean}`H`. -/
 theorem engel_eq_cartan_of_isRegular [Infinite K] [LieModule.LinearWeights K H L]
     [LieModule.IsTriangularizable K H L] {h : H} (hh : LieAlgebra.IsRegular K (h : L)) :
     LieSubalgebra.engel K (h : L) = H := by
@@ -150,9 +161,9 @@ theorem engel_eq_cartan_of_isRegular [Infinite K] [LieModule.LinearWeights K H L
   exact ((LieAlgebra.isRegular_iff_finrank_engel_eq_rank K _).mp hh).trans_le
     (rank_le_finrank_cartan H)
 
-/-- **Transport of Cartan subalgebras along regular elements.** If the image `e h` of an element
-`h` of a Cartan subalgebra `H` under a Lie algebra automorphism `e` is regular, then its Engel
-subalgebra is `e H`. -/
+/-- *Transport of Cartan subalgebras along regular elements.* If the image {lean}`e h` of an element
+{lean}`h` of a Cartan subalgebra {lean}`H` under a Lie algebra automorphism {lean}`e` is regular,
+then its Engel subalgebra is {lean}`H.map e.toLieHom`. -/
 theorem engel_eq_map_of_isRegular [Infinite K] [LieModule.LinearWeights K H L]
     [LieModule.IsTriangularizable K H L] (e : L ≃ₗ⁅K⁆ L) {h : L} (hh : h ∈ H)
     (hx : LieAlgebra.IsRegular K (e h)) :
@@ -164,9 +175,9 @@ theorem engel_eq_map_of_isRegular [Infinite K] [LieModule.LinearWeights K H L]
     exact (LieSubalgebra.equivMapOfInjective _ _ e.injective).toLinearEquiv.finrank_eq
   rw [← e.map_engel, engel_eq_cartan_of_isRegular H hreg]
 
-/-- **The dimension of a splitting Cartan subalgebra is at most the rank**, for a Lie algebra with
+/-- *The dimension of a splitting Cartan subalgebra is at most the rank*, for a Lie algebra with
 non-degenerate Killing form over a field of characteristic zero. This is the converse of
-`LieSubalgebra.rank_le_finrank_cartan`. -/
+{name}`LieSubalgebra.rank_le_finrank_cartan`. -/
 theorem finrank_cartan_le_rank [CharZero K] [IsKilling K L] [LieModule.IsTriangularizable K H L] :
     finrank K H ≤ LieAlgebra.rank K L := by
   classical
@@ -185,16 +196,17 @@ theorem finrank_cartan_le_rank [CharZero K] [IsKilling K L] [LieModule.IsTriangu
   simp only [LieHom.coe_toLinearMap, hconj]
   exact Polynomial.coeff_eq_zero_of_lt_natTrailingDegree (hlt.trans_le hH)
 
-/-- **The rank is the dimension of a splitting Cartan subalgebra.** For a Lie algebra with
-non-degenerate Killing form over a field of characteristic zero, `LieAlgebra.rank K L`, which is
-defined through the characteristic polynomial of a generic `ad x`, equals `finrank K H` for every
-splitting Cartan subalgebra `H`. In particular all such `H` have the same dimension. -/
+/-- *The rank is the dimension of a splitting Cartan subalgebra.* For a Lie algebra with
+non-degenerate Killing form over a field of characteristic zero, {lean}`LieAlgebra.rank K L`, which
+is defined through the characteristic polynomial of a generic {forward_lean}`ad x`, equals
+{lean}`finrank K H` for every splitting Cartan subalgebra {lean}`H`. In particular all such
+{lean}`H` have the same dimension. -/
 theorem rank_eq_finrank_cartan [CharZero K] [IsKilling K L] [LieModule.IsTriangularizable K H L] :
     LieAlgebra.rank K L = finrank K H :=
   (H.rank_le_finrank_cartan).antisymm H.finrank_cartan_le_rank
 
-/-- **The parity identity `d = l + 2 · #Δ⁺` in terms of the rank.** It makes the divisions in the
-exponents `(dim L ± rank L) / 2` exact. -/
+/-- *The parity identity $`d = l + 2 \cdot \#\Delta^+` in terms of the rank.* It makes the divisions
+in the exponents $`(\dim L \pm \operatorname{rank} L) / 2` exact. -/
 theorem finrank_eq_rank_add_two_mul_card_isPos [CharZero K] [IsKilling K L]
     [LieModule.IsTriangularizable K H L] (b : (IsKilling.rootSystem H).Base)
     [DecidablePred b.IsPos] :
@@ -212,7 +224,7 @@ open LieAlgebra LieModule Module
 variable {K L : Type*} [Field K] [CharZero K] [IsAlgClosed K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [IsKilling K L]
 
-/-- **A three-dimensional Lie algebra with non-degenerate Killing form has rank one**, over an
+/-- *A three-dimensional Lie algebra with non-degenerate Killing form has rank one*, over an
 algebraically closed field of characteristic zero. -/
 theorem rank_eq_one_of_finrank_eq_three (h : finrank K L = 3) : LieAlgebra.rank K L = 1 := by
   obtain ⟨H, _, ⟨b⟩⟩ := exists_isCartanSubalgebra_base K L

@@ -7,22 +7,28 @@ module
 
 public import Mathlib.Algebra.Lie.Prod
 public import Mathlib.Algebra.Lie.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals of a product of Lie algebras
 
-For Lie algebras `L` and `L'`, this file records some facts about the ideals of `L × L'`.
+For Lie algebras $`L` and $`L'`, this file records some facts about the ideals of $`L \times L'`.
 
 ## Main results
 
-* `LieIdeal.isAtom_comap_inf_ker`: if `f : M → L` maps `ker g` onto `L` and `ker f ⊓ ker g = ⊥`,
-  then a simple ideal `I` of `L` gives the simple ideal `f⁻¹(I) ⊓ ker g` of `M`.
-* `LieIdeal.isAtom_comap_fst_inf_ker_snd`, `LieIdeal.isAtom_comap_snd_inf_ker_fst`: a simple
-  ideal `I` of `L` gives the simple ideal `I × 0` of `L × L'`, and likewise `0 × I'`.
-* `LieIdeal.comap_fst_inf_comap_snd_le_iff`: the product ideal `I × I'` lies in an ideal `X` of
-  `L × L'` exactly when `I × 0` and `0 × I'` do.
-* `LieIdeal.comap_fst_inf_comap_snd_sup_eq_top`: if `A ⊔ B = ⊤` in `L` and `A' ⊔ B' = ⊤` in `L'`,
-  then `(A × A') ⊔ (B × B') = ⊤` in `L × L'`.
+* {forward}`LieIdeal.isAtom_comap_inf_ker`: if $`f : M \to L` maps $`\ker g` onto $`L` and
+  $`\ker f \sqcap \ker g = \bot`, then a simple ideal $`I` of $`L` gives the simple ideal
+  $`f^{-1}(I) \sqcap \ker g` of $`M`.
+* {forward}`LieIdeal.isAtom_comap_fst_inf_ker_snd`,
+  {forward}`LieIdeal.isAtom_comap_snd_inf_ker_fst`: a simple ideal $`I` of $`L` gives the simple
+  ideal $`I \times 0` of $`L \times L'`, and likewise $`0 \times I'`.
+* {forward}`LieIdeal.comap_fst_inf_comap_snd_le_iff`: the product ideal $`I \times I'` lies in an
+  ideal $`X` of $`L \times L'` exactly when $`I \times 0` and $`0 \times I'` do.
+* {forward}`LieIdeal.comap_fst_inf_comap_snd_sup_eq_top`: if $`A \sqcup B = \top` in $`L` and
+  $`A' \sqcup B' = \top` in $`L'`, then $`(A \times A') \sqcup (B \times B') = \top` in
+  $`L \times L'`.
 -/
 
 public section
@@ -32,8 +38,9 @@ namespace LieIdeal
 variable {R M L L' : Type*} [CommRing R] [LieRing M] [LieAlgebra R M] [LieRing L]
   [LieAlgebra R L] [LieRing L'] [LieAlgebra R L']
 
-/-- If every element of `L` is `f p` for some `p ∈ ker g`, and `ker f ⊓ ker g = ⊥`, then a simple
-ideal `I` of `L` gives the simple ideal `f⁻¹(I) ⊓ ker g` of `M`. -/
+/-- If every element of {lean}`L` is $`f(p)` for some $`p \in \ker g`, and
+$`\ker f \sqcap \ker g = \bot`, then a simple ideal {lean}`I` of {lean}`L` gives the simple ideal
+$`f^{-1}(I) \sqcap \ker g` of {lean}`M`. -/
 theorem isAtom_comap_inf_ker {f : M →ₗ⁅R⁆ L} {g : M →ₗ⁅R⁆ L'}
     (hf : ∀ x, ∃ p, f p = x ∧ g p = 0) (hfg : ∀ p, f p = 0 → g p = 0 → p = 0)
     {I : LieIdeal R L} (hI : IsAtom I) : IsAtom (I.comap f ⊓ g.ker) := by
@@ -60,18 +67,19 @@ theorem isAtom_comap_inf_ker {f : M →ₗ⁅R⁆ L} {g : M →ₗ⁅R⁆ L'}
       · rw [map_sub, LieHom.mem_ker.mp hpg, hJg q q.property, sub_self]
     exact hpq ▸ q.property
 
-/-- A simple ideal `I` of `L` gives the simple ideal `I × 0` of `L × L'`. -/
+/-- A simple ideal {lean}`I` of {lean}`L` gives the simple ideal $`I \times 0` of $`L \times L'`. -/
 theorem isAtom_comap_fst_inf_ker_snd {I : LieIdeal R L} (hI : IsAtom I) :
     IsAtom (I.comap (LieHom.fst R L L') ⊓ (LieHom.snd R L L').ker) :=
   isAtom_comap_inf_ker (fun x ↦ ⟨(x, 0), rfl, rfl⟩) (fun _ h₁ h₂ ↦ Prod.ext h₁ h₂) hI
 
-/-- A simple ideal `I'` of `L'` gives the simple ideal `0 × I'` of `L × L'`. -/
+/-- A simple ideal {lean}`I'` of {lean}`L'` gives the simple ideal $`0 \times I'` of $`L \times L'`.
+-/
 theorem isAtom_comap_snd_inf_ker_fst {I' : LieIdeal R L'} (hI' : IsAtom I') :
     IsAtom (I'.comap (LieHom.snd R L L') ⊓ (LieHom.fst R L L').ker) :=
   isAtom_comap_inf_ker (fun x ↦ ⟨(0, x), rfl, rfl⟩) (fun _ h₁ h₂ ↦ Prod.ext h₂ h₁) hI'
 
-/-- The product ideal `I × I'` lies in an ideal `X` of `L × L'` exactly when `I × 0` and `0 × I'`
-do. -/
+/-- The product ideal $`I \times I'` lies in an ideal {lean}`X` of $`L \times L'` exactly when
+$`I \times 0` and $`0 \times I'` do. -/
 theorem comap_fst_inf_comap_snd_le_iff {X : LieIdeal R (L × L')} {I : LieIdeal R L}
     {I' : LieIdeal R L'} :
     I.comap (LieHom.fst R L L') ⊓ I'.comap (LieHom.snd R L L') ≤ X ↔
@@ -84,8 +92,9 @@ theorem comap_fst_inf_comap_snd_le_iff {X : LieIdeal R (L × L')} {I : LieIdeal 
   obtain ⟨hp₁, hp₂⟩ := (LieSubmodule.mem_inf ..).mp hp
   simpa using X.add_mem (h (LieIdeal.mem_comap.mp hp₁)) (h' (LieIdeal.mem_comap.mp hp₂))
 
-/-- If `A ⊔ B = ⊤` in `L` and `A' ⊔ B' = ⊤` in `L'`, then the product ideals `A × A'` and `B × B'`
-of `L × L'` also have supremum `⊤`. -/
+/-- If $`A \sqcup B = \top` in {lean}`L` and $`A' \sqcup B' = \top` in {lean}`L'`, then the product
+ideals $`A \times A'` and $`B \times B'` of $`L \times L'` also have supremum
+{lean}`(⊤ : LieIdeal R (L × L'))`. -/
 theorem comap_fst_inf_comap_snd_sup_eq_top {A B : LieIdeal R L} {A' B' : LieIdeal R L'}
     (h : A ⊔ B = ⊤) (h' : A' ⊔ B' = ⊤) :
     A.comap (LieHom.fst R L L') ⊓ A'.comap (LieHom.snd R L L') ⊔

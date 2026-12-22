@@ -10,34 +10,40 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.Algebra.Module.Projective
 
 import TauCeti.Algebra.Module.CharacterModule.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character module of a left module over a noncommutative ring
 
-The character module `M⁺ = Hom_ℤ(M, ℚ / ℤ)` of a left `A`-module `M` is a right `A`-module, that is,
-an `Aᵐᵒᵖ`-module. Mathlib's `CharacterModule` carries an action only of a commutative ring, so this
-file supplies the right action and the part of Lambek's duality between flat and injective modules
-that makes sense without a tensor product over `A`: the character module of a projective module is
-injective, and conversely a finitely presented module with injective character module is projective.
-This is what lets one compare projective dimensions of left modules with injective dimensions of
-right modules, and so left with right global dimension.
+The character module $`M^+ = \operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q} / \mathbb{Z})` of a left
+$`A`-module $`M` is a right $`A`-module, that is, an $`A^{mop}`-module. Mathlib's
+{name}`CharacterModule` carries an action only of a commutative ring, so this file supplies the
+right action and the part of Lambek's duality between flat and injective modules that makes sense
+without a tensor product over $`A`: the character module of a projective module is injective, and
+conversely a finitely presented module with injective character module is projective. This is what
+lets one compare projective dimensions of left modules with injective dimensions of right modules,
+and so left with right global dimension.
 
 ## Main definitions
 
-* `CharacterModule.instModuleMulOpposite`: the scoped `Aᵐᵒᵖ`-module structure on `M⁺`.
-* `CharacterModule.opDual`: the `Aᵐᵒᵖ`-linear map on character modules induced by an `A`-linear map.
+* {forward}`CharacterModule.instModuleMulOpposite`: the scoped $`A^{mop}`-module structure on
+  $`M^+`.
+* {forward}`CharacterModule.opDual`: the $`A^{mop}`-linear map on character modules induced by an
+  $`A`-linear map.
 
 ## Main results
 
-* `CharacterModule.exact_opDual`: taking character modules is exact.
-* `CharacterModule.injective_of_projective`: the character module of a projective module is
+* {forward}`CharacterModule.exact_opDual`: taking character modules is exact.
+* {forward}`CharacterModule.injective_of_projective`: the character module of a projective module is
   injective.
-* `CharacterModule.injective_iff_projective`: a finitely presented module is projective exactly when
-  its character module is injective.
+* {forward}`CharacterModule.injective_iff_projective`: a finitely presented module is projective
+  exactly when its character module is injective.
 
 ## References
 
-* J. Lambek, *A module is flat if and only if its character module is injective*, Canad. Math. Bull.
+* J. Lambek, _A module is flat if and only if its character module is injective_, Canad. Math. Bull.
   7 (1964), 237–243.
 -/
 
@@ -52,9 +58,10 @@ namespace CharacterModule
 variable {A : Type u} [Ring A]
 variable {M : Type v} [AddCommGroup M] [Module A M] {N : Type w} [AddCommGroup N] [Module A N]
 
-/-- The character module `Hom_ℤ(M, ℚ / ℤ)` of a left `A`-module `M` is a right `A`-module, by
-`(χ · a) m = χ (a m)`. This instance is scoped: over a commutative ring it would compete with
-Mathlib's action on the character module of an `Aᵐᵒᵖ`-module. -/
+/-- The character module $`\operatorname{Hom}_{\mathbb{Z}}(M, \mathbb{Q} / \mathbb{Z})` of a left
+{lean}`A`-module {lean}`M` is a right {lean}`A`-module, by `(χ · a) m = χ (a m)`. This instance is
+scoped: over a commutative ring it would compete with Mathlib's action on the character module of an
+$`A^{mop}`-module. -/
 scoped instance instModuleMulOpposite : Module Aᵐᵒᵖ (CharacterModule M) :=
   inferInstanceAs (Module Aᵈᵐᵃ (M →+ AddCircle (1 : ℚ)))
 
@@ -63,14 +70,14 @@ scoped instance instModuleMulOpposite : Module Aᵐᵒᵖ (CharacterModule M) :=
 theorem mulOpposite_smul_apply (a : Aᵐᵒᵖ) (χ : CharacterModule M) (m : M) :
     (a • χ) m = χ (a.unop • m) := (rfl)
 
-/-- The map `N⁺ → M⁺` of right `A`-modules induced by a map `f : M → N` of left `A`-modules, given
-by precomposition with `f`. -/
+/-- The map $`N^+ \to M^+` of right {lean}`A`-modules induced by a map $`f : M \to N` of left
+{lean}`A`-modules, given by precomposition with {lean}`f`. -/
 def opDual (f : M →ₗ[A] N) : CharacterModule N →ₗ[Aᵐᵒᵖ] CharacterModule M where
   toFun χ := AddMonoidHom.comp χ f.toAddMonoidHom
   map_add' _ _ := rfl
   map_smul' a χ := DFunLike.ext _ _ fun m ↦ congrArg χ (f.map_smul a.unop m).symm
 
-/-- `opDual f` is precomposition with `f`. -/
+/-- {lean}`opDual f` is precomposition with {lean}`f`. -/
 @[simp]
 theorem opDual_apply (f : M →ₗ[A] N) (χ : CharacterModule N) (m : M) :
     opDual f χ m = χ (f m) := (rfl)
@@ -96,8 +103,8 @@ theorem opDual_injective_of_surjective (f : M →ₗ[A] N) (hf : Function.Surjec
   obtain ⟨m, rfl⟩ := hf n
   exact DFunLike.congr_fun h m
 
-/-- An injection of left modules induces a surjection of character modules, since `ℚ / ℤ` is
-divisible. -/
+/-- An injection of left modules induces a surjection of character modules, since
+$`\mathbb{Q} / \mathbb{Z}` is divisible. -/
 theorem opDual_surjective_of_injective (f : M →ₗ[A] N) (hf : Function.Injective f) :
     Function.Surjective (opDual f) := fun χ ↦ by
   obtain ⟨χ', hχ'⟩ :=
@@ -105,8 +112,8 @@ theorem opDual_surjective_of_injective (f : M →ₗ[A] N) (hf : Function.Inject
       f.toAddMonoidHom hf χ
   exact ⟨χ', hχ'⟩
 
-/-- Taking character modules is exact: an exact sequence `K → M → N` of left modules induces an
-exact sequence `N⁺ → M⁺ → K⁺` of right modules. -/
+/-- Taking character modules is exact: an exact sequence $`K \to M \to N` of left modules induces an
+exact sequence $`N^+ \to M^+ \to K^+` of right modules. -/
 theorem exact_opDual {K : Type*} [AddCommGroup K] [Module A K] {i : K →ₗ[A] M} {f : M →ₗ[A] N}
     (h : Function.Exact i f) : Function.Exact (opDual f) (opDual i) := by
   intro χ
@@ -160,8 +167,8 @@ theorem injective_of_projective {P : Type v} [AddCommGroup P] [Module A P]
                (DFunLike.congr_fun (h.map_smul a.unop p) y).symm },
       fun x ↦ DFunLike.ext _ _ fun p ↦ DFunLike.congr_fun (LinearMap.congr_fun hh p) x⟩
 
-/-- A finitely generated submodule `L` of a finite free module is a direct summand as soon as the
-restriction of characters to `L` has an `Aᵐᵒᵖ`-linear section. -/
+/-- A finitely generated submodule {lean}`L` of a finite free module is a direct summand as soon as
+the restriction of characters to {lean}`L` has an $`A^{mop}`-linear section. -/
 private theorem exists_comp_subtype_eq_id_of_section {n : ℕ} {L : Submodule A (Fin n → A)}
     (hL : L.FG) (σ : CharacterModule L →ₗ[Aᵐᵒᵖ] CharacterModule (Fin n → A))
     (hσ : ∀ (χ : CharacterModule L) (x : L), σ χ x = χ x) :
@@ -212,7 +219,7 @@ private theorem exists_comp_subtype_eq_id_of_section {n : ℕ} {L : Submodule A 
     simpa [φ, Fintype.linearCombination_apply, Φ] using this
   exact LinearMap.eqOn_span hEq (hr ▸ x.property)
 
-/-- **A finitely presented module with injective character module is projective.** -/
+/-- *A finitely presented module with injective character module is projective.* -/
 theorem projective_of_injective [Small.{v} A] [Module.FinitePresentation A M]
     [Module.Injective Aᵐᵒᵖ (CharacterModule M)] : Module.Projective A M := by
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' A M

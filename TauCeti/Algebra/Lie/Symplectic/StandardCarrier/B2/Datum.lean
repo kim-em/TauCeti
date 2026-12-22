@@ -9,56 +9,64 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Datum
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Torus.Basic
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Pinned
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-two symplectic Chevalley datum of type B₂
 
-Pulling the four-dimensional standard symplectic representation `TauCeti.SpStd.rep 1` back along
-`TauCeti.SpStd.b2PinnedLieEquiv` makes the standard rational module `(Fin 2 ⊕ Fin 2) → ℚ` and its
-coordinate `ℤ`-lattice `TauCeti.SpStd.lattice 1` an admissible faithful representation of the
-pinned rational Lie algebra of type `B₂`. Reading the four coordinate weights across the Bourbaki
-node swap `TauCeti.lengthPermRankTwo` gives a full-weight Chevalley datum
-`TauCeti.SpStd.b2ChevalleyDatum` for `TauCeti.DynkinType.B 2`.
+Pulling the four-dimensional standard symplectic representation {lean}`TauCeti.SpStd.rep 1` back
+along {name}`TauCeti.SpStd.b2PinnedLieEquiv` makes the standard rational module
+{lean}`(Fin 2 ⊕ Fin 2) → ℚ` and its coordinate $`\mathbb{Z}`-lattice {lean}`TauCeti.SpStd.lattice 1`
+an admissible faithful representation of the pinned rational Lie algebra of type $`B_2`. Reading the
+four coordinate weights across the Bourbaki node swap {name}`TauCeti.lengthPermRankTwo` gives a
+full-weight Chevalley datum {forward}`TauCeti.SpStd.b2ChevalleyDatum` for
+{lean}`TauCeti.DynkinType.B 2`.
 
-Because the four weights `(0, ±1)` and `(±1, ∓1)` span the entire fundamental-weight lattice
-`Fin (DynkinType.B 2).rank → ℤ`, the chosen basis of `b2ChevalleyDatum.weightLattice` is the
-standard basis of fundamental weights, the coordinate weights equal `b2BasisWeight` with no
-lattice-index correction, and `fullWeightTorusRestriction` is the identity on torus parameters.
-This file constructs the datum and its weight-lattice coordinates; the comparison of its integral
-group scheme and point functor with `TauCeti.SpStd.groupScheme 1` and `TauCeti.SpStd.points 1` is
-proved in `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Realization`.
+Because the four weights $`(0, \pm1)` and $`(\pm1, \mp1)` span the entire fundamental-weight lattice
+{forward_lean (ns := TauCeti.SpStd)}`Fin (DynkinType.B 2).rank → ℤ`, the chosen basis of
+{forward_lean (ns := TauCeti.SpStd)}`b2ChevalleyDatum.weightLattice` is the standard basis of
+fundamental weights, the coordinate weights equal
+{forward (full := TauCeti.SpStd.b2BasisWeight)}`b2BasisWeight` with no lattice-index correction, and
+{name (full := TauCeti.DynkinType.ChevalleyDatum.fullWeightTorusRestriction)}`fullWeightTorusRestriction`
+is the identity on torus parameters. This file constructs the datum and its weight-lattice
+coordinates; the comparison of its integral group scheme and point functor with the integral group
+scheme of the standard symplectic group at rank $`1` and the point functor of the standard
+symplectic group at rank $`1` is proved in
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.B2.Realization`.
 
 ## Main definitions
 
-* `TauCeti.SpStd.b2PinnedRepresentation`: the enveloping-algebra representation of the pinned `B₂`
-  Lie algebra on the four-dimensional symplectic module.
-* `TauCeti.SpStd.b2Weight` and `TauCeti.SpStd.b2BasisWeight`: the coordinate weights of the
-  standard symplectic basis, read in Bourbaki `B₂` fundamental-weight coordinates.
-* `TauCeti.SpStd.b2ChevalleyDatum`: the full-weight Chevalley datum of type `B₂` on the
+* {forward}`TauCeti.SpStd.b2PinnedRepresentation`: the enveloping-algebra representation of the
+  pinned $`B_2` Lie algebra on the four-dimensional symplectic module.
+* {forward}`TauCeti.SpStd.b2Weight` and {forward}`TauCeti.SpStd.b2BasisWeight`: the coordinate
+  weights of the standard symplectic basis, read in Bourbaki $`B_2` fundamental-weight coordinates.
+* {forward}`TauCeti.SpStd.b2ChevalleyDatum`: the full-weight Chevalley datum of type $`B_2` on the
   four-dimensional symplectic lattice.
 
 ## Main results
 
-* `TauCeti.SpStd.b2PinnedRepresentation_ι_injective`: faithfulness of the four-dimensional
-  representation on the pinned `B₂` Lie algebra.
-* `TauCeti.SpStd.b2PinnedRepresentation_kostantForm_mem_lattice`: stability of the standard
-  coordinate lattice under the pinned `B₂` Kostant integral form.
-* `TauCeti.SpStd.span_range_b2BasisWeight_eq_top` and
-  `TauCeti.SpStd.b2ChevalleyDatum_weightLattice`: the weights span the full weight lattice.
-* `TauCeti.SpStd.b2ChevalleyDatum_coordinateWeight`,
-  `TauCeti.SpStd.b2ChevalleyDatum_fullWeightTorusRestriction`, and
-  `TauCeti.SpStd.b2ChevalleyDatum_coordinateRoot`: torus parameters and root characters act
+* {forward}`TauCeti.SpStd.b2PinnedRepresentation_ι_injective`: faithfulness of the four-dimensional
+  representation on the pinned $`B_2` Lie algebra.
+* {forward}`TauCeti.SpStd.b2PinnedRepresentation_kostantForm_mem_lattice`: stability of the standard
+  coordinate lattice under the pinned $`B_2` Kostant integral form.
+* {forward}`TauCeti.SpStd.span_range_b2BasisWeight_eq_top` and
+  {forward}`TauCeti.SpStd.b2ChevalleyDatum_weightLattice`: the weights span the full weight lattice.
+* {forward}`TauCeti.SpStd.b2ChevalleyDatum_coordinateWeight`,
+  {forward}`TauCeti.SpStd.b2ChevalleyDatum_fullWeightTorusRestriction`, and
+  {forward}`TauCeti.SpStd.b2ChevalleyDatum_coordinateRoot`: torus parameters and root characters act
   without lattice-index adjustment.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plates II and III.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2 and 3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plates II and III.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2 and 3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
 The datum assembly and full-weight character-lattice equations adapt
-`TauCeti.Algebra.Lie.G2.ShortRoot.Datum` and
-`TauCeti.Algebra.Lie.E6.DoubledMinuscule.Datum`.
+{module -checked}`TauCeti.Algebra.Lie.G2.ShortRoot.Datum` and
+{module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.Datum`.
 -/
 
 public section
@@ -71,23 +79,23 @@ universe v
 
 noncomputable section
 
-/-- The standard four-dimensional representation of the pinned rational `B₂` Lie algebra, extended
-to its universal enveloping algebra via `TauCeti.SpStd.b2PinnedLieEquiv`. -/
+/-- The standard four-dimensional representation of the pinned rational $`B_2` Lie algebra, extended
+to its universal enveloping algebra via {name}`TauCeti.SpStd.b2PinnedLieEquiv`. -/
 def b2PinnedRepresentation :
     _root_.UniversalEnvelopingAlgebra ℚ
       ((DynkinType.B 2).lieAlgebra (DynkinType.valid_B.mpr le_rfl)) →ₐ[ℚ]
         Module.End ℚ ((Fin (1 + 1) ⊕ Fin (1 + 1)) → ℚ) :=
   (rep 1).comp (UniversalEnvelopingAlgebra.map ℚ b2PinnedLieEquiv.toLieHom)
 
-/-- `b2PinnedRepresentation` factors `TauCeti.SpStd.rep 1` through the enveloping-algebra map of
-`TauCeti.SpStd.b2PinnedLieEquiv`. -/
+/-- {name}`b2PinnedRepresentation` factors {lean}`TauCeti.SpStd.rep 1` through the
+enveloping-algebra map of {name}`TauCeti.SpStd.b2PinnedLieEquiv`. -/
 theorem b2PinnedRepresentation_def :
     b2PinnedRepresentation =
       (rep 1).comp (UniversalEnvelopingAlgebra.map ℚ b2PinnedLieEquiv.toLieHom) :=
   (rfl)
 
-/-- On an element of the pinned `B₂` Lie algebra, `b2PinnedRepresentation` acts as `rep 1` at the
-corresponding `sp₄` matrix. -/
+/-- On an element of the pinned $`B_2` Lie algebra, {name}`b2PinnedRepresentation` acts as
+{lean}`rep 1` at the corresponding $`sp_4` matrix. -/
 theorem b2PinnedRepresentation_ι
     (x : (DynkinType.B 2).lieAlgebra (DynkinType.valid_B.mpr le_rfl)) :
     b2PinnedRepresentation (_root_.UniversalEnvelopingAlgebra.ι ℚ x) =
@@ -95,8 +103,8 @@ theorem b2PinnedRepresentation_ι
   rw [b2PinnedRepresentation_def, AlgHom.comp_apply, UniversalEnvelopingAlgebra.map_ι,
     LieEquiv.coe_toLieHom]
 
-/-- Applying `b2PinnedRepresentation` on the Lie algebra multiplies a coordinate vector by the
-`4 × 4` symplectic matrix `b2PinnedLieEquiv x`. -/
+/-- Applying {name}`b2PinnedRepresentation` on the Lie algebra multiplies a coordinate vector by the
+$`4 \times 4` symplectic matrix {lean}`b2PinnedLieEquiv x`. -/
 theorem b2PinnedRepresentation_ι_apply
     (x : (DynkinType.B 2).lieAlgebra (DynkinType.valid_B.mpr le_rfl))
     (v : (Fin (1 + 1) ⊕ Fin (1 + 1)) → ℚ) :
@@ -105,7 +113,7 @@ theorem b2PinnedRepresentation_ι_apply
         Matrix (Fin (1 + 1) ⊕ Fin (1 + 1)) (Fin (1 + 1) ⊕ Fin (1 + 1)) ℚ) *ᵥ v := by
   rw [b2PinnedRepresentation_ι, rep_ι_apply]
 
-/-- A pinned `B₂` Cartan generator acts as the standard symplectic Cartan operator at the swapped
+/-- A pinned $`B_2` Cartan generator acts as the standard symplectic Cartan operator at the swapped
 node. -/
 @[simp↓]
 theorem b2PinnedRepresentation_ι_h {ht : (DynkinType.B 2).Valid}
@@ -115,8 +123,8 @@ theorem b2PinnedRepresentation_ι_h {ht : (DynkinType.B 2).Valid}
       rep 1 (_root_.UniversalEnvelopingAlgebra.ι ℚ (cartanGenerator 1 (lengthPermRankTwo i))) := by
   rw [b2PinnedRepresentation_ι, b2PinnedLieEquiv_lieBasis_h]
 
-/-- A pinned `B₂` raising generator acts as the standard symplectic raising operator at the swapped
-node. -/
+/-- A pinned $`B_2` raising generator acts as the standard symplectic raising operator at the
+swapped node. -/
 @[simp↓]
 theorem b2PinnedRepresentation_ι_e {ht : (DynkinType.B 2).Valid}
     (i : Fin (DynkinType.B 2).rank) :
@@ -126,7 +134,7 @@ theorem b2PinnedRepresentation_ι_e {ht : (DynkinType.B 2).Valid}
         (rootGenerator 1 (.inl (lengthPermRankTwo i)))) := by
   rw [b2PinnedRepresentation_ι, b2PinnedLieEquiv_lieBasis_e]
 
-/-- A pinned `B₂` lowering generator acts as the standard symplectic lowering operator at the
+/-- A pinned $`B_2` lowering generator acts as the standard symplectic lowering operator at the
 swapped node. -/
 @[simp↓]
 theorem b2PinnedRepresentation_ι_f {ht : (DynkinType.B 2).Valid}
@@ -137,8 +145,8 @@ theorem b2PinnedRepresentation_ι_f {ht : (DynkinType.B 2).Valid}
         (rootGenerator 1 (.inr (lengthPermRankTwo i)))) := by
   rw [b2PinnedRepresentation_ι, b2PinnedLieEquiv_lieBasis_f]
 
-/-- On the signed simple-root family, `b2PinnedRepresentation` acts as `rep 1` on the signed
-symplectic generators reindexed by `lengthPermRankTwo`. -/
+/-- On the signed simple-root family, {name}`b2PinnedRepresentation` acts as {lean}`rep 1` on the
+signed symplectic generators reindexed by {name}`lengthPermRankTwo`. -/
 @[simp↓]
 theorem b2PinnedRepresentation_ι_rootGenerator {ht : (DynkinType.B 2).Valid}
     (k : Fin (DynkinType.B 2).rank ⊕ Fin (DynkinType.B 2).rank) :
@@ -148,8 +156,8 @@ theorem b2PinnedRepresentation_ι_rootGenerator {ht : (DynkinType.B 2).Valid}
         (rootGenerator 1 (Sum.map lengthPermRankTwo lengthPermRankTwo k))) := by
   rw [b2PinnedRepresentation_ι, b2PinnedLieEquiv_lieBasis_rootGenerator]
 
-/-- **The four-dimensional symplectic representation of the pinned `B₂` Lie algebra is
-faithful.** -/
+/-- *The four-dimensional symplectic representation of the pinned $`B_2` Lie algebra is
+faithful.* -/
 theorem b2PinnedRepresentation_ι_injective :
     Function.Injective fun x : (DynkinType.B 2).lieAlgebra (DynkinType.valid_B.mpr le_rfl) =>
       b2PinnedRepresentation (_root_.UniversalEnvelopingAlgebra.ι ℚ x) := by
@@ -160,8 +168,8 @@ theorem b2PinnedRepresentation_ι_injective :
   have hcol := congrFun (DFunLike.congr_fun hxy (Pi.single b 1)) a
   simpa only [b2PinnedRepresentation_ι_apply, mulVec_single_one, col_apply] using hcol
 
-/-- **The standard coordinate lattice is stable under the Kostant integral form of the pinned `B₂`
-generators.** -/
+/-- *The standard coordinate lattice is stable under the Kostant integral form of the pinned $`B_2`
+generators.* -/
 theorem b2PinnedRepresentation_kostantForm_mem_lattice :
     ∀ u ∈ TauCeti.UniversalEnvelopingAlgebra.kostantForm
         ((DynkinType.B 2).lieBasis (DynkinType.valid_B.mpr le_rfl)).rootGenerator
@@ -185,10 +193,11 @@ theorem b2PinnedRepresentation_kostantForm_mem_lattice :
   rw [← hmap]
   exact Subring.mem_map.mpr ⟨u, hu, rfl⟩
 
-/-! ## Coordinate weights in Bourbaki `B₂` numbering -/
+/-! ## Coordinate weights in Bourbaki $`B_2` numbering -/
 
-/-- The integral weight of a standard symplectic coordinate in Bourbaki `B₂` fundamental-weight
-coordinates, obtained by reindexing `TauCeti.SpStd.weight 1` along `TauCeti.lengthPermRankTwo`. -/
+/-- The integral weight of a standard symplectic coordinate in Bourbaki $`B_2` fundamental-weight
+coordinates, obtained by reindexing {lean}`TauCeti.SpStd.weight 1` along
+{name}`TauCeti.lengthPermRankTwo`. -/
 def b2Weight (a : Fin (1 + 1) ⊕ Fin (1 + 1)) (i : Fin (DynkinType.B 2).rank) : ℤ :=
   weight 1 a (lengthPermRankTwo i)
 
@@ -197,7 +206,8 @@ theorem b2Weight_apply (a : Fin (1 + 1) ⊕ Fin (1 + 1)) (i : Fin (DynkinType.B 
     b2Weight a i = weight 1 a (lengthPermRankTwo i) :=
   (rfl)
 
-/-- `b2Weight` is `weight 1` postcomposed with `LinearEquiv.funCongrLeft ℤ ℤ lengthPermRankTwo`. -/
+/-- {name}`b2Weight` is {lean}`weight 1` postcomposed with
+{lean}`LinearEquiv.funCongrLeft ℤ ℤ lengthPermRankTwo`. -/
 theorem b2Weight_eq_comp_lengthPermRankTwo :
     b2Weight = LinearEquiv.funCongrLeft ℤ ℤ lengthPermRankTwo ∘ weight 1 := by
   funext a
@@ -205,8 +215,8 @@ theorem b2Weight_eq_comp_lengthPermRankTwo :
   rw [Function.comp_apply, LinearEquiv.funCongrLeft_apply, b2Weight_apply]
   exact (LinearMap.funLeft_apply ℤ ℤ lengthPermRankTwo (weight 1 a) i).symm
 
-/-- The integral weight attached to the enumerated coordinate basis `latticeBasis 1` in Bourbaki
-`B₂` fundamental-weight coordinates. -/
+/-- The integral weight attached to the enumerated coordinate basis {lean}`latticeBasis 1` in
+Bourbaki $`B_2` fundamental-weight coordinates. -/
 def b2BasisWeight (a : Fin ((1 + 1) + (1 + 1))) : Fin (DynkinType.B 2).rank → ℤ :=
   b2Weight (finSumFinEquiv.symm a)
 
@@ -219,7 +229,8 @@ theorem b2BasisWeight_apply_apply (a : Fin ((1 + 1) + (1 + 1))) (i : Fin (Dynkin
     b2BasisWeight a i = basisWeight 1 a (lengthPermRankTwo i) := by
   rw [b2BasisWeight_apply, b2Weight_apply, basisWeight_apply]
 
-/-- `b2BasisWeight` applies `LinearEquiv.funCongrLeft ℤ ℤ lengthPermRankTwo` to `basisWeight 1`. -/
+/-- {name}`b2BasisWeight` applies {lean}`LinearEquiv.funCongrLeft ℤ ℤ lengthPermRankTwo` to
+{lean}`basisWeight 1`. -/
 theorem b2BasisWeight_eq_funCongrLeft :
     b2BasisWeight =
       fun a => (LinearEquiv.funCongrLeft ℤ ℤ lengthPermRankTwo).toLinearMap (basisWeight 1 a) := by
@@ -228,8 +239,8 @@ theorem b2BasisWeight_eq_funCongrLeft :
   rw [LinearEquiv.coe_toLinearMap, LinearEquiv.funCongrLeft_apply, b2BasisWeight_apply_apply]
   exact (LinearMap.funLeft_apply ℤ ℤ lengthPermRankTwo (basisWeight 1 a) i).symm
 
-/-- Every standard coordinate vector is a Cartan weight vector of weight `b2Weight a` for the
-pinned `B₂` Cartan generators. -/
+/-- Every standard coordinate vector is a Cartan weight vector of weight {lean}`b2Weight a` for the
+pinned $`B_2` Cartan generators. -/
 theorem isCartanWeightVector_b2PinnedRepresentation_single (a : Fin (1 + 1) ⊕ Fin (1 + 1)) :
     TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector
       ((DynkinType.B 2).lieBasis (DynkinType.valid_B.mpr le_rfl)).h
@@ -239,8 +250,8 @@ theorem isCartanWeightVector_b2PinnedRepresentation_single (a : Fin (1 + 1) ⊕ 
   exact (TauCeti.UniversalEnvelopingAlgebra.isCartanWeightVector_iff _ _).mp
     (isCartanWeightVector_single 1 a) (lengthPermRankTwo i)
 
-/-- Every vector of `latticeBasis 1` is a Cartan weight vector of weight `b2BasisWeight a` for the
-pinned `B₂` Cartan generators. -/
+/-- Every vector of {lean}`latticeBasis 1` is a Cartan weight vector of weight
+{lean}`b2BasisWeight a` for the pinned $`B_2` Cartan generators. -/
 theorem isCartanWeightVector_b2PinnedRepresentation_latticeBasis
     (a : Fin ((1 + 1) + (1 + 1))) :
     TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector
@@ -251,8 +262,8 @@ theorem isCartanWeightVector_b2PinnedRepresentation_latticeBasis
   rw [coe_latticeBasis, b2BasisWeight_apply]
   exact isCartanWeightVector_b2PinnedRepresentation_single (finSumFinEquiv.symm a)
 
-/-- **The four coordinate weights of the symplectic module span the full `B₂` character
-lattice.** -/
+/-- *The four coordinate weights of the symplectic module span the full $`B_2` character
+lattice.* -/
 theorem span_range_b2Weight_eq_top : Submodule.span ℤ (Set.range b2Weight) = ⊤ := by
   let e := LinearEquiv.funCongrLeft ℤ ℤ lengthPermRankTwo
   let w : Fin 2 ⊕ Fin 2 → Fin 2 → ℤ := weight 1
@@ -262,17 +273,17 @@ theorem span_range_b2Weight_eq_top : Submodule.span ℤ (Set.range b2Weight) = �
       LinearEquiv.range]
   exact (congrArg (Submodule.span ℤ ∘ Set.range) b2Weight_eq_comp_lengthPermRankTwo).trans hspan
 
-/-- **The weights of `latticeBasis 1` span the full `B₂` character lattice.** -/
+/-- *The weights of {lean}`latticeBasis 1` span the full $`B_2` character lattice.* -/
 theorem span_range_b2BasisWeight_eq_top : Submodule.span ℤ (Set.range b2BasisWeight) = ⊤ := by
   have h : b2BasisWeight = b2Weight ∘ finSumFinEquiv.symm := funext b2BasisWeight_apply
   rw [h, finSumFinEquiv.symm.surjective.range_comp]
   exact span_range_b2Weight_eq_top
 
-/-! ## The full-weight Chevalley datum of type `B₂` -/
+/-! ## The full-weight Chevalley datum of type $`B_2` -/
 
-/-- **The full-weight Chevalley datum of type `B₂` on the four-dimensional symplectic lattice**,
-with `TauCeti.SpStd.latticeBasis 1` as its weight basis and the fundamental weights of `B₂` as the
-basis of its weight lattice. -/
+/-- *The full-weight Chevalley datum of type $`B_2` on the four-dimensional symplectic lattice*,
+with {lean}`TauCeti.SpStd.latticeBasis 1` as its weight basis and the fundamental weights of $`B_2`
+as the basis of its weight lattice. -/
 -- The carrier, lattice, and dimension are exposed so that dependent equations on representations,
 -- basis vectors, and matrix-valued points match `TauCeti.SpStd` at `n = 1` directly.
 @[expose] def b2ChevalleyDatum :
@@ -295,18 +306,18 @@ basis of its weight lattice. -/
 theorem b2ChevalleyDatum_dim : b2ChevalleyDatum.dim = 4 :=
   (rfl)
 
-/-- The representation of the datum is `TauCeti.SpStd.b2PinnedRepresentation`. -/
+/-- The representation of the datum is {name}`TauCeti.SpStd.b2PinnedRepresentation`. -/
 @[simp]
 theorem b2ChevalleyDatum_representation :
     b2ChevalleyDatum.representation = b2PinnedRepresentation :=
   (rfl)
 
-/-- The admissible lattice of the datum is `(TauCeti.SpStd.lattice 1).toAddSubgroup`. -/
+/-- The admissible lattice of the datum is {lean}`(TauCeti.SpStd.lattice 1).toAddSubgroup`. -/
 @[simp]
 theorem b2ChevalleyDatum_lattice : b2ChevalleyDatum.lattice = (lattice 1).toAddSubgroup :=
   (rfl)
 
-/-- The weight basis of the datum is `TauCeti.SpStd.latticeBasis 1`. -/
+/-- The weight basis of the datum is {lean}`TauCeti.SpStd.latticeBasis 1`. -/
 @[simp]
 theorem b2ChevalleyDatum_basis : b2ChevalleyDatum.basis = latticeBasis 1 :=
   (rfl)
@@ -318,24 +329,25 @@ theorem coe_b2ChevalleyDatum_basis (a : Fin ((1 + 1) + (1 + 1))) :
       Pi.single (finSumFinEquiv.symm a) 1 :=
   coe_latticeBasis 1 a
 
-/-- The basis weights of the datum are `TauCeti.SpStd.b2BasisWeight`. -/
+/-- The basis weights of the datum are {name}`TauCeti.SpStd.b2BasisWeight`. -/
 @[simp]
 theorem b2ChevalleyDatum_weight : b2ChevalleyDatum.weight = b2BasisWeight :=
   (rfl)
 
-/-- **The rank-two symplectic datum has the full weight lattice.** -/
+/-- *The rank-two symplectic datum has the full weight lattice.* -/
 @[simp]
 theorem b2ChevalleyDatum_weightLattice : b2ChevalleyDatum.weightLattice = ⊤ :=
   b2ChevalleyDatum.weightLattice_def.trans span_range_b2BasisWeight_eq_top
 
-/-- The character-lattice basis of `b2ChevalleyDatum` is transported from `Pi.basisFun`. -/
+/-- The character-lattice basis of {name}`b2ChevalleyDatum` is transported from {name}`Pi.basisFun`.
+-/
 theorem b2ChevalleyDatum_weightLatticeBasis :
     b2ChevalleyDatum.weightLatticeBasis =
       (Pi.basisFun ℤ (Fin (DynkinType.B 2).rank)).map
         (LinearEquiv.ofTop _ b2ChevalleyDatum_weightLattice).symm :=
   (rfl)
 
-/-- The chosen weight-lattice basis of `b2ChevalleyDatum` is the standard basis of fundamental
+/-- The chosen weight-lattice basis of {name}`b2ChevalleyDatum` is the standard basis of fundamental
 weights. -/
 @[simp↓]
 theorem coe_b2ChevalleyDatum_weightLatticeBasis (i : Fin (DynkinType.B 2).rank) :
@@ -343,15 +355,15 @@ theorem coe_b2ChevalleyDatum_weightLatticeBasis (i : Fin (DynkinType.B 2).rank) 
   simp only [b2ChevalleyDatum_weightLatticeBasis, Module.Basis.map_apply,
     LinearEquiv.coe_ofTop_symm_apply, Pi.basisFun_apply]
 
-/-- The coordinate weights of `b2ChevalleyDatum` equal `b2BasisWeight`, without a lattice-index
-correction. -/
+/-- The coordinate weights of {name}`b2ChevalleyDatum` equal {name}`b2BasisWeight`, without a
+lattice-index correction. -/
 @[simp]
 theorem b2ChevalleyDatum_coordinateWeight : b2ChevalleyDatum.coordinateWeight = b2BasisWeight :=
   b2ChevalleyDatum.coordinateWeight_eq_of_coe_weightLatticeBasis
     coe_b2ChevalleyDatum_weightLatticeBasis
 
 /-- Restriction from the full weight lattice is the identity on torus parameters of
-`b2ChevalleyDatum`. -/
+{name}`b2ChevalleyDatum`. -/
 @[simp↓]
 theorem b2ChevalleyDatum_fullWeightTorusRestriction {A : Type v} [CommRing A]
     (s : Fin (DynkinType.B 2).rank → Aˣ) :
@@ -359,8 +371,8 @@ theorem b2ChevalleyDatum_fullWeightTorusRestriction {A : Type v} [CommRing A]
   b2ChevalleyDatum.fullWeightTorusRestriction_eq_of_coe_weightLatticeBasis A
     coe_b2ChevalleyDatum_weightLatticeBasis s
 
-/-- The coordinate roots of `b2ChevalleyDatum` are the roots of the pinned `B₂` root datum in
-fundamental-weight coordinates. -/
+/-- The coordinate roots of {name}`b2ChevalleyDatum` are the roots of the pinned $`B_2` root datum
+in fundamental-weight coordinates. -/
 @[simp]
 theorem b2ChevalleyDatum_coordinateRoot (γ : Fin (DynkinType.B 2).numRoots) :
     b2ChevalleyDatum.coordinateRoot γ =

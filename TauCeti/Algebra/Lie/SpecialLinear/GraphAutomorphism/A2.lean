@@ -10,23 +10,25 @@ public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 public import Mathlib.Algebra.Lie.Sl2
 public import TauCeti.LinearAlgebra.FreeModule.Int
 
+set_option doc.verso true
+
 /-!
 # The integral fixed lattice of the type-A₂ graph involution
 
-The pinned involution of `sl₃` has fixed matrices
-`[[h,e,0],[f,0,e],[0,f,-h]]` when two is regular in the coefficient ring.
-Their integral basis satisfies `[e,f]=h`, `[h,e]=e`, `[h,f]=-f`.
-Consequently the normalized A₁ frame `E=e, F=2f, H=2h` spans an index-four
+The pinned involution of $`sl_3` has fixed matrices
+$`[[h,e,0],[f,0,e],[0,f,-h]]` when two is regular in the coefficient ring.
+Their integral basis satisfies $`[e,f]=h`, $`[h,e]=e`, $`[h,f]=-f`.
+Consequently the normalized A₁ frame $`E=e, F=2f, H=2h` spans an index-four
 sublattice, not the whole integral fixed lattice. This distinguishes taking integral
 fixed points from choosing a normalized folded Chevalley lattice.
 
 The involution is the existing signed-reversal construction
-`TauCeti.typeASpecialLinearGraphAutomorphism`; the index calculation uses
-`LinearMap.index_range_eq_natAbs_det_toMatrix`.
+{name}`TauCeti.typeASpecialLinearGraphAutomorphism`; the index calculation uses
+{name}`LinearMap.index_range_eq_natAbs_det_toMatrix`.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, §7.9 (folding and normalization).
+* V. G. Kac, _Infinite dimensional Lie algebras_, §7.9 (folding and normalization).
 -/
 
 public section
@@ -39,7 +41,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (A : Type*) [CommRing A]
 
-/-- The fixed Lie algebra of the pinned reversal of `sl₃`. -/
+/-- The fixed Lie algebra of the pinned reversal of $`sl_3`. -/
 abbrev fixedAlgebra := (typeASpecialLinearGraphAutomorphism 2 A).toLieHom.fixedSubalgebra
 
 private def matrixCoordinates : (Fin 3 → A) →ₗ[A] Matrix (Fin 3) (Fin 3) A where
@@ -51,7 +53,7 @@ private def matrixCoordinates : (Fin 3 → A) →ₗ[A] Matrix (Fin 3) (Fin 3) A
     ext i j
     fin_cases i <;> fin_cases j <;> simp
 
-/-- The fixed matrix with raising, lowering and Cartan coordinates `v 0`, `v 1`, `v 2`. -/
+/-- The fixed matrix with raising, lowering and Cartan coordinates $`v(0)`, $`v(1)`, $`v(2)`. -/
 def ofCoordinates : (Fin 3 → A) →ₗ[A] fixedAlgebra A where
   toFun v := ⟨⟨matrixCoordinates A v, by
     simp [matrixCoordinates, sl, Matrix.trace, Fin.sum_univ_succ]⟩, by
@@ -103,7 +105,7 @@ def coordinates (h2 : IsRegular (2 : A)) : fixedAlgebra A ≃ₗ[A] (Fin 3 → A
   map_add' X Y := by ext i; fin_cases i <;> rfl
   map_smul' a X := by ext i; fin_cases i <;> rfl
 
-/-- The coordinates are the entries `X₀₁`, `X₁₀`, `X₀₀`, in that order. -/
+/-- The coordinates are the entries $`X_{01}`, $`X_{10}`, $`X_{00}`, in that order. -/
 @[simp] theorem coordinates_apply (h2 : IsRegular (2 : A)) (X : fixedAlgebra A) :
     coordinates A h2 X = ![X.val.val 0 1, X.val.val 1 0, X.val.val 0 0] := (rfl)
 
@@ -111,7 +113,7 @@ def coordinates (h2 : IsRegular (2 : A)) : fixedAlgebra A ≃ₗ[A] (Fin 3 → A
 @[simp] theorem coordinates_symm_apply (h2 : IsRegular (2 : A)) (v : Fin 3 → A) :
     (coordinates A h2).symm v = ofCoordinates A v := (rfl)
 
-/-- The fixed basis, ordered as raising vector `e`, lowering vector `f`, Cartan vector `h`. -/
+/-- The fixed basis, ordered as raising vector $`e`, lowering vector $`f`, Cartan vector $`h`. -/
 noncomputable def fixedBasis (h2 : IsRegular (2 : A)) :
     Module.Basis (Fin 3) A (fixedAlgebra A) :=
   (Pi.basisFun A (Fin 3)).map (coordinates A h2).symm
@@ -126,7 +128,7 @@ theorem fixedBasis_apply (h2 : IsRegular (2 : A)) (i : Fin 3) :
     (fixedBasis A h2).repr X i = coordinates A h2 X i := by
   simp [fixedBasis, Module.Basis.map_repr]
 
-/-- Brackets in fixed coordinates: the unnormalized Cartan acts with weights `1,-1`. -/
+/-- Brackets in fixed coordinates: the unnormalized Cartan acts with weights $`1,-1`. -/
 theorem lie_ofCoordinates (v w : Fin 3 → A) :
     ⁅ofCoordinates A v, ofCoordinates A w⁆ =
       ofCoordinates A ![v 2 * w 0 - v 0 * w 2,
@@ -136,7 +138,7 @@ theorem lie_ofCoordinates (v w : Fin 3 → A) :
   fin_cases i <;> fin_cases j <;>
     simp [LieSubalgebra.coe_bracket, Ring.lie_def] <;> ring
 
-/-- In the integral fixed basis, `[e,f]=h`. -/
+/-- In the integral fixed basis, $`[e,f]=h`. -/
 @[simp] theorem lie_fixedBasis_zero_one (h2 : IsRegular (2 : A)) :
     ⁅fixedBasis A h2 0, fixedBasis A h2 1⁆ = fixedBasis A h2 2 := by
   simp only [fixedBasis_apply, lie_ofCoordinates]
@@ -144,7 +146,7 @@ theorem lie_ofCoordinates (v w : Fin 3 → A) :
   ext i
   fin_cases i <;> simp
 
-/-- In the integral fixed basis, `[h,e]=e`, not `2e`. -/
+/-- In the integral fixed basis, $`[h,e]=e`, not $`2e`. -/
 @[simp] theorem lie_fixedBasis_two_zero (h2 : IsRegular (2 : A)) :
     ⁅fixedBasis A h2 2, fixedBasis A h2 0⁆ = fixedBasis A h2 0 := by
   simp only [fixedBasis_apply, lie_ofCoordinates]
@@ -152,7 +154,7 @@ theorem lie_ofCoordinates (v w : Fin 3 → A) :
   ext i
   fin_cases i <;> simp
 
-/-- In the integral fixed basis, `[h,f]=-f`, not `-2f`. -/
+/-- In the integral fixed basis, $`[h,f]=-f`, not $`-2f`. -/
 @[simp] theorem lie_fixedBasis_two_one (h2 : IsRegular (2 : A)) :
     ⁅fixedBasis A h2 2, fixedBasis A h2 1⁆ = -fixedBasis A h2 1 := by
   simp only [fixedBasis_apply, lie_ofCoordinates, ← map_neg]
@@ -177,7 +179,7 @@ theorem isSl2Triple_normalized [Nontrivial A] (h2 : IsRegular (2 : A)) :
     rw [smul_lie, lie_smul, lie_fixedBasis_two_one]
     simp only [two_smul, neg_add_rev, smul_neg]
 
-/-- The integral lattice spanned by the normalized frame `E=e`, `F=2f`, `H=2h`. -/
+/-- The integral lattice spanned by the normalized frame $`E=e`, $`F=2f`, $`H=2h`. -/
 noncomputable def normalizedLattice : Submodule ℤ (fixedAlgebra ℤ) :=
   Submodule.span ℤ (Set.range fun i : Fin 3 ↦
     (![1, 2, 2] i : ℤ) • fixedBasis ℤ (IsRegular.of_ne_zero (by norm_num)) i)

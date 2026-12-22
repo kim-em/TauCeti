@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Injective
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # The canonical embedding into an enveloping algebra
 
-A Lie algebra `L` that is free as a module over a commutative ring `R` embeds in its universal
+A Lie algebra $`L` that is free as a module over a commutative ring $`R` embeds in its universal
 enveloping algebra. The degree-one map into the PBW associated graded is injective, since the
 Poincaré--Birkhoff--Witt isomorphism identifies it with the canonical embedding into the symmetric
-algebra. Consequently the canonical Lie map `ι : L → U(L)` is injective, and the images of any
-basis of `L` are linearly independent.
+algebra. Consequently the canonical Lie map $`\iota : L \to U(L)` is injective, and the images of
+any basis of $`L` are linearly independent.
 
-These results identify `L` with its canonical copy in `U(L)`, so a quotient of `U(L)` separating
-that copy gives a faithful representation of `L`. Over a field freeness is automatic; neither
+These results identify $`L` with its canonical copy in $`U(L)`, so a quotient of $`U(L)` separating
+that copy gives a faithful representation of $`L`. Over a field freeness is automatic; neither
 finite-dimensionality nor a characteristic assumption is needed.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section

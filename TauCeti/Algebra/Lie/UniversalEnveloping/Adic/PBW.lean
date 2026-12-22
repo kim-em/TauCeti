@@ -11,13 +11,16 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
 import TauCeti.LinearAlgebra.Basis.ExtendedIdeal
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite PBW quotients of the scalar-adic filtration
 
-Membership in `I.envelopingAdicFiltration L` is coefficientwise divisibility in the PBW
-basis. `Module.Basis.adicQuotientPBWEquiv` identifies each finite-order quotient with
-finitely supported PBW coordinates in `R / Iⁿ`. Reduction between orders reduces each
+Membership in the enveloping $`I`-adic filtration of $`L` is coefficientwise divisibility in the PBW
+basis. {forward}`Module.Basis.adicQuotientPBWEquiv` identifies each finite-order quotient with
+finitely supported PBW coordinates in $`R / I^n`. Reduction between orders reduces each
 scalar coefficient. These constructions need neither a completion nor finite-rank or
 noetherian hypotheses.
 -/
@@ -33,7 +36,7 @@ variable {R : Type u} {L : Type v} {ι : Type w} [CommRing R] [LieRing L]
 
 local notation "U" => UniversalEnvelopingAlgebra R L
 
-/-- Divisibility by `Iⁿ` in the enveloping algebra is scalar divisibility of every PBW
+/-- Divisibility by $`I^n` in the enveloping algebra is scalar divisibility of every PBW
 coefficient, on the actual two-sided ideal used in the finite-order quotients. -/
 theorem mem_envelopingAdicFiltration_ideal_iff_pbwBasis_repr (n : ℕ) (x : U) :
     x ∈ (I.envelopingAdicFiltration L).ideal n ↔
@@ -42,7 +45,7 @@ theorem mem_envelopingAdicFiltration_ideal_iff_pbwBasis_repr (n : ℕ) (x : U) :
     ← Ideal.pow_smul_top_eq_restrictScalars_map_pow, b.pbwBasis.mem_smul_top_iff]
 
 /-- Finite-order scalar-adic quotients of the enveloping algebra are precisely finite PBW sums
-with coefficients in `R / Iⁿ`. This is a linear equivalence, since PBW coordinates need
+with coefficients in $`R / I^n`. This is a linear equivalence, since PBW coordinates need
 not preserve multiplication. -/
 noncomputable def adicQuotientPBWEquiv (n : ℕ) :
     (U ⧸ (I.map (algebraMap R U)) ^ n) ≃ₗ[R] ((ι →₀ ℕ) →₀ (R ⧸ I ^ n)) :=

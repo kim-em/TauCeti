@@ -7,53 +7,62 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Elementary.Basic
 public import TauCeti.RingTheory.Nilpotent.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numbered symmetries of a Kostant elementary group
 
-Let `U_ℤ = kostantForm e h` act on a rational representation `V` preserving an additive subgroup
-`M ≤ V`, so that the divided-power exponentials of the distinguished root vectors `eᵢ` generate the
-elementary group `E(A) ≤ Aut_A(A ⊗[ℤ] M)` of
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Elementary.Basic`.
+Let $`U_{\mathbb{Z}} = \operatorname{kostantForm}(e, h)` act on a rational representation $`V`
+preserving an additive subgroup $`M \le V`, so that the divided-power exponentials of the
+distinguished root vectors $`e_i` generate the elementary group
+$`E(A) \le \operatorname{Aut}_A(A \otimes_{\mathbb{Z}} M)` of
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Elementary.Basic`.
 
-A *symmetry of the numbered data* is a surjective self-map `σ` of the index set together with a
-`ℚ`-linear automorphism `θ` of `V` that preserves `M` and carries the action of `eᵢ` to the action
-of `e_{σ i}`. Conjugating by the scalar extension of `θ` is then an automorphism of `E(A)` which
-sends each root subgroup to the one indexed by `σ` without touching its parameters:
+A _symmetry of the numbered data_ is a surjective self-map $`\sigma` of the index set together with
+a $`\mathbb{Q}`-linear automorphism $`\theta` of $`V` that preserves $`M` and carries the action of
+$`e_i` to the action of $`e_{\sigma i}`. Conjugating by the scalar extension of $`\theta` is then an
+automorphism of $`E(A)` which sends each root subgroup to the one indexed by $`\sigma` without
+touching its parameters:
 
-```text
+```
 γ (xᵢ(t)) = x_{σ i}(t).
 ```
 
 These include the equations that a graph automorphism of a Chevalley group is pinned by, restricted
-to the simple root subgroups, when the numbered symmetry comes from a Dynkin-diagram symmetry.
-Here `γ` is *defined* from a symmetry of the underlying data rather than obtained from the
+to the simple root subgroups, when the numbered symmetry comes from a Dynkin-diagram symmetry. Here
+$`\gamma` is _defined_ from a symmetry of the underlying data rather than obtained from the
 isomorphism theorem for pinned groups, and no uniqueness statement is claimed. Two further
-properties are what a Steinberg endomorphism built from `γ` needs. The
-automorphism commutes with every base change of the value ring, hence in particular with the
-`q`-power Frobenius endomorphism of `E(A)`; and if `θ ^ n = 1` then `γ ^ n = 1`, so an involution
-or a triality of the numbered data produces a `γ` with `γ ^ 2 = 1` or `γ ^ 3 = 1`.
+properties are what a Steinberg endomorphism built from $`\gamma` needs. The automorphism commutes
+with every base change of the value ring, hence in particular with the $`q`-power Frobenius
+endomorphism of $`E(A)`; and if $`\theta^n = 1` then $`\gamma^n = 1`, so an involution or a triality
+of the numbered data produces a $`\gamma` with $`\gamma^2 = 1` or $`\gamma^3 = 1`.
 
-Nothing here assumes that `σ` is induced by a symmetry of a Dynkin diagram, nor that `θ` is unique:
-both are supplied by the caller as data, and the intertwining hypothesis is the whole input.
+Nothing here assumes that $`\sigma` is induced by a symmetry of a Dynkin diagram, nor that $`\theta`
+is unique: both are supplied by the caller as data, and the intertwining hypothesis is the whole
+input.
 
 ## Main declarations
 
-* `baseChangeInvariantRestrictUnit_conj_kostantRootSubgroupParam`:
-  the pinning equation `γ (xᵢ(t)) = x_{σ i}(t)`.
-* `map_kostantElementarySubgroup_conj`: the conjugation
-  preserves the elementary group.
-* `kostantElementaryNumberedSymmetryAut`: the resulting
-  automorphism, with `kostantElementaryNumberedSymmetryAut_pow_eq_one` for its order.
-* `kostantElementaryMap_kostantElementaryNumberedSymmetryAut` and
-  `kostantElementaryFrobenius_kostantElementaryNumberedSymmetryAut`:
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.baseChangeInvariantRestrictUnit_conj_kostantRootSubgroupParam)}`baseChangeInvariantRestrictUnit_conj_kostantRootSubgroupParam`:
+  the pinning equation $`\gamma (x_i(t)) = x_{\sigma i}(t)`.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.map_kostantElementarySubgroup_conj)}`map_kostantElementarySubgroup_conj`:
+  the conjugation preserves the elementary group.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantElementaryNumberedSymmetryAut)}`kostantElementaryNumberedSymmetryAut`:
+  the resulting automorphism, with
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantElementaryNumberedSymmetryAut_pow_eq_one)}`kostantElementaryNumberedSymmetryAut_pow_eq_one`
+  for its order.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantElementaryMap_kostantElementaryNumberedSymmetryAut)}`kostantElementaryMap_kostantElementaryNumberedSymmetryAut`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantElementaryFrobenius_kostantElementaryNumberedSymmetryAut)}`kostantElementaryFrobenius_kostantElementaryNumberedSymmetryAut`:
   commutation with base change of the value ring and with Frobenius.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.
 -/
 
 public section
@@ -87,11 +96,11 @@ attribute [local instance high] Algebra.toModule
 /-! ## The pinning equation -/
 
 include hθe in
-/-- Conjugation by the scalar extension of `θ` carries the root subgroup at `i` to the root
-subgroup at `σ i`, leaving the parameter untouched.
+/-- Conjugation by the scalar extension of {lean}`θ` carries the root subgroup at {lean}`i` to the
+root subgroup at {lean}`σ i`, leaving the parameter untouched.
 
 This is the multiplicative form of the pinning equation; the conjugated form is
-`baseChangeInvariantRestrictUnit_conj_kostantRootSubgroupParam`. -/
+{forward}`baseChangeInvariantRestrictUnit_conj_kostantRootSubgroupParam`. -/
 theorem baseChangeInvariantRestrictUnit_mul_kostantRootSubgroupParam (A : CommAlgCat.{w} ℤ) (i : I)
     (t : Multiplicative A) :
     baseChangeInvariantRestrictUnit (R := A) θ.toAddEquiv M hθM *
@@ -109,8 +118,8 @@ theorem baseChangeInvariantRestrictUnit_mul_kostantRootSubgroupParam (A : CommAl
   exact θ.baseChange_invariantRestrict_baseChangeExp M hθM hint _ (hnil i) (hnil (σ i)) _ z
 
 include hθe in
-/-- The pinning equation for a numbered symmetry: conjugation by the scalar extension of `θ`
-sends `xᵢ(t)` to `x_{σ i}(t)`. -/
+/-- The pinning equation for a numbered symmetry: conjugation by the scalar extension of {lean}`θ`
+sends $`x_i(t)` to $`x_{\sigma i}(t)`. -/
 theorem baseChangeInvariantRestrictUnit_conj_kostantRootSubgroupParam (A : CommAlgCat.{w} ℤ) (i : I)
     (t : Multiplicative A) :
     baseChangeInvariantRestrictUnit (R := A) θ.toAddEquiv M hθM *
@@ -123,10 +132,10 @@ theorem baseChangeInvariantRestrictUnit_conj_kostantRootSubgroupParam (A : CommA
 /-! ## The automorphism of the elementary group -/
 
 include hθe hσ in
-/-- Conjugation by the scalar extension of `θ` preserves the elementary group.
+/-- Conjugation by the scalar extension of {lean}`θ` preserves the elementary group.
 
-Both inclusions come from the pinning equation: the generators at `i` go to the generators at
-`σ i`, and every generator is hit because `σ` is surjective. -/
+Both inclusions come from the pinning equation: the generators at $`i` go to the generators at
+$`\sigma i`, and every generator is hit because {lean}`σ` is surjective. -/
 theorem map_kostantElementarySubgroup_conj (A : CommAlgCat.{w} ℤ) :
     (kostantElementarySubgroup e h ρ M hM hnil A).map
         (MulAut.conj (baseChangeInvariantRestrictUnit (R := A) θ.toAddEquiv M hθM) : _ →* _) =
@@ -140,8 +149,8 @@ theorem map_kostantElementarySubgroup_conj (A : CommAlgCat.{w} ℤ) :
   exact map_kostantElementarySubgroup_eq_of_map_param_of_surjective
     e h ρ M hM hnil _ σ id hconj hσ Function.surjective_id
 
-/-- The automorphism of the elementary group attached to a symmetry `(σ, θ)` of the numbered
-Kostant data: conjugation by the scalar extension of `θ`. -/
+/-- The automorphism of the elementary group attached to a symmetry $`(\sigma, \theta)` of the
+numbered Kostant data: conjugation by the scalar extension of {lean}`θ`. -/
 noncomputable def kostantElementaryNumberedSymmetryAut (A : CommAlgCat.{w} ℤ) :
     MulAut (kostantElementarySubgroup e h ρ M hM hnil A) :=
   (MulEquiv.subgroupMap (MulAut.conj
@@ -164,8 +173,8 @@ theorem val_kostantElementaryNumberedSymmetryAut (A : CommAlgCat.{w} ℤ)
   rw [kostantElementaryNumberedSymmetryAut, MulEquiv.trans_apply,
     MulEquiv.subgroupCongr_apply, MulEquiv.coe_subgroupMap_apply, MulAut.conj_apply]
 
-/-- The numbered symmetry sends the root subgroup at `i` to the one at `σ i`, leaving parameters
-untouched. -/
+/-- The numbered symmetry sends the root subgroup at {lean}`i` to the one at {lean}`σ i`, leaving
+parameters untouched. -/
 @[simp]
 theorem kostantElementaryNumberedSymmetryAut_kostantRootSubgroupParam
     (A : CommAlgCat.{w} ℤ) (i : I)
@@ -179,10 +188,11 @@ theorem kostantElementaryNumberedSymmetryAut_kostantRootSubgroupParam
   rw [val_kostantElementaryNumberedSymmetryAut,
     baseChangeInvariantRestrictUnit_conj_kostantRootSubgroupParam e h ρ M hM hnil σ θ hθM hθe]
 
-/-- A numbered symmetry of order `n` produces an automorphism of order dividing `n`.
+/-- A numbered symmetry of order {lean}`n` produces an automorphism of order dividing {lean}`n`.
 
-This is what makes the order relations `γ ^ 2 = 1` and `γ ^ 3 = 1` available for the graph-twisted
-families, where `θ` realizes an involution or a triality of the numbered data. -/
+This is what makes the order relations $`\gamma^2 = 1` and $`\gamma^3 = 1` available for the
+graph-twisted families, where {lean}`θ` realizes an involution or a triality of the numbered data.
+-/
 theorem kostantElementaryNumberedSymmetryAut_pow_eq_one (A : CommAlgCat.{w} ℤ) {n : ℕ}
     (hn : ∀ v, (θ ^ n) v = v) :
     kostantElementaryNumberedSymmetryAut e h ρ M hM hnil σ θ hθM hθe hσ A ^ n = 1 := by
@@ -213,8 +223,8 @@ theorem kostantElementaryNumberedSymmetryAut_pow_eq_one (A : CommAlgCat.{w} ℤ)
 
 /-- The numbered symmetry commutes with base change of the value ring.
 
-The scalar extension of `θ` is defined over `ℤ`, so extending scalars along `φ` leaves it
-unchanged, and conjugation by it is therefore natural. -/
+The scalar extension of {lean}`θ` is defined over $`\mathbb{Z}`, so extending scalars along
+{lean}`φ` leaves it unchanged, and conjugation by it is therefore natural. -/
 theorem kostantElementaryMap_kostantElementaryNumberedSymmetryAut
     {A B : CommAlgCat.{w} ℤ} (φ : A ⟶ B)
     (g : kostantElementarySubgroup e h ρ M hM hnil A) :
@@ -229,10 +239,10 @@ theorem kostantElementaryMap_kostantElementaryNumberedSymmetryAut
     AddEquiv.mapScalarExtensionAutomorphisms_baseChangeInvariantRestrictUnit
       θ.toAddEquiv M hθM φ]
 
-/-- The numbered symmetry commutes with the `p ^ n`-power Frobenius endomorphism.
+/-- The numbered symmetry commutes with the $`p^n`-power Frobenius endomorphism.
 
 Together with the pinning equation and the order relation, this is the compatibility a Steinberg
-endomorphism of the form `γ ∘ Frob_q` is built from. -/
+endomorphism of the form $`\gamma \circ \operatorname{Frob}_q` is built from. -/
 theorem kostantElementaryFrobenius_kostantElementaryNumberedSymmetryAut
     (p n : ℕ) (A : CommAlgCat.{w} ℤ)
     [ExpChar A p] (g : kostantElementarySubgroup e h ρ M hM hnil A) :

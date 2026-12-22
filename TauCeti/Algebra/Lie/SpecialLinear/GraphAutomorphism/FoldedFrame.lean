@@ -11,24 +11,26 @@ public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism.Symplectic
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 
+set_option doc.verso true
+
 /-!
 # The symplectic frame in the type-A fixed Lie algebra
 
 The paired-coordinate equivalence identifies the fixed algebra of the pinned reversal of
-`sl_(2k+2)` with `sp_(2k+2)`. This file computes the inverse images of its numbered simple
+$`sl_{2k+2}` with $`sp_{2k+2}`. This file computes the inverse images of its numbered simple
 raising, lowering and Cartan generators. A noncentral node gives the sum over its two-element
 reversal orbit. The middle node occurs only once, and its raising and lowering vectors acquire
-the sign `(-1)^k` from the specified change of coordinates. This sign must be retained when
+the sign $`(-1)^k` from the specified change of coordinates. This sign must be retained when
 comparing pinned frames, even though it cancels in the opposite-root bracket.
 
 The form equivalence is Robert Boyer's construction in
-`TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism.Symplectic`; the rational frame is the
-existing `TauCeti.SpStd` frame. No root basis or generation theorem is assumed here.
+{module}`TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism.Symplectic`; the rational frame is the
+existing {forward}`TauCeti.SpStd` frame. No root basis or generation theorem is assumed here.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
 -/
 
 public section

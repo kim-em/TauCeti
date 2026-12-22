@@ -8,24 +8,28 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.ConstantMultiplication.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The toral Kostant carrier inside a constant-multiplication subgroup scheme
 
-Fix a bilinear multiplication on `ℤⁿ` given by constant structure matrices
-`C : Fin n → Matrix (Fin n) (Fin n) ℤ`, and let `TauCeti.ConstantMultiplication.definingHopfIdeal`
-be the Hopf ideal cutting out the subgroup scheme of `GLₙ` whose points are the invertible
-matrices multiplicative for that product.
+Fix a bilinear multiplication on $`\mathbb{Z}^n` given by constant structure matrices
+{forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`(C : Fin n → Matrix (Fin n) (Fin n) ℤ)`,
+and let {name}`TauCeti.ConstantMultiplication.definingHopfIdeal` be the Hopf ideal cutting out the
+subgroup scheme of $`\operatorname{GL}_n` whose points are the invertible matrices multiplicative
+for that product.
 
-The toral Kostant carrier is the smallest closed subgroup scheme of `GLₙ` containing the
-represented root subgroups and the represented weight torus, so it lies inside this subgroup
-scheme as soon as its generators do. Since the defining ideal of the carrier is the largest Hopf
-ideal killed by the root-subgroup and weight-torus coordinate maps, the containment of Hopf
+The toral Kostant carrier is the smallest closed subgroup scheme of $`\operatorname{GL}_n`
+containing the represented root subgroups and the represented weight torus, so it lies inside this
+subgroup scheme as soon as its generators do. Since the defining ideal of the carrier is the largest
+Hopf ideal killed by the root-subgroup and weight-torus coordinate maps, the containment of Hopf
 ideals reduces to evaluating the defining relations on the generic matrix of each generating
-coordinate map — equivalently, to checking multiplicativity for the
-divided-power exponential matrices and the weight-diagonal matrices over every commutative ring.
-On points, the constant-multiplication containment says that every matrix point of the carrier is
-multiplicative for the product.
+coordinate map — equivalently, to checking multiplicativity for the divided-power exponential
+matrices and the weight-diagonal matrices over every commutative ring. On points, the
+constant-multiplication containment says that every matrix point of the carrier is multiplicative
+for the product.
 
 Only the containments are proved. Nothing here asserts that the carrier exhausts the points of the
 constant-multiplication subgroup scheme, or that any group scheme in sight is
@@ -33,20 +37,24 @@ reductive or smooth.
 
 ## Main results
 
-In the namespace `TauCeti.UniversalEnvelopingAlgebra`:
+In the namespace TauCeti.UniversalEnvelopingAlgebra:
 
-* `constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal` and
-  `preserves_of_mem_kostantToralPointsSubgroup`: the containment of Hopf ideals and its
-  consequence on matrix points, from the generic matrices of the generating coordinate maps.
-* `constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal_of_generators` and
-  `preserves_of_mem_kostantToralPointsSubgroup_of_generators`: the same two statements from
-  multiplicativity of the generator matrices over every commutative ring.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal)}`constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.preserves_of_mem_kostantToralPointsSubgroup)}`preserves_of_mem_kostantToralPointsSubgroup`:
+  the containment of Hopf ideals and its consequence on matrix points, from the generic matrices of
+  the generating coordinate maps.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal_of_generators)}`constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal_of_generators`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.preserves_of_mem_kostantToralPointsSubgroup_of_generators)}`preserves_of_mem_kostantToralPointsSubgroup_of_generators`:
+  the same two statements from multiplicativity of the generator matrices over every commutative
+  ring.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1, for the torus and root subgroups
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1, for the torus and root subgroups
   generating the Chevalley group.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
 
 The statements below package the reduction of a containment of Hopf ideals to the generating
 coordinate maps once, for an arbitrary constant multiplication and an arbitrary
@@ -70,7 +78,8 @@ variable {κ : Type} {V : Type} [AddCommGroup V] (M : AddSubgroup V)
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M) (wt : Fin n → κ → ℤ)
 
 /-- The generic matrix of the represented weight-torus coordinate map is a weight-diagonal matrix
-`kostantTorusMatrix M b wt s` for some units `s` of the coordinate ring of the split torus. -/
+{name}`kostantTorusMatrix` applied to $`M`, $`b`, $`wt` and $`s` for some units $`s` of the
+coordinate ring of the split torus. -/
 theorem exists_map_genericMatrix_weightTorusCoordinateMap [Fintype κ] :
     ∃ s : κ → ((DiagonalizableGroup.coordinateRing ℤ (SplitTorus.characterGroup κ)).obj)ˣ,
       (GeneralLinear.genericMatrix ℤ n).map
@@ -119,9 +128,9 @@ variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (wt : Fin n → κ → ℤ)
 variable (C : Fin n → Matrix (Fin n) (Fin n) ℤ)
 
-/-- **The generators of the toral Kostant carrier cut out the multiplication.** If the generic
+/-- *The generators of the toral Kostant carrier cut out the multiplication.* If the generic
 matrix of every represented root-subgroup coordinate map and of the represented weight-torus
-coordinate map preserves the multiplication with structure matrices `C`, then the Hopf ideal
+coordinate map preserves the multiplication with structure matrices {lean}`C`, then the Hopf ideal
 cutting out the subgroup scheme preserving that multiplication is contained in the toral defining
 ideal. Equivalently, the toral carrier is a closed subgroup scheme of the group scheme preserving
 the multiplication. -/
@@ -141,7 +150,7 @@ theorem constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal
   · exact ConstantMultiplication.definingHopfIdeal_toIdeal_le_ker_of_preserves_map_genericMatrix
       ℤ n C _ htorus
 
-/-- **Every matrix point of the toral Kostant carrier preserves the multiplication**, as soon as
+/-- *Every matrix point of the toral Kostant carrier preserves the multiplication*, as soon as
 the generic matrices of the root-subgroup and weight-torus coordinate maps do. -/
 theorem preserves_of_mem_kostantToralPointsSubgroup
     (hroot : ∀ i, ConstantMultiplication.Preserves ℤ n C
@@ -171,9 +180,9 @@ theorem preserves_of_mem_kostantToralPointsSubgroup
 
 section Generators
 
-/-- **The toral Kostant carrier preserves a multiplication preserved by its generators.** If
+/-- *The toral Kostant carrier preserves a multiplication preserved by its generators.* If
 every represented root-subgroup matrix and every represented weight-torus matrix preserves the
-multiplication with structure matrices `C`, over every commutative ring, then the Hopf ideal
+multiplication with structure matrices {lean}`C`, over every commutative ring, then the Hopf ideal
 cutting out the subgroup scheme preserving that multiplication is contained in the toral
 defining ideal. -/
 theorem constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal_of_generators
@@ -198,8 +207,8 @@ theorem constantMultiplicationDefiningHopfIdeal_le_kostantToralDefiningIdeal_of_
     rw [hsm]
     exact htorus _ s
 
-/-- **Every matrix point of the toral Kostant carrier preserves a multiplication preserved by
-its generators.** -/
+/-- *Every matrix point of the toral Kostant carrier preserves a multiplication preserved by
+its generators.* -/
 theorem preserves_of_mem_kostantToralPointsSubgroup_of_generators
     (hroot : ∀ (i : I) (A : Type) [CommRing A]
       (q : WithConv (AdditiveGroup.coordinateHopfAlgebra ℤ →ₐ[ℤ] A)),

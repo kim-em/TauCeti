@@ -6,6 +6,9 @@ Authors: Robert
 module
 
 public import Mathlib.Algebra.Lie.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing the native type-B Lie algebra
@@ -16,10 +19,10 @@ a Lie equivalence over any commutative ring.
 
 ## Main results
 
-* `LieAlgebra.Orthogonal.reindex_JB`: reindexing both isotropic blocks fixes the split odd
+* {forward}`LieAlgebra.Orthogonal.reindex_JB`: reindexing both isotropic blocks fixes the split odd
   orthogonal Gram matrix.
-* `LieAlgebra.Orthogonal.typeBReindexLieEquiv`: the resulting Lie equivalence of native type-B
-  Lie algebras.
+* {forward}`LieAlgebra.Orthogonal.typeBReindexLieEquiv`: the resulting Lie equivalence of native
+  type-B Lie algebras.
 -/
 
 public section

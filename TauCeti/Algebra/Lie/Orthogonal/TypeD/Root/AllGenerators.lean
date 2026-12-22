@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Space
 import TauCeti.Data.Matrix.Basis
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root generators of the split even orthogonal Lie algebra
@@ -17,14 +20,15 @@ import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
 Relative to the split diagonal Cartan, the roots of the even orthogonal Lie algebra have the
 three matrix shapes
 
-```text
+```
 εᵢ - εⱼ,    εᵢ + εⱼ,    and    -εᵢ - εⱼ,
 ```
 
-where `i ≠ j`. This file defines a standard generator for every root of each shape. The
+where $`i \ne j`. This file defines a standard generator for every root of each shape. The
 difference-root generator has paired entries in its diagonal blocks, while the two sum-root
 generators have a skew pair in the upper-right or lower-left block. The block description makes
-membership in the split type-`D` Lie algebra immediate from `Matrix.fromBlocks_mem_typeD_iff`.
+membership in the split type-$`D` Lie algebra immediate from
+{name}`Matrix.fromBlocks_mem_typeD_iff`.
 
 The entry-support criterion for the diagonal Cartan then places each generator in its named root
 space over an arbitrary commutative ring. At the simple roots, these families agree with the
@@ -36,26 +40,29 @@ diagonal generators with the coordinate vectors of the split Cartan.
 
 ## Main declarations
 
-* `TauCeti.TypeDStd.differenceRootGenerator`: a generator of weight `εᵢ - εⱼ`.
-* `TauCeti.TypeDStd.sumRootGenerator`: a generator of weight `εᵢ + εⱼ`.
-* `TauCeti.TypeDStd.negSumRootGenerator`: a generator of weight `-εᵢ - εⱼ`.
+* {forward}`TauCeti.TypeDStd.differenceRootGenerator`: a generator of weight
+  $`\varepsilon_i - \varepsilon_j`.
+* {forward}`TauCeti.TypeDStd.sumRootGenerator`: a generator of weight
+  $`\varepsilon_i + \varepsilon_j`.
+* {forward}`TauCeti.TypeDStd.negSumRootGenerator`: a generator of weight
+  $`-\varepsilon_i - \varepsilon_j`.
 * The six general bracket identities, from
-  `TauCeti.TypeDStd.lie_differenceRootGenerator_differenceRootGenerator_eq_ite` to
-  `TauCeti.TypeDStd.lie_negSumRootGenerator_negSumRootGenerator`, give the full table.
-* `TauCeti.TypeDStd.differenceRootGenerator_self_eq_typeDDiagonalEquiv` identifies the
+  {forward}`TauCeti.TypeDStd.lie_differenceRootGenerator_differenceRootGenerator_eq_ite` to
+  {forward}`TauCeti.TypeDStd.lie_negSumRootGenerator_negSumRootGenerator`, give the full table.
+* {forward}`TauCeti.TypeDStd.differenceRootGenerator_self_eq_typeDDiagonalEquiv` identifies the
   diagonal members with Cartan coordinate vectors.
-* `TauCeti.TypeDStd.lie_differenceRootGenerator_differenceRootGenerator` and
-  `TauCeti.TypeDStd.lie_differenceRootGenerator_sumRootGenerator`: bracket identities for
+* {forward}`TauCeti.TypeDStd.lie_differenceRootGenerator_differenceRootGenerator` and
+  {forward}`TauCeti.TypeDStd.lie_differenceRootGenerator_sumRootGenerator`: bracket identities for
   consecutive standard root generators.
-* `TauCeti.TypeDStd.differenceRootGenerator_mem_rootSpace` and the two sum-root analogues:
+* {forward}`TauCeti.TypeDStd.differenceRootGenerator_mem_rootSpace` and the two sum-root analogues:
   membership in the corresponding root spaces.
 * The chain and fork comparison theorems at the end of the file identify these vectors with the
   numbered raising and lowering generators at the simple roots.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8, 12.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8, 12.
 -/
 
 public section
@@ -72,17 +79,19 @@ section Ambient
 
 variable [AddGroupWithOne K]
 
-/-- The ambient root matrix of weight `εᵢ - εⱼ`. -/
+/-- The ambient root matrix of weight $`\varepsilon_i - \varepsilon_j`. -/
 def differenceRootMatrix (i j : ι) : Matrix (ι ⊕ ι) (ι ⊕ ι) K :=
   let A : Matrix ι ι K := Matrix.single i j 1
   Matrix.fromBlocks A 0 0 (-A.transpose)
 
-/-- The ambient root matrix of weight `εᵢ + εⱼ`. Swapping the indices negates the matrix. -/
+/-- The ambient root matrix of weight $`\varepsilon_i + \varepsilon_j`. Swapping the indices negates
+the matrix. -/
 def sumRootMatrix (i j : ι) : Matrix (ι ⊕ ι) (ι ⊕ ι) K :=
   let B : Matrix ι ι K := Matrix.single i j 1 - Matrix.single j i 1
   Matrix.fromBlocks 0 B 0 0
 
-/-- The ambient root matrix of weight `-εᵢ - εⱼ`. Swapping the indices negates the matrix. -/
+/-- The ambient root matrix of weight $`-\varepsilon_i - \varepsilon_j`. Swapping the indices
+negates the matrix. -/
 def negSumRootMatrix (i j : ι) : Matrix (ι ⊕ ι) (ι ⊕ ι) K :=
   let C : Matrix ι ι K := Matrix.single i j 1 - Matrix.single j i 1
   Matrix.fromBlocks 0 0 C 0
@@ -143,19 +152,19 @@ section Fintype
 
 variable [CommRing K] [Fintype ι]
 
-/-- A difference-root matrix is skew-adjoint for the split type-`D` Gram matrix. -/
+/-- A difference-root matrix is skew-adjoint for the split type-$`D` Gram matrix. -/
 theorem differenceRootMatrix_mem_typeD (i j : ι) :
     differenceRootMatrix (K := K) i j ∈ LieAlgebra.Orthogonal.typeD ι K :=
   Matrix.fromBlocks_mem_typeD_iff.mpr ⟨by simp, by simp, rfl⟩
 
-/-- A positive sum-root matrix is skew-adjoint for the split type-`D` Gram matrix. -/
+/-- A positive sum-root matrix is skew-adjoint for the split type-$`D` Gram matrix. -/
 theorem sumRootMatrix_mem_typeD (i j : ι) :
     sumRootMatrix (K := K) i j ∈ LieAlgebra.Orthogonal.typeD ι K := by
   rw [sumRootMatrix_def]
   exact Matrix.fromBlocks_mem_typeD_iff.mpr
     ⟨Matrix.transpose_single_sub_single i j (a := (1 : K)), by simp, by simp⟩
 
-/-- A negative sum-root matrix is skew-adjoint for the split type-`D` Gram matrix. -/
+/-- A negative sum-root matrix is skew-adjoint for the split type-$`D` Gram matrix. -/
 theorem negSumRootMatrix_mem_typeD (i j : ι) :
     negSumRootMatrix (K := K) i j ∈ LieAlgebra.Orthogonal.typeD ι K := by
   rw [negSumRootMatrix_def]
@@ -164,15 +173,18 @@ theorem negSumRootMatrix_mem_typeD (i j : ι) :
 
 /-! ## Bundled generators -/
 
-/-- The standard type-`D` matrix of weight `εᵢ - εⱼ`, bundled in the orthogonal Lie algebra. -/
+/-- The standard type-$`D` matrix of weight $`\varepsilon_i - \varepsilon_j`, bundled in the
+orthogonal Lie algebra. -/
 def differenceRootGenerator (i j : ι) : LieAlgebra.Orthogonal.typeD ι K :=
   ⟨differenceRootMatrix i j, differenceRootMatrix_mem_typeD i j⟩
 
-/-- The standard type-`D` matrix of weight `εᵢ + εⱼ`, bundled in the orthogonal Lie algebra. -/
+/-- The standard type-$`D` matrix of weight $`\varepsilon_i + \varepsilon_j`, bundled in the
+orthogonal Lie algebra. -/
 def sumRootGenerator (i j : ι) : LieAlgebra.Orthogonal.typeD ι K :=
   ⟨sumRootMatrix i j, sumRootMatrix_mem_typeD i j⟩
 
-/-- The standard type-`D` matrix of weight `-εᵢ - εⱼ`, bundled in the orthogonal Lie algebra. -/
+/-- The standard type-$`D` matrix of weight $`-\varepsilon_i - \varepsilon_j`, bundled in the
+orthogonal Lie algebra. -/
 def negSumRootGenerator (i j : ι) : LieAlgebra.Orthogonal.typeD ι K :=
   ⟨negSumRootMatrix i j, negSumRootMatrix_mem_typeD i j⟩
 
@@ -403,7 +415,7 @@ theorem lie_differenceRootGenerator_sumRootGenerator (i j k : ι) (hjk : j ≠ k
 
 /-! ## Root-space membership -/
 
-/-- The standard difference-root generator has weight `εᵢ - εⱼ`. -/
+/-- The standard difference-root generator has weight $`\varepsilon_i - \varepsilon_j`. -/
 theorem differenceRootGenerator_mem_rootSpace (i j : ι) :
     differenceRootGenerator (K := K) i j ∈
       LieAlgebra.rootSpace (typeDDiagonalCartan K ι) (typeDWeightSub i j) := by
@@ -427,7 +439,7 @@ theorem differenceRootGenerator_mem_rootSpace (i j : ι) :
       · simp [differenceRootGenerator, differenceRootMatrix, Matrix.fromBlocks, hja]
     · simp [differenceRootGenerator, differenceRootMatrix, Matrix.fromBlocks, hib]
 
-/-- The standard positive sum-root generator has weight `εᵢ + εⱼ`. -/
+/-- The standard positive sum-root generator has weight $`\varepsilon_i + \varepsilon_j`. -/
 theorem sumRootGenerator_mem_rootSpace (i j : ι) :
     sumRootGenerator (K := K) i j ∈
       LieAlgebra.rootSpace (typeDDiagonalCartan K ι) (typeDWeightAdd i j) := by
@@ -437,7 +449,7 @@ theorem sumRootGenerator_mem_rootSpace (i j : ι) :
     simp [sumRootGenerator, sumRootMatrix, Matrix.fromBlocks, Matrix.single_apply] at hab ⊢
   split_ifs with h <;> simp_all [typeDWeightAdd_comm]
 
-/-- The standard negative sum-root generator has weight `-εᵢ - εⱼ`. -/
+/-- The standard negative sum-root generator has weight $`-\varepsilon_i - \varepsilon_j`. -/
 theorem negSumRootGenerator_mem_rootSpace (i j : ι) :
     negSumRootGenerator (K := K) i j ∈
       LieAlgebra.rootSpace (typeDDiagonalCartan K ι) (-typeDWeightAdd i j) := by
@@ -449,7 +461,7 @@ theorem negSumRootGenerator_mem_rootSpace (i j : ι) :
 
 /-! ## Compatibility with the numbered simple generators -/
 
-/-- On a chain node `i.rev`, the all-root difference generator `E_{i,i+1}` is the numbered
+/-- On a chain node {lean}`i.rev`, the all-root difference generator $`E_{i,i+1}` is the numbered
 raising generator. -/
 theorem differenceRootGenerator_chain_eq_rootGenerator (n : ℕ) (hn : 4 ≤ n)
     (i : Fin n) (hi : (i : ℕ) + 1 < n) :
@@ -459,7 +471,7 @@ theorem differenceRootGenerator_chain_eq_rootGenerator (n : ℕ) (hn : 4 ≤ n)
   rw [val_differenceRootGenerator, val_rootGenerator_inl, raisingMatrix_of_chain n hn hi]
   rfl
 
-/-- At the fork node `0`, the all-root positive sum generator is the numbered raising
+/-- At the fork node $`0`, the all-root positive sum generator is the numbered raising
 generator. -/
 theorem sumRootGenerator_fork_eq_rootGenerator (n : ℕ) (hn : 4 ≤ n) :
     sumRootGenerator (K := K) (forkLeft n hn) (forkRight n hn) =
@@ -477,7 +489,7 @@ theorem sumRootGenerator_fork_eq_rootGenerator (n : ℕ) (hn : 4 ≤ n) :
   rw [raisingMatrix_of_fork n hn hfork]
   rfl
 
-/-- On a chain node `i.rev`, the reversed difference generator is the numbered lowering
+/-- On a chain node {lean}`i.rev`, the reversed difference generator is the numbered lowering
 generator. -/
 theorem differenceRootGenerator_reverse_chain_eq_rootGenerator (n : ℕ) (hn : 4 ≤ n)
     (i : Fin n) (hi : (i : ℕ) + 1 < n) :
@@ -488,7 +500,7 @@ theorem differenceRootGenerator_reverse_chain_eq_rootGenerator (n : ℕ) (hn : 4
   ext (a | a) (b | b) <;>
     simp [differenceRootMatrix, Matrix.fromBlocks, Matrix.single_apply]
 
-/-- At the fork node `0`, the reversed negative sum generator is the numbered lowering
+/-- At the fork node $`0`, the reversed negative sum generator is the numbered lowering
 generator. -/
 theorem negSumRootGenerator_reverse_fork_eq_rootGenerator (n : ℕ) (hn : 4 ≤ n) :
     negSumRootGenerator (K := K) (forkRight n hn) (forkLeft n hn) =

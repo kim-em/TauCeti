@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Positive.StandardComodule
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.Positive
 
+set_option doc.verso true
+
 /-!
 # Positive-root order and invariant spin coordinate spans
 
@@ -22,11 +24,11 @@ and nonreduced coefficient rings, without identifying the two half-spin parities
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 27.
 
-This combines the existing raising-step subcomodule criterion with the full-spin
-positive-root path criterion in `TauCeti.DynkinType.typeDSpin_raisingPath_iff_mem_posRootCone`.
+This combines the existing raising-step subcomodule criterion with the full-spin positive-root path
+criterion in {name}`TauCeti.DynkinType.typeDSpin_raisingPath_iff_mem_posRootCone`.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Augmentation.Abelian
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Cofinality
 
+set_option doc.verso true
+
 /-!
 # Augmentation powers for graded abelian Lie algebras
 
@@ -30,8 +32,8 @@ local notation "J" => HopfIdeal.toIdeal (HopfIdeal.augmentation R (UniversalEnve
 
 variable [IsLieAbelian L]
 
-/-- For an abelian Lie algebra, filtration order strictly above `k` lies in the
-augmentation square exactly when all Lie components above `k` vanish. -/
+/-- For an abelian Lie algebra, filtration order strictly above {lean}`k` lies in the
+augmentation square exactly when all Lie components above {lean}`k` vanish. -/
 theorem degreeFiltration_le_augmentation_sq_iff (k : ℕ) :
     (degreeFiltration ℒ d hneg).ideal (k + 1) ≤ J ^ 2 ↔
       ∀ n, (k : ℤ) < d n → ℒ n = ⊥ := by

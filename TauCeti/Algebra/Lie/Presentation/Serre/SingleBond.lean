@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.Presentation.Serre
 public import TauCeti.Algebra.Lie.Sl2.Weyl.WeightOne
 import Mathlib.Algebra.Ring.Action.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-bond Weyl braid relations for Serre operators
@@ -17,18 +20,18 @@ satisfy the length-three braid relation at every single bond. This is an equalit
 not merely of their conjugation actions or their images modulo a torus. It supplies the
 rational operator identity from which integral lattice identities can be transported.
 
-The root-string formulas come from `IsSl2Triple.weylUnit_conj_of_lie_h_eq_neg` and its
-highest-weight counterpart. Serre's nested-bracket identities then identify the conjugated
-raising and lowering operators; functoriality of the nilpotent exponential identifies the
-Weyl units themselves. The Geck single-bond sign comparison in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.SingleBond`
-is derived from `TauCeti.IsSerreSystem.weylUnit_conj_E_of_cartan_eq_neg_one`.
-No faithfulness, weight basis or finite-dimensionality is required.
+The root-string formulas come from {name}`IsSl2Triple.weylUnit_conj_of_lie_h_eq_neg` and its
+highest-weight counterpart. Serre's nested-bracket identities then identify the conjugated raising
+and lowering operators; functoriality of the nilpotent exponential identifies the Weyl units
+themselves. The Geck single-bond sign comparison in
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.SingleBond`
+is derived from {forward}`TauCeti.IsSerreSystem.weylUnit_conj_E_of_cartan_eq_neg_one`. No
+faithfulness, weight basis or finite-dimensionality is required.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section

@@ -7,31 +7,37 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.Order
 public import TauCeti.LinearAlgebra.Matrix.LDU
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-space blocks of Kostant root matrices
 
 The block decomposition used in a Chevalley group's big cell is by distinct weights, not by
-individual basis vectors or by their degrees. Equal-degree weights can be different, and a
-weight space can have dimension greater than one. `orderedWeightBlock` numbers the distinct
-weights by decreasing degree and assigns each basis vector the number of its weight. Its fibres
-are exactly the weight spaces' basis indices.
+individual basis vectors or by their degrees. Equal-degree weights can be different, and a weight
+space can have dimension greater than one.
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.orderedWeightBlock)}`orderedWeightBlock`
+numbers the distinct weights by decreasing degree and assigns each basis vector the number of its
+weight. Its fibres are exactly the weight spaces' basis indices.
 
 A root of positive degree acts by block upper unitriangular matrices for this ranking: every
 positive divided power moves to an earlier weight block, and the constant term acts as the
 identity on each entire diagonal block. Negative-degree roots are block lower unitriangular.
-These statements hold over every commutative ring and use `Matrix.BlockUnitriangular`, so that
-the block `LDU` factorization and its leading-minor criteria apply to these actual weight blocks.
+These statements hold over every commutative ring and use {name}`Matrix.BlockUnitriangular`, so that
+the block $`LDU` factorization and its leading-minor criteria apply to these actual weight blocks.
 No faithfulness after reduction or generation of all points is assumed.
 
-The numbering reuses `orderedWeightIndexEquiv`, now on the finite set of distinct weights.
-The exponential calculation reuses the finite divided-power expansion of
-`kostantRootSubgroupMatrix_eq_sum`.
+The numbering reuses
+{name (full := TauCeti.UniversalEnvelopingAlgebra.orderedWeightIndexEquiv)}`orderedWeightIndexEquiv`,
+now on the finite set of distinct weights. The exponential calculation reuses the finite
+divided-power expansion of
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_eq_sum)}`kostantRootSubgroupMatrix_eq_sum`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 5, Theorem 7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 5, Theorem 7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -56,7 +62,7 @@ noncomputable def orderedWeightBlockEquiv (degree : (κ → ℤ) →+ D)
     (finCongr (Nat.card_eq_fintype_card (α := Set.range wt)).symm)
 
 /-- The weight-space block containing a basis index, with distinct weights numbered by decreasing
-`degree`. Weights of equal degree are ordered by an arbitrary finite numbering. -/
+{lean}`degree`. Weights of equal degree are ordered by an arbitrary finite numbering. -/
 noncomputable def orderedWeightBlock (degree : (κ → ℤ) →+ D) (wt : η → κ → ℤ)
     (x : η) : Fin (Nat.card (Set.range wt)) :=
   orderedWeightBlockEquiv degree wt ⟨wt x, ⟨x, rfl⟩⟩

@@ -9,74 +9,80 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Casimir
 public import TauCeti.Algebra.Lie.Weights.InvariantForm
 public import TauCeti.Algebra.Lie.Weights.Projection
 public import TauCeti.Algebra.Lie.Weights.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of the Casimir operator on a weight space
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, let `H` be a splitting Cartan subalgebra, and let `M` be a
-finite-dimensional `L`-module. The Casimir element `Ω ∈ U(L)` is central
-(`TauCeti.casimirElement_mem_center`), so the operator it induces on `M` commutes with the action
-and therefore preserves each weight space `Mμ`. This file computes the trace of its restriction:
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, let $`H` be a splitting Cartan subalgebra, and let $`M` be a finite-dimensional
+$`L`-module. The Casimir element $`\Omega \in U(L)` is central
+({name}`TauCeti.casimirElement_mem_center`), so the operator it induces on $`M` commutes with the
+action and therefore preserves each weight space $`M_\mu`. This file computes the trace of its
+restriction:
 
-```text
+```
 tr_{Mμ}(Ω) = dim Mμ · ⟨μ, μ⟩
   + ∑_{α ∈ roots} ∑_{j ∈ weightString(M, α, μ) \ {0}} dim M_{μ + jα} · ⟨μ + jα, α⟩,
 ```
 
-with `⟨·,·⟩` the invariant form `TauCeti.invForm` on `Module.Dual K H` and `weightString(M, α, μ)`
-the `α`-string above `μ` of `TauCeti.weightString`, a `Finset ℕ` whose index `j = 0` is the `μ`
-rung itself.
+with $`\langle \cdot, \cdot \rangle` the invariant form {name}`TauCeti.invForm` on
+{name}`Module.Dual` of $`H` over $`K` and $`\operatorname{weightString}(M, \alpha, \mu)` the
+$`\alpha`-string above $`\mu` of {name}`TauCeti.weightString`, a {lean}`Finset ℕ` whose index
+$`j = 0` is the $`\mu` rung itself.
 
 ## The argument
 
-`TauCeti.casimirElement_eq_sum` evaluates `Ω` against any basis `x` of `L` and its Killing-dual
-basis `y`, so the operator `Ω` acts as `∑ᵢ π(xᵢ) π(yᵢ)`. Inserting the root-space projections of
-`TauCeti/Algebra/Lie/Weights/Projection.lean` into both slots and using that the `χ`- and
-`ψ`-root spaces pair to zero under the Killing form unless `χ + ψ = 0` leaves only the opposite
-pairs `(π_χ, π_{-χ})`; this is `TauCeti.sum_apply_killingDualBasis_eq_sum_weight`, stated for an
-arbitrary bilinear map so that both the operator identity here and the Casimir *eigenvalue* of
-`TauCeti/Algebra/Lie/HighestWeight/Casimir.lean` are instances of it.
+{name}`TauCeti.casimirElement_eq_sum` evaluates $`\Omega` against any basis $`x` of $`L` and its
+Killing-dual basis $`y`, so the operator $`\Omega` acts as $`\sum_i \pi(x_i)\, \pi(y_i)`. Inserting
+the root-space projections of {module}`TauCeti.Algebra.Lie.Weights.Projection` into both slots and
+using that the $`\chi`- and $`\psi`-root spaces pair to zero under the Killing form unless
+$`\chi + \psi = 0` leaves only the opposite pairs $`(\pi_{\chi}, \pi_{-\chi})`; this is
+{forward}`TauCeti.sum_apply_killingDualBasis_eq_sum_weight`, stated for an arbitrary bilinear map so
+that both the operator identity here and the Casimir _eigenvalue_ of
+{module -checked}`TauCeti.Algebra.Lie.HighestWeight.Casimir` are instances of it.
 
 Each surviving summand acts by a vector of one root space followed by a vector of the opposite
-root space, so it preserves `Mμ` and is a `TauCeti.raiseLowerEnd` of
-`TauCeti/Algebra/Lie/Weights/Trace.lean`. The two kinds of summand are then read off:
+root space, so it preserves $`M_\mu` and is a {name}`TauCeti.raiseLowerEnd` of
+{module}`TauCeti.Algebra.Lie.Weights.Trace`. The two kinds of summand are then read off:
 
-* the summands at a **zero** weight are built from two elements of `H`, which act on `Mμ` by the
-  scalars `μ` gives them (the honest weight spaces of
-  `TauCeti/Algebra/Lie/Weights/Diagonalizable.lean`), so their traces sum to
-  `dim Mμ · ⟨μ, μ⟩`;
-* the summands at a **root** `α` have `⁅x, y⁆ = κ(x, y) α^♯`, and the coefficients `κ(x, y)` sum
-  to the trace `1` of a root-space projection, so the string formula
-  `TauCeti.trace_raiseLowerEnd_eq_sum_weightString_erase_zero` turns their traces into
-  `∑_{j ∈ weightString(M, α, μ) \ {0}} dim M_{μ + jα} · ⟨μ + jα, α⟩`.
+* the summands at a *zero* weight are built from two elements of $`H`, which act on $`M_\mu` by the
+  scalars $`\mu` gives them (the honest weight spaces of
+  {module}`TauCeti.Algebra.Lie.Weights.Diagonalizable`), so their traces sum to
+  $`\dim M_\mu \cdot \langle \mu, \mu \rangle`;
+* the summands at a *root* $`\alpha` have $`[x, y] = \kappa(x, y)\, \alpha^\sharp`, and the
+  coefficients $`\kappa(x, y)` sum to the trace $`1` of a root-space projection, so the string
+  formula {name}`TauCeti.trace_raiseLowerEnd_eq_sum_weightString_erase_zero` turns their traces into
+  $`\sum_{j \in \operatorname{weightString}(M, \alpha, \mu) \setminus \{0\}} \dim M_{\mu + j\alpha} \cdot \langle \mu + j\alpha, \alpha \rangle`.
 
 ## Main definitions
 
-* `TauCeti.casimirGenWeightSpaceEnd`: the Casimir operator of `M`, restricted to a generalized
-  weight space.
+* {forward}`TauCeti.casimirGenWeightSpaceEnd`: the Casimir operator of $`M`, restricted to a
+  generalized weight space.
 
 ## Main results
 
-* `TauCeti.sum_apply_killingDualBasis_eq_sum_weight`: a sum along a basis and its Killing-dual
-  basis splits along the opposite pairs of root-space projections.
-* `TauCeti.representation_casimirElement_eq_sum_weight`: the Casimir operator of `M`, split along
-  the root spaces.
-* `TauCeti.representation_casimirElement_mem_genWeightSpace`: the Casimir operator preserves every
-  generalized weight space.
-* `TauCeti.casimirGenWeightSpaceEnd_eq_sum`: the restriction to a weight space, as a sum of
+* {forward}`TauCeti.sum_apply_killingDualBasis_eq_sum_weight`: a sum along a basis and its
+  Killing-dual basis splits along the opposite pairs of root-space projections.
+* {forward}`TauCeti.representation_casimirElement_eq_sum_weight`: the Casimir operator of $`M`,
+  split along the root spaces.
+* {forward}`TauCeti.representation_casimirElement_mem_genWeightSpace`: the Casimir operator
+  preserves every generalized weight space.
+* {forward}`TauCeti.casimirGenWeightSpaceEnd_eq_sum`: the restriction to a weight space, as a sum of
   raise-lower endomorphisms.
-* `TauCeti.trace_casimirGenWeightSpaceEnd`: **the trace of the Casimir operator on a weight
-  space.**
+* {forward}`TauCeti.trace_casimirGenWeightSpaceEnd`: *the trace of the Casimir operator on a weight
+  space.*
 
 ## References
 
 This is the Casimir half of Freudenthal's multiplicity recursion; the string half is
-`TauCeti/Algebra/Lie/Weights/Trace.lean`. Combining the trace computed here with the Casimir
-eigenvalue `⟨λ + ρ, λ + ρ⟩ - ⟨ρ, ρ⟩` of a highest weight module is what produces the recursion
-itself.
+{module}`TauCeti.Algebra.Lie.Weights.Trace`. Combining the trace computed here with the Casimir
+eigenvalue $`\langle \lambda + \rho, \lambda + \rho \rangle - \langle \rho, \rho \rangle` of a
+highest weight module is what produces the recursion itself.
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §22.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §22.3.
 -/
 
 public section
@@ -96,11 +102,11 @@ variable {K : Type u} {L : Type v} [Field K] [LieRing L] [LieAlgebra K L]
 /-! ### Splitting a Killing-dual-basis sum along the root spaces -/
 
 variable (H) in
-/-- **A Killing-dual-basis sum splits along the root spaces.** For a bilinear map `f`, the sum
-`∑ᵢ f xᵢ yᵢ` along a basis of `L` and its Killing-dual basis is the sum over the weights `χ` of
-`H` on `L` of the same expression with `π_χ` inserted in the first slot and `π_{-χ}` in the
-second. Only these opposite pairs survive, because the Killing form pairs the `χ`-root space with
-the `-χ`-root space alone. -/
+/-- *A Killing-dual-basis sum splits along the root spaces.* For a bilinear map {lean}`f`, the sum
+$`\sum_i f(x_i, y_i)` along a basis of {lean}`L` and its Killing-dual basis is the sum over the
+weights $`\chi` of {lean}`H` on {lean}`L` of the same expression with $`\pi_{\chi}` inserted in the
+first slot and $`\pi_{-\chi}` in the second. Only these opposite pairs survive, because the Killing
+form pairs the $`\chi`-root space with the $`-\chi`-root space alone. -/
 theorem sum_apply_killingDualBasis_eq_sum_weight {W : Type*} [AddCommGroup W] [Module K W]
     {ι : Type*} [DecidableEq ι] [Fintype ι] (f : L →ₗ[K] L →ₗ[K] W) (bs : Module.Basis ι K L) :
     ∑ i, f (bs i) (killingDualBasis bs i) =
@@ -131,8 +137,8 @@ theorem sum_apply_killingDualBasis_eq_sum_weight {W : Type*} [AddCommGroup W] [M
     LinearMap.zero_apply]
 
 variable (K M) in
-/-- The `K`-bilinear map sending `(x, y)` to the endomorphism `m ↦ ⁅x, ⁅y, m⁆⁆` of `M`. It is the
-map through which the Casimir operator is split along the root spaces. -/
+/-- The {lean}`K`-bilinear map sending $`(x, y)` to the endomorphism $`m \mapsto [x, [y, m]]` of
+{lean}`M`. It is the map through which the Casimir operator is split along the root spaces. -/
 private noncomputable def doubleBracketBilin : L →ₗ[K] L →ₗ[K] Module.End K M :=
   LinearMap.mk₂ K (fun x y : L ↦ toEnd K L M x * toEnd K L M y)
     (fun x₁ x₂ y ↦ by rw [map_add, add_mul]) (fun c x y ↦ by rw [map_smul, smul_mul_assoc])
@@ -144,9 +150,10 @@ private theorem doubleBracketBilin_apply (x y : L) :
     doubleBracketBilin K M x y = toEnd K L M x * toEnd K L M y := (rfl)
 
 variable (H) in
-/-- **The Casimir operator, split along the root spaces.** For any basis `x` of `L` and its
-Killing-dual basis `y`, the operator by which the Casimir element acts on `M` is the sum over the
-weights `χ` of `H` on `L` of `∑ᵢ π(π_χ xᵢ) π(π_{-χ} yᵢ)`. -/
+/-- *The Casimir operator, split along the root spaces.* For any basis $`x` of {lean}`L` and its
+Killing-dual basis $`y`, the operator by which the Casimir element acts on {lean}`M` is the sum over
+the weights $`\chi` of {lean}`H` on {lean}`L` of
+$`\sum_i \pi(\pi_{\chi}(x_i))\, \pi(\pi_{-\chi}(y_i))`. -/
 theorem representation_casimirElement_eq_sum_weight {ι : Type*} [DecidableEq ι] [Fintype ι]
     (bs : Module.Basis ι K L) :
     UniversalEnvelopingAlgebra.representation K L M (casimirElement K L) =
@@ -159,11 +166,11 @@ theorem representation_casimirElement_eq_sum_weight {ι : Type*} [DecidableEq ι
 
 /-! ### Sums built from the extended weight
 
-The extension `TauCeti.killingExtend` of a weight to a linear form on `L` lives in
-`TauCeti/Algebra/Lie/Weights/InvariantForm.lean`; the two sums below are the ones that need the
+The extension {name}`TauCeti.killingExtend` of a weight to a linear form on $`L` lives in
+{module}`TauCeti.Algebra.Lie.Weights.InvariantForm`; the two sums below are the ones that need the
 root-space projections and the Killing-dual basis as well. -/
 
-/-- **The extension of a weight sees only the zero weight**, so the products of its values on the
+/-- *The extension of a weight sees only the zero weight*, so the products of its values on the
 root-space projections of two vectors telescope to the product of its values on the vectors. -/
 theorem sum_killingExtend_genWeightSpaceProjection_mul (lam : Module.Dual K H) (x y : L) :
     ∑ χ : Weight K H L, killingExtend lam (genWeightSpaceProjection K H L χ x) *
@@ -185,9 +192,9 @@ theorem sum_killingExtend_genWeightSpaceProjection_mul (lam : Module.Dual K H) (
       (killingExtend_apply_eq_zero lam hχ (genWeightSpaceProjection_apply_mem χ x)) _
 
 omit [IsTriangularizable K H L] in
-/-- **The squared length of a weight, read along a Killing-dual pair of bases.** The extension of
-`lam` is the pairing with the vector representing `lam`, so expanding that vector in the basis
-gives `⟨lam, lam⟩`. -/
+/-- *The squared length of a weight, read along a Killing-dual pair of bases.* The extension of
+{lean}`lam` is the pairing with the vector representing {lean}`lam`, so expanding that vector in the
+basis gives $`\langle \mathit{lam}, \mathit{lam} \rangle`. -/
 theorem sum_killingExtend_mul_killingExtend_killingDualBasis {ι : Type*} [DecidableEq ι]
     [Fintype ι] (lam : Module.Dual K H) (bs : Module.Basis ι K L) :
     ∑ i, killingExtend lam (bs i) * killingExtend lam (killingDualBasis bs i) =
@@ -202,9 +209,9 @@ theorem sum_killingExtend_mul_killingExtend_killingDualBasis {ι : Type*} [Decid
 /-! ### The Casimir operator on a weight space -/
 
 omit [IsTriangularizable K H L] in
-/-- **The Casimir operator preserves every generalized weight space.** It commutes with the Lie
-action (`TauCeti.representation_casimirElement_lie`), hence with every power of
-`toEnd x - mu x`. -/
+/-- *The Casimir operator preserves every generalized weight space.* It commutes with the Lie
+action ({name}`TauCeti.representation_casimirElement_lie`), hence with every power of
+$`\operatorname{toEnd}(x) - \operatorname{mu}(x)`. -/
 theorem representation_casimirElement_mem_genWeightSpace {mu : H → K} {m : M}
     (hm : m ∈ genWeightSpace M mu) :
     UniversalEnvelopingAlgebra.representation K L M (casimirElement K L) m ∈
@@ -230,23 +237,24 @@ theorem representation_casimirElement_mem_genWeightSpace {mu : H → K} {m : M}
     _ = 0 := by rw [mul_apply_eq_comp, hk, map_zero]
 
 variable (M) in
-/-- **The Casimir operator of a weight space**: the operator by which the Casimir element acts on
-`M`, restricted to the generalized `mu`-weight space, which it preserves. -/
+/-- *The Casimir operator of a weight space*: the operator by which the Casimir element acts on
+{lean}`M`, restricted to the generalized {lean}`mu`-weight space, which it preserves. -/
 noncomputable def casimirGenWeightSpaceEnd (mu : H → K) : Module.End K (genWeightSpace M mu) :=
   LinearMap.restrict (UniversalEnvelopingAlgebra.representation K L M (casimirElement K L))
     fun _ hm ↦ representation_casimirElement_mem_genWeightSpace hm
 
 omit [IsTriangularizable K H L] in
-/-- The Casimir operator of a weight space is the restriction of the Casimir operator of `M`. -/
+/-- The Casimir operator of a weight space is the restriction of the Casimir operator of {lean}`M`.
+-/
 @[simp]
 theorem coe_casimirGenWeightSpaceEnd_apply {mu : H → K} (m : genWeightSpace M mu) :
     (casimirGenWeightSpaceEnd M mu m : M) =
       UniversalEnvelopingAlgebra.representation K L M (casimirElement K L) (m : M) := (rfl)
 
 variable (H) in
-/-- **The Casimir operator of a weight space, split along the root spaces.** Each summand raises
-by a vector of the `χ`-root space and lowers by one of the `-χ`-root space, so it is a
-`TauCeti.raiseLowerEnd`. -/
+/-- *The Casimir operator of a weight space, split along the root spaces.* Each summand raises
+by a vector of the $`\chi`-root space and lowers by one of the $`-\chi`-root space, so it is a
+{name}`TauCeti.raiseLowerEnd`. -/
 theorem casimirGenWeightSpaceEnd_eq_sum {ι : Type*} [DecidableEq ι] [Fintype ι]
     (bs : Module.Basis ι K L) (mu : H → K) :
     casimirGenWeightSpaceEnd M mu =
@@ -275,9 +283,9 @@ section Trace
 
 variable [CharZero K] [FiniteDimensional K M]
 
-/-- **The zero-weight summands are scalars.** A raise-lower endomorphism built from two elements
-of the Cartan subalgebra acts on the `mu`-weight space by the scalar `mu` gives them, because the
-weight spaces are honest simultaneous eigenspaces. -/
+/-- *The zero-weight summands are scalars.* A raise-lower endomorphism built from two elements of
+the Cartan subalgebra acts on the {lean}`mu`-weight space by the scalar {lean}`mu` gives them,
+because the weight spaces are honest simultaneous eigenspaces. -/
 theorem trace_raiseLowerEnd_of_eq_zero {mu : Module.Dual K H} {alpha : H → K} (halpha : alpha = 0)
     {x y : L} (hx : x ∈ rootSpace H alpha) (hy : y ∈ rootSpace H (-alpha)) :
     trace K _ (raiseLowerEnd M hx hy (mu : H → K)) =
@@ -296,9 +304,9 @@ theorem trace_raiseLowerEnd_of_eq_zero {mu : Module.Dual K H} {alpha : H → K} 
     simp
   rw [key, map_smul, LinearMap.trace_id, smul_eq_mul, nsmul_eq_mul, mul_comm]
 
-/-- **The summands at a root sum to a string sum.** Each summand at the root `chi` lowers and
-raises by root vectors whose bracket is a multiple of the vector representing `chi`, so the string
-formula applies; the multiples sum to the trace `1` of a root-space projection. -/
+/-- *The summands at a root sum to a string sum.* Each summand at the root {lean}`chi` lowers and
+raises by root vectors whose bracket is a multiple of the vector representing {lean}`chi`, so the
+string formula applies; the multiples sum to the trace $`1` of a root-space projection. -/
 theorem sum_trace_raiseLowerEnd_of_ne_zero {ι : Type*} [DecidableEq ι] [Fintype ι]
     (bs : Module.Basis ι K L) {chi : Weight K H L} (hchi : (chi : Module.Dual K H) ≠ 0)
     (mu : Module.Dual K H) :
@@ -352,15 +360,15 @@ theorem sum_trace_raiseLowerEnd_of_ne_zero {ι : Type*} [DecidableEq ι] [Fintyp
 /-! ### The trace -/
 
 variable (M) in
-/-- **The trace of the Casimir operator on a weight space.** For a finite-dimensional module `M`
-over a Killing-semisimple Lie algebra and a linear form `mu` on the Cartan subalgebra, the trace
-of the Casimir operator on the `mu`-weight space of `M` is
+/-- *The trace of the Casimir operator on a weight space.* For a finite-dimensional module {lean}`M`
+over a Killing-semisimple Lie algebra and a linear form {lean}`mu` on the Cartan subalgebra, the
+trace of the Casimir operator on the {lean}`mu`-weight space of {lean}`M` is
 
-`dim M_mu ⟨mu, mu⟩ + ∑_{α ∈ roots} ∑_{j ∈ weightString(M, α, mu) \ {0}} dim M_{mu + jα}
-⟨mu + jα, α⟩`.
+$`\dim M_{\mu} \langle \mu, \mu \rangle + \sum_{\alpha \in \text{roots}} \sum_{j \in \operatorname{weightString}(M, \alpha, \mu) \setminus \{0\}} \dim M_{\mu + j\alpha} \langle \mu + j\alpha, \alpha \rangle`.
 
-The inner sums run over the `α`-string above `mu` (`TauCeti.weightString`, a `Finset ℕ`) with the
-`mu` rung `j = 0` removed, which is where the terms with a zero weight space are already absent. -/
+The inner sums run over the $`\alpha`-string above {lean}`mu` ({name}`TauCeti.weightString`, a
+{lean}`Finset ℕ`) with the {lean}`mu` rung $`j = 0` removed, which is where the terms with a zero
+weight space are already absent. -/
 theorem trace_casimirGenWeightSpaceEnd (mu : Module.Dual K H) :
     trace K _ (casimirGenWeightSpaceEnd M (mu : H → K)) =
       finrank K (genWeightSpace M (mu : H → K)) • invForm mu mu +

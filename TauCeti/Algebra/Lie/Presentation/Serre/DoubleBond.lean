@@ -10,32 +10,36 @@ public import TauCeti.Algebra.Lie.Sl2.Weyl.WeightTwo
 import TauCeti.Algebra.Lie.Presentation.Serre.Braid
 import TauCeti.Algebra.Lie.Presentation.Serre.SingleBond
 import Mathlib.Algebra.Ring.Action.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double-bond Weyl normalization and braid relations for Serre systems
 
-In any associative rational algebra, a Serre system with `CM i i = 2` and `CM i j = -2`
-has the following normalization: conjugation by the pinned Weyl unit at `i` sends `E j` to
-one half of its second raising bracket, and `F j` to one half of its second lowering
-bracket. Only `E i` and `F i` need to be nilpotent.
-Here the Cartan convention is that of `IsSerreSystem`: `CM i j` is the eigenvalue of
-`ad (H i)` on `E j`. No nonvanishing or faithfulness assumption on the system is needed.
+In any associative rational algebra, a Serre system with $`\operatorname{CM}(i, i) = 2` and
+$`\operatorname{CM}(i, j) = -2` has the following normalization: conjugation by the pinned Weyl unit
+at $`i` sends $`E(j)` to one half of its second raising bracket, and $`F(j)` to one half of its
+second lowering bracket. Only $`E(i)` and $`F(i)` need to be nilpotent. Here the Cartan convention
+is that of {forward_lean (ns := TauCeti.IsSerreSystem)}`IsSerreSystem`: $`\operatorname{CM}(i, j)`
+is the eigenvalue of $`\operatorname{ad}(H(i))` on $`E(j)`. No nonvanishing or faithfulness
+assumption on the system is needed.
 
 The normalization applies the three-element string calculation in
-`TauCeti.Algebra.Lie.Sl2.Weyl.WeightTwo` using the Serre relations. Together with the
+{module}`TauCeti.Algebra.Lie.Sl2.Weyl.WeightTwo` using the Serre relations. Together with the
 single-bond normalization it gives the length-four braid relation for the Weyl units
 at a double bond. This is an equality of units, not just of their conjugation actions.
 It can therefore be restricted to an admissible lattice and extended to any value ring.
 
 The braid proof shows that conjugation by the three-letter word fixes the raising generator
-at the other node. `TauCeti.IsSerreSystem.weylUnit_braid_of_conj_E_eq` turns this into the
+at the other node. {name}`TauCeti.IsSerreSystem.weylUnit_braid_of_conj_E_eq` turns this into the
 braid relation: applied to the signed exchange of the Serre system, the same raising
 calculation fixes the lowering generator, without a separate highest-weight string formula.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -50,9 +54,9 @@ attribute [local instance] HasUniqueDiv.of_module_rat
 variable {B A : Type*} [Ring A] [Algebra ℚ A]
   {CM : Matrix B B ℤ} {H E F : B → A}
 
-/-- At a directed Cartan entry minus two, the pinned Weyl unit of a Serre system carries
-`E j` to one half of its second raising bracket. The matrix convention is `⁅H i, E j⁆ =
-CM i j • E j`. -/
+/-- At a directed Cartan entry minus two, the pinned Weyl unit of a Serre system carries {lean}`E j`
+to one half of its second raising bracket. The matrix convention is
+{lean}`⁅H i, E j⁆ = CM i j • E j`. -/
 theorem weylUnit_conj_of_cartan_eq_neg_two (hs : IsSerreSystem ℚ CM H E F)
     {i j : B} (hii : CM i i = 2) (hij : CM i j = -2)
     (hE : IsNilpotent (E i)) (hF : IsNilpotent (F i)) :

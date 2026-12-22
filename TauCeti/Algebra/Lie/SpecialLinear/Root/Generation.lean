@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.SpecialLinear.Root.Brackets
 
+set_option doc.verso true
+
 /-!
 # Generation by adjacent special linear root vectors
 

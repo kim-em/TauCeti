@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Orthogonal.Killing
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Basic
 import TauCeti.Algebra.Lie.Orthogonal.Basic
 
+set_option doc.verso true
+
 /-!
 # The Killing form of the split odd orthogonal Lie algebra
 
@@ -18,14 +20,14 @@ The Killing certificate makes Mathlib's abstract root system available for the c
 diagonal Cartan.
 
 For a nonempty index type, this is the orthogonal Lie algebra of the nondegenerate symmetric
-form with Gram matrix `LieAlgebra.Orthogonal.JB`. It therefore has trivial radical by
-`TauCeti.hasTrivialRadical_skewAdjointMatricesLieSubalgebra`.
+form with Gram matrix {name}`LieAlgebra.Orthogonal.JB`. It therefore has trivial radical by
+{name}`TauCeti.hasTrivialRadical_skewAdjointMatricesLieSubalgebra`.
 
 ## References
 
-* Mathlib's `LieAlgebra.HasTrivialRadical.instIsKilling` (Cartan's criterion).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§5, 6, 19.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate II.
+* Mathlib's {name}`LieAlgebra.HasTrivialRadical.instIsKilling` (Cartan's criterion).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§5, 6, 19.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate II.
 -/
 
 public section

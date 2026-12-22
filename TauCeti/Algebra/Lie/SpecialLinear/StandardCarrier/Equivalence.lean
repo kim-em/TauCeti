@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.SpecialLinear
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.TwistedFrobenius
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.GraphAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the type-A standard carrier with special linear matrices
 
-Over a field, the matrix points of the full-weight type-`A_r` carrier are precisely the
+Over a field, the matrix points of the full-weight type-$`A_r` carrier are precisely the
 determinant-one matrices. This file packages that equality as a multiplicative equivalence with
-`SL_{r+1}` and proves that it respects the structures used by the finite groups of Lie type:
-the numbered root subgroups, entrywise Frobenius, and signed reverse inverse transpose.
+$`\operatorname{SL}_{r+1}` and proves that it respects the structures used by the finite groups of
+Lie type: the numbered root subgroups, entrywise Frobenius, and signed reverse inverse transpose.
 
 The equivalence is deliberately the identity on underlying matrices. Consequently the comparison
 does not merely identify two abstract groups: it identifies their standard representations and
@@ -23,17 +26,18 @@ their chosen type-A pinning.
 
 ## Main declarations
 
-* `TauCeti.SlStd.specialLinearMulEquiv`: the carrier-point equivalence with `SL_{r+1}`.
-* `TauCeti.SlStd.specialLinearMulEquiv_rootSubgroupPoints`: compatibility with the numbered root
-  subgroups.
-* `TauCeti.SlStd.specialLinearMulEquiv_frobenius`: compatibility with entrywise Frobenius.
-* `TauCeti.SlStd.specialLinearMulEquiv_graphAutomorphismPoints`: compatibility with the pinned
-  type-A graph automorphism.
+* {forward}`TauCeti.SlStd.specialLinearMulEquiv`: the carrier-point equivalence with
+  $`\operatorname{SL}_{r+1}`.
+* {forward}`TauCeti.SlStd.specialLinearMulEquiv_rootSubgroupPoints`: compatibility with the numbered
+  root subgroups.
+* {forward}`TauCeti.SlStd.specialLinearMulEquiv_frobenius`: compatibility with entrywise Frobenius.
+* {forward}`TauCeti.SlStd.specialLinearMulEquiv_graphAutomorphismPoints`: compatibility with the
+  pinned type-A graph automorphism.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3--4.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3--4.
 -/
 
 public section
@@ -46,8 +50,8 @@ universe u
 
 variable (r : ℕ) {K : Type u} [Field K]
 
-/-- **The full-weight type-`A_r` carrier points over a field are multiplicatively equivalent to
-`SL_{r+1}`.** Both directions preserve the underlying matrix. -/
+/-- *The full-weight type-$`A_r` carrier points over a field are multiplicatively equivalent to
+$`\operatorname{SL}_{r+1}`.* Both directions preserve the underlying matrix. -/
 noncomputable def specialLinearMulEquiv :
     points r K ≃* Matrix.SpecialLinearGroup (Fin (r + 1)) K where
   toFun g := ⟨g.val.val, by
@@ -67,8 +71,8 @@ noncomputable def specialLinearMulEquiv :
     apply Subtype.ext
     rfl
 
-/-- Applying the carrier equivalence and then including into `GL` leaves a carrier point
-unchanged. -/
+/-- Applying the carrier equivalence and then including into $`\operatorname{GL}` leaves a carrier
+point unchanged. -/
 @[simp]
 theorem toGL_specialLinearMulEquiv (g : points r K) :
     Matrix.SpecialLinearGroup.toGL (specialLinearMulEquiv r g) = g := by
@@ -86,8 +90,8 @@ theorem specialLinearMulEquiv_symm_coe
   intro i j
   rfl
 
-/-- **The carrier equivalence identifies a numbered root subgroup with the corresponding
-determinant-one transvection.** -/
+/-- *The carrier equivalence identifies a numbered root subgroup with the corresponding
+determinant-one transvection.* -/
 @[simp]
 theorem specialLinearMulEquiv_rootSubgroupPoints
     (i : Fin r ⊕ Fin r) (a : Multiplicative K) :
@@ -100,8 +104,8 @@ theorem specialLinearMulEquiv_rootSubgroupPoints
 
 variable (p k : ℕ) [ExpChar K p]
 
-/-- **The carrier equivalence intertwines the carrier Frobenius with entrywise Frobenius on
-special linear matrices.** -/
+/-- *The carrier equivalence intertwines the carrier Frobenius with entrywise Frobenius on
+special linear matrices.* -/
 @[simp]
 theorem specialLinearMulEquiv_frobenius (g : points r K) :
     specialLinearMulEquiv r (frobenius r p k K g) =
@@ -113,8 +117,8 @@ theorem specialLinearMulEquiv_frobenius (g : points r K) :
   intro i j
   rfl
 
-/-- **The carrier equivalence intertwines the carrier graph automorphism with signed reverse
-inverse transpose on special linear matrices.** -/
+/-- *The carrier equivalence intertwines the carrier graph automorphism with signed reverse
+inverse transpose on special linear matrices.* -/
 @[simp]
 theorem specialLinearMulEquiv_graphAutomorphismPoints
     {F : Type} [Field F] (g : points r F) :

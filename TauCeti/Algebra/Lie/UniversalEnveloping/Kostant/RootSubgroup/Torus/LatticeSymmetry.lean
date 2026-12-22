@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.InvariantRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice symmetries of a Kostant torus
@@ -29,18 +32,18 @@ group.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.baseChangeInvariantRestrictUnit_mul_kostantTorusPoints`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.baseChangeInvariantRestrictUnit_mul_kostantTorusPoints`:
   the scalar-extended symmetry intertwines a torus point with its reindexing.
-* `TauCeti.UniversalEnvelopingAlgebra.conj_kostantTorusPoints_of_baseChangeInvariantRestrictUnit`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.conj_kostantTorusPoints_of_baseChangeInvariantRestrictUnit`:
   the corresponding conjugation formula.
-* `map_kostantTorusSubgroup_conj_baseChangeInvariantRestrictUnit`:
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.map_kostantTorusSubgroup_conj_baseChangeInvariantRestrictUnit)}`map_kostantTorusSubgroup_conj_baseChangeInvariantRestrictUnit`:
   the scalar-extended symmetry normalizes the entire Kostant torus subgroup.
 
 ## References
 
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
 -/
 
 public section
@@ -63,11 +66,11 @@ section Pointwise
 
 variable {A : Type w} [CommRing A] [Algebra ℤ A]
 
-/-- **A monomial lattice symmetry intertwines the Kostant torus.** If the symmetry sends the basis
-vector indexed by `i` to a scalar multiple of the one indexed by `τ i`, and their weights satisfy
-`wt (τ i) (σ j) = wt i j`, then the scalar-extended symmetry carries the torus point `s` past
-itself as the point obtained by contragredient reindexing through `σ`. In the intended pinned
-application this data comes from a numbered diagram symmetry. -/
+/-- *A monomial lattice symmetry intertwines the Kostant torus.* If the symmetry sends the basis
+vector indexed by $`i` to a scalar multiple of the one indexed by $`\tau i`, and their weights
+satisfy {lean}`∀ i j, wt (τ i) (σ j) = wt i j`, then the scalar-extended symmetry carries the torus
+point {lean}`s` past itself as the point obtained by contragredient reindexing through {lean}`σ`. In
+the intended pinned application this data comes from a numbered diagram symmetry. -/
 theorem baseChangeInvariantRestrictUnit_mul_kostantTorusPoints
     (θ : V ≃+ V) (hθM : ∀ v, θ v ∈ M ↔ v ∈ M) (τ : η → η) (σ : Equiv.Perm κ)
     (c : η → ℤ)
@@ -97,8 +100,8 @@ theorem baseChangeInvariantRestrictUnit_mul_kostantTorusPoints
   simpa only [mul_apply_eq_comp] using
     congrArg (fun f : (A ⊗[ℤ] M) ≃ₗ[A] (A ⊗[ℤ] M) => f z) hintertwine
 
-/-- **A compatible monomial lattice symmetry conjugates each Kostant torus point by reindexing
-its coordinates.** In the pinned application the lattice symmetry is induced by a numbered
+/-- *A compatible monomial lattice symmetry conjugates each Kostant torus point by reindexing
+its coordinates.* In the pinned application the lattice symmetry is induced by a numbered
 diagram symmetry. -/
 theorem conj_kostantTorusPoints_of_baseChangeInvariantRestrictUnit
     (θ : V ≃+ V) (hθM : ∀ v, θ v ∈ M ↔ v ∈ M) (τ : η → η) (σ : Equiv.Perm κ)
@@ -118,9 +121,9 @@ section Subgroup
 
 variable (A : Type w) [CommRing A] [Algebra ℤ A]
 
-/-- **A compatible monomial lattice symmetry normalizes the Kostant torus subgroup.** Conjugation
-by the scalar-extended symmetry permutes all torus points through `σ`, hence maps the range of the
-torus-points homomorphism onto itself. A numbered diagram symmetry supplies this data in the
+/-- *A compatible monomial lattice symmetry normalizes the Kostant torus subgroup.* Conjugation by
+the scalar-extended symmetry permutes all torus points through {lean}`σ`, hence maps the range of
+the torus-points homomorphism onto itself. A numbered diagram symmetry supplies this data in the
 intended pinned application. -/
 theorem map_kostantTorusSubgroup_conj_baseChangeInvariantRestrictUnit
     (θ : V ≃+ V) (hθM : ∀ v, θ v ∈ M ↔ v ∈ M) (τ : η → η) (σ : Equiv.Perm κ)

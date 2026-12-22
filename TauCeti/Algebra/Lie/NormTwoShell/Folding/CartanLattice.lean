@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.NormTwoShell.FixedCartan
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Folding.Reflection
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 
+set_option doc.verso true
+
 /-!
 # The integral Cartan lattice of a folded frame
 
@@ -20,21 +22,21 @@ sums by the folding scales, which are one or two. They need not span the entire 
 Cartan lattice.
 
 This file compares the folded lattice with the fixed Cartan lattice from
-`TauCeti.Algebra.Lie.NormTwoShell.FixedCartan`, gives its coordinate membership criterion,
+{module}`TauCeti.Algebra.Lie.NormTwoShell.FixedCartan`, gives its coordinate membership criterion,
 and computes the relative index: the product of the absolute values of the folding scales.
 Under the positive definite hypotheses above, the scales are one or two, so the index is a
 power of two. The normalized basis and absolute-value product-index formula only require
 nonzero folding scales. No identification of the whole fixed Lie lattice with a normalized
 folded Chevalley lattice is asserted.
 
-The construction uses the folded frame of `Matrix.ShellLieAlgebra.isSerreSystem_folded`,
-the normalized coordinate coroots `Matrix.foldedCoroot`,
-`Equiv.Perm.permutationFixedBasis` for the integral orbit basis, and Mathlib's lattice
-determinant formula `AddSubgroup.relIndex_eq_natAbs_det`.
+The construction uses the folded frame of {name}`Matrix.ShellLieAlgebra.isSerreSystem_folded`,
+the normalized coordinate coroots {name}`Matrix.foldedCoroot`,
+{name}`Equiv.Perm.permutationFixedBasis` for the integral orbit basis, and Mathlib's lattice
+determinant formula {name}`AddSubgroup.relIndex_eq_natAbs_det`.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
 -/
 
 public section
@@ -73,7 +75,7 @@ private theorem equivProd_sum_foldedH_fst
     sum_ite_eq, mem_univ, ite_true]
 
 variable (B) in
-/-- The integral lattice spanned by the normalized folded Cartan generators `H'_O`. -/
+/-- The integral lattice spanned by the normalized folded Cartan generators $`H'_O`. -/
 noncomputable def foldedCartanLattice : Submodule ℤ (ShellLieAlgebra B) :=
   Submodule.span ℤ (Set.range (foldedH B σ))
 

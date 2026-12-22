@@ -9,26 +9,29 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Order
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.DeterminantOne
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.PointsFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-triangular subgroup of the type-A full-weight carrier
 
-The full-weight type-`A_r` carrier is an explicit closed subgroup scheme of `GL_(r+1)`.  This file
-intersects it scheme-theoretically with the standard upper-triangular subgroup scheme of `GL_(r+1)`.
-On coordinate Hopf algebras, intersection is the join of the two defining Hopf ideals.  The
-resulting `TauCeti.SlStd.upperTriangularGroupScheme` is therefore a closed subgroup scheme of the
-actual Chevalley carrier, not a separately chosen matrix group; it comes with closed immersions
-into both the carrier and the ambient upper-triangular subgroup scheme of `GL_(r+1)`.
+The full-weight type-$`A_r` carrier is an explicit closed subgroup scheme of
+$`\operatorname{GL}_{r+1}`. This file intersects it scheme-theoretically with the standard
+upper-triangular subgroup scheme of $`\operatorname{GL}_{r+1}`. On coordinate Hopf algebras,
+intersection is the join of the two defining Hopf ideals. The resulting
+{forward}`TauCeti.SlStd.upperTriangularGroupScheme` is therefore a closed subgroup scheme of the
+actual Chevalley carrier, not a separately chosen matrix group; it comes with closed immersions into
+both the carrier and the ambient upper-triangular subgroup scheme of $`\operatorname{GL}_{r+1}`.
 
-Over every commutative value ring `A`, its embedded matrix points are exactly
+Over every commutative value ring $`A`, its embedded matrix points are exactly
 
-```text
-SlStd.points r A ∩ upperTriangularGroup (Fin (r + 1)) A.
-```
+$$`\operatorname{SlStd.points}(r, A) \cap
+\operatorname{upperTriangularGroup}(\operatorname{Fin}(r + 1), A).`
 
 The named split torus and every positive simple-root subgroup factor through this intersection as
 morphisms of group schemes, and their factorizations recompose to the carrier's own pinning
-morphisms.  A negative simple-root *point* lies in the intersection exactly when its parameter is
+morphisms.  A negative simple-root _point_ lies in the intersection exactly when its parameter is
 zero, so no comparable factorization of a negative root subgroup can exist: the construction
 selects the positive half of the carrier's pinning rather than merely containing all of its
 generators.
@@ -38,56 +41,64 @@ the named split torus as maximal requires the reductivity and root-datum structu
 
 ## Main definitions
 
-* `TauCeti.SlStd.upperTriangularDefiningIdeal`: the join of the carrier and upper-triangular
-  defining Hopf ideals.
-* `TauCeti.SlStd.upperTriangularGroupScheme`: the corresponding closed subgroup scheme.
-* `TauCeti.SlStd.upperTriangularInclusion`: its closed immersion into the type-`A` carrier.
-* `TauCeti.SlStd.upperTriangularAmbientInclusion`: its closed immersion into the upper-triangular
-  subgroup scheme of `GL_(r+1)`.
-* `TauCeti.SlStd.upperTriangularPoints`: its matrix points inside `GL_(r+1)`.
-* `TauCeti.SlStd.upperTriangularPointsPresentation`: the presentation of those matrix points
-  by their defining Hopf ideal. The shared `GeneralLinear.IntegralPointsPresentation` API
-  supplies their maps, functor, and representing equivalence.
-* `TauCeti.SlStd.rootSubgroupUpperTriangular` and `TauCeti.SlStd.weightTorusUpperTriangular`: the
-  positive numbered root subgroups and the split weight torus, factored through it.
+* {forward}`TauCeti.SlStd.upperTriangularDefiningIdeal`: the join of the carrier and
+  upper-triangular defining Hopf ideals.
+* {forward}`TauCeti.SlStd.upperTriangularGroupScheme`: the corresponding closed subgroup scheme.
+* {forward}`TauCeti.SlStd.upperTriangularInclusion`: its closed immersion into the type-$`A`
+  carrier.
+* {forward}`TauCeti.SlStd.upperTriangularAmbientInclusion`: its closed immersion into the
+  upper-triangular subgroup scheme of $`\operatorname{GL}_{r+1}`.
+* {forward}`TauCeti.SlStd.upperTriangularPoints`: its matrix points inside
+  $`\operatorname{GL}_{r+1}`.
+* {forward}`TauCeti.SlStd.upperTriangularPointsPresentation`: the presentation of those matrix
+  points by their defining Hopf ideal. The shared
+  {name (full := TauCeti.GeneralLinear.IntegralPointsPresentation)}`GeneralLinear.IntegralPointsPresentation`
+  API supplies their maps, functor, and representing equivalence.
+* {forward}`TauCeti.SlStd.rootSubgroupUpperTriangular` and
+  {forward}`TauCeti.SlStd.weightTorusUpperTriangular`: the positive numbered root subgroups and the
+  split weight torus, factored through it.
 
 ## Main results
 
-* `TauCeti.SlStd.upperTriangularPoints_eq`: the point group is the intersection of the carrier
-  points with the upper-triangular matrices.
-* `TauCeti.SlStd.coe_mulEquiv_mapPointsFunctor_quotientMapOfLe`: the point representation
+* {forward}`TauCeti.SlStd.upperTriangularPoints_eq`: the point group is the intersection of the
+  carrier points with the upper-triangular matrices.
+* {forward}`TauCeti.SlStd.coe_mulEquiv_mapPointsFunctor_quotientMapOfLe`: the point representation
   is compatible with inclusion into the carrier. Its compatibility with inclusion into
-  `GL_(r+1)` is `GeneralLinear.IntegralPointsPresentation.coe_mulEquiv_apply`.
-* `TauCeti.SlStd.isUpperTriangular_coe_rootSubgroupPoints_positive` and
-  `TauCeti.SlStd.rootSubgroupPoints_positive_mem_upperTriangularPoints`: every positive numbered
-  root subgroup point lies in the intersection.
-* `TauCeti.SlStd.isUpperTriangular_coe_rootSubgroupPoints_negative_iff` and
-  `TauCeti.SlStd.rootSubgroupPoints_negative_mem_upperTriangularPoints_iff`: a negative numbered
-  root subgroup point lies in it only at the identity.
-* `TauCeti.SlStd.isUpperTriangular_coe_weightTorusPoints` and
-  `TauCeti.SlStd.weightTorusPoints_mem_upperTriangularPoints`: every split weight torus point lies
-  in the intersection.
-* `TauCeti.SlStd.rootSubgroupUpperTriangular_comp_upperTriangularInclusion` and
-  `TauCeti.SlStd.weightTorusUpperTriangular_comp_upperTriangularInclusion`: the scheme-level
-  factorizations recompose to the carrier's pinning morphisms.
+  $`\operatorname{GL}_{r+1}` is
+  {name (full := TauCeti.GeneralLinear.IntegralPointsPresentation.coe_mulEquiv_apply)}`GeneralLinear.IntegralPointsPresentation.coe_mulEquiv_apply`.
+* {forward}`TauCeti.SlStd.isUpperTriangular_coe_rootSubgroupPoints_positive` and
+  {forward}`TauCeti.SlStd.rootSubgroupPoints_positive_mem_upperTriangularPoints`: every positive
+  numbered root subgroup point lies in the intersection.
+* {forward}`TauCeti.SlStd.isUpperTriangular_coe_rootSubgroupPoints_negative_iff` and
+  {forward}`TauCeti.SlStd.rootSubgroupPoints_negative_mem_upperTriangularPoints_iff`: a negative
+  numbered root subgroup point lies in it only at the identity.
+* {forward}`TauCeti.SlStd.isUpperTriangular_coe_weightTorusPoints` and
+  {forward}`TauCeti.SlStd.weightTorusPoints_mem_upperTriangularPoints`: every split weight torus
+  point lies in the intersection.
+* {forward}`TauCeti.SlStd.rootSubgroupUpperTriangular_comp_upperTriangularInclusion` and
+  {forward}`TauCeti.SlStd.weightTorusUpperTriangular_comp_upperTriangularInclusion`: the
+  scheme-level factorizations recompose to the carrier's pinning morphisms.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, Sections 26--28.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.1.
-* R. Steinberg, *Lectures on Chevalley Groups*, Sections 3--4.
+* J. E. Humphreys, _Linear Algebraic Groups_, Sections 26--28.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Sections 3--4.
 * The ambient upper-triangular Hopf ideal, group scheme and point identification are
-  `TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic`; the intersection of point
-  groups cut out by a join of Hopf ideals is
-  `TauCeti.GeneralLinear.hopfIdealPointsSubgroup_sup`, resting on
-  `TauCeti.CommHopfAlgCat.quotientPointsSubgroup_sup` from
-  `TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order`.
+  {module}`TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Basic`; the intersection of
+  point groups cut out by a join of Hopf ideals is
+  {name}`TauCeti.GeneralLinear.hopfIdealPointsSubgroup_sup`, resting on
+  {name}`TauCeti.CommHopfAlgCat.quotientPointsSubgroup_sup` from
+  {module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order`.
 * The carrier itself, its defining ideal, its numbered root subgroups and its weight torus are the
-  existing `SlStd` formalization in `TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Basic` and
-  `TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.DeterminantOne`, built on the Kostant
+  existing SlStd formalization in
+  {module}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Basic` and
+  {module}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.DeterminantOne`, built on the Kostant
   root-subgroup scheme API of
-  `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme`; the scheme-level
-  factorizations below follow the same `CommHopfAlgCat.liftQuotient` pattern used there.
+  {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Basic` and its
+  sibling modules; the scheme-level factorizations below follow the same
+  {name (full := TauCeti.CommHopfAlgCat.liftQuotient)}`CommHopfAlgCat.liftQuotient` pattern used
+  there.
 -/
 
 public section
@@ -102,7 +113,7 @@ variable (r : ℕ)
 
 /-! ## The scheme-theoretic intersection -/
 
-/-- The defining ideal of the upper-triangular subgroup of the type-`A_r` carrier.  The join
+/-- The defining ideal of the upper-triangular subgroup of the type-$`A_r` carrier.  The join
 imposes both the carrier equations and the vanishing of every coordinate below the diagonal. -/
 noncomputable def upperTriangularDefiningIdeal :
     HopfIdeal ℤ (GeneralLinear.coordinateHopfAlgebra ℤ (r + 1)) :=
@@ -128,26 +139,26 @@ theorem generalLinearUpperTriangularDefiningHopfIdeal_le_upperTriangularDefining
   rw [upperTriangularDefiningIdeal]
   exact le_sup_right
 
-/-- The upper-triangular closed subgroup scheme of the full-weight type-`A_r` carrier. -/
+/-- The upper-triangular closed subgroup scheme of the full-weight type-$`A_r` carrier. -/
 noncomputable abbrev upperTriangularGroupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
   CommHopfAlgCat.quotientSpec (GeneralLinear.coordinateHopfAlgebra ℤ (r + 1))
     (upperTriangularDefiningIdeal r)
 
-/-- The canonical closed immersion of the upper-triangular subgroup scheme into the type-`A_r`
+/-- The canonical closed immersion of the upper-triangular subgroup scheme into the type-$`A_r`
 carrier, induced by the inclusion of defining Hopf ideals. -/
 noncomputable def upperTriangularInclusion : upperTriangularGroupScheme r ⟶ groupScheme r :=
   CommHopfAlgCat.quotientSpecMapOfLe
     (GeneralLinear.coordinateHopfAlgebra ℤ (r + 1))
     (definingIdeal_le_upperTriangularDefiningIdeal r)
 
-/-- The upper-triangular subgroup scheme is closed in the type-`A_r` carrier. -/
+/-- The upper-triangular subgroup scheme is closed in the type-$`A_r` carrier. -/
 instance isClosedImmersion_upperTriangularInclusion :
     IsClosedImmersion (upperTriangularInclusion r).hom.hom.left := by
   unfold upperTriangularInclusion
   infer_instance
 
-/-- The canonical closed immersion of the upper-triangular subgroup scheme of the type-`A_r`
-carrier into the ambient upper-triangular subgroup scheme of `GL_(r+1)`. -/
+/-- The canonical closed immersion of the upper-triangular subgroup scheme of the type-$`A_r`
+carrier into the ambient upper-triangular subgroup scheme of $`\operatorname{GL}_{r+1}`. -/
 noncomputable def upperTriangularAmbientInclusion :
     upperTriangularGroupScheme r ⟶ GeneralLinear.UpperTriangular.groupScheme ℤ (r + 1) :=
   CommHopfAlgCat.quotientSpecMapOfLe
@@ -155,14 +166,14 @@ noncomputable def upperTriangularAmbientInclusion :
     (generalLinearUpperTriangularDefiningHopfIdeal_le_upperTriangularDefiningIdeal r)
 
 /-- The upper-triangular subgroup scheme of the carrier is closed in the ambient upper-triangular
-subgroup scheme of `GL_(r+1)`. -/
+subgroup scheme of $`\operatorname{GL}_{r+1}`. -/
 instance isClosedImmersion_upperTriangularAmbientInclusion :
     IsClosedImmersion (upperTriangularAmbientInclusion r).hom.hom.left := by
   unfold upperTriangularAmbientInclusion
   infer_instance
 
-/-- Including the upper-triangular subgroup into the carrier and then into `GL_(r+1)` is the
-quotient-spectrum inclusion cut out by the joined ideal. -/
+/-- Including the upper-triangular subgroup into the carrier and then into
+$`\operatorname{GL}_{r+1}` is the quotient-spectrum inclusion cut out by the joined ideal. -/
 @[simp]
 theorem upperTriangularInclusion_comp_carrierι :
     upperTriangularInclusion r ≫ carrierι r =
@@ -173,7 +184,8 @@ theorem upperTriangularInclusion_comp_carrierι :
     UniversalEnvelopingAlgebra.kostantToralGroupSchemeι_def, ← Category.assoc,
     CommHopfAlgCat.quotientSpecMapOfLe_comp_quotientSpecι]
 
-/-- The two closed immersions of the upper-triangular subgroup scheme agree over `GL_(r+1)`. -/
+/-- The two closed immersions of the upper-triangular subgroup scheme agree over
+$`\operatorname{GL}_{r+1}`. -/
 @[simp]
 theorem upperTriangularAmbientInclusion_comp_inclusion :
     upperTriangularAmbientInclusion r ≫ GeneralLinear.UpperTriangular.inclusion ℤ (r + 1) =
@@ -184,13 +196,13 @@ theorem upperTriangularAmbientInclusion_comp_inclusion :
 
 /-! ## Matrix points -/
 
-/-- The matrix points of the upper-triangular subgroup scheme of the type-`A_r` carrier. -/
+/-- The matrix points of the upper-triangular subgroup scheme of the type-$`A_r` carrier. -/
 noncomputable def upperTriangularPoints (A : Type v) [CommRing A] :
     Subgroup (Matrix.GeneralLinearGroup (Fin (r + 1)) A) :=
   GeneralLinear.hopfIdealPointsSubgroup (r + 1) (upperTriangularDefiningIdeal r) A
 
-/-- **The upper-triangular points of the carrier are the intersection of the carrier points and
-the invertible upper-triangular matrices.**  This is the general law that a join of Hopf ideals
+/-- *The upper-triangular points of the carrier are the intersection of the carrier points and
+the invertible upper-triangular matrices.*  This is the general law that a join of Hopf ideals
 cuts out an intersection of point groups, specialized to the two ideals at hand. -/
 theorem upperTriangularPoints_eq (A : Type v) [CommRing A] :
     upperTriangularPoints r A =
@@ -215,9 +227,9 @@ noncomputable abbrev upperTriangularPointsPresentation (A : Type v) [CommRing A]
     GeneralLinear.IntegralPointsPresentation (r + 1) (upperTriangularDefiningIdeal r) A :=
   ⟨upperTriangularPoints r A, by rfl⟩
 
-/-- **The point representation is compatible with the closed immersion into the carrier.**
+/-- *The point representation is compatible with the closed immersion into the carrier.*
 Pushing a point of the upper-triangular subgroup scheme into the carrier along the coordinate
-morphism underlying `TauCeti.SlStd.upperTriangularInclusion` does not change its matrix. -/
+morphism underlying {name}`TauCeti.SlStd.upperTriangularInclusion` does not change its matrix. -/
 theorem coe_mulEquiv_mapPointsFunctor_quotientMapOfLe (A : CommAlgCat.{v} ℤ)
     (q : HopfAlgebra.points
       (R := ℤ) (H := CommHopfAlgCat.quotient
@@ -283,7 +295,7 @@ theorem isUpperTriangular_coe_weightTorusPoints
 /-! ## The positive pinning lies in the intersection -/
 
 /-- Every positive numbered root-subgroup point belongs to the upper-triangular subgroup of the
-type-`A_r` carrier. -/
+type-$`A_r` carrier. -/
 theorem rootSubgroupPoints_positive_mem_upperTriangularPoints
     (A : Type v) [CommRing A] (i : Fin r) (u : Multiplicative A) :
     (rootSubgroupPoints r (.inl i) A u : Matrix.GeneralLinearGroup (Fin (r + 1)) A) ∈
@@ -304,7 +316,7 @@ theorem rootSubgroupPoints_negative_mem_upperTriangularPoints_iff
     and_iff_right (rootSubgroupPoints r (.inr i) A u).property]
 
 /-- Every point of the named split weight torus belongs to the upper-triangular subgroup of the
-type-`A_r` carrier. -/
+type-$`A_r` carrier. -/
 theorem weightTorusPoints_mem_upperTriangularPoints
     (A : Type v) [CommRing A] (s : Fin r → Aˣ) :
     (weightTorusPoints r A s : Matrix.GeneralLinearGroup (Fin (r + 1)) A) ∈
@@ -314,7 +326,7 @@ theorem weightTorusPoints_mem_upperTriangularPoints
 
 /-! ## Scheme-level factorization of the positive pinning -/
 
-/-- The coordinate morphism of the numbered root subgroup of the type-`A_r` carrier. -/
+/-- The coordinate morphism of the numbered root subgroup of the type-$`A_r` carrier. -/
 private noncomputable abbrev rootCoordinateMap (k : Fin r ⊕ Fin r) :
     GeneralLinear.coordinateHopfAlgebra ℤ (r + 1) ⟶ AdditiveGroup.coordinateHopfAlgebra ℤ :=
   UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap (rootGenerator r)
@@ -390,8 +402,8 @@ private theorem upperTriangularDefiningIdeal_le_ker_weightTorusCoordinateMap :
     simp only [hba.ne', ↓reduceIte]
   simpa only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, BialgHom.coe_toAlgHom] using hzero
 
-/-- **The positive numbered root subgroup, factored through the upper-triangular subgroup scheme
-of the type-`A_r` carrier.** -/
+/-- *The positive numbered root subgroup, factored through the upper-triangular subgroup scheme
+of the type-$`A_r` carrier.* -/
 noncomputable def rootSubgroupUpperTriangular (i : Fin r) :
     AdditiveGroup.groupScheme ℤ ⟶ upperTriangularGroupScheme r :=
   eqToHom (AdditiveGroup.groupScheme_def ℤ) ≫
@@ -400,8 +412,8 @@ noncomputable def rootSubgroupUpperTriangular (i : Fin r) :
         (rootCoordinateMap r (.inl i))
         (upperTriangularDefiningIdeal_le_ker_rootCoordinateMap r i)).op
 
-/-- **The split weight torus, factored through the upper-triangular subgroup scheme of the
-type-`A_r` carrier.** -/
+/-- *The split weight torus, factored through the upper-triangular subgroup scheme of the
+type-$`A_r` carrier.* -/
 noncomputable def weightTorusUpperTriangular :
     SplitTorus.groupScheme ℤ (Fin r) ⟶ upperTriangularGroupScheme r :=
   eqToHom (DiagonalizableGroup.groupScheme_def ℤ (SplitTorus.characterGroup (Fin r))) ≫

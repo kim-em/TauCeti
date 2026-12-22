@@ -7,32 +7,38 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating a square-zero root pair
 
-Suppose `E² = F² = 0`, `EFE = E` and `FEF = F` in an algebra `A` over a commutative ring `R`.
-The elements `EF`, `E`, `F`, `FE` satisfy the matrix-unit relations. The complementary
-idempotent `1 - EF - FE` is fixed by the action, so a matrix `g` acts by
+Suppose $`E^2 = F^2 = 0`, $`EFE = E` and $`FEF = F` in an algebra $`A` over a commutative ring $`R`.
+The elements $`EF`, $`E`, $`F`, $`FE` satisfy the matrix-unit relations. The complementary
+idempotent $`1 - EF - FE` is fixed by the action, so a matrix $`g` acts by
 
-`1 + (g₀₀ - 1) EF + g₀₁ E + g₁₀ F + (g₁₁ - 1) FE`.
+$`1 + (g_{00} - 1) EF + g_{01} E + g_{10} F + (g_{11} - 1) FE`.
 
 This formula is multiplicative even on the full matrix monoid. Restriction gives an explicit
-homomorphism `SL₂(R) → Aˣ`, with the prescribed positive and negative root elements and diagonal
-torus. In particular it constructs rank-one group maps from integral square-zero root operators
-without dividing by two, and remains valid in bad characteristic and over nonreduced rings.
-The halved relations needed for a square-zero `sl₂` triple in characteristic zero are supplied by
-`TauCeti.Sl2.e_mul_f_mul_e_of_mul_self_eq_zero` and its lowering counterpart.
+homomorphism $`\operatorname{SL}_2(R) \to A^x`, with the prescribed positive and negative root
+elements and diagonal torus. In particular it constructs rank-one group maps from integral
+square-zero root operators without dividing by two, and remains valid in bad characteristic and over
+nonreduced rings. The halved relations needed for a square-zero $`sl_2` triple in characteristic
+zero are supplied by
+{name (scope := "TauCeti.Algebra.Lie.Sl2.SquareZero")}`TauCeti.Sl2.e_mul_f_mul_e_of_mul_self_eq_zero`
+and its lowering counterpart.
 
 ## Main declarations
 
-* `TauCeti.Sl2.squareZeroMatrixHom`: the action of the full two-by-two matrix monoid.
-* `TauCeti.Sl2.squareZeroSL2Hom`: its restriction to the special linear group, valued in units.
+* {forward}`TauCeti.Sl2.squareZeroMatrixHom`: the action of the full two-by-two matrix monoid.
+* {forward}`TauCeti.Sl2.squareZeroSL2Hom`: its restriction to the special linear group, valued in
+  units.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3, rank-one root groups.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3, rank-one root groups.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -67,13 +73,14 @@ theorem squareZeroMatrixHom_apply (g : Matrix (Fin 2) (Fin 2) R) :
       1 + (g 0 0 - 1) • (E * F) + g 0 1 • E + g 1 0 • F +
         (g 1 1 - 1) • (F * E) := (rfl)
 
-/-- Integration of a square-zero root pair to `SL₂`, with a trivial action outside its support.
-No injectivity of this homomorphism is asserted. -/
+/-- Integration of a square-zero root pair to $`\operatorname{SL}_2`, with a trivial action outside
+its support. No injectivity of this homomorphism is asserted. -/
 def squareZeroSL2Hom : SL(2, R) →* Aˣ :=
   ((squareZeroMatrixHom E F hEE hFF hEFE hFEF).comp
     Matrix.SpecialLinearGroup.coeMonoidHom).toHomUnits
 
-/-- The integrated `SL₂` action has the same four-entry formula as the matrix-monoid action. -/
+/-- The integrated $`\operatorname{SL}_2` action has the same four-entry formula as the
+matrix-monoid action. -/
 theorem coe_squareZeroSL2Hom (g : SL(2, R)) :
     (squareZeroSL2Hom E F hEE hFF hEFE hFEF g : A) =
       1 + (g 0 0 - 1) • (E * F) + g 0 1 • E + g 1 0 • F +

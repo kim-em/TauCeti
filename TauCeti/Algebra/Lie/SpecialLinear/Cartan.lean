@@ -10,23 +10,28 @@ public import TauCeti.Algebra.Lie.CartanInvolution.Matrix
 public import TauCeti.Algebra.Lie.GeneralLinear.Radical
 public import TauCeti.Algebra.Lie.SpecialLinear.ConjTranspose
 public import TauCeti.Algebra.Lie.SpecialLinear.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cartan involution of `𝔰𝔩_n(ℝ)`
+# The Cartan involution of $`\mathfrak{sl}_n(\mathbb{R})`
 
-The special linear Lie algebra `𝔰𝔩_{r+1}(ℝ)` is closed under transpose, which over `ℝ` is the
-conjugate transpose, and it has trivial radical. So the matrix Cartan criterion
-`LieSubalgebra.isCartanInvolution_restrictNegConjTranspose` makes `θ X = -Xᵀ` a Cartan involution
-of `𝔰𝔩_{r+1}(ℝ)` (Knapp, Prop. 6.28). It acts by `-1` on the trace-zero diagonal matrices.
+The special linear Lie algebra $`\mathfrak{sl}_{r+1}(\mathbb{R})` is closed under transpose, which
+over $`\mathbb{R}` is the conjugate transpose, and it has trivial radical. So the matrix Cartan
+criterion {name}`LieSubalgebra.isCartanInvolution_restrictNegConjTranspose` makes $`\theta X = -X^T`
+a Cartan involution of $`\mathfrak{sl}_{r+1}(\mathbb{R})` (Knapp, Prop. 6.28). It acts by $`-1` on
+the trace-zero diagonal matrices.
 
 ## Main results
 
-* `TauCeti.specialLinearNegTranspose`: the involution `X ↦ -Xᵀ` of `𝔰𝔩_{r+1}(ℝ)`.
-* `TauCeti.isCartanInvolution_specialLinearNegTranspose`: it is a Cartan involution.
+* {forward}`TauCeti.specialLinearNegTranspose`: the involution $`X \mapsto -X^T` of
+  $`\mathfrak{sl}_{r+1}(\mathbb{R})`.
+* {forward}`TauCeti.isCartanInvolution_specialLinearNegTranspose`: it is a Cartan involution.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §2, Proposition 6.28.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §2, Proposition 6.28.
 -/
 
 public section
@@ -39,13 +44,14 @@ namespace TauCeti
 
 variable (r : ℕ)
 
-/-- The Cartan involution `X ↦ -Xᵀ` of `𝔰𝔩_{r+1}(ℝ)`. -/
+/-- The Cartan involution $`X \mapsto -X^T` of $`\mathfrak{sl}_{r+1}(\mathbb{R})`. -/
 noncomputable def specialLinearNegTranspose : sl (Fin (r + 1)) ℝ ≃ₗ⁅ℝ⁆ sl (Fin (r + 1)) ℝ :=
   (sl (Fin (r + 1)) ℝ).restrictNegConjTranspose fun _ ↦ conjTranspose_mem_sl
 
 variable {r}
 
-/-- The Cartan involution `specialLinearNegTranspose` is `X ↦ -Xᵀ` on the underlying matrices. -/
+/-- The Cartan involution {name}`specialLinearNegTranspose` is $`X \mapsto -X^T` on the underlying
+matrices. -/
 @[simp]
 theorem coe_specialLinearNegTranspose_apply (X : sl (Fin (r + 1)) ℝ) :
     ((specialLinearNegTranspose r X : sl (Fin (r + 1)) ℝ) : Matrix (Fin (r + 1)) (Fin (r + 1)) ℝ) =
@@ -54,12 +60,12 @@ theorem coe_specialLinearNegTranspose_apply (X : sl (Fin (r + 1)) ℝ) :
     conjTranspose_eq_transpose_of_trivial]
 
 variable (r) in
-/-- `X ↦ -Xᵀ` is a Cartan involution of `𝔰𝔩_{r+1}(ℝ)`. -/
+/-- $`X \mapsto -X^T` is a Cartan involution of $`\mathfrak{sl}_{r+1}(\mathbb{R})`. -/
 theorem isCartanInvolution_specialLinearNegTranspose :
     (specialLinearNegTranspose r).IsCartanInvolution :=
   LieSubalgebra.isCartanInvolution_restrictNegConjTranspose _ _
 
-/-- The Cartan involution acts on the trace-zero diagonal matrices by `-1`. -/
+/-- The Cartan involution acts on the trace-zero diagonal matrices by $`-1`. -/
 theorem specialLinearNegTranspose_apply_of_mem_specialLinearDiagonal {X : sl (Fin (r + 1)) ℝ}
     (hX : X ∈ specialLinearDiagonal r ℝ) : specialLinearNegTranspose r X = -X := by
   ext : 1

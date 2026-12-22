@@ -13,6 +13,8 @@ public import TauCeti.Algebra.Category.ModuleCat.ProjectiveStable.Reflection
 
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
+set_option doc.verso true
+
 /-!
 # Indecomposability of minimal transposes
 
@@ -22,7 +24,7 @@ finite projective presentations, the corresponding assertion holds in the projec
 category. Minimality excludes the projective retracts that this category forgets, so the
 conclusion then holds for actual modules.
 
-Together with `TauCeti.MatlisDual.isIndecomposableModule_iff`, the transpose
+Together with {name}`TauCeti.MatlisDual.isIndecomposableModule_iff`, the transpose
 characterization gives the corresponding result for the Auslander–Reiten translate when
 the transpose has finite length over the base ring. In particular, this applies to finitely
 generated modules over Artin algebras, and supplies the preservation of indecomposability needed
@@ -30,7 +32,7 @@ to classify modules by their translates.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 

@@ -8,39 +8,39 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Torus
 
+set_option doc.verso true
+
 /-!
 # The pinning equation in the toral Kostant group scheme
 
-The toral Kostant group scheme is the closed subgroup scheme of `GLₙ` generated jointly by a
-represented split torus and a family of represented root subgroups. Both kinds of generators factor
-through that carrier, and in `GL_n` they satisfy the pinning equation:
+The toral Kostant group scheme is the closed subgroup scheme of $`\operatorname{GL}_n` generated
+jointly by a represented split torus and a family of represented root subgroups. Both kinds of
+generators factor through that carrier, and in $`\operatorname{GL}_n` they satisfy the pinning
+equation:
 
-```text
+```
 t(s) x_i(u) t(s)⁻¹ = x_i(α(s) u).
 ```
 
 This file proves the equation intrinsically in the toral carrier, on points over every commutative
-ring. The proof uses the closed immersion into `GL_n` only to reflect equality. Its input is the
-mathematical weight equation `[h_j, e_i] = α_j e_i`; no compatibility is added as an
-assumption on the constructed group scheme.
+ring. The proof uses the closed immersion into $`\operatorname{GL}_n` only to reflect equality. Its
+input is the mathematical weight equation $`[h_j, e_i] = \alpha_j e_i`; no compatibility is added as
+an assumption on the constructed group scheme.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.
-  kostantWeightTorusToToral_mul_kostantRootSubgroupToToral`: the intertwining form
-  `t(s) x_i(u) = x_i(α(s) u) t(s)`.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  kostantWeightTorusToToral_conj_kostantRootSubgroupToToral`: the conjugation form of the pinning
-  equation.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  kostantWeightTorusToToral_conj_kostantRootSubgroupToToralParam`: the same equation with its
-  root-subgroup parameter read directly in the value ring.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToToral_mul_kostantRootSubgroupToToral`:
+  the intertwining form $`t(s) x_i(u) = x_i(\alpha(s) u) t(s)`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToToral_conj_kostantRootSubgroupToToral`:
+  the conjugation form of the pinning equation.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToToral_conj_kostantRootSubgroupToToralParam`:
+  the same equation with its root-subgroup parameter read directly in the value ring.
 
 ## References
 
 This is the torus--root-subgroup compatibility equation required of a pinning of the
-Chevalley--Demazure group scheme; see J. E. Humphreys, *Linear Algebraic Groups*, Section 26, and
-R. W. Carter, *Simple Groups of Lie Type*, Sections 4.4 and 7.1.
+Chevalley--Demazure group scheme; see J. E. Humphreys, _Linear Algebraic Groups_, Section 26, and
+R. W. Carter, _Simple Groups of Lie Type_, Sections 4.4 and 7.1.
 -/
 
 public section
@@ -71,9 +71,9 @@ attribute [local instance high] Algebra.toModule
 
 include hwt
 
-/-- **The pinning equation in the toral Kostant group scheme, in intertwining form.** If `e_i`
-has Cartan weight `α`, then a torus point `s` and root-subgroup parameters `u`, `v` satisfying
-`v = α(s) u` obey `t(s) x_i(u) = x_i(v) t(s)` inside the toral carrier.
+/-- *The pinning equation in the toral Kostant group scheme, in intertwining form.* If $`e_i` has
+Cartan weight {lean}`α`, then a torus point {lean}`s` and root-subgroup parameters {lean}`u`,
+{lean}`v` satisfying $`v = \alpha(s) u` obey $`t(s) x_i(u) = x_i(v) t(s)` inside the toral carrier.
 
 The statement is on points over an arbitrary commutative ring. The parameter equation is stated
 through the canonical scheme-point coordinates of the split torus and additive group. -/
@@ -122,12 +122,12 @@ theorem kostantWeightTorusToToral_mul_kostantRootSubgroupToToral
     MonoidHom.comp_apply, MonoidHom.comp_apply]
   simpa only [map_mul, q, r, MulEquiv.toMonoidHom_eq_coe] using hmatrix
 
-/-- **The pinning equation in the toral Kostant group scheme.** Conjugation by the torus point
-`t(s)` sends the `i`th root-subgroup point with parameter `u` to the same root subgroup with
-parameter `α(s) u`, where `α` is the Cartan weight of `e_i`.
+/-- *The pinning equation in the toral Kostant group scheme.* Conjugation by the torus point $`t(s)`
+sends the {lean}`i`th root-subgroup point with parameter {lean}`u` to the same root subgroup with
+parameter $`\alpha(s) u`, where {lean}`α` is the Cartan weight of $`e_i`.
 
 The equation is intrinsic: it does not mention the embedding of the constructed carrier into
-`GL_n`. -/
+$`\operatorname{GL}_n`. -/
 @[simp]
 theorem kostantWeightTorusToToral_conj_kostantRootSubgroupToToral
     {i : I} {α : κ → ℤ} (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i)
@@ -149,8 +149,8 @@ theorem kostantWeightTorusToToral_conj_kostantRootSubgroupToToral
   exact congrArg Multiplicative.toAdd
     ((AdditiveGroup.schemePointsMulEquiv A).apply_symm_apply _)
 
-/-- **The pinning equation with the root-subgroup parameter read in the value ring.**
-Conjugation by `t(s)` sends `x_i(u)` to `x_i(α(s) u)` inside the toral carrier. -/
+/-- *The pinning equation with the root-subgroup parameter read in the value ring.*
+Conjugation by $`t(s)` sends $`x_i(u)` to $`x_i(\alpha(s) u)` inside the toral carrier. -/
 @[simp]
 theorem kostantWeightTorusToToral_conj_kostantRootSubgroupToToralParam
     {i : I} {α : κ → ℤ} (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i)

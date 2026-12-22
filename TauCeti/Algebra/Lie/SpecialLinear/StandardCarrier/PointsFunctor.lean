@@ -7,19 +7,24 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presented points of the full-weight type-A carrier
 
-`TauCeti.SlStd.pointsPresentation` presents the carrier's matrix points by its defining
-integral Hopf ideal. The shared `GeneralLinear.IntegralPointsPresentation` API supplies maps
-of value rings, their functoriality, and the representing equivalence with quotient-algebra
-points. This file proves that those maps preserve the pinned root subgroups and weight torus.
+{forward}`TauCeti.SlStd.pointsPresentation` presents the carrier's matrix points by its defining
+integral Hopf ideal. The shared
+{name (full := TauCeti.GeneralLinear.IntegralPointsPresentation)}`GeneralLinear.IntegralPointsPresentation`
+API supplies maps of value rings, their functoriality, and the representing equivalence with
+quotient-algebra points. This file proves that those maps preserve the pinned root subgroups and
+weight torus.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section

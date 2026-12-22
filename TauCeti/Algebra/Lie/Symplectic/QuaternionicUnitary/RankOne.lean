@@ -11,39 +11,50 @@ public import TauCeti.Algebra.Lie.Symplectic.QuaternionicUnitary.Cartan
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Data.Matrix.Basis
 import TauCeti.LinearAlgebra.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricted roots of `𝔰𝔭(1, n)`
+# Restricted roots of $`\mathfrak{sp}(1, n)`
 
-An element `X` of `𝔰𝔭(p, q)` (`TauCeti.quaternionicUnitaryLieAlgebra p q`), a complex matrix
-`[[A, B], [C, D]]` indexed by two copies of `p ⊕ q`, has symmetric blocks `B` and `C`, `D = -Aᵀ`,
-and `conj X_(α, β) k_α = -k_β X_(β, α)` for the diagonal `k` of the Gram matrix
-(`TauCeti.mem_quaternionicUnitaryLieAlgebra_iff_forall`).
+An element $`X` of $`\mathfrak{sp}(p, q)` ({name}`TauCeti.quaternionicUnitaryLieAlgebra` $`p`
+$`q`), a complex matrix $`[[A, B], [C, D]]` indexed by two copies of $`p \oplus q`, has
+symmetric blocks $`B` and $`C`, $`D = -A^T`, and
+$`\operatorname{conj}(X_{\alpha, \beta}, k_{\alpha}) = -k_{\beta}(X_{\beta, \alpha})` for the
+diagonal $`k` of the Gram matrix ({name}`TauCeti.mem_quaternionicUnitaryLieAlgebra_iff_forall`).
 
-On `𝔰𝔭(1, r + 1) = TauCeti.quaternionicUnitaryLieAlgebra Unit (Option r)`, with the Cartan
-involution `θ X = -Xᴴ`, write `0` for the index of `Unit` and `0' = none` for the first index of
-`Option r`, in either copy. Let `𝔞 = ℝH` for `H = diag(H₀, -H₀)`, `H₀ = E_(0, 0') + E_(0', 0)`
-(`TauCeti.rankOneSpCartan`). It is maximal abelian in `𝔭`
-(`TauCeti.isMaximalAbelianInP_rankOneSpCartan`).
+On $`\mathfrak{sp}(1, r + 1)` =
+{forward_lean}`TauCeti.quaternionicUnitaryLieAlgebra Unit (Option r)`, with the Cartan involution
+$`\theta(X) = -X^H`, write $`0` for the index of {name}`Unit` and $`0'` = {name}`Option.none` for
+the first index of {forward_lean}`Option r`, in either copy. Let $`\mathfrak{a} = \mathbb{R}H` for
+$`H = \operatorname{diag}(H_0, -H_0)`, $`H_0 = E_{0, 0'} + E_{0', 0}`
+({forward}`TauCeti.rankOneSpCartan`). It is maximal abelian in $`\mathfrak{p}`
+({forward}`TauCeti.isMaximalAbelianInP_rankOneSpCartan`).
 
-Let `λ` be the functional on `𝔞` with `λ(H) = 1` (`TauCeti.rankOneSpRestrictedRoot`). Reading
-`[H, X] = dX` entrywise, for `d ≠ 0` an eigenvector is determined by four pieces of its first row:
-the entries `z_j` and `w_j` in the columns `j : r` of the two copies, which force `d² = 1` unless
-they vanish, and the imaginary part `t` of `X_(0, 0)` and the entry `v` in the column `0` of the
-second copy, which force `d² = 4` unless they vanish. So:
+Let $`\lambda` be the functional on $`\mathfrak{a}` with $`\lambda(H) = 1`
+({forward}`TauCeti.rankOneSpRestrictedRoot`). Reading $`[H, X] = dX` entrywise, for $`d \ne 0` an
+eigenvector is determined by four pieces of its first row: the entries $`z_j` and $`w_j` in the
+columns $`j : r` of the two copies, which force $`d^2 = 1` unless they vanish, and the imaginary
+part $`t` of $`X_{0, 0}` and the entry $`v` in the column $`0` of the second copy, which force
+$`d^2 = 4` unless they vanish. So:
 
-* for `d = ±1`, `𝔤_{dλ}` is the image of the real-linear injection
-  `TauCeti.rankOneSpRootMap d : (r → ℂ) × (r → ℂ) → 𝔰𝔭(1, r + 1)`, so **`m_{±λ} = 4(n - 1)`** for
-  `n = r + 1`;
-* for `d = ±2`, `𝔤_{dλ}` is the image of the real-linear injection
-  `TauCeti.rankOneSpDoubleRootMap (d / 2) : ℝ × ℂ → 𝔰𝔭(1, r + 1)`, so **`m_{±2λ} = 3`**;
-* **`Σ = {±λ, ±2λ}`** for nonempty `r` (`TauCeti.restrictedRoots_rankOneSpCartan`).
+* for $`d = \pm1`, $`\mathfrak{g}_{d\lambda}` is the image of the real-linear injection
+  {forward}`TauCeti.rankOneSpRootMap` at $`d`,
+  $`(r \to \mathbb{C}) \times (r \to \mathbb{C}) \to \mathfrak{sp}(1, r + 1)`, so
+  *$`m_{\pm\lambda} = 4(n - 1)`* for $`n = r + 1`;
+* for $`d = \pm2`, $`\mathfrak{g}_{d\lambda}` is the image of the real-linear injection
+  {forward}`TauCeti.rankOneSpDoubleRootMap` at $`d / 2`,
+  $`\mathbb{R} \times \mathbb{C} \to \mathfrak{sp}(1, r + 1)`, so *$`m_{\pm 2\lambda} = 3`*;
+* *$`\Sigma = \{\pm\lambda, \pm 2\lambda\}`* for nonempty $`r`
+  ({forward}`TauCeti.restrictedRoots_rankOneSpCartan`).
 
-These are the multiplicities of the restricted root system of type `BC₁` of `𝔰𝔭(n, 1)`.
+These are the multiplicities of the restricted root system of type $`BC_1` of
+$`\mathfrak{sp}(n, 1)`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser (2002), Chapter VI
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser (2002), Chapter VI
   (restricted roots).
 -/
 
@@ -61,8 +72,9 @@ section RankOne
 variable {r : Type*} [Fintype r] [DecidableEq r]
 
 variable (r) in
-/-- `H = E_(0, 0') + E_(0', 0) - E_(n + 0, n + 0') - E_(n + 0', n + 0)` in `𝔰𝔭(1, r + 1)`, the
-matrix `diag(H₀, -H₀)` for `H₀ = E_(0, 0') + E_(0', 0)`. -/
+/-- $`H = E_{0, 0'} + E_{0', 0} - E_{n + 0, n + 0'} - E_{n + 0', n + 0}` in
+$`\mathfrak{sp}(1, r + 1)`, the matrix $`\operatorname{diag}(H_0, -H_0)` for
+$`H_0 = E_{0, 0'} + E_{0', 0}`. -/
 noncomputable def rankOneSpElement : quaternionicUnitaryLieAlgebra Unit (Option r) :=
   ⟨single (.inl (.inl ())) (.inl (.inr none)) 1 + single (.inl (.inr none)) (.inl (.inl ())) 1 -
       single (.inr (.inl ())) (.inr (.inr none)) 1 - single (.inr (.inr none)) (.inr (.inl ())) 1,
@@ -75,7 +87,7 @@ noncomputable def rankOneSpElement : quaternionicUnitaryLieAlgebra Unit (Option 
       · rcases α with (⟨⟩ | (_ | a)) | (⟨⟩ | (_ | a)) <;>
           rcases β with (⟨⟩ | (_ | b)) | (⟨⟩ | (_ | b)) <;> simp⟩
 
-/-- `rankOneSpElement` is `diag(H₀, -H₀)`. -/
+/-- {name}`rankOneSpElement` is $`\operatorname{diag}(H_0, -H_0)`. -/
 @[simp]
 theorem coe_rankOneSpElement :
     (rankOneSpElement r :
@@ -85,7 +97,7 @@ theorem coe_rankOneSpElement :
         single (.inr (.inr none)) (.inr (.inl ())) 1 :=
   (rfl)
 
-/-- The entries of `[H, X]`. -/
+/-- The entries of $`[H, X]`. -/
 theorem coe_lie_rankOneSpElement_apply (X : quaternionicUnitaryLieAlgebra Unit (Option r))
     (α β : (Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)) :
     ((⁅rankOneSpElement r, X⁆ : quaternionicUnitaryLieAlgebra Unit (Option r)) :
@@ -102,74 +114,74 @@ theorem coe_lie_rankOneSpElement_apply (X : quaternionicUnitaryLieAlgebra Unit (
   simp [Ring.lie_def, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul, Matrix.mul_sub,
     single_mul_apply, mul_single_apply]
 
-/-- `H ≠ 0`. -/
+/-- $`H \ne 0`. -/
 theorem rankOneSpElement_ne_zero : rankOneSpElement r ≠ 0 := fun h ↦ by
   simpa using congrFun (congrFun (congrArg Subtype.val h) (.inl (.inl ()))) (.inl (.inr none))
 
 variable (r) in
-/-- `𝔞 = ℝH` in `𝔰𝔭(1, r + 1)`. -/
+/-- $`\mathfrak{a} = \mathbb{R}H` in $`\mathfrak{sp}(1, r + 1)`. -/
 noncomputable def rankOneSpCartan :
     Submodule ℝ (quaternionicUnitaryLieAlgebra Unit (Option r)) :=
   ℝ ∙ rankOneSpElement r
 
-/-- `𝔞` is the line through `H`. -/
+/-- $`\mathfrak{a}` is the line through $`H`. -/
 theorem rankOneSpCartan_eq_span : rankOneSpCartan r = ℝ ∙ rankOneSpElement r :=
   (rfl)
 
-/-- `H` as an element of `𝔞`. -/
+/-- $`H` as an element of $`\mathfrak{a}`. -/
 noncomputable def rankOneSpCartanElement : rankOneSpCartan r :=
   ⟨rankOneSpElement r, mem_span_singleton_self _⟩
 
-/-- `rankOneSpCartanElement` is `H`. -/
+/-- {name}`rankOneSpCartanElement` is $`H`. -/
 @[simp]
 theorem coe_rankOneSpCartanElement :
     (rankOneSpCartanElement : rankOneSpCartan r) = rankOneSpElement r :=
   (rfl)
 
 variable (r) in
-/-- The functional `λ` on `𝔞 = ℝH` with `λ(H) = 1`, the coordinate along `H`; it is a restricted
-root when `r` is nonempty. -/
+/-- The functional $`\lambda` on $`\mathfrak{a} = \mathbb{R}H` with $`\lambda(H) = 1`, the
+coordinate along $`H`; it is a restricted root when {lean}`r` is nonempty. -/
 noncomputable def rankOneSpRestrictedRoot : Dual ℝ (rankOneSpCartan r) :=
   (LinearEquiv.coord ℝ _ (rankOneSpElement r) rankOneSpElement_ne_zero).toLinearMap
 
-/-- `λ(H) = 1`. -/
+/-- $`\lambda(H) = 1`. -/
 @[simp]
 theorem rankOneSpRestrictedRoot_rankOneSpCartanElement :
     rankOneSpRestrictedRoot r rankOneSpCartanElement = 1 :=
   -- `rankOneSpCartan r` unfolds to `ℝ ∙ H`, the domain of `LinearEquiv.coord`.
   LinearEquiv.coord_self _ _ _ _
 
-/-- Every element of `𝔞` is `λ(x) H`. -/
+/-- Every element of $`\mathfrak{a}` is $`\lambda(x) H`. -/
 theorem eq_rankOneSpRestrictedRoot_smul (x : rankOneSpCartan r) :
     x = rankOneSpRestrictedRoot r x • rankOneSpCartanElement :=
   -- `rankOneSpCartan r` unfolds to `ℝ ∙ H`, the domain of `LinearEquiv.coord`.
   Subtype.ext (LinearEquiv.coord_apply_smul _ _ _ rankOneSpElement_ne_zero x).symm
 
-/-- A functional on `𝔞` is `μ(H) λ`. -/
+/-- A functional on $`\mathfrak{a}` is $`\mu(H) \lambda`. -/
 theorem eq_apply_smul_rankOneSpRestrictedRoot (μ : Dual ℝ (rankOneSpCartan r)) :
     μ = μ rankOneSpCartanElement • rankOneSpRestrictedRoot r :=
   -- `rankOneSpCartan r` unfolds to `ℝ ∙ H`, the domain of `LinearEquiv.coord`.
   Dual.eq_apply_smul_coord rankOneSpElement_ne_zero μ
 
-/-- A functional on `𝔞` is `c λ` exactly when `μ(H) = c`. -/
+/-- A functional on $`\mathfrak{a}` is $`c \lambda` exactly when $`\mu(H) = c`. -/
 theorem eq_smul_rankOneSpRestrictedRoot_iff (μ : Dual ℝ (rankOneSpCartan r)) (c : ℝ) :
     μ = c • rankOneSpRestrictedRoot r ↔ μ rankOneSpCartanElement = c :=
   -- `rankOneSpCartan r` unfolds to `ℝ ∙ H`, the domain of `LinearEquiv.coord`.
   Dual.eq_smul_coord_iff rankOneSpElement_ne_zero μ c
 
-/-- Membership in `𝔤_μ` is the single eigenvector equation `[H, X] = μ(H) X`. -/
+/-- Membership in $`\mathfrak{g}_{\mu}` is the single eigenvector equation $`[H, X] = \mu(H) X`. -/
 theorem mem_restrictedRootSpace_rankOneSpCartan_iff {μ : Dual ℝ (rankOneSpCartan r)}
     {X : quaternionicUnitaryLieAlgebra Unit (Option r)} :
     X ∈ (rankOneSpCartan r).restrictedRootSpace μ ↔
       ⁅rankOneSpElement r, X⁆ = μ rankOneSpCartanElement • X :=
   mem_restrictedRootSpace_span_singleton_iff
 
-/-! ### The root spaces `𝔤_{±λ}` -/
+/-! ### The root spaces $`\mathfrak{g}_{\pm\lambda}` -/
 
 variable (r) in
-/-- The matrix of `𝔰𝔭(1, r + 1)` with first row `(z, w)` on the columns `j : r` of the two copies,
-second row `c (z, w)`, and the entries forced by `𝔰𝔭(1, r + 1)`; for `c = ±1` these span
-`𝔤_{cλ}`. -/
+/-- The matrix of $`\mathfrak{sp}(1, r + 1)` with first row $`(z, w)` on the columns $`j : r` of the
+two copies, second row $`c(z, w)`, and the entries forced by $`\mathfrak{sp}(1, r + 1)`; for
+$`c = \pm1` these span $`\mathfrak{g}_{c\lambda}`. -/
 def rankOneSpRootMatrix (c : ℝ) (z w : r → ℂ) :
     Matrix ((Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)) ((Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)) ℂ :=
   fun α β ↦ match α, β with
@@ -195,104 +207,112 @@ section
 
 omit [Fintype r] [DecidableEq r]
 
-/-- The `(0, j)` entry of `rankOneSpRootMatrix c z w` is `z_j`. -/
+/-- The $`(0, j)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`z_j`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inl_inl_inl_inr_some (c : ℝ) (z w : r → ℂ) (j : r) (u : Unit) :
     rankOneSpRootMatrix r c z w (.inl (.inl u)) (.inl (.inr (some j))) = z j :=
   (rfl)
 
-/-- The `(0', j)` entry of `rankOneSpRootMatrix c z w` is `c z_j`. -/
+/-- The $`(0', j)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`c z_j`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inl_inr_none_inl_inr_some (c : ℝ) (z w : r → ℂ) (j : r) :
     rankOneSpRootMatrix r c z w (.inl (.inr none)) (.inl (.inr (some j))) = c * z j :=
   (rfl)
 
-/-- The `(j, 0)` entry of `rankOneSpRootMatrix c z w` is `conj z_j`. -/
+/-- The $`(j, 0)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`\operatorname{conj}(z_j)`.
+-/
 @[simp]
 theorem rankOneSpRootMatrix_inl_inr_some_inl_inl (c : ℝ) (z w : r → ℂ) (j : r) (u : Unit) :
     rankOneSpRootMatrix r c z w (.inl (.inr (some j))) (.inl (.inl u)) = conj (z j) :=
   (rfl)
 
-/-- The `(j, 0')` entry of `rankOneSpRootMatrix c z w` is `-c conj z_j`. -/
+/-- The $`(j, 0')` entry of {forward_lean}`rankOneSpRootMatrix c z w` is
+$`-c \operatorname{conj}(z_j)`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inl_inr_some_inl_inr_none (c : ℝ) (z w : r → ℂ) (j : r) :
     rankOneSpRootMatrix r c z w (.inl (.inr (some j))) (.inl (.inr none)) = -(c * conj (z j)) :=
   (rfl)
 
-/-- The `(n + j, n + 0)` entry of `rankOneSpRootMatrix c z w` is `-z_j`. -/
+/-- The $`(n + j, n + 0)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`-z_j`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inr_inr_some_inr_inl (c : ℝ) (z w : r → ℂ) (j : r) (u : Unit) :
     rankOneSpRootMatrix r c z w (.inr (.inr (some j))) (.inr (.inl u)) = -z j :=
   (rfl)
 
-/-- The `(n + j, n + 0')` entry of `rankOneSpRootMatrix c z w` is `-c z_j`. -/
+/-- The $`(n + j, n + 0')` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`-c z_j`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inr_inr_some_inr_inr_none (c : ℝ) (z w : r → ℂ) (j : r) :
     rankOneSpRootMatrix r c z w (.inr (.inr (some j))) (.inr (.inr none)) = -(c * z j) :=
   (rfl)
 
-/-- The `(n + 0, n + j)` entry of `rankOneSpRootMatrix c z w` is `-conj z_j`. -/
+/-- The $`(n + 0, n + j)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is
+$`-\operatorname{conj}(z_j)`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inr_inl_inr_inr_some (c : ℝ) (z w : r → ℂ) (j : r) (u : Unit) :
     rankOneSpRootMatrix r c z w (.inr (.inl u)) (.inr (.inr (some j))) = -conj (z j) :=
   (rfl)
 
-/-- The `(n + 0', n + j)` entry of `rankOneSpRootMatrix c z w` is `c conj z_j`. -/
+/-- The $`(n + 0', n + j)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is
+$`c \operatorname{conj}(z_j)`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inr_inr_none_inr_inr_some (c : ℝ) (z w : r → ℂ) (j : r) :
     rankOneSpRootMatrix r c z w (.inr (.inr none)) (.inr (.inr (some j))) = c * conj (z j) :=
   (rfl)
 
-/-- The `(0, n + j)` entry of `rankOneSpRootMatrix c z w` is `w_j`. -/
+/-- The $`(0, n + j)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`w_j`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inl_inl_inr_inr_some (c : ℝ) (z w : r → ℂ) (j : r) (u : Unit) :
     rankOneSpRootMatrix r c z w (.inl (.inl u)) (.inr (.inr (some j))) = w j :=
   (rfl)
 
-/-- The `(0', n + j)` entry of `rankOneSpRootMatrix c z w` is `c w_j`. -/
+/-- The $`(0', n + j)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`c w_j`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inl_inr_none_inr_inr_some (c : ℝ) (z w : r → ℂ) (j : r) :
     rankOneSpRootMatrix r c z w (.inl (.inr none)) (.inr (.inr (some j))) = c * w j :=
   (rfl)
 
-/-- The `(j, n + 0)` entry of `rankOneSpRootMatrix c z w` is `w_j`. -/
+/-- The $`(j, n + 0)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`w_j`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inl_inr_some_inr_inl (c : ℝ) (z w : r → ℂ) (j : r) (u : Unit) :
     rankOneSpRootMatrix r c z w (.inl (.inr (some j))) (.inr (.inl u)) = w j :=
   (rfl)
 
-/-- The `(j, n + 0')` entry of `rankOneSpRootMatrix c z w` is `c w_j`. -/
+/-- The $`(j, n + 0')` entry of {forward_lean}`rankOneSpRootMatrix c z w` is $`c w_j`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inl_inr_some_inr_inr_none (c : ℝ) (z w : r → ℂ) (j : r) :
     rankOneSpRootMatrix r c z w (.inl (.inr (some j))) (.inr (.inr none)) = c * w j :=
   (rfl)
 
-/-- The `(n + j, 0)` entry of `rankOneSpRootMatrix c z w` is `conj w_j`. -/
+/-- The $`(n + j, 0)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is
+$`\operatorname{conj}(w_j)`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inr_inr_some_inl_inl (c : ℝ) (z w : r → ℂ) (j : r) (u : Unit) :
     rankOneSpRootMatrix r c z w (.inr (.inr (some j))) (.inl (.inl u)) = conj (w j) :=
   (rfl)
 
-/-- The `(n + j, 0')` entry of `rankOneSpRootMatrix c z w` is `-c conj w_j`. -/
+/-- The $`(n + j, 0')` entry of {forward_lean}`rankOneSpRootMatrix c z w` is
+$`-c \operatorname{conj}(w_j)`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inr_inr_some_inl_inr_none (c : ℝ) (z w : r → ℂ) (j : r) :
     rankOneSpRootMatrix r c z w (.inr (.inr (some j))) (.inl (.inr none)) = -(c * conj (w j)) :=
   (rfl)
 
-/-- The `(n + 0, j)` entry of `rankOneSpRootMatrix c z w` is `conj w_j`. -/
+/-- The $`(n + 0, j)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is
+$`\operatorname{conj}(w_j)`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inr_inl_inl_inr_some (c : ℝ) (z w : r → ℂ) (j : r) (u : Unit) :
     rankOneSpRootMatrix r c z w (.inr (.inl u)) (.inl (.inr (some j))) = conj (w j) :=
   (rfl)
 
-/-- The `(n + 0', j)` entry of `rankOneSpRootMatrix c z w` is `-c conj w_j`. -/
+/-- The $`(n + 0', j)` entry of {forward_lean}`rankOneSpRootMatrix c z w` is
+$`-c \operatorname{conj}(w_j)`. -/
 @[simp]
 theorem rankOneSpRootMatrix_inr_inr_none_inl_inr_some (c : ℝ) (z w : r → ℂ) (j : r) :
     rankOneSpRootMatrix r c z w (.inr (.inr none)) (.inl (.inr (some j))) = -(c * conj (w j)) :=
   (rfl)
 
-/-- The entries of `rankOneSpRootMatrix c z w` between two indices of `0, 0', n + 0, n + 0'`, or
-between two indices of `j, n + j` (`j : r`), are zero. -/
+/-- The entries of {forward_lean}`rankOneSpRootMatrix c z w` between two indices of
+$`0, 0', n + 0, n + 0'`, or between two indices of $`j, n + j` ($`j : r`), are zero. -/
 theorem rankOneSpRootMatrix_apply_eq_zero (c : ℝ) (z w : r → ℂ)
     {α β : (Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)}
     (h : (∃ i, α = .inl (.inr (some i)) ∨ α = .inr (.inr (some i))) ↔
@@ -303,7 +323,7 @@ theorem rankOneSpRootMatrix_apply_eq_zero (c : ℝ) (z w : r → ℂ)
 
 end
 
-/-- `rankOneSpRootMatrix c z w` lies in `𝔰𝔭(1, r + 1)`. -/
+/-- {forward_lean}`rankOneSpRootMatrix c z w` lies in $`\mathfrak{sp}(1, r + 1)`. -/
 theorem rankOneSpRootMatrix_mem (c : ℝ) (z w : r → ℂ) :
     rankOneSpRootMatrix r c z w ∈ quaternionicUnitaryLieAlgebra Unit (Option r) := by
   refine mem_quaternionicUnitaryLieAlgebra_iff_forall.mpr
@@ -318,8 +338,8 @@ theorem rankOneSpRootMatrix_mem (c : ℝ) (z w : r → ℂ) :
       rcases β with (⟨⟩ | (_ | b)) | (⟨⟩ | (_ | b)) <;> simp [rankOneSpRootMatrix_apply_eq_zero]
 
 variable (r) in
-/-- The real-linear map `(z, w) ↦ rankOneSpRootMatrix c z w`; for `c = ±1` its range is
-`𝔤_{cλ}`. -/
+/-- The real-linear map {lean}`fun (z, w) ↦ rankOneSpRootMatrix r c z w`; for $`c = \pm1` its range
+is $`\mathfrak{g}_{c\lambda}`. -/
 noncomputable def rankOneSpRootMap (c : ℝ) :
     (r → ℂ) × (r → ℂ) →ₗ[ℝ] quaternionicUnitaryLieAlgebra Unit (Option r) where
   toFun x := ⟨rankOneSpRootMatrix r c x.1 x.2, rankOneSpRootMatrix_mem c x.1 x.2⟩
@@ -332,7 +352,7 @@ noncomputable def rankOneSpRootMap (c : ℝ) :
       rcases β with (⟨⟩ | (_ | b)) | (⟨⟩ | (_ | b)) <;>
       simp [rankOneSpRootMatrix_apply_eq_zero, Complex.real_smul] <;> ring
 
-/-- The underlying matrix of `rankOneSpRootMap c x`. -/
+/-- The underlying matrix of {lean}`rankOneSpRootMap r c x`. -/
 @[simp]
 theorem coe_rankOneSpRootMap (c : ℝ) (x : (r → ℂ) × (r → ℂ)) :
     (rankOneSpRootMap r c x :
@@ -340,7 +360,7 @@ theorem coe_rankOneSpRootMap (c : ℝ) (x : (r → ℂ) × (r → ℂ)) :
       rankOneSpRootMatrix r c x.1 x.2 :=
   (rfl)
 
-/-- `rankOneSpRootMap c` is injective: `z_j` and `w_j` are entries of the first row. -/
+/-- {lean}`rankOneSpRootMap r c` is injective: $`z_j` and $`w_j` are entries of the first row. -/
 theorem rankOneSpRootMap_injective (c : ℝ) : Function.Injective (rankOneSpRootMap r c) := by
   intro x y h
   have h' := congrArg Subtype.val h
@@ -349,7 +369,7 @@ theorem rankOneSpRootMap_injective (c : ℝ) : Function.Injective (rankOneSpRoot
   · simpa using congrFun (congrFun h' (.inl (.inl ()))) (.inl (.inr (some j)))
   · simpa using congrFun (congrFun h' (.inl (.inl ()))) (.inr (.inr (some j)))
 
-/-- `[H, X] = cX` on the range of `rankOneSpRootMap c` when `c² = 1`. -/
+/-- $`[H, X] = cX` on the range of {lean}`rankOneSpRootMap r c` when $`c^2 = 1`. -/
 theorem lie_rankOneSpRootMap {c : ℝ} (hc : c * c = 1) (x : (r → ℂ) × (r → ℂ)) :
     ⁅rankOneSpElement r, rankOneSpRootMap r c x⁆ = c • rankOneSpRootMap r c x := by
   have hc' : (c : ℂ) * c = 1 := by exact_mod_cast hc
@@ -359,12 +379,13 @@ theorem lie_rankOneSpRootMap {c : ℝ} (hc : c * c = 1) (x : (r → ℂ) × (r �
     rcases β with (⟨⟩ | (_ | b)) | (⟨⟩ | (_ | b)) <;>
     simp [rankOneSpRootMatrix_apply_eq_zero, ← mul_assoc, hc']
 
-/-! ### The root spaces `𝔤_{±2λ}` -/
+/-! ### The root spaces $`\mathfrak{g}_{\pm 2\lambda}` -/
 
 variable (r) in
-/-- The matrix of `𝔰𝔭(1, r + 1)` supported on the indices `0, 0'` of the two copies, with blocks
-`A = it [[1, -c], [c, -1]]`, `B = v [[1, c], [c, 1]]`, `C = conj v [[-1, c], [c, -1]]` and
-`D = -Aᵀ`; for `c = ±1` these span `𝔤_{2cλ}`. -/
+/-- The matrix of $`\mathfrak{sp}(1, r + 1)` supported on the indices $`0, 0'` of the two copies,
+with blocks $`A = it [[1, -c], [c, -1]]`, $`B = v [[1, c], [c, 1]]`,
+$`C = \operatorname{conj}(v) [[-1, c], [c, -1]]` and $`D = -A^T`; for $`c = \pm1` these span
+$`\mathfrak{g}_{2c\lambda}`. -/
 def rankOneSpDoubleRootMatrix (c t : ℝ) (v : ℂ) :
     Matrix ((Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)) ((Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)) ℂ :=
   fun α β ↦ match α, β with
@@ -390,104 +411,108 @@ section
 
 omit [Fintype r] [DecidableEq r]
 
-/-- The `(0, 0)` entry of `rankOneSpDoubleRootMatrix c t v` is `it`. -/
+/-- The $`(0, 0)` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`it`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inl_inl_inl_inl (c t : ℝ) (v : ℂ) (u u' : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inl (.inl u)) (.inl (.inl u')) = t * Complex.I :=
   (rfl)
 
-/-- The `(0, 0')` entry of `rankOneSpDoubleRootMatrix c t v` is `-c it`. -/
+/-- The $`(0, 0')` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`-c\,it`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inl_inl_inl_inr_none (c t : ℝ) (v : ℂ) (u : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inl (.inl u)) (.inl (.inr none)) = -(c * (t * Complex.I)) :=
   (rfl)
 
-/-- The `(0', 0)` entry of `rankOneSpDoubleRootMatrix c t v` is `c it`. -/
+/-- The $`(0', 0)` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`c\,it`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inl_inr_none_inl_inl (c t : ℝ) (v : ℂ) (u : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inl (.inr none)) (.inl (.inl u)) = c * (t * Complex.I) :=
   (rfl)
 
-/-- The `(0', 0')` entry of `rankOneSpDoubleRootMatrix c t v` is `-it`. -/
+/-- The $`(0', 0')` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`-it`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inl_inr_none_inl_inr_none (c t : ℝ) (v : ℂ) :
     rankOneSpDoubleRootMatrix r c t v (.inl (.inr none)) (.inl (.inr none)) = -(t * Complex.I) :=
   (rfl)
 
-/-- The `(n + 0, n + 0)` entry of `rankOneSpDoubleRootMatrix c t v` is `-it`. -/
+/-- The $`(n + 0, n + 0)` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`-it`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inr_inl_inr_inl (c t : ℝ) (v : ℂ) (u u' : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inr (.inl u)) (.inr (.inl u')) = -(t * Complex.I) :=
   (rfl)
 
-/-- The `(n + 0, n + 0')` entry of `rankOneSpDoubleRootMatrix c t v` is `-c it`. -/
+/-- The $`(n + 0, n + 0')` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`-c\,it`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inr_inl_inr_inr_none (c t : ℝ) (v : ℂ) (u : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inr (.inl u)) (.inr (.inr none)) = -(c * (t * Complex.I)) :=
   (rfl)
 
-/-- The `(n + 0', n + 0)` entry of `rankOneSpDoubleRootMatrix c t v` is `c it`. -/
+/-- The $`(n + 0', n + 0)` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`c\,it`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inr_inr_none_inr_inl (c t : ℝ) (v : ℂ) (u : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inr (.inr none)) (.inr (.inl u)) = c * (t * Complex.I) :=
   (rfl)
 
-/-- The `(n + 0', n + 0')` entry of `rankOneSpDoubleRootMatrix c t v` is `it`. -/
+/-- The $`(n + 0', n + 0')` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`it`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inr_inr_none_inr_inr_none (c t : ℝ) (v : ℂ) :
     rankOneSpDoubleRootMatrix r c t v (.inr (.inr none)) (.inr (.inr none)) = t * Complex.I :=
   (rfl)
 
-/-- The `(0, n + 0)` entry of `rankOneSpDoubleRootMatrix c t v` is `v`. -/
+/-- The $`(0, n + 0)` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is {lean}`v`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inl_inl_inr_inl (c t : ℝ) (v : ℂ) (u u' : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inl (.inl u)) (.inr (.inl u')) = v :=
   (rfl)
 
-/-- The `(0, n + 0')` entry of `rankOneSpDoubleRootMatrix c t v` is `c v`. -/
+/-- The $`(0, n + 0')` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`c v`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inl_inl_inr_inr_none (c t : ℝ) (v : ℂ) (u : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inl (.inl u)) (.inr (.inr none)) = c * v :=
   (rfl)
 
-/-- The `(0', n + 0)` entry of `rankOneSpDoubleRootMatrix c t v` is `c v`. -/
+/-- The $`(0', n + 0)` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is $`c v`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inl_inr_none_inr_inl (c t : ℝ) (v : ℂ) (u : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inl (.inr none)) (.inr (.inl u)) = c * v :=
   (rfl)
 
-/-- The `(0', n + 0')` entry of `rankOneSpDoubleRootMatrix c t v` is `v`. -/
+/-- The $`(0', n + 0')` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is {lean}`v`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inl_inr_none_inr_inr_none (c t : ℝ) (v : ℂ) :
     rankOneSpDoubleRootMatrix r c t v (.inl (.inr none)) (.inr (.inr none)) = v :=
   (rfl)
 
-/-- The `(n + 0, 0)` entry of `rankOneSpDoubleRootMatrix c t v` is `-conj v`. -/
+/-- The $`(n + 0, 0)` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is {lean}`-conj v`.
+-/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inr_inl_inl_inl (c t : ℝ) (v : ℂ) (u u' : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inr (.inl u)) (.inl (.inl u')) = -conj v :=
   (rfl)
 
-/-- The `(n + 0, 0')` entry of `rankOneSpDoubleRootMatrix c t v` is `c conj v`. -/
+/-- The $`(n + 0, 0')` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is
+$`c \operatorname{conj}(v)`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inr_inl_inl_inr_none (c t : ℝ) (v : ℂ) (u : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inr (.inl u)) (.inl (.inr none)) = c * conj v :=
   (rfl)
 
-/-- The `(n + 0', 0)` entry of `rankOneSpDoubleRootMatrix c t v` is `c conj v`. -/
+/-- The $`(n + 0', 0)` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is
+$`c \operatorname{conj}(v)`. -/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inr_inr_none_inl_inl (c t : ℝ) (v : ℂ) (u : Unit) :
     rankOneSpDoubleRootMatrix r c t v (.inr (.inr none)) (.inl (.inl u)) = c * conj v :=
   (rfl)
 
-/-- The `(n + 0', 0')` entry of `rankOneSpDoubleRootMatrix c t v` is `-conj v`. -/
+/-- The $`(n + 0', 0')` entry of {forward_lean}`rankOneSpDoubleRootMatrix c t v` is {lean}`-conj v`.
+-/
 @[simp]
 theorem rankOneSpDoubleRootMatrix_inr_inr_none_inl_inr_none (c t : ℝ) (v : ℂ) :
     rankOneSpDoubleRootMatrix r c t v (.inr (.inr none)) (.inl (.inr none)) = -conj v :=
   (rfl)
 
-/-- The entries of `rankOneSpDoubleRootMatrix c t v` in a row or a column `j` or `n + j`
-(`j : r`) are zero. -/
+/-- The entries of {forward_lean}`rankOneSpDoubleRootMatrix c t v` in a row or a column $`j` or
+$`n + j` ($`j : r`) are zero. -/
 theorem rankOneSpDoubleRootMatrix_apply_eq_zero (c t : ℝ) (v : ℂ)
     {α β : (Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)}
     (h : (∃ i, α = .inl (.inr (some i)) ∨ α = .inr (.inr (some i))) ∨
@@ -498,7 +523,7 @@ theorem rankOneSpDoubleRootMatrix_apply_eq_zero (c t : ℝ) (v : ℂ)
 
 end
 
-/-- `rankOneSpDoubleRootMatrix c t v` lies in `𝔰𝔭(1, r + 1)`. -/
+/-- {forward_lean}`rankOneSpDoubleRootMatrix c t v` lies in $`\mathfrak{sp}(1, r + 1)`. -/
 theorem rankOneSpDoubleRootMatrix_mem (c t : ℝ) (v : ℂ) :
     rankOneSpDoubleRootMatrix r c t v ∈ quaternionicUnitaryLieAlgebra Unit (Option r) := by
   refine mem_quaternionicUnitaryLieAlgebra_iff_forall.mpr
@@ -514,8 +539,8 @@ theorem rankOneSpDoubleRootMatrix_mem (c t : ℝ) (v : ℂ) :
       simp [rankOneSpDoubleRootMatrix_apply_eq_zero]
 
 variable (r) in
-/-- The real-linear map `(t, v) ↦ rankOneSpDoubleRootMatrix c t v`; for `c = ±1` its range is
-`𝔤_{2cλ}`. -/
+/-- The real-linear map {lean}`fun (t, v) ↦ rankOneSpDoubleRootMatrix r c t v`; for $`c = \pm1` its
+range is $`\mathfrak{g}_{2c\lambda}`. -/
 noncomputable def rankOneSpDoubleRootMap (c : ℝ) :
     ℝ × ℂ →ₗ[ℝ] quaternionicUnitaryLieAlgebra Unit (Option r) where
   toFun x := ⟨rankOneSpDoubleRootMatrix r c x.1 x.2, rankOneSpDoubleRootMatrix_mem c x.1 x.2⟩
@@ -528,7 +553,7 @@ noncomputable def rankOneSpDoubleRootMap (c : ℝ) :
       rcases β with (⟨⟩ | (_ | b)) | (⟨⟩ | (_ | b)) <;>
       simp [rankOneSpDoubleRootMatrix_apply_eq_zero, Complex.real_smul] <;> ring
 
-/-- The underlying matrix of `rankOneSpDoubleRootMap c x`. -/
+/-- The underlying matrix of {lean}`rankOneSpDoubleRootMap r c x`. -/
 @[simp]
 theorem coe_rankOneSpDoubleRootMap (c : ℝ) (x : ℝ × ℂ) :
     (rankOneSpDoubleRootMap r c x :
@@ -536,7 +561,7 @@ theorem coe_rankOneSpDoubleRootMap (c : ℝ) (x : ℝ × ℂ) :
       rankOneSpDoubleRootMatrix r c x.1 x.2 :=
   (rfl)
 
-/-- `rankOneSpDoubleRootMap c` is injective: `it` and `v` are entries of the first row. -/
+/-- {lean}`rankOneSpDoubleRootMap r c` is injective: $`it` and $`v` are entries of the first row. -/
 theorem rankOneSpDoubleRootMap_injective (c : ℝ) :
     Function.Injective (rankOneSpDoubleRootMap r c) := by
   intro x y h
@@ -548,7 +573,7 @@ theorem rankOneSpDoubleRootMap_injective (c : ℝ) :
   · simpa using
       congrFun (congrFun h' (.inl (.inl ()))) (.inr (.inl ()))
 
-/-- `[H, X] = 2cX` on the range of `rankOneSpDoubleRootMap c` when `c² = 1`. -/
+/-- $`[H, X] = 2cX` on the range of {lean}`rankOneSpDoubleRootMap r c` when $`c^2 = 1`. -/
 theorem lie_rankOneSpDoubleRootMap {c : ℝ} (hc : c * c = 1) (x : ℝ × ℂ) :
     ⁅rankOneSpElement r, rankOneSpDoubleRootMap r c x⁆ =
       (2 * c) • rankOneSpDoubleRootMap r c x := by
@@ -559,11 +584,11 @@ theorem lie_rankOneSpDoubleRootMap {c : ℝ} (hc : c * c = 1) (x : ℝ × ℂ) :
     rcases β with (⟨⟩ | (_ | b)) | (⟨⟩ | (_ | b)) <;>
     simp [rankOneSpDoubleRootMatrix_apply_eq_zero] <;> ring
 
-/-! ### Eigenvectors of `ad H` -/
+/-! ### Eigenvectors of {forward_lean}`ad H` -/
 
-/-- The entries of an element of `𝔰𝔭(1, r + 1)` used below: `X_(0, 0)` is imaginary, and the
-entries in the rows `j : r` and `n + j` and in the second copy are determined by the first two
-rows. -/
+/-- The entries of an element of $`\mathfrak{sp}(1, r + 1)` used below: $`X_{0, 0}` is imaginary,
+and the entries in the rows $`j : r` and $`n + j` and in the second copy are determined by the first
+two rows. -/
 private theorem apply_of_mem_rankOneSp {X : quaternionicUnitaryLieAlgebra Unit (Option r)} :
     X.val (.inl (.inl ())) (.inl (.inl ())) =
         ((X.val (.inl (.inl ())) (.inl (.inl ()))).im : ℂ) * Complex.I ∧
@@ -604,7 +629,9 @@ private theorem apply_of_mem_rankOneSp {X : quaternionicUnitaryLieAlgebra Unit (
   · simpa using hU (.inl (.inr none)) (.inr (.inr none))
   · simpa using hU (.inl (.inr (some i))) (.inr (.inr (some j)))
 
-/-- The block `B` of an element of `𝔰𝔭(1, r + 1)` is symmetric: `X_(0, n + 0') = X_(0', n + 0)`. -/
+/-- The block $`B` of an element of $`\mathfrak{sp}(1, r + 1)` is symmetric:
+$`X_{0, n + 0'} = X_{0', n + 0}`.
+-/
 private theorem apply_inl_inl_inr_inr_none_of_mem_rankOneSp
     (X : quaternionicUnitaryLieAlgebra Unit (Option r)) :
     X.val (.inl (.inl ())) (.inr (.inr none)) = X.val (.inl (.inr none)) (.inr (.inl ())) :=
@@ -612,14 +639,14 @@ private theorem apply_inl_inl_inr_inr_none_of_mem_rankOneSp
 
 section Eigen
 
-/-! The entries of the eigenvector equation `[H, X] = dX` used below, each named after the entry
-`(α, β)` it reads. -/
+/-! The entries of the eigenvector equation $`[H, X] = dX` used below, each named after the entry
+$`(\alpha, \beta)` it reads. -/
 
 variable {d : ℝ} {X : quaternionicUnitaryLieAlgebra Unit (Option r)}
   (hX : ⁅rankOneSpElement r, X⁆ = d • X)
 include hX
 
-/-- The `(α, β)` entry of `[H, X] = dX`. -/
+/-- The $`(\alpha, \beta)` entry of $`[H, X] = dX`. -/
 private theorem eigen_apply (α β : (Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)) :
     (if α = .inl (.inl ()) then X.val (.inl (.inr none)) β else 0) +
         (if α = .inl (.inr none) then X.val (.inl (.inl ())) β else 0) -
@@ -633,93 +660,93 @@ private theorem eigen_apply (α β : (Unit ⊕ Option r) ⊕ (Unit ⊕ Option r)
   rw [← coe_lie_rankOneSpElement_apply, hX, SetLike.val_smul, Matrix.smul_apply,
     Complex.real_smul]
 
-/-- The `(0, j)` entry of `[H, X] = dX`. -/
+/-- The $`(0, j)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inl_inl_inr_some (j : r) :
     X.val (.inl (.inr none)) (.inl (.inr (some j))) =
       d * X.val (.inl (.inl ())) (.inl (.inr (some j))) := by
   simpa using eigen_apply hX (.inl (.inl ())) (.inl (.inr (some j)))
 
-/-- The `(0', j)` entry of `[H, X] = dX`. -/
+/-- The $`(0', j)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inr_none_inl_inr_some (j : r) :
     X.val (.inl (.inl ())) (.inl (.inr (some j))) =
       d * X.val (.inl (.inr none)) (.inl (.inr (some j))) := by
   simpa using eigen_apply hX (.inl (.inr none)) (.inl (.inr (some j)))
 
-/-- The `(0, n + j)` entry of `[H, X] = dX`. -/
+/-- The $`(0, n + j)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inl_inr_inr_some (j : r) :
     X.val (.inl (.inr none)) (.inr (.inr (some j))) =
       d * X.val (.inl (.inl ())) (.inr (.inr (some j))) := by
   simpa using eigen_apply hX (.inl (.inl ())) (.inr (.inr (some j)))
 
-/-- The `(0', n + j)` entry of `[H, X] = dX`. -/
+/-- The $`(0', n + j)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inr_none_inr_inr_some (j : r) :
     X.val (.inl (.inl ())) (.inr (.inr (some j))) =
       d * X.val (.inl (.inr none)) (.inr (.inr (some j))) := by
   simpa using eigen_apply hX (.inl (.inr none)) (.inr (.inr (some j)))
 
-/-- The `(n + 0', j)` entry of `[H, X] = dX`. -/
+/-- The $`(n + 0', j)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inr_inr_none_inl_inr_some (j : r) :
     -X.val (.inr (.inl ())) (.inl (.inr (some j))) =
       d * X.val (.inr (.inr none)) (.inl (.inr (some j))) := by
   simpa using eigen_apply hX (.inr (.inr none)) (.inl (.inr (some j)))
 
-/-- The `(n + 0', n + j)` entry of `[H, X] = dX`. -/
+/-- The $`(n + 0', n + j)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inr_inr_none_inr_inr_some (j : r) :
     -X.val (.inr (.inl ())) (.inr (.inr (some j))) =
       d * X.val (.inr (.inr none)) (.inr (.inr (some j))) := by
   simpa using eigen_apply hX (.inr (.inr none)) (.inr (.inr (some j)))
 
-/-- For `d ≠ 0`, the `(i, j)` entry of `[H, X] = dX` is `X_(i, j) = 0`. -/
+/-- For $`d \ne 0`, the $`(i, j)` entry of $`[H, X] = dX` is $`X_{i, j} = 0`. -/
 private theorem eigen_inl_inr_some_inl_inr_some (hd : d ≠ 0) (i j : r) :
     X.val (.inl (.inr (some i))) (.inl (.inr (some j))) = 0 := by
   have h : (d : ℂ) * X.val (.inl (.inr (some i))) (.inl (.inr (some j))) = 0 := by
     simpa [eq_comm] using eigen_apply hX (.inl (.inr (some i))) (.inl (.inr (some j)))
   exact (mul_eq_zero.mp h).resolve_left (by exact_mod_cast hd)
 
-/-- For `d ≠ 0`, the `(i, n + j)` entry of `[H, X] = dX` is `X_(i, n + j) = 0`. -/
+/-- For $`d \ne 0`, the $`(i, n + j)` entry of $`[H, X] = dX` is $`X_{i, n + j} = 0`. -/
 private theorem eigen_inl_inr_some_inr_inr_some (hd : d ≠ 0) (i j : r) :
     X.val (.inl (.inr (some i))) (.inr (.inr (some j))) = 0 := by
   have h : (d : ℂ) * X.val (.inl (.inr (some i))) (.inr (.inr (some j))) = 0 := by
     simpa [eq_comm] using eigen_apply hX (.inl (.inr (some i))) (.inr (.inr (some j)))
   exact (mul_eq_zero.mp h).resolve_left (by exact_mod_cast hd)
 
-/-- The `(0, 0)` entry of `[H, X] = dX`. -/
+/-- The $`(0, 0)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inl_inl_inl :
     X.val (.inl (.inr none)) (.inl (.inl ())) - X.val (.inl (.inl ())) (.inl (.inr none)) =
       d * X.val (.inl (.inl ())) (.inl (.inl ())) := by
   simpa using eigen_apply hX (.inl (.inl ())) (.inl (.inl ()))
 
-/-- The `(0, 0')` entry of `[H, X] = dX`. -/
+/-- The $`(0, 0')` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inl_inl_inr_none :
     X.val (.inl (.inr none)) (.inl (.inr none)) - X.val (.inl (.inl ())) (.inl (.inl ())) =
       d * X.val (.inl (.inl ())) (.inl (.inr none)) := by
   simpa using eigen_apply hX (.inl (.inl ())) (.inl (.inr none))
 
-/-- The `(0', 0)` entry of `[H, X] = dX`. -/
+/-- The $`(0', 0)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inr_none_inl_inl :
     X.val (.inl (.inl ())) (.inl (.inl ())) - X.val (.inl (.inr none)) (.inl (.inr none)) =
       d * X.val (.inl (.inr none)) (.inl (.inl ())) := by
   simpa using eigen_apply hX (.inl (.inr none)) (.inl (.inl ()))
 
-/-- The `(0', 0')` entry of `[H, X] = dX`. -/
+/-- The $`(0', 0')` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inr_none_inl_inr_none :
     X.val (.inl (.inl ())) (.inl (.inr none)) - X.val (.inl (.inr none)) (.inl (.inl ())) =
       d * X.val (.inl (.inr none)) (.inl (.inr none)) := by
   simpa using eigen_apply hX (.inl (.inr none)) (.inl (.inr none))
 
-/-- The `(0, n + 0)` entry of `[H, X] = dX`. -/
+/-- The $`(0, n + 0)` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inl_inr_inl :
     X.val (.inl (.inr none)) (.inr (.inl ())) + X.val (.inl (.inl ())) (.inr (.inr none)) =
       d * X.val (.inl (.inl ())) (.inr (.inl ())) := by
   simpa using eigen_apply hX (.inl (.inl ())) (.inr (.inl ()))
 
-/-- The `(0, n + 0')` entry of `[H, X] = dX`. -/
+/-- The $`(0, n + 0')` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inl_inr_inr_none :
     X.val (.inl (.inr none)) (.inr (.inr none)) + X.val (.inl (.inl ())) (.inr (.inl ())) =
       d * X.val (.inl (.inl ())) (.inr (.inr none)) := by
   simpa using eigen_apply hX (.inl (.inl ())) (.inr (.inr none))
 
-/-- The `(0', n + 0')` entry of `[H, X] = dX`. -/
+/-- The $`(0', n + 0')` entry of $`[H, X] = dX`. -/
 private theorem eigen_inl_inr_none_inr_inr_none :
     X.val (.inl (.inl ())) (.inr (.inr none)) + X.val (.inl (.inr none)) (.inr (.inl ())) =
       d * X.val (.inl (.inr none)) (.inr (.inr none)) := by
@@ -727,8 +754,8 @@ private theorem eigen_inl_inr_none_inr_inr_none :
 
 end Eigen
 
-/-- For `d ≠ 0`, the block on `0, 0'` of an eigenvector of `ad H` is determined by `X_(0, 0)` and
-`X_(0, n + 0)`. -/
+/-- For $`d \ne 0`, the block on $`0, 0'` of an eigenvector of {forward_lean}`ad H` is determined by
+$`X_{0, 0}` and $`X_{0, n + 0}`. -/
 private theorem block_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d ≠ 0)
     {X : quaternionicUnitaryLieAlgebra Unit (Option r)}
     (hX : ⁅rankOneSpElement r, X⁆ = d • X) :
@@ -757,9 +784,9 @@ private theorem block_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d ≠ 0)
   · push_cast
     linear_combination (1 / 2 : ℂ) * b5 + (1 / 2 : ℂ) * s1
 
-/-- **An eigenvector of `ad H` with eigenvalue `d ≠ 0`** is `rankOneSpRootMap d` of its first-row
-entries on the columns `j : r` plus `rankOneSpDoubleRootMap (d / 2)` of `Im X_(0, 0)` and
-`X_(0, n + 0)`. -/
+/-- *An eigenvector of {forward_lean}`ad H` with eigenvalue $`d \ne 0`* is
+{lean}`rankOneSpRootMap r d` of its first-row entries on the columns $`j : r` plus
+{lean}`rankOneSpDoubleRootMap r (d / 2)` of $`\operatorname{Im} X_{0, 0}` and $`X_{0, n + 0}`. -/
 theorem eq_rankOneSpRootMap_add_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d ≠ 0)
     {X : quaternionicUnitaryLieAlgebra Unit (Option r)}
     (hX : ⁅rankOneSpElement r, X⁆ = d • X) :
@@ -795,8 +822,8 @@ theorem eq_rankOneSpRootMap_add_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : 
       hb, hm, hn, e1, e2, hjj1, hjj2, ← s1, ← u2, ← u3, ← u4, ← u5, u6', ← u7, ← u8, ← u9, ← u10,
       c1, c2, c3, c4, hS3, map_ofNat]
 
-/-- The first row of an eigenvector of `ad H` with eigenvalue `d`, `d² ≠ 1`, vanishes on the
-columns `j : r` of both copies. -/
+/-- The first row of an eigenvector of {forward_lean}`ad H` with eigenvalue {lean}`d`, $`d^2 \ne 1`,
+vanishes on the columns $`j : r` of both copies. -/
 private theorem row_eq_zero_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd1 : d * d ≠ 1)
     {X : quaternionicUnitaryLieAlgebra Unit (Option r)}
     (hX : ⁅rankOneSpElement r, X⁆ = d • X) :
@@ -812,8 +839,8 @@ private theorem row_eq_zero_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd1 : d *
     have e4 := eigen_inl_inr_none_inr_inr_some hX j
     exact (mul_eq_zero.mp (by linear_combination e4 + (d : ℂ) * e2)).resolve_left hd1'
 
-/-- An eigenvector of `ad H` with eigenvalue `d ≠ 0`, `d² ≠ 4`, has `X_(0, 0) = 0` and
-`X_(0, n + 0) = 0`. -/
+/-- An eigenvector of {forward_lean}`ad H` with eigenvalue $`d \ne 0`, $`d^2 \ne 4`, has
+$`X_{0, 0} = 0` and $`X_{0, n + 0} = 0`. -/
 private theorem block_eq_zero_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d ≠ 0)
     (hd4 : d * d ≠ 4) {X : quaternionicUnitaryLieAlgebra Unit (Option r)}
     (hX : ⁅rankOneSpElement r, X⁆ = d • X) :
@@ -834,8 +861,8 @@ private theorem block_eq_zero_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d 
   · linear_combination ((d : ℂ) ^ 2 - 2) * b1 + (d : ℂ) * b3 - (d : ℂ) * b2 - 2 * b4
   · linear_combination ((d : ℂ) ^ 2 - 2) * b5 + 2 * (d : ℂ) * b6 + (d : ℂ) ^ 2 * s1 + 2 * b8
 
-/-- **An eigenvector of `ad H` with eigenvalue `d = ±1`** is `rankOneSpRootMap d` of its first-row
-entries on the columns `j : r`. -/
+/-- *An eigenvector of {forward_lean}`ad H` with eigenvalue $`d = \pm1`* is
+{lean}`rankOneSpRootMap r d` of its first-row entries on the columns $`j : r`. -/
 theorem eq_rankOneSpRootMap_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d * d = 1)
     {X : quaternionicUnitaryLieAlgebra Unit (Option r)}
     (hX : ⁅rankOneSpElement r, X⁆ = d • X) :
@@ -846,8 +873,8 @@ theorem eq_rankOneSpRootMap_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d * 
   conv_lhs => rw [eq_rankOneSpRootMap_add_of_lie_rankOneSpElement_eq_smul hd0 hX, h00, h02]
   simp [Prod.mk_zero_zero]
 
-/-- **An eigenvector of `ad H` with eigenvalue `d = ±2`** is `rankOneSpDoubleRootMap (d / 2)` of
-`Im X_(0, 0)` and `X_(0, n + 0)`. -/
+/-- *An eigenvector of {forward_lean}`ad H` with eigenvalue $`d = \pm2`* is
+{lean}`rankOneSpDoubleRootMap r (d / 2)` of $`\operatorname{Im} X_{0, 0}` and $`X_{0, n + 0}`. -/
 theorem eq_rankOneSpDoubleRootMap_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d * d = 4)
     {X : quaternionicUnitaryLieAlgebra Unit (Option r)}
     (hX : ⁅rankOneSpElement r, X⁆ = d • X) :
@@ -858,7 +885,7 @@ theorem eq_rankOneSpDoubleRootMap_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd 
   conv_lhs => rw [eq_rankOneSpRootMap_add_of_lie_rankOneSpElement_eq_smul hd0 hX, hz, hw]
   simp [Prod.mk_zero_zero]
 
-/-- An eigenvector of `ad H` with eigenvalue `d ≠ 0, ±1, ±2` is zero. -/
+/-- An eigenvector of {forward_lean}`ad H` with eigenvalue $`d \ne 0, \pm1, \pm2` is zero. -/
 theorem eq_zero_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d ≠ 0) (hd1 : d * d ≠ 1)
     (hd4 : d * d ≠ 4) {X : quaternionicUnitaryLieAlgebra Unit (Option r)}
     (hX : ⁅rankOneSpElement r, X⁆ = d • X) : X = 0 := by
@@ -869,7 +896,8 @@ theorem eq_zero_of_lie_rankOneSpElement_eq_smul {d : ℝ} (hd : d ≠ 0) (hd1 : 
 
 /-! ### Restricted roots and multiplicities -/
 
-/-- **`𝔤_μ` for `μ(H) = ±1`** is the range of `rankOneSpRootMap (μ(H))`. -/
+/-- *$`\mathfrak{g}_{\mu}` for $`\mu(H) = \pm1`* is the range of
+{lean}`rankOneSpRootMap r (μ rankOneSpCartanElement)`, the map at $`\mu(H)`. -/
 theorem restrictedRootSpace_rankOneSpCartan_of_mul_self_eq_one {μ : Dual ℝ (rankOneSpCartan r)}
     (hμ : μ rankOneSpCartanElement * μ rankOneSpCartanElement = 1) :
     (rankOneSpCartan r).restrictedRootSpace μ =
@@ -880,7 +908,7 @@ theorem restrictedRootSpace_rankOneSpCartan_of_mul_self_eq_one {μ : Dual ℝ (r
   · rintro _ ⟨x, rfl⟩
     exact mem_restrictedRootSpace_rankOneSpCartan_iff.mpr (lie_rankOneSpRootMap hμ x)
 
-/-- **`m_{±λ} = 4(n - 1)`** for `n = r + 1`. -/
+/-- *$`m_{\pm\lambda} = 4(n - 1)`* for $`n = r + 1`. -/
 theorem finrank_restrictedRootSpace_rankOneSpCartan_of_mul_self_eq_one
     {μ : Dual ℝ (rankOneSpCartan r)}
     (hμ : μ rankOneSpCartanElement * μ rankOneSpCartanElement = 1) :
@@ -891,7 +919,8 @@ theorem finrank_restrictedRootSpace_rankOneSpCartan_of_mul_self_eq_one
   simp [Complex.finrank_real_complex]
   ring
 
-/-- **`𝔤_μ` for `μ(H) = ±2`** is the range of `rankOneSpDoubleRootMap (μ(H) / 2)`. -/
+/-- *$`\mathfrak{g}_{\mu}` for $`\mu(H) = \pm2`* is the range of
+{lean}`rankOneSpDoubleRootMap r (μ rankOneSpCartanElement / 2)`, the map at $`\mu(H) / 2`. -/
 theorem restrictedRootSpace_rankOneSpCartan_of_mul_self_eq_four
     {μ : Dual ℝ (rankOneSpCartan r)}
     (hμ : μ rankOneSpCartanElement * μ rankOneSpCartanElement = 4) :
@@ -908,7 +937,7 @@ theorem restrictedRootSpace_rankOneSpCartan_of_mul_self_eq_four
     congr 1
     ring
 
-/-- **`m_{±2λ} = 3`**. -/
+/-- *$`m_{\pm 2\lambda} = 3`*. -/
 theorem finrank_restrictedRootSpace_rankOneSpCartan_of_mul_self_eq_four
     {μ : Dual ℝ (rankOneSpCartan r)}
     (hμ : μ rankOneSpCartanElement * μ rankOneSpCartanElement = 4) :
@@ -917,7 +946,8 @@ theorem finrank_restrictedRootSpace_rankOneSpCartan_of_mul_self_eq_four
     LinearMap.finrank_range_of_inj (rankOneSpDoubleRootMap_injective _), Module.finrank_prod]
   simp [Complex.finrank_real_complex]
 
-/-- `μ` is a restricted root exactly when `μ(H) ∈ {±1, ±2}`, for nonempty `r`. -/
+/-- {lean}`μ` is a restricted root exactly when $`\mu(H) \in \{\pm1, \pm2\}`, for nonempty
+{lean}`r`. -/
 theorem mem_restrictedRoots_rankOneSpCartan_iff [Nonempty r] {μ : Dual ℝ (rankOneSpCartan r)} :
     μ ∈ (rankOneSpCartan r).restrictedRoots ↔
       μ rankOneSpCartanElement * μ rankOneSpCartanElement = 1 ∨
@@ -946,7 +976,7 @@ theorem mem_restrictedRoots_rankOneSpCartan_iff [Nonempty r] {μ : Dual ℝ (ran
       rw [LinearMap.zero_apply, ← map_zero (rankOneSpDoubleRootMap r _)] at h1
       simpa using congrArg Prod.fst (rankOneSpDoubleRootMap_injective _ h1)
 
-/-- **`Σ = {±λ, ±2λ}`** for `𝔰𝔭(1, n)`, `n ≥ 2`. -/
+/-- *$`\Sigma = \{\pm\lambda, \pm 2\lambda\}`* for $`\mathfrak{sp}(1, n)`, $`n \ge 2`. -/
 theorem restrictedRoots_rankOneSpCartan [Nonempty r] :
     (rankOneSpCartan r).restrictedRoots =
       {rankOneSpRestrictedRoot r, -rankOneSpRestrictedRoot r, (2 : ℝ) • rankOneSpRestrictedRoot r,
@@ -959,9 +989,9 @@ theorem restrictedRoots_rankOneSpCartan [Nonempty r] :
     neg_smul (2 : ℝ) (rankOneSpRestrictedRoot r)]
   tauto
 
-/-! ### `𝔞` is maximal abelian in `𝔭` -/
+/-! ### $`\mathfrak{a}` is maximal abelian in $`\mathfrak{p}` -/
 
-/-- `𝔞 ⊆ 𝔭`: `H` is Hermitian. -/
+/-- $`\mathfrak{a} \subseteq \mathfrak{p}`: $`H` is Hermitian. -/
 theorem rankOneSpCartan_le_cartanP :
     rankOneSpCartan r ≤
       ((quaternionicUnitaryLieAlgebra Unit (Option r)).restrictNegConjTranspose
@@ -972,7 +1002,8 @@ theorem rankOneSpCartan_le_cartanP :
   rcases α with (⟨⟨⟩⟩ | (_ | a)) | (⟨⟨⟩⟩ | (_ | a)) <;>
     rcases β with (⟨⟨⟩⟩ | (_ | b)) | (⟨⟨⟩⟩ | (_ | b)) <;> simp
 
-/-- A Hermitian element of `𝔰𝔭(1, r + 1)` commuting with `H` is a real multiple of `H`. -/
+/-- A Hermitian element of $`\mathfrak{sp}(1, r + 1)` commuting with $`H` is a real multiple of
+$`H`. -/
 private theorem mem_rankOneSpCartan_of_lie_eq_zero
     {X : quaternionicUnitaryLieAlgebra Unit (Option r)} (hX : ⁅rankOneSpElement r, X⁆ = 0)
     (hXp : (X : Matrix ((Unit ⊕ Option r) ⊕ (Unit ⊕ Option r))
@@ -1015,7 +1046,7 @@ private theorem mem_rankOneSpCartan_of_lie_eq_zero
     rcases β with (⟨⟨⟩⟩ | (_ | j)) | (⟨⟨⟩⟩ | (_ | j)) <;>
     simp [hz, e1, e2, e3, e4, hm, hm', he, hi, hc, hl, hS3]
 
-/-- **`𝔞 = ℝH` is a maximal abelian subspace of `𝔭`.** -/
+/-- *$`\mathfrak{a} = \mathbb{R}H` is a maximal abelian subspace of $`\mathfrak{p}`.* -/
 theorem isMaximalAbelianInP_rankOneSpCartan :
     ((quaternionicUnitaryLieAlgebra Unit (Option r)).restrictNegConjTranspose
       fun _ ↦ conjTranspose_mem_quaternionicUnitaryLieAlgebra).IsMaximalAbelianInP

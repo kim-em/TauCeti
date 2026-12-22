@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Basic
 import TauCeti.Algebra.Lie.SpecialLinear.Root.Generation
 
+set_option doc.verso true
+
 /-!
 # Generation by the standard type-A root generators
 
-The raising and lowering generators of `SlStd` generate the special linear Lie algebra.
-This is `TauCeti.lieSpan_specialLinear_adjacent_single_eq_top` expressed in the standard
-carrier's numbered generators.
+The raising and lowering generators of {forward}`TauCeti.SlStd` generate the special linear Lie
+algebra. This is {name}`TauCeti.lieSpan_specialLinear_adjacent_single_eq_top` expressed in the
+standard carrier's numbered generators.
 -/
 
 public section

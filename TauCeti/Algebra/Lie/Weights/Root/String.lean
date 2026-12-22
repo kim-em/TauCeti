@@ -9,69 +9,75 @@ public import TauCeti.Algebra.Lie.Weights.InvariantForm
 public import TauCeti.Algebra.Lie.Weights.Killing
 public import TauCeti.Algebra.Lie.Weights.Sl2System
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.RootString
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structure constants along a root string
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero, let `H` be a splitting Cartan subalgebra, and let `α` and `β` be roots with
-`α` non-zero. Writing the `α`-string through `β` as `β - pα, …, β, …, β + qα`, so that
-`p = chainBotCoeff α β` and `q = chainTopCoeff α β`, this file proves the ladder identity
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero, let $`H` be a splitting Cartan subalgebra, and let $`\alpha` and $`\beta` be
+roots with $`\alpha` non-zero. Writing the $`\alpha`-string through $`\beta` as
+$`\beta - p\alpha, \ldots, \beta, \ldots, \beta + q\alpha`, so that
+$`p = \operatorname{chainBotCoeff}(\alpha, \beta)` and
+$`q = \operatorname{chainTopCoeff}(\alpha, \beta)`, this file proves the ladder identity
 
-```text
+```
 ⁅f, ⁅e, y⁆⁆ = (q * (p + 1)) • y   for y ∈ Lβ
 ```
 
-for an `sl₂` triple `(h, e, f)` with `e ∈ Lα` and `f ∈ L(-α)`, together with the consequences that
-make it the first step of the Chevalley basis theorem. Choosing non-zero root vectors `y ∈ Lβ` and
-`z ∈ L(α + β)` and writing `⁅e, y⁆ = N • z` and `⁅f, z⁆ = N' • y`, the identity gives the product
-constraint `N * N' = q * (p + 1)`. Integrality of the individual constants and the normalization
-`N = ±(p + 1)` additionally require a coherent normalization of root vectors and symmetry
-relations among the constants.
+for an $`sl_2` triple $`(h, e, f)` with $`e \in L\alpha` and $`f \in L(-\alpha)`, together with the
+consequences that make it the first step of the Chevalley basis theorem. Choosing non-zero root
+vectors $`y \in L\beta` and $`z \in L(\alpha + \beta)` and writing $`[e, y] = N \cdot z` and
+$`[f, z] = N' \cdot y`, the identity gives the product constraint $`N \cdot N' = q \cdot (p + 1)`.
+Integrality of the individual constants and the normalization $`N = \pm(p + 1)` additionally require
+a coherent normalization of root vectors and symmetry relations among the constants.
 
 ## Main results
 
-* `TauCeti.coe_add_natCast_smul_ne_zero`: an ascending root string through a root other than `-α`
-  never meets the zero weight.
-* `TauCeti.lie_f_lie_e_eq_nsmul_of_mem_rootSpace`: the ladder identity above, and
-  `TauCeti.lie_e_lie_f_eq_nsmul_of_mem_rootSpace` its mirror
-  `⁅e, ⁅f, y⁆⁆ = (p * (q + 1)) • y`.
-* `TauCeti.lie_ne_zero_of_mem_rootSpace`: if `α + β` is a root then `⁅e, y⁆ ≠ 0` for *every*
-  non-zero `e ∈ Lα` and `y ∈ Lβ`.
-* `TauCeti.exists_mem_rootSpace_lie_eq`: `⁅e, ·⁆` maps `Lβ` *onto* `L(α + β)`, so that
-  `⁅Lα, Lβ⁆ = L(α + β)`.
-* `TauCeti.exists_lie_eq_smul` and `TauCeti.ne_zero_of_lie_eq_smul`: the structure constant of a
-  pair of root vectors exists and is non-zero.
-* `TauCeti.mul_eq_of_lie_eq_smul`: the two structure constants of a root string multiply to
-  `q * (p + 1)`.
-* `TauCeti.IsSl2System.chainTopCoeff_mul_killingForm_root_neg_eq`: normalized Killing pairings at
-  consecutive roots have the reciprocal root-length ratio.
+* {forward}`TauCeti.coe_add_natCast_smul_ne_zero`: an ascending root string through a root other
+  than $`-\alpha` never meets the zero weight.
+* {forward}`TauCeti.lie_f_lie_e_eq_nsmul_of_mem_rootSpace`: the ladder identity above, and
+  {forward}`TauCeti.lie_e_lie_f_eq_nsmul_of_mem_rootSpace` its mirror
+  $`[e, [f, y]] = (p \cdot (q + 1)) \cdot y`.
+* {forward}`TauCeti.lie_ne_zero_of_mem_rootSpace`: if $`\alpha + \beta` is a root then
+  $`[e, y] \ne 0` for _every_ non-zero $`e \in L\alpha` and $`y \in L\beta`.
+* {forward}`TauCeti.exists_mem_rootSpace_lie_eq`: $`[e, \cdot]` maps $`L\beta` _onto_
+  $`L(\alpha + \beta)`, so that $`[L\alpha, L\beta] = L(\alpha + \beta)`.
+* {forward}`TauCeti.exists_lie_eq_smul` and {forward}`TauCeti.ne_zero_of_lie_eq_smul`: the structure
+  constant of a pair of root vectors exists and is non-zero.
+* {forward}`TauCeti.mul_eq_of_lie_eq_smul`: the two structure constants of a root string multiply to
+  $`q \cdot (p + 1)`.
+* {forward}`TauCeti.IsSl2System.chainTopCoeff_mul_killingForm_root_neg_eq`: normalized Killing
+  pairings at consecutive roots have the reciprocal root-length ratio.
 
 ## Implementation notes
 
-The proof is the standard `sl₂` ladder computation, run against the primitive vector at the top of
+The proof is the standard $`sl_2` ladder computation, run against the primitive vector at the top of
 the string. Mathlib already builds that primitive vector, in the course of proving
-`LieAlgebra.IsKilling.exists_mem_rootSpace_lie_ne_zero`, but only records the *existence* of a pair
-of root vectors with non-zero bracket. Because each root space is a line
-(`LieAlgebra.IsKilling.finrank_rootSpace_eq_one`), the value of `⁅f, ⁅e, ·⁆⁆` on the whole of `Lβ`
-is determined by its value on `f ^ q` applied to that primitive vector, which is what turns the
-existential into the identity proved here; `TauCeti.lie_ne_zero_of_mem_rootSpace` is then the
-universally quantified form of Mathlib's lemma.
+{name}`LieAlgebra.IsKilling.exists_mem_rootSpace_lie_ne_zero`, but only records the _existence_ of a
+pair of root vectors with non-zero bracket. Because each root space is a line
+({name}`LieAlgebra.IsKilling.finrank_rootSpace_eq_one`), the value of $`[f, [e, \cdot]]` on the
+whole of $`L\beta` is determined by its value on $`f^q` applied to that primitive vector, which is
+what turns the existential into the identity proved here;
+{forward}`TauCeti.lie_ne_zero_of_mem_rootSpace` is then the universally quantified form of Mathlib's
+lemma.
 
-The scalar is stated as an `ℕ`-scalar action rather than as a cast into `K` to expose the
+The scalar is stated as an $`\mathbb{N}`-scalar action rather than as a cast into $`K` to expose the
 combinatorial root-string coefficient directly.
 
 The root-length ratio at the end reads the chain coefficients off the root system through the
-invariant form on weights, which is `TauCeti.rootInvariantForm`.
+invariant form on weights, which is {name}`TauCeti.rootInvariantForm`.
 
-The structure constants of a Chevalley basis are the numbers `N` above. The product constraint
-`N * N' = q * (p + 1)`, together with a coherent normalization of root vectors and additional
-symmetry relations, leads to the integral normalization `N = ±(p + 1)`.
+The structure constants of a Chevalley basis are the numbers $`N` above. The product constraint
+$`N \cdot N' = q \cdot (p + 1)`, together with a coherent normalization of root vectors and
+additional symmetry relations, leads to the integral normalization $`N = \pm(p + 1)`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §25.1--25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §25.1--25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
 -/
 
 public section
@@ -86,11 +92,12 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   [IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- **Root strings avoid the zero weight.** If `α` and `β` are roots with `β ≠ -α`, then no
-weight `β + n α` of the ascending `α`-string through `β` is zero.
+/-- *Root strings avoid the zero weight.* If {lean}`α` and {lean}`β` are roots with
+$`\beta \ne -\alpha`, then no weight $`\beta + n \alpha` of the ascending {lean}`α`-string through
+{lean}`β` is zero.
 
-Only `± α` are multiples of a root `α`, so a vanishing member of the string would force `β = α`
-and then `(n + 1) α = 0`. -/
+Only $`\pm \alpha` are multiples of a root {lean}`α`, so a vanishing member of the string would
+force $`\beta = \alpha` and then $`(n + 1) \alpha = 0`. -/
 theorem coe_add_natCast_smul_ne_zero {α β : Weight K H L} (hα : α.IsNonZero) (hβ : β.IsNonZero)
     (hαβ : (α : H → K) + β ≠ 0) (n : ℕ) : (β : H → K) + (n : K) • (α : H → K) ≠ 0 := by
   intro h
@@ -122,15 +129,16 @@ theorem _root_.LieModule.Weight.isNonZero_of_coe_eq_add_natCast_smul
 
 /-! ### The ladder identity -/
 
-/-- The ladder identity along a root string. If `(h, e, f)` is an `sl₂` triple with `e` in the
-root space of a non-zero root `α` and `f` in the root space of `-α`, then for every `y` in the
-root space of a non-zero root `β`,
+/-- The ladder identity along a root string. If $`(h, e, f)` is an $`sl_2` triple with {lean}`e` in
+the root space of a non-zero root {lean}`α` and {lean}`f` in the root space of $`-\alpha`, then for
+every {lean}`y` in the root space of a non-zero root {lean}`β`,
 
-```text
+```
 ⁅f, ⁅e, y⁆⁆ = (q * (p + 1)) • y,
 ```
 
-where `β - pα, …, β, …, β + qα` is the `α`-string through `β`.
+where $`\beta - p\alpha, \ldots, \beta, \ldots, \beta + q\alpha` is the {lean}`α`-string through
+{lean}`β`.
 
 The scalar is a natural number; this is Humphreys, *Introduction to Lie Algebras and
 Representation Theory*, §25.1. -/
@@ -177,7 +185,7 @@ theorem lie_f_lie_e_eq_nsmul_of_mem_rootSpace {α β : Weight K H L} (hα : α.I
 
 /-- The ladder identity read down the string instead of up it: with the same notation,
 
-```text
+```
 ⁅e, ⁅f, y⁆⁆ = (p * (q + 1)) • y   for y ∈ Lβ.
 ```
 -/
@@ -192,9 +200,9 @@ theorem lie_e_lie_f_eq_nsmul_of_mem_rootSpace {α β : Weight K H L} (hα : α.I
 
 /-! ### Consequences for the structure constants -/
 
-/-- If `α + β` is a root then *every* non-zero root vector of `α` brackets every non-zero root
-vector of `β` to something non-zero. This is the universally quantified form of Mathlib's
-`LieAlgebra.IsKilling.exists_mem_rootSpace_lie_ne_zero`. -/
+/-- If $`\alpha + \beta` is a root then _every_ non-zero root vector of {lean}`α` brackets every
+non-zero root vector of {lean}`β` to something non-zero. This is the universally quantified form of
+Mathlib's {name}`LieAlgebra.IsKilling.exists_mem_rootSpace_lie_ne_zero`. -/
 theorem lie_ne_zero_of_mem_rootSpace {α β : Weight K H L} (hα : α.IsNonZero)
     (hβ : β.IsNonZero) (h_ne_bot : rootSpace H (α + β) ≠ ⊥) {e y : L}
     (he : e ∈ rootSpace H α) (he₀ : e ≠ 0) (hy : y ∈ rootSpace H β) (hy₀ : y ≠ 0) :
@@ -209,9 +217,10 @@ theorem lie_ne_zero_of_mem_rootSpace {α β : Weight K H L} (hα : α.IsNonZero)
   contrapose hab
   simp [hab]
 
-/-- The bracket with a non-zero root vector of `α` maps the root space of `β` *onto* the root
-space of `α + β`. Together with `TauCeti.lie_ne_zero_of_mem_rootSpace` this is the statement
-`⁅Lα, Lβ⁆ = L(α + β)` for roots `α`, `β` whose sum is a root. -/
+/-- The bracket with a non-zero root vector of {lean}`α` maps the root space of {lean}`β` _onto_ the
+root space of $`\alpha + \beta`. Together with {name}`TauCeti.lie_ne_zero_of_mem_rootSpace` this is
+the statement $`[L\alpha, L\beta] = L(\alpha + \beta)` for roots {lean}`α`, {lean}`β` whose sum is a
+root. -/
 theorem exists_mem_rootSpace_lie_eq {α β : Weight K H L} (hα : α.IsNonZero) (hβ : β.IsNonZero)
     (hαβ : ⇑α + ⇑β ≠ 0) (h_ne_bot : rootSpace H (α + β) ≠ ⊥) {e : L} (he : e ∈ rootSpace H α)
     (he₀ : e ≠ 0) {z : L} (hz : z ∈ rootSpace H (α + β)) :
@@ -226,8 +235,8 @@ theorem exists_mem_rootSpace_lie_eq {α β : Weight K H L} (hα : α.IsNonZero) 
       rwa [← toSubmodule_rootSpace_eq_span (⟨_, h_ne_bot⟩ : Weight K H L) hαβ _ h₁ h₂]
   exact ⟨c • y₀, SMulMemClass.smul_mem c hy₀, lie_smul c e y₀⟩
 
-/-- The structure constant of a triple of root vectors exists: the bracket of a root vector of `α`
-with one of `β` is a multiple of any non-zero root vector of `α + β`. -/
+/-- The structure constant of a triple of root vectors exists: the bracket of a root vector of
+{lean}`α` with one of {lean}`β` is a multiple of any non-zero root vector of $`\alpha + \beta`. -/
 theorem exists_lie_eq_smul {α β : Weight K H L} (hαβ : ⇑α + ⇑β ≠ 0) {e y z : L}
     (he : e ∈ rootSpace H α) (hy : y ∈ rootSpace H β) (hz : z ∈ rootSpace H (α + β))
     (hz₀ : z ≠ 0) : ∃ N : K, ⁅e, y⁆ = N • z := by
@@ -246,11 +255,12 @@ theorem ne_zero_of_lie_eq_smul {α β : Weight K H L} (hα : α.IsNonZero)
   rw [zero_smul] at hN
   exact lie_ne_zero_of_mem_rootSpace hα hβ h_ne_bot he he₀ hy hy₀ hN
 
-/-- The two structure constants of a root string multiply to `q * (p + 1)`, where
-`β - pα, …, β, …, β + qα` is the `α`-string through `β`. Choosing `e`, `f` and `z` so that
-`⁅e, y⁆ = N • z` and `⁅f, z⁆ = N' • y`, this says `N * N' = q * (p + 1)`. Integrality of the
-individual constants and the Chevalley normalization `N = ±(p + 1)` additionally require a
-coherent normalization of root vectors and symmetry relations among the constants. -/
+/-- The two structure constants of a root string multiply to $`q \cdot (p + 1)`, where
+$`\beta - p\alpha, \ldots, \beta, \ldots, \beta + q\alpha` is the {lean}`α`-string through
+{lean}`β`. Choosing {lean}`e`, {lean}`f` and {lean}`z` so that {lean}`⁅e, y⁆ = N • z` and
+{lean}`⁅f, z⁆ = N' • y`, this says $`N \cdot N' = q \cdot (p + 1)`. Integrality of the individual
+constants and the Chevalley normalization $`N = \pm(p + 1)` additionally require a coherent
+normalization of root vectors and symmetry relations among the constants. -/
 theorem mul_eq_of_lie_eq_smul {α β : Weight K H L} (hα : α.IsNonZero) (hβ : β.IsNonZero)
     {h e f : L} (t : IsSl2Triple h e f) (he : e ∈ rootSpace H α) (hf : f ∈ rootSpace H (-α))
     {y z : L} (hy : y ∈ rootSpace H β) (hy₀ : y ≠ 0) {N N' : K} (hN : ⁅e, y⁆ = N • z)
@@ -325,15 +335,15 @@ variable {x : Weight K H L → L} (hx : IsSl2System x)
 
 include hx
 
-/-- **Root-string ratio for normalized Killing pairings.** If `γ = α + β`, then
+/-- *Root-string ratio for normalized Killing pairings.* If $`\gamma = \alpha + \beta`, then
 
-```text
+```
 q B(x β, x (-β)) = (p + 1) B(x γ, x (-γ)),
 ```
 
-where `p = chainBotCoeff α β` and `q = chainTopCoeff α β`. This reciprocal form of the
-invariant root-length identity supplies the cancellation used to normalize Chevalley structure
-constants. -/
+where $`p = \operatorname{chainBotCoeff}(\alpha, \beta)` and
+$`q = \operatorname{chainTopCoeff}(\alpha, \beta)`. This reciprocal form of the invariant
+root-length identity supplies the cancellation used to normalize Chevalley structure constants. -/
 theorem chainTopCoeff_mul_killingForm_root_neg_eq
     (α β γ : Weight K H L) (hα : α.IsNonZero) (hβ : β.IsNonZero) (hγ : γ.IsNonZero)
     (hαβ : (γ : H → K) = (α : H → K) + β) :

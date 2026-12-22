@@ -9,47 +9,52 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.DegreeFiltration
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.RingTheory.FilteredAlgebra.TensorProduct.Basic
 public import TauCeti.RingTheory.GradedAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comultiplication of a graded enveloping algebra
 
-Let `L` be a Lie algebra graded by `ℕ`, and grade its enveloping algebra `U` by total Lie degree,
-with homogeneous projections `π n`. The comultiplication `Δ` of `U` is homogeneous: it sends the
-degree-`n` piece of `U` into the span of the tensors `a ⊗ b` with `a` and `b` homogeneous of
-degrees adding to `n`. Consequently the bihomogeneous component `(π i ⊗ π j) (Δ a)` depends only
-on the degree-`(i + j)` component of `a`, and the comultiplication of `π n a` is the sum of these
-bihomogeneous components over `i + j = n`.
+Let $`L` be a Lie algebra graded by $`\mathbb{N}`, and grade its enveloping algebra $`U` by total
+Lie degree, with homogeneous projections $`\pi n`. The comultiplication $`\Delta` of $`U` is
+homogeneous: it sends the degree-$`n` piece of $`U` into the span of the tensors $`a \otimes b` with
+$`a` and $`b` homogeneous of degrees adding to $`n`. Consequently the bihomogeneous component
+$`(\pi i \otimes \pi j) (\Delta a)` depends only on the degree-$`(i + j)` component of $`a`, and the
+comultiplication of $`\pi n a` is the sum of these bihomogeneous components over $`i + j = n`.
 
-This gives a componentwise criterion for primitivity: if `Δ a` agrees with `1 ⊗ a + a ⊗ 1` in all
-bidegrees `(i, j)` with `i + j = n`, then `π n a` is primitive. For the total-degree filtration
-`F` of `U`, the comultiplication carries `F k` into the total-degree filtration of `U ⊗ U`, and
-the bihomogeneous components in bidegrees of total degree below `k` vanish on that filtration
-term. Hence an element whose comultiplication agrees with `1 ⊗ a + a ⊗ 1` modulo filtration
-order `k` has primitive components in every degree below `k`. Over a rational algebra, where
-primitive elements are exactly the image of the Lie algebra, this is the truncated form of
-Friedrichs' criterion that identifies logarithms of group-like elements with Lie elements.
+This gives a componentwise criterion for primitivity: if $`\Delta a` agrees with
+$`1 \otimes a + a \otimes 1` in all bidegrees $`(i, j)` with $`i + j = n`, then $`\pi n a` is
+primitive. For the total-degree filtration $`F` of $`U`, the comultiplication carries $`F k` into
+the total-degree filtration of $`U \otimes U`, and the bihomogeneous components in bidegrees of
+total degree below $`k` vanish on that filtration term. Hence an element whose comultiplication
+agrees with $`1 \otimes a + a \otimes 1` modulo filtration order $`k` has primitive components in
+every degree below $`k`. Over a rational algebra, where primitive elements are exactly the image of
+the Lie algebra, this is the truncated form of Friedrichs' criterion that identifies logarithms of
+group-like elements with Lie elements.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.isHomogeneous_comul`: the comultiplication is homogeneous
-  of degree `0` for the total-degree grading of `U ⊗ U`.
-* `TauCeti.UniversalEnvelopingAlgebra.map_proj_comul`: the bihomogeneous component
-  `(π i ⊗ π j) (Δ a)` equals `(π i ⊗ π j) (Δ (π (i + j) a))`.
-* `TauCeti.UniversalEnvelopingAlgebra.comul_proj`: `Δ (π n a)` is the sum of the bihomogeneous
-  components `(π i ⊗ π j) (Δ a)` over `i + j = n`.
-* `TauCeti.UniversalEnvelopingAlgebra.isPrimitiveElem_proj`: the componentwise primitivity
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isHomogeneous_comul`: the comultiplication is
+  homogeneous of degree $`0` for the total-degree grading of $`U \otimes U`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_proj_comul`: the bihomogeneous component
+  $`(\pi i \otimes \pi j) (\Delta a)` equals $`(\pi i \otimes \pi j) (\Delta (\pi (i + j) a))`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.comul_proj`: $`\Delta (\pi n a)` is the sum of the
+  bihomogeneous components $`(\pi i \otimes \pi j) (\Delta a)` over $`i + j = n`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isPrimitiveElem_proj`: the componentwise primitivity
   criterion.
-* `TauCeti.UniversalEnvelopingAlgebra.comul_mem_tensorProduct_ideal`: the comultiplication
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.comul_mem_tensorProduct_ideal`: the comultiplication
   preserves total-degree filtration orders.
-* `TauCeti.UniversalEnvelopingAlgebra.map_proj_eq_zero_of_mem_tensorProduct_ideal`: bihomogeneous
-  components of total degree below `k` vanish on the order-`k` filtration term of `U ⊗ U`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_proj_eq_zero_of_mem_tensorProduct_ideal`:
+  bihomogeneous components of total degree below $`k` vanish on the order-$`k` filtration term of
+  $`U \otimes U`.
 
 ## References
 
-* K. O. Friedrichs, *Mathematical aspects of the quantum theory of fields V*, Comm. Pure Appl.
+* K. O. Friedrichs, _Mathematical aspects of the quantum theory of fields V_, Comm. Pure Appl.
   Math. 6 (1953), for the criterion that primitive elements of the free associative algebra are
   Lie elements.
-* C. Reutenauer, *Free Lie Algebras*, Oxford University Press (1993), §1.4 and Theorem 3.2.
+* C. Reutenauer, _Free Lie Algebras_, Oxford University Press (1993), §1.4 and Theorem 3.2.
 -/
 
 public section
@@ -78,9 +83,9 @@ section Comul
 
 variable [GradedLieAlgebra ℒ]
 
-/-- The comultiplication is homogeneous of degree `0` for the total-degree grading of `U ⊗ U`:
-it sends the degree-`n` piece into the span of the tensors `a ⊗ b` with `a` and `b` homogeneous
-of degrees adding to `n`. -/
+/-- The comultiplication is homogeneous of degree $`0` for the total-degree grading of
+$`U \otimes U`: it sends the degree-$`n` piece into the span of the tensors $`a \otimes b` with $`a`
+and $`b` homogeneous of degrees adding to $`n`. -/
 theorem isHomogeneous_comul :
     LinearMap.IsHomogeneous (Coalgebra.comul (R := R) (A := U)) 𝒜 𝒯 0 := by
   rw [LinearMap.isHomogeneous_def]
@@ -108,8 +113,8 @@ theorem isHomogeneous_comul :
     · simpa only [zero_add] using SetLike.mul_mem_graded
         (InternalGrading.tmul_mem_tensorProduct_ofDecomposition 𝒜 𝒜 h1 hx) hl
 
-/-- The bihomogeneous component `(π i ⊗ π j) (Δ a)` depends only on the component of `a` of
-degree `i + j`. -/
+/-- The bihomogeneous component $`(\pi i \otimes \pi j) (\Delta a)` depends only on the component of
+{lean}`a` of degree $`i + j`. -/
 theorem map_proj_comul (i j : ℕ) (a : U) :
     TensorProduct.map (π i) (π j) (Coalgebra.comul (R := R) a) =
       TensorProduct.map (π i) (π j) (Coalgebra.comul (R := R) (π (i + j) a)) := by
@@ -124,8 +129,8 @@ theorem map_proj_comul (i j : ℕ) (a : U) :
     rw [DFinsupp.notMem_support_iff.mp h]
     simp
 
-/-- The comultiplication of the degree-`n` component is the sum of the bihomogeneous components
-of the comultiplication in bidegrees `(i, j)` with `i + j = n`. -/
+/-- The comultiplication of the degree-{lean}`n` component is the sum of the bihomogeneous
+components of the comultiplication in bidegrees $`(i, j)` with $`i + j = n`. -/
 theorem comul_proj (n : ℕ) (a : U) :
     Coalgebra.comul (R := R) (π n a) =
       ∑ p ∈ antidiagonal n, TensorProduct.map (π p.1) (π p.2) (Coalgebra.comul (R := R) a) := by
@@ -134,9 +139,9 @@ theorem comul_proj (n : ℕ) (a : U) :
   refine Finset.sum_congr rfl fun p hp => ?_
   rw [map_proj_comul ℒ p.1 p.2 a, mem_antidiagonal.mp hp]
 
-/-- **Componentwise primitivity.** If the comultiplication of `a` agrees with
-`1 ⊗ a + a ⊗ 1` in every bidegree `(i, j)` with `i + j = n`, then the degree-`n` component of `a`
-is primitive. -/
+/-- *Componentwise primitivity.* If the comultiplication of {lean}`a` agrees with
+$`1 \otimes a + a \otimes 1` in every bidegree $`(i, j)` with $`i + j = n`, then the
+degree-{lean}`n` component of {lean}`a` is primitive. -/
 theorem isPrimitiveElem_proj {a : U} {n : ℕ}
     (h : ∀ i j, i + j = n → TensorProduct.map (π i) (π j) (Coalgebra.comul (R := R) a) =
       TensorProduct.map (π i) (π j) (1 ⊗ₜ[R] a + a ⊗ₜ[R] 1)) :
@@ -166,8 +171,9 @@ variable [GradedLieAlgebra ℒ]
 local notation "𝓕" => degreeFiltration ℒ (Nat.castAddMonoidHom ℤ)
   (fun n hn => absurd hn (not_lt.mpr (Int.natCast_nonneg n)))
 
-/-- The comultiplication preserves total-degree filtration orders: it sends the order-`k` term
-of the enveloping algebra into the order-`k` term of the total-degree filtration of `U ⊗ U`. -/
+/-- The comultiplication preserves total-degree filtration orders: it sends the order-{lean}`k` term
+of the enveloping algebra into the order-{lean}`k` term of the total-degree filtration of
+$`U \otimes U`. -/
 theorem comul_mem_tensorProduct_ideal {k : ℕ} {a : U} (ha : a ∈ (𝓕).ideal k) :
     Coalgebra.comul (R := R) a ∈ ((𝓕).tensorProduct R 𝓕).ideal k := by
   classical
@@ -185,15 +191,17 @@ theorem comul_mem_tensorProduct_ideal {k : ℕ} {a : U} (ha : a ∈ (𝓕).ideal
         (mem_degreeFiltration_ideal_of_mem_homogeneousSubmodule ℒ _ _ hy (by simp))
     exact hle ((isHomogeneous_comul ℒ).map_mem (DirectSum.decompose 𝒜 a m).property)
 
-/-- The comultiplication sends each term of the total-degree filtration of `U` into the
-corresponding term of the total-degree filtration of `U ⊗ U`, stated as the ideal containment
-that defines the completed comultiplication `TauCeti.AlgFiltration.completedComul`. -/
+/-- The comultiplication sends each term of the total-degree filtration of $`U` into the
+corresponding term of the total-degree filtration of $`U \otimes U`, stated as the ideal containment
+that defines the completed comultiplication
+{name (scope := "TauCeti.RingTheory.FilteredAlgebra.Bialgebra")}`TauCeti.AlgFiltration.completedComul`.
+-/
 theorem degreeFiltration_ideal_le_comap_comul (k : ℕ) :
     (𝓕).ideal k ≤ (((𝓕).tensorProduct R 𝓕).ideal k).comap (Bialgebra.comulAlgHom R U) :=
   fun _ ha => comul_mem_tensorProduct_ideal ℒ ha
 
-/-- The bihomogeneous component in a bidegree of total degree below `k` vanishes on the
-order-`k` term of the total-degree filtration of `U ⊗ U`. -/
+/-- The bihomogeneous component in a bidegree of total degree below {lean}`k` vanishes on the
+order-{lean}`k` term of the total-degree filtration of $`U \otimes U`. -/
 theorem map_proj_eq_zero_of_mem_tensorProduct_ideal {k i j : ℕ} {t : U ⊗[R] U}
     (ht : t ∈ ((𝓕).tensorProduct R 𝓕).ideal k) (hij : i + j < k) :
     TensorProduct.map (π i) (π j) t = 0 := by

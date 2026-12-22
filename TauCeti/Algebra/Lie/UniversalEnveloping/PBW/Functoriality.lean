@@ -9,12 +9,15 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.AssociatedGraded
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
 public import TauCeti.Algebra.WordFiltration.Functoriality
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the PBW filtration
 
 Every homomorphism of Lie algebras induces a filtered homomorphism of their universal enveloping
-algebras: a word of at most `k` canonical generators is sent to a word of at most `k` canonical
+algebras: a word of at most $`k` canonical generators is sent to a word of at most $`k` canonical
 generators. Passing to successive quotients gives linear maps on the homogeneous pieces and an
 algebra homomorphism of PBW associated gradeds. The canonical map from the symmetric algebra is
 natural with respect to these homomorphisms.
@@ -27,28 +30,30 @@ filtration steps by linear equivalences.
 
 These results do not use the Poincare--Birkhoff--Witt basis theorem. The exact image statement for
 an arbitrary injective Lie map over a field uses PBW and is proved in
-`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Subalgebra.lean`.
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Subalgebra`.
 
 ## Main definitions and results
 
-* `TauCeti.UniversalEnvelopingAlgebra.map_mem_pbwFiltration` and
-  `TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_le`: induced maps preserve PBW degree.
-* `TauCeti.UniversalEnvelopingAlgebra.mapFiltration`: the induced linear map between filtration
-  steps, functorial in the Lie homomorphism.
-* `TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_eq_of_surjective` and
-  `TauCeti.UniversalEnvelopingAlgebra.mapFiltration_surjective_of_surjective`: surjective Lie maps
-  induce exact images and surjections between corresponding filtration steps.
-* `TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_eq_of_rightInverse`: split epimorphisms map
-  each filtration step onto the corresponding target step.
-* `TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_eq_inf_range_of_leftInverse`: for a split
-  monomorphism, a source step maps to the intersection of the target step with the map's range.
-* `TauCeti.UniversalEnvelopingAlgebra.mapEquivFiltration`: a Lie equivalence induces a linear
-  equivalence on every filtration step.
-* `TauCeti.UniversalEnvelopingAlgebra.mapGradedPiece`: the induced linear map on each successive
-  quotient.
-* `TauCeti.UniversalEnvelopingAlgebra.mapAssociatedGraded`: the induced algebra homomorphism of
-  PBW associated gradeds.
-* `TauCeti.UniversalEnvelopingAlgebra.mapAssociatedGraded_comp_pbwAssociatedGradedMap`: the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_mem_pbwFiltration` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_le`: induced maps preserve PBW
+  degree.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapFiltration`: the induced linear map between
+  filtration steps, functorial in the Lie homomorphism.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_eq_of_surjective` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.mapFiltration_surjective_of_surjective`: surjective
+  Lie maps induce exact images and surjections between corresponding filtration steps.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_eq_of_rightInverse`: split
+  epimorphisms map each filtration step onto the corresponding target step.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_pbwFiltration_eq_inf_range_of_leftInverse`: for a
+  split monomorphism, a source step maps to the intersection of the target step with the map's
+  range.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapEquivFiltration`: a Lie equivalence induces a
+  linear equivalence on every filtration step.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapGradedPiece`: the induced linear map on each
+  successive quotient.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapAssociatedGraded`: the induced algebra
+  homomorphism of PBW associated gradeds.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapAssociatedGraded_comp_pbwAssociatedGradedMap`: the
   canonical map from the symmetric algebra is natural.
 
 -/
@@ -84,8 +89,8 @@ theorem map_pbwFiltration_le (f : LieHom R L M) (k : ℕ) :
             (_root_.UniversalEnvelopingAlgebra.ι R :
               M →ₗ⁅R⁆ _root_.UniversalEnvelopingAlgebra R M).toLinearMap (f x)) k
 
-/-- A homomorphism of Lie algebras sends an element of PBW filtration degree at most `k` to one of
-degree at most `k`. -/
+/-- A homomorphism of Lie algebras sends an element of PBW filtration degree at most {lean}`k` to
+one of degree at most {lean}`k`. -/
 theorem map_mem_pbwFiltration (f : LieHom R L M) {k : ℕ}
     {x : _root_.UniversalEnvelopingAlgebra R L} (hx : x ∈ pbwFiltration R L k) :
     map R f x ∈ pbwFiltration R M k :=
@@ -101,13 +106,13 @@ theorem map_pbwFiltrationPrevious_le (f : LieHom R L M) (k : ℕ) :
   | succ k => simpa using map_pbwFiltration_le R f k
 
 /-- A homomorphism of Lie algebras sends an element of the step preceding PBW filtration degree
-`k` to one of the corresponding preceding step. -/
+{lean}`k` to one of the corresponding preceding step. -/
 theorem map_mem_pbwFiltrationPrevious (f : LieHom R L M) {k : ℕ}
     {x : _root_.UniversalEnvelopingAlgebra R L} (hx : x ∈ pbwFiltrationPrevious R L k) :
     map R f x ∈ pbwFiltrationPrevious R M k :=
   map_pbwFiltrationPrevious_le R f k ⟨x, hx, rfl⟩
 
-/-- The linear map between the `k`-th PBW filtration steps induced by a Lie homomorphism. -/
+/-- The linear map between the {lean}`k`-th PBW filtration steps induced by a Lie homomorphism. -/
 noncomputable def mapFiltration (f : LieHom R L M) (k : ℕ) :
     pbwFiltration R L k →ₗ[R] pbwFiltration R M k :=
   (map R f).toLinearMap.restrict fun _ hx => map_mem_pbwFiltration R f hx
@@ -186,8 +191,8 @@ theorem map_pbwFiltration_eq_of_rightInverse (f : LieHom R L M) (g : LieHom R M 
       simpa only [LieHom.comp_apply, LieHom.id_apply] using
         DFunLike.congr_fun h y⟩) k
 
-/-- For a split monomorphism of Lie algebras, the image of the `k`-th PBW filtration step is the
-intersection of the target step with the range of the induced enveloping-algebra map. -/
+/-- For a split monomorphism of Lie algebras, the image of the {lean}`k`-th PBW filtration step is
+the intersection of the target step with the range of the induced enveloping-algebra map. -/
 theorem map_pbwFiltration_eq_inf_range_of_leftInverse (f : LieHom R L M) (g : LieHom R M L)
     (h : g.comp f = LieHom.id) (k : ℕ) :
     (pbwFiltration R L k).map (map R f).toLinearMap =
@@ -225,7 +230,7 @@ theorem mapEquiv_pbwFiltrationPrevious (e : LieEquiv R L M) (k : ℕ) :
   | zero => simp
   | succ k => simp
 
-/-- The linear equivalence between the `k`-th PBW filtration steps induced by a Lie algebra
+/-- The linear equivalence between the {lean}`k`-th PBW filtration steps induced by a Lie algebra
 equivalence. -/
 noncomputable def mapEquivFiltration (e : LieEquiv R L M) (k : ℕ) :
     pbwFiltration R L k ≃ₗ[R] pbwFiltration R M k :=
@@ -289,8 +294,8 @@ private theorem map_ι_mem_wordFiltration_one (f : LieHom R L M) (x : L) :
   simpa only [LieHom.coe_toLinearMap, map_ι] using
     TauCeti.Algebra.apply_mem_wordFiltration_one ιM (f x)
 
-/-- The linear map on the degree-`k` PBW graded pieces induced by a Lie homomorphism. This is
-`TauCeti.Algebra.wordFiltration.mapGradedPiece` specialized to the induced enveloping-algebra
+/-- The linear map on the degree-{lean}`k` PBW graded pieces induced by a Lie homomorphism. This is
+{name}`TauCeti.Algebra.wordFiltration.mapGradedPiece` specialized to the induced enveloping-algebra
 map. -/
 noncomputable def mapGradedPiece (f : LieHom R L M) (k : ℕ) :
     PBWGradedPiece R L k →ₗ[R] PBWGradedPiece R M k :=
@@ -362,7 +367,7 @@ theorem mapGradedPiece_gradedMul (f : LieHom R L M) (i j : ℕ)
   exact TauCeti.Algebra.wordFiltration.mapGradedPiece_gradedMul _ _ _ _ i j x y
 
 /-- The algebra homomorphism of PBW associated gradeds induced by a Lie homomorphism. This is
-`TauCeti.Algebra.wordFiltration.mapAssociatedGraded` specialized to the induced
+{name}`TauCeti.Algebra.wordFiltration.mapAssociatedGraded` specialized to the induced
 enveloping-algebra map. -/
 noncomputable def mapAssociatedGraded (f : LieHom R L M) :
     PBWAssociatedGraded R L →ₐ[R] PBWAssociatedGraded R M :=

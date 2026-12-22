@@ -21,8 +21,8 @@ Let $`L` be a finite-dimensional Lie algebra over a field $`K` of characteristic
 form is nondegenerate, and $`H` a splitting Cartan subalgebra. Restricting polynomial functions from
 $`L` to $`H` is, through the Killing identifications, the $`K`-algebra map
 {name}`TauCeti.lieCartanRestriction` $`H : S(L) \to S(H)`. This file proves that it is *injective
-on the invariants* $`S(L)^L`, and that the restriction of an invariant is fixed by the coreflection of
-every root.
+on the invariants* $`S(L)^L`, and that the restriction of an invariant is fixed by the
+coreflection of every root.
 
 On the side of polynomial functions the argument is the classical one. An invariant polynomial
 function $`p \in S(L^*)^L` is invariant under the group $`\operatorname{Int}(L)` of inner

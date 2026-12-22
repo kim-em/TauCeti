@@ -7,39 +7,44 @@ module
 
 public import Mathlib.Algebra.Lie.BaseChange
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal enveloping algebras under extension of scalars
 
-Let `A` be a commutative `R`-algebra and `L` a Lie algebra over `R`. The canonical map
-`x ↦ ι (1 ⊗ x)` from `L` to the universal enveloping algebra of the base change `A ⊗[R] L` over `A`
-is a Lie homomorphism over `R`, so it induces a ring homomorphism
-`U_R(L) →+* U_A(A ⊗[R] L)`.
+Let $`A` be a commutative $`R`-algebra and $`L` a Lie algebra over $`R`. The canonical map
+$`x \mapsto \iota (1 \otimes x)` from $`L` to the universal enveloping algebra of the base change
+$`A \otimes_{R} L` over $`A` is a Lie homomorphism over $`R`, so it induces a ring homomorphism
+from $`U_R(L)` to $`U_A(A \otimes_{R} L)`.
 
-Mathlib equips `UniversalEnvelopingAlgebra A (A ⊗[R] L)` with an `A`-algebra structure only, not an
-`R`-algebra structure, so the map is bundled as a ring homomorphism (as `MvPolynomial.map` is) and
-its `R`-linearity is the separate statement `baseChangeRingHom_smul`.
+Mathlib equips {name}`UniversalEnvelopingAlgebra` of $`A \otimes_{R} L` over $`A` with an
+$`A`-algebra structure only, not an $`R`-algebra structure, so the map is bundled as a ring
+homomorphism (as {name}`MvPolynomial.map` is) and its $`R`-linearity is the separate statement
+{forward (full := UniversalEnvelopingAlgebra.baseChangeRingHom_smul)}`baseChangeRingHom_smul`.
 
-The canonical generators `ι (a ⊗ x) = a • ι (1 ⊗ x)` of `U_A(A ⊗[R] L)` are `A`-multiples of images
-of generators of `U_R(L)`. Hence the map carries the centre of `U_R(L)` into the centre of
-`U_A(A ⊗[R] L)`. This is the naturality of central elements under extension of scalars; it fails
-for an arbitrary Lie homomorphism, whose image need not generate the target. It is used to
-transport Hochschild's central `p`-polynomials along a field extension.
+The canonical generators $`\iota (a \otimes x) = a \cdot \iota (1 \otimes x)` of
+$`U_A(A \otimes_{R} L)` are $`A`-multiples of images of generators of $`U_R(L)`. Hence the map
+carries the centre of $`U_R(L)` into the centre of $`U_A(A \otimes_{R} L)`. This is the naturality
+of central elements under extension of scalars; it fails for an arbitrary Lie homomorphism, whose
+image need not generate the target. It is used to transport Hochschild's central $`p`-polynomials
+along a field extension.
 
 ## Main definitions
 
-* `UniversalEnvelopingAlgebra.baseChangeRingHom`: the ring homomorphism
-  `U_R(L) →+* U_A(A ⊗[R] L)` sending `ι x` to `ι (1 ⊗ x)`.
+* {forward}`UniversalEnvelopingAlgebra.baseChangeRingHom`: the ring homomorphism
+  from $`U_R(L)` to $`U_A(A \otimes_{R} L)` sending $`\iota x` to $`\iota (1 \otimes x)`.
 
 ## Main results
 
-* `UniversalEnvelopingAlgebra.baseChangeRingHom_ι`: the characteristic equation on the
+* {forward}`UniversalEnvelopingAlgebra.baseChangeRingHom_ι`: the characteristic equation on the
   canonical Lie generators.
-* `UniversalEnvelopingAlgebra.baseChangeRingHom_unique`: it is the only ring homomorphism with
-  these values on the Lie generators and the scalars.
-* `UniversalEnvelopingAlgebra.baseChangeRingHom_smul`: the map is `R`-linear, `R` acting
-  on the target through `algebraMap R A`.
-* `UniversalEnvelopingAlgebra.baseChangeRingHom_mem_center`: central elements map to
+* {forward}`UniversalEnvelopingAlgebra.baseChangeRingHom_unique`: it is the only ring homomorphism
+  with these values on the Lie generators and the scalars.
+* {forward}`UniversalEnvelopingAlgebra.baseChangeRingHom_smul`: the map is $`R`-linear, $`R` acting
+  on the target through {name}`algebraMap` from $`R` to $`A`.
+* {forward}`UniversalEnvelopingAlgebra.baseChangeRingHom_mem_center`: central elements map to
   central elements.
 -/
 
@@ -70,7 +75,8 @@ private local instance isScalarTowerOfBaseChange :
     IsScalarTower R A (UniversalEnvelopingAlgebra A (A ⊗[R] L)) :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
 
-/-- The Lie homomorphism `x ↦ ι (1 ⊗ x)` over `R` whose lift is `baseChangeRingHom`. -/
+/-- The Lie homomorphism $`x \mapsto \iota (1 \otimes x)` over {lean}`R` whose lift is
+{forward}`baseChangeRingHom`. -/
 private noncomputable def baseChangeLieHom :
     L →ₗ⁅R⁆ UniversalEnvelopingAlgebra A (A ⊗[R] L) where
   toFun x := ι A ((1 : A) ⊗ₜ[R] x)
@@ -80,10 +86,12 @@ private noncomputable def baseChangeLieHom :
   map_lie' {x y} := by
     rw [← LieHom.map_lie, LieAlgebra.ExtendScalars.bracket_tmul, mul_one]
 
-/-- The ring homomorphism `U_R(L) →+* U_A(A ⊗[R] L)` induced by the Lie homomorphism
-`x ↦ ι (1 ⊗ x)`, for a commutative `R`-algebra `A`. It sends `ι x` to `ι (1 ⊗ x)` and
-`algebraMap R _ r` to `algebraMap A _ (algebraMap R A r)`; see `baseChangeRingHom_ι` and
-`baseChangeRingHom_algebraMap`, and `baseChangeRingHom_unique` for the uniqueness. -/
+/-- The ring homomorphism from $`U_R(L)` to $`U_A(A \otimes_{R} L)` induced by the Lie homomorphism
+$`x \mapsto \iota (1 \otimes x)`, for a commutative {lean}`R`-algebra {lean}`A`. It sends $`\iota x`
+to $`\iota (1 \otimes x)` and $`\operatorname{algebraMap}_{R}(r)` to
+$`\operatorname{algebraMap}_{A}(\operatorname{algebraMap}_{R,A}(r))`; see
+{forward}`baseChangeRingHom_ι` and {forward}`baseChangeRingHom_algebraMap`, and
+{forward}`baseChangeRingHom_unique` for the uniqueness. -/
 noncomputable def baseChangeRingHom :
     UniversalEnvelopingAlgebra R L →+*
       UniversalEnvelopingAlgebra A (A ⊗[R] L) :=
@@ -99,22 +107,24 @@ private theorem baseChangeRingHom_apply (u : UniversalEnvelopingAlgebra R L) :
     baseChangeRingHom R A L u = lift R (baseChangeLieHom R A L) u :=
   rfl
 
-/-- `baseChangeRingHom` sends the canonical generator `ι x` to `ι (1 ⊗ x)`. -/
+/-- {name}`baseChangeRingHom` sends the canonical generator $`\iota x` to $`\iota (1 \otimes x)`. -/
 -- `simp`-normal form is `baseChangeRingHom_ι'`, since `simp` unfolds `ι` through `ι_apply`.
 theorem baseChangeRingHom_ι (x : L) :
     baseChangeRingHom R A L (ι R x) =
       ι A ((1 : A) ⊗ₜ[R] x) := by
   rw [baseChangeRingHom_apply, lift_ι_apply, baseChangeLieHom_apply]
 
-/-- `baseChangeRingHom` sends the scalar `r` of `U_R(L)` to the scalar `algebraMap R A r`. -/
+/-- {name}`baseChangeRingHom` sends the scalar {lean}`r` of $`U_R(L)` to the scalar
+{lean}`algebraMap R A r`. -/
 @[simp]
 theorem baseChangeRingHom_algebraMap (r : R) :
     baseChangeRingHom R A L (algebraMap R _ r) =
       algebraMap A _ (algebraMap R A r) := by
   rw [baseChangeRingHom_apply, AlgHom.commutes, IsScalarTower.algebraMap_apply R A]
 
-/-- `baseChangeRingHom` is the only ring homomorphism `U_R(L) →+* U_A(A ⊗[R] L)` sending `ι x`
-to `ι (1 ⊗ x)` and the scalar `r` to the scalar `algebraMap R A r`. -/
+/-- {name}`baseChangeRingHom` is the only ring homomorphism from $`U_R(L)` to
+$`U_A(A \otimes_{R} L)` sending $`\iota x` to $`\iota (1 \otimes x)` and the scalar $`r` to the
+scalar $`\operatorname{algebraMap}_{R,A}(r)`. -/
 theorem baseChangeRingHom_unique
     (g : UniversalEnvelopingAlgebra R L →+* UniversalEnvelopingAlgebra A (A ⊗[R] L))
     (hι : ∀ x, g (ι R x) = ι A ((1 : A) ⊗ₜ[R] x))
@@ -131,8 +141,9 @@ end Lift
 
 variable {R A L}
 
-/-- The `simp`-normal form of `baseChangeRingHom_ι`, stated for the canonical generators as `simp`
-writes them: `ι R x` unfolds to `mkAlgHom R L (TensorAlgebra.ι R x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`baseChangeRingHom_ι`, stated for the canonical
+generators as {tactic}`simp` writes them: {lean}`ι R x` unfolds to
+{lean}`mkAlgHom R L (TensorAlgebra.ι R x)`. -/
 @[simp]
 theorem baseChangeRingHom_ι' (x : L) :
     baseChangeRingHom R A L
@@ -141,14 +152,15 @@ theorem baseChangeRingHom_ι' (x : L) :
         (TensorAlgebra.ι A ((1 : A) ⊗ₜ[R] x)) :=
   baseChangeRingHom_ι x
 
-/-- `baseChangeRingHom` is `R`-linear, `R` acting on `U_A(A ⊗[R] L)` through `algebraMap R A`. -/
+/-- {name}`baseChangeRingHom` is {lean}`R`-linear, {lean}`R` acting on $`U_A(A \otimes_{R} L)`
+through {lean}`algebraMap R A`. -/
 @[simp]
 theorem baseChangeRingHom_smul (r : R) (u : UniversalEnvelopingAlgebra R L) :
     baseChangeRingHom R A L (r • u) = algebraMap R A r • baseChangeRingHom R A L u := by
   rw [Algebra.smul_def, map_mul, baseChangeRingHom_algebraMap, ← Algebra.smul_def]
 
-/-- **Central elements stay central under extension of scalars.** If `u` is central in `U_R(L)`,
-its image under `baseChangeRingHom` is central in `U_A(A ⊗[R] L)`. -/
+/-- *Central elements stay central under extension of scalars.* If {lean}`u` is central in
+$`U_R(L)`, its image under {name}`baseChangeRingHom` is central in $`U_A(A \otimes_{R} L)`. -/
 theorem baseChangeRingHom_mem_center {u : UniversalEnvelopingAlgebra R L}
     (hu : u ∈ Subalgebra.center R (UniversalEnvelopingAlgebra R L)) :
     baseChangeRingHom R A L u ∈

@@ -9,20 +9,23 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Schem
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.NumberedSymmetry
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 
+set_option doc.verso true
+
 /-!
 # Character pullback on Kostant toral-closure points
 
-The Frobenius and the integral numbered symmetries act on all points of a Kostant toral
-closure, not just on its elementary subgroup. This file computes their character maps on the
-represented weight torus, using `kostantToralFrobenius` and `kostantNumberedSymmetryPoints`.
-The computations use the entrywise Frobenius and weight-component preservation, respectively;
-no point-generation theorem or monomial action on a weight basis is needed.
+The Frobenius and the integral numbered symmetries act on all points of a Kostant toral closure, not
+just on its elementary subgroup. This file computes their character maps on the represented weight
+torus, using {name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralFrobenius` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryPoints`. The computations use the
+entrywise Frobenius and weight-component preservation, respectively; no point-generation theorem or
+monomial action on a weight basis is needed.
 
-If a symmetry sends the torus indices by a permutation `τ`, its character pullback is
-precomposition by `τ`. Thus a fundamental character at `i` pulls back to the character at
-`τ⁻¹ i`, whereas the symmetry sends root indices forward. Composing this symmetry after
-`p ^ k`-Frobenius gives the character map `p ^ k` times that pullback, by the contravariant
-composition law `TauCeti.IsCharacterMap.comp`.
+If a symmetry sends the torus indices by a permutation $`\tau`, its character pullback is
+precomposition by $`\tau`. Thus a fundamental character at $`i` pulls back to the character at
+$`\tau^{-1} i`, whereas the symmetry sends root indices forward. Composing this symmetry after
+$`p^k`-Frobenius gives the character map $`p^k` times that pullback, by the contravariant
+composition law {name}`TauCeti.IsCharacterMap.comp`.
 
 The torus here is the one parametrized by the supplied weights. It need not be faithfully
 parametrized: for a representation with a proper weight lattice, this is the image of the
@@ -31,9 +34,9 @@ full-weight case the two agree.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*,
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_,
   §§1.15–1.17.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10.
 -/
 
 public section
@@ -52,8 +55,8 @@ variable (hM : ∀ u ∈ kostantForm e h, ∀ m ∈ M, ρ u m ∈ M)
 variable (hnil : ∀ i, IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M) (wt : Fin n → κ → ℤ)
 
-/-- The `p ^ k`-Frobenius on the whole toral-closure point group has character map
-`p ^ k • 1` on the represented weight torus. -/
+/-- The $`p^k`-Frobenius on the whole toral-closure point group has character map
+$`p^k \cdot 1` on the represented weight torus. -/
 theorem isCharacterMap_kostantToralFrobenius (p k : ℕ)
     (A : Type v) [CommRing A] [ExpChar A p] :
     IsCharacterMap (kostantToralWeightTorusPoints e h ρ M hM hnil b wt A)
@@ -76,7 +79,7 @@ variable (hwt : ∀ i j, b.repr (θ.toAddEquiv.invariantRestrict M hθM (b j)) i
 
 /-- A numbered symmetry of the whole toral-closure point group pulls characters back by
 precomposition with the forward torus-index permutation. This is the inverse of the action
-sending the fundamental character at `i` to the one at `τ i`. -/
+sending the fundamental character at $`i` to the one at $`\tau i`. -/
 theorem isCharacterMap_kostantNumberedSymmetryPoints (A : Type v) [CommRing A] :
     IsCharacterMap (kostantToralWeightTorusPoints e h ρ M hM hnil b wt A)
       (kostantNumberedSymmetryPoints M b θ hθM A

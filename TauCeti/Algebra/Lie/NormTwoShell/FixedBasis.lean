@@ -7,70 +7,78 @@ module
 
 public import TauCeti.Algebra.Lie.NormTwoShell.Reindex
 public import TauCeti.LinearAlgebra.WeightedCycle.Family.SignedPerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral fixed basis of a pinned diagram action
 
-Let `B : Matrix I I ℤ` be an integer Gram matrix on a linearly ordered finite set `I` whose
-norm-two shell `Φ` is finite, for instance a positive definite one, and let `σ` be a permutation of
-`I` with `B.reindex σ σ = B`, for instance an automorphism of a simply laced Dynkin diagram. Its
-pinned action `Matrix.ShellLieAlgebra.reindex σ hσ` on the
-signed shell Lie algebra `Matrix.ShellLieAlgebra B` permutes the integral basis up to sign:
+Let $`B` of type {forward_lean}`Matrix I I ℤ` be an integer Gram matrix on a linearly ordered finite
+set $`I` whose norm-two shell $`\Phi` is finite, for instance a positive definite one, and let
+$`\sigma` be a permutation of $`I` with {forward_lean}`Matrix.reindex σ σ B = B`, for instance an
+automorphism of a simply laced Dynkin diagram. Its pinned action
+{name}`Matrix.ShellLieAlgebra.reindex` (applied to σ and the hypothesis hσ) on the signed shell Lie
+algebra {name}`Matrix.ShellLieAlgebra` of $`B` permutes the integral basis up to sign:
 
-`H_(αᵢ) ↦ H_(α_(σ i))`,  `x_a ↦ s(a) x_(γ a)`,
+$`H_{\alpha_i} \mapsto H_{\alpha_{\sigma i}}`,  $`x_a \mapsto s(a) x_{\gamma a}`,
 
-where `γ a = a ∘ σ.symm` is the induced permutation of `Φ` and
-`s = Matrix.inversionSign B σ`. Along the cycle `a, γ a, …, γ^(l-1) a` of a root `a`, the cycle
-coefficients are `c_r = s(a) s(γ a) ⋯ s(γ^(r-1) a)`
-(`Matrix.ShellLieAlgebra.cycleCoeff`) and the monodromy of the cycle is `μ = c_l`
-(`Matrix.ShellLieAlgebra.monodromy`), the product of `s` over the cycle.
+where $`\gamma(a) = a \circ \sigma^{-1}` is the induced permutation of $`\Phi` and $`s` given by
+{forward_lean}`Matrix.inversionSign B σ`. Along the cycle $`a, \gamma a, \ldots, \gamma^{l-1} a` of
+a root $`a`, the cycle coefficients are $`c_r = s(a) s(\gamma a) \cdots s(\gamma^{r-1} a)`
+({forward}`Matrix.ShellLieAlgebra.cycleCoeff`) and the monodromy of the cycle is $`\mu = c_l`
+({forward}`Matrix.ShellLieAlgebra.monodromy`), the product of $`s` over the cycle.
 
-A fixed vector has equal coefficients on the Cartan vectors of a `σ`-orbit of vertices, and its
-coefficients along a root cycle are `c_r t` for its initial coefficient `t`, which must satisfy
-`μ t = t`. Over `ℤ` a cycle of monodromy `-1` therefore carries no fixed vector, and the fixed
-submodule of the pinned action is free with basis (`Matrix.ShellLieAlgebra.fixedBasis`)
+A fixed vector has equal coefficients on the Cartan vectors of a $`\sigma`-orbit of vertices, and
+its coefficients along a root cycle are $`c_r t` for its initial coefficient $`t`, which must
+satisfy $`\mu t = t`. Over $`\mathbb{Z}` a cycle of monodromy $`-1` therefore carries no fixed
+vector, and the fixed submodule of the pinned action is free with basis
+({forward}`Matrix.ShellLieAlgebra.fixedBasis`)
 
-* the orbit sums `∑_{i ∈ O} H_(αᵢ)` of the `σ`-orbits `O` of vertices, and
-* the signed orbit sums `∑_{r < l} c_r x_(γ^r a)` (`Matrix.ShellLieAlgebra.orbitRoot`) of the root
-  cycles of monodromy `1`.
+* the orbit sums $`\sum_{i \in O} H_{\alpha_i}` of the $`\sigma`-orbits $`O` of vertices, and
+* the signed orbit sums $`\sum_{r < l} c_r x_{\gamma^r a}`
+  ({forward}`Matrix.ShellLieAlgebra.orbitRoot`) of the root cycles of monodromy $`1`.
 
 The coordinates of a fixed vector in this basis are its coefficients on the chosen representatives
-(`Matrix.ShellLieAlgebra.fixedBasis_repr_inl`, `Matrix.ShellLieAlgebra.fixedBasis_repr_inr`).
+({forward}`Matrix.ShellLieAlgebra.fixedBasis_repr_inl`,
+{forward}`Matrix.ShellLieAlgebra.fixedBasis_repr_inr`).
 
-The basis is `Module.Basis.fixedBasisSignedPerm`, the integral fixed basis of a signed permutation
-of a basis, applied to the permutation `Equiv.Perm.sumCongr σ γ` of the index `I ⊕ Φ` of the
-integral basis, with the representatives `Quotient.out` of the vertex orbits and of the root
-cycles.
+The basis is {name}`Module.Basis.fixedBasisSignedPerm`, the integral fixed basis of a signed
+permutation of a basis, applied to the permutation {forward_lean}`Equiv.Perm.sumCongr σ γ` of the
+index $`I \oplus \Phi` of the integral basis, with the representatives {name}`Quotient.out` of the
+vertex orbits and of the root cycles.
 
-Root cycles of monodromy `-1` do occur: for the reversal of `A₂`, the root `α₁ + α₂` is fixed and
-has inversion sign `-1`. Over a coefficient ring with nonzero `2`-torsion such a cycle carries
-fixed vectors, so the fixed module of a scalar extension can be larger than the scalar extension of
-the integral fixed module; `Module.Basis.fixedEquivSignedFamilyBaseChange` is the general
-signed-cycle statement.
+Root cycles of monodromy $`-1` do occur: for the reversal of $`A_2`, the root $`\alpha_1 + \alpha_2`
+is fixed and has inversion sign $`-1`. Over a coefficient ring with nonzero $`2`-torsion such a
+cycle carries fixed vectors, so the fixed module of a scalar extension can be larger than the scalar
+extension of the integral fixed module; {name}`Module.Basis.fixedEquivSignedFamilyBaseChange` is the
+general signed-cycle statement.
 
 ## Main definitions
 
-* `Matrix.ShellLieAlgebra.cycleCoeff`: the cycle coefficients `c_r` of a root.
-* `Matrix.ShellLieAlgebra.monodromy`: the monodromy of a root cycle.
-* `Matrix.ShellLieAlgebra.orbitRoot`: the signed orbit sum of a root cycle.
-* `Matrix.ShellLieAlgebra.fixedBasis`: the integral basis of the fixed submodule of the pinned
-  action.
+* {forward}`Matrix.ShellLieAlgebra.cycleCoeff`: the cycle coefficients $`c_r` of a root.
+* {forward}`Matrix.ShellLieAlgebra.monodromy`: the monodromy of a root cycle.
+* {forward}`Matrix.ShellLieAlgebra.orbitRoot`: the signed orbit sum of a root cycle.
+* {forward}`Matrix.ShellLieAlgebra.fixedBasis`: the integral basis of the fixed submodule of the
+  pinned action.
 
 ## Main results
 
-* `Matrix.ShellLieAlgebra.monodromy_eq_prod`: the monodromy is the product of the inversion signs
-  over the cycle, so it does not depend on the representative.
-* `Matrix.ShellLieAlgebra.reindex_pow_root`: the `r`-th iterate of the pinned action sends `x_a` to
-  `c_r x_(γ^r a)`.
-* `Matrix.ShellLieAlgebra.reindex_basis`, `Matrix.ShellLieAlgebra.existsUnique_sameCycle_basis`: the
-  pinned action is the signed permutation `Equiv.Perm.sumCongr σ γ` of the integral basis, whose
-  cycles are represented by the vertex orbits and the root cycles.
-* `Matrix.ShellLieAlgebra.fixedBasis_inl`, `Matrix.ShellLieAlgebra.fixedBasis_inr`: the basis
-  vectors are the Cartan orbit sums and the signed orbit sums of the root cycles of monodromy `1`.
+* {forward}`Matrix.ShellLieAlgebra.monodromy_eq_prod`: the monodromy is the product of the inversion
+  signs over the cycle, so it does not depend on the representative.
+* {forward}`Matrix.ShellLieAlgebra.reindex_pow_root`: the $`r`-th iterate of the pinned action sends
+  $`x_a` to $`c_r x_{\gamma^r a}`.
+* {forward}`Matrix.ShellLieAlgebra.reindex_basis`,
+  {forward}`Matrix.ShellLieAlgebra.existsUnique_sameCycle_basis`: the pinned action is the signed
+  permutation {forward_lean}`Equiv.Perm.sumCongr σ γ` of the integral basis, whose cycles are
+  represented by the vertex orbits and the root cycles.
+* {forward}`Matrix.ShellLieAlgebra.fixedBasis_inl`,
+  {forward}`Matrix.ShellLieAlgebra.fixedBasis_inr`: the basis vectors are the Cartan orbit sums and
+  the signed orbit sums of the root cycles of monodromy $`1`.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §§7.8–7.9.
 -/
 
@@ -85,11 +93,13 @@ variable {I : Type*} [Fintype I] [LinearOrder I] {B : Matrix I I ℤ} (σ : Equi
 
 /-! ### Cycle coefficients and monodromy -/
 
-/-- The cycle coefficient `c_r = s(a) s(γ a) ⋯ s(γ^(r-1) a)` of a root `a`, the product of the
-inversion signs `s = Matrix.inversionSign B σ` over the first `r` points of the cycle of `a` under
-the permutation `γ = Matrix.normTwoShellCongr hσ` of the norm-two shell: the cycle coefficient
-`Equiv.Perm.cycleCoeff` of `γ` with the weights `s`. The `r`-th iterate of the pinned action sends
-`x_a` to `c_r x_(γ^r a)` (`Matrix.ShellLieAlgebra.reindex_pow_root`). -/
+/-- The cycle coefficient $`c_r = s(a) s(\gamma a) \cdots s(\gamma^{r-1} a)` of a root {lean}`a`,
+the product of the inversion signs $`s` given by {forward_lean}`Matrix.inversionSign B σ` over the
+first {lean}`r` points of the cycle of {lean}`a` under the permutation $`\gamma` given by
+{lean}`Matrix.normTwoShellCongr hσ` of the norm-two shell: the cycle coefficient
+{name}`Equiv.Perm.cycleCoeff` of $`\gamma` with the weights $`s`. The {lean}`r`-th iterate of the
+pinned action sends $`x_a` to $`c_r x_{\gamma^r a}`
+({forward}`Matrix.ShellLieAlgebra.reindex_pow_root`). -/
 noncomputable def cycleCoeff (a : B.normTwoShell) (r : ℕ) : ℤˣ :=
   Equiv.Perm.cycleCoeff (normTwoShellCongr hσ) (fun a : B.normTwoShell ↦ inversionSign B σ a) a r
 
@@ -106,8 +116,10 @@ theorem cycleCoeff_succ (a : B.normTwoShell) (r : ℕ) :
       cycleCoeff σ hσ a r * inversionSign B σ ((normTwoShellCongr hσ ^ r) a) :=
   Equiv.Perm.cycleCoeff_succ _ _ a r
 
-/-- The `r`-th iterate of the pinned action sends the root vector `x_a` to `c_r x_(γ^r a)`, for the
-cycle coefficient `c_r = Matrix.ShellLieAlgebra.cycleCoeff σ hσ a r`. -/
+/-- The {lean}`r`-th iterate of the pinned action sends the root vector $`x_a` to
+$`c_r x_{\gamma^r a}`, for the cycle coefficient $`c_r` given by
+{forward_lean}`Matrix.ShellLieAlgebra.cycleCoeff σ hσ a r`.
+-/
 theorem reindex_pow_root (a : B.normTwoShell) (r : ℕ) :
     ((reindex σ hσ).toLinearMap ^ r) (root B a) =
       cycleCoeff σ hσ a r • root B ((normTwoShellCongr hσ ^ r) a) := by
@@ -115,10 +127,10 @@ theorem reindex_pow_root (a : B.normTwoShell) (r : ℕ) :
   exact Module.End.pow_apply_of_apply_eq_smul _ _ _ (root B)
     (fun b ↦ (reindex_root σ hσ b).trans (Units.smul_def _ _)) a r
 
-/-- The monodromy `μ = c_l` of a cycle of length `l` of the permutation
-`γ = Matrix.normTwoShellCongr hσ` of the norm-two shell: the monodromy `Equiv.Perm.monodromy` of its
-chosen representative, which is the product of the inversion signs over the cycle
-(`Matrix.ShellLieAlgebra.monodromy_eq_prod`). -/
+/-- The monodromy $`\mu = c_l` of a cycle of length $`l` of the permutation $`\gamma` given by
+{lean}`Matrix.normTwoShellCongr hσ` of the norm-two shell: the monodromy
+{name}`Equiv.Perm.monodromy` of its chosen representative, which is the product of the inversion
+signs over the cycle ({forward}`Matrix.ShellLieAlgebra.monodromy_eq_prod`). -/
 noncomputable def monodromy (C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ))) :
     ℤˣ :=
   Equiv.Perm.monodromy (normTwoShellCongr hσ) (fun a : B.normTwoShell ↦ inversionSign B σ a) C.out
@@ -137,11 +149,11 @@ theorem monodromy_eq_prod [Fintype B.normTwoShell]
   (Equiv.Perm.monodromy_eq_prod _ _ C.out).trans
     (Finset.prod_congr (Finset.filter_congr fun _ _ ↦ Equiv.Perm.sameCycle_comm) fun _ _ ↦ rfl)
 
-/-- The signed orbit sum `∑_{r < l} c_r x_(γ^r a)` of a cycle of length `l` of the permutation
-`γ = Matrix.normTwoShellCongr hσ` of the norm-two shell, starting at the chosen representative `a`
-and weighted by the cycle coefficients `c_r = Matrix.ShellLieAlgebra.cycleCoeff σ hσ a r`. For a
-cycle of monodromy `1` it is a vector of the integral fixed basis
-(`Matrix.ShellLieAlgebra.fixedBasis_inr`). -/
+/-- The signed orbit sum $`\sum_{r < l} c_r x_{\gamma^r a}` of a cycle of length $`l` of the
+permutation $`\gamma` given by {lean}`Matrix.normTwoShellCongr hσ` of the norm-two shell, starting
+at the chosen representative $`a` and weighted by the cycle coefficients $`c_r` given by
+{forward_lean}`Matrix.ShellLieAlgebra.cycleCoeff σ hσ a r`. For a cycle of monodromy $`1` it is a
+vector of the integral fixed basis ({forward}`Matrix.ShellLieAlgebra.fixedBasis_inr`). -/
 noncomputable def orbitRoot (C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ))) :
     ShellLieAlgebra B :=
   ∑ r ∈ Finset.range (minimalPeriod (normTwoShellCongr hσ) C.out),
@@ -154,8 +166,9 @@ theorem orbitRoot_def (C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCo
 
 /-! ### The pinned action as a signed permutation of the integral basis -/
 
-/-- The pinned action permutes the integral basis `I ⊕ Φ` by `Equiv.Perm.sumCongr σ γ`, with sign
-`1` on Cartan vectors and the inversion sign on root vectors. -/
+/-- The pinned action permutes the integral basis $`I \oplus \Phi` by
+{forward_lean}`Equiv.Perm.sumCongr σ γ`, with sign $`1` on Cartan vectors and the inversion sign on
+root vectors. -/
 theorem reindex_basis (i : I ⊕ B.normTwoShell) :
     (reindex σ hσ).toLinearMap (basis B i) =
       Sum.elim (1 : I → ℤˣ) (fun a : B.normTwoShell ↦ inversionSign B σ a) i •
@@ -186,7 +199,7 @@ theorem monodromy_basis_inr
   Equiv.Perm.monodromy_sumCongr_inr _ _ _ _ C.out
 
 /-- The negative cycles of the pinned action on the integral basis are exactly the root cycles
-of monodromy `-1`; the Cartan cycles all have monodromy `1`. -/
+of monodromy $`-1`; the Cartan cycles all have monodromy $`1`. -/
 noncomputable def negativeCycleEquiv :
     {j : Quotient (Equiv.Perm.SameCycle.setoid σ) ⊕
         Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //
@@ -206,7 +219,7 @@ noncomputable def negativeCycleEquiv :
   right_inv := by intro C; rfl
 
 /-- The positive cycles of the pinned action on the integral basis are the vertex orbits and the
-root cycles of monodromy `1`. -/
+root cycles of monodromy $`1`. -/
 private noncomputable def positiveCycleEquiv :
     Quotient (Equiv.Perm.SameCycle.setoid σ) ⊕
         {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //
@@ -239,14 +252,15 @@ private theorem positiveCycleEquiv_inr
 
 variable [Finite B.normTwoShell]
 
-/-- **The integral fixed basis of a pinned diagram action.** For `B` with finite norm-two shell
-(for instance positive definite, `Matrix.PosDef.finite_normTwoShell`) and a permutation `σ` of the
-vertices with `B.reindex σ σ = B`, the fixed submodule of the pinned action
-`Matrix.ShellLieAlgebra.reindex σ hσ` is free over `ℤ` with a basis indexed by the `σ`-orbits `O` of
-vertices and the cycles `C` of monodromy `1` of the induced permutation of the norm-two shell. The
-basis vectors are the orbit sums `∑_{i ∈ O} H_(αᵢ)` (`Matrix.ShellLieAlgebra.fixedBasis_inl`) and
-the signed orbit sums `Matrix.ShellLieAlgebra.orbitRoot σ hσ C`
-(`Matrix.ShellLieAlgebra.fixedBasis_inr`). -/
+/-- *The integral fixed basis of a pinned diagram action.* For {lean}`B` with finite norm-two shell
+(for instance positive definite, {name}`Matrix.PosDef.finite_normTwoShell`) and a permutation
+{lean}`σ` of the vertices with {lean}`B.reindex σ σ = B`, the fixed submodule of the pinned action
+{lean}`Matrix.ShellLieAlgebra.reindex σ hσ` is free over $`\mathbb{Z}` with a basis indexed by the
+{lean}`σ`-orbits $`O` of vertices and the cycles $`C` of monodromy $`1` of the induced permutation
+of the norm-two shell. The basis vectors are the orbit sums $`\sum_{i \in O} H_{\alpha_i}`
+({forward}`Matrix.ShellLieAlgebra.fixedBasis_inl`) and the signed orbit sums
+{forward}`Matrix.ShellLieAlgebra.orbitRoot` (applied to σ, hσ and C)
+({forward}`Matrix.ShellLieAlgebra.fixedBasis_inr`). -/
 noncomputable def fixedBasis :
     Module.Basis (Quotient (Equiv.Perm.SameCycle.setoid σ) ⊕
         {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //
@@ -255,7 +269,8 @@ noncomputable def fixedBasis :
   ((basis B).fixedBasisSignedPerm _ _ _ (reindex_basis σ hσ) _
     (existsUnique_sameCycle_basis σ hσ)).reindex (positiveCycleEquiv σ hσ).symm
 
-/-- The basis vector of a `σ`-orbit `O` of vertices is the orbit sum `∑_{i ∈ O} H_(αᵢ)`. -/
+/-- The basis vector of a {lean}`σ`-orbit {lean}`O` of vertices is the orbit sum
+$`\sum_{i \in O} H_{\alpha_i}`. -/
 @[simp]
 theorem fixedBasis_inl (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
     (fixedBasis σ hσ (.inl O) : ShellLieAlgebra B) =
@@ -268,7 +283,7 @@ theorem fixedBasis_inl (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
   rw [σ.sum_range_minimalPeriod (fun i ↦ cartan B (Pi.single i 1)) O.out]
   exact Finset.sum_congr (Finset.filter_congr fun _ _ ↦ Equiv.Perm.sameCycle_comm) fun _ _ ↦ rfl
 
-/-- The basis vector of a root cycle `C` of monodromy `1` is its signed orbit sum. -/
+/-- The basis vector of a root cycle {lean}`C` of monodromy $`1` is its signed orbit sum. -/
 @[simp]
 theorem fixedBasis_inr
     (C : {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //
@@ -280,8 +295,8 @@ theorem fixedBasis_inr
     Equiv.Perm.cycleCoeff_sumCongr_inr, Equiv.Perm.sumCongr_pow, Equiv.Perm.sumCongr_apply,
     basis_inr, Units.smul_def, cycleCoeff]
 
-/-- The coordinate of a fixed vector at a `σ`-orbit `O` of vertices is its coefficient on the
-Cartan vector `H_(αᵢ)` of the chosen representative `i` of `O`. -/
+/-- The coordinate of a fixed vector at a {lean}`σ`-orbit {lean}`O` of vertices is its coefficient
+on the Cartan vector $`H_{\alpha_i}` of the chosen representative $`i` of {lean}`O`. -/
 @[simp]
 theorem fixedBasis_repr_inl (v : (reindex σ hσ).toLinearMap.fixedSubmodule)
     (O : Quotient (Equiv.Perm.SameCycle.setoid σ)) :
@@ -289,8 +304,8 @@ theorem fixedBasis_repr_inl (v : (reindex σ hσ).toLinearMap.fixedSubmodule)
   rw [fixedBasis, Module.Basis.repr_reindex_apply, Equiv.symm_symm,
     Module.Basis.fixedBasisSignedPerm_repr, positiveCycleEquiv_inl, Sum.map_inl]
 
-/-- The coordinate of a fixed vector at a root cycle `C` of monodromy `1` is its coefficient on the
-root vector `x_a` of the chosen representative `a` of `C`. -/
+/-- The coordinate of a fixed vector at a root cycle {lean}`C` of monodromy $`1` is its coefficient
+on the root vector $`x_a` of the chosen representative $`a` of {lean}`C`. -/
 @[simp]
 theorem fixedBasis_repr_inr (v : (reindex σ hσ).toLinearMap.fixedSubmodule)
     (C : {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ)) //

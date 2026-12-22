@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Positive.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specialization of the generated positive type-D spin subgroup
@@ -23,22 +26,22 @@ with a Borel subgroup of the pinned simply connected group scheme.
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.coordinateHopfAlgebraBaseChangeMap`: the canonical
-  surjective coordinate comparison under arbitrary scalar extension.
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.coordinateHopfAlgebraBaseChangeMap_unique`: its
-  characterization by the ambient coordinate square.
-* `baseChangeMap_commonKernelLift_comp_generatorCoordinateAlgebraBaseChangeIso_hom`:
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.coordinateHopfAlgebraBaseChangeMap`: the
+  canonical surjective coordinate comparison under arbitrary scalar extension.
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.coordinateHopfAlgebraBaseChangeMap_unique`:
+  its characterization by the ambient coordinate square.
+* {forward (full := TauCeti.TypeDSpinCarrier.Generated.Positive.baseChangeMap_commonKernelLift_comp_generatorCoordinateAlgebraBaseChangeIso_hom)}`baseChangeMap_commonKernelLift_comp_generatorCoordinateAlgebraBaseChangeIso_hom`:
   compatibility with the positive root subgroups and weight torus.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* J. S. Milne, *Algebraic Groups* (2017), §2.h.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h.
 
 The construction uses the common-kernel base-change inclusion in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient comparison in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`, together with the type-D generator
-comparisons in `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Basic`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient comparison in
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`, together with the type-D generator
+comparisons in {module}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Basic`.
 -/
 
 public section

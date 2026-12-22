@@ -8,50 +8,56 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.InfinitesimalCharacter.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.Algebra.Lie.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized infinitesimal characters of square-zero deformations
 
-Let `f : L → R` be a Lie algebra homomorphism and `χ = liftCharacter R L f` the character of the
-centre of `U(L)` extending it. If every generator acts on a Lie module `M` by `f x` plus an
-operator `N x`, and all products `N x * N y` vanish, then `(ker χ)²` annihilates `M`
-(`TauCeti.UniversalEnvelopingAlgebra.centralAction_eq_zero_of_mem_ker_liftCharacter_sq`), so `M`
-is generalized `χ`-finite. Each element `u` of `U(L)` acts by its value under the extension of
-`f` plus an element of the span of the `N x`, and that span squares to zero.
+Let $`f : L \to R` be a Lie algebra homomorphism and $`\chi = \operatorname{liftCharacter}(R, L, f)`
+the character of the centre of $`U(L)` extending it. If every generator acts on a Lie module $`M` by
+$`f(x)` plus an operator $`N(x)`, and all products $`N(x) \cdot N(y)` vanish, then $`(\ker \chi)^2`
+annihilates $`M`
+({forward}`TauCeti.UniversalEnvelopingAlgebra.centralAction_eq_zero_of_mem_ker_liftCharacter_sq`),
+so $`M` is generalized $`\chi`-finite. Each element $`u` of $`U(L)` acts by its value under the
+extension of $`f` plus an element of the span of the $`N(x)`, and that span squares to zero.
 
-The **two-by-two Jordan block** is the basic example. Let `J = c • 1 + N` with `N * N = 0`; on the
-one-dimensional abelian Lie algebra `R`, let `t` act by `t • J`
-(`TauCeti.UniversalEnvelopingAlgebra.jordanAction`). The resulting module is generalized
-`χ_c`-finite, for the character `χ_c` extending `t ↦ c * t`, but if some character of the centre
-acts by scalars then `N` is a scalar multiple of the identity. For `N` the matrix unit `E₀₁` on `R²`
-this is the Jordan block with eigenvalue `c`: it is generalized-character-finite, yet its centre
-eigenspace is not the whole module for any character. Generalized eigenspaces of the centre are
-therefore needed for extensions of modules with an infinitesimal character.
+The *two-by-two Jordan block* is the basic example. Let $`J = c \cdot 1 + N` with $`N \cdot N = 0`;
+on the one-dimensional abelian Lie algebra $`R`, let $`t` act by $`t \cdot J`
+({forward}`TauCeti.UniversalEnvelopingAlgebra.jordanAction`). The resulting module is generalized
+$`\chi_c`-finite, for the character $`\chi_c` extending $`t \mapsto c \cdot t`, but if some
+character of the centre acts by scalars then $`N` is a scalar multiple of the identity. For $`N` the
+matrix unit $`E_{01}` on $`R^2` this is the Jordan block with eigenvalue $`c`: it is
+generalized-character-finite, yet its centre eigenspace is not the whole module for any character.
+Generalized eigenspaces of the centre are therefore needed for extensions of modules with an
+infinitesimal character.
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.jordanAction`: the action `t ↦ t • (c • 1 + N)` of the
-  one-dimensional abelian Lie algebra `R` on `M`.
-* `TauCeti.UniversalEnvelopingAlgebra.jordanNilpotent`: the matrix unit `E₀₁` on `R²`, the
-  nilpotent part of the two-by-two Jordan block.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.jordanAction`: the action
+  $`t \mapsto t \cdot (c \cdot 1 + N)` of the one-dimensional abelian Lie algebra $`R` on $`M`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.jordanNilpotent`: the matrix unit $`E_{01}` on
+  $`R^2`, the nilpotent part of the two-by-two Jordan block.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.centralAction_eq_zero_of_mem_ker_liftCharacter_sq`: a
-  square-zero deformation of the character `f` is annihilated by `(ker χ)²`.
-* `TauCeti.UniversalEnvelopingAlgebra.isGeneralizedCharacterFinite_liftCharacter_of_mul_eq_zero`:
-  hence it is generalized `χ`-finite.
-* `TauCeti.UniversalEnvelopingAlgebra.isGeneralizedCharacterFinite_jordanAction` and
-  `TauCeti.UniversalEnvelopingAlgebra.mem_span_one_of_centerEigenspace_jordanAction_eq_top`: the
-  Jordan action is generalized `χ_c`-finite, and has an infinitesimal character only when `N`
-  is a scalar multiple of the identity.
-* `isGeneralizedCharacterFinite_and_centerEigenspace_ne_top_jordanNilpotent`: the two-by-two
-  Jordan block is generalized-character-finite, but no centre eigenspace is the whole module.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centralAction_eq_zero_of_mem_ker_liftCharacter_sq`: a
+  square-zero deformation of the character $`f` is annihilated by $`(\ker \chi)^2`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isGeneralizedCharacterFinite_liftCharacter_of_mul_eq_zero`:
+  hence it is generalized $`\chi`-finite.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isGeneralizedCharacterFinite_jordanAction` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.mem_span_one_of_centerEigenspace_jordanAction_eq_top`:
+  the Jordan action is generalized $`\chi_c`-finite, and has an infinitesimal character only when
+  $`N` is a scalar multiple of the identity.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.isGeneralizedCharacterFinite_and_centerEigenspace_ne_top_jordanNilpotent)}`isGeneralizedCharacterFinite_and_centerEigenspace_ne_top_jordanNilpotent`:
+  the two-by-two Jordan block is generalized-character-finite, but no centre eigenspace is the whole
+  module.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
-  Math. **199** (2014), §4.1.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
+  Math. *199* (2014), §4.1.
 -/
 
 public section
@@ -74,7 +80,8 @@ section SquareZero
 
 variable (f : LieAlgebra.LieCharacter R L)
 
-/-- The span of the deviations `toEnd x - f x` of the Lie action from the character `f`. -/
+/-- The span of the deviations $`\operatorname{toEnd}(x) - f(x)` of the Lie action from the
+character {lean}`f`. -/
 private noncomputable def deviation : Submodule R (End R M) :=
   Submodule.span R (Set.range fun x : L => toEnd R L M x - algebraMap R (End R M) (f x))
 
@@ -135,9 +142,9 @@ private theorem representation_sub_mem_deviation
     rw [map_mul, map_mul, key, mul_eq_zero_of_mem_deviation h ha hb, zero_add]
     exact add_mem (Submodule.smul_mem _ _ hb) (Submodule.smul_mem _ _ ha)
 
-/-- **A square-zero deformation of a character is annihilated by `(ker χ)²`.** If every `x : L`
-acts by `f x` plus an operator `N x`, with all products `N x * N y` zero, then the square of the
-kernel of the character `liftCharacter R L f` of the centre acts by zero. -/
+/-- *A square-zero deformation of a character is annihilated by $`(\ker \chi)^2`.* If every $`x : L`
+acts by $`f(x)` plus an operator $`N(x)`, with all products $`N(x) \cdot N(y)` zero, then the square
+of the kernel of the character {lean}`liftCharacter R L f` of the centre acts by zero. -/
 theorem centralAction_eq_zero_of_mem_ker_liftCharacter_sq
     (h : ∀ x y : L, (toEnd R L M x - algebraMap R (End R M) (f x)) *
       (toEnd R L M y - algebraMap R (End R M) (f y)) = 0)
@@ -158,9 +165,9 @@ theorem centralAction_eq_zero_of_mem_ker_liftCharacter_sq
   · rw [map_mul, mul_eq_zero_of_mem_deviation h (hmem a ha) (hmem b hb)]
   · rw [map_add, ha, hb, add_zero]
 
-/-- **A square-zero deformation of a character is generalized-character-finite**: under the
-hypothesis of `centralAction_eq_zero_of_mem_ker_liftCharacter_sq`, every vector is annihilated by
-the square of the kernel of `liftCharacter R L f`. -/
+/-- *A square-zero deformation of a character is generalized-character-finite*: under the hypothesis
+of {name}`centralAction_eq_zero_of_mem_ker_liftCharacter_sq`, every vector is annihilated by the
+square of the kernel of {lean}`liftCharacter R L f`. -/
 theorem isGeneralizedCharacterFinite_liftCharacter_of_mul_eq_zero
     (h : ∀ x y : L, (toEnd R L M x - algebraMap R (End R M) (f x)) *
       (toEnd R L M y - algebraMap R (End R M) (f y)) = 0) :
@@ -179,9 +186,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local instance] isLieAbelian_of_commRing
 
 variable (R M) in
-/-- The **Jordan action** of the one-dimensional abelian Lie algebra `R` on `M`: the scalar `t`
-acts by `t • (c • 1 + N)`. For `N` the matrix unit `E₀₁` on `R²` this is the two-by-two Jordan
-block with eigenvalue `c`. -/
+/-- The *Jordan action* of the one-dimensional abelian Lie algebra {lean}`R` on {lean}`M`: the
+scalar $`t` acts by $`t \cdot (c \cdot 1 + N)`. For {lean}`N` the matrix unit $`E_{01}` on $`R^2`
+this is the two-by-two Jordan block with eigenvalue {lean}`c`. -/
 noncomputable def jordanAction (c : R) (N : End R M) : R →ₗ⁅R⁆ End R M where
   toLinearMap := LinearMap.smulRight LinearMap.id (c • 1 + N)
   map_lie' {s t} := by
@@ -193,7 +200,8 @@ theorem jordanAction_apply (c : R) (N : End R M) (t : R) :
     jordanAction R M c N t = t • (c • 1 + N) :=
   (rfl)
 
-/-- Under the Jordan action, the scalar `r` acts on `M` by `r • (c • 1 + N)`. -/
+/-- Under the Jordan action, the scalar {lean}`r` acts on {lean}`M` by $`r \cdot (c \cdot 1 + N)`.
+-/
 theorem toEnd_jordanAction (c : R) (N : End R M) (r : R) :
     letI : LieRingModule R M := LieRingModule.compLieHom M (jordanAction R M c N)
     letI : LieModule R R M := LieModule.compLieHom M (jordanAction R M c N)
@@ -201,9 +209,9 @@ theorem toEnd_jordanAction (c : R) (N : End R M) (r : R) :
   ext m
   simp [LieRingModule.compLieHom_apply]
 
-/-- **The Jordan action is generalized `χ_c`-finite**: if `N * N = 0`, the module `M` with the
-Jordan action is annihilated by the square of the kernel of the character extending
-`t ↦ c * t`. -/
+/-- *The Jordan action is generalized $`\chi_c`-finite*: if $`N \cdot N = 0`, the module {lean}`M`
+with the Jordan action is annihilated by the square of the kernel of the character extending
+$`t \mapsto c \cdot t`. -/
 theorem isGeneralizedCharacterFinite_jordanAction (c : R) {N : End R M} (hN : N * N = 0) :
     letI : LieRingModule R M := LieRingModule.compLieHom M (jordanAction R M c N)
     letI : LieModule R R M := LieModule.compLieHom M (jordanAction R M c N)
@@ -221,8 +229,8 @@ theorem isGeneralizedCharacterFinite_jordanAction (c : R) {N : End R M} (hN : N 
     module
   rw [hdev, hdev, smul_mul_smul_comm, hN, smul_zero]
 
-/-- **The Jordan action has an infinitesimal character only when it is scalar**: if some
-character of the centre of `U(R)` acts on `M` by scalars, then `N` is a scalar multiple of the
+/-- *The Jordan action has an infinitesimal character only when it is scalar*: if some character of
+the centre of $`U(R)` acts on {lean}`M` by scalars, then {lean}`N` is a scalar multiple of the
 identity. -/
 theorem mem_span_one_of_centerEigenspace_jordanAction_eq_top {c : R} {N : End R M}
     {χ : Subalgebra.center R (_root_.UniversalEnvelopingAlgebra R R) → R}
@@ -237,11 +245,11 @@ theorem mem_span_one_of_centerEigenspace_jordanAction_eq_top {c : R} {N : End R 
   rw [eq_sub_of_add_eq' h1, Submodule.mem_span_singleton]
   exact ⟨χ ⟨_, ι_mem_center R R 1⟩ - c, by rw [sub_smul, Module.End.one_eq_id]⟩
 
-/-- The nilpotent part `E₀₁` of the two-by-two Jordan block on `R²`. -/
+/-- The nilpotent part $`E_{01}` of the two-by-two Jordan block on $`R^2`. -/
 noncomputable def jordanNilpotent (R : Type u) [CommRing R] : End R (Fin 2 → R) :=
   Matrix.toLin' (Matrix.single 0 1 1)
 
-/-- The nilpotent part of the Jordan block sends `v` to `(v 1, 0)`. -/
+/-- The nilpotent part of the Jordan block sends {lean}`v` to {lean}`(v 1, 0)`. -/
 @[simp]
 theorem jordanNilpotent_apply (v : Fin 2 → R) : jordanNilpotent R v = Pi.single 0 (v 1) := by
   ext i
@@ -251,10 +259,10 @@ theorem jordanNilpotent_apply (v : Fin 2 → R) : jordanNilpotent R v = Pi.singl
 theorem jordanNilpotent_mul_self : jordanNilpotent R * jordanNilpotent R = 0 :=
   LinearMap.ext fun v => by simp
 
-/-- **The two-by-two Jordan block is generalized-character-finite but has no infinitesimal
-character.** On `R²` with `t` acting by `t` times the Jordan block with eigenvalue `c`, every
-vector is annihilated by a power of the kernel of `χ_c`, but no character of the centre of
-`U(R)` acts by scalars. -/
+/-- *The two-by-two Jordan block is generalized-character-finite but has no infinitesimal
+character.* On $`R^2` with $`t` acting by $`t` times the Jordan block with eigenvalue {lean}`c`,
+every vector is annihilated by a power of the kernel of $`\chi_c`, but no character of the centre of
+$`U(R)` acts by scalars. -/
 theorem isGeneralizedCharacterFinite_and_centerEigenspace_ne_top_jordanNilpotent [Nontrivial R]
     (c : R) (χ : Subalgebra.center R (_root_.UniversalEnvelopingAlgebra R R) → R) :
     letI : LieRingModule R (Fin 2 → R) :=

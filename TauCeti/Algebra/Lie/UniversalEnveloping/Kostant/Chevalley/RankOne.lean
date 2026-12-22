@@ -11,19 +11,21 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootNormalization
 public import TauCeti.LinearAlgebra.RootSystem.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Rank-one Kostant bases for the full Chevalley lattice
 
 The rank-one integral PBW theorem applies to the rationalized Chevalley Lie algebra
 using an integral basis of the whole cocharacter lattice. The coroot may be any
 integer combination of that basis; no integral splitting of the central torus is needed.
-The construction uses `Module.Basis.rankOneKostantFormBasis` and the scalar-extended
-Chevalley brackets and lattice span from `Chevalley.BaseChange`.
+The construction uses {name}`Module.Basis.rankOneKostantFormBasis` and the scalar-extended
+Chevalley brackets and lattice span from the Chevalley base-change file.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -68,7 +70,7 @@ private theorem rankOneIndices_symm_inr_one (s : Fin 2 ≃ ι) :
   simp [rankOneIndices, h]
 
 /-- The scalar-extended Chevalley basis in lowering, full cocharacter basis, raising order.
-The root enumeration labels the lowering root by `0` and the raising root by `1`. -/
+The root enumeration labels the lowering root by $`0` and the raising root by $`1`. -/
 private noncomputable def rankOneLieBasis (bY : Basis (Fin r) ℤ Y) (s : Fin 2 ≃ ι) :
     Basis (Fin (r + 2)) ℚ (ℚ ⊗[ℤ] ChevalleyLieAlgebra c) :=
   ((basis c bY).baseChange ℚ).reindex (rankOneIndices s).symm
@@ -120,12 +122,12 @@ private theorem rankOneForm_eq (bY : Basis (Fin r) ℤ Y) (s : Fin 2 ≃ ι) :
   exact kostantForm_comp (fun i => (1 : ℚ) ⊗ₜ[ℤ] root c i)
     (fun j => (1 : ℚ) ⊗ₜ[ℤ] cartan c (bY j)) _ id hsurj Function.surjective_id
 
-/-- **Full-toral rank-one Kostant PBW basis.** For a root datum with exactly one root
-and its opposite, the ordered lowering divided powers, binomials in a basis of the whole
-cocharacter lattice, and raising divided powers form an integral basis of the subring they
-generate in the rational enveloping algebra of its Chevalley Lie algebra.
-The enumeration `s` chooses `s 0` as the lowering root and `s 1` as the raising root; with
-only two roots they are automatically opposite. -/
+/-- *Full-toral rank-one Kostant PBW basis.* For a root datum with exactly one root and its
+opposite, the ordered lowering divided powers, binomials in a basis of the whole cocharacter
+lattice, and raising divided powers form an integral basis of the subring they generate in the
+rational enveloping algebra of its Chevalley Lie algebra. The enumeration {lean}`s` chooses
+{lean}`s 0` as the lowering root and {lean}`s 1` as the raising root; with only two roots they are
+automatically opposite. -/
 noncomputable def rankOneKostantBasis (bY : Basis (Fin r) ℤ Y) (s : Fin 2 ≃ ι) :
     Basis ((ℕ × (Fin r → ℕ)) × ℕ) ℤ
       (kostantForm (fun i => (1 : ℚ) ⊗ₜ[ℤ] root c i)

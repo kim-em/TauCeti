@@ -10,26 +10,29 @@ public import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recurrences from convolutions in steps of two
 
-Let `A`, `B` and `S` be sequences in a ring with
-`A n = ∑_{j ≤ n/2} B j * S (n - 2j)` for every `n`: in the language of generating functions,
-`∑ A n u ^ n = (∑ B j u ^ (2j)) (∑ S n u ^ n)`. This is the shape of a count sorted by a square
-factor, such as the sum of a multiplicative weight over the monic polynomials of degree `n`
-written as `e ^ 2 * d` with `d` squarefree. When `B` is geometric with ratio `q` from some index
-on, `A (n + 2) - q A n` involves only a bounded window of values of `S`, which turns the
-convolution into a recurrence for `S`.
+Let $`A`, $`B` and $`S` be sequences in a ring with $`A(n) = \sum_{j \le n/2} B(j) S(n - 2j)` for
+every $`n`: in the language of generating functions,
+$`\sum A(n) u^n = \left(\sum B(j) u^{2j}\right) \left(\sum S(n) u^n\right)`. This is the shape of a
+count sorted by a square factor, such as the sum of a multiplicative weight over the monic
+polynomials of degree $`n` written as $`e^2 \cdot d` with $`d` squarefree. When $`B` is geometric
+with ratio $`q` from some index on, $`A(n + 2) - q A(n)` involves only a bounded window of values of
+$`S`, which turns the convolution into a recurrence for $`S`.
 
 ## Main results
 
-* `TauCeti.sub_mul_eq_of_eq_sum`: if `B (j + 1) = q B j` for `j ≥ m`, then `A (n + 2) - q A n`
-  involves `S` only in the degrees `n + 2, n, …, n + 2 - 2m`.
-* `TauCeti.eq_add_sub_of_eq_sum`: for `B = 1, q - 1, q (q - 1), q ^ 2 (q - 1), …`,
-  `S (n + 2) = S n + A (n + 2) - q A n`.
-* `TauCeti.eq_add_mul_sub_of_add_four_eq`: the solutions of `S (n + 4) = 2 S (n + 2) - S n` are
-  arithmetic progressions on the even and on the odd indices.
+* {forward}`TauCeti.sub_mul_eq_of_eq_sum`: if $`B(j + 1) = q B(j)` for $`j \ge m`, then
+  $`A(n + 2) - q A(n)` involves $`S` only in the degrees $`n + 2, n, \ldots, n + 2 - 2m`.
+* {forward}`TauCeti.eq_add_sub_of_eq_sum`: for $`B = 1, q - 1, q (q - 1), q^2 (q - 1), \ldots`,
+  $`S(n + 2) = S(n) + A(n + 2) - q A(n)`.
+* {forward}`TauCeti.eq_add_mul_sub_of_add_four_eq`: the solutions of $`S(n + 4) = 2 S(n + 2) - S(n)`
+  are arithmetic progressions on the even and on the odd indices.
 -/
 
 public section
@@ -40,9 +43,9 @@ namespace TauCeti
 
 variable {R : Type*} [Ring R]
 
-/-- **Inverting a convolution in steps of two.** If `A n = ∑_{j ≤ n/2} B j * S (n - 2j)` for all
-`n` and `B` is geometric with ratio `q` from the index `m` on, then `A (n + 2) - q A n` only
-involves `S` in the degrees `n + 2, n, …, n + 2 - 2m`. -/
+/-- *Inverting a convolution in steps of two.* If $`A(n) = \sum_{j \le n/2} B(j) S(n - 2j)` for all
+{lean}`n` and {lean}`B` is geometric with ratio {lean}`q` from the index {lean}`m` on, then
+$`A(n + 2) - q A(n)` only involves {lean}`S` in the degrees $`n + 2, n, \ldots, n + 2 - 2m`. -/
 theorem sub_mul_eq_of_eq_sum {A B S : ℕ → R} {q : R} {m : ℕ}
     (hA : ∀ n, A n = ∑ j ∈ range (n / 2 + 1), B j * S (n - 2 * j))
     (hB : ∀ j, m ≤ j → B (j + 1) = q * B j) {n : ℕ} (hn : 2 * m ≤ n + 2) :
@@ -59,8 +62,9 @@ theorem sub_mul_eq_of_eq_sum {A B S : ℕ → R} {q : R} {m : ℕ}
   · rw [hB j (by simpa using hjm), hidx, mul_assoc, sub_self]
   · rw [hidx, sub_mul, mul_assoc]
 
-/-- The case `B = 1, q - 1, q (q - 1), q ^ 2 (q - 1), …` of `TauCeti.sub_mul_eq_of_eq_sum`, the
-coefficients of `(1 - u²) / (1 - q u²)`: then `S (n + 2) - S n = A (n + 2) - q A n`. -/
+/-- The case $`B = 1, q - 1, q (q - 1), q^2 (q - 1), \ldots` of
+{name}`TauCeti.sub_mul_eq_of_eq_sum`, the coefficients of $`(1 - u^2) / (1 - q u^2)`: then
+{lean}`S (n + 2) - S n = A (n + 2) - q * A n`. -/
 theorem eq_add_sub_of_eq_sum {A B S : ℕ → R} {q : R}
     (hA : ∀ n, A n = ∑ j ∈ range (n / 2 + 1), B j * S (n - 2 * j)) (hB0 : B 0 = 1)
     (hB : ∀ n, B (n + 1) = q ^ n * (q - 1)) (n : ℕ) :
@@ -73,10 +77,10 @@ theorem eq_add_sub_of_eq_sum {A B S : ℕ → R} {q : R}
   rw [add_sub_assoc, h]
   noncomm_ring
 
-/-- **Solutions of `S (n + 4) = 2 S (n + 2) - S n`.** The characteristic polynomial is
-`(X ^ 2 - 1) ^ 2`, and the solutions are the sequences whose values at the even and at the odd
-indices are arithmetic progressions: `S (2k) = S 0 + k (S 2 - S 0)` and
-`S (2k + 1) = S 1 + k (S 3 - S 1)`. -/
+/-- *Solutions of $`S(n + 4) = 2 S(n + 2) - S(n)`.* The characteristic polynomial is
+$`(X^2 - 1)^2`, and the solutions are the sequences whose values at the even and at the odd
+indices are arithmetic progressions: $`S(2k) = S(0) + k (S(2) - S(0))` and
+$`S(2k + 1) = S(1) + k (S(3) - S(1))`. -/
 theorem eq_add_mul_sub_of_add_four_eq {S : ℕ → R} (hrec : ∀ n, S (n + 4) = 2 * S (n + 2) - S n)
     (k : ℕ) :
     S (2 * k) = S 0 + k * (S 2 - S 0) ∧ S (2 * k + 1) = S 1 + k * (S 3 - S 1) := by

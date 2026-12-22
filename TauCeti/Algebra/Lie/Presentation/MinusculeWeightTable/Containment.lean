@@ -10,26 +10,29 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Smooth
 public import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Integral containment of minuscule rank-one maps
 
-The two-dimensional block action at a minuscule node is natural in its coefficient ring.
-If its special-linear restriction lies in an integral closed subgroup of `GL` over every
-field, it lies in that subgroup over every commutative ring, including nonreduced rings.
-Indeed, it suffices to test the universal `SL₂` point. Its coordinate ring is reduced by
-smoothness over `ℤ`, so vanishing can be tested in the fraction fields of its prime quotients.
-Specializing that universal point then gives containment over arbitrary rings.
+The two-dimensional block action at a minuscule node is natural in its coefficient ring. If its
+special-linear restriction lies in an integral closed subgroup of $`\operatorname{GL}` over every
+field, it lies in that subgroup over every commutative ring, including nonreduced rings. Indeed, it
+suffices to test the universal $`\operatorname{SL}_2` point. Its coordinate ring is reduced by
+smoothness over $`\mathbb{Z}`, so vanishing can be tested in the fraction fields of its prime
+quotients. Specializing that universal point then gives containment over arbitrary rings.
 
 This upgrades field-valued rank-one constructions to natural maps of represented groups;
-it does not assert that elementary matrices generate `SL₂` over an arbitrary ring.
+it does not assert that elementary matrices generate $`\operatorname{SL}_2` over an arbitrary ring.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
 
-The block action is `MinusculeWeightTable.sl2BlockSL`; smoothness is supplied by
-`TauCeti.SpecialLinear.instSmoothCoordinateHopfAlgebra`.
+The block action is
+{name (full := TauCeti.MinusculeWeightTable.sl2BlockSL)}`MinusculeWeightTable.sl2BlockSL`;
+smoothness is supplied by {name}`TauCeti.SpecialLinear.instSmoothCoordinateHopfAlgebra`.
 -/
 
 public section

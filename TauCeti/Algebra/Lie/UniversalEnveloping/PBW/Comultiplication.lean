@@ -8,12 +8,15 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Bialgebra
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Filtration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comultiplication preserves total PBW degree
 
-The coproduct on a universal enveloping algebra sends PBW degree at most `n` into the
-sum of tensor degrees `i + j ≤ n`. This is stronger than bounding each tensor leg by `n`.
+The coproduct on a universal enveloping algebra sends PBW degree at most $`n` into the
+sum of tensor degrees $`i + j \le n`. This is stronger than bounding each tensor leg by $`n`.
 It is the filtered-coalgebra compatibility needed when comparing integral enveloping forms
 with distributions and their order filtrations. The result holds over any commutative ring,
 without freeness or a PBW basis: each canonical Lie generator is primitive, so each factor
@@ -21,14 +24,14 @@ in a word contributes degree one to exactly one tensor leg.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.comul_pbwFiltration_le`: the coproduct image of a PBW
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.comul_pbwFiltration_le`: the coproduct image of a PBW
   filtration step lies in the corresponding total tensor filtration step.
-* `TauCeti.UniversalEnvelopingAlgebra.comul_mem_tensorFiltration`: the elementwise bound.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.comul_mem_tensorFiltration`: the elementwise bound.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§17 and 26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§17 and 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -66,14 +69,14 @@ private theorem comul_prod_map_ι_mem_tensorFiltration (l : List L) :
     simpa only [List.map_cons, List.prod_cons, List.length_cons, Bialgebra.comul_mul,
       Nat.add_comm 1] using hmul 1 l.length (Submodule.mul_mem_mul hx ih)
 
-/-- The coproduct of PBW degree at most `n` has total tensor degree at most `n`. -/
+/-- The coproduct of PBW degree at most {lean}`n` has total tensor degree at most {lean}`n`. -/
 theorem comul_pbwFiltration_le (n : ℕ) :
     (P n).map (Coalgebra.comul (R := R)) ≤ T n := by
   rw [Submodule.map_le_iff_le_comap, pbwFiltration_le_iff]
   intro l hl
   exact tensorFiltration_mono P P hl (comul_prod_map_ι_mem_tensorFiltration R L l)
 
-/-- An element in PBW degree `n` has coproduct in the sum of tensor degrees `i + j ≤ n`. -/
+/-- An element in PBW degree {lean}`n` has coproduct in the sum of tensor degrees $`i + j \le n`. -/
 theorem comul_mem_tensorFiltration {n : ℕ} {x : U} (hx : x ∈ P n) :
     Coalgebra.comul (R := R) x ∈ T n :=
   comul_pbwFiltration_le R L n (Submodule.mem_map_of_mem hx)

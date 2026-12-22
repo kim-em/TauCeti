@@ -8,28 +8,32 @@ module
 public import TauCeti.Algebra.Module.AuslanderReiten.Transpose
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.DualHom
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring the Auslander–Bridger transpose
 
-For a map `f : P₁ →ₗ[A] P₀` between finite projective left modules, tensoring its
-transpose with a left module `N` gives the cokernel of precomposition
-`Hom_A(P₀,N) → Hom_A(P₁,N)`. The equivalence sends `[φ] ⊗ n` to the class of
-`x ↦ φ(x) • n`, and is natural in `N`.
+For a map `f : P₁ →ₗ[A] P₀` between finite projective left modules, tensoring its transpose with a
+left module $`N` gives the cokernel of precomposition
+$`\operatorname{Hom}_A(P_0,N) \to \operatorname{Hom}_A(P_1,N)`. The equivalence sends
+$`[\varphi] \otimes n` to the class of $`x \mapsto \varphi(x) \cdot n`, and is natural in $`N`.
 
 This identifies the cokernel of a projective presentation's Hom complex with the tensor product of
 its transpose, a comparison used in Auslander–Reiten duality. For a general projective
-presentation, this cokernel is not asserted to be `Ext¹`: the presenting arrow need
+presentation, this cokernel is not asserted to be $`\operatorname{Ext}^1`: the presenting arrow need
 not be injective. No minimality, exactness, or finite-dimensionality is needed here.
 
-For finite projectives, `balancedDualTensorHomEquiv` identifies dual tensors with Hom spaces.
-Evaluation carries the relations defining the transpose to the image of precomposition,
-so it descends to the Hom cokernel. A map `g : N → N'` induces `LinearMap.homCokernelMap` on the
-Hom cokernels, and the equivalence is natural for it.
+For finite projectives,
+{name (full := TauCeti.balancedDualTensorHomEquiv)}`balancedDualTensorHomEquiv` identifies dual
+tensors with Hom spaces. Evaluation carries the relations defining the transpose to the image of
+precomposition, so it descends to the Hom cokernel. A map $`g : N \to N'` induces
+{forward}`LinearMap.homCokernelMap` on the Hom cokernels, and the equivalence is natural for it.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 
@@ -98,8 +102,9 @@ variable {N' N'' : Type*} [AddCommGroup N'] [Module A N'] [Module k N'] [IsScala
   [AddCommGroup N''] [Module A N''] [Module k N''] [IsScalarTower k A N'']
 
 variable (k) in
-/-- The map `H(g) : H(N) → H(N')` induced by `g : N → N'` on the cokernels
-`H(N) = coker(Hom_A(P₀, N) → Hom_A(P₁, N))` of precomposition with `f`. -/
+/-- The map $`H(g) : H(N) \to H(N')` induced by $`g : N \to N'` on the cokernels
+$`H(N) = \operatorname{coker}(\operatorname{Hom}_A(P_0, N) \to \operatorname{Hom}_A(P_1, N))` of
+precomposition with {lean}`f`. -/
 noncomputable def homCokernelMap (f : P₁ →ₗ[A] P₀) (g : N →ₗ[A] N') :
     ((P₁ →ₗ[A] N) ⧸ range (f.lcomp k N)) →ₗ[k] ((P₁ →ₗ[A] N') ⧸ range (f.lcomp k N')) :=
   (range (f.lcomp k N)).mapQ (range (f.lcomp k N')) (g.compRight k) (by
@@ -118,7 +123,7 @@ theorem homCokernelMap_id (f : P₁ →ₗ[A] P₀) :
   simp
 
 variable (k) in
-/-- `H(g)` is induced by postcomposition with `g`: it commutes with the quotient maps. -/
+/-- $`H(g)` is induced by postcomposition with {lean}`g`: it commutes with the quotient maps. -/
 theorem homCokernelMap_comp_mkQ (f : P₁ →ₗ[A] P₀) (g : N →ₗ[A] N') :
     homCokernelMap k f g ∘ₗ (range (f.lcomp k N)).mkQ =
       (range (f.lcomp k N')).mkQ ∘ₗ g.compRight k := by
@@ -173,7 +178,7 @@ private theorem cokernelToTransposeTensor_mk (f : P₁ →ₗ[A] P₀) (F : P₁
 
 /-- Tensoring the transpose of a map between finite projectives identifies it with the
 cokernel of precomposition on Hom spaces. The tensor product is balanced over the possibly
-noncommutative algebra `A`, and the equivalence is linear over the ground ring `k`. -/
+noncommutative algebra {lean}`A`, and the equivalence is linear over the ground ring {lean}`k`. -/
 noncomputable def auslanderReitenTransposeTensorEquivCokernel (f : P₁ →ₗ[A] P₀) :
     BalancedTensorProduct k A (AuslanderReitenTranspose f) N ≃ₗ[k]
       ((P₁ →ₗ[A] N) ⧸ range (f.lcomp k N)) :=
@@ -214,7 +219,7 @@ theorem auslanderReitenTransposeTensorEquivCokernel_tmul (f : P₁ →ₗ[A] P�
         (balancedDualTensorHom k A P₁ N (BalancedTensorProduct.tmul k A φ n)) :=
   transposeTensorToCokernel_tmul f φ n
 
-/-- Inverse transport tensors the transpose quotient with `N` after the finite-projective
+/-- Inverse transport tensors the transpose quotient with {lean}`N` after the finite-projective
 tensor–Hom identification. -/
 @[simp]
 theorem auslanderReitenTransposeTensorEquivCokernel_symm_mk (f : P₁ →ₗ[A] P₀)

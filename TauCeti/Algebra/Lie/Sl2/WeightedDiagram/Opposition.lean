@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Sl2.WeightedDiagram.Finite
 public import TauCeti.LinearAlgebra.RootSystem.Opposition.BasedAut
 import TauCeti.Algebra.Lie.HighestWeight.ChevalleyRestriction
 
+set_option doc.verso true
+
 /-!
 # Opposition fixes the characteristic of an sl₂ triple
 
@@ -23,7 +25,7 @@ neutral element to its negative, and that an inner orbit has only one dominant r
 
 ## References
 
-* W. A. de Graaf, *Computing with nilpotent orbits in simple Lie algebras of exceptional type*,
+* W. A. de Graaf, _Computing with nilpotent orbits in simple Lie algebras of exceptional type_,
   LMS Journal of Computation and Mathematics 11 (2008), §2.
 -/
 

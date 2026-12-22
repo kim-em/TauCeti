@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic
 public import TauCeti.LinearAlgebra.CoordinateLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kostant-form stability of a coordinate lattice
 
 A standard Chevalley carrier is built from a rational representation on a coordinate space
-`ι → ℚ` whose coordinate `ℤ`-lattice is preserved by the Kostant integral form. This file proves
-that stability once, from the two properties every such representation supplies: each designated
-root operator is square-zero and preserves the coordinate lattice, and each standard coordinate
-vector is a Cartan weight vector with integral weights. A root operator that cubes rather than
-squares to zero is covered by the second criterion below, where the divided square is the one
-further operator whose integrality has to be checked.
+$`\iota \to \mathbb{Q}` whose coordinate $`\mathbb{Z}`-lattice is preserved by the Kostant integral
+form. This file proves that stability once, from the two properties every such representation
+supplies: each designated root operator is square-zero and preserves the coordinate lattice, and
+each standard coordinate vector is a Cartan weight vector with integral weights. A root operator
+that cubes rather than squares to zero is covered by the second criterion below, where the divided
+square is the one further operator whose integrality has to be checked.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.ringChoose_apply_mem_coordinateLattice`: the Cartan
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.ringChoose_apply_mem_coordinateLattice`: the Cartan
   binomial operators preserve the coordinate lattice.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantForm_apply_mem_coordinateLattice`: the whole Kostant
-  form preserves the coordinate lattice.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantForm_apply_mem_coordinateLattice`: the whole
+  Kostant form preserves the coordinate lattice.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -80,9 +83,9 @@ theorem kostantForm_apply_mem_coordinateLattice_of_pow_eq_zero (e : ν → L) (h
         (fun j hj _ hjv => hstab k j hj _ hjv) m hw)
     (fun i m _ hw => ringChoose_apply_mem_coordinateLattice h ρ hwt i m hw) u hu hv
 
-/-- **The coordinate lattice of a standard representation is an admissible lattice.** The Kostant
-`ℤ`-form presented by square-zero root operators and Cartan operators with integral coordinate
-weights preserves the coordinate `ℤ`-lattice. -/
+/-- *The coordinate lattice of a standard representation is an admissible lattice.* The Kostant
+$`\mathbb{Z}`-form presented by square-zero root operators and Cartan operators with integral
+coordinate weights preserves the coordinate $`\mathbb{Z}`-lattice. -/
 theorem kostantForm_apply_mem_coordinateLattice (e : ν → L) (h : κ → L)
     (ρ : _root_.UniversalEnvelopingAlgebra ℚ L →ₐ[ℚ] Module.End ℚ (ι → ℚ))
     {wt : ι → κ → ℤ}

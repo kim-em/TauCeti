@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Integral
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.DiagonalTorus.Base
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Numbered Kostant root subgroups in the symplectic group
 
@@ -18,19 +20,19 @@ The raising subgroups are the Bourbaki-numbered simple root subgroups: adjacent 
 before the terminal node, and the positive long root at the terminal node. The lowering subgroups
 are the opposite difference roots and the negative terminal long root.
 
-These are equalities of group-scheme morphisms over `ℤ`, so they also preserve parameters over
-nonreduced value rings and after arbitrary scalar extension. They connect the divided-power
+These are equalities of group-scheme morphisms over $`\mathbb{Z}`, so they also preserve parameters
+over nonreduced value rings and after arbitrary scalar extension. They connect the divided-power
 construction to the root-subgroup parameters used in the standard symplectic pinning.
 
 The comparison reuses the four root-matrix identifications in
-`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Generation`, and evaluates them at the universal
-additive point to compare coordinate maps. The integral isomorphism is
-`SpStd.symplecticIso`.
+{module}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Generation`, and evaluates them at the
+universal additive point to compare coordinate maps. The integral isomorphism is
+{name (full := TauCeti.SpStd.symplecticIso)}`SpStd.symplecticIso`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3–4.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate III.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3–4.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate III.
 -/
 
 public section
@@ -110,7 +112,7 @@ private theorem coe_rootSubgroupPoints_symplecticRootIndex
 
 /-- In Hopf coordinates, each numbered Kostant root subgroup of the type-C carrier is the standard
 symplectic root subgroup of the corresponding index, read through the symplectic quotient of
-`O(GL_(2n+2))`. -/
+$`O(\operatorname{GL}_{2n+2})`. -/
 theorem kostantRootSubgroupCoordinateMap_eq_comp_rootSubgroupCoordinateMap
     (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     kostantRootSubgroupCoordinateMap (rootGenerator n) (cartanGenerator n) (rep n)

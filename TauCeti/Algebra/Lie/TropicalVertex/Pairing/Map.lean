@@ -9,19 +9,25 @@ public import TauCeti.Algebra.Lie.TropicalVertex.Pairing.Basic
 public import TauCeti.Algebra.Lie.TropicalVertex.Restriction
 public import TauCeti.Algebra.Lie.Graded.PositiveDegreeHom
 
+set_option doc.verso true
+
 /-!
 # Transport of logarithmic fields by a tropical pairing
 
-A pairing sends a homogeneous field of degree `n` and character `m` to the field of
-the image degree with the image character. The evaluation condition preserves tangency
-and both terms of the logarithmic bracket. The resulting graded Lie map records the cutoff
-modulus of the pairing. Over a rational algebra, the induced map of completed BCH groups is
-`TauCeti.GradedLieHom.completedMap` of this graded Lie map.
+A pairing sends a homogeneous field of degree $`n` and character $`m` to the field of the image
+degree with the image character. The evaluation condition preserves tangency and both terms of the
+logarithmic bracket. The resulting graded Lie map records the cutoff modulus of the pairing. Over a
+rational algebra, the induced map of completed BCH groups is
+{name (scope := "TauCeti.Algebra.Lie.Graded.CompletedBCHGroup")}`TauCeti.GradedLieHom.completedMap`
+of this graded Lie map.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean` at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean][Basic] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

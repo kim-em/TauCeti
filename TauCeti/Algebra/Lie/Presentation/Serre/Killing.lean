@@ -10,64 +10,72 @@ public import Mathlib.Algebra.Lie.Basis.Base
 import TauCeti.Algebra.Lie.Weights.Basic
 import TauCeti.Algebra.Lie.Weights.Killing
 import TauCeti.LinearAlgebra.RootSystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre systems in a split semisimple Lie algebra
 
-Let `L` be a finite-dimensional Lie algebra with nondegenerate Killing form over a field `K` of
-characteristic zero, let `H` be a splitting Cartan subalgebra, and let `b` be a base of the root
-system of `(L, H)`. Choosing an `sl₂` triple `(αⱼ∨, eⱼ, fⱼ)` for each simple root `αⱼ` produces a
-*Serre system* in the sense of `TauCeti.IsSerreSystem`: the three families satisfy exactly the
-relators of the Serre presentation of the Cartan matrix of `b`.
+Let $`L` be a finite-dimensional Lie algebra with nondegenerate Killing form over a field $`K` of
+characteristic zero, let $`H` be a splitting Cartan subalgebra, and let $`b` be a base of the root
+system of $`(L, H)`. Choosing an $`sl_2` triple $`(\alpha_j\lor, e_j, f_j)` for each simple root
+$`\alpha_j` produces a _Serre system_ in the sense of {name}`TauCeti.IsSerreSystem`: the three
+families satisfy exactly the relators of the Serre presentation of the Cartan matrix of $`b`.
 
-Four of the six relations are immediate from the choice of `sl₂` triples together with the fact
-that `αᵢ - αⱼ` is never a root for distinct simple roots. The two higher relations
+Four of the six relations are immediate from the choice of $`sl_2` triples together with the fact
+that $`\alpha_i - \alpha_j` is never a root for distinct simple roots. The two higher relations
 
-```text
+```
 (ad eᵢ) ^ (1 - ⟨αⱼ, αᵢ∨⟩) eⱼ = 0
 ```
 
-are the content here. They come from the `αᵢ`-root string through `αⱼ`: since `αⱼ - αᵢ` is not a
-root, that string has no lower part, so `⟨αⱼ, αᵢ∨⟩` is minus the length of its upper part, and one
-step past the top of the string the root space vanishes.
+are the content here. They come from the $`\alpha_i`-root string through $`\alpha_j`: since
+$`\alpha_j - \alpha_i` is not a root, that string has no lower part, so
+$`\langle\alpha_j, \alpha_i\lor\rangle` is minus the length of its upper part, and one step past the
+top of the string the root space vanishes.
 
-Together with `TauCeti.serreLift` this presents `L` as a quotient of the Serre algebra of its own
-Cartan matrix, `TauCeti.exists_surjective_serreLift_of_base`. The corresponding statement for
-Mathlib's bundled `LieAlgebra.Basis` avoids the Killing-form, finite-dimensionality, splitting
-Cartan and triangularizability hypotheses, but retains characteristic zero and requires the Lie
-algebra to be torsion-free and Noetherian over the coefficient domain. It is proved by `sl₂`-strings
-instead, in `TauCeti/Algebra/Lie/Presentation/Serre/Basis.lean`.
+Together with {name}`TauCeti.serreLift` this presents $`L` as a quotient of the Serre algebra of its
+own Cartan matrix, {forward}`TauCeti.exists_surjective_serreLift_of_base`. The corresponding
+statement for Mathlib's bundled {name}`LieAlgebra.Basis` avoids the Killing-form,
+finite-dimensionality, splitting Cartan and triangularizability hypotheses, but retains
+characteristic zero and requires the Lie algebra to be torsion-free and Noetherian over the
+coefficient domain. It is proved by $`sl_2`-strings instead, in
+{module -checked}`TauCeti.Algebra.Lie.Presentation.Serre.Basis`.
 
-Note that the Cartan matrix is transposed on the way: `TauCeti.IsSerreSystem` follows Serre's
-convention `⁅Hᵢ, Eⱼ⁆ = CMᵢⱼ Eⱼ`, whereas `RootPairing.Base.cartanMatrix i j` is `⟨αᵢ, αⱼ∨⟩`.
+Note that the Cartan matrix is transposed on the way: {name}`TauCeti.IsSerreSystem` follows Serre's
+convention $`[H_i, E_j] = CM_{ij} E_j`, whereas {name}`RootPairing.Base.cartanMatrix` at $`i`, $`j`
+is $`\langle\alpha_i, \alpha_j\lor\rangle`.
 
 ## Main results
 
-* `TauCeti.ad_pow_lie_eq_zero_of_rootSpace_sub_eq_bot`: the higher Serre relation for a pair of
-  root vectors whose difference of roots is not a root.
-* `TauCeti.rootSpace_sub_eq_bot_of_base`: the difference of two distinct simple roots is not a
-  root.
-* `TauCeti.lie_lie_eq_zero_of_pairing_eq_neg_one`: the Serre relation `⁅x, ⁅x, y⁆⁆ = 0` for root
-  vectors `x`, `y` of `-αᵢ`, `-αⱼ`, simple roots with `⟨αⱼ, αᵢ∨⟩ = -1`.
-* `TauCeti.isSerreSystem_coroot`: simple-root `sl₂` triples form a Serre system for the transposed
-  Cartan matrix of the base.
-* `TauCeti.lieSpan_eq_top_of_isSerreSystem`: the raising and lowering families of any Serre system
-  for the simple coroots generate `L`.
-* `TauCeti.exists_isSerreSystem_of_base`: such a Serre system exists.
-* `TauCeti.exists_surjective_serreLift_of_base`: `L` is a quotient of the Serre algebra of its
-  Cartan matrix, by a homomorphism sending `Hᵢ` to the simple coroot `αᵢ∨`.
+* {forward}`TauCeti.ad_pow_lie_eq_zero_of_rootSpace_sub_eq_bot`: the higher Serre relation for a
+  pair of root vectors whose difference of roots is not a root.
+* {forward}`TauCeti.rootSpace_sub_eq_bot_of_base`: the difference of two distinct simple roots is
+  not a root.
+* {forward}`TauCeti.lie_lie_eq_zero_of_pairing_eq_neg_one`: the Serre relation $`[x, [x, y]] = 0`
+  for root vectors $`x`, $`y` of $`-\alpha_i`, $`-\alpha_j`, simple roots with
+  $`\langle\alpha_j, \alpha_i\lor\rangle = -1`.
+* {forward}`TauCeti.isSerreSystem_coroot`: simple-root $`sl_2` triples form a Serre system for the
+  transposed Cartan matrix of the base.
+* {forward}`TauCeti.lieSpan_eq_top_of_isSerreSystem`: the raising and lowering families of any Serre
+  system for the simple coroots generate $`L`.
+* {forward}`TauCeti.exists_isSerreSystem_of_base`: such a Serre system exists.
+* {forward}`TauCeti.exists_surjective_serreLift_of_base`: $`L` is a quotient of the Serre algebra of
+  its Cartan matrix, by a homomorphism sending $`H_i` to the simple coroot $`\alpha_i\lor`.
 
 ## References
 
-* [J.P. Serre, *Complex Semisimple Lie Algebras*][serre1965], chapter VI
-* [J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972], §18.1
+* {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_], chapter VI
+* {cite "humphreys1972"}[J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_],
+  §18.1
 
 ## Applications
 
 The Serre presentation is the explicit carrier of the split semisimple Lie algebra whose Chevalley
-basis and Kostant `ℤ`-form build the Chevalley--Demazure group scheme. This file shows that the
-split semisimple Lie algebras that construction is about really are Serre systems for their Cartan
-matrices.
+basis and Kostant $`\mathbb{Z}`-form build the Chevalley--Demazure group scheme. This file shows
+that the split semisimple Lie algebras that construction is about really are Serre systems for their
+Cartan matrices.
 -/
 
 public section
@@ -83,9 +91,10 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] [IsKilling K L] {H : LieSubalgebra K L}
   [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- **The higher Serre relation.** If `x` and `y` are root vectors for roots `α` and `β` whose
-difference `β - α` is not a root, and `n = ⟨β, α∨⟩`, then `ad x` kills `⁅x, y⁆` after `-n` further
-steps: one step past the top of the `α`-root string through `β`. -/
+/-- *The higher Serre relation.* If {lean}`x` and {lean}`y` are root vectors for roots {lean}`α` and
+{lean}`β` whose difference $`\beta - \alpha` is not a root, and
+$`n = \langle\beta, \alpha\lor\rangle`, then {forward_lean}`ad x` kills {lean}`⁅x, y⁆` after $`-n`
+further steps: one step past the top of the {lean}`α`-root string through {lean}`β`. -/
 theorem ad_pow_lie_eq_zero_of_rootSpace_sub_eq_bot {α β : Weight K H L}
     (hsub : rootSpace H (⇑β - ⇑α) = ⊥) {n : ℤ} (hn : (n : K) = β (coroot α))
     {x y : L} (hx : x ∈ rootSpace H (⇑α)) (hy : y ∈ rootSpace H (⇑β)) :
@@ -126,7 +135,8 @@ theorem rootSpace_sub_eq_bot_of_base (b : (rootSystem H).Base) {i j : ↥b.suppo
   simp only [LieSubalgebra.root, Finset.mem_filter, Finset.mem_univ, true_and]
   exact fun hc ↦ hχ0 hc
 
-/-- Root vectors for distinct simple roots `αᵢ` and `-αⱼ` commute, since `αᵢ - αⱼ` is not a root. -/
+/-- Root vectors for distinct simple roots $`\alpha_i` and $`-\alpha_j` commute, since
+$`\alpha_i - \alpha_j` is not a root. -/
 theorem lie_eq_zero_of_mem_rootSpace_of_base (b : (rootSystem H).Base) {i j : ↥b.support}
     (hij : i ≠ j) {x y : L} (hx : x ∈ rootSpace H (⇑((i : H.root) : Weight K H L)))
     (hy : y ∈ rootSpace H (-⇑((j : H.root) : Weight K H L))) :
@@ -137,9 +147,10 @@ theorem lie_eq_zero_of_mem_rootSpace_of_base (b : (rootSystem H).Base) {i j : �
     exact mapsTo_toEnd_genWeightSpace_add_of_mem_rootSpace K L H L _ _ hx hy
   simpa [rootSpace_sub_eq_bot_of_base b hij] using hmem
 
-/-- **The Serre relation for lowering vectors of adjacent simple roots.** If `αᵢ` and `αⱼ` are
-simple roots with `⟨αⱼ, αᵢ∨⟩ = -1`, then `⁅x, ⁅x, y⁆⁆ = 0` for `x` in the root space of `-αᵢ` and
-`y` in that of `-αⱼ`. -/
+/-- *The Serre relation for lowering vectors of adjacent simple roots.* If $`\alpha_i` and
+$`\alpha_j` are simple roots with $`\langle\alpha_j, \alpha_i\lor\rangle = -1`, then
+{lean}`⁅x, ⁅x, y⁆⁆ = 0` for {lean}`x` in the root space of $`-\alpha_i` and {lean}`y` in that of
+$`-\alpha_j`. -/
 theorem lie_lie_eq_zero_of_pairing_eq_neg_one {b : (rootSystem H).Base} {i j : H.root}
     (hi : i ∈ b.support) (hj : j ∈ b.support) (hji : (rootSystem H).pairing j i = -1) {x y : L}
     (hx : x ∈ rootSpace H ((-(i : Weight K H L) : Weight K H L) : H → K))
@@ -162,11 +173,11 @@ theorem cartanMatrix_eq_apply_coroot (b : (rootSystem H).Base) (i j : ↥b.suppo
   rw [rootSystem_pairing_apply, algebraMap_int_eq] at h
   simpa [Base.cartanMatrix, Base.cartanMatrixIn_def] using h
 
-/-! ## Serre systems from simple-root `sl₂` triples -/
+/-! ## Serre systems from simple-root $`sl_2` triples -/
 
-/-- **`sl₂` triples for the simple roots of a base form a Serre system.** The relevant Cartan
-matrix is the transpose of `RootPairing.Base.cartanMatrix`, because `TauCeti.IsSerreSystem`
-follows Serre's convention `⁅Hᵢ, Eⱼ⁆ = CMᵢⱼ Eⱼ`. -/
+/-- *$`sl_2` triples for the simple roots of a base form a Serre system.* The relevant Cartan matrix
+is the transpose of {name}`RootPairing.Base.cartanMatrix`, because {name}`TauCeti.IsSerreSystem`
+follows Serre's convention $`[H_i, E_j] = CM_{ij} E_j`. -/
 theorem isSerreSystem_coroot (b : (rootSystem H).Base) {e f : ↥b.support → L}
     (hsl2 : ∀ i : ↥b.support, IsSl2Triple (((rootSystem H).coroot i : H) : L) (e i) (f i))
     (he : ∀ i : ↥b.support, e i ∈ rootSpace H (⇑((i : H.root) : Weight K H L)))
@@ -209,8 +220,8 @@ theorem isSerreSystem_coroot (b : (rootSystem H).Base) {e f : ↥b.support → L
       exact cartanMatrix_eq_apply_coroot b i j
     exact ad_pow_lie_eq_zero_of_rootSpace_sub_eq_bot hsub hn hx hy
 
-/-- **The raising and lowering families of a Serre system for the simple coroots generate the
-split semisimple Lie algebra.** -/
+/-- *The raising and lowering families of a Serre system for the simple coroots generate the
+split semisimple Lie algebra.* -/
 theorem lieSpan_eq_top_of_isSerreSystem {b : (rootSystem H).Base} {e f : ↥b.support → L}
     (hS : IsSerreSystem K b.cartanMatrixᵀ (fun i ↦ (((rootSystem H).coroot i : H) : L)) e f) :
     lieSpan K L (range e ∪ range f) = ⊤ := by
@@ -228,7 +239,7 @@ theorem lieSpan_eq_top_of_isSerreSystem {b : (rootSystem H).Base} {e f : ↥b.su
       fun k ↦ ?_
     rw [hS.lie_H_F_smul, hpair, LinearMap.neg_apply, Weight.toLinear_apply]
 
-/-- **A split semisimple Lie algebra carries a Serre system for its Cartan matrix.** -/
+/-- *A split semisimple Lie algebra carries a Serre system for its Cartan matrix.* -/
 theorem exists_isSerreSystem_of_base (b : (rootSystem H).Base) :
     ∃ e f : ↥b.support → L,
       IsSerreSystem K b.cartanMatrixᵀ (fun i ↦ (((rootSystem H).coroot i : H) : L)) e f := by
@@ -242,8 +253,8 @@ theorem exists_isSerreSystem_of_base (b : (rootSystem H).Base) :
   exact ⟨e, f, isSerreSystem_coroot b hsl2 he hf⟩
 
 open scoped Classical in
-/-- **A split semisimple Lie algebra is a quotient of the Serre algebra of its Cartan matrix**,
-by a homomorphism sending the generator `Hᵢ` to the simple coroot `αᵢ∨`. -/
+/-- *A split semisimple Lie algebra is a quotient of the Serre algebra of its Cartan matrix*,
+by a homomorphism sending the generator $`H_i` to the simple coroot $`\alpha_i\lor`. -/
 theorem exists_surjective_serreLift_of_base (b : (rootSystem H).Base) :
     ∃ φ : Matrix.ToLieAlgebra K b.cartanMatrixᵀ →ₗ⁅K⁆ L, Function.Surjective φ ∧
       ∀ i, φ (serreH K b.cartanMatrixᵀ i) = (((rootSystem H).coroot i : H) : L) := by

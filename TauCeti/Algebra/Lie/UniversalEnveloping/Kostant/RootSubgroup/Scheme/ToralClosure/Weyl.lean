@@ -8,22 +8,27 @@ module
 import TauCeti.Algebra.Algebra.Hom
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl representatives in the Kostant toral closure
 
-The Weyl element attached to an `sl₂` root pair is the product
+The Weyl element attached to an $`sl_2` root pair is the product
 
-```text
+```
 nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1).
 ```
 
-Each factor is a point of the Kostant toral closure, so this product gives a canonical point of
-the assembled Chevalley carrier over every commutative ring. This file packages that point in the
+Each factor is a point of the Kostant toral closure, so this product gives a canonical point of the
+assembled Chevalley carrier over every commutative ring. This file packages that point in the
 carrier, identifies its matrix with the integral Weyl automorphism of the admissible lattice, and
 proves that it normalizes the represented split torus. Its conjugation action is the reflection
-attached to the root and coroot of the `sl₂` pair. The rank-one square relation
-`nᵢ² = hᵢ(-1)` is transported from `kostantWeylParam_sq` to these carrier-valued points.
+attached to the root and coroot of the $`sl_2` pair. The rank-one square relation $`n_i^2 = h_i(-1)`
+is transported from
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_sq)}`kostantWeylParam_sq` to
+these carrier-valued points.
 
 These representatives supply the point-level Weyl group data used to transport simple-root
 subgroups to arbitrary roots and to compare the normalizer of the represented torus with the Weyl
@@ -31,28 +36,28 @@ group of the root datum.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint`: the Weyl representative as a point
-  of the toral closure.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_inv`: its inverse is the same word
-  with the signs reversed.
-* `TauCeti.UniversalEnvelopingAlgebra.map_kostantToralWeylPoint`: the representative is natural
-  in the value ring.
-* `TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralWeylPoint`: its matrix is the integral Weyl
-  automorphism in the chosen basis.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_sq`: its square is the coordinate
-  coroot evaluated at `-1`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_rootSubgroupPoints`: conjugation
-  sends the `i` root subgroup to the `j` root subgroup, negating the parameter.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_weightTorusPoints`: its conjugation
-  action on the represented split torus.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_mem_normalizer_weightTorusPoints`: the
-  Weyl representative belongs to the torus normalizer inside the carrier.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint`: the Weyl representative as a
+  point of the toral closure.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_inv`: its inverse is the same
+  word with the signs reversed.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_kostantToralWeylPoint`: the representative is
+  natural in the value ring.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralWeylPoint`: its matrix is the
+  integral Weyl automorphism in the chosen basis.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_sq`: its square is the
+  coordinate coroot evaluated at $`-1`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_rootSubgroupPoints`:
+  conjugation sends the $`i` root subgroup to the $`j` root subgroup, negating the parameter.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_conj_weightTorusPoints`: its
+  conjugation action on the represented split torus.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralWeylPoint_mem_normalizer_weightTorusPoints`:
+  the Weyl representative belongs to the torus normalizer inside the carrier.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 
 public section
@@ -106,10 +111,11 @@ private theorem basisMatrix_kostantWeylProduct (i j : I) (A : Type v) [CommRing 
 
 /-! ## The Weyl representative in the carrier -/
 
-/-- The Weyl representative `xᵢ(1) xⱼ(-1) xᵢ(1)` as a point of the Kostant toral closure.
+/-- The Weyl representative $`x_i(1) x_j(-1) x_i(1)` as a point of the Kostant toral closure.
 
-The intended indices `i` and `j` are opposite roots in an `sl₂` pair. The definition itself only
-uses their represented root subgroups; the `sl₂` relations enter when describing conjugation. -/
+The intended indices {lean}`i` and {lean}`j` are opposite roots in an $`sl_2` pair. The definition
+itself only uses their represented root subgroups; the $`sl_2` relations enter when describing
+conjugation. -/
 noncomputable def kostantToralWeylPoint (i j : I) (A : Type v) [CommRing A] :
     kostantToralPointsSubgroup e h ρ M hM hnil b wt A :=
   kostantToralRootSubgroupPoints e h ρ M hM hnil b wt i A
@@ -130,7 +136,7 @@ theorem kostantToralWeylPoint_def (i j : I) (A : Type v) [CommRing A] :
           (Multiplicative.ofAdd (1 : A)) :=
   (rfl)
 
-/-- The inverse of the Weyl representative is the word `xᵢ(-1) xⱼ(1) xᵢ(-1)`. -/
+/-- The inverse of the Weyl representative is the word $`x_i(-1) x_j(1) x_i(-1)`. -/
 theorem kostantToralWeylPoint_inv (i j : I) (A : Type v) [CommRing A] :
     (kostantToralWeylPoint e h ρ M hM hnil b wt i j A)⁻¹ =
       kostantToralRootSubgroupPoints e h ρ M hM hnil b wt i A
@@ -208,8 +214,8 @@ private theorem basisMatrix_kostantWeylConjRoot (A : Type v) [CommRing A] (u : A
     e h ρ M hM (hnil i) (hnil j) hT u
 
 include hT in
-/-- Conjugation by the carrier's Weyl representative sends the `i` root subgroup to the `j` root
-subgroup, negating the parameter: `nᵢ xᵢ(u) nᵢ⁻¹ = xⱼ(-u)`. -/
+/-- Conjugation by the carrier's Weyl representative sends the {lean}`i` root subgroup to the
+{lean}`j` root subgroup, negating the parameter: $`n_i x_i(u) n_i^{-1} = x_j(-u)`. -/
 theorem kostantToralWeylPoint_conj_rootSubgroupPoints (A : Type v) [CommRing A] (u : A) :
     kostantToralWeylPoint e h ρ M hM hnil b wt i j A *
         kostantToralRootSubgroupPoints e h ρ M hM hnil b wt i A
@@ -226,7 +232,7 @@ theorem kostantToralWeylPoint_conj_rootSubgroupPoints (A : Type v) [CommRing A] 
     basisMatrix_kostantWeylConjRoot e h ρ M hM hnil b hT A u
 
 include hT hα hαneg in
-/-- The square of the carrier's pinned Weyl representative is the coordinate coroot at `-1`.
+/-- The square of the carrier's pinned Weyl representative is the coordinate coroot at $`-1`.
 In particular it need not be the identity over an arbitrary commutative ring. -/
 theorem kostantToralWeylPoint_sq [DecidableEq κ]
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
@@ -245,7 +251,7 @@ theorem kostantToralWeylPoint_sq [DecidableEq κ]
 
 include hT hα hαneg in
 /-- Conjugating a represented weight-torus point by the carrier's Weyl representative reflects
-the torus point by the root `α` and its coroot coordinate `c`. -/
+the torus point by the root {lean}`α` and its coroot coordinate {lean}`c`. -/
 theorem kostantToralWeylPoint_conj_weightTorusPoints
     [DecidableEq κ]
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
@@ -268,8 +274,8 @@ theorem kostantToralWeylPoint_conj_weightTorusPoints
 
 include hT in
 /-- Conjugation by a Weyl representative reflects weight-torus points when the root-generator
-weights at the two chosen indices are `α` and `-α`. This form accepts a uniform family of
-Cartan bracket equations, as supplied by the numbered generators of concrete carriers. -/
+weights at the two chosen indices are {lean}`α` and $`-\alpha`. This form accepts a uniform family
+of Cartan bracket equations, as supplied by the numbered generators of concrete carriers. -/
 theorem kostantToralWeylPoint_conj_weightTorusPoints_of_rootWeight
     [DecidableEq κ] (rootWeight : I → κ → ℤ)
     (hroot : ∀ k q, ⁅h q, e k⁆ = (rootWeight k q : ℚ) • e k)

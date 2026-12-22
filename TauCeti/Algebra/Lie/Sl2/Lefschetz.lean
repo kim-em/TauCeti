@@ -8,55 +8,62 @@ module
 public import TauCeti.Algebra.Lie.Sl2.Associative
 public import TauCeti.LinearAlgebra.Eigenspace.Finite
 import TauCeti.LinearAlgebra.Eigenspace.Anticommute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of the raising operator between opposite eigenspaces
 
-Let `H`, `E`, `F` be endomorphisms of a finite-dimensional vector space `M` over a field `K` of
-characteristic zero satisfying the `sl₂` relations for the ring commutator,
+Let $`H`, $`E`, $`F` be endomorphisms of a finite-dimensional vector space $`M` over a field $`K` of
+characteristic zero satisfying the $`sl_2` relations for the ring commutator,
 
-```text
+```
 H * E - E * H = 2 • E,   H * F - F * H = -(2 • F),   E * F - F * E = H.
 ```
 
-Write `M_μ` for the `μ`-eigenspace of `H`. This file proves that for every `k : ℕ` the power
-`E ^ k` maps `M_(-k)` bijectively onto `M_k`, and dually that `F ^ k` maps `M_k` bijectively onto
-`M_(-k)`. This is the linear-algebraic form of the hard Lefschetz property of an `sl₂`-module.
-It is the input that turns a pair of raising and lowering operators on a graded order, whose
-commutator acts on each level by a scalar, into bijections between opposite levels, as in
-Stanley's and Proctor's proofs of the Sperner property.
+Write $`M_{\mu}` for the $`\mu`-eigenspace of $`H`. This file proves that for every
+$`k : \mathbb{N}` the power $`E^k` maps $`M_{-k}` bijectively onto $`M_k`, and dually that $`F^k`
+maps $`M_k` bijectively onto $`M_{-k}`. This is the linear-algebraic form of the hard Lefschetz
+property of an $`sl_2`-module. It is the input that turns a pair of raising and lowering operators
+on a graded order, whose commutator acts on each level by a scalar, into bijections between opposite
+levels, as in Stanley's and Proctor's proofs of the Sperner property.
 
-No decomposition of `M` into irreducible modules is used, and `H` may be zero. The argument
-rests on the commutation formula `F * E ^ (j + 1) = E ^ (j + 1) * F - (j + 1) • (E ^ j * (H + j))`
-(`TauCeti.Sl2.f_mul_e_pow_succ`). If `v ∈ M_(-k)` and `E ^ (j + 1) v = 0` with `j < k`, applying
-the formula to `v` and then `E` gives `E ^ (j + 2) (F v) = 0`, where `F v ∈ M_(-k-2)`. Since `M` is
-finite-dimensional, `M_(-k)` vanishes for large `k`, so by downward induction on `k` the vector
-`F v` vanishes, and then `(j + 1) (j - k) • E ^ j v = 0` gives `E ^ j v = 0`. Hence `E ^ j` is
-injective on `M_(-k)` for every `j ≤ k`. The triple `(-H, F, E)` satisfies the same relations, so
-`F ^ k` is injective on `M_k`; the two eigenspaces therefore have the same dimension, and the
-injection `E ^ k : M_(-k) → M_k` is a bijection.
+No decomposition of $`M` into irreducible modules is used, and $`H` may be zero. The argument rests
+on the commutation formula
+$`F \cdot E^{j + 1} = E^{j + 1} \cdot F - (j + 1) \cdot (E^j \cdot (H + j))`
+({name}`TauCeti.Sl2.f_mul_e_pow_succ`). If $`v \in M_{-k}` and $`E^{j + 1} v = 0` with $`j < k`,
+applying the formula to $`v` and then $`E` gives $`E^{j + 2} (F v) = 0`, where $`F v \in M_{-k-2}`.
+Since $`M` is finite-dimensional, $`M_{-k}` vanishes for large $`k`, so by downward induction on
+$`k` the vector $`F v` vanishes, and then $`(j + 1) (j - k) \cdot E^j v = 0` gives $`E^j v = 0`.
+Hence $`E^j` is injective on $`M_{-k}` for every $`j \le k`. The triple $`(-H, F, E)` satisfies the
+same relations, so $`F^k` is injective on $`M_k`; the two eigenspaces therefore have the same
+dimension, and the injection $`E^k : M_{-k} \to M_k` is a bijection.
 
 The eigenspace shifts hold over any commutative ring, and the injectivity statements for a finite
-torsion-free module over a domain of characteristic zero. Bijectivity needs more: over `ℤ`, on the
-quadratic forms `ℤ x² ⊕ ℤ xy ⊕ ℤ y²` with `E = x ∂/∂y` and `F = y ∂/∂x`, the map
-`E ^ 2 : ℤ y² → ℤ x²` is multiplication by `2`.
+torsion-free module over a domain of characteristic zero. Bijectivity needs more: over
+$`\mathbb{Z}`, on the quadratic forms $`\mathbb{Z} x^2 \oplus \mathbb{Z} xy \oplus \mathbb{Z} y^2`
+with $`E = x \partial/\partial y` and $`F = y \partial/\partial x`, the map
+$`E^2 : \mathbb{Z} y^2 \to \mathbb{Z} x^2` is multiplication by $`2`.
 
 ## Main results
 
-* `TauCeti.Sl2.e_pow_apply_mem_eigenspace` and `TauCeti.Sl2.f_pow_apply_mem_eigenspace`:
-  `E ^ j` maps `M_μ` into `M_(μ + 2j)` and `F ^ j` maps it into `M_(μ - 2j)`.
-* `TauCeti.Sl2.injOn_e_pow_eigenspace_neg`: `E ^ j` is injective on `M_(-k)` for `j ≤ k`.
-* `TauCeti.Sl2.injOn_f_pow_eigenspace`: `F ^ j` is injective on `M_k` for `j ≤ k`.
-* `TauCeti.Sl2.bijOn_e_pow_eigenspace_neg`: `E ^ k` maps `M_(-k)` bijectively onto `M_k`.
-* `TauCeti.Sl2.bijOn_f_pow_eigenspace`: `F ^ k` maps `M_k` bijectively onto `M_(-k)`.
+* {forward}`TauCeti.Sl2.e_pow_apply_mem_eigenspace` and
+  {forward}`TauCeti.Sl2.f_pow_apply_mem_eigenspace`: $`E^j` maps $`M_{\mu}` into $`M_{\mu + 2j}` and
+  $`F^j` maps it into $`M_{\mu - 2j}`.
+* {forward}`TauCeti.Sl2.injOn_e_pow_eigenspace_neg`: $`E^j` is injective on $`M_{-k}` for
+  $`j \le k`.
+* {forward}`TauCeti.Sl2.injOn_f_pow_eigenspace`: $`F^j` is injective on $`M_k` for $`j \le k`.
+* {forward}`TauCeti.Sl2.bijOn_e_pow_eigenspace_neg`: $`E^k` maps $`M_{-k}` bijectively onto $`M_k`.
+* {forward}`TauCeti.Sl2.bijOn_f_pow_eigenspace`: $`F^k` maps $`M_k` bijectively onto $`M_{-k}`.
 
 ## References
 
-* R. A. Proctor, *Representations of sl(2, ℂ) on posets and the Sperner property*, SIAM J.
+* R. A. Proctor, _Representations of sl(2, ℂ) on posets and the Sperner property_, SIAM J.
   Algebraic Discrete Methods 3 (1982), 275–280.
-* R. P. Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*, Springer, 2013,
+* R. P. Stanley, _Algebraic Combinatorics: Walks, Trees, Tableaux, and More_, Springer, 2013,
   Chapter 4.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §7.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §7.2.
 -/
 
 public section
@@ -73,8 +80,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R] [Module R M] {H E F : Module.End R M}
 
-/-- A power `E ^ j` of the raising operator maps the `μ`-eigenspace of the Cartan element into its
-`(μ + 2j)`-eigenspace. -/
+/-- A power $`E^j` of the raising operator maps the {lean}`μ`-eigenspace of the Cartan element into
+its $`(\mu + 2j)`-eigenspace. -/
 theorem e_pow_apply_mem_eigenspace (hhe : H * E - E * H = 2 • E) {μ : R} {v : M}
     (hv : v ∈ H.eigenspace μ) (j : ℕ) : (E ^ j) v ∈ H.eigenspace (μ + 2 * j) := by
   rw [mem_eigenspace_iff] at hv ⊢
@@ -84,8 +91,8 @@ theorem e_pow_apply_mem_eigenspace (hhe : H * E - E * H = 2 • E) {μ : R} {v :
   congr 1
   module
 
-/-- A power `F ^ j` of the lowering operator maps the `μ`-eigenspace of the Cartan element into its
-`(μ - 2j)`-eigenspace. -/
+/-- A power $`F^j` of the lowering operator maps the {lean}`μ`-eigenspace of the Cartan element into
+its $`(\mu - 2j)`-eigenspace. -/
 theorem f_pow_apply_mem_eigenspace (hhf : H * F - F * H = -(2 • F)) {μ : R} {v : M}
     (hv : v ∈ H.eigenspace μ) (j : ℕ) : (F ^ j) v ∈ H.eigenspace (μ - 2 * j) := by
   rw [mem_eigenspace_iff] at hv ⊢
@@ -97,8 +104,8 @@ theorem f_pow_apply_mem_eigenspace (hhf : H * F - F * H = -(2 • F)) {μ : R} {
 
 variable [IsDomain R] [CharZero R] [IsTorsionFree R M] [Module.Finite R M]
 
-/-- For `j ≤ k`, the power `E ^ j` of the raising operator is injective on the `(-k)`-eigenspace of
-the Cartan element. -/
+/-- For $`j \le k`, the power $`E^j` of the raising operator is injective on the $`(-k)`-eigenspace
+of the Cartan element. -/
 theorem injOn_e_pow_eigenspace_neg (hhe : H * E - E * H = 2 • E)
     (hhf : H * F - F * H = -(2 • F)) (hef : E * F - F * E = H) {j k : ℕ} (hjk : j ≤ k) :
     Set.InjOn (E ^ j) (H.eigenspace (-(k : R))) := by
@@ -142,8 +149,8 @@ theorem injOn_e_pow_eigenspace_neg (hhe : H * E - E * H = 2 • E)
       rw [hFv0, map_zero, eq_comm, smul_eq_zero] at hkey
       exact ihj (by omega) (hkey.resolve_left hc)
 
-/-- For `j ≤ k`, the power `F ^ j` of the lowering operator is injective on the `k`-eigenspace of
-the Cartan element. -/
+/-- For $`j \le k`, the power $`F^j` of the lowering operator is injective on the
+{lean}`k`-eigenspace of the Cartan element. -/
 theorem injOn_f_pow_eigenspace (hhe : H * E - E * H = 2 • E)
     (hhf : H * F - F * H = -(2 • F)) (hef : E * F - F * E = H) {j k : ℕ} (hjk : j ≤ k) :
     Set.InjOn (F ^ j) (H.eigenspace (k : R)) := by
@@ -158,8 +165,8 @@ section Field
 variable {K : Type*} [Field K] [CharZero K] [Module K M] [FiniteDimensional K M]
   {H E F : Module.End K M}
 
-/-- **The bijectivity theorem for `sl₂`.** The power `E ^ k` of the raising operator maps the
-`(-k)`-eigenspace of the Cartan element bijectively onto its `k`-eigenspace. -/
+/-- *The bijectivity theorem for $`sl_2`.* The power $`E^k` of the raising operator maps the
+$`(-k)`-eigenspace of the Cartan element bijectively onto its {lean}`k`-eigenspace. -/
 theorem bijOn_e_pow_eigenspace_neg (hhe : H * E - E * H = 2 • E)
     (hhf : H * F - F * H = -(2 • F)) (hef : E * F - F * E = H) (k : ℕ) :
     Set.BijOn (E ^ k) (H.eigenspace (-(k : K))) (H.eigenspace (k : K)) := by
@@ -180,8 +187,8 @@ theorem bijOn_e_pow_eigenspace_neg (hhe : H * E - E * H = 2 • E)
   obtain ⟨⟨v, hv⟩, hvw⟩ := hsurj ⟨w, hw⟩
   exact ⟨v, hv, by simpa using congrArg Subtype.val hvw⟩
 
-/-- The power `F ^ k` of the lowering operator maps the `k`-eigenspace of the Cartan element
-bijectively onto its `(-k)`-eigenspace. -/
+/-- The power $`F^k` of the lowering operator maps the {lean}`k`-eigenspace of the Cartan element
+bijectively onto its $`(-k)`-eigenspace. -/
 theorem bijOn_f_pow_eigenspace (hhe : H * E - E * H = 2 • E)
     (hhf : H * F - F * H = -(2 • F)) (hef : E * F - F * E = H) (k : ℕ) :
     Set.BijOn (F ^ k) (H.eigenspace (k : K)) (H.eigenspace (-(k : K))) := by

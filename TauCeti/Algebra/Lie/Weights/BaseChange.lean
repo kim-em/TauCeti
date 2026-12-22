@@ -11,14 +11,17 @@ public import Mathlib.LinearAlgebra.Dual.BaseChange
 public import Mathlib.RingTheory.Flat.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie-module weight spaces under extension of scalars
 
-A linear weight extends to the scalar-extended Lie algebra by `Module.Dual.baseChange`.
+A linear weight extends to the scalar-extended Lie algebra by {name}`Module.Dual.baseChange`.
 The extension of its ordinary weight space lies in the new weight space. If the coefficient
 algebra is flat and the Lie algebra is finitely generated as a module, the two spaces agree.
-In particular, extension of fields preserves `Module.finrank` of each specified weight space.
+In particular, extension of fields preserves {name}`Module.finrank` of each specified weight space.
 
 These comparisons apply to the Cartan weight spaces of rational highest-weight modules;
 neither semisimplicity nor finite dimensionality of the represented module is required.
@@ -27,16 +30,20 @@ that do not descend to the original coefficient ring.
 
 ## Main results
 
-* `LieModule.baseChange_weightSpace_le`: extension preserves weight vectors.
-* `LieModule.weightSpace_baseChange`: flat scalar extension commutes with a specified weight space.
-* `LieModule.finrank_weightSpace_baseChange`: its dimension is unchanged by extension of fields.
+* {forward}`LieModule.baseChange_weightSpace_le`: extension preserves weight vectors.
+* {forward}`LieModule.weightSpace_baseChange`: flat scalar extension commutes with a specified
+  weight space.
+* {forward}`LieModule.finrank_weightSpace_baseChange`: its dimension is unchanged by extension of
+  fields.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters VII–IX, Chapter VII, §1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §20.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters VII–IX, Chapter VII, §1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §20.
 
-The invariant-vector comparison `LieModule.maxTrivSubmodule_baseChange` is the zero-weight case.
+The invariant-vector comparison
+{name (scope := "TauCeti.Algebra.Lie.BaseChange.MaxTrivSubmodule")}`LieModule.maxTrivSubmodule_baseChange`
+is the zero-weight case.
 -/
 
 public section

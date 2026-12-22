@@ -7,40 +7,47 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.MultiplyLacedRelations
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiply-laced Chevalley relations for Kostant root-subgroup scheme morphisms
 
 This file transports conditional multiply-laced Chevalley commutator relations in both root orders
-to scheme-valued points of the represented root-subgroup morphisms `xᵢ : 𝔾ₐ → GLₙ`. Under the stated
-bracket and nilpotence hypotheses for `{α + β, 2α + β}` and `{α + β, α + 2β}`, the relations are
+to scheme-valued points of the represented root-subgroup morphisms
+$`x_i : \mathbb{G}_a \to \operatorname{GL}_n`. Under the stated bracket and nilpotence hypotheses
+for $`\{\alpha + \beta, 2\alpha + \beta\}` and $`\{\alpha + \beta, \alpha + 2\beta\}`, the relations
+are
 
-```text
+```
 ⁅x_α(t), x_β(u)⁆ = x_{α+β}(c t u) x_{2α+β}(d t² u),
 ⁅x_α(t), x_β(u)⁆ = x_{α+β}(c t u) x_{α+2β}(-d t u²).
 ```
 
-It transports the matrix relations from `RootSubgroup/MultiplyLacedRelations.lean` through the
-point-comparison theorem for the affine group-scheme morphisms, stating the equations at the
-interface used by the generated Chevalley--Demazure carrier.
+It transports the matrix relations from
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.MultiplyLacedRelations`
+through the point-comparison theorem for the affine group-scheme morphisms, stating the equations at
+the interface used by the generated Chevalley--Demazure carrier.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq` and
-  `commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq'`: the multiply-laced
-  relation for `{α + β, 2α + β}` on scheme-valued points.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_rev_eq` and
-  `commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_rev_eq'`: the reversed
-  multiply-laced relation for `{α + β, α + 2β}` on scheme-valued points.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq)}`commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq')}`commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq'`:
+  the multiply-laced relation for $`\{\alpha + \beta, 2\alpha + \beta\}` on scheme-valued points.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_rev_eq)}`commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_rev_eq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_rev_eq')}`commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_rev_eq'`:
+  the reversed multiply-laced relation for $`\{\alpha + \beta, \alpha + 2\beta\}` on scheme-valued
+  points.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Sections 26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Sections 26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -67,10 +74,11 @@ attribute [local instance high] Algebra.toModule
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (A : Type) [CommRing A]
 
-/-- **The multiply-laced Chevalley commutator relation on scheme-valued points.** Suppose the
-distinguished root vectors form the chain `β`, `α + β`, `2α + β`, and let `r` and `s` carry
-parameters `c t u` and `d t² u`. Then the commutator of the represented `i`- and `j`-root values
-is the product of the represented `k`- and `l`-root values. -/
+/-- *The multiply-laced Chevalley commutator relation on scheme-valued points.* Suppose the
+distinguished root vectors form the chain $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`, and let
+{lean}`r` and {lean}`s` carry parameters $`c t u` and $`d t^2 u`. Then the commutator of the
+represented {lean}`i`- and {lean}`j`-root values is the product of the represented {lean}`k`- and
+{lean}`l`-root values. -/
 theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
@@ -105,7 +113,7 @@ theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq
   · simpa only [AdditiveGroup.schemePointsMulEquiv_apply] using hs
 
 /-- The multiply-laced Chevalley commutator relation on scheme-valued points with both output
-points written out at parameters `c t u` and `d t² u`. -/
+points written out at parameters $`c t u` and $`d t^2 u`. -/
 theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq'
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
@@ -139,11 +147,13 @@ theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_eq
       (congrArg Multiplicative.toAdd
         ((AdditiveGroup.schemePointsMulEquiv A).apply_symm_apply _))
 
-/-- **Steinberg's reversed multiply-laced Chevalley commutator relation on scheme-valued points.**
-Suppose `e i, e j, e k, e l` correspond to `α, β, α + β, α + 2β` with `⁅e i, e j⁆ = c • e k`,
-`⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l`, and `⁅e j, e l⁆ = ⁅e i, e k⁆ = 0`, and let `r` and `s` carry
-parameters `c t u` and `-d t u²`. Then the commutator of the represented `i`- and `j`-root values is
-the product of the represented `k`- and `l`-root values. -/
+/-- *Steinberg's reversed multiply-laced Chevalley commutator relation on scheme-valued points.*
+Suppose {lean}`e i`, {lean}`e j`, {lean}`e k`, {lean}`e l` correspond to
+$`\alpha, \beta, \alpha + \beta, \alpha + 2\beta` with {lean}`⁅e i, e j⁆ = c • e k`,
+{lean}`⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l`, and {lean}`⁅e j, e l⁆ = 0 ∧ ⁅e i, e k⁆ = 0`, and let
+{lean}`r` and {lean}`s` carry parameters $`c t u` and $`-d t u^2`. Then the commutator of the
+represented {lean}`i`- and {lean}`j`-root values is the product of the represented {lean}`k`- and
+{lean}`l`-root values. -/
 theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_rev_eq
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hjji : ⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l)
@@ -175,7 +185,7 @@ theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_re
   · simpa only [AdditiveGroup.schemePointsMulEquiv_apply] using hs
 
 /-- The reversed multiply-laced Chevalley commutator relation on scheme-valued points with both
-output points written out at parameters `c t u` and `-d t u²`. -/
+output points written out at parameters $`c t u` and $`-d t u^2`. -/
 theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_lie_rev_eq'
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hjji : ⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l)

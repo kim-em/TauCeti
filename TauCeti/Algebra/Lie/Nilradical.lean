@@ -7,68 +7,79 @@ module
 
 public import Mathlib.Algebra.Lie.Nilpotent
 public import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nilradical of a Lie algebra
 
-The **nilradical** of a Lie algebra `L` is the supremum of its ideals that are nilpotent *as Lie
-algebras*, built here as `TauCeti.LieAlgebra.nilradical R L`, the supremum of the ideals `I` with
-`LieRing.IsNilpotent I`.  As soon as `L` is Noetherian that supremum is itself nilpotent, so it is
-then a largest element: the largest nilpotent ideal.  It sits between the centre and the solvable
-radical, and every one of its elements is `ad`-nilpotent.
+The *nilradical* of a Lie algebra $`L` is the supremum of its ideals that are nilpotent *as Lie
+algebras*, built here as {forward}`TauCeti.LieAlgebra.nilradical` applied to $`R` and $`L`, the
+supremum of the ideals $`I` with {name}`LieRing.IsNilpotent` of $`I`. As soon as $`L` is Noetherian
+that supremum is itself nilpotent, so it is then a largest element: the largest nilpotent ideal. It
+sits between the centre and the solvable radical, and every one of its elements is
+{name (full := LieAlgebra.ad)}`ad`-nilpotent.
 
-Mathlib's `LieAlgebra.maxNilpotentIdeal R L` is a *different* ideal: the largest ideal on which the
-ambient algebra `L` acts nilpotently.  It is contained in the nilradical
-(`TauCeti.LieAlgebra.maxNilpotentIdeal_le_nilradical`), and the containment is strict in general.
-The standard example is the two-dimensional nonabelian Lie algebra spanned by `x` and `y` with
-`⁅x, y⁆ = y`: the span of `y` is an abelian, hence nilpotent, ideal, so it lies in the nilradical,
-while `⁅L, span y⁆ = span y` says that `L` does not act nilpotently on it, and indeed no nonzero
-ideal of that algebra is acted on nilpotently, so its `maxNilpotentIdeal` is `⊥`.  That algebra is
-built in `TauCeti.Algebra.Lie.AffineLine`, where both ideals are computed and the containment is
-witnessed to be strict by `TauCeti.LieAlgebra.AffineLine.maxNilpotentIdeal_lt_nilradical`.
+Mathlib's {name}`LieAlgebra.maxNilpotentIdeal` applied to $`R` and $`L` is a _different_ ideal: the
+largest ideal on which the ambient algebra $`L` acts nilpotently. It is contained in the nilradical
+({forward}`TauCeti.LieAlgebra.maxNilpotentIdeal_le_nilradical`), and the containment is strict in
+general. The standard example is the two-dimensional nonabelian Lie algebra spanned by $`x` and $`y`
+with $`[x, y] = y`: the span of $`y` is an abelian, hence nilpotent, ideal, so it lies in the
+nilradical, while $`[L, \operatorname{span}(y)] = \operatorname{span}(y)` says that $`L` does not
+act nilpotently on it, and indeed no nonzero ideal of that algebra is acted on nilpotently, so its
+{name (full := LieAlgebra.maxNilpotentIdeal)}`maxNilpotentIdeal` is $`\bot`. That algebra is built
+in {module -checked}`TauCeti.Algebra.Lie.AffineLine`, where both ideals are computed and the
+containment is witnessed to be strict by
+{name (scope := "TauCeti.Algebra.Lie.AffineLine")}`TauCeti.LieAlgebra.AffineLine.maxNilpotentIdeal_lt_nilradical`.
 
 ## Nilpotency of an ideal, read inside the ambient algebra
 
-Nilpotency of an ideal `I` as a Lie algebra is awkward to manipulate through the type `↥I`, so the
-work below is done with Mathlib's `LieIdeal.lcs I L`, the descending series
-`L ≥ ⁅I, L⁆ ≥ ⁅I, ⁅I, L⁆⁆ ≥ ⋯` of ideals of `L`.  The two readings agree:
-`LieIdeal.isNilpotent_iff_exists_lcs_eq_bot` says that `I` is nilpotent as a Lie algebra exactly
-when that series reaches `⊥`, equivalently (`LieIdeal.isNilpotent_iff_isNilpotent_ambient`) exactly
-when `I` acts nilpotently on the whole of `L`.  From that description the sum of two nilpotent
-ideals is nilpotent, which is what makes the supremum defining the nilradical well behaved.
+Nilpotency of an ideal $`I` as a Lie algebra is awkward to manipulate through the type
+$`{\uparrow}I`, so the work below is done with Mathlib's {name}`LieIdeal.lcs` applied to $`I` and
+$`L`, the descending series $`L \ge [I, L] \ge [I, [I, L]] \ge \cdots` of ideals of $`L`. The two
+readings agree: {forward}`LieIdeal.isNilpotent_iff_exists_lcs_eq_bot` says that $`I` is nilpotent as
+a Lie algebra exactly when that series reaches $`\bot`, equivalently
+({forward}`LieIdeal.isNilpotent_iff_isNilpotent_ambient`) exactly when $`I` acts nilpotently on the
+whole of $`L`. From that description the sum of two nilpotent ideals is nilpotent, which is what
+makes the supremum defining the nilradical well behaved.
 
-These ambient readings all take a `LieIdeal` as their receiver, so they live in the root `LieIdeal`
-namespace, where dot notation on that Mathlib type elaborates.
+These ambient readings all take a {name}`LieIdeal` as their receiver, so they live in the root
+{name}`LieIdeal` namespace, where dot notation on that Mathlib type elaborates.
 
 ## Main definitions
 
-* `TauCeti.LieAlgebra.nilradical`: the supremum of the ideals of `L` that are nilpotent as Lie
-  algebras, the largest such ideal as soon as `L` is Noetherian.
+* {forward}`TauCeti.LieAlgebra.nilradical`: the supremum of the ideals of $`L` that are nilpotent as
+  Lie algebras, the largest such ideal as soon as $`L` is Noetherian.
 
 ## Main statements
 
-* `LieIdeal.isNilpotent_iff_exists_lcs_eq_bot` and `LieIdeal.isNilpotent_iff_isNilpotent_ambient`:
-  the two ambient readings of nilpotency of an ideal.
-* `LieIdeal.isNilpotentSup`: a sum of nilpotent ideals is nilpotent.
-* `LieIdeal.exists_mem_notMem_lie_mem_of_lt`: a proper subspace `T` of a nilpotent ideal `I` is
-  enlarged by some `x ∈ I` with `⁅x, I⁆ ⊆ T`.
-* `LieIdeal.le_nilradical` and `TauCeti.LieAlgebra.nilradical_le_iff`: the two halves of the
-  universal property of the supremum, neither needing a Noetherian assumption.
-* `TauCeti.LieAlgebra.nilradicalIsNilpotent`: over a Noetherian Lie algebra the nilradical is
-  nilpotent, so `LieIdeal.isNilpotent_iff_le_nilradical` characterises it.
-* `TauCeti.LieAlgebra.maxNilpotentIdeal_le_nilradical`, `TauCeti.LieAlgebra.center_le_nilradical`
-  and `TauCeti.LieAlgebra.nilradical_le_radical`: the standard containments.
-* `TauCeti.LieAlgebra.exists_isNilpotent_ideal_of_mem_nilradical`: every element of the nilradical
-  lies in a nilpotent ideal, with no Noetherian assumption.
-* `TauCeti.LieAlgebra.isNilpotent_ad_of_mem_nilradical`: elements of the nilradical are
-  `ad`-nilpotent.
+* {forward}`LieIdeal.isNilpotent_iff_exists_lcs_eq_bot` and
+  {forward}`LieIdeal.isNilpotent_iff_isNilpotent_ambient`: the two ambient readings of nilpotency of
+  an ideal.
+* {forward}`LieIdeal.isNilpotentSup`: a sum of nilpotent ideals is nilpotent.
+* {forward}`LieIdeal.exists_mem_notMem_lie_mem_of_lt`: a proper subspace $`T` of a nilpotent ideal
+  $`I` is enlarged by some $`x \in I` with $`[x, I] \subseteq T`.
+* {forward}`LieIdeal.le_nilradical` and {forward}`TauCeti.LieAlgebra.nilradical_le_iff`: the two
+  halves of the universal property of the supremum, neither needing a Noetherian assumption.
+* {forward}`TauCeti.LieAlgebra.nilradicalIsNilpotent`: over a Noetherian Lie algebra the nilradical
+  is nilpotent, so {forward}`LieIdeal.isNilpotent_iff_le_nilradical` characterises it.
+* {forward}`TauCeti.LieAlgebra.maxNilpotentIdeal_le_nilradical`,
+  {forward}`TauCeti.LieAlgebra.center_le_nilradical` and
+  {forward}`TauCeti.LieAlgebra.nilradical_le_radical`: the standard containments.
+* {forward}`TauCeti.LieAlgebra.exists_isNilpotent_ideal_of_mem_nilradical`: every element of the
+  nilradical lies in a nilpotent ideal, with no Noetherian assumption.
+* {forward}`TauCeti.LieAlgebra.isNilpotent_ad_of_mem_nilradical`: elements of the nilradical are
+  {name (full := LieAlgebra.ad)}`ad`-nilpotent.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1-3*][bourbaki1975], Chapter I, §4.
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter II.
-* The construction of `nilradical`, `nilradicalIsNilpotent`, and the largest-ideal API adapts
-  Mathlib's `LieAlgebra.radical` development in `Mathlib.Algebra.Lie.Solvable`.
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1-3_], Chapter I, §4.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter II.
+* The construction of {name}`nilradical`,
+  {forward (full := TauCeti.LieAlgebra.nilradicalIsNilpotent)}`nilradicalIsNilpotent`, and the
+  largest-ideal API adapts Mathlib's {name}`LieAlgebra.radical` development in
+  {module}`Mathlib.Algebra.Lie.Solvable`.
 -/
 
 public section
@@ -81,12 +92,13 @@ section Module
 
 variable (M : Type*) [AddCommGroup M] [Module R M] [LieRingModule L M]
 
-/-- The series `M ≥ ⁅I, M⁆ ≥ ⁅I, ⁅I, M⁆⁆ ≥ ⋯` attached to an ideal is antitone. -/
+/-- The series $`M \ge [I, M] \ge [I, [I, M]] \ge \cdots` attached to an ideal is antitone. -/
 theorem lcs_antitone (I : LieIdeal R L) : Antitone (I.lcs M) :=
   antitone_nat_of_succ_le fun k ↦ by
     rw [lcs_succ]; exact LieSubmodule.lie_le_right _ _
 
-/-- The series `M ≥ ⁅I, M⁆ ≥ ⁅I, ⁅I, M⁆⁆ ≥ ⋯` attached to an ideal is monotone in that ideal. -/
+/-- The series $`M \ge [I, M] \ge [I, [I, M]] \ge \cdots` attached to an ideal is monotone in that
+ideal. -/
 theorem lcs_mono {I J : LieIdeal R L} (h : I ≤ J) (k : ℕ) : I.lcs M k ≤ J.lcs M k := by
   induction k with
   | zero => simp
@@ -96,9 +108,9 @@ theorem lcs_mono {I J : LieIdeal R L} (h : I ≤ J) (k : ℕ) : I.lcs M k ≤ J.
 
 end Module
 
-/-- The `k + 1`-st term of `⁅I, ⁅I, … ⁅I, L⁆…⁆⁆` lies in the image of the `k`-th term of the lower
-central series of `I` as a module over itself.  This is the step that reads nilpotency of the Lie
-algebra `↥I` back inside the ambient algebra. -/
+/-- The $`k + 1`-st term of $`[I, [I, \ldots [I, L]\ldots]]` lies in the image of the {lean}`k`-th
+term of the lower central series of {lean}`I` as a module over itself. This is the step that reads
+nilpotency of the Lie algebra {lean}`↥I` back inside the ambient algebra. -/
 theorem lcs_succ_le_map_lcs (I : LieIdeal R L) (k : ℕ) :
     I.lcs L (k + 1) ≤ LieSubmodule.map (LieSubmodule.incl I) (I.lcs ↥I k) := by
   induction k with
@@ -109,8 +121,9 @@ theorem lcs_succ_le_map_lcs (I : LieIdeal R L) (k : ℕ) :
     rw [lcs_succ I ↥I k, LieSubmodule.map_bracket_eq, lcs_succ I L (k + 1)]
     exact LieSubmodule.mono_lie_right _ ih
 
-/-- The series `⁅I, ⁅I, … ⁅I, M⁆…⁆⁆` of submodules of `M`, read inside the ambient algebra, reaches
-`⊥` exactly when the lower central series of `M` as a module over `I` does. -/
+/-- The series $`[I, [I, \ldots [I, M]\ldots]]` of submodules of {lean}`M`, read inside the ambient
+algebra, reaches $`\bot` exactly when the lower central series of {lean}`M` as a module over
+{lean}`I` does. -/
 theorem lcs_eq_bot_iff (I : LieIdeal R L) (M : Type*) [AddCommGroup M] [Module R M]
     [LieRingModule L M] [LieModule R L M] (k : ℕ) :
     I.lcs M k = ⊥ ↔ LieModule.lowerCentralSeries R (↥I) M k = ⊥ := by
@@ -122,8 +135,8 @@ theorem lcs_eq_bot_iff (I : LieIdeal R L) (M : Type*) [AddCommGroup M] [Module R
     rw [← LieSubmodule.toSubmodule_eq_bot, coe_lcs_eq, h]
     simp
 
-/-- **An ideal is nilpotent as a Lie algebra exactly when the series `⁅I, ⁅I, … ⁅I, L⁆…⁆⁆` of
-ideals of the ambient algebra reaches `⊥`.** -/
+/-- *An ideal is nilpotent as a Lie algebra exactly when the series $`[I, [I, \ldots [I, L]\ldots]]`
+of ideals of the ambient algebra reaches $`\bot`.* -/
 theorem isNilpotent_iff_exists_lcs_eq_bot (I : LieIdeal R L) :
     LieRing.IsNilpotent I ↔ ∃ k, I.lcs L k = ⊥ := by
   constructor
@@ -140,15 +153,15 @@ theorem isNilpotent_iff_exists_lcs_eq_bot (I : LieIdeal R L) :
       (f := (LieHom.id : ↥I →ₗ⁅R⁆ ↥I)) (g := (LieSubmodule.incl I).toLinearMap)
       (fun _ _ ↦ rfl) (LieSubmodule.injective_incl I)
 
-/-- **An ideal is nilpotent as a Lie algebra exactly when it acts nilpotently on the whole of the
-ambient algebra.** -/
+/-- *An ideal is nilpotent as a Lie algebra exactly when it acts nilpotently on the whole of the
+ambient algebra.* -/
 theorem isNilpotent_iff_isNilpotent_ambient (I : LieIdeal R L) :
     LieRing.IsNilpotent I ↔ LieModule.IsNilpotent (↥I) L := by
   rw [isNilpotent_iff_exists_lcs_eq_bot, LieModule.isNilpotent_iff R]
   exact exists_congr fun k ↦ lcs_eq_bot_iff I L k
 
 /-- An ideal contained in a nilpotent ideal is itself nilpotent as a Lie algebra.  This is the
-nilpotent counterpart of Mathlib's `LieAlgebra.le_solvable_ideal_solvable`. -/
+nilpotent counterpart of Mathlib's {name}`LieAlgebra.le_solvable_ideal_solvable`. -/
 theorem isNilpotent_of_le {I J : LieIdeal R L} (h : I ≤ J) (_ : LieRing.IsNilpotent J) :
     LieRing.IsNilpotent I :=
   (inclusion_injective h).lieAlgebra_isNilpotent
@@ -196,8 +209,8 @@ instance isNilpotentBot : LieRing.IsNilpotent (⊥ : LieIdeal R L) :=
   (isNilpotent_iff_exists_lcs_eq_bot _).2 ⟨1, by simp⟩
 
 /-- The series of a supremum of two ideals is caught between the series of the two summands: after
-`n` steps every summand of the bound has spent `i` steps inside `I` and `n - i` steps inside `J`.
-This is the combinatorial heart of `LieIdeal.isNilpotentSup`. -/
+{lean}`n` steps every summand of the bound has spent $`i` steps inside {lean}`I` and $`n - i` steps
+inside {lean}`J`. This is the combinatorial heart of {forward}`LieIdeal.isNilpotentSup`. -/
 theorem lcs_sup_le_iSup_inf (I J : LieIdeal R L) (n : ℕ) :
     (I ⊔ J).lcs L n ≤ ⨆ i : ℕ, I.lcs L i ⊓ J.lcs L (n - i) := by
   induction n with
@@ -223,7 +236,7 @@ theorem lcs_sup_le_iSup_inf (I J : LieIdeal R L) (n : ℕ) :
         rw [this, lcs_zero]
         exact le_top
 
-/-- **A supremum of two nilpotent ideals is nilpotent.** -/
+/-- *A supremum of two nilpotent ideals is nilpotent.* -/
 instance isNilpotentSup (I J : LieIdeal R L) [LieRing.IsNilpotent I] [LieRing.IsNilpotent J] :
     LieRing.IsNilpotent (I ⊔ J : LieIdeal R L) := by
   obtain ⟨k, hk⟩ := (isNilpotent_iff_exists_lcs_eq_bot I).1 ‹_›
@@ -234,11 +247,12 @@ instance isNilpotentSup (I J : LieIdeal R L) [LieRing.IsNilpotent I] [LieRing.Is
   · exact inf_le_left.trans ((lcs_antitone L I h).trans hk.le)
   · exact inf_le_right.trans ((lcs_antitone L J (by omega)).trans hl.le)
 
-/-- **A proper subspace of a nilpotent ideal is normalized by a new element of the ideal.** If a
-submodule `T` lies strictly below a nilpotent ideal `I`, some `x ∈ I` outside `T` satisfies
-`⁅x, I⁆ ⊆ T`.  The element is taken from the last term of `⁅I, ⁅I, … ⁅I, L⁆…⁆⁆` not contained in
-`T`.  When `R` is a field, `I` is finite-dimensional and `T` is a subalgebra, repeated application
-builds a flag of subalgebras from `T` up to `I`, each an ideal of the next with codimension one. -/
+/-- *A proper subspace of a nilpotent ideal is normalized by a new element of the ideal.* If a
+submodule {lean}`T` lies strictly below a nilpotent ideal {lean}`I`, some $`x \in I` outside
+{lean}`T` satisfies $`[x, I] \subseteq T`. The element is taken from the last term of
+$`[I, [I, \ldots [I, L]\ldots]]` not contained in {lean}`T`. When {lean}`R` is a field, {lean}`I` is
+finite-dimensional and {lean}`T` is a subalgebra, repeated application builds a flag of subalgebras
+from {lean}`T` up to {lean}`I`, each an ideal of the next with codimension one. -/
 theorem exists_mem_notMem_lie_mem_of_lt (I : LieIdeal R L) [LieRing.IsNilpotent I]
     {T : Submodule R L} (hT : T < I.toSubmodule) :
     ∃ x ∈ I, x ∉ T ∧ ∀ y ∈ I, ⁅x, y⁆ ∈ T := by
@@ -270,11 +284,11 @@ namespace LieAlgebra
 
 variable (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- **The nilradical of a Lie algebra**: the supremum of the ideals that are nilpotent as Lie
+/-- *The nilradical of a Lie algebra*: the supremum of the ideals that are nilpotent as Lie
 algebras.  Over a Noetherian Lie algebra it is itself nilpotent, hence the largest nilpotent
 ideal.
 
-This is not Mathlib's `LieAlgebra.maxNilpotentIdeal`, which is the largest ideal on which the
+This is not Mathlib's {name}`LieAlgebra.maxNilpotentIdeal`, which is the largest ideal on which the
 ambient algebra acts nilpotently, and is in general smaller. -/
 def nilradical : LieIdeal R L :=
   sSup { I : LieIdeal R L | LieRing.IsNilpotent I }
@@ -293,22 +307,24 @@ instance nilradicalIsNilpotent [IsNoetherian R L] : LieRing.IsNilpotent (nilradi
   · rw [Set.mem_ofPred_eq] at hI hJ ⊢
     exact LieIdeal.isNilpotentSup I J
 
-/-- An ideal that is nilpotent as a Lie algebra is contained in the nilradical.  This is the `→`
-direction of `LieIdeal.isNilpotent_iff_le_nilradical`, which needs no Noetherian assumption. -/
+/-- An ideal that is nilpotent as a Lie algebra is contained in the nilradical. This is the $`\to`
+direction of {forward}`LieIdeal.isNilpotent_iff_le_nilradical`, which needs no Noetherian
+assumption. -/
 theorem _root_.LieIdeal.le_nilradical (I : LieIdeal R L) (h : LieRing.IsNilpotent I) :
     I ≤ nilradical R L :=
   le_sSup h
 
-/-- The nilradical is below an ideal `J` exactly when every nilpotent ideal is.  This is the
+/-- The nilradical is below an ideal {lean}`J` exactly when every nilpotent ideal is.  This is the
 elimination half of the universal property of the supremum defining the nilradical, dual to
-`LieIdeal.le_nilradical`, and like it needs no Noetherian assumption. -/
+{name}`LieIdeal.le_nilradical`, and like it needs no Noetherian assumption. -/
 theorem nilradical_le_iff {J : LieIdeal R L} :
     nilradical R L ≤ J ↔ ∀ I : LieIdeal R L, LieRing.IsNilpotent I → I ≤ J :=
   ⟨fun h I hI ↦ (LieIdeal.le_nilradical R L I hI).trans h, fun h ↦ sSup_le h⟩
 
 /-- Over a Noetherian Lie algebra the nilradical is exactly the ideals nilpotent as Lie algebras.
 
-The `→` direction holds without the Noetherian assumption; it is `LieIdeal.le_nilradical`. -/
+The $`\to` direction holds without the Noetherian assumption; it is {name}`LieIdeal.le_nilradical`.
+-/
 theorem _root_.LieIdeal.isNilpotent_iff_le_nilradical [IsNoetherian R L]
     (I : LieIdeal R L) : LieRing.IsNilpotent I ↔ I ≤ nilradical R L :=
   ⟨LieIdeal.le_nilradical R L I, fun h ↦ LieIdeal.isNilpotent_of_le h inferInstance⟩
@@ -332,9 +348,11 @@ theorem nilradical_map_equiv {L' : Type*} [LieRing L'] [LieAlgebra R L']
     have hx : e.symm y ∈ nilradical R L := hpre (LieIdeal.mem_map hy)
     simpa using (LieIdeal.mem_map (f := e.toLieHom) hx)
 
-/-- Mathlib's `LieAlgebra.maxNilpotentIdeal` is contained in the nilradical: an ideal on which the
-ambient algebra acts nilpotently is in particular nilpotent as a Lie algebra.  The containment is
-strict in general: see `TauCeti.LieAlgebra.AffineLine.maxNilpotentIdeal_lt_nilradical`. -/
+/-- Mathlib's {name}`LieAlgebra.maxNilpotentIdeal` is contained in the nilradical: an ideal on which
+the ambient algebra acts nilpotently is in particular nilpotent as a Lie algebra. The containment is
+strict in general: see
+{name (scope := "TauCeti.Algebra.Lie.AffineLine")}`TauCeti.LieAlgebra.AffineLine.maxNilpotentIdeal_lt_nilradical`.
+-/
 theorem maxNilpotentIdeal_le_nilradical :
     LieAlgebra.maxNilpotentIdeal R L ≤ nilradical R L :=
   sSup_le_sSup fun I hI ↦ by
@@ -366,9 +384,9 @@ theorem nilradical_eq_top_iff [IsNoetherian R L] :
 
 variable {R L}
 
-/-- **Every element of the nilradical lies in a nilpotent ideal.** Nilpotent ideals are directed,
+/-- *Every element of the nilradical lies in a nilpotent ideal.* Nilpotent ideals are directed,
 so the supremum defining the nilradical is attained on each element, with no Noetherian hypothesis
-on `L`. -/
+on {lean}`L`. -/
 theorem exists_isNilpotent_ideal_of_mem_nilradical {n : L} (hn : n ∈ nilradical R L) :
     ∃ J : LieIdeal R L, LieRing.IsNilpotent J ∧ n ∈ J := by
   let S : Set (Submodule R L) :=
@@ -384,7 +402,7 @@ theorem exists_isNilpotent_ideal_of_mem_nilradical {n : L} (hn : n ∈ nilradica
   obtain ⟨_, ⟨J, hJ, rfl⟩, hnJ⟩ := (Submodule.mem_sSup_of_directed hne hdir).mp hn'
   exact ⟨J, hJ, hnJ⟩
 
-/-- **Every element of the nilradical is `ad`-nilpotent.** -/
+/-- *Every element of the nilradical is {name (full := LieAlgebra.ad)}`ad`-nilpotent.* -/
 theorem isNilpotent_ad_of_mem_nilradical {x : L}
     (hx : x ∈ nilradical R L) : IsNilpotent (LieAlgebra.ad R L x) := by
   obtain ⟨J, hJ, hxJ⟩ := exists_isNilpotent_ideal_of_mem_nilradical hx

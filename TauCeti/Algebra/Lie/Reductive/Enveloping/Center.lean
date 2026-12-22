@@ -7,47 +7,58 @@ module
 
 public import TauCeti.Algebra.Lie.Reductive.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.ComplementaryIdeals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The enveloping algebra and its center for a reductive Lie algebra
 
-For a finite-dimensional reductive Lie algebra `L` over a field of characteristic zero, the centre
-and the derived ideal are complementary (`TauCeti.isCompl_center_derivedSeries`), and the
-complementary-ideal decompositions `TauCeti.UniversalEnvelopingAlgebra.envelopingEquivOfIsCompl`
-and `TauCeti.UniversalEnvelopingAlgebra.centerEquivOfIsCompl` specialize to
+For a finite-dimensional reductive Lie algebra $`L` over a field of characteristic zero, the centre
+and the derived ideal are complementary ({name}`TauCeti.isCompl_center_derivedSeries`), and the
+complementary-ideal decompositions
+{name}`TauCeti.UniversalEnvelopingAlgebra.envelopingEquivOfIsCompl` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.centerEquivOfIsCompl` specialize to
 
-`U(L) ≃ Sym(z(L)) ⊗ U([L, L])`  (`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping`),
+$`U(L) \simeq \operatorname{Sym}(z(L)) \otimes U([L, L])`
+({forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping`),
 
-`Z(U(L)) ≃ Sym(z(L)) ⊗ Z(U([L, L]))`  (`TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv`).
+$`Z(U(L)) \simeq \operatorname{Sym}(z(L)) \otimes Z(U([L, L]))`
+({forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv`).
 
-The latter, followed by `id ⊗ (Z(U([L, L])) ↪ U([L, L]))`, is `reductiveEnveloping` on the
-underlying central element. Both are built from universal properties: no Harish-Chandra theorem is
-used.
+The latter, followed by $`id \otimes (Z(U([L, L])) \hookrightarrow U([L, L]))`, is
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping)}`reductiveEnveloping` on
+the underlying central element. Both are built from universal properties: no Harish-Chandra theorem
+is used.
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping`: `U(L) ≃ₐ[K] Sym(z(L)) ⊗ U([L, L])`.
-* `TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv`:
-  `Z(U(L)) ≃ₐ[K] Sym(z(L)) ⊗ Z(U([L, L]))`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping`: a $`K`-algebra isomorphism
+  $`U(L) \simeq_{K\text{-alg}} \operatorname{Sym}(z(L)) \otimes U([L, L])`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv`: a $`K`-algebra isomorphism
+  $`Z(U(L)) \simeq_{K\text{-alg}} \operatorname{Sym}(z(L)) \otimes Z(U([L, L]))`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_ι`: the value on a generator.
-* `UniversalEnvelopingAlgebra.reductiveEnveloping_map_incl_center` and
-  `UniversalEnvelopingAlgebra.reductiveEnveloping_map_incl_derivedSeries`: the values on the
-  enveloping algebras of the centre and of the derived ideal.
-* `UniversalEnvelopingAlgebra.reductiveEnveloping_symm_tmul`: the inverse on a pure tensor.
-* `TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_naturality`: naturality for Lie maps
-  sending the centre into the centre.
-* `TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv_eq_centerCongr_trans`: the centre
-  comparison is `productCenterEquiv` of `z(L) × [L, L]` through the splitting `L ≃ z(L) × [L, L]`.
-* `TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv_inclusion`: the inclusion square.
-* `TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv_symm_tmul`: the pure-tensor formula.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_ι`: the value on a generator.
+* {forward}`UniversalEnvelopingAlgebra.reductiveEnveloping_map_incl_center` and
+  {forward}`UniversalEnvelopingAlgebra.reductiveEnveloping_map_incl_derivedSeries`: the values on
+  the enveloping algebras of the centre and of the derived ideal.
+* {forward}`UniversalEnvelopingAlgebra.reductiveEnveloping_symm_tmul`: the inverse on a pure tensor.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveEnveloping_naturality`: naturality for Lie
+  maps sending the centre into the centre.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv_eq_centerCongr_trans`: the
+  centre comparison is {forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`productCenterEquiv`
+  of $`z(L) \times [L, L]` through the splitting $`L \simeq z(L) \times [L, L]`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv_inclusion`: the inclusion
+  square.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reductiveCenterEquiv_symm_tmul`: the pure-tensor
+  formula.
 
 ## References
 
-* J. Dixmier, *Enveloping Algebras*, §1.6.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §19.1.
+* J. Dixmier, _Enveloping Algebras_, §1.6.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §19.1.
 -/
 
 public section
@@ -71,28 +82,31 @@ local notation "UL" => _root_.UniversalEnvelopingAlgebra K L
 local notation "UD" => _root_.UniversalEnvelopingAlgebra K (derivedSeries K L 1)
 local notation "SZ" => SymmetricAlgebra K (center K L)
 
-/-- The enveloping algebra of a reductive Lie algebra: `U(L) ≃ Sym(z(L)) ⊗ U([L, L])`,
-`envelopingEquivOfIsCompl` for the central/derived splitting. -/
+/-- The enveloping algebra of a reductive Lie algebra:
+$`U(L) \simeq \operatorname{Sym}(z(L)) \otimes U([L, L])`, {name}`envelopingEquivOfIsCompl` for the
+central/derived splitting. -/
 noncomputable def reductiveEnveloping : UL ≃ₐ[K] SZ ⊗[K] UD :=
   envelopingEquivOfIsCompl K (center K L) (derivedSeries K L 1) (isCompl_center_derivedSeries K L)
 
-/-- The definition of `reductiveEnveloping`, for use outside this module. -/
+/-- The definition of {name}`reductiveEnveloping`, for use outside this module. -/
 theorem reductiveEnveloping_def :
     reductiveEnveloping K L =
       envelopingEquivOfIsCompl K (center K L) (derivedSeries K L 1)
         (isCompl_center_derivedSeries K L) :=
   (rfl)
 
-/-- `reductiveEnveloping` sends a canonical generator `x` to
-`ι_z(pr_z x) ⊗ 1 + 1 ⊗ ι_der(pr_der x)`. -/
+/-- {name}`reductiveEnveloping` sends a canonical generator {lean}`x` to
+$`\iota_z(\operatorname{pr}_z(x)) \otimes 1 + 1 \otimes \iota_{\mathrm{der}}(\operatorname{pr}_{\mathrm{der}}(x))`.
+-/
 theorem reductiveEnveloping_ι (x : L) :
     reductiveEnveloping K L (_root_.UniversalEnvelopingAlgebra.ι K x) =
       SymmetricAlgebra.ι K (center K L) (centerDerivedEquiv K L x).1 ⊗ₜ[K] (1 : UD) +
         (1 : SZ) ⊗ₜ[K] _root_.UniversalEnvelopingAlgebra.ι K (centerDerivedEquiv K L x).2 := by
   rw [reductiveEnveloping, envelopingEquivOfIsCompl_ι, centerDerivedEquiv_def]
 
-/-- The `simp`-normal form of `reductiveEnveloping_ι`, stated for the canonical generators as
-`simp` writes them: `ι K x` unfolds to `mkAlgHom K L (TensorAlgebra.ι K x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`reductiveEnveloping_ι`, stated for the canonical
+generators as {tactic}`simp` writes them: {lean}`ι K x` unfolds to
+{lean}`mkAlgHom K L (TensorAlgebra.ι K x)`. -/
 @[simp]
 theorem reductiveEnveloping_ι' (x : L) :
     reductiveEnveloping K L (_root_.UniversalEnvelopingAlgebra.mkAlgHom K L (TensorAlgebra.ι K x)) =
@@ -101,7 +115,7 @@ theorem reductiveEnveloping_ι' (x : L) :
           (TensorAlgebra.ι K (centerDerivedEquiv K L x).2) := by
   simpa only [_root_.UniversalEnvelopingAlgebra.ι_apply] using reductiveEnveloping_ι K L x
 
-/-- On the inclusion of the centre, `reductiveEnveloping` is the inverse abelian comparison
+/-- On the inclusion of the centre, {name}`reductiveEnveloping` is the inverse abelian comparison
 tensored with one. -/
 @[simp]
 theorem _root_.UniversalEnvelopingAlgebra.reductiveEnveloping_map_incl_center
@@ -110,15 +124,16 @@ theorem _root_.UniversalEnvelopingAlgebra.reductiveEnveloping_map_incl_center
       (symmetricAlgebraEquiv K (center K L)).symm a ⊗ₜ[K] (1 : UD) :=
   envelopingEquivOfIsCompl_map_incl_left _ _ _ _ a
 
-/-- On the inclusion of the derived ideal, `reductiveEnveloping` is one tensored with the
+/-- On the inclusion of the derived ideal, {name}`reductiveEnveloping` is one tensored with the
 element. -/
 @[simp]
 theorem _root_.UniversalEnvelopingAlgebra.reductiveEnveloping_map_incl_derivedSeries (u : UD) :
     reductiveEnveloping K L (map K (derivedSeries K L 1).incl u) = (1 : SZ) ⊗ₜ[K] u :=
   envelopingEquivOfIsCompl_map_incl_right _ _ _ _ u
 
-/-- The inverse of `reductiveEnveloping` sends a pure tensor `a ⊗ u` to the product of the images
-of `a` and `u` under the inclusions of the centre and of the derived ideal. -/
+/-- The inverse of {name}`reductiveEnveloping` sends a pure tensor $`a \otimes u` to the product of
+the images of {lean}`a` and {lean}`u` under the inclusions of the centre and of the derived ideal.
+-/
 @[simp]
 theorem _root_.UniversalEnvelopingAlgebra.reductiveEnveloping_symm_tmul (a : SZ) (u : UD) :
     (reductiveEnveloping K L).symm (a ⊗ₜ[K] u) =
@@ -134,9 +149,9 @@ variable {K : Type u} {L : Type v} {L' : Type w} [Field K] [CharZero K] [LieRing
   [LieAlgebra K L] [FiniteDimensional K L] [HasCentralRadical K L] [LieRing L']
   [LieAlgebra K L'] [FiniteDimensional K L'] [HasCentralRadical K L']
 
-/-- `reductiveEnveloping` is natural for Lie maps sending the centre into the centre: such a map
-acts on `Sym(z(L))` through its restriction to the centres and on `U([L, L])` through its
-restriction to the derived ideals. -/
+/-- {name}`reductiveEnveloping` is natural for Lie maps sending the centre into the centre: such a
+map acts on $`\operatorname{Sym}(z(L))` through its restriction to the centres and on $`U([L, L])`
+through its restriction to the derived ideals. -/
 theorem reductiveEnveloping_naturality (f : L →ₗ⁅K⁆ L')
     (hf : ∀ z ∈ center K L, f z ∈ center K L') :
     (Algebra.TensorProduct.map
@@ -159,21 +174,22 @@ local notation "SZ" => SymmetricAlgebra K (center K L)
 local notation "ZD" => Subalgebra.center K UD
 
 /-- The center of the enveloping algebra of a reductive Lie algebra:
-`Z(U(L)) ≃ Sym(z(L)) ⊗ Z(U([L, L]))`, `centerEquivOfIsCompl` for the central/derived splitting.
-See `reductiveCenterEquiv_inclusion` for the inclusion square. -/
+$`Z(U(L)) \simeq \operatorname{Sym}(z(L)) \otimes Z(U([L, L]))`, {name}`centerEquivOfIsCompl` for
+the central/derived splitting. See {forward}`reductiveCenterEquiv_inclusion` for the inclusion
+square. -/
 noncomputable def reductiveCenterEquiv : Subalgebra.center K UL ≃ₐ[K] SZ ⊗[K] ZD :=
   centerEquivOfIsCompl K (center K L) (derivedSeries K L 1) (isCompl_center_derivedSeries K L)
 
-/-- The definition of `reductiveCenterEquiv`, for use outside this module. -/
+/-- The definition of {name}`reductiveCenterEquiv`, for use outside this module. -/
 theorem reductiveCenterEquiv_def :
     reductiveCenterEquiv K L =
       centerEquivOfIsCompl K (center K L) (derivedSeries K L 1)
         (isCompl_center_derivedSeries K L) :=
   (rfl)
 
-/-- `reductiveCenterEquiv` is the centre comparison `productCenterEquiv` of `z(L) × [L, L]`
-through the isomorphism `Z(U(L)) ≃ Z(U(z(L) × [L, L]))` induced by the central/derived
-splitting `centerDerivedEquiv`. -/
+/-- {name}`reductiveCenterEquiv` is the centre comparison {name}`productCenterEquiv` of
+$`z(L) \times [L, L]` through the isomorphism $`Z(U(L)) \simeq Z(U(z(L) \times [L, L]))` induced by
+the central/derived splitting {name}`centerDerivedEquiv`. -/
 theorem reductiveCenterEquiv_eq_centerCongr_trans :
     reductiveCenterEquiv K L =
       (Subalgebra.centerCongr (mapEquiv K (centerDerivedEquiv K L))).trans
@@ -181,15 +197,16 @@ theorem reductiveCenterEquiv_eq_centerCongr_trans :
   rw [reductiveCenterEquiv_def, centerDerivedEquiv_def]
   exact centerEquivOfIsCompl_def _ _ _ _
 
-/-- The value of `reductiveCenterEquiv` through the splitting `L ≃ z(L) × [L, L]`. -/
+/-- The value of {name}`reductiveCenterEquiv` through the splitting $`L \simeq z(L) \times [L, L]`.
+-/
 theorem reductiveCenterEquiv_apply (z : Subalgebra.center K UL) :
     reductiveCenterEquiv K L z =
       productCenterEquiv K (center K L) (derivedSeries K L 1)
         (Subalgebra.centerCongr (mapEquiv K (centerDerivedEquiv K L)) z) := by
   rw [reductiveCenterEquiv_eq_centerCongr_trans, AlgEquiv.trans_apply]
 
-/-- The inverse of `reductiveCenterEquiv`, carried to `Z(U(z(L) × [L, L]))` by the splitting
-`L ≃ z(L) × [L, L]`, is the inverse of `productCenterEquiv`. -/
+/-- The inverse of {name}`reductiveCenterEquiv`, carried to $`Z(U(z(L) \times [L, L]))` by the
+splitting $`L \simeq z(L) \times [L, L]`, is the inverse of {name}`productCenterEquiv`. -/
 theorem centerCongr_reductiveCenterEquiv_symm_apply (t : SZ ⊗[K] ZD) :
     Subalgebra.centerCongr (mapEquiv K (centerDerivedEquiv K L))
         ((reductiveCenterEquiv K L).symm t) =
@@ -197,16 +214,18 @@ theorem centerCongr_reductiveCenterEquiv_symm_apply (t : SZ ⊗[K] ZD) :
   rw [reductiveCenterEquiv_eq_centerCongr_trans, AlgEquiv.symm_trans_apply,
     AlgEquiv.apply_symm_apply]
 
-/-- The inclusion square of `reductiveCenterEquiv`: followed by `id ⊗ val`, it is
-`reductiveEnveloping` on the underlying central element. -/
+/-- The inclusion square of {name}`reductiveCenterEquiv`: followed by
+$`\operatorname{id} \otimes \operatorname{val}`, it is {name}`reductiveEnveloping` on the underlying
+central element. -/
 @[simp]
 theorem reductiveCenterEquiv_inclusion (z : Subalgebra.center K UL) :
     Algebra.TensorProduct.map (AlgHom.id K SZ) (ZD).val (reductiveCenterEquiv K L z) =
       reductiveEnveloping K L (z : UL) :=
   centerEquivOfIsCompl_inclusion _ _ _ _ z
 
-/-- The inverse of `reductiveCenterEquiv` on a pure tensor `a ⊗ c` with `c` central is the product
-of the images of `a` and `c` under the inclusions of the centre and of the derived ideal. -/
+/-- The inverse of {name}`reductiveCenterEquiv` on a pure tensor $`a \otimes c` with {lean}`c`
+central is the product of the images of {lean}`a` and {lean}`c` under the inclusions of the centre
+and of the derived ideal. -/
 @[simp]
 theorem reductiveCenterEquiv_symm_tmul (a : SZ) (c : ZD) :
     ((reductiveCenterEquiv K L).symm (a ⊗ₜ[K] c) : UL) =

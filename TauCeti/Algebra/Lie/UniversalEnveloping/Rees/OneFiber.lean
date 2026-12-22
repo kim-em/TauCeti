@@ -8,22 +8,25 @@ module
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.Functoriality
 public import TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.UnitFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PBW Rees fibre at one
 
 Specializing the PBW deformation parameter to one recovers the universal enveloping algebra.
-We give both the quotient by the central two-sided ideal `(t - 1)` and the actual tensor
-base change along evaluation `R[t] → R` at one. The comparison sends `j(x)` to `ι(x)`;
-its inverse sends `ι(x)` to the specialized Rees generator.
+We give both the quotient by the central two-sided ideal $`(t - 1)` and the actual tensor
+base change along evaluation $`R[t] \to R` at one. The comparison sends $`j(x)` to $`\iota(x)`;
+its inverse sends $`\iota(x)` to the specialized Rees generator.
 
 These comparisons require neither freeness of the Lie algebra nor a characteristic hypothesis.
 They use the exhaustive PBW filtration. They are natural with respect to Lie algebra
-homomorphisms via `reesMap`.
+homomorphisms via {forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`reesMap`.
 
 ## References
 
-* J. Dixmier, *Enveloping Algebras*, for the Rees construction of a filtered enveloping algebra.
+* J. Dixmier, _Enveloping Algebras_, for the Rees construction of a filtered enveloping algebra.
 -/
 
 public section
@@ -39,7 +42,7 @@ variable (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L]
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
-/-- The quotient of the PBW Rees algebra by `t - 1` is the enveloping algebra. -/
+/-- The quotient of the PBW Rees algebra by $`t - 1` is the enveloping algebra. -/
 noncomputable def quotientReesParameterSubOneEquiv :
     (reesAlgebra R L ⧸ (Ideal.span {reesParameter R L - 1})) ≃ₐ[R] U :=
   coeffSubalgebra.quotientSpanXSubOneEquiv (pbwFiltration R L)
@@ -91,13 +94,14 @@ section Functoriality
 
 variable {L} {M : Type w} [LieRing M] [LieAlgebra R M]
 
-/-- Naturality of `quotientReesParameterSubOneEquiv` on quotient classes under `reesMap`. -/
+/-- Naturality of {name}`quotientReesParameterSubOneEquiv` on quotient classes under
+{name}`reesMap`. -/
 theorem quotientReesParameterSubOneEquiv_mk_reesMap (f : L →ₗ⁅R⁆ M) (p : reesAlgebra R L) :
     quotientReesParameterSubOneEquiv R M (Ideal.Quotient.mk _ (reesMap R f p)) =
       map R f (quotientReesParameterSubOneEquiv R L (Ideal.Quotient.mk _ p)) := by
   simp [coeffSubalgebra.evalOne_eq_eval]
 
-/-- Naturality of the tensor-product `t = 1` fibre `reesOneFiberEquiv`. -/
+/-- Naturality of the tensor-product $`t = 1` fibre {name}`reesOneFiberEquiv`. -/
 @[simp]
 theorem reesOneFiberEquiv_map (f : L →ₗ⁅R⁆ M) :
     letI := Algebra.compHom R (Polynomial.evalRingHom (1 : R))

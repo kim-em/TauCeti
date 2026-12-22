@@ -14,17 +14,19 @@ import TauCeti.Algebra.Module.Injective.Reflexive
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.LocalRing.Quotient
 
+set_option doc.verso true
+
 /-!
 # Reflexivity over truncated discrete valuation rings
 
-Every module over `R ⧸ 𝔪 ^ k`, for a discrete valuation ring `R` with maximal ideal `𝔪`, is
-reflexive exactly when it is finitely generated. The converse to finite-module biduality uses
-self-injectivity and the nilpotence of the maximal ideal of the quotient. This gives a
-finiteness criterion for cohomology under biduality with truncated coefficients.
+Every module over $`R / \mathfrak{m}^k`, for a discrete valuation ring $`R` with maximal ideal
+$`\mathfrak{m}`, is reflexive exactly when it is finitely generated. The converse to finite-module
+biduality uses self-injectivity and the nilpotence of the maximal ideal of the quotient. This gives
+a finiteness criterion for cohomology under biduality with truncated coefficients.
 
 ## References
 
-* D. Hansen, T. Kaletha and J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*,
+* D. Hansen, T. Kaletha and J. Weinstein, _On the Kottwitz conjecture for local shtuka spaces_,
   Forum Math. Pi 10 (2022), Lemma B.1.1.
 -/
 

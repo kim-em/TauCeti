@@ -28,7 +28,8 @@ automorphism exchanging $`n^+` and $`n^-`, proves local nilpotence of $`ad e_i` 
 establishes the direct-sum triangular decomposition
 $`\mathfrak{g} = n^- \oplus \mathfrak{h} \oplus n^+` together with the intersection formula
 $`[\mathfrak{g}, \mathfrak{g}] \cap \mathfrak{h} = \operatorname{cartanElement}(R)(\operatorname{corootSpan}(R))`
-via the principal $`\mathbb{Z}`-grading into `LieAlgebra.loopAlgebra K ℤ (PresentedLieAlgebra R)`.
+via the principal $`\mathbb{Z}`-grading into {name}`LieAlgebra.loopAlgebra` $`K` $`\mathbb{Z}`
+({name}`TauCeti.KacMoody.PresentedLieAlgebra` $`R`).
 
 The Chevalley involution construction closely follows
 {name (full := TauCeti.serreChevalleyInvolution)}`serreChevalleyInvolution` in
@@ -44,11 +45,12 @@ from {module}`TauCeti.Algebra.Lie.Presentation.Serre.Triangular` along
 
 * {forward}`TauCeti.KacMoody.positiveSubalgebra`, {forward}`TauCeti.KacMoody.negativeSubalgebra`,
   and {forward}`TauCeti.KacMoody.cartanSubalgebra`: the Lie subalgebras $`n^+`, $`n^-`, and
-  $`\mathfrak{h}` of `TauCeti.KacMoody.PresentedLieAlgebra R`, together with the linear equivalence
-  `TauCeti.KacMoody.cartanEquiv : H ≃ₗ[K] cartanSubalgebra R` when
+  $`\mathfrak{h}` of {name}`TauCeti.KacMoody.PresentedLieAlgebra` $`R`, together with the
+  $`K`-linear equivalence {forward}`TauCeti.KacMoody.cartanEquiv` from $`H` to
+  {forward}`TauCeti.KacMoody.cartanSubalgebra` $`R` when
   $`\operatorname{cartanElement}(R)` is injective.
 * {forward}`TauCeti.KacMoody.chevalleyInvolution`: the involutive automorphism $`x \mapsto -x`,
-  $`e_i \mapsto -f_i`, $`f_i \mapsto -e_i` of `TauCeti.KacMoody.PresentedLieAlgebra R`.
+  $`e_i \mapsto -f_i`, $`f_i \mapsto -e_i` of {name}`TauCeti.KacMoody.PresentedLieAlgebra` $`R`.
 * {forward}`TauCeti.KacMoody.triangularEquiv`: the direct-sum triangular linear equivalence from
   {forward_lean (ns := TauCeti.KacMoody)}`negativeSubalgebra R × cartanSubalgebra R × positiveSubalgebra R`
   to {name (full := TauCeti.KacMoody.PresentedLieAlgebra)}`PresentedLieAlgebra` $`R` over $`K`.

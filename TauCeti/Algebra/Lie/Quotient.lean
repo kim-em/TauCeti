@@ -9,68 +9,82 @@ public import Mathlib.Algebra.Lie.Quotient
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Algebra.Lie.Abelian
 import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms from quotients by Lie ideals
 
 Mathlib equips the quotient of a Lie algebra by a Lie ideal with its Lie algebra structure and
-provides the quotient homomorphism `LieIdeal.mkQ`, its surjectivity, and its kernel. This file
+provides the quotient homomorphism {name}`LieIdeal.mkQ`, its surjectivity, and its kernel. This file
 gives its universal property: a homomorphism killing the ideal factors uniquely through the
 quotient. A Lie subalgebra complementary to the ideal is isomorphic to the quotient. For a
 surjective homomorphism, the induced map from the quotient by its kernel is an isomorphism, which
 is the first isomorphism theorem.
 
-These declarations live in the root `LieIdeal` and `LieHom` namespaces, extending Mathlib's API
-and supporting receiver notation on the ideal and the homomorphism. For quotients of Lie modules,
-`LieSubmodule.Quotient.coe_mk'` identifies the underlying linear map of the quotient map with the
-quotient map of submodules.
+These declarations live in the root {name}`LieIdeal` and {name}`LieHom` namespaces, extending
+Mathlib's API and supporting receiver notation on the ideal and the homomorphism. For quotients of
+Lie modules, {forward}`LieSubmodule.Quotient.coe_mk'` identifies the underlying linear map of the
+quotient map with the quotient map of submodules.
 
 The functorial quotient-map and central-kernel API is adapted from
-`Mei/Algebra/Lie/Quotient/Map.lean`, copyright (c) 2026 Mei contributors,
-at commit `7f1e4c7714fb020473694755ad8748c8f15d0e7f`:
+[Mei/Algebra/Lie/Quotient/Map.lean][Map], copyright (c) 2026 Mei contributors, at commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7]:
 https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Algebra/Lie/Quotient/Map.lean
 
 ## Main definitions
 
-* `LieIdeal.quotEquivOfEq`: the Lie equivalence between quotients by equal ideals.
-* `LieIdeal.liftQ`: the homomorphism `L ⧸ I →ₗ⁅R⁆ L'` induced by a homomorphism
-  `L →ₗ⁅R⁆ L'` whose kernel contains `I`.
-* `LieIdeal.factor`: the transition `L ⧸ I →ₗ⁅R⁆ L ⧸ J` between the quotients by nested ideals
-  `I ≤ J`.
-* `LieIdeal.quotientEquivOfIsCompl`: the isomorphism `L ⧸ I ≃ₗ⁅R⁆ S` for a Lie subalgebra `S`
-  complementary to `I`.
-* `LieHom.quotKerEquivOfSurjective`: the first isomorphism theorem, identifying the quotient of
-  `L` by the kernel of a surjective homomorphism with its target.
-* `LieModuleHom.quotKerEquivOfSurjective`: the same for a surjective homomorphism of Lie modules.
-* `LieSubmodule.quotEquivOfEq`: the equivalence between quotients of a Lie module by equal
+* {forward}`LieIdeal.quotEquivOfEq`: the Lie equivalence between quotients by equal ideals.
+* {forward}`LieIdeal.liftQ`: the $`R`-Lie algebra homomorphism from $`L / I` to $`L'` induced by
+  an $`R`-Lie algebra homomorphism from $`L` to $`L'` whose kernel contains $`I`.
+* {forward}`LieIdeal.factor`: the transition an $`R`-Lie algebra homomorphism from $`L / I` to
+  $`L / J` between the quotients by nested ideals $`I \le J`.
+* {forward}`LieIdeal.quotientEquivOfIsCompl`: the $`R`-Lie algebra isomorphism from $`L / I` to
+  $`S` for a Lie subalgebra $`S` complementary to $`I`.
+* {forward}`LieHom.quotKerEquivOfSurjective`: the first isomorphism theorem, identifying the
+  quotient of $`L` by the kernel of a surjective homomorphism with its target.
+* {forward}`LieModuleHom.quotKerEquivOfSurjective`: the same for a surjective homomorphism of Lie
+  modules.
+* {forward}`LieSubmodule.quotEquivOfEq`: the equivalence between quotients of a Lie module by equal
   submodules.
 
 ## Main results
 
-* `LieIdeal.liftQ_mkQ`: the lifted homomorphism restricts to the original one along the quotient
-  map.
-* `LieIdeal.coe_liftQ`: the lifted homomorphism is `Submodule.liftQ` of the underlying linear map.
-* `LieIdeal.liftQ_injective_iff` and `LieIdeal.liftQ_surjective_iff`: the lifted homomorphism is
-  injective exactly when the ideal exhausts the kernel, and surjective exactly when the original
-  homomorphism is.
-* `LieIdeal.lieHom_qext`: two homomorphisms from the quotient are equal when they agree after the
+* {forward}`LieIdeal.liftQ_mkQ`: the lifted homomorphism restricts to the original one along the
   quotient map.
-* `LieIdeal.eq_liftQ`: the lifted homomorphism is the unique such factorization.
-* `LieIdeal.ker_liftQ_mkQ`: for ideals `J ≤ I`, the kernel of `L ⧸ J → L ⧸ I` is the image of `I`.
-* `LieIdeal.factor_refl`, `LieIdeal.factor_comp` and `LieIdeal.factor_surjective`: the transitions
-  between nested quotients are the identity at equal ideals, compose, and are surjective.
-* `LieIdeal.coe_mkQ`: the linear map underlying `LieIdeal.mkQ` is the quotient map of submodules.
-* `LieSubmodule.Quotient.coe_mk'`: the same for the quotient map of a Lie module.
-* `LieIdeal.mkQ_comp_incl_surjective_iff`: a Lie subalgebra `P` maps onto `L ⧸ I` exactly when
-  `I + P = L`.
-* `LieIdeal.ker_mkQ_comp_incl`: the kernel of `P → L ⧸ I` is the ideal `I ∩ P` of `P`.
-* `LieIdeal.isCompl_map_incl`: a complement of `I ∩ P` inside a supplement `P` of `I` is a
-  complement of `I` in `L`.
+* {forward}`LieIdeal.coe_liftQ`: the lifted homomorphism is {name}`Submodule.liftQ` of the
+  underlying linear map.
+* {forward}`LieIdeal.liftQ_injective_iff` and {forward}`LieIdeal.liftQ_surjective_iff`: the lifted
+  homomorphism is injective exactly when the ideal exhausts the kernel, and surjective exactly when
+  the original homomorphism is.
+* {forward}`LieIdeal.lieHom_qext`: two homomorphisms from the quotient are equal when they agree
+  after the quotient map.
+* {forward}`LieIdeal.eq_liftQ`: the lifted homomorphism is the unique such factorization.
+* {forward}`LieIdeal.ker_liftQ_mkQ`: for ideals $`J \le I`, the kernel of $`L / J \to L / I` is the
+  image of $`I`.
+* {forward}`LieIdeal.factor_refl`, {forward}`LieIdeal.factor_comp` and
+  {forward}`LieIdeal.factor_surjective`: the transitions between nested quotients are the identity
+  at equal ideals, compose, and are surjective.
+* {forward}`LieIdeal.coe_mkQ`: the linear map underlying {name}`LieIdeal.mkQ` is the quotient map of
+  submodules.
+* {forward}`LieSubmodule.Quotient.coe_mk'`: the same for the quotient map of a Lie module.
+* {forward}`LieIdeal.mkQ_comp_incl_surjective_iff`: a Lie subalgebra $`P` maps onto $`L / I` exactly
+  when $`I + P = L`.
+* {forward}`LieIdeal.ker_mkQ_comp_incl`: the kernel of $`P \to L / I` is the ideal $`I \cap P` of
+  $`P`.
+* {forward}`LieIdeal.isCompl_map_incl`: a complement of $`I \cap P` inside a supplement $`P` of $`I`
+  is a complement of $`I` in $`L`.
 
-The transitions `LieIdeal.factor` and their lemmas are adapted from
-`Mei/Algebra/Lie/Quotient/Map.lean` in
+The transitions {forward}`LieIdeal.factor` and their lemmas are adapted from
+[Mei/Algebra/Lie/Quotient/Map.lean][Map-2] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Algebra/Lie/Quotient/Map.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
+[Map-2]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/Lie/Quotient/Map.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -81,7 +95,7 @@ variable {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L']
 variable (I : LieIdeal R L)
 
 /-- Quotienting by equal Lie ideals gives equivalent Lie algebras, refining
-`Submodule.quotEquivOfEq` by retaining the Lie bracket. -/
+{name}`Submodule.quotEquivOfEq` by retaining the Lie bracket. -/
 def quotEquivOfEq (J : LieIdeal R L) (h : I = J) : (L ⧸ I) ≃ₗ⁅R⁆ L ⧸ J where
   __ := Submodule.quotEquivOfEq I.toSubmodule J.toSubmodule (congrArg LieSubmodule.toSubmodule h)
   map_lie' {x y} := by
@@ -104,8 +118,8 @@ theorem quotEquivOfEq_symm_mk (J : LieIdeal R L) (h : I = J) (x : L) :
   apply (I.quotEquivOfEq J h).injective
   simp
 
-/-- The homomorphism `L ⧸ I →ₗ⁅R⁆ L'` induced by a homomorphism `f : L →ₗ⁅R⁆ L'` whose kernel
-contains the ideal `I`. -/
+/-- The homomorphism {lean}`L ⧸ I →ₗ⁅R⁆ L'` induced by a homomorphism {lean}`f : L →ₗ⁅R⁆ L'` whose
+kernel contains the ideal {lean}`I`. -/
 def liftQ (f : L →ₗ⁅R⁆ L') (h : I ≤ f.ker) : L ⧸ I →ₗ⁅R⁆ L' where
   __ := LieSubmodule.toSubmodule I |>.liftQ (f : L →ₗ[R] L') h
   map_lie' {x y} := by
@@ -113,13 +127,13 @@ def liftQ (f : L →ₗ⁅R⁆ L') (h : I ≤ f.ker) : L ⧸ I →ₗ⁅R⁆ L' 
     induction y using Quotient.inductionOn with | _ y
     exact f.map_lie x y
 
-/-- The induced homomorphism on the quotient sends the class of `x` to `f x`. -/
+/-- The induced homomorphism on the quotient sends the class of {lean}`x` to {lean}`f x`. -/
 @[simp]
 theorem liftQ_apply (f : L →ₗ⁅R⁆ L') (h : I ≤ f.ker) (x : L) :
     I.liftQ f h (LieSubmodule.Quotient.mk x) = f x := (rfl)
 
-/-- The linear map underlying the induced homomorphism on the quotient is `Submodule.liftQ` of
-the linear map underlying `f`. -/
+/-- The linear map underlying the induced homomorphism on the quotient is {name}`Submodule.liftQ` of
+the linear map underlying {lean}`f`. -/
 theorem coe_liftQ (f : L →ₗ⁅R⁆ L') (h : I ≤ f.ker) :
     ((I.liftQ f h : L ⧸ I →ₗ⁅R⁆ L') : L ⧸ I →ₗ[R] L') =
       (LieSubmodule.toSubmodule I).liftQ (f : L →ₗ[R] L')
@@ -151,7 +165,7 @@ theorem liftQ_mkQ (f : L →ₗ⁅R⁆ L') (h : I ≤ f.ker) : (I.liftQ f h).com
   ext x
   simp
 
-/-- Two homomorphisms out of `L ⧸ I` that agree after composition with the quotient map are
+/-- Two homomorphisms out of $`L / I` that agree after composition with the quotient map are
 equal. -/
 @[ext high]
 theorem lieHom_qext {g₁ g₂ : L ⧸ I →ₗ⁅R⁆ L'} (h : ∀ x : L, g₁ (I.mkQ x) = g₂ (I.mkQ x)) :
@@ -160,14 +174,14 @@ theorem lieHom_qext {g₁ g₂ : L ⧸ I →ₗ⁅R⁆ L'} (h : ∀ x : L, g₁ 
   exact LinearMap.congr_fun <|
     Submodule.quot_hom_ext I.toSubmodule g₁.toLinearMap g₂.toLinearMap fun x => h x
 
-/-- The factorization of `LieIdeal.liftQ` is the only one: a homomorphism out of `L ⧸ I`
-restricting to `f` along the quotient map is `I.liftQ f h`. -/
+/-- The factorization of {name}`LieIdeal.liftQ` is the only one: a homomorphism out of $`L / I`
+restricting to {lean}`f` along the quotient map is {lean}`I.liftQ f h`. -/
 theorem eq_liftQ {f : L →ₗ⁅R⁆ L'} {h : I ≤ f.ker} {g : L ⧸ I →ₗ⁅R⁆ L'}
     (hg : ∀ x : L, g (I.mkQ x) = f x) : g = I.liftQ f h :=
   I.lieHom_qext fun x => by rw [hg]; simp
 
-/-- For ideals `J ≤ I`, the kernel of the induced map `L ⧸ J → L ⧸ I` is the image of `I` in
-`L ⧸ J`. -/
+/-- For ideals $`J \le I`, the kernel of the induced map $`L / J \to L / I` is the image of
+{lean}`I` in $`L / J`. -/
 theorem ker_liftQ_mkQ {J : LieIdeal R L} (h : J ≤ I.mkQ.ker) :
     (J.liftQ I.mkQ h).ker = I.map J.mkQ := by
   rw [← LieSubmodule.toSubmodule_inj, LieHom.ker_toSubmodule, coe_liftQ, Submodule.ker_liftQ,
@@ -178,7 +192,7 @@ theorem ker_liftQ_mkQ {J : LieIdeal R L} (h : J ≤ I.mkQ.ker) :
 theorem coe_mkQ : (I.mkQ : L →ₗ[R] L ⧸ I) = I.toSubmodule.mkQ := (rfl)
 
 /-- The transition from the quotient by a smaller ideal to the quotient by a larger ideal. This is
-the Lie algebra analogue of `Submodule.factor`. -/
+the Lie algebra analogue of {name}`Submodule.factor`. -/
 def factor {I J : LieIdeal R L} (h : I ≤ J) : L ⧸ I →ₗ⁅R⁆ L ⧸ J :=
   I.liftQ J.mkQ (by rwa [mkQ_ker])
 
@@ -214,8 +228,8 @@ section Supplement
 
 variable {P : LieSubalgebra R L}
 
-/-- A Lie subalgebra `P` maps onto the quotient `L ⧸ I` exactly when it supplements the ideal
-`I`, in the sense that `I + P = L`. -/
+/-- A Lie subalgebra {lean}`P` maps onto the quotient $`L / I` exactly when it supplements the ideal
+{lean}`I`, in the sense that $`I + P = L`. -/
 theorem mkQ_comp_incl_surjective_iff :
     Function.Surjective (I.mkQ.comp P.incl) ↔ Codisjoint I.toSubmodule P.toSubmodule := by
   -- As a function, `P → L ⧸ I` is the restriction of the quotient map of submodules to `P`.
@@ -225,8 +239,8 @@ theorem mkQ_comp_incl_surjective_iff :
   rw [hfun, LinearMap.surjective_domRestrict_iff I.toSubmodule.mkQ_surjective,
     Submodule.ker_mkQ, codisjoint_comm]
 
-/-- The kernel of the map `P → L ⧸ I` induced by a Lie subalgebra `P` is the ideal `I ∩ P` of
-`P`. -/
+/-- The kernel of the map $`P \to L / I` induced by a Lie subalgebra {lean}`P` is the ideal
+$`I \cap P` of {lean}`P`. -/
 @[simp]
 theorem ker_mkQ_comp_incl : (I.mkQ.comp P.incl).ker = I.comap P.incl := by
   ext x
@@ -238,30 +252,30 @@ section IsCompl
 
 variable (S : LieSubalgebra R L) (h : IsCompl I.toSubmodule S.toSubmodule)
 
-/-- A Lie subalgebra `S` complementary to a Lie ideal `I` is isomorphic to the quotient `L ⧸ I`,
-the class of `x : S` corresponding to `x`. This is the Lie algebra version of
-`Submodule.quotientEquivOfIsCompl`, which is its underlying linear equivalence
-(`LieIdeal.toLinearEquiv_quotientEquivOfIsCompl`). -/
+/-- A Lie subalgebra {lean}`S` complementary to a Lie ideal {lean}`I` is isomorphic to the quotient
+$`L / I`, the class of $`x : S` corresponding to $`x`. This is the Lie algebra version of
+{name}`Submodule.quotientEquivOfIsCompl`, which is its underlying linear equivalence
+({forward}`LieIdeal.toLinearEquiv_quotientEquivOfIsCompl`). -/
 noncomputable def quotientEquivOfIsCompl : (L ⧸ I) ≃ₗ⁅R⁆ S :=
   (LieEquiv.ofBijective (I.mkQ.comp S.incl) <| by
     convert (Submodule.quotientEquivOfIsCompl I.toSubmodule S.toSubmodule h).symm.bijective
     ext x
     simp [mkQ_apply]).symm
 
-/-- The inverse of `LieIdeal.quotientEquivOfIsCompl` sends `x : S` to its class. -/
+/-- The inverse of {name}`LieIdeal.quotientEquivOfIsCompl` sends $`x : S` to its class. -/
 @[simp]
 theorem quotientEquivOfIsCompl_symm_apply (x : S) :
     (I.quotientEquivOfIsCompl S h).symm x = LieSubmodule.Quotient.mk (x : L) := by
   simp [quotientEquivOfIsCompl]
 
-/-- `LieIdeal.quotientEquivOfIsCompl` sends the class of `x : S` to `x`. -/
+/-- {name}`LieIdeal.quotientEquivOfIsCompl` sends the class of $`x : S` to {lean}`x`. -/
 @[simp]
 theorem quotientEquivOfIsCompl_apply_mk_coe (x : S) :
     I.quotientEquivOfIsCompl S h (LieSubmodule.Quotient.mk (x : L)) = x := by
   rw [← quotientEquivOfIsCompl_symm_apply I S h, LieEquiv.apply_symm_apply]
 
-/-- The linear equivalence underlying `LieIdeal.quotientEquivOfIsCompl` is
-`Submodule.quotientEquivOfIsCompl`. -/
+/-- The linear equivalence underlying {name}`LieIdeal.quotientEquivOfIsCompl` is
+{name}`Submodule.quotientEquivOfIsCompl`. -/
 theorem toLinearEquiv_quotientEquivOfIsCompl :
     (I.quotientEquivOfIsCompl S h).toLinearEquiv =
       Submodule.quotientEquivOfIsCompl I.toSubmodule S.toSubmodule h :=
@@ -281,14 +295,14 @@ namespace LieHom
 
 variable {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L']
 
-/-- **The first isomorphism theorem** for a surjective homomorphism of Lie algebras: the quotient
+/-- *The first isomorphism theorem* for a surjective homomorphism of Lie algebras: the quotient
 by its kernel is isomorphic to the target. -/
 noncomputable def quotKerEquivOfSurjective (f : L →ₗ⁅R⁆ L') (hf : Function.Surjective f) :
     (L ⧸ f.ker) ≃ₗ⁅R⁆ L' :=
   LieEquiv.ofBijective (f.ker.liftQ f le_rfl)
     ⟨(f.ker.liftQ_injective_iff f le_rfl).2 le_rfl, (f.ker.liftQ_surjective_iff f le_rfl).2 hf⟩
 
-/-- The first isomorphism theorem sends the class of `x` to `f x`. -/
+/-- The first isomorphism theorem sends the class of {lean}`x` to {lean}`f x`. -/
 @[simp]
 theorem quotKerEquivOfSurjective_apply_mk (f : L →ₗ⁅R⁆ L') (hf : Function.Surjective f) (x : L) :
     f.quotKerEquivOfSurjective hf (LieSubmodule.Quotient.mk x) = f x := (rfl)
@@ -301,7 +315,7 @@ variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup
   [LieRingModule L M] [LieModule R L M]
 
 /-- Quotienting a Lie module by equal Lie submodules gives equivalent Lie modules, refining
-`Submodule.quotEquivOfEq` by retaining the action of `L`. -/
+{name}`Submodule.quotEquivOfEq` by retaining the action of {lean}`L`. -/
 def quotEquivOfEq (N N' : LieSubmodule R L M) (h : N = N') : (M ⧸ N) ≃ₗ⁅R,L⁆ M ⧸ N' where
   __ := Submodule.quotEquivOfEq N.toSubmodule N'.toSubmodule (congrArg LieSubmodule.toSubmodule h)
   map_lie' {x m} := by
@@ -323,7 +337,7 @@ variable {R L M N : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
   [AddCommGroup N] [Module R N] [LieRingModule L N]
 
-/-- **The first isomorphism theorem** for a surjective homomorphism of Lie modules: the quotient
+/-- *The first isomorphism theorem* for a surjective homomorphism of Lie modules: the quotient
 by its kernel is isomorphic to the target. -/
 noncomputable def quotKerEquivOfSurjective (f : M →ₗ⁅R,L⁆ N) (hf : Function.Surjective f) :
     (M ⧸ f.ker) ≃ₗ⁅R,L⁆ N :=
@@ -334,12 +348,13 @@ noncomputable def quotKerEquivOfSurjective (f : M →ₗ⁅R,L⁆ N) (hf : Funct
       -- equivalence sends the class of `m` to `f m`; both hold definitionally.
       exact f.map_lie x m }
 
-/-- The first isomorphism theorem for Lie modules sends the class of `m` to `f m`. -/
+/-- The first isomorphism theorem for Lie modules sends the class of {lean}`m` to {lean}`f m`. -/
 @[simp]
 theorem quotKerEquivOfSurjective_apply_mk (f : M →ₗ⁅R,L⁆ N) (hf : Function.Surjective f)
     (m : M) : f.quotKerEquivOfSurjective hf (LieSubmodule.Quotient.mk m) = f m := (rfl)
 
-/-- The inverse of the first isomorphism theorem for Lie modules sends `f m` to the class of `m`. -/
+/-- The inverse of the first isomorphism theorem for Lie modules sends {lean}`f m` to the class of
+{lean}`m`. -/
 @[simp]
 theorem quotKerEquivOfSurjective_symm_apply (f : M →ₗ⁅R,L⁆ N) (hf : Function.Surjective f)
     (m : M) : (f.quotKerEquivOfSurjective hf).symm (f m) = LieSubmodule.Quotient.mk m :=
@@ -351,7 +366,7 @@ namespace TauCeti
 
 variable {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L']
 
-/-- The inverse of the first isomorphism theorem sends `f x` to the class of `x`. -/
+/-- The inverse of the first isomorphism theorem sends {lean}`f x` to the class of {lean}`x`. -/
 @[simp]
 theorem _root_.LieHom.quotKerEquivOfSurjective_symm_apply (f : L →ₗ⁅R⁆ L')
     (hf : Function.Surjective f) (x : L) :
@@ -361,8 +376,9 @@ theorem _root_.LieHom.quotKerEquivOfSurjective_symm_apply (f : L →ₗ⁅R⁆ L
 
 variable (I : LieIdeal R L) {P : LieSubalgebra R L}
 
-/-- **A complement inside a supplement.** If a Lie subalgebra `P` supplements an ideal `I`, then a
-complement in `P` of the ideal `I ∩ P` of `P` is a complement of `I` in `L`. -/
+/-- *A complement inside a supplement.* If a Lie subalgebra {lean}`P` supplements an ideal
+{lean}`I`, then a complement in {lean}`P` of the ideal $`I \cap P` of {lean}`P` is a complement of
+{lean}`I` in {lean}`L`. -/
 theorem _root_.LieIdeal.isCompl_map_incl (hIP : Codisjoint I.toSubmodule P.toSubmodule)
     {J : LieSubalgebra R P} (hJ : IsCompl (I.comap P.incl).toSubmodule J.toSubmodule) :
     IsCompl I.toSubmodule (J.map P.incl).toSubmodule := by
@@ -389,7 +405,7 @@ variable {R L L' L'' : Type*} [CommRing R]
 
 variable (I : LieIdeal R L) (J : LieIdeal R L')
 
-/-- The Lie homomorphism induced on quotients by a map carrying `I` into `J`. -/
+/-- The Lie homomorphism induced on quotients by a map carrying {lean}`I` into {lean}`J`. -/
 def mapQ (f : L →ₗ⁅R⁆ L') (h : I ≤ J.comap f) : L ⧸ I →ₗ⁅R⁆ L' ⧸ J :=
   I.liftQ (J.mkQ.comp f) (by
     intro x hx
@@ -404,7 +420,7 @@ theorem toLinearMap_mapQ (f : L →ₗ⁅R⁆ L') (h : I ≤ J.comap f) :
   rw [mapQ, coe_liftQ]
   rfl
 
-/-- The induced map sends the class of `x` to the class of `f x`. -/
+/-- The induced map sends the class of {lean}`x` to the class of {lean}`f x`. -/
 @[simp]
 theorem mapQ_apply (f : L →ₗ⁅R⁆ L') (h : I ≤ J.comap f) (x : L) :
     I.mapQ J f h (LieSubmodule.Quotient.mk x) = LieSubmodule.Quotient.mk (f x) := by
@@ -479,8 +495,8 @@ theorem mapQ_id_eq_factor (h : I ≤ J) :
   intro x
   exact (I.mapQ_apply J LieHom.id h x).trans (factor_apply h x).symm
 
-/-- An ideal has central image in the quotient by `I` exactly when all its
-brackets with the ambient algebra belong to `I`. -/
+/-- An ideal has central image in the quotient by {lean}`I` exactly when all its
+brackets with the ambient algebra belong to {lean}`I`. -/
 theorem map_mkQ_le_center_iff :
     J.map I.mkQ ≤ LieAlgebra.center R (L ⧸ I) ↔ ⁅(⊤ : LieIdeal R L), J⁆ ≤ I := by
   rw [LieModule.le_max_triv_iff_bracket_eq_bot]

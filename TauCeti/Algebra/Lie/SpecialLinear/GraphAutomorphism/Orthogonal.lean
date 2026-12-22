@@ -9,27 +9,30 @@ public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism.SkewAdjoint
 public import TauCeti.Logic.Equiv.Fin.Basic
 public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.LinearAlgebra.Matrix.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The odd-dimensional type-A reversal in split orthogonal coordinates
 
-When two is invertible, the inverse signed reversal form in dimension `2 * k + 1`
-is similar to Mathlib's split type-B form `LieAlgebra.Orthogonal.JB`.
-The explicit coordinates put the middle
-vector first, followed by the lower-half vectors and their reversals. A diagonal
-change of basis gives the scalar multiple `2 * (-1)^k` of `JB`, not the identity
-Gram matrix. Thus no square root of a scalar is required.
+When two is invertible, the inverse signed reversal form in dimension $`2 \cdot k + 1` is similar to
+Mathlib's split type-B form {name}`LieAlgebra.Orthogonal.JB`. The explicit coordinates put the
+middle vector first, followed by the lower-half vectors and their reversals. A diagonal change of
+basis gives the scalar multiple $`2 \cdot (-1)^k` of {name (full := LieAlgebra.Orthogonal.JB)}`JB`,
+not the identity Gram matrix. Thus no square root of a scalar is required.
 
-With the same invertibility hypothesis, `typeAGraphSkewAdjointOrthogonalEquiv`
-constructs the resulting Lie equivalence, and `typeASpecialLinearFixedOrthogonalEquiv`
-identifies the fixed
-Lie algebra of the pinned type-`A_(2k)` graph automorphism with the native split
-orthogonal algebra. This includes `k = 0` and works over commutative rings.
+With the same invertibility hypothesis,
+{forward (full := TauCeti.typeAGraphSkewAdjointOrthogonalEquiv)}`typeAGraphSkewAdjointOrthogonalEquiv`
+constructs the resulting Lie equivalence, and
+{forward (full := TauCeti.typeASpecialLinearFixedOrthogonalEquiv)}`typeASpecialLinearFixedOrthogonalEquiv`
+identifies the fixed Lie algebra of the pinned type-$`A_{2k}` graph automorphism with the native
+split orthogonal algebra. This includes $`k = 0` and works over commutative rings.
 
-The construction adapts Robert Boyer's paired-coordinate method and equivalence
-proofs in `typeAGraphSkewAdjointSymplecticEquiv`, with a scalar similarity in odd dimension.
-See V. G. Kac, *Infinite dimensional Lie algebras*, §7.9, for diagram folding, and
-Mathlib's `LieAlgebra.Orthogonal.typeB` for the split-form convention.
+The construction adapts Robert Boyer's paired-coordinate method and equivalence proofs in the type-A
+graph skew-adjoint symplectic equivalence, with a scalar similarity in odd dimension. See V. G. Kac,
+_Infinite dimensional Lie algebras_, §7.9, for diagram folding, and Mathlib's
+{name}`LieAlgebra.Orthogonal.typeB` for the split-form convention.
 -/
 
 public section
@@ -157,8 +160,9 @@ private theorem typeAOrthogonal_sign_product (i : Fin k) :
   rw [h, pow_add, pow_mul]
   simp
 
-/-- The paired coordinates and diagonal scaling give exactly a scalar multiple of
-Mathlib's split type-B form. This is a similarity, not an isometry to `JB`. -/
+/-- The paired coordinates and diagonal scaling give exactly a scalar multiple of Mathlib's split
+type-B form. This is a similarity, not an isometry to {name (full := LieAlgebra.Orthogonal.JB)}`JB`.
+-/
 theorem typeAOrthogonalDiagonal_transpose_mul_reindex_typeAGraphConjugator_inv_mul_eq_smul_JB :
     (typeAOrthogonalDiagonal k A)ᵀ *
         reindex (typeAOrthogonalIndex k).symm (typeAOrthogonalIndex k).symm
@@ -220,7 +224,7 @@ theorem typeAOrthogonalDiagonal_inv :
     simp
 
 /-- Reindexing, diagonal conjugation and scalar similarity identify the inverse
-native type-`A_(2k)` reversal form with the split type-B Lie algebra. -/
+native type-$`A_{2k}` reversal form with the split type-B Lie algebra. -/
 noncomputable def typeAGraphSkewAdjointOrthogonalEquiv :
     skewAdjointMatricesLieSubalgebra
         (typeAGraphConjugator (2 * k) A :
@@ -279,8 +283,8 @@ theorem typeAGraphSkewAdjointOrthogonalEquiv_symm_apply_val
   simp [-typeAOrthogonalDiagonal_inv, mul_assoc,
     ← mul_assoc (typeAOrthogonalDiagonal k A), Matrix.mul_nonsing_inv _ hP]
 
-/-- The fixed algebra of the pinned type-`A_(2k)` graph automorphism is the
-split orthogonal Lie algebra in dimension `2 * k + 1`. -/
+/-- The fixed algebra of the pinned type-$`A_{2k}` graph automorphism is the
+split orthogonal Lie algebra in dimension $`2 \cdot k + 1`. -/
 noncomputable def typeASpecialLinearFixedOrthogonalEquiv :
     (typeASpecialLinearGraphAutomorphism (2 * k) A).toLieHom.fixedSubalgebra ≃ₗ⁅A⁆
       LieAlgebra.Orthogonal.typeB (Fin k) A :=

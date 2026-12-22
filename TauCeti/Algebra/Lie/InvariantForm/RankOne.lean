@@ -28,8 +28,9 @@ $`H \in t` rotates by the angle $`\alpha(H)`:
 
 $`[H, x] = \alpha(H) y`,  $`[H, y] = -\alpha(H) x`.
 
-These are the bases $`v, J v` of the root planes `TauCeti.IsRootPlane B t α E J`. This file shows
-that a root pair with $`\alpha \ne 0` and $`x \ne 0` spans, together with $`Z = [x, y]`, a copy of
+These are the bases $`v, J v` of the root planes $`E` with rotation $`J`
+({name}`TauCeti.IsRootPlane`). This file shows that a root pair with $`\alpha \ne 0` and
+$`x \ne 0` spans, together with $`Z = [x, y]`, a copy of
 $`\operatorname{so}(3)`, the Lie algebra of $`\operatorname{SO}(3)` and of $`\operatorname{SU}(2)`:
 
 * $`Z` commutes with $`t` ({name}`TauCeti.lie_lie_eq_zero_of_lie_eq_smul`), so it lies in $`t`

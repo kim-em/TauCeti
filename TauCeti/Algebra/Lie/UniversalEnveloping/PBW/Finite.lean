@@ -10,6 +10,8 @@ public import TauCeti.Data.List.MonomialWord
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 public import TauCeti.LinearAlgebra.Multilinear.Span
 
+set_option doc.verso true
+
 /-!
 # Finite images of enveloping algebras from monic relations
 
@@ -24,8 +26,8 @@ for two-sided quotients by noncentral monic relations.
 
 ## References
 
-* N. Jacobson, *Lie Algebras*, Chapter V (PBW).
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2.
+* N. Jacobson, _Lie Algebras_, Chapter V (PBW).
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2.
 -/
 
 public section
@@ -43,8 +45,8 @@ section PowerProducts
 
 variable {A : Type x} [Semiring A] [Algebra R A]
 
-/-- The ordered PBW monomial of the ordered monomial word of `c` is the ordered product
-`X₁^{c₁} ⋯ X_n^{c_n}` of generator powers. -/
+/-- The ordered PBW monomial of the ordered monomial word of {lean}`c` is the ordered product
+$`X_1^{c_1} \cdots X_n^{c_n}` of generator powers. -/
 theorem pbwMonomial_monomialWord {n : ℕ} (e : Fin n → L) (c : Fin n → ℕ) :
     pbwMonomial R L e (monomialWord c) =
       ((List.finRange n).map fun i ↦
@@ -58,7 +60,7 @@ theorem pbwMonomial_monomialWord {n : ℕ} (e : Fin n → L) (c : Fin n → ℕ)
 
 /-- Ordered products of generator powers span every surjective image of an enveloping algebra.
 Only a spanning family of the Lie algebra and a compatible scalar action on the target are
-required; the scalars `S` need not be commutative or act by central multiplication. -/
+required; the scalars {lean}`S` need not be commutative or act by central multiplication. -/
 theorem span_range_orderedPowerProducts_eq_top (S : Type w) [Semiring S] [Module S A] [SMul R S]
     [IsScalarTower R S A] {n : ℕ} (e : Fin n → L)
     (he : Submodule.span R (Set.range e) = ⊤) (q : U →ₐ[R] A)
@@ -86,9 +88,9 @@ theorem span_range_orderedPowerProducts_eq_top (S : Type w) [Semiring S] [Module
 
 variable (S : Type w) [CommRing S] [SMul R S] [Algebra S A] [IsScalarTower R S A]
 
-/-- If the generator images satisfy monic relations `p i`, the ordered products with exponent
-of generator `i` strictly less than `(p i).natDegree` span the target. This is an explicit finite
-spanning family even when the target is noncommutative. -/
+/-- If the generator images satisfy monic relations $`p(i)`, the ordered products with exponent of
+generator $`i` strictly less than {name}`Polynomial.natDegree` of $`p(i)` span the target. This is
+an explicit finite spanning family even when the target is noncommutative. -/
 theorem span_range_bounded_orderedPowerProducts_eq_top {n : ℕ} (e : Fin n → L)
     (he : Submodule.span R (Set.range e) = ⊤) (q : U →ₐ[R] A)
     (hq : Function.Surjective q) (p : Fin n → Polynomial S)
@@ -128,8 +130,8 @@ section ModuleFinite
 variable {A : Type x} [Ring A] [Algebra R A]
 variable (S : Type w) [CommRing S] [SMul R S] [Algebra S A] [IsScalarTower R S A]
 
-/-- A surjective image of an enveloping algebra is module-finite over central scalars `S`
-if the images of a finite spanning family of the Lie algebra are integral over `S`.
+/-- A surjective image of an enveloping algebra is module-finite over central scalars {lean}`S`
+if the images of a finite spanning family of the Lie algebra are integral over {lean}`S`.
 The target algebra may be noncommutative. -/
 theorem moduleFinite_of_isIntegral_of_span_eq_top {n : ℕ} (e : Fin n → L)
     (he : Submodule.span R (Set.range e) = ⊤) (q : U →ₐ[R] A)

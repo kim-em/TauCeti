@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.SumGenerators
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.AllGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even orthogonal block in the odd orthogonal Lie algebra
 
-The isotropic block of a native type-`B` matrix is a native type-`D` matrix. The basic linear
-maps `toTypeD` and `ofTypeD` project to this block and extend it by zero.
+The isotropic block of a native type-$`B` matrix is a native type-$`D` matrix. The basic linear maps
+{forward}`LieAlgebra.Orthogonal.typeB.toTypeD` and {forward}`LieAlgebra.Orthogonal.typeB.ofTypeD`
+project to this block and extend it by zero.
 
-When multiplication by `2` is injective, `blockEquiv` separates the two short-root coordinate
-families from this block. Its inverse uses the native positive and negative short-root
-generators. This supplies the block decomposition used in the full type-`B` root basis.
+When multiplication by $`2` is injective,
+{forward (full := LieAlgebra.Orthogonal.typeB.blockEquiv)}`blockEquiv` separates the two short-root
+coordinate families from this block. Its inverse uses the native positive and negative short-root
+generators. This supplies the block decomposition used in the full type-$`B` root basis.
 
 Zero extension preserves the diagonal coordinates and identifies the difference-root and both
-sum-root families with their type-`B` counterparts. These comparison equations let the native
-type-`D` root-basis expansion be reused inside the type-`B` block.
+sum-root families with their type-$`B` counterparts. These comparison equations let the native
+type-$`D` root-basis expansion be reused inside the type-$`B` block.
 -/
 
 public section

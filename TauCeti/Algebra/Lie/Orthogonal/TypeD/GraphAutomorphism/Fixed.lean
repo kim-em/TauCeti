@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.GraphAutomorphism.Restriction
 public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 
+set_option doc.verso true
+
 /-!
 # The type-D graph fixed algebra as native type B
 

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
 
+set_option doc.verso true
+
 /-!
 # Raising closure of submodules in a minuscule weight basis
 

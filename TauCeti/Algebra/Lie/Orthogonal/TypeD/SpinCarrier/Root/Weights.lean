@@ -8,48 +8,52 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint characters of the integral type-D spin root vectors
 
-The normalized differentials of the `2n` numbered root subgroups of the integral full-weight
-type-`Dₙ` spin carrier are eigenvectors for its weight torus. The eigencharacters are the integral
-signed simple roots `TauCeti.TypeDStd.rootGeneratorWeight`, not their reductions modulo the
+The normalized differentials of the $`2n` numbered root subgroups of the integral full-weight
+type-$`D_n` spin carrier are eigenvectors for its weight torus. The eigencharacters are the integral
+signed simple roots {name}`TauCeti.TypeDStd.rootGeneratorWeight`, not their reductions modulo the
 characteristic of a value ring, so opposite roots stay distinct in characteristic two. The
 adjoint-action equation holds with values in every commutative ring, including nonreduced rings,
 without a smoothness assumption on the carrier.
 
 When the integral augmentation cotangent module is projective, the same vectors, transported
-through `Derivation.cotangentLinearEquiv`, belong to the corresponding adjoint comodule weight
+through {name}`Derivation.cotangentLinearEquiv`, belong to the corresponding adjoint comodule weight
 spaces, and those characters are nontrivial adjoint weights. This is the weight compatibility of
 the normalized differentials used in a pinning. It does not prove cotangent projectivity, that the
 root lines exhaust their weight spaces, maximality of the torus, or the existence of a Borel
 subgroup, and the carrier is not identified with an independently pinned simply connected group
-scheme of type `Dₙ`. As in the generic adjoint API, projectivity refers to the cotangent algebra's
-integer module. When stating these hypotheses over `ℤ`, give `Algebra.toModule` and
-`Ideal.instModuleCotangentOfAlgebra` local instance priority over the additive-group module.
+scheme of type $`D_n`. As in the generic adjoint API, projectivity refers to the cotangent algebra's
+integer module. When stating these hypotheses over $`\mathbb{Z}`, give {name}`Algebra.toModule` and
+{name}`Ideal.instModuleCotangentOfAlgebra` local instance priority over the additive-group module.
 
 ## Main results
 
-* `TauCeti.TypeDSpinCarrier.adDerivation_weightTorus_rootVector`: torus points act on each
+* {forward}`TauCeti.TypeDSpinCarrier.adDerivation_weightTorus_rootVector`: torus points act on each
   normalized root differential through its signed simple-root character.
-* `TauCeti.TypeDSpinCarrier.mem_adjointWeightSpace_iff`: the integral carrier's adjoint
+* {forward}`TauCeti.TypeDSpinCarrier.mem_adjointWeightSpace_iff`: the integral carrier's adjoint
   weight-space criterion in matrix coordinates, assuming cotangent projectivity.
-* `TauCeti.TypeDSpinCarrier.rootVector_mem_adjointWeightSpace`: the normalized root
+* {forward}`TauCeti.TypeDSpinCarrier.rootVector_mem_adjointWeightSpace`: the normalized root
   differentials, viewed in the cotangent dual, have their prescribed adjoint weights.
-* `TauCeti.TypeDSpinCarrier.rootGeneratorWeight_mem_nontrivialAdjointWeights`: every signed
+* {forward}`TauCeti.TypeDSpinCarrier.rootGeneratorWeight_mem_nontrivialAdjointWeights`: every signed
   simple root is a nontrivial adjoint weight.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 
-The weight-space interpretation uses `TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`,
-and the argument follows the doubled `E₆` carrier in
-`TauCeti.Algebra.Lie.E6.DoubledMinuscule.Root.Weights`. The matrix support calculation is
-`TauCeti.TypeDSpinCarrier.rootIntMatrix_eq_zero_of_weight_ne`.
+The weight-space interpretation uses
+{name}`TauCeti.HopfIdeal.mem_adjointWeightSpace_iff_of_weightTorus`, and the argument follows the
+doubled $`E_6` carrier in {module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.Root.Weights`.
+The matrix support calculation is
+{name}`TauCeti.TypeDSpinCarrier.rootIntMatrix_eq_zero_of_weight_ne`.
 -/
 
 public section

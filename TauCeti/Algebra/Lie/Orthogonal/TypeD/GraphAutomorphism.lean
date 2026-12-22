@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Generators
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
 
+set_option doc.verso true
+
 /-!
 # The native type-D graph involution
 
@@ -16,11 +18,11 @@ Swapping the two coordinates of a chosen hyperbolic pair preserves the split bil
 Conjugation by this swap gives an involution of its native skew-adjoint matrix Lie algebra
 over every commutative ring, including in characteristic two.
 
-For the last pair in the standard positive system, this is the type-D diagram involution.
-It exchanges the raising and lowering generators at the two terminal nodes and fixes the
-other generators. The result supplies the native Lie automorphism needed to twist the two
-half-spin representations; the intertwiner between them, which needs the spinor module, is
-`TauCeti.SpinPolarizationData.typeDGraphHalfSpinLieModuleEquiv`.
+For the last pair in the standard positive system, this is the type-D diagram involution. It
+exchanges the raising and lowering generators at the two terminal nodes and fixes the other
+generators. The result supplies the native Lie automorphism needed to twist the two half-spin
+representations; the intertwiner between them, which needs the spinor module, is
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.TypeD.GraphAutomorphism")}`TauCeti.SpinPolarizationData.typeDGraphHalfSpinLieModuleEquiv`.
 -/
 
 public section

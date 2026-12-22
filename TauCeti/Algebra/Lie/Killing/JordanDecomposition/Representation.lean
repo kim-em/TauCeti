@@ -20,18 +20,19 @@ set_option doc.verso true
 # The internal Jordan decomposition in faithful representations
 
 Let $`L` be a finite-dimensional Lie algebra with nondegenerate Killing form over an algebraically
-closed field $`K` of characteristic zero, and let `ρ : L → 𝔤𝔩(V)` be a faithful finite-dimensional
-representation. The internal Jordan decomposition $`x = x_n + x_s` of $`x : L`
+closed field $`K` of characteristic zero, and let $`\rho : L \to \mathfrak{gl}(V)` be a faithful
+finite-dimensional representation. The internal Jordan decomposition $`x = x_n + x_s` of $`x : L`
 ({name}`TauCeti.LieAlgebra.nilpotentPart`, {name}`TauCeti.LieAlgebra.semisimplePart`) is defined
 through the adjoint endomorphism $`\operatorname{ad}(x)`, whereas $`\rho x` has its own
-Jordan–Chevalley decomposition in `Module.End K V`. This file proves that the two agree: $`\rho x_n`
-is the nilpotent part and $`\rho x_s` the semisimple part of $`\rho x`. In particular the internal
-decomposition can be computed in any faithful representation, and an element is ad-semisimple
-exactly when its image is semisimple.
+Jordan–Chevalley decomposition in {name}`Module.End` $`K` $`V`. This file proves that the two agree:
+$`\rho x_n` is the nilpotent part and $`\rho x_s` the semisimple part of $`\rho x`. In particular
+the internal decomposition can be computed in any faithful representation, and an element is
+ad-semisimple exactly when its image is semisimple.
 
-The heart of the matter is a statement about Lie subalgebras of `𝔤𝔩(V)`: *a Lie subalgebra
-`L ⊆ 𝔤𝔩(V)` with nondegenerate Killing form contains the semisimple and nilpotent parts of each of
-its elements* ({forward}`LieSubalgebra.mem_of_isNilpotent_of_add_mem`,
+The heart of the matter is a statement about Lie subalgebras of $`\mathfrak{gl}(V)`: *a Lie
+subalgebra $`L \subseteq \mathfrak{gl}(V)` with nondegenerate Killing form contains the semisimple
+and nilpotent parts of each of its elements*
+({forward}`LieSubalgebra.mem_of_isNilpotent_of_add_mem`,
 {forward}`LieSubalgebra.mem_of_isSemisimple_of_add_mem`). Write $`x = n + s` for the
 Jordan–Chevalley decomposition of $`x \in L`. Then:
 
@@ -41,23 +42,25 @@ Jordan–Chevalley decomposition of $`x \in L`. Then:
   restriction to $`W` is nilpotent, hence has trace zero.
 
 Hence $`n \in L` by the membership criterion {name}`LieSubalgebra.mem_of_forall_lie_mem` for Killing
-Lie subalgebras of `𝔤𝔩(V)`, whose proof combines Weyl's theorem, Schur's lemma and the vanishing of
-traces on a perfect Lie algebra.
+Lie subalgebras of $`\mathfrak{gl}(V)`, whose proof combines Weyl's theorem, Schur's lemma and the
+vanishing of traces on a perfect Lie algebra.
 
 For a faithful representation $`\rho`, its image is isomorphic to $`L`, so it is a Killing Lie
-subalgebra of `𝔤𝔩(V)`; the parts of $`\rho x` lie in it and form the internal Jordan decomposition
-there, which is the image of the internal Jordan decomposition of $`x`
+subalgebra of $`\mathfrak{gl}(V)`; the parts of $`\rho x` lie in it and form the internal Jordan
+decomposition there, which is the image of the internal Jordan decomposition of $`x`
 ({name}`LieEquiv.map_jordanDecomposition`). That ad-nilpotent elements act nilpotently holds in an
-arbitrary finite-dimensional representation (`TauCeti.isNilpotent_apply_of_isNilpotent_ad`), and the
-converse for faithful representations (`LieHom.isNilpotent_apply_iff_isNilpotent_ad`) lives beside
-it in {module -checked}`TauCeti.RepresentationTheory.Lie.AdNilpotent`; this file does not treat
-semisimple parts in representations with a nonzero kernel.
+arbitrary finite-dimensional representation
+({name (scope := "TauCeti.RepresentationTheory.Lie.AdNilpotent")}`TauCeti.isNilpotent_apply_of_isNilpotent_ad`),
+and the converse for faithful representations
+({name (scope := "TauCeti.RepresentationTheory.Lie.AdNilpotent")}`LieHom.isNilpotent_apply_iff_isNilpotent_ad`)
+lives beside it in {module -checked}`TauCeti.RepresentationTheory.Lie.AdNilpotent`; this file does
+not treat semisimple parts in representations with a nonzero kernel.
 
 ## Main results
 
 * {forward}`LieSubalgebra.mem_of_isNilpotent_of_add_mem`,
-  {forward}`LieSubalgebra.mem_of_isSemisimple_of_add_mem`: a Killing Lie subalgebra of `𝔤𝔩(V)`
-  contains the Jordan–Chevalley parts of its elements.
+  {forward}`LieSubalgebra.mem_of_isSemisimple_of_add_mem`: a Killing Lie subalgebra of
+  $`\mathfrak{gl}(V)` contains the Jordan–Chevalley parts of its elements.
 * {forward}`LieHom.apply_nilpotentPart_eq`, {forward}`LieHom.apply_semisimplePart_eq`: a faithful
   representation carries the internal Jordan decomposition of $`x` to the Jordan–Chevalley
   decomposition of $`\rho x`.
@@ -83,10 +86,10 @@ namespace LieSubalgebra
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [CharZero K] [IsAlgClosed K] (L : LieSubalgebra K (Module.End K V)) [IsKilling K L]
 
-/-- *A Killing Lie subalgebra of `𝔤𝔩(V)` contains the nilpotent parts of its elements.* Over an
-algebraically closed field of characteristic zero, if `L ⊆ 𝔤𝔩(V)` has nondegenerate Killing form and
-$`n + s \in L` is a Jordan–Chevalley decomposition ({lean}`n` nilpotent, {lean}`s` semisimple,
-commuting), then $`n \in L`. -/
+/-- *A Killing Lie subalgebra of $`\mathfrak{gl}(V)` contains the nilpotent parts of its elements.*
+Over an algebraically closed field of characteristic zero, if $`L \subseteq \mathfrak{gl}(V)` has
+nondegenerate Killing form and $`n + s \in L` is a Jordan–Chevalley decomposition ({lean}`n`
+nilpotent, {lean}`s` semisimple, commuting), then $`n \in L`. -/
 theorem mem_of_isNilpotent_of_add_mem {n s : Module.End K V} (hc : Commute n s)
     (hn : IsNilpotent n) (hs : s.IsSemisimple) (hx : n + s ∈ L) : n ∈ L := by
   -- `n` is a polynomial in `n + s`, by uniqueness of the Jordan–Chevalley decomposition.
@@ -110,10 +113,10 @@ theorem mem_of_isNilpotent_of_add_mem {n s : Module.End K V} (hc : Commute n s)
   rintro _ rfl
   exact (mem_invtSubmodule_iff_forall_mem_of_mem _).2 fun z hz ↦ L.lie_mem hx hz
 
-/-- *A Killing Lie subalgebra of `𝔤𝔩(V)` contains the semisimple parts of its elements.* Over an
-algebraically closed field of characteristic zero, if `L ⊆ 𝔤𝔩(V)` has nondegenerate Killing form and
-$`n + s \in L` is a Jordan–Chevalley decomposition ({lean}`n` nilpotent, {lean}`s` semisimple,
-commuting), then $`s \in L`. -/
+/-- *A Killing Lie subalgebra of $`\mathfrak{gl}(V)` contains the semisimple parts of its elements.*
+Over an algebraically closed field of characteristic zero, if $`L \subseteq \mathfrak{gl}(V)` has
+nondegenerate Killing form and $`n + s \in L` is a Jordan–Chevalley decomposition ({lean}`n`
+nilpotent, {lean}`s` semisimple, commuting), then $`s \in L`. -/
 theorem mem_of_isSemisimple_of_add_mem {n s : Module.End K V} (hc : Commute n s)
     (hn : IsNilpotent n) (hs : s.IsSemisimple) (hx : n + s ∈ L) : s ∈ L := by
   simpa using L.sub_mem hx (L.mem_of_isNilpotent_of_add_mem hc hn hs hx)

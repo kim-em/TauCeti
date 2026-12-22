@@ -7,44 +7,48 @@ module
 
 public import TauCeti.Algebra.Lie.Derivation.Solvable
 public import TauCeti.Algebra.Lie.Subalgebra.Flag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flag of the radical through the nilradical
 
-Let `L` be a finite-dimensional Lie algebra over a field `K` of characteristic zero, with centre
-`Z`, nilradical `N` and solvable radical `R`. This file proves the **flag lemma**: there are Lie
+Let $`L` be a finite-dimensional Lie algebra over a field $`K` of characteristic zero, with centre
+$`Z`, nilradical $`N` and solvable radical $`R`. This file proves the *flag lemma*: there are Lie
 subalgebras
 
-`Z = S₀ ≤ S₁ ≤ ⋯ ≤ S_a = N ≤ ⋯ ≤ S_b = R`
+$`Z = S_0 \le S_1 \le \cdots \le S_a = N \le \cdots \le S_b = R`
 
-such that each `S i` is an ideal of codimension one in `S (i + 1)`, every `S i` with `i ≤ a` is
-nilpotent, and every `S i` with `a ≤ i` is an ideal of `L` whose nilradical is `N`. Every step of
-the flag is therefore a split extension by a line, and each step satisfies one of the two
-hypotheses under which a nilrepresentation extends across such an extension: below `N` the larger
-algebra is nilpotent, and above `N` the nilradicals of the two algebras agree. This is the chain
+such that each $`S(i)` is an ideal of codimension one in $`S(i + 1)`, every $`S(i)` with $`i \le a`
+is nilpotent, and every $`S(i)` with $`a \le i` is an ideal of $`L` whose nilradical is $`N`. Every
+step of the flag is therefore a split extension by a line, and each step satisfies one of the two
+hypotheses under which a nilrepresentation extends across such an extension: below $`N` the larger
+algebra is nilpotent, and above $`N` the nilradicals of the two algebras agree. This is the chain
 along which Ado's theorem in characteristic zero grows a representation of the centre into one of
 the radical.
 
 The two halves of the flag are built separately.
 
-* Below `N` no assumption on the characteristic is needed: a Lie subalgebra of a nilpotent ideal
-  `I` is joined to `I` by a flag of codimension-one steps (`LieIdeal.exists_flag_of_le`).
-* Above `N`, `⁅L, R⁆ ≤ N` (`TauCeti.LieAlgebra.lie_radical_le_nilradical`) makes every subspace
-  between `N` and `R` an ideal of `L`, so an ordinary flag of subspaces is a flag of ideals
-  (`TauCeti.LieAlgebra.exists_flag_nilradical_radical`). The nilradical of each of these ideals is
-  `N` (`LieIdeal.map_incl_nilradical_of_le`).
+* Below $`N` no assumption on the characteristic is needed: a Lie subalgebra of a nilpotent ideal
+  $`I` is joined to $`I` by a flag of codimension-one steps ({name}`LieIdeal.exists_flag_of_le`).
+* Above $`N`, $`[L, R] \le N` ({name}`TauCeti.LieAlgebra.lie_radical_le_nilradical`) makes every
+  subspace between $`N` and $`R` an ideal of $`L`, so an ordinary flag of subspaces is a flag of
+  ideals ({forward}`TauCeti.LieAlgebra.exists_flag_nilradical_radical`). The nilradical of each of
+  these ideals is $`N` ({name}`LieIdeal.map_incl_nilradical_of_le`).
 
 ## Main results
 
-* `TauCeti.LieAlgebra.exists_flag_nilradical_radical`: in characteristic zero, the nilradical is
-  joined to the radical by a flag of ideals of `L`, each of codimension one in the next.
-* `TauCeti.LieAlgebra.exists_flag_center_nilradical_radical`: **the flag lemma**.
+* {forward}`TauCeti.LieAlgebra.exists_flag_nilradical_radical`: in characteristic zero, the
+  nilradical is joined to the radical by a flag of ideals of $`L`, each of codimension one in the
+  next.
+* {forward}`TauCeti.LieAlgebra.exists_flag_center_nilradical_radical`: *the flag lemma*.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2, the flag in
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2, the flag in
   the proof of Ado's theorem.
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter VI, §2.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter VI, §2.
 -/
 
 public section
@@ -60,10 +64,11 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [FiniteDimensional
 variable [CharZero K]
 
 variable (K L) in
-/-- **A flag of ideals from the nilradical to the radical.** In characteristic zero, the nilradical
-of a finite-dimensional Lie algebra `L` is joined to its radical by a flag of Lie subalgebras
-`nilradical K L = S 0 ≤ ⋯ ≤ S n = radical K L`, each an ideal of codimension one in the next, and
-each an ideal of `L` containing the nilradical. -/
+/-- *A flag of ideals from the nilradical to the radical.* In characteristic zero, the nilradical of
+a finite-dimensional Lie algebra {lean}`L` is joined to its radical by a flag of Lie subalgebras
+$`\operatorname{nilradical}(K, L) = S(0) \le \cdots \le S(n) = \operatorname{radical}(K, L)`, each
+an ideal of codimension one in the next, and each an ideal of {lean}`L` containing the nilradical.
+-/
 theorem exists_flag_nilradical_radical :
     ∃ (S : ℕ → LieSubalgebra K L) (n : ℕ), S 0 = nilradical K L ∧ S n = radical K L ∧
       (∀ i < n, S i ≤ S (i + 1) ∧ S (i + 1) ≤ (S i).normalizer ∧
@@ -98,14 +103,14 @@ theorem exists_flag_nilradical_radical :
   exact hNS hz
 
 variable (K L) in
-/-- **The flag lemma.** Let `L` be a finite-dimensional Lie algebra over a field of characteristic
-zero. There are Lie subalgebras
+/-- *The flag lemma.* Let {lean}`L` be a finite-dimensional Lie algebra over a field of
+characteristic zero. There are Lie subalgebras
 
-`center K L = S 0 ≤ S 1 ≤ ⋯ ≤ S a = nilradical K L ≤ ⋯ ≤ S b = radical K L`
+$`\operatorname{center}(K, L) = S(0) \le S(1) \le \cdots \le S(a) = \operatorname{nilradical}(K, L) \le \cdots \le S(b) = \operatorname{radical}(K, L)`
 
-such that each `S i` is an ideal of codimension one in `S (i + 1)`, every `S i` with `i ≤ a` is
-nilpotent, and every `S i` with `a ≤ i ≤ b` is an ideal `J` of `L` whose nilradical, read inside
-`L`, is the nilradical of `L`. -/
+such that each $`S(i)` is an ideal of codimension one in $`S(i + 1)`, every $`S(i)` with $`i \le a`
+is nilpotent, and every $`S(i)` with $`a \le i \le b` is an ideal $`J` of {lean}`L` whose
+nilradical, read inside {lean}`L`, is the nilradical of {lean}`L`. -/
 theorem exists_flag_center_nilradical_radical :
     ∃ (S : ℕ → LieSubalgebra K L) (a b : ℕ), a ≤ b ∧ S 0 = center K L ∧
       S a = nilradical K L ∧ S b = radical K L ∧

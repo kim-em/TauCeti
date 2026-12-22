@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
 
+set_option doc.verso true
+
 /-!
 # The rank-one square relation in a Kostant toral closure
 
-For an opposite root pair forming an `sl₂` triple at Cartan coordinate `c`, the
-word `xᵢ(u) xⱼ(-u⁻¹) xᵢ(u)` squares to the coordinate cocharacter at `-1`.
+For an opposite root pair forming an $`sl_2` triple at Cartan coordinate $`c`, the
+word $`x_i(u) x_j(-u^{-1}) x_i(u)` squares to the coordinate cocharacter at $`-1`.
 This file carries that relation from automorphisms of the base-changed admissible
 lattice to the matrix-valued points of its toral closure. The value algebra may be
 any commutative ring, and the root parameter may be any unit.
 
-The algebraic identity is `kostantWeylParam_sq`; the comparison uses the chosen
-lattice basis and the existing root-subgroup and torus matrix identifications.
-No identification of the toral closure with a reductive group is required.
+The algebraic identity is
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_sq)}`kostantWeylParam_sq`; the
+comparison uses the chosen lattice basis and the existing root-subgroup and torus matrix
+identifications. No identification of the toral closure with a reductive group is required.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 20.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 20.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -48,7 +51,7 @@ variable (hM : ∀ a ∈ kostantForm e h, ∀ m ∈ M, ρ a m ∈ M)
 variable (hnil : ∀ i, IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M) (wt : Fin n → κ → ℤ)
 
-/-- The pinned rank-one word at any unit squares to the coroot value at `-1`,
+/-- The pinned rank-one word at any unit squares to the coroot value at $`-1`,
 inside the toral closure's matrix-valued points. -/
 theorem kostantToralRootSubgroupPoints_weylWord_sq
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))

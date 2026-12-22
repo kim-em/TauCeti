@@ -8,24 +8,27 @@ module
 public import TauCeti.Algebra.Lie.Chevalley.BaseChange
 public import TauCeti.Algebra.Lie.Sl2.Straightening
 
+set_option doc.verso true
+
 /-!
 # Opposite-root straightening over the full Chevalley lattice
 
-In every rank, rationalized opposite Chevalley root vectors satisfy the `sl₂`
+In every rank, rationalized opposite Chevalley root vectors satisfy the $`sl_2`
 relations with their actual coroot in the full cocharacter lattice. This module proves
 their divided-power straightening formula, using
-`TauCeti.Sl2.dividedPower_ι_e_mul_dividedPower_ι_f`.
+{name}`TauCeti.Sl2.dividedPower_ι_e_mul_dividedPower_ι_f`.
 
-For coefficient integrality, combine the `TauCeti.UniversalEnvelopingAlgebra` theorem
-`ringChoose_add_intCast_mem_closure_kostantCartanGenerators_of_mem_span`
-in `Kostant.CartanLattice` with `tmul_cartan_mem_span_tmul_cartan_basis`
-in `Chevalley.BaseChange`. These results retain all central toral directions and require
-no integral splitting of the coroot.
+For coefficient integrality, combine the theorem
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.CartanLattice")}`TauCeti.UniversalEnvelopingAlgebra.ringChoose_add_intCast_mem_closure_kostantCartanGenerators_of_mem_span`
+in the module Kostant.CartanLattice with
+{name (full := RootPairing.ChevalleyLieAlgebra.tmul_cartan_mem_span_tmul_cartan_basis)}`tmul_cartan_mem_span_tmul_cartan_basis`
+in the module Chevalley.BaseChange. These results retain all central toral directions and require no
+integral splitting of the coroot.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -44,7 +47,7 @@ open TauCeti.Associative Finset
 local notation "ιℚ" => _root_.UniversalEnvelopingAlgebra.ι ℚ
 
 /-- The opposite-root straightening formula in the rational enveloping algebra of the
-full Chevalley Lie algebra. The middle argument is the actual coroot in `Y`.
+full Chevalley Lie algebra. The middle argument is the actual coroot in {lean}`Y`.
 This calculation works in every rank. -/
 theorem dividedPower_root_mul_dividedPower_root_reflectionPerm (i : ι) (m n : ℕ) :
     dividedPower m (ιℚ ((1 : ℚ) ⊗ₜ[ℤ] root c i)) *

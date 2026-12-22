@@ -25,11 +25,12 @@ their brackets used in standard $`sl_2` triples. The double-bracket identity
 studying ideals of matrix Lie algebras.
 
 These identities concern the underlying Lie ring, so they do not require commutative coefficients or
-a choice of scalar ring for a Lie algebra. Under any Lie homomorphism `f : Matrix n n K →ₗ⁅K⁆ A`
-into an associative $`K`-algebra, {forward}`LieHom.map_single_mul_sub_mul` specializes
-{forward}`Matrix.lie_single_single` to the commutator `f Eₐb * f E_cd - f E_cd * f Eₐb`, and
-{forward}`LieHom.commute_map_single_sum_mul_single` shows that $`f (E_{ij})` with $`i, j \in S`
-commutes with the block Casimir sum `∑ a ∈ S, ∑ b ∈ S, f (Eₐb) * f (E_ba)`.
+a choice of scalar ring for a Lie algebra. Under any $`K`-Lie algebra homomorphism $`f` from the
+$`n \times n` matrices over $`K` into an associative $`K`-algebra $`A`,
+{forward}`LieHom.map_single_mul_sub_mul` specializes {forward}`Matrix.lie_single_single` to
+the commutator $`f(E_{ab}) f(E_{cd}) - f(E_{cd}) f(E_{ab})`,
+and {forward}`LieHom.commute_map_single_sum_mul_single` shows that $`f (E_{ij})` with $`i, j \in S`
+commutes with the block Casimir sum $`\sum_{a \in S} \sum_{b \in S} f(E_{ab}) f(E_{ba})`.
 -/
 
 public section
@@ -63,13 +64,13 @@ theorem lie_single_single (a b i j : n) (c d : R) :
     · rw [single_mul_single_of_ne (h := hbi), single_mul_single_of_ne (h := hja)]
       simp [hbi, hja]
 
-/-- An off-diagonal matrix unit is a commutator: `Eᵢⱼ = ⁅Eᵢᵢ, Eᵢⱼ⁆` when $`i \ne j`. -/
+/-- An off-diagonal matrix unit is a commutator: $`E_{ij} = [E_{ii}, E_{ij}]` when $`i \ne j`. -/
 theorem lie_single_self_single_of_ne {i j : n} (hij : i ≠ j) (c : R) :
     ⁅single i i (1 : R), single i j c⁆ = single i j c := by
   rw [LieRing.of_associative_ring_bracket, single_mul_single_same,
     single_mul_single_of_ne (h := Ne.symm hij), one_mul, sub_zero]
 
-/-- A difference of diagonal matrix units is a commutator: `Eᵢᵢ - Eⱼⱼ = ⁅Eᵢⱼ, Eⱼᵢ⁆`. -/
+/-- A difference of diagonal matrix units is a commutator: $`E_{ii} - E_{jj} = [E_{ij}, E_{ji}]`. -/
 theorem lie_single_single_eq_sub (i j : n) (c : R) :
     ⁅single i j c, single j i (1 : R)⁆ = single i i c - single j j c := by
   rw [LieRing.of_associative_ring_bracket, single_mul_single_same, single_mul_single_same, mul_one,
@@ -94,7 +95,8 @@ theorem lie_single_lie_single_of_ne {i j : n} (hij : i ≠ j) (x : Matrix n n R)
 
 /-- In any associative {lean}`K`-algebra {lean}`A`, the commutator of the images of two matrix units
 under a Lie homomorphism {lean}`Matrix n n K →ₗ⁅K⁆ A` is
-`(if b = c then f (E a d) else 0) - (if d = a then f (E c b) else 0)`. -/
+$`(\text{if } b = c \text{ then } f(E(a, d)) \text{ else } 0) - (\text{if } d = a \text{ then } f(E(c, b)) \text{ else } 0)`.
+-/
 theorem _root_.LieHom.map_single_mul_sub_mul {K : Type*} [CommRing K] {n : Type*}
     [Fintype n] [DecidableEq n] {A : Type*} [Ring A] [Algebra K A] (f : Matrix n n K →ₗ⁅K⁆ A)
     (a b c d : n) :
@@ -106,7 +108,8 @@ theorem _root_.LieHom.map_single_mul_sub_mul {K : Type*} [CommRing K] {n : Type*
   simp only [apply_ite f, map_zero, mul_one]
 
 /-- In any associative {lean}`K`-algebra {lean}`A`, the image $`f (E_{ij})` of a matrix unit with
-$`i, j \in S` commutes with the block Casimir sum `∑ a ∈ S, ∑ b ∈ S, f (Eₐb) * f (E_ba)`. -/
+$`i, j \in S` commutes with the block Casimir sum
+$`\sum_{a \in S} \sum_{b \in S} f(E_{ab}) f(E_{ba})`. -/
 theorem _root_.LieHom.commute_map_single_sum_mul_single {K : Type*} [CommRing K] {n : Type*}
     [Fintype n] [DecidableEq n] {A : Type*} [Ring A] [Algebra K A] (f : Matrix n n K →ₗ⁅K⁆ A)
     (S : Finset n) {i j : n} (hi : i ∈ S) (hj : j ∈ S) :

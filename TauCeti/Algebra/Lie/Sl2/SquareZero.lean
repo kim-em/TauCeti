@@ -9,60 +9,70 @@ public import Mathlib.Algebra.Group.Torsion
 public import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Push
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `sl₂` pairs whose raising and lowering elements square to zero
+# $`sl_2` pairs whose raising and lowering elements square to zero
 
-Let `H`, `E`, `F` satisfy the `sl₂` relations for the ring commutator of an associative ring, as in
-`TauCeti/Algebra/Lie/Sl2/Associative.lean`, and assume in addition that `E` and `F` square to zero.
-For a representation over a characteristic-zero field, that means the `α`-string through every
-weight has length at most two, so the module is a sum of copies of the trivial and the standard
-two-dimensional representation. This file records what that hypothesis buys.
+Let $`H`, $`E`, $`F` satisfy the $`sl_2` relations for the ring commutator of an associative ring,
+as in {module -checked}`TauCeti.Algebra.Lie.Sl2.Associative`, and assume in addition that $`E` and
+$`F` square to zero. For a representation over a characteristic-zero field, that means the
+$`\alpha`-string through every weight has length at most two, so the module is a sum of copies of
+the trivial and the standard two-dimensional representation. This file records what that hypothesis
+buys.
 
-First it halves the relation `H E - E H = 2 E` to `E F E = E`: once `E ^ 2 = 0` both `H E` and
-`-E H` are already equal to `E F E`. This needs only injectivity of doubling on the additive
-group, with no identity element required. The two products `E F` and `F E` then become orthogonal
-idempotents whose difference is `H`, cutting out the two ends of each `α`-string.
+First it halves the relation $`H E - E H = 2 E` to $`E F E = E`: once $`E^2 = 0` both $`H E` and
+$`-E H` are already equal to $`E F E`. This needs only injectivity of doubling on the additive
+group, with no identity element required. The two products $`E F` and $`F E` then become orthogonal
+idempotents whose difference is $`H`, cutting out the two ends of each $`\alpha`-string.
 
-Second, a square-zero element makes the exponential `1 + t E` affine in its parameter, and the
+Second, a square-zero element makes the exponential $`1 + t E` affine in its parameter, and the
 Chevalley rank-one identity
 
-```text
+```
 x_α(u) x_{-α}(-u⁻¹) x_α(u) = h_α(u) n_α,      n_α = x_α(1) x_{-α}(-1) x_α(1),
 ```
 
-holds for a bilinear scalar action over any coefficient ring, at every unit `u`, because both
-sides equal `1 + u E - u⁻¹ F - E F - F E`. The left-hand side is the triple product computed in
-`triple_product_of_mul_self_eq_zero`, and the right-hand side is the diagonal element
-`1 + (u - 1) E F + (u⁻¹ - 1) F E` rescaling the two root terms of that normal form at parameters
-`(1, -1)`. That rescaling holds for the normal form at any parameters, which is
-`torus_mul_triple_product_of_mul_self_eq_zero`. Neither step divides by
-anything: the square-zero hypothesis truncates every divided-power exponential after its first
-term, so no denominator is ever introduced. The triple-product calculation does not even require
-associativity of the ambient ring.
+holds for a bilinear scalar action over any coefficient ring, at every unit $`u`, because both sides
+equal $`1 + u E - u^{-1} F - E F - F E`. The left-hand side is the triple product computed in
+{forward (full := TauCeti.Sl2.triple_product_of_mul_self_eq_zero)}`triple_product_of_mul_self_eq_zero`,
+and the right-hand side is the diagonal element $`1 + (u - 1) E F + (u^{-1} - 1) F E` rescaling the
+two root terms of that normal form at parameters $`(1, -1)`. That rescaling holds for the normal
+form at any parameters, which is
+{forward (full := TauCeti.Sl2.torus_mul_triple_product_of_mul_self_eq_zero)}`torus_mul_triple_product_of_mul_self_eq_zero`.
+Neither step divides by anything: the square-zero hypothesis truncates every divided-power
+exponential after its first term, so no denominator is ever introduced. The triple-product
+calculation does not even require associativity of the ambient ring.
 
-Finally, on an additively torsion-free module over any semiring, an integer eigenvector of `H`
-has eigenvalue `1`, `0` or `-1`. The two products select its component at each outer eigenvalue.
+Finally, on an additively torsion-free module over any semiring, an integer eigenvector of $`H`
+has eigenvalue $`1`, $`0` or $`-1`. The two products select its component at each outer eigenvalue.
 
 Together these are the rank-one inputs to the scheme-theoretic root generation of an explicit
-Chevalley--Demazure carrier whose representation has short `α`-strings, the standard symplectic
-carrier of type `Cₙ` among them.
+Chevalley--Demazure carrier whose representation has short $`\alpha`-strings, the standard
+symplectic carrier of type $`C_n` among them.
 
 ## Main results
 
-* `e_mul_f_mul_e_of_mul_self_eq_zero` and `f_mul_e_mul_f_of_mul_self_eq_zero`: the halved `sl₂`
-  relations `E F E = E` and `F E F = F`.
-* `triple_product_of_mul_self_eq_zero`: the normal form of `(1 + α E) (1 + β F) (1 + α E)` when
-  `α β = -1`, for bilinear multiplication over an arbitrary coefficient ring.
-* `torus_mul_triple_product_of_mul_self_eq_zero`: multiplying the normal form
-  `1 + a E + b F - E F - F E` on the left by a diagonal element rescales its two root terms.
-* `mul_apply_of_eq_zsmul`: an integer eigenvector of `H` has eigenvalue `1`, `0` or `-1`,
-  and in the outer two cases it is fixed by one of the two idempotents and killed by the other.
+* {forward (full := TauCeti.Sl2.e_mul_f_mul_e_of_mul_self_eq_zero)}`e_mul_f_mul_e_of_mul_self_eq_zero`
+  and
+  {forward (full := TauCeti.Sl2.f_mul_e_mul_f_of_mul_self_eq_zero)}`f_mul_e_mul_f_of_mul_self_eq_zero`:
+  the halved $`sl_2` relations $`E F E = E` and $`F E F = F`.
+* {forward (full := TauCeti.Sl2.triple_product_of_mul_self_eq_zero)}`triple_product_of_mul_self_eq_zero`:
+  the normal form of $`(1 + \alpha E) (1 + \beta F) (1 + \alpha E)` when $`\alpha \beta = -1`, for
+  bilinear multiplication over an arbitrary coefficient ring.
+* {forward (full := TauCeti.Sl2.torus_mul_triple_product_of_mul_self_eq_zero)}`torus_mul_triple_product_of_mul_self_eq_zero`:
+  multiplying the normal form $`1 + a E + b F - E F - F E` on the left by a diagonal element
+  rescales its two root terms.
+* {forward (full := TauCeti.Sl2.mul_apply_of_eq_zsmul)}`mul_apply_of_eq_zsmul`: an integer
+  eigenvector of $`H` has eigenvalue $`1`, $`0` or $`-1`, and in the outer two cases it is fixed by
+  one of the two idempotents and killed by the other.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3, Lemma 20.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3, Lemma 20.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -71,13 +81,13 @@ namespace TauCeti
 
 namespace Sl2
 
-/-! ## Halving the `sl₂` relation -/
+/-! ## Halving the $`sl_2` relation -/
 
 section HalfRelation
 
 variable {A : Type*} [NonUnitalRing A] {H E F : A}
 
-/-- **A square-zero raising element satisfies `E F E = E`.** The two commutator relations imply
+/-- *A square-zero raising element satisfies $`E F E = E`.* The two commutator relations imply
 this identity in any nonunital ring in which doubling is injective. -/
 theorem e_mul_f_mul_e_of_mul_self_eq_zero (htwo : IsSMulRegular A (2 : ℕ))
     (hEE : E * E = 0) (hef : E * F - F * E = H)
@@ -90,8 +100,8 @@ theorem e_mul_f_mul_e_of_mul_self_eq_zero (htwo : IsSMulRegular A (2 : ℕ))
   apply htwo
   simpa only [← h1, h2, two_nsmul, sub_neg_eq_add] using hhe
 
-/-- **A square-zero lowering element satisfies `F E F = F`**, the mirror image of
-`e_mul_f_mul_e_of_mul_self_eq_zero` across the `sl₂` triple `(-H, F, E)`. -/
+/-- *A square-zero lowering element satisfies $`F E F = F`*, the mirror image of
+{name}`e_mul_f_mul_e_of_mul_self_eq_zero` across the $`sl_2` triple $`(-H, F, E)`. -/
 theorem f_mul_e_mul_f_of_mul_self_eq_zero (htwo : IsSMulRegular A (2 : ℕ))
     (hFF : F * F = 0) (hef : E * F - F * E = H)
     (hhf : H * F - F * H = -(2 • F)) : F * E * F = F := by
@@ -109,10 +119,10 @@ section TripleProduct
 variable {B A : Type*} [Ring B] [NonAssocRing A] [Module B A]
   [IsScalarTower B A A] [SMulCommClass B A A] {E F : A}
 
-/-- **The rank-one product of three square-zero exponentials.** When the two parameters multiply
-to `-1`, the product `(1 + α E) (1 + β F) (1 + α E)` is `1 + α E + β F - E F - F E`.
-Only bilinearity of multiplication is needed; the ambient ring need not be associative and the
-coefficient ring need not be commutative. -/
+/-- *The rank-one product of three square-zero exponentials.* When the two parameters multiply to
+$`-1`, the product $`(1 + \alpha E) (1 + \beta F) (1 + \alpha E)` is
+$`1 + \alpha E + \beta F - E F - F E`. Only bilinearity of multiplication is needed; the ambient
+ring need not be associative and the coefficient ring need not be commutative. -/
 theorem triple_product_of_mul_self_eq_zero (hEE : E * E = 0) (hEFE : E * F * E = E) {α β : B}
     (hαβ : α * β = -1) :
     (1 + α • E) * (1 + β • F) * (1 + α • E) = 1 + α • E + β • F - E * F - F * E := by
@@ -136,10 +146,11 @@ section Torus
 variable {B A : Type*} [Ring B] [Ring A] [Module B A]
   [IsScalarTower B A A] [SMulCommClass B A A] {E F : A}
 
-/-- **The coroot value times the Weyl representative.** Multiplying the normal form
-`1 + a E + b F - E F - F E` on the left by the diagonal element `1 + (α - 1) E F + (β - 1) F E`
-rescales its two root terms to `(α a) E` and `(β b) F`. The coefficient ring need not be
-commutative when its scalar action commutes with multiplication. -/
+/-- *The coroot value times the Weyl representative.* Multiplying the normal form
+$`1 + a E + b F - E F - F E` on the left by the diagonal element
+$`1 + (\alpha - 1) E F + (\beta - 1) F E` rescales its two root terms to $`(\alpha a) E` and
+$`(\beta b) F`. The coefficient ring need not be commutative when its scalar action commutes with
+multiplication. -/
 theorem torus_mul_triple_product_of_mul_self_eq_zero (hEE : E * E = 0) (hFF : F * F = 0)
     (hEFE : E * F * E = E) (hFEF : F * E * F = F) (α β a b : B) :
     (1 + (α - 1) • (E * F) + (β - 1) • (F * E)) * (1 + a • E + b • F - E * F - F * E) =
@@ -169,10 +180,10 @@ section Eigenvector
 variable {B V : Type*} [Semiring B] [AddCommGroup V] [Module B V] [IsAddTorsionFree V]
 variable {E F H : Module.End B V}
 
-/-- **The two square-zero products split an integer eigenvector of `H`.** The products `E F` and
-`F E` are orthogonal idempotents whose difference is `H`, so a nonzero eigenvector with integer
-eigenvalue has eigenvalue `1`, `0` or `-1`, and in the outer two cases it is fixed by `E F`
-respectively by `F E` while the other product kills it. -/
+/-- *The two square-zero products split an integer eigenvector of {lean}`H`.* The products $`E F`
+and $`F E` are orthogonal idempotents whose difference is {lean}`H`, so a nonzero eigenvector with
+integer eigenvalue has eigenvalue $`1`, $`0` or $`-1`, and in the outer two cases it is fixed by
+$`E F` respectively by $`F E` while the other product kills it. -/
 theorem mul_apply_of_eq_zsmul (hEE : E * E = 0) (hFF : F * F = 0) (hEFE : E * F * E = E)
     (hFEF : F * E * F = F) (hef : E * F - F * E = H) {m : ℤ} {v : V}
     (hv : H v = m • v) (hv0 : v ≠ 0) :

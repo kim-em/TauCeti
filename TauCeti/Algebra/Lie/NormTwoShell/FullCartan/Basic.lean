@@ -7,75 +7,90 @@ module
 
 public import TauCeti.Algebra.Lie.FullCartan
 public import TauCeti.Algebra.Lie.NormTwoShell.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed shell Lie algebra over a full Cartan lattice
 
-Let `B : Matrix I I ℤ` be the Gram matrix of the lattice `Q = I → ℤ`, with norm-two shell `Φ`.
-The Lie ring `Matrix.ShellLieAlgebra B` has Cartan part `Q` itself. For the Lie algebra of a
-reductive group whose roots are the vectors of `Φ`, the Cartan part should instead be the full
-cocharacter lattice `Y`: it can be larger than the span of the coroots, as for `GLₙ`, and it need
-not split off the coroot lattice integrally. This file replaces `Q` by an arbitrary abelian group
-`Y` equipped with
+Let {forward_lean}`(B : Matrix I I ℤ)` be the Gram matrix of the lattice $`Q = I \to \mathbb{Z}`,
+with norm-two shell $`\Phi`. The Lie ring {name}`Matrix.ShellLieAlgebra` of $`B` has Cartan part
+$`Q` itself. For the Lie algebra of a reductive group whose roots are the vectors of $`\Phi`, the
+Cartan part should instead be the full cocharacter lattice $`Y`: it can be larger than the span of
+the coroots, as for $`\operatorname{GL}_n`, and it need not split off the coroot lattice integrally.
+This file replaces $`Q` by an arbitrary abelian group $`Y` equipped with
 
-* root weights `⟨a, -⟩ : Y →ₗ[ℤ] ℤ`, linear in `a : Q`, and
-* a coroot map `a ↦ a∨ : Q →ₗ[ℤ] Y`,
+* root weights $`\langle a, -\rangle`, $`\mathbb{Z}`-linear maps $`Y \to \mathbb{Z}`, linear in
+  $`a : Q`, and
+* a coroot map $`a \mapsto a\lor`, a $`\mathbb{Z}`-linear map $`Q \to Y`,
 
-subject to `⟨a, b∨⟩ = ⟪a, b⟫`, where `⟪a, b⟫ = a ⬝ᵥ B *ᵥ b`. This is a
-`Matrix.ShellCartanDatum B Y`. The carrier `Matrix.FullShellLieAlgebra D` is `Y × (Φ →₀ ℤ)`, with
-a Cartan vector `H_y` for each `y : Y` and a root vector `x_a` for each `a ∈ Φ`, and the bracket is
+subject to $`\langle a, b\lor\rangle = \langle\!\langle a, b\rangle\!\rangle`, where
+$`\langle\!\langle a, b\rangle\!\rangle = a \cdot (B b)`. This is a
+{forward}`Matrix.ShellCartanDatum` for $`B` and $`Y`. The carrier
+{forward}`Matrix.FullShellLieAlgebra` of $`D` is {forward_lean}`Y × (Φ →₀ ℤ)`, with a Cartan vector
+$`H_y` for each $`y : Y` and a root vector $`x_a` for each $`a \in \Phi`, and the bracket is
 
-* `⁅H_y, H_z⁆ = 0` and `⁅H_y, x_a⁆ = ⟨a, y⟩ x_a`,
-* `⁅x_a, x_b⁆ = ε(a, b) x_(a + b)` if `a + b ∈ Φ`,
-* `⁅x_a, x_b⁆ = ε(a, b) H_(a∨)` if `a + b = 0`,
-* `⁅x_a, x_b⁆ = 0` otherwise,
+* $`[H_y, H_z] = 0` and $`[H_y, x_a] = \langle a, y\rangle x_a`,
+* $`[x_a, x_b] = \varepsilon(a, b) x_{a + b}` if $`a + b \in \Phi`,
+* $`[x_a, x_b] = \varepsilon(a, b) H_{a\lor}` if $`a + b = 0`,
+* $`[x_a, x_b] = 0` otherwise,
 
-with the ordered sign `ε` of `Matrix.SignCover B`, as in `Matrix.ShellLieAlgebra`. Only the
-coroot of an opposite bracket is moved into `Y`; no central or derived summand of `Y` is chosen.
+with the ordered sign $`\varepsilon` of {name}`Matrix.SignCover` for $`B`, as in
+{name}`Matrix.ShellLieAlgebra`. Only the coroot of an opposite bracket is moved into $`Y`; no
+central or derived summand of $`Y` is chosen.
 
-The map `Matrix.FullShellLieAlgebra.toFull`, `H_h ↦ H_(h∨)` and `x_a ↦ x_a`, from
-`Matrix.ShellLieAlgebra B` preserves the bracket for symmetric `B`
-(`Matrix.FullShellLieAlgebra.toFull_lie`). Every root bracket of the full algebra is the image of
-the corresponding root bracket of the shell algebra, so the antisymmetry and the Jacobi identity
-for root vectors are transported from `Matrix.ShellLieAlgebra`; the remaining cases only use that
-`⟨-, y⟩` is additive. For `B` positive definite with even diagonal the bracket is therefore a Lie
-ring (`Matrix.FullShellLieAlgebra.lieRing`). As in the shell case nothing is divided by `2`, and
-`Y` may have torsion. For the datum `Matrix.ShellCartanDatum.rootLattice B`, with `Y = Q`, the
-map `toFull` is a linear equivalence (`Matrix.FullShellLieAlgebra.toFullEquiv`), so for
-symmetric `B` the shell algebra is the special case of the coroot lattice. When `Φ` is empty, as
-for a torus, the full algebra is the abelian Lie ring `Y`.
+The map {forward}`Matrix.FullShellLieAlgebra.toFull`, $`H_h \mapsto H_{h\lor}` and
+$`x_a \mapsto x_a`, from {name}`Matrix.ShellLieAlgebra` of $`B` preserves the bracket for symmetric
+$`B` ({forward}`Matrix.FullShellLieAlgebra.toFull_lie`). Every root bracket of the full algebra is
+the image of the corresponding root bracket of the shell algebra, so the antisymmetry and the Jacobi
+identity for root vectors are transported from {name}`Matrix.ShellLieAlgebra`; the remaining cases
+only use that $`\langle-, y\rangle` is additive. For $`B` positive definite with even diagonal the
+bracket is therefore a Lie ring ({forward}`Matrix.FullShellLieAlgebra.lieRing`). As in the shell
+case nothing is divided by $`2`, and $`Y` may have torsion. For the datum
+{forward}`Matrix.ShellCartanDatum.rootLattice` for $`B`, with $`Y = Q`, the map
+{forward (full := Matrix.FullShellLieAlgebra.toFull)}`toFull` is a linear equivalence
+({forward}`Matrix.FullShellLieAlgebra.toFullEquiv`), so for symmetric $`B` the shell algebra is the
+special case of the coroot lattice. When $`\Phi` is empty, as for a torus, the full algebra is the
+abelian Lie ring $`Y`.
 
 ## Main definitions
 
-* `Matrix.ShellCartanDatum B Y`: root weights and coroots in `Y` compatible with `B`.
-* `Matrix.ShellCartanDatum.rootLattice B`: the datum with `Y = Q` and identity coroot map.
-* `Matrix.FullShellLieAlgebra D`: the carrier `Y × (Φ →₀ ℤ)`.
-* `Matrix.FullShellLieAlgebra.toFull`: the map `H_h ↦ H_(h∨)`, `x_a ↦ x_a` from the shell
-  algebra.
-* `Matrix.FullShellLieAlgebra.toFullEquiv B`: `toFull` as a linear equivalence for the datum
-  `Matrix.ShellCartanDatum.rootLattice B`.
-* `Matrix.FullShellLieAlgebra.rootBracket`: the bracket of two root vectors.
-* `Matrix.FullShellLieAlgebra.bracketBilin`: the bracket, as a bilinear map.
-* `Matrix.FullShellLieAlgebra.lieRing`: the Lie ring structure, for positive definite `B` with
-  even diagonal.
+* {forward}`Matrix.ShellCartanDatum` for $`B` and $`Y`: root weights and coroots in $`Y` compatible
+  with $`B`.
+* {forward}`Matrix.ShellCartanDatum.rootLattice` for $`B`: the datum with $`Y = Q` and identity
+  coroot map.
+* {forward}`Matrix.FullShellLieAlgebra` of $`D`: the carrier {forward_lean}`Y × (Φ →₀ ℤ)`.
+* {forward}`Matrix.FullShellLieAlgebra.toFull`: the map $`H_h \mapsto H_{h\lor}`, $`x_a \mapsto x_a`
+  from the shell algebra.
+* {forward}`Matrix.FullShellLieAlgebra.toFullEquiv` for $`B`:
+  {forward (full := Matrix.FullShellLieAlgebra.toFull)}`toFull` as a linear equivalence for the
+  datum {forward}`Matrix.ShellCartanDatum.rootLattice` for $`B`.
+* {forward}`Matrix.FullShellLieAlgebra.rootBracket`: the bracket of two root vectors.
+* {forward}`Matrix.FullShellLieAlgebra.bracketBilin`: the bracket, as a bilinear map.
+* {forward}`Matrix.FullShellLieAlgebra.lieRing`: the Lie ring structure, for positive definite $`B`
+  with even diagonal.
 
 ## Main results
 
-* `Matrix.FullShellLieAlgebra.cartan_lie_root`, `Matrix.FullShellLieAlgebra.root_lie_root`: the
-  bracket on Cartan and root vectors.
-* `Matrix.FullShellLieAlgebra.rootBracket_of_add_eq_zero`: `⁅x_a, x_(-a)⁆ = ε(a, -a) H_(a∨)`.
-* `Matrix.FullShellLieAlgebra.toFull_lie`: `toFull` preserves the bracket, for symmetric `B`.
-* `Matrix.FullShellLieAlgebra.lie_skew`, `Matrix.FullShellLieAlgebra.lie_self`: antisymmetry and
-  alternation, for symmetric `B` with even diagonal.
-* `Matrix.FullShellLieAlgebra.lie_jacobi`: the Jacobi identity, for positive definite `B` with
-  even diagonal.
+* {forward}`Matrix.FullShellLieAlgebra.cartan_lie_root`,
+  {forward}`Matrix.FullShellLieAlgebra.root_lie_root`: the bracket on Cartan and root vectors.
+* {forward}`Matrix.FullShellLieAlgebra.rootBracket_of_add_eq_zero`:
+  $`[x_a, x_{-a}] = \varepsilon(a, -a) H_{a\lor}`.
+* {forward}`Matrix.FullShellLieAlgebra.toFull_lie`:
+  {forward (full := Matrix.FullShellLieAlgebra.toFull)}`toFull` preserves the bracket, for symmetric
+  $`B`.
+* {forward}`Matrix.FullShellLieAlgebra.lie_skew`, {forward}`Matrix.FullShellLieAlgebra.lie_self`:
+  antisymmetry and alternation, for symmetric $`B` with even diagonal.
+* {forward}`Matrix.FullShellLieAlgebra.lie_jacobi`: the Jacobi identity, for positive definite $`B`
+  with even diagonal.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, American Mathematical
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, American Mathematical
   Society (2003), Part II, Chapter 1, for the decomposition of the Lie algebra of a split reductive
   group into the Lie algebra of its maximal torus and the root spaces.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.8.
 -/
 
@@ -87,26 +102,31 @@ open Module
 
 variable {I : Type*} [Fintype I]
 
-/-- **A full Cartan lattice** for the norm-two shell of an integer Gram matrix `B` on `Q = I → ℤ`:
-an abelian group `Y` with root weights `⟨a, -⟩ = weight a : Y →ₗ[ℤ] ℤ`, linear in `a : Q`, and a
-coroot map `coroot : Q →ₗ[ℤ] Y`, such that `⟨a, b∨⟩ = a ⬝ᵥ B *ᵥ b`. For a reductive root datum
-whose roots, in simple-root coordinates, are the norm-two shell of `B`, `Y` is the cocharacter
-lattice and `⟨a, -⟩` is the pairing with the character of `a`. -/
+/-- *A full Cartan lattice* for the norm-two shell of an integer Gram matrix {lean}`B` on
+$`Q = I \to \mathbb{Z}`: an abelian group {lean}`Y` with root weights
+$`\langle a, -\rangle`, the $`\mathbb{Z}`-linear maps $`Y \to \mathbb{Z}` given by
+{forward}`Matrix.ShellCartanDatum.weight`, linear in $`a : Q`, and a $`\mathbb{Z}`-linear coroot
+map {forward}`Matrix.ShellCartanDatum.coroot` from $`Q` to $`Y`, such
+that $`\langle a, b\lor\rangle = a \cdot (B b)`. For a reductive root datum whose roots, in
+simple-root coordinates, are the norm-two shell of {lean}`B`, {lean}`Y` is the cocharacter lattice
+and $`\langle a, -\rangle` is the pairing with the character of $`a`. -/
 @[ext]
 structure ShellCartanDatum (B : Matrix I I ℤ) (Y : Type*) [AddCommGroup Y] where
-  /-- The root weight `⟨a, -⟩ : Y →ₗ[ℤ] ℤ` of a lattice vector `a`. -/
+  /-- The root weight $`\langle a, -\rangle`, a $`\mathbb{Z}`-linear map from $`Y` to $`\mathbb{Z}`,
+  of a lattice vector $`a`. -/
   weight : (I → ℤ) →ₗ[ℤ] Y →ₗ[ℤ] ℤ
-  /-- The coroot `a∨ : Y` of a lattice vector `a`. -/
+  /-- The coroot $`a\lor : Y` of a lattice vector $`a`. -/
   coroot : (I → ℤ) →ₗ[ℤ] Y
-  /-- Root weights of coroots are given by the Gram matrix: `⟨a, b∨⟩ = a ⬝ᵥ B *ᵥ b`. -/
+  /-- Root weights of coroots are given by the Gram matrix:
+  $`\langle a, b\lor\rangle = a \cdot (B b)`. -/
   weight_coroot (a b : I → ℤ) : weight a (coroot b) = a ⬝ᵥ B *ᵥ b
 
 namespace ShellCartanDatum
 
 variable (B : Matrix I I ℤ)
 
-/-- The coroot lattice as a full Cartan lattice: `Y = Q`, the identity coroot map, and root
-weights `⟨a, y⟩ = a ⬝ᵥ B *ᵥ y`. -/
+/-- The coroot lattice as a full Cartan lattice: $`Y = Q`, the identity coroot map, and root
+weights $`\langle a, y\rangle = a \cdot (B y)`. -/
 noncomputable def rootLattice : ShellCartanDatum B (I → ℤ) where
   weight := LinearMap.mk₂ ℤ (fun a y ↦ a ⬝ᵥ B *ᵥ y) (fun _ _ _ ↦ add_dotProduct ..)
     (fun _ _ _ ↦ smul_dotProduct ..) (fun _ _ _ ↦ by rw [mulVec_add, dotProduct_add])
@@ -126,9 +146,9 @@ end ShellCartanDatum
 
 variable {B : Matrix I I ℤ} {Y : Type*} [AddCommGroup Y]
 
-/-- The carrier `Y × (Φ →₀ ℤ)` of the signed Lie algebra of the norm-two shell `Φ` of `B` over the
-full Cartan lattice `Y` of `D`, built on `TauCeti.FullCartan`. The bracket is
-`Matrix.FullShellLieAlgebra.bracketBilin`. -/
+/-- The carrier {forward_lean}`Y × (Φ →₀ ℤ)` of the signed Lie algebra of the norm-two shell $`\Phi`
+of {lean}`B` over the full Cartan lattice {lean}`Y` of $`D`, built on {name}`TauCeti.FullCartan`.
+The bracket is {forward}`Matrix.FullShellLieAlgebra.bracketBilin`. -/
 def FullShellLieAlgebra (_D : ShellCartanDatum B Y) : Type _ :=
   TauCeti.FullCartan Y B.normTwoShell
 
@@ -139,15 +159,16 @@ variable (D : ShellCartanDatum B Y)
 noncomputable instance : AddCommGroup (FullShellLieAlgebra D) :=
   inferInstanceAs (AddCommGroup (TauCeti.FullCartan Y B.normTwoShell))
 
-/-- The identification of `FullShellLieAlgebra D` with the product `Y × (Φ →₀ ℤ)` defining it. -/
+/-- The identification of {lean}`FullShellLieAlgebra D` with the product
+{forward_lean}`Y × (Φ →₀ ℤ)` defining it. -/
 noncomputable def equivProd : FullShellLieAlgebra D ≃ₗ[ℤ] Y × (B.normTwoShell →₀ ℤ) :=
   TauCeti.FullCartan.equivProd Y B.normTwoShell
 
-/-- The Cartan vector `H_y` of `y : Y`, as a linear map `Y →ₗ[ℤ] FullShellLieAlgebra D`. -/
+/-- The Cartan vector $`H_y` of $`y : Y`, as a linear map {lean}`Y →ₗ[ℤ] FullShellLieAlgebra D`. -/
 noncomputable def cartan : Y →ₗ[ℤ] FullShellLieAlgebra D :=
   TauCeti.FullCartan.cartan Y B.normTwoShell
 
-/-- The root vector `x_a` of a vector `a` of the norm-two shell. -/
+/-- The root vector $`x_a` of a vector {lean}`a` of the norm-two shell. -/
 noncomputable def root (a : B.normTwoShell) : FullShellLieAlgebra D :=
   TauCeti.FullCartan.root Y B.normTwoShell a
 
@@ -161,15 +182,15 @@ theorem equivProd_root (a : B.normTwoShell) :
   TauCeti.FullCartan.equivProd_root a
 
 variable {D} in
-/-- Two linear maps out of `FullShellLieAlgebra D` agree once they agree on all Cartan vectors and
-on all root vectors. -/
+/-- Two linear maps out of {lean}`FullShellLieAlgebra D` agree once they agree on all Cartan vectors
+and on all root vectors. -/
 theorem linearMap_ext {N : Type*} [AddCommGroup N] {f g : FullShellLieAlgebra D →ₗ[ℤ] N}
     (hc : ∀ y, f (cartan D y) = g (cartan D y)) (hr : ∀ a, f (root D a) = g (root D a)) :
     f = g :=
   TauCeti.FullCartan.linearMap_ext hc hr
 
-/-- The map `H_h ↦ H_(h∨)`, `x_a ↦ x_a` from the signed Lie algebra of the norm-two shell, with
-Cartan part `Q`, to the one over the full Cartan lattice of `D`. -/
+/-- The map $`H_h \mapsto H_{h\lor}`, $`x_a \mapsto x_a` from the signed Lie algebra of the norm-two
+shell, with Cartan part $`Q`, to the one over the full Cartan lattice of {lean}`D`. -/
 noncomputable def toFull : ShellLieAlgebra B →ₗ[ℤ] FullShellLieAlgebra D :=
   (equivProd D).symm.toLinearMap ∘ₗ D.coroot.prodMap LinearMap.id ∘ₗ
     (ShellLieAlgebra.equivProd B).toLinearMap
@@ -182,9 +203,9 @@ theorem toFull_cartan (h : I → ℤ) : toFull D (ShellLieAlgebra.cartan B h) = 
 theorem toFull_root (a : B.normTwoShell) : toFull D (ShellLieAlgebra.root B a) = root D a :=
   (equivProd D).injective (by simp [toFull])
 
-/-- For the coroot lattice `Y = Q`, `toFull` is a linear equivalence
-(`Matrix.FullShellLieAlgebra.toFullEquiv_apply`); for symmetric `B` it preserves the bracket by
-`Matrix.FullShellLieAlgebra.toFull_lie`. -/
+/-- For the coroot lattice $`Y = Q`, {name}`toFull` is a linear equivalence
+({forward}`Matrix.FullShellLieAlgebra.toFullEquiv_apply`); for symmetric {lean}`B` it preserves the
+bracket by {forward}`Matrix.FullShellLieAlgebra.toFull_lie`. -/
 noncomputable def toFullEquiv (B : Matrix I I ℤ) :
     ShellLieAlgebra B ≃ₗ[ℤ] FullShellLieAlgebra (ShellCartanDatum.rootLattice B) :=
   (ShellLieAlgebra.equivProd B).trans (equivProd (ShellCartanDatum.rootLattice B)).symm
@@ -198,10 +219,10 @@ theorem toFullEquiv_apply (B : Matrix I I ℤ) (x : ShellLieAlgebra B) :
 
 variable [LinearOrder I]
 
-/-- The bracket `⁅x_a, x_b⁆` of two root vectors: `ε(a, b) x_(a + b)` if `a + b` is in the norm-two
-shell, `ε(a, b) H_(a∨)` if `a + b = 0`, and `0` otherwise, where `ε(a, b)` is the ordered sign
-`(B.orderedSignForm a b).negOnePow`. It is the image under `toFull` of the root bracket of the
-shell algebra. -/
+/-- The bracket $`[x_a, x_b]` of two root vectors: $`\varepsilon(a, b) x_{a + b}` if $`a + b` is in
+the norm-two shell, $`\varepsilon(a, b) H_{a\lor}` if $`a + b = 0`, and $`0` otherwise, where
+$`\varepsilon(a, b)` is the ordered sign {lean}`(B.orderedSignForm a b).negOnePow`. It is the image
+under {name}`toFull` of the root bracket of the shell algebra. -/
 noncomputable def rootBracket (a b : B.normTwoShell) : FullShellLieAlgebra D :=
   toFull D (ShellLieAlgebra.rootBracket B a b)
 
@@ -233,14 +254,16 @@ theorem rootBracket_of_notMem_of_add_ne_zero {a b : B.normTwoShell}
     rootBracket D a b = 0 := by
   rw [rootBracket, ShellLieAlgebra.rootBracket_of_notMem_of_add_ne_zero h h', map_zero]
 
-/-- The bracket of `FullShellLieAlgebra D`, as the bilinear map determined by `⁅H_y, H_z⁆ = 0`,
-`⁅H_y, x_b⁆ = ⟨b, y⟩ x_b`, `⁅x_a, H_z⁆ = -⟨a, z⟩ x_a` and `⁅x_a, x_b⁆ = rootBracket D a b`. -/
+/-- The bracket of {lean}`FullShellLieAlgebra D`, as the bilinear map determined by
+$`[H_y, H_z] = 0`, $`[H_y, x_b] = \langle b, y\rangle x_b`, $`[x_a, H_z] = -\langle a, z\rangle x_a`
+and $`[x_a, x_b] = \operatorname{rootBracket}(D, a, b)`. -/
 noncomputable def bracketBilin :
     FullShellLieAlgebra D →ₗ[ℤ] FullShellLieAlgebra D →ₗ[ℤ] FullShellLieAlgebra D :=
   TauCeti.FullCartan.bracketBilin (fun a ↦ D.weight a) (rootBracket D)
 
-/-- The bracket of `FullShellLieAlgebra D` is `Matrix.FullShellLieAlgebra.bracketBilin`. It is a
-Lie bracket for positive definite `B` with even diagonal, see `Matrix.FullShellLieAlgebra.lieRing`.
+/-- The bracket of {lean}`FullShellLieAlgebra D` is {name}`Matrix.FullShellLieAlgebra.bracketBilin`.
+It is a Lie bracket for positive definite {lean}`B` with even diagonal, see
+{forward}`Matrix.FullShellLieAlgebra.lieRing`.
 -/
 noncomputable instance : Bracket (FullShellLieAlgebra D) (FullShellLieAlgebra D) :=
   ⟨fun x y ↦ bracketBilin D x y⟩
@@ -288,13 +311,14 @@ protected theorem lie_neg (x y : FullShellLieAlgebra D) : ⁅x, -y⁆ = -⁅x, y
 theorem cartan_lie_cartan (y z : Y) : ⁅cartan D y, cartan D z⁆ = 0 :=
   TauCeti.FullCartan.bracketBilin_cartan_cartan _ _ y z
 
-/-- The Cartan vector `H_y` acts on the root vector `x_b` by the root weight `⟨b, y⟩`. -/
+/-- The Cartan vector $`H_y` acts on the root vector $`x_b` by the root weight
+$`\langle b, y\rangle`. -/
 @[simp]
 theorem cartan_lie_root (y : Y) (b : B.normTwoShell) :
     ⁅cartan D y, root D b⁆ = D.weight b y • root D b :=
   TauCeti.FullCartan.bracketBilin_cartan_root _ _ y b
 
-/-- The bracket `⁅x_a, H_z⁆ = -⟨a, z⟩ x_a`. -/
+/-- The bracket $`[x_a, H_z] = -\langle a, z\rangle x_a`. -/
 @[simp]
 theorem root_lie_cartan (a : B.normTwoShell) (z : Y) :
     ⁅root D a, cartan D z⁆ = -(D.weight a z • root D a) :=
@@ -315,7 +339,7 @@ protected theorem lie_units_smul (u : ℤˣ) (x y : FullShellLieAlgebra D) :
     ⁅x, u • y⁆ = u • ⁅x, y⁆ := by
   simp only [Units.smul_def, FullShellLieAlgebra.lie_smul]
 
-/-- **`toFull` preserves the bracket**, for a symmetric `B`. -/
+/-- *{name}`toFull` preserves the bracket*, for a symmetric {lean}`B`. -/
 theorem toFull_lie (hB : B.IsSymm) (x y : ShellLieAlgebra B) :
     toFull D ⁅x, y⁆ = ⁅toFull D x, toFull D y⁆ := by
   -- The weight of a coroot is symmetric in the two lattice vectors.
@@ -327,7 +351,7 @@ theorem toFull_lie (hB : B.IsSymm) (x y : ShellLieAlgebra B) :
       rcases i with i | a <;> rcases j with j | b <;> simp [hw]
   simpa using congr($key x y)
 
-/-- **The Cartan weight of a root bracket.** The bracket of two root vectors has root weight the
+/-- *The Cartan weight of a root bracket.* The bracket of two root vectors has root weight the
 sum of the weights of their roots. -/
 @[simp]
 theorem cartan_lie_rootBracket (y : Y) (a b : B.normTwoShell) :
@@ -339,24 +363,24 @@ theorem cartan_lie_rootBracket (y : Y) (a b : B.normTwoShell) :
     simp
   · simp [rootBracket_of_notMem_of_add_ne_zero hm hz]
 
-/-- **Antisymmetry of the root bracket**, for a symmetric `B` with even diagonal. -/
+/-- *Antisymmetry of the root bracket*, for a symmetric {lean}`B` with even diagonal. -/
 theorem rootBracket_swap (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i)) (a b : B.normTwoShell) :
     rootBracket D b a = -rootBracket D a b := by
   rw [rootBracket, ShellLieAlgebra.rootBracket_swap hB hdiag, map_neg, toFull_rootBracket]
 
-/-- **Alternation of the root bracket**, for a symmetric `B` with even diagonal. -/
+/-- *Alternation of the root bracket*, for a symmetric {lean}`B` with even diagonal. -/
 theorem rootBracket_self (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i)) (a : B.normTwoShell) :
     rootBracket D a a = 0 := by
   simpa [ShellLieAlgebra.root_lie_root] using
     congr(toFull D $(ShellLieAlgebra.lie_self hB hdiag (ShellLieAlgebra.root B a)))
 
-/-- **Antisymmetry of the bracket**, for a symmetric `B` with even diagonal. -/
+/-- *Antisymmetry of the bracket*, for a symmetric {lean}`B` with even diagonal. -/
 protected theorem lie_skew (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i))
     (x y : FullShellLieAlgebra D) : ⁅y, x⁆ = -⁅x, y⁆ :=
   TauCeti.FullCartan.bracketBilin_skew (rootBracket_swap hB hdiag) x y
 
-/-- **The bracket is alternating**, for a symmetric `B` with even diagonal. The group `Y` may have
-`2`-torsion, so this is not a consequence of antisymmetry alone. -/
+/-- *The bracket is alternating*, for a symmetric {lean}`B` with even diagonal. The group {lean}`Y`
+may have $`2`-torsion, so this is not a consequence of antisymmetry alone. -/
 protected theorem lie_self (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i))
     (x : FullShellLieAlgebra D) : ⁅x, x⁆ = 0 :=
   TauCeti.FullCartan.bracketBilin_self (rootBracket_swap hB hdiag) (rootBracket_self hB hdiag) x
@@ -376,14 +400,14 @@ private theorem jacobi_root_root_root (hB : B.PosDef) (hdiag : ∀ i, Even (B i 
   simpa [toFull_lie hB.isHermitian.isSymm] using congr(toFull D $(ShellLieAlgebra.lie_jacobi hB
     hdiag (ShellLieAlgebra.root B a) (ShellLieAlgebra.root B b) (ShellLieAlgebra.root B c)))
 
-/-- **The Jacobi identity**, for a positive definite `B` with even diagonal. -/
+/-- *The Jacobi identity*, for a positive definite {lean}`B` with even diagonal. -/
 protected theorem lie_jacobi (hB : B.PosDef) (hdiag : ∀ i, Even (B i i))
     (x y z : FullShellLieAlgebra D) :
     ⁅x, ⁅y, z⁆⁆ + ⁅y, ⁅z, x⁆⁆ + ⁅z, ⁅x, y⁆⁆ = 0 :=
   TauCeti.FullCartan.bracketBilin_jacobi (rootBracket_swap hB.isHermitian.isSymm hdiag)
     cartan_bracketBilin_rootBracket (jacobi_root_root_root hB hdiag) x y z
 
-/-- **The Leibniz form of the Jacobi identity**, for a positive definite `B` with even
+/-- *The Leibniz form of the Jacobi identity*, for a positive definite {lean}`B` with even
 diagonal. -/
 protected theorem leibniz_lie (hB : B.PosDef) (hdiag : ∀ i, Even (B i i))
     (x y z : FullShellLieAlgebra D) :
@@ -392,9 +416,9 @@ protected theorem leibniz_lie (hB : B.PosDef) (hdiag : ∀ i, Even (B i i))
     cartan_bracketBilin_rootBracket (jacobi_root_root_root hB hdiag) x y z
 
 variable (D) in
-/-- **The signed Lie ring of the norm-two shell over a full Cartan lattice**, for a positive
-definite integer matrix `B` with even diagonal. It is not an instance, since it depends on these
-two hypotheses; install it locally when needed. -/
+/-- *The signed Lie ring of the norm-two shell over a full Cartan lattice*, for a positive definite
+integer matrix {lean}`B` with even diagonal. It is not an instance, since it depends on these two
+hypotheses; install it locally when needed. -/
 @[expose, instance_reducible]
 noncomputable def lieRing (hB : B.PosDef) (hdiag : ∀ i, Even (B i i)) :
     LieRing (FullShellLieAlgebra D) where

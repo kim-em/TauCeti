@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Pi.Basic
 public import Mathlib.Algebra.Lie.Semisimple.Basic
 
+set_option doc.verso true
+
 /-!
 # Pairwise surjective Lie subalgebras of finite products
 
@@ -17,7 +19,7 @@ hypothesis covers a product with just one factor. For two or more factors it fol
 pairwise surjectivity.
 
 The simple-factor case is the Lie algebra form of Ribet's lemma used by Lawrence and
-Venkatesh in *Diophantine problems and p-adic period mappings*, §2.7, preceding Lemma 2.12.
+Venkatesh in _Diophantine problems and p-adic period mappings_, §2.7, preceding Lemma 2.12.
 -/
 
 public section
@@ -92,7 +94,7 @@ theorem eq_top_of_pairwise_surjective_of_perfect [Finite ι]
       exact hz j (Finset.mem_erase.mpr ⟨hji, Finset.mem_univ j⟩)
   exact heq ▸ z.property
 
-/-- **Ribet's lemma for simple Lie algebras**. A subalgebra projecting onto each factor and each
+/-- *Ribet's lemma for simple Lie algebras*. A subalgebra projecting onto each factor and each
 pair of distinct factors of a finite product of nonabelian simple Lie algebras is the
 full product. -/
 theorem eq_top_of_pairwise_surjective_of_isSimple [Finite ι] [∀ i, LieAlgebra.IsSimple R (L i)]

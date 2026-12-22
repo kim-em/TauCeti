@@ -13,43 +13,49 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Conju
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.WeightDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Borel candidate in the generated type-Dₙ spin group
 
 The positive subgroup generated over any field by the positive numbered simple-root subgroups and
-the weight torus of the full-weight type-`Dₙ` spin carrier is a Borel candidate: it is smooth,
+the weight torus of the full-weight type-$`D_n` spin carrier is a Borel candidate: it is smooth,
 geometrically connected and geometrically solvable.
 
 The exterior basis of the spin module is numbered independently of its weights. Renumbering it by
-decreasing simple-root height of the spin weights, `weightOrderEquiv`, makes every positive
-numbered root subgroup upper unitriangular, since a raising operator adds a simple root to the
-weight. The weight torus stays diagonal. Conjugation by the corresponding permutation matrix,
-`TauCeti.permutationGL` of `weightOrderEquiv`, therefore carries the positive subgroup
-scheme-theoretically into the upper-triangular subgroup of `GL_(2^n)`, and its geometric points
-form solvable groups.
+decreasing simple-root height of the spin weights,
+{forward (full := TauCeti.TypeDSpinCarrier.Generated.Positive.weightOrderEquiv)}`weightOrderEquiv`,
+makes every positive numbered root subgroup upper unitriangular, since a raising operator adds a
+simple root to the weight. The weight torus stays diagonal. Conjugation by the corresponding
+permutation matrix, {name}`TauCeti.permutationGL` of
+{forward (full := TauCeti.TypeDSpinCarrier.Generated.Positive.weightOrderEquiv)}`weightOrderEquiv`,
+therefore carries the positive subgroup scheme-theoretically into the upper-triangular subgroup of
+$`\operatorname{GL}_{2^n}`, and its geometric points form solvable groups.
 
-`isBorelCandidate_carrierDefiningIdeal` expresses this inside the generated spin group.
-Maximality among smooth connected solvable subgroups is not asserted, and neither the generated
-spin group nor this subgroup is identified with the pinned simply connected group scheme of type
-`Dₙ` or its Borel subgroup.
+{forward (full := TauCeti.TypeDSpinCarrier.Generated.Positive.isBorelCandidate_carrierDefiningIdeal)}`isBorelCandidate_carrierDefiningIdeal`
+expresses this inside the generated spin group. Maximality among smooth connected solvable subgroups
+is not asserted, and neither the generated spin group nor this subgroup is identified with the
+pinned simply connected group scheme of type $`D_n` or its Borel subgroup.
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.weightOrderEquiv`: the renumbering of the spin
-  basis by decreasing weight height.
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.upperTriangular_comap_le_definingIdeal`: after
-  that conjugation, the positive subgroup lies in the upper-triangular subgroup.
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.isBorelCandidate_carrierDefiningIdeal`: the
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.weightOrderEquiv`: the renumbering of the
+  spin basis by decreasing weight height.
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.upperTriangular_comap_le_definingIdeal`:
+  after that conjugation, the positive subgroup lies in the upper-triangular subgroup.
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.isBorelCandidate_carrierDefiningIdeal`: the
   positive subgroup is a Borel candidate in the generated spin group over every field.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 26–28.
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 17.
-* The argument follows `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.BorelCandidate`, with
-  the weight-ordering conjugation of
-  `TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Triangular.Basic`.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 26–28.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 17.
+* The argument follows
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.BorelCandidate`, with the
+  weight-ordering conjugation of
+  {module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Positive.Triangular.Basic`.
 -/
 
 public section
@@ -68,9 +74,10 @@ noncomputable section
 
 variable (n : ℕ) (hn : 4 ≤ n)
 
-/-- The simple-root height of an integral type-`Dₙ` weight, `DynkinType.weightDegree` of
-`DynkinType.D n` read on weights indexed by `Fin n`. The rank of `DynkinType.D n` is `n` only up to
-unfolding, so this restatement is what lets it order the spin weights `DynkinType.typeDSpinWeight`.
+/-- The simple-root height of an integral type-$`D_n` weight, {name}`DynkinType.weightDegree` of
+{lean}`DynkinType.D n` read on weights indexed by {lean}`Fin n`. The rank of {lean}`DynkinType.D n`
+is {lean}`n` only up to unfolding, so this restatement is what lets it order the spin weights
+{name}`DynkinType.typeDSpinWeight`.
 -/
 def weightDegree : (Fin n → ℤ) →+ ℚ :=
   (DynkinType.D n).weightDegree (DynkinType.valid_D.mpr hn)
@@ -86,13 +93,14 @@ theorem weightDegree_rootGeneratorWeight_inl (i : Fin n) :
   rw [hrow]
   exact DynkinType.weightDegree_cartanMatrix_row (DynkinType.D n) (DynkinType.valid_D.mpr hn) i
 
-/-- The exterior basis of the type-`Dₙ` spin module renumbered by decreasing simple-root height
+/-- The exterior basis of the type-$`D_n` spin module renumbered by decreasing simple-root height
 of its weights. Indices of equal height are ordered by an arbitrary finite numbering. -/
 def weightOrderEquiv : Fin (dimension n) ≃ Fin (dimension n) :=
   (Fintype.equivFin (Finset (Fin n))).symm.trans
     (orderedWeightIndexEquiv (weightDegree n hn) DynkinType.typeDSpinWeight)
 
-/-- Renumbering the spin lattice basis by `weightOrderEquiv` gives the ordered weight basis. -/
+/-- Renumbering the spin lattice basis by {name}`weightOrderEquiv` gives the ordered weight basis.
+-/
 theorem latticeBasis_reindex_weightOrderEquiv :
     (latticeBasis n).reindex (weightOrderEquiv n hn) =
       orderedWeightBasis (weightDegree n hn) DynkinType.typeDSpinWeight
@@ -128,8 +136,9 @@ theorem isUpperUnitriangular_reindexGL_rootSubgroupPoints_inl (i : Fin n) (A : T
 
 variable (A : Type u) [CommRing A]
 
-/-- After conjugation by the permutation matrix of `weightOrderEquiv`, the generated positive
-subgroup lies scheme-theoretically in the upper-triangular subgroup of `GL_(2^n)`. -/
+/-- After conjugation by the permutation matrix of {name}`weightOrderEquiv`, the generated positive
+subgroup lies scheme-theoretically in the upper-triangular subgroup of $`\operatorname{GL}_{2^n}`.
+-/
 theorem upperTriangular_comap_le_definingIdeal :
     (GeneralLinear.UpperTriangular.definingHopfIdeal A (dimension n)).comapOfSurjective
       (GeneralLinear.conjCoordinateIso (permutationGL (k := A) (weightOrderEquiv n hn))).inv.hom
@@ -165,8 +174,9 @@ theorem upperTriangular_comap_le_definingIdeal :
 
 variable (k : Type u) [Field k]
 
-/-- The surjective coordinate map from the upper-triangular subgroup of `GL_(2^n)` onto the
-positive subgroup, induced by conjugation by the permutation matrix of `weightOrderEquiv`. -/
+/-- The surjective coordinate map from the upper-triangular subgroup of $`\operatorname{GL}_{2^n}`
+onto the positive subgroup, induced by conjugation by the permutation matrix of
+{name}`weightOrderEquiv`. -/
 def upperTriangularCoordinateMap :
     GeneralLinear.UpperTriangular.coordinateHopfAlgebra A (dimension n) ⟶
       coordinateHopfAlgebra n hn A :=
@@ -193,7 +203,7 @@ theorem geometricallySolvablePoints_coordinateHopfAlgebra :
     (upperTriangularCoordinateMap n hn k) (upperTriangularCoordinateMap_surjective n hn k)
     (geometricallySolvablePointsCommHopfAlgProperty_coordinateHopfAlgebra k (dimension n))
 
-/-- The positive subgroup of the generated type-`Dₙ` spin group is a Borel candidate over every
+/-- The positive subgroup of the generated type-$`D_n` spin group is a Borel candidate over every
 field: smooth, geometrically connected and geometrically solvable. -/
 theorem isBorelCandidate_carrierDefiningIdeal :
     HopfIdeal.IsBorelCandidate k

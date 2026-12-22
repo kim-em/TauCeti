@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Algebra.Lie.Weights.Dimension
 public import TauCeti.Algebra.Lie.Weights.Root.IntegralLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root--simple-coroot basis of an integral root--coroot lattice
 
-For a base `b` of the root system, the integral root--coroot span of an `IsSl2System` has the
-expected basis: one root vector for every nonzero root and one coroot for every member of
-`b.support`. The index is therefore `H.root ⊕ b.support`. A Chevalley Lie lattice receives the
-same basis through its canonical identification with the root--coroot span.
+For a base $`b` of the root system, the integral root--coroot span of an {name}`TauCeti.IsSl2System`
+has the expected basis: one root vector for every nonzero root and one coroot for every member of
+the {name}`RootPairing.Base.support` of $`b`. The index is therefore the sum type of
+{name}`LieSubalgebra.root` of $`H` and {name}`RootPairing.Base.support` of $`b`. A Chevalley Lie
+lattice receives the same basis through its canonical identification with the root--coroot span.
 
 This is the coordinate source for reducing a Chevalley lattice modulo a prime: root coordinates
 and simple-coroot coordinates remain named after scalar extension.
 
 ## Main declarations
 
-* `TauCeti.IsSl2System.rootSimpleCorootBasis`: the corresponding basis of the root--coroot
-  lattice, indexed by `H.root ⊕ b.support`.
-* `TauCeti.IsSl2System.rootSimpleCorootFieldBasis`: the same vectors, as a basis of `L` over the
-  ground field.
-* `TauCeti.IsChevalleySystem.rootSimpleCorootBasis`: the transported basis of the Chevalley Lie
-  lattice.
+* {forward}`TauCeti.IsSl2System.rootSimpleCorootBasis`: the corresponding basis of the root--coroot
+  lattice, indexed by $`\operatorname{root}(H) \oplus \operatorname{support}(b)`.
+* {forward}`TauCeti.IsSl2System.rootSimpleCorootFieldBasis`: the same vectors, as a basis of $`L`
+  over the ground field.
+* {forward}`TauCeti.IsChevalleySystem.rootSimpleCorootBasis`: the transported basis of the Chevalley
+  Lie lattice.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §25.2.
-* M. Geck, *Lie algebras and Chevalley groups*, Cambridge Studies in Advanced Mathematics 165,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §25.2.
+* M. Geck, _Lie algebras and Chevalley groups_, Cambridge Studies in Advanced Mathematics 165,
   §4.1.
 -/
 
@@ -113,7 +117,8 @@ private theorem linearIndependent_rootSimpleCorootFamily_ambient :
     (by rw [hx.span_rootSimpleCorootFamily_eq_top b])
     (card_root_sum_support_eq_finrank H b)
 
-/-- The root vectors and the simple coroots of `b`, as a basis of `L` over the ground field. -/
+/-- The root vectors and the simple coroots of {lean}`b`, as a basis of {lean}`L` over the ground
+field. -/
 noncomputable def rootSimpleCorootFieldBasis : Basis (H.root ⊕ b.support) K L :=
   Basis.mk (hx.linearIndependent_rootSimpleCorootFamily_ambient b)
     (hx.span_rootSimpleCorootFamily_eq_top b).ge
@@ -129,7 +134,7 @@ noncomputable def rootSimpleCorootFieldBasis : Basis (H.root ⊕ b.support) K L 
   exact coe_rootSimpleCorootFamily_inr (x := x) b i
 
 omit hx in
-/-- Every coroot lies in the image in `L` of the integral span of the root vectors and simple
+/-- Every coroot lies in the image in {lean}`L` of the integral span of the root vectors and simple
 coroots. -/
 private theorem coroot_mem_map_span_rootSimpleCorootFamily (alpha : Weight K H L) :
     (coroot alpha : L) ∈
@@ -187,7 +192,7 @@ private theorem span_rootSimpleCorootFamily_lattice_eq_top :
   simpa [P, this] using hw
 
 /-- The integral basis of the root--coroot span consisting of one root vector for every nonzero
-root and the simple coroots belonging to `b`. -/
+root and the simple coroots belonging to {lean}`b`. -/
 noncomputable def rootSimpleCorootBasis :
     Basis (H.root ⊕ b.support) ℤ (rootCorootSpan x) := by
   apply Basis.mk
@@ -233,7 +238,7 @@ noncomputable def rootSimpleCorootBasis :
   exact hx.toIsSl2System.coe_rootSimpleCorootBasis_inr b i
 
 /-- The integral basis of the Chevalley Lie lattice consists of the vectors of the field basis
-`TauCeti.IsSl2System.rootSimpleCorootFieldBasis`. -/
+{name}`TauCeti.IsSl2System.rootSimpleCorootFieldBasis`. -/
 theorem coe_rootSimpleCorootBasis (k : H.root ⊕ b.support) :
     (hx.rootSimpleCorootBasis b k : L) = hx.toIsSl2System.rootSimpleCorootFieldBasis b k := by
   cases k <;> simp

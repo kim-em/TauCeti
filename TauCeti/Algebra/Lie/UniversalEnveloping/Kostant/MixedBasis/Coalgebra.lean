@@ -12,6 +12,8 @@ public import TauCeti.Algebra.Coalgebra.Subcoalgebra.Structure
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.Algebra.Lie.Subalgebra.LieSpan
 
+set_option doc.verso true
+
 /-!
 # The coalgebra of a mixed Kostant lattice
 
@@ -21,15 +23,16 @@ closed under multiplication. Its coproduct splits every exponent with coefficien
 and its counit selects the constant monomial.
 
 We realize the lattice inside the generated Kostant form, use the ordered coproduct formula
-`TauCeti.UniversalEnvelopingAlgebra.kostantFormComul_prod_ofFn_generator` to make its image a
-subcoalgebra, and transport `TauCeti.Subcoalgebra.coalgebra` back with
-`LinearEquiv.coalgebra`. Rational scalar extension recovers the enveloping coalgebra via the
-native `TauCeti.UniversalEnvelopingAlgebra.kostantFormBaseChange` and the rational mixed basis.
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantFormComul_prod_ofFn_generator` to make its image a
+subcoalgebra, and transport {name}`TauCeti.Subcoalgebra.coalgebra` back with
+{name}`LinearEquiv.coalgebra`. Rational scalar extension recovers the enveloping coalgebra via the
+native {name}`TauCeti.UniversalEnvelopingAlgebra.kostantFormBaseChange` and the rational mixed
+basis.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -274,7 +277,7 @@ The comparison is the scalar multiplication map, independently of any integral s
 noncomputable def pbwKostantLatticeBaseChange : ℚ ⊗[ℤ] W ≃ₗc[ℚ] U :=
   CoalgEquiv.ofBijective (rationalLatticeMap_bijective b c)
 
-/-- The rational coalgebra comparison sends `q ⊗ w` to `q • w`. -/
+/-- The rational coalgebra comparison sends $`q \otimes w` to $`q \cdot w`. -/
 @[simp]
 theorem pbwKostantLatticeBaseChange_tmul (q : ℚ) (x : W) :
     b.pbwKostantLatticeBaseChange c (q ⊗ₜ[ℤ] x) = q • (x : U) :=

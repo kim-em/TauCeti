@@ -7,40 +7,43 @@ module
 
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.GeneralLinearBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the full-weight type A carrier
 
-The full-weight type `A_r` carrier is constructed over `ℤ` by closing its numbered root
-subgroups and weight torus inside `GL_{r+1}`. This file specializes the general base-change
-presentation of a toral Kostant closure to that carrier.
+The full-weight type $`A_r` carrier is constructed over $`\mathbb{Z}` by closing its numbered root
+subgroups and weight torus inside $`\operatorname{GL}_{r+1}`. This file specializes the general
+base-change presentation of a toral Kostant closure to that carrier.
 
-For every commutative ring `A`, `TauCeti.SlStd.baseChangeDefiningIdeal` is the transported
-integral defining ideal inside `O(GL_{r+1}/A)`. Its quotient is canonically the scalar extension
-of the integral carrier coordinate ring. The numbered root-subgroup and weight-torus coordinate
-maps base-change with the carrier and factor through that quotient, so the pinning is transported
-rather than chosen again after changing the base.
+For every commutative ring $`A`, {forward}`TauCeti.SlStd.baseChangeDefiningIdeal` is the transported
+integral defining ideal inside $`O(\operatorname{GL}_{r+1}/A)`. Its quotient is canonically the
+scalar extension of the integral carrier coordinate ring. The numbered root-subgroup and
+weight-torus coordinate maps base-change with the carrier and factor through that quotient, so the
+pinning is transported rather than chosen again after changing the base.
 
-This file does not identify the carrier with `SL_{r+1}` or assert reductivity or maximality of
-its torus.
+This file does not identify the carrier with $`\operatorname{SL}_{r+1}` or assert reductivity or
+maximality of its torus.
 
 ## Main declarations
 
-* `TauCeti.SlStd.baseChangeDefiningIdeal`: the transported defining ideal in
-  `O(GL_{r+1}/A)`.
-* `TauCeti.SlStd.baseChangeCoordinateIso`: its quotient is the scalar extension of the integral
-  carrier coordinate Hopf algebra.
-* `TauCeti.SlStd.rootSubgroupToBaseChangeCoordinateMap`: the transported numbered root subgroup
+* {forward}`TauCeti.SlStd.baseChangeDefiningIdeal`: the transported defining ideal in
+  $`O(\operatorname{GL}_{r+1}/A)`.
+* {forward}`TauCeti.SlStd.baseChangeCoordinateIso`: its quotient is the scalar extension of the
+  integral carrier coordinate Hopf algebra.
+* {forward}`TauCeti.SlStd.rootSubgroupToBaseChangeCoordinateMap`: the transported numbered root
+  subgroup factored through the base-changed carrier.
+* {forward}`TauCeti.SlStd.weightTorusToBaseChangeCoordinateMap`: the transported weight torus
   factored through the base-changed carrier.
-* `TauCeti.SlStd.weightTorusToBaseChangeCoordinateMap`: the transported weight torus factored
-  through the base-changed carrier.
-* `TauCeti.SlStd.baseChangeDefiningIdeal_le_commonKernel`: the transported ideal lies in the
-  common kernel of the numbered root-subgroup and weight-torus maps.
+* {forward}`TauCeti.SlStd.baseChangeDefiningIdeal_le_commonKernel`: the transported ideal lies in
+  the common kernel of the numbered root-subgroup and weight-torus maps.
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3--4.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3--4.
 -/
 
 public section
@@ -59,8 +62,8 @@ attribute [local instance high] Algebra.toModule
 
 variable (r : ℕ) (A : Type v) [CommRing A]
 
-/-- The Hopf ideal in `O(GL_{r+1}/A)` obtained by transporting the defining ideal of the integral
-full-weight type `A_r` carrier along `ℤ → A`. -/
+/-- The Hopf ideal in $`O(\operatorname{GL}_{r+1}/A)` obtained by transporting the defining ideal of
+the integral full-weight type $`A_r` carrier along $`\mathbb{Z} \to A`. -/
 noncomputable def baseChangeDefiningIdeal :
     HopfIdeal A (GeneralLinear.coordinateHopfAlgebra A (r + 1)) :=
   kostantToralBaseChangePresentationIdeal
@@ -69,7 +72,7 @@ noncomputable def baseChangeDefiningIdeal :
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A
 
 /-- The specialized defining ideal is the general toral Kostant base-change ideal for the
-standard type `A_r` representation. -/
+standard type $`A_r` representation. -/
 @[simp]
 theorem baseChangeDefiningIdeal_def :
     baseChangeDefiningIdeal r A =
@@ -80,7 +83,7 @@ theorem baseChangeDefiningIdeal_def :
   unfold baseChangeDefiningIdeal
   rfl
 
-/-- The coordinate Hopf algebra cut out by the transported type `A_r` defining ideal is
+/-- The coordinate Hopf algebra cut out by the transported type $`A_r` defining ideal is
 canonically the scalar extension of the integral carrier coordinate Hopf algebra. -/
 noncomputable def baseChangeCoordinateIso :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (r + 1))
@@ -96,8 +99,8 @@ noncomputable def baseChangeCoordinateIso :
     (rep_kostantForm_mem_lattice r)
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A
 
-/-- The type `A_r` base-change coordinate isomorphism is compatible with the quotient
-presentation inside `GL_{r+1}`. -/
+/-- The type $`A_r` base-change coordinate isomorphism is compatible with the quotient
+presentation inside $`\operatorname{GL}_{r+1}`. -/
 @[simp]
 theorem mkQuotient_comp_baseChangeCoordinateIso_hom :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra A (r + 1))
@@ -115,8 +118,8 @@ theorem mkQuotient_comp_baseChangeCoordinateIso_hom :
     (rep_kostantForm_mem_lattice r)
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A
 
-/-- The base change to `A` of the integral root-subgroup coordinate map at the numbered root
-`i`, transported to the coordinate Hopf algebras constructed directly over `A`. -/
+/-- The base change to {lean}`A` of the integral root-subgroup coordinate map at the numbered root
+{lean}`i`, transported to the coordinate Hopf algebras constructed directly over {lean}`A`. -/
 noncomputable def rootSubgroupBaseChangeCoordinateMap (i : Fin r ⊕ Fin r) :
     GeneralLinear.coordinateHopfAlgebra A (r + 1) ⟶ AdditiveGroup.coordinateHopfAlgebra A :=
   kostantRootSubgroupGeneralLinearBaseChangeCoordinateMap
@@ -136,7 +139,7 @@ theorem rootSubgroupBaseChangeCoordinateMap_def (i : Fin r ⊕ Fin r) :
   rfl
 
 /-- The base-changed numbered root-subgroup coordinate map factored through the transported
-type `A_r` carrier. -/
+type $`A_r` carrier. -/
 noncomputable def rootSubgroupToBaseChangeCoordinateMap (i : Fin r ⊕ Fin r) :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (r + 1))
         (baseChangeDefiningIdeal r A) ⟶ AdditiveGroup.coordinateHopfAlgebra A :=
@@ -145,7 +148,7 @@ noncomputable def rootSubgroupToBaseChangeCoordinateMap (i : Fin r ⊕ Fin r) :
     (rep_kostantForm_mem_lattice r)
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A i
 
-/-- The factored type `A_r` root-subgroup map recovers its ambient transported coordinate map. -/
+/-- The factored type $`A_r` root-subgroup map recovers its ambient transported coordinate map. -/
 @[simp]
 theorem mkQuotient_comp_rootSubgroupToBaseChangeCoordinateMap (i : Fin r ⊕ Fin r) :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra A (r + 1))
@@ -157,30 +160,30 @@ theorem mkQuotient_comp_rootSubgroupToBaseChangeCoordinateMap (i : Fin r ⊕ Fin
     (rep_kostantForm_mem_lattice r)
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A i
 
-/-- The base change to `A` of the integral type `A_r` weight-torus coordinate map, transported to
-the coordinate Hopf algebras constructed directly over `A`. -/
+/-- The base change to {lean}`A` of the integral type $`A_r` weight-torus coordinate map,
+transported to the coordinate Hopf algebras constructed directly over {lean}`A`. -/
 noncomputable def weightTorusBaseChangeCoordinateMap :
     GeneralLinear.coordinateHopfAlgebra A (r + 1) ⟶
       (DiagonalizableGroup.coordinateRing A (SplitTorus.characterGroup (Fin r))).obj :=
   GeneralLinear.weightTorusBaseChangeCoordinateMap ℤ A (weight r)
 
 /-- The ambient base-changed weight-torus map is the scalar extension of the integral weight
-torus, transported into the coordinate Hopf algebras constructed directly over `A`. -/
+torus, transported into the coordinate Hopf algebras constructed directly over {lean}`A`. -/
 theorem weightTorusBaseChangeCoordinateMap_def :
     weightTorusBaseChangeCoordinateMap r A =
       GeneralLinear.weightTorusBaseChangeCoordinateMap ℤ A (weight r) := by
   unfold weightTorusBaseChangeCoordinateMap
   rfl
 
-/-- The underlying bialgebra morphism of the transported type `A_r` weight torus is the direct
-diagonal representation over `A` with the standard-module weights. -/
+/-- The underlying bialgebra morphism of the transported type $`A_r` weight torus is the direct
+diagonal representation over {lean}`A` with the standard-module weights. -/
 theorem hom_weightTorusBaseChangeCoordinateMap :
     (weightTorusBaseChangeCoordinateMap r A).hom =
       GeneralLinear.weightTorusCoordinateBialgHom (S := A) (weight r) := by
   rw [weightTorusBaseChangeCoordinateMap_def]
   exact GeneralLinear.hom_weightTorusBaseChangeCoordinateMap ℤ A (weight r)
 
-/-- The base-changed type `A_r` weight-torus coordinate map factored through the transported
+/-- The base-changed type $`A_r` weight-torus coordinate map factored through the transported
 carrier. -/
 noncomputable def weightTorusToBaseChangeCoordinateMap :
     CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra A (r + 1))
@@ -191,7 +194,7 @@ noncomputable def weightTorusToBaseChangeCoordinateMap :
     (rep_kostantForm_mem_lattice r)
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A
 
-/-- The factored type `A_r` weight-torus map recovers its ambient transported coordinate map. -/
+/-- The factored type $`A_r` weight-torus map recovers its ambient transported coordinate map. -/
 @[simp]
 theorem mkQuotient_comp_weightTorusToBaseChangeCoordinateMap :
     CommHopfAlgCat.mkQuotient (GeneralLinear.coordinateHopfAlgebra A (r + 1))
@@ -204,7 +207,7 @@ theorem mkQuotient_comp_weightTorusToBaseChangeCoordinateMap :
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A
 
 /-- The transported defining ideal lies in the common kernel of the numbered root-subgroup and
-weight-torus maps over `A`. -/
+weight-torus maps over {lean}`A`. -/
 theorem baseChangeDefiningIdeal_le_commonKernel :
     let K : Sum (Fin r ⊕ Fin r) Unit → CommHopfAlgCat A
       | .inl _ => AdditiveGroup.coordinateHopfAlgebra A

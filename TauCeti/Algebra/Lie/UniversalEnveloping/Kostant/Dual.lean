@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Dual
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Antipode
 public import TauCeti.LinearAlgebra.Dual.Lattice
 
+set_option doc.verso true
+
 /-!
 # Integral duals of Kostant-stable lattices
 
@@ -19,7 +21,7 @@ algebra: root divided powers and Cartan binomials must all preserve the lattice.
 
 The statement applies both to an arbitrary enveloping-algebra representation and
 to the native dual Lie module. If the original submodule is a full lattice, its
-integral dual is a full lattice by `Submodule.isFullLattice_dualLattice`; its freeness
+integral dual is a full lattice by {name}`Submodule.isFullLattice_dualLattice`; its freeness
 and finite generation follow over the integers. Thus dualizing supplies another
 admissible integral module without choosing a bilinear form or identifying the
 representation with its dual. This is useful when building integral matrix
@@ -27,11 +29,11 @@ representations together with their contragredients.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
-The proof uses the existing `AlgHom.hopfDual` and
-`TauCeti.UniversalEnvelopingAlgebra.antipode_mem_kostantForm` constructions.
+The proof uses the existing {name}`AlgHom.hopfDual` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.antipode_mem_kostantForm` constructions.
 -/
 
 public section

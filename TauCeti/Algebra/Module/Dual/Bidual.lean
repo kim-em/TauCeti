@@ -6,22 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.BilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full faithfulness from biduality
 
-When evaluation identifies a module `N` with its double `E`-dual (possibly over a commuting scalar
-semiring `S` acting on `E`), precomposition `LinearMap.lcomp` is bijective on morphisms into `N`
-(`TauCeti.bijective_lcomp_of_evalEquiv`). Specializing `S` to `R` gives the corresponding result
-whenever `LinearMap.applyₗ` is bijective (`TauCeti.bijective_lcomp_of_bijective_applyₗ`). Neither
-injectivity nor finiteness is required.
+When evaluation identifies a module $`N` with its double $`E`-dual (possibly over a commuting scalar
+semiring $`S` acting on $`E`), precomposition {name}`LinearMap.lcomp` is bijective on morphisms into
+$`N` ({forward}`TauCeti.bijective_lcomp_of_evalEquiv`). Specializing $`S` to $`R` gives the
+corresponding result whenever {name}`LinearMap.applyₗ` is bijective
+({forward}`TauCeti.bijective_lcomp_of_bijective_applyₗ`). Neither injectivity nor finiteness is
+required.
 
 ## Main results
 
-* `TauCeti.bijective_lcomp_of_evalEquiv`: precomposition `(M →ₗ[R] N) → ((N →ₗ[R] E) →ₗ[S]
-  (M →ₗ[R] E))` is bijective whenever evaluation identifies `N` with `(N →ₗ[R] E) →ₗ[S] E`.
-* `TauCeti.bijective_lcomp_of_bijective_applyₗ`: precomposition `(M →ₗ[R] N) → ((N →ₗ[R] E) →ₗ[R]
-  (M →ₗ[R] E))` is bijective whenever `LinearMap.applyₗ` is bijective on `N`.
+* {forward}`TauCeti.bijective_lcomp_of_evalEquiv`: precomposition
+  `(M →ₗ\[R\] N) → ((N →ₗ\[R\] E) →ₗ\[S\] (M →ₗ\[R\] E))` is bijective whenever evaluation
+  identifies $`N` with `(N →ₗ\[R\] E) →ₗ\[S\] E`.
+* {forward}`TauCeti.bijective_lcomp_of_bijective_applyₗ`: precomposition
+  `(M →ₗ\[R\] N) → ((N →ₗ\[R\] E) →ₗ\[R\] (M →ₗ\[R\] E))` is bijective whenever
+  {name}`LinearMap.applyₗ` is bijective on $`N`.
 -/
 
 public section
@@ -38,9 +44,10 @@ section Semiring
 
 variable {R : Type u} [Semiring R] {E : Type v} [AddCommMonoid E] [Module R E]
 
-/-- If evaluation identifies `N` with its double `E`-dual for a commuting scalar action `S` on `E`,
-then precomposition `(M →ₗ[R] N) → ((N →ₗ[R] E) →ₗ[S] (M →ₗ[R] E))` is bijective for every
-`R`-module `M`. No injectivity, finiteness, or commutativity hypothesis is needed. -/
+/-- If evaluation identifies {lean}`N` with its double {lean}`E`-dual for a commuting scalar action
+{lean}`S` on {lean}`E`, then precomposition {lean}`(M →ₗ[R] N) → ((N →ₗ[R] E) →ₗ[S] (M →ₗ[R] E))` is
+bijective for every {lean}`R`-module {lean}`M`. No injectivity, finiteness, or commutativity
+hypothesis is needed. -/
 theorem bijective_lcomp_of_evalEquiv (S : Type*) [Semiring S] [Module S E]
     [SMulCommClass R S E] [SMulCommClass S R E] {M : Type w} [AddCommMonoid M] [Module R M]
     {N : Type z} [AddCommMonoid N] [Module R N]
@@ -63,8 +70,9 @@ section CommSemiring
 
 variable {R : Type u} [CommSemiring R] {E : Type v} [AddCommMonoid E] [Module R E]
 
-/-- If evaluation `N → Hom_R(Hom_R(N, E), E)` is bijective, then precomposition
-`(M →ₗ[R] N) → ((N →ₗ[R] E) →ₗ[R] (M →ₗ[R] E))` is bijective for every `R`-module `M`. -/
+/-- If evaluation $`N \to \operatorname{Hom}_R(\operatorname{Hom}_R(N, E), E)` is bijective, then
+precomposition {lean}`(M →ₗ[R] N) → ((N →ₗ[R] E) →ₗ[R] (M →ₗ[R] E))` is bijective for every
+{lean}`R`-module {lean}`M`. -/
 theorem bijective_lcomp_of_bijective_applyₗ {M : Type w} [AddCommMonoid M] [Module R M]
     {N : Type z} [AddCommMonoid N] [Module R N]
     (hN : Function.Bijective (applyₗ : N →ₗ[R] (N →ₗ[R] E) →ₗ[R] E)) :

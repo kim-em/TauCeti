@@ -11,36 +11,44 @@ public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgeb
 import TauCeti.Algebra.Lie.Symplectic.Coordinates
 import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.LieGeneration
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinned type-B₂ algebra as four-by-four symplectic matrices
 
-The rank-two symplectic Lie algebra `sp₄` cannot be instantiated at `TauCeti.SpStd.pinnedLieEquiv`
-because `TauCeti.DynkinType.C 2` is excluded by `TauCeti.DynkinType.Valid` in favor of
-`TauCeti.DynkinType.B 2`. In Bourbaki numbering, node `0` of `B₂` is long and node `1` is short,
-whereas `TauCeti.SpStd` at `n = 1` numbers node `0` as short and node `1` as long.
+The rank-two symplectic Lie algebra $`sp_4` cannot be instantiated at
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Pinned")}`TauCeti.SpStd.pinnedLieEquiv`
+because {lean}`TauCeti.DynkinType.C 2` is excluded by {name}`TauCeti.DynkinType.Valid` in favor of
+{lean}`TauCeti.DynkinType.B 2`. In Bourbaki numbering, node $`0` of $`B_2` is long and node $`1` is
+short, whereas
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Pinned")}`TauCeti.SpStd` at $`n = 1`
+numbers node $`0` as short and node $`1` as long.
 
-`TauCeti.lengthPermRankTwo` exchanges those two Bourbaki nodes, and
-`TauCeti.SpStd.b2PinnedLieEquiv` identifies the independently constructed rational Lie algebra of
-type `B 2` with `sp (Fin 2) ℚ`, matching the Cartan, raising, and lowering generators across
-`lengthPermRankTwo`. Thus the four-dimensional symplectic module and its standard integral
-coordinate lattice become a representation of the pinned `B₂` algebra.
+{name}`TauCeti.lengthPermRankTwo` exchanges those two Bourbaki nodes, and
+{forward}`TauCeti.SpStd.b2PinnedLieEquiv` identifies the independently constructed rational Lie
+algebra of type {lean}`TauCeti.DynkinType.B 2` with {lean}`LieAlgebra.Symplectic.sp (Fin 2) ℚ`,
+matching the Cartan, raising, and lowering generators across
+{forward_lean (ns := TauCeti.SpStd)}`lengthPermRankTwo`. Thus the four-dimensional symplectic module
+and its standard integral coordinate lattice become a representation of the pinned $`B_2` algebra.
 
-The construction applies `IsSerreSystem.submatrix` along `lengthPermRankTwo` to
-`TauCeti.SpStd.isSerreSystem_rootGenerator 1`, rewrites the reindexed Cartan matrix via
-`TauCeti.DynkinType.cartanMatrix_C_two_apply_eq_cartanMatrix_B_two`, and invokes
-`TauCeti.DynkinType.lieEquivOfIsSerreSystem` using
-`TauCeti.SpStd.lieSpan_range_rootGenerator_eq_top` and the dimension count `2 + 8 = 10`. This is a
-rational Lie-algebra comparison; it does not assert an identification of group schemes or of their
-points.
+The construction applies {name (full := TauCeti.IsSerreSystem.submatrix)}`IsSerreSystem.submatrix`
+along {forward_lean (ns := TauCeti.SpStd)}`lengthPermRankTwo` to
+{lean}`TauCeti.SpStd.isSerreSystem_rootGenerator 1`, rewrites the reindexed Cartan matrix via
+{name}`TauCeti.DynkinType.cartanMatrix_C_two_apply_eq_cartanMatrix_B_two`, and invokes
+{name}`TauCeti.DynkinType.lieEquivOfIsSerreSystem` using
+{name}`TauCeti.SpStd.lieSpan_range_rootGenerator_eq_top` and the dimension count $`2 + 8 = 10`. This
+is a rational Lie-algebra comparison; it does not assert an identification of group schemes or of
+their points.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plates II and III.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, appendix.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plates II and III.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, appendix.
 
 The Serre-lift isomorphism construction, dimension-count bijectivity proof, and generator equations
-adapt `TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Pinned`.
+adapt {module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Pinned`.
 -/
 
 public section
@@ -100,14 +108,14 @@ private theorem finrank_sp_two :
     DynkinType.rank_B, DynkinType.numRoots_B]
   norm_num
 
-/-- **The pinned rational type-`B₂` Lie algebra is the four-by-four symplectic Lie algebra**, with
+/-- *The pinned rational type-$`B_2` Lie algebra is the four-by-four symplectic Lie algebra*, with
 the Cartan and positive and negative simple-root generators matched across
-`TauCeti.lengthPermRankTwo`. -/
+{name}`TauCeti.lengthPermRankTwo`. -/
 def b2PinnedLieEquiv :
     (DynkinType.B 2).lieAlgebra (DynkinType.valid_B.mpr le_rfl) ≃ₗ⁅ℚ⁆ sp (Fin 2) ℚ :=
   (DynkinType.B 2).lieEquivOfIsSerreSystem validB2 isSerreSystem_b2 lieSpan_b2 finrank_sp_two
 
-/-- The comparison sends each pinned `B₂` Cartan generator to the standard simple coroot at the
+/-- The comparison sends each pinned $`B_2` Cartan generator to the standard simple coroot at the
 swapped symplectic node. -/
 @[simp]
 theorem b2PinnedLieEquiv_lieBasis_h {ht : (DynkinType.B 2).Valid}
@@ -118,8 +126,8 @@ theorem b2PinnedLieEquiv_lieBasis_h {ht : (DynkinType.B 2).Valid}
   exact (DynkinType.B 2).lieEquivOfIsSerreSystem_lieBasis_h validB2 isSerreSystem_b2 lieSpan_b2
     finrank_sp_two i
 
-/-- The comparison sends each pinned `B₂` raising generator to the standard positive simple root at
-the swapped symplectic node. -/
+/-- The comparison sends each pinned $`B_2` raising generator to the standard positive simple root
+at the swapped symplectic node. -/
 @[simp]
 theorem b2PinnedLieEquiv_lieBasis_e {ht : (DynkinType.B 2).Valid}
     (i : Fin (DynkinType.B 2).rank) :
@@ -129,7 +137,7 @@ theorem b2PinnedLieEquiv_lieBasis_e {ht : (DynkinType.B 2).Valid}
   exact (DynkinType.B 2).lieEquivOfIsSerreSystem_lieBasis_e validB2 isSerreSystem_b2 lieSpan_b2
     finrank_sp_two i
 
-/-- The comparison sends each pinned `B₂` lowering generator to the standard negative simple root
+/-- The comparison sends each pinned $`B_2` lowering generator to the standard negative simple root
 at the swapped symplectic node. -/
 @[simp]
 theorem b2PinnedLieEquiv_lieBasis_f {ht : (DynkinType.B 2).Valid}
@@ -140,8 +148,8 @@ theorem b2PinnedLieEquiv_lieBasis_f {ht : (DynkinType.B 2).Valid}
   exact (DynkinType.B 2).lieEquivOfIsSerreSystem_lieBasis_f validB2 isSerreSystem_b2 lieSpan_b2
     finrank_sp_two i
 
-/-- On the signed simple-root family, the comparison acts by `TauCeti.lengthPermRankTwo` on both
-signs. -/
+/-- On the signed simple-root family, the comparison acts by {name}`TauCeti.lengthPermRankTwo` on
+both signs. -/
 @[simp↓]
 theorem b2PinnedLieEquiv_lieBasis_rootGenerator {ht : (DynkinType.B 2).Valid}
     (k : Fin (DynkinType.B 2).rank ⊕ Fin (DynkinType.B 2).rank) :
@@ -153,7 +161,7 @@ theorem b2PinnedLieEquiv_lieBasis_rootGenerator {ht : (DynkinType.B 2).Valid}
   | inr i => exact (congrArg b2PinnedLieEquiv
       (LieAlgebra.Basis.rootGenerator_inr _ i)).trans (b2PinnedLieEquiv_lieBasis_f i)
 
-/-- The inverse comparison sends each standard symplectic simple coroot to the pinned `B₂` Cartan
+/-- The inverse comparison sends each standard symplectic simple coroot to the pinned $`B_2` Cartan
 generator at the swapped node. -/
 @[simp]
 theorem b2PinnedLieEquiv_symm_cartanGenerator (i : Fin 2) :
@@ -162,7 +170,7 @@ theorem b2PinnedLieEquiv_symm_cartanGenerator (i : Fin 2) :
   rw [LieEquiv.symm_apply_eq, b2PinnedLieEquiv_lieBasis_h (lengthPermRankTwo i),
     lengthPermRankTwo_lengthPermRankTwo]
 
-/-- The inverse comparison sends each standard positive simple root to the pinned `B₂` raising
+/-- The inverse comparison sends each standard positive simple root to the pinned $`B_2` raising
 generator at the swapped node. -/
 @[simp]
 theorem b2PinnedLieEquiv_symm_rootGenerator_inl (i : Fin 2) :
@@ -171,7 +179,7 @@ theorem b2PinnedLieEquiv_symm_rootGenerator_inl (i : Fin 2) :
   rw [LieEquiv.symm_apply_eq, b2PinnedLieEquiv_lieBasis_e (lengthPermRankTwo i),
     lengthPermRankTwo_lengthPermRankTwo]
 
-/-- The inverse comparison sends each standard negative simple root to the pinned `B₂` lowering
+/-- The inverse comparison sends each standard negative simple root to the pinned $`B_2` lowering
 generator at the swapped node. -/
 @[simp]
 theorem b2PinnedLieEquiv_symm_rootGenerator_inr (i : Fin 2) :
@@ -180,8 +188,8 @@ theorem b2PinnedLieEquiv_symm_rootGenerator_inr (i : Fin 2) :
   rw [LieEquiv.symm_apply_eq, b2PinnedLieEquiv_lieBasis_f (lengthPermRankTwo i),
     lengthPermRankTwo_lengthPermRankTwo]
 
-/-- The inverse comparison sends the signed simple-root family of `sp₄` to the pinned `B₂` signed
-simple-root family reindexed by `lengthPermRankTwo`. -/
+/-- The inverse comparison sends the signed simple-root family of $`sp_4` to the pinned $`B_2`
+signed simple-root family reindexed by {name}`lengthPermRankTwo`. -/
 theorem b2PinnedLieEquiv_symm_rootGenerator (k : Fin 2 ⊕ Fin 2) :
     b2PinnedLieEquiv.symm (rootGenerator 1 k) =
       ((DynkinType.B 2).lieBasis (DynkinType.valid_B.mpr le_rfl)).rootGenerator

@@ -11,85 +11,103 @@ public import TauCeti.Algebra.Lie.Presentation.Serre
 import TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan
 import TauCeti.Algebra.Lie.Sl2.WeightString
 import TauCeti.LinearAlgebra.Matrix.WeightSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley generators from a minuscule weight table
 
-A minuscule weight table for a generalized Cartan matrix determines a representation of the
-Serre presentation of that matrix: each weight pairs with every simple coroot to `-1`, `0` or `1`,
-the simple reflections permute the weights, and the raising operator at a node moves a weight whose
-coordinate is `-1` to its reflection and kills every other weight, the lowering operator dually.
-Every nonzero entry of the resulting matrices is `1`, so the representation needs no structure
+A minuscule weight table for a generalized Cartan matrix determines a representation of the Serre
+presentation of that matrix: each weight pairs with every simple coroot to $`-1`, $`0` or $`1`, the
+simple reflections permute the weights, and the raising operator at a node moves a weight whose
+coordinate is $`-1` to its reflection and kills every other weight, the lowering operator dually.
+Every nonzero entry of the resulting matrices is $`1`, so the representation needs no structure
 constants. The main application is to minuscule representations of simple Lie algebras, which are
 determined by such tables. Nothing here needs the diagram to be simply laced: the spin
-representation of type `B` and the standard representation of type `C` are minuscule as well.
+representation of type $`B` and the standard representation of type $`C` are minuscule as well.
 
-This file packages that data as `TauCeti.MinusculeWeightTable` and builds from it the three
-families of integral matrices, proves they are an `sl₂` triple at each node admitting a weight with
-coordinate `-1` and that they satisfy the Serre relations, and lifts them to a representation of
-the Serre presentation. A type-specific carrier
-then supplies only its weight table and reads the whole construction off.
+This file packages that data as {forward}`TauCeti.MinusculeWeightTable` and builds from it the three
+families of integral matrices, proves they are an $`sl_2` triple at each node admitting a weight
+with coordinate $`-1` and that they satisfy the Serre relations, and lifts them to a representation
+of the Serre presentation. A type-specific carrier then supplies only its weight table and reads the
+whole construction off.
 
-The Cartan matrix is only required to be a generalized Cartan matrix: diagonal entries `2`,
-nonpositive off-diagonal entries, and `CM i j = 0` exactly when `CM j i = 0`. It follows the
-convention of `Matrix.ToLieAlgebra`, in which `⁅hᵢ, eⱼ⁆ = CM i j • eⱼ`, so `CM i j` is the pairing
-of the `j`-th simple root with the `i`-th simple coroot. The coordinates are pairings with simple
-coroots, so the reflection equation reads `wt (s_i a) j = wt a j - wt a i * CM j i`.
+The Cartan matrix is only required to be a generalized Cartan matrix: diagonal entries $`2`,
+nonpositive off-diagonal entries, and $`\operatorname{CM}(i, j) = 0` exactly when
+$`\operatorname{CM}(j, i) = 0`. It follows the convention of {name}`Matrix.ToLieAlgebra`, in which
+$`[h_i, e_j] = \operatorname{CM}(i, j) \cdot e_j`, so $`\operatorname{CM}(i, j)` is the pairing of
+the $`j`-th simple root with the $`i`-th simple coroot. The coordinates are pairings with simple
+coroots, so the reflection equation reads
+$`\operatorname{wt}(s_i(a), j) = \operatorname{wt}(a, j) - \operatorname{wt}(a, i) \cdot \operatorname{CM}(j, i)`.
 
 ## Main declarations
 
-* `TauCeti.MinusculeWeightTable`: the weight-table data and the conditions on it, with
-  `TauCeti.MinusculeWeightTable.ext` reducing equality of tables to equality of their Cartan
-  matrices and their weights.
-* `TauCeti.MinusculeWeightTable.Symmetry`: compatible permutations of the simple nodes and weight
-  indices, with derived equivariance laws for reflections and Chevalley generators, and
-  `TauCeti.MinusculeWeightTable.Symmetry.rootPerm` the permutation it induces on the positive and
-  negative simple-root indices.
-* `TauCeti.MinusculeWeightTable.signedRootIndex`: the positive or negative simple-root index at a
-  node, selected by a sign.
-* `TauCeti.MinusculeWeightTable.negWeights`: the table with every weight negated, which exchanges
-  the raising and lowering matrices (`negWeights_raisingMatrix`, `negWeights_loweringMatrix`).
-* `TauCeti.MinusculeWeightTable.signed`: selects the original or negated table (`signed_true`,
-  `signed_false`), with the same Cartan matrix and simple reflections, the selected raising and
-  lowering matrices, and a negative weight at each node where the original table has one.
-* `TauCeti.MinusculeWeightTable.raisingMatrix`, `loweringMatrix` and `cartanGeneratorMatrix`: the
+* {forward}`TauCeti.MinusculeWeightTable`: the weight-table data and the conditions on it, with
+  {forward}`TauCeti.MinusculeWeightTable.ext` reducing equality of tables to equality of their
+  Cartan matrices and their weights.
+* {forward}`TauCeti.MinusculeWeightTable.Symmetry`: compatible permutations of the simple nodes and
+  weight indices, with derived equivariance laws for reflections and Chevalley generators, and
+  {forward}`TauCeti.MinusculeWeightTable.Symmetry.rootPerm` the permutation it induces on the
+  positive and negative simple-root indices.
+* {forward}`TauCeti.MinusculeWeightTable.signedRootIndex`: the positive or negative simple-root
+  index at a node, selected by a sign.
+* {forward}`TauCeti.MinusculeWeightTable.negWeights`: the table with every weight negated, which
+  exchanges the raising and lowering matrices
+  ({forward (full := TauCeti.MinusculeWeightTable.negWeights_raisingMatrix)}`negWeights_raisingMatrix`,
+  {forward (full := TauCeti.MinusculeWeightTable.negWeights_loweringMatrix)}`negWeights_loweringMatrix`).
+* {forward}`TauCeti.MinusculeWeightTable.signed`: selects the original or negated table
+  ({forward (full := TauCeti.MinusculeWeightTable.signed_true)}`signed_true`,
+  {forward (full := TauCeti.MinusculeWeightTable.signed_false)}`signed_false`), with the same Cartan
+  matrix and simple reflections, the selected raising and lowering matrices, and a negative weight
+  at each node where the original table has one.
+* {forward}`TauCeti.MinusculeWeightTable.raisingMatrix`,
+  {forward (full := TauCeti.MinusculeWeightTable.loweringMatrix)}`loweringMatrix` and
+  {forward (full := TauCeti.MinusculeWeightTable.cartanGeneratorMatrix)}`cartanGeneratorMatrix`: the
   integral Chevalley generators the table names.
-* `TauCeti.MinusculeWeightTable.serreRepresentation`: the representation of the Serre presentation
-  they define.
+* {forward}`TauCeti.MinusculeWeightTable.serreRepresentation`: the representation of the Serre
+  presentation they define.
 
 ## Main results
 
-* `TauCeti.MinusculeWeightTable.raisingMatrix_apply`, `loweringMatrix_apply` and
-  `cartanGeneratorMatrix_apply`: their entry formulas.
-* `TauCeti.MinusculeWeightTable.raisingMatrix_apply_eq_zero_of_weight_sub_ne` and
-  `loweringMatrix_apply_eq_zero_of_weight_sub_ne`: the raising and lowering matrices vanish off the
-  entries whose weight difference is the positive or negative simple root;
-  `raisingMatrix_map_apply_eq_zero_of_weight_sub_ne` and
-  `raisingMatrix_mul_raisingMatrix_apply_eq_zero_of_weight_sub_ne_add` are the one-coordinate
-  forms over any ring, for a raising matrix and for a product of two.
-* `TauCeti.MinusculeWeightTable.one_add_smul_raisingMatrix_map_injective` and
-  `one_add_smul_loweringMatrix_map_injective`: the matrices `1 + u • Eᵢ` and `1 + u • Fᵢ` are
-  injective in `u` at a node where some weight has coordinate `-1` or `1`.
-* `TauCeti.MinusculeWeightTable.raisingMatrix_map_mulVec_reflection` and
-  `loweringMatrix_map_mulVec_reflection`: at the reflection of a weight of coordinate `-1` or `1`,
-  the raising or lowering matrix applied to a vector reads off that vector at the weight.
-* `TauCeti.MinusculeWeightTable.simpleWeyl_map_mulVec`: the simple Weyl word
-  `(1 + eᵢ) (1 - fᵢ) (1 + eᵢ)` acts by a signed simple reflection over any coefficient ring.
-* `TauCeti.MinusculeWeightTable.simpleWeyl_map_commute_of_cartanMatrix_eq_zero`: these words
-  commute at orthogonal nodes.
-* `TauCeti.MinusculeWeightTable.simpleWeyl_map_braid_of_cartanMatrix_eq_neg_one`: these words
-  satisfy the length-three braid relation when both Cartan entries are `-1`.
-* `TauCeti.MinusculeWeightTable.raisingMatrix_pow_two` and `loweringMatrix_pow_two`: the raising
-  and lowering matrices square to zero.
-* `TauCeti.MinusculeWeightTable.isSl2Triple`: the three matrices at a node are an `sl₂` triple when
-  some weight has coordinate `-1` at that node.
-* `TauCeti.MinusculeWeightTable.isSerreSystem`: they satisfy the Serre relations.
+* {forward}`TauCeti.MinusculeWeightTable.raisingMatrix_apply`,
+  {forward_lean (ns := TauCeti.MinusculeWeightTable.Symmetry)}`loweringMatrix_apply` and
+  {forward_lean (ns := TauCeti.MinusculeWeightTable.Symmetry)}`cartanGeneratorMatrix_apply`: their
+  entry formulas.
+* {forward}`TauCeti.MinusculeWeightTable.raisingMatrix_apply_eq_zero_of_weight_sub_ne` and
+  {forward (full := TauCeti.MinusculeWeightTable.loweringMatrix_apply_eq_zero_of_weight_sub_ne)}`loweringMatrix_apply_eq_zero_of_weight_sub_ne`:
+  the raising and lowering matrices vanish off the entries whose weight difference is the positive
+  or negative simple root;
+  {forward (full := TauCeti.MinusculeWeightTable.raisingMatrix_map_apply_eq_zero_of_weight_sub_ne)}`raisingMatrix_map_apply_eq_zero_of_weight_sub_ne`
+  and
+  {forward (full := TauCeti.MinusculeWeightTable.raisingMatrix_mul_raisingMatrix_apply_eq_zero_of_weight_sub_ne_add)}`raisingMatrix_mul_raisingMatrix_apply_eq_zero_of_weight_sub_ne_add`
+  are the one-coordinate forms over any ring, for a raising matrix and for a product of two.
+* {forward}`TauCeti.MinusculeWeightTable.one_add_smul_raisingMatrix_map_injective` and
+  {forward (full := TauCeti.MinusculeWeightTable.one_add_smul_loweringMatrix_map_injective)}`one_add_smul_loweringMatrix_map_injective`:
+  the matrices $`1 + u \cdot E_i` and $`1 + u \cdot F_i` are injective in $`u` at a node where some
+  weight has coordinate $`-1` or $`1`.
+* {forward}`TauCeti.MinusculeWeightTable.raisingMatrix_map_mulVec_reflection` and
+  {forward (full := TauCeti.MinusculeWeightTable.loweringMatrix_map_mulVec_reflection)}`loweringMatrix_map_mulVec_reflection`:
+  at the reflection of a weight of coordinate $`-1` or $`1`, the raising or lowering matrix applied
+  to a vector reads off that vector at the weight.
+* {forward}`TauCeti.MinusculeWeightTable.simpleWeyl_map_mulVec`: the simple Weyl word
+  $`(1 + e_i) (1 - f_i) (1 + e_i)` acts by a signed simple reflection over any coefficient ring.
+* {forward}`TauCeti.MinusculeWeightTable.simpleWeyl_map_commute_of_cartanMatrix_eq_zero`: these
+  words commute at orthogonal nodes.
+* {forward}`TauCeti.MinusculeWeightTable.simpleWeyl_map_braid_of_cartanMatrix_eq_neg_one`: these
+  words satisfy the length-three braid relation when both Cartan entries are $`-1`.
+* {forward}`TauCeti.MinusculeWeightTable.raisingMatrix_pow_two` and
+  {forward (full := TauCeti.MinusculeWeightTable.loweringMatrix_pow_two)}`loweringMatrix_pow_two`:
+  the raising and lowering matrices square to zero.
+* {forward}`TauCeti.MinusculeWeightTable.isSl2Triple`: the three matrices at a node are an $`sl_2`
+  triple when some weight has coordinate $`-1` at that node.
+* {forward}`TauCeti.MinusculeWeightTable.isSerreSystem`: they satisfy the Serre relations.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §13.4, for the
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.4, for the
   minuscule-orbit description of these representations.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, for the numbering conventions.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, for the numbering conventions.
 -/
 
 public section
@@ -100,27 +118,32 @@ namespace TauCeti
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **A minuscule weight table for a generalized Cartan matrix.** The weights are recorded in
-simple-coroot coordinates, so `weight a i` is the pairing of the `a`-th weight with the `i`-th
-simple coroot, and the simple reflection at `i` acts on the table by `reflection i`. -/
+/-- *A minuscule weight table for a generalized Cartan matrix.* The weights are recorded in
+simple-coroot coordinates, so
+{forward_lean (ns := TauCeti.MinusculeWeightTable.Symmetry)}`weight a i` is the pairing of the
+$`a`-th weight with the $`i`-th simple coroot, and the simple reflection at $`i` acts on the table
+by {forward_lean (ns := TauCeti.MinusculeWeightTable.Symmetry)}`reflection i`. -/
 structure MinusculeWeightTable (B ι : Type*) where
-  /-- The Cartan matrix, with the root index second: `cartanMatrix i j` is the pairing of the
-  `j`-th simple root with the `i`-th simple coroot. -/
+  /-- The Cartan matrix, with the root index second:
+  {forward_lean (ns := TauCeti.MinusculeWeightTable.Symmetry)}`cartanMatrix i j` is the pairing of
+  the $`j`-th simple root with the $`i`-th simple coroot. -/
   cartanMatrix : Matrix B B ℤ
   /-- The weights, in simple-coroot coordinates. -/
   weight : ι → B → ℤ
-  /-- The permutation of the table induced by the `i`-th simple reflection. -/
+  /-- The permutation of the table induced by the $`i`-th simple reflection. -/
   reflection : B → ι → ι
-  /-- The Cartan matrix has diagonal entries `2`. -/
+  /-- The Cartan matrix has diagonal entries $`2`. -/
   cartanMatrix_diag : ∀ i, cartanMatrix i i = 2
   /-- The off-diagonal entries of the Cartan matrix are nonpositive. -/
   cartanMatrix_offDiag_nonpos : ∀ i j, i ≠ j → cartanMatrix i j ≤ 0
   /-- An entry of the Cartan matrix vanishes exactly when its transpose entry does. -/
   cartanMatrix_zero_comm : ∀ i j, cartanMatrix i j = 0 ↔ cartanMatrix j i = 0
-  /-- Minusculeness: every coordinate of every weight is `-1`, `0` or `1`. -/
+  /-- Minusculeness: every coordinate of every weight is $`-1`, $`0` or $`1`. -/
   weight_eq_neg_one_or_eq_zero_or_eq_one :
     ∀ a i, weight a i = -1 ∨ weight a i = 0 ∨ weight a i = 1
-  /-- The reflection equation `wt (s_i a) j = wt a j - wt a i * CM j i`. -/
+  /-- The reflection equation
+  $`\operatorname{wt}(s_i(a), j) = \operatorname{wt}(a, j) - \operatorname{wt}(a, i) \cdot \operatorname{CM}(j, i)`.
+-/
   weight_reflection :
     ∀ i a j, weight (reflection i a) j = weight a j - weight a i * cartanMatrix j i
   /-- Distinct indices name distinct weights. -/
@@ -132,7 +155,7 @@ variable {B ι : Type*} (T : MinusculeWeightTable B ι)
 
 /-! ## Extensionality -/
 
-/-- **A minuscule weight table is determined by its Cartan matrix and its weights.** The simple
+/-- *A minuscule weight table is determined by its Cartan matrix and its weights.* The simple
 reflections are determined by them through the reflection equation, the weights being injective,
 and the remaining fields are proofs. -/
 @[ext]
@@ -153,7 +176,7 @@ theorem ext {T₁ T₂ : MinusculeWeightTable B ι} (hcartan : T₁.cartanMatrix
 
 /-! ## Symmetries -/
 
-/-- **A symmetry of a minuscule weight table.** It consists of compatible permutations of the
+/-- *A symmetry of a minuscule weight table.* It consists of compatible permutations of the
 simple nodes and the weight indices which preserve the Cartan matrix and the weight coordinates.
 The reflection permutations and Chevalley-generator matrices are then equivariant automatically. -/
 structure Symmetry where
@@ -302,7 +325,8 @@ end Symmetry
 /-! ## Signed simple-root indices -/
 
 /-- The index of a signed simple root among the positive and negative simple-root indices
-`B ⊕ B`: `.inl i` for the positive sign `true` and `.inr i` for the negative sign `false`. -/
+$`B \oplus B`: {lean}`(.inl i : B ⊕ B)` for the positive sign {name}`true` and {name}`Bool` for the
+negative sign {name}`false`. -/
 def signedRootIndex (positive : Bool) (i : B) : B ⊕ B :=
   if positive then .inl i else .inr i
 
@@ -316,10 +340,10 @@ theorem signedRootIndex_false (i : B) : signedRootIndex false i = .inr i :=
 
 /-! ## The negated table -/
 
-/-- **The negated table**: every weight negated, with the same Cartan matrix and the same simple
+/-- *The negated table*: every weight negated, with the same Cartan matrix and the same simple
 reflections. Its raising matrices are the lowering matrices of the original table and conversely
-(`negWeights_raisingMatrix`, `negWeights_loweringMatrix`), so it describes the negative simple-root
-subgroups of a carrier in the language of the positive ones. -/
+({forward}`negWeights_raisingMatrix`, {forward}`negWeights_loweringMatrix`), so it describes the
+negative simple-root subgroups of a carrier in the language of the positive ones. -/
 def negWeights : MinusculeWeightTable B ι where
   cartanMatrix := T.cartanMatrix
   weight a := -T.weight a
@@ -430,7 +454,7 @@ theorem reflection_eq_self_iff (i : B) (a : ι) : T.reflection i a = a ↔ T.wei
     funext j
     simp [T.weight_reflection, ha]
 
-/-- A reflection at a node orthogonal to `j` leaves the `j`-th coordinate alone. -/
+/-- A reflection at a node orthogonal to {lean}`j` leaves the {lean}`j`-th coordinate alone. -/
 theorem weight_reflection_of_cartanMatrix_eq_zero (i j : B) (a : ι)
     (hij : T.cartanMatrix i j = 0) :
     T.weight (T.reflection i a) j = T.weight a j := by
@@ -451,11 +475,11 @@ theorem reflection_comm_of_cartanMatrix_eq_zero (i j : B) (a : ι)
 
 /-! ## The raising and lowering targets -/
 
-/-- The target of the `i`-th raising operator on a weight-basis vector, when nonzero. -/
+/-- The target of the {lean}`i`-th raising operator on a weight-basis vector, when nonzero. -/
 private def raisingTarget (i : B) (a : ι) : Option ι :=
   if T.weight a i = -1 then some (T.reflection i a) else none
 
-/-- The target of the `i`-th lowering operator on a weight-basis vector, when nonzero. -/
+/-- The target of the {lean}`i`-th lowering operator on a weight-basis vector, when nonzero. -/
 private def loweringTarget (i : B) (a : ι) : Option ι :=
   if T.weight a i = 1 then some (T.reflection i a) else none
 
@@ -540,15 +564,15 @@ private theorem raisingTarget_bind_loweringTarget_of_ne (i j : B) (hij : i ≠ j
 
 variable [DecidableEq ι]
 
-/-- The raising matrix of the `i`-th simple root on the integral weight basis. -/
+/-- The raising matrix of the {lean}`i`-th simple root on the integral weight basis. -/
 def raisingMatrix (i : B) : Matrix ι ι ℤ :=
   (T.raisingPEquiv i).symm.toMatrix
 
-/-- The lowering matrix of the `i`-th simple root on the integral weight basis. -/
+/-- The lowering matrix of the {lean}`i`-th simple root on the integral weight basis. -/
 def loweringMatrix (i : B) : Matrix ι ι ℤ :=
   (T.raisingPEquiv i).toMatrix
 
-/-- The diagonal matrix of the `i`-th simple coroot on the integral weight basis. -/
+/-- The diagonal matrix of the {lean}`i`-th simple coroot on the integral weight basis. -/
 def cartanGeneratorMatrix (i : B) : Matrix ι ι ℤ :=
   Matrix.diagonal (fun b ↦ T.weight b i)
 
@@ -602,7 +626,7 @@ theorem signed_loweringMatrix (positive : Bool) (i : B) :
   cases positive <;> simp
 
 /-- A raising matrix vanishes off the entries whose weight difference is its simple root, the
-`i`-th column of the Cartan matrix. -/
+{lean}`i`-th column of the Cartan matrix. -/
 theorem raisingMatrix_apply_eq_zero_of_weight_sub_ne (i : B) (a b : ι)
     (h : T.weight a - T.weight b ≠ fun j ↦ T.cartanMatrix j i) :
     T.raisingMatrix i a b = 0 := by
@@ -614,7 +638,7 @@ theorem raisingMatrix_apply_eq_zero_of_weight_sub_ne (i : B) (a b : ι)
   ring
 
 /-- A lowering matrix vanishes off the entries whose weight difference is its negative simple
-root, the negated `i`-th column of the Cartan matrix. -/
+root, the negated {lean}`i`-th column of the Cartan matrix. -/
 theorem loweringMatrix_apply_eq_zero_of_weight_sub_ne (i : B) (a b : ι)
     (h : T.weight a - T.weight b ≠ -fun j ↦ T.cartanMatrix j i) :
     T.loweringMatrix i a b = 0 := by
@@ -626,8 +650,8 @@ theorem loweringMatrix_apply_eq_zero_of_weight_sub_ne (i : B) (a b : ι)
   ring
 
 /-- A raising matrix cast into any additive group with one vanishes off the entries whose weight
-difference at a node `k` is the Cartan entry `cartanMatrix k i`, the `k`-th coordinate of the
-`i`-th simple root. -/
+difference at a node {lean}`k` is the Cartan entry {forward_lean}`cartanMatrix k i`, the
+{lean}`k`-th coordinate of the {lean}`i`-th simple root. -/
 theorem raisingMatrix_map_apply_eq_zero_of_weight_sub_ne {R : Type*} [AddGroupWithOne R]
     (i k : B) (a b : ι)
     (h : T.weight a k - T.weight b k ≠ T.cartanMatrix k i) :
@@ -655,9 +679,9 @@ theorem loweringMatrix_map_col {R : Type*} [AddGroupWithOne R]
   ext b
   simp [Matrix.col_apply, Pi.single_apply, ite_and, ite_apply]
 
-/-- **Raising root-group matrices are injective in their parameter** at a node where some weight
-has coordinate `-1`: the matrix `1 + u • Eᵢ`, over any ring, has entry `u` at `(sᵢ b, b)` for such
-a weight `b`. -/
+/-- *Raising root-group matrices are injective in their parameter* at a node where some weight has
+coordinate $`-1`: the matrix $`1 + u \cdot E_i`, over any ring, has entry $`u` at $`(s_i b, b)` for
+such a weight $`b`. -/
 theorem one_add_smul_raisingMatrix_map_injective {R : Type*} [Ring R] (i : B)
     (h : ∃ b, T.weight b i = -1) :
     Function.Injective fun u : R ↦ 1 + u • (T.raisingMatrix i).map (Int.cast : ℤ → R) := by
@@ -674,8 +698,8 @@ theorem one_add_smul_raisingMatrix_map_injective {R : Type*} [Ring R] (i : B)
   rw [← hentry u, ← hentry v]
   exact congrFun (congrFun huv _) b
 
-/-- **Lowering root-group matrices are injective in their parameter** at a node where some weight
-has coordinate `1`; this is the raising form for the negated table. -/
+/-- *Lowering root-group matrices are injective in their parameter* at a node where some weight
+has coordinate $`1`; this is the raising form for the negated table. -/
 theorem one_add_smul_loweringMatrix_map_injective {R : Type*} [Ring R] (i : B)
     (h : ∃ b, T.weight b i = 1) :
     Function.Injective fun u : R ↦ 1 + u • (T.loweringMatrix i).map (Int.cast : ℤ → R) := by
@@ -685,8 +709,8 @@ theorem one_add_smul_loweringMatrix_map_injective {R : Type*} [Ring R] (i : B)
     ⟨b, by rw [negWeights_weight, Pi.neg_apply, hb]⟩
 
 /-- Multiplying a matrix with any rows on the right by a raising matrix, over any not necessarily
-associative ring: the column `b` of `M * Eᵢ` is the column `sᵢ b` of `M` when `wt b i = -1`, and
-zero otherwise. -/
+associative ring: the column {lean}`b` of $`M \cdot E_i` is the column $`s_i b` of {lean}`M` when
+$`\operatorname{wt}(b, i) = -1`, and zero otherwise. -/
 theorem mul_raisingMatrix_map_apply [Fintype ι] {m R : Type*} [NonAssocRing R] (i : B)
     (M : Matrix m ι R) (a : m) (b : ι) :
     (M * (T.raisingMatrix i).map (Int.cast : ℤ → R)) a b =
@@ -694,9 +718,10 @@ theorem mul_raisingMatrix_map_apply [Fintype ι] {m R : Type*} [NonAssocRing R] 
   by_cases hb : T.weight b i = -1
   all_goals simp [Matrix.mul_apply, hb]
 
-/-- The product of two raising matrices cast into any not necessarily associative ring vanishes
-off the entries whose weight difference at a node `k` is the sum
-`cartanMatrix k i + cartanMatrix k j` of the `k`-th coordinates of the two simple roots. -/
+/-- The product of two raising matrices cast into any not necessarily associative ring vanishes off
+the entries whose weight difference at a node {lean}`k` is the sum
+{forward_lean}`cartanMatrix k i + cartanMatrix k j` of the {lean}`k`-th coordinates of the two
+simple roots. -/
 theorem raisingMatrix_mul_raisingMatrix_apply_eq_zero_of_weight_sub_ne_add [Fintype ι] {R : Type*}
     [NonAssocRing R] (i j k : B) (a b : ι)
     (h : T.weight a k - T.weight b k ≠ T.cartanMatrix k i + T.cartanMatrix k j) :
@@ -718,7 +743,7 @@ private theorem matrix_map_row_reflection {R : Type*} [AddGroupWithOne R]
   · have hs := (T.reflection_involutive i).injective.ne (Ne.symm hb)
     simp [Matrix.row_apply, hM, hs, hb]
 
-/-- At the reflection of a weight of coordinate `-1`, a raising matrix applied to a vector reads
+/-- At the reflection of a weight of coordinate $`-1`, a raising matrix applied to a vector reads
 off the coordinate of that vector at the weight. -/
 theorem raisingMatrix_map_mulVec_reflection [Fintype ι] {R : Type*} [NonAssocRing R]
     (i : B) (a : ι) (ha : T.weight a i = -1) (v : ι → R) :
@@ -727,7 +752,7 @@ theorem raisingMatrix_map_mulVec_reflection [Fintype ι] {R : Type*} [NonAssocRi
     T.matrix_map_row_reflection i (-1) _ (T.raisingMatrix_apply i) a ha,
     single_one_dotProduct]
 
-/-- At the reflection of a weight of coordinate `1`, a lowering matrix applied to a vector reads
+/-- At the reflection of a weight of coordinate $`1`, a lowering matrix applied to a vector reads
 off the coordinate of that vector at the weight. -/
 theorem loweringMatrix_map_mulVec_reflection [Fintype ι] {R : Type*} [NonAssocRing R]
     (i : B) (a : ι) (ha : T.weight a i = 1) (v : ι → R) :
@@ -758,7 +783,7 @@ private theorem matrix_map_mulVec [Fintype ι] {R : Type*} [NonAssocRing R]
     rw [Matrix.mulVec_apply, hr, zero_dotProduct, ite_eq_right h]
 
 /-- The Weyl word formed from the raising and lowering matrices acts by the simple reflection,
-with a minus sign in rows of coroot coordinate `-1`, over any coefficient ring. -/
+with a minus sign in rows of coroot coordinate $`-1`, over any coefficient ring. -/
 theorem simpleWeyl_map_mulVec [Fintype ι] {R : Type*} [Ring R]
     (i : B) (v : ι → R) (a : ι) :
     (((1 + (T.raisingMatrix i).map (Int.cast : ℤ → R)) *
@@ -801,7 +826,7 @@ theorem simpleWeyl_map_commute_of_cartanMatrix_eq_zero [Fintype ι] {R : Type*} 
     simp [hi, hj]
 
 /-- Weyl words of a minuscule weight table satisfy the length-three braid relation when both
-Cartan entries are `-1`, over any coefficient ring. -/
+Cartan entries are $`-1`, over any coefficient ring. -/
 theorem simpleWeyl_map_braid_of_cartanMatrix_eq_neg_one [Fintype ι] {R : Type*} [Ring R]
     (i j : B) (hij : T.cartanMatrix i j = -1) (hji : T.cartanMatrix j i = -1) :
     ((1 + (T.raisingMatrix i).map (Int.cast : ℤ → R)) *
@@ -913,9 +938,9 @@ end Symmetry
 
 variable [Fintype ι]
 
-/-- **The raising matrix at each node squares to zero.** The raising operator carries a weight of
-coordinate `-1` to its reflection, whose coordinate is `1`, and kills every weight of coordinate
-`1`, so two raising steps never compose. -/
+/-- *The raising matrix at each node squares to zero.* The raising operator carries a weight of
+coordinate $`-1` to its reflection, whose coordinate is $`1`, and kills every weight of coordinate
+$`1`, so two raising steps never compose. -/
 @[simp]
 theorem raisingMatrix_pow_two (i : B) : T.raisingMatrix i ^ 2 = 0 := by
   ext a b
@@ -924,7 +949,7 @@ theorem raisingMatrix_pow_two (i : B) : T.raisingMatrix i ^ 2 = 0 := by
   · simp [hb, T.weight_reflection_self]
   · simp [hb]
 
-/-- **The lowering matrix at each node squares to zero**, dually to the raising matrix. -/
+/-- *The lowering matrix at each node squares to zero*, dually to the raising matrix. -/
 @[simp]
 theorem loweringMatrix_pow_two (i : B) : T.loweringMatrix i ^ 2 = 0 := by
   ext a b
@@ -1010,9 +1035,10 @@ private theorem cartanGeneratorMatrix_ne_zero (i : B) (hi : ∃ a, T.weight a i 
   simp only [T.cartanGeneratorMatrix_apply, ite_true, Matrix.zero_apply] at h
   omega
 
-/-- **At a node carrying a weight of coordinate `-1`, the three integral matrices of the table
-form an `sl₂` triple.** The hypothesis is what makes the Cartan generator nonzero; at a node whose
-coordinates all vanish the three matrices are zero, and `IsSl2Triple` asks its `h` to be nonzero. -/
+/-- *At a node carrying a weight of coordinate $`-1`, the three integral matrices of the table form
+an $`sl_2` triple.* The hypothesis is what makes the Cartan generator nonzero; at a node whose
+coordinates all vanish the three matrices are zero, and {name}`IsSl2Triple` asks its $`h` to be
+nonzero. -/
 theorem isSl2Triple (i : B) (hi : ∃ a, T.weight a i = -1) :
     _root_.IsSl2Triple (T.cartanGeneratorMatrix i) (T.raisingMatrix i) (T.loweringMatrix i) where
   h_ne_zero := T.cartanGeneratorMatrix_ne_zero i hi
@@ -1025,7 +1051,7 @@ theorem isSl2Triple (i : B) (hi : ∃ a, T.weight a i = -1) :
     simp
 
 omit [Fintype ι] in
-/-- **A node no weight is negative at carries the zero raising matrix.** -/
+/-- *A node no weight is negative at carries the zero raising matrix.* -/
 theorem raisingMatrix_eq_zero (i : B) (hi : ¬ ∃ a, T.weight a i = -1) :
     T.raisingMatrix i = 0 := by
   ext a b
@@ -1033,8 +1059,8 @@ theorem raisingMatrix_eq_zero (i : B) (hi : ¬ ∃ a, T.weight a i = -1) :
   exact fun hb => absurd ⟨b, hb.1⟩ hi
 
 omit [Fintype ι] in
-/-- **A node no weight is negative at carries the zero lowering matrix**, a weight of coordinate
-`1` reflecting to one of coordinate `-1`. -/
+/-- *A node no weight is negative at carries the zero lowering matrix*, a weight of coordinate
+$`1` reflecting to one of coordinate $`-1`. -/
 theorem loweringMatrix_eq_zero (i : B) (hi : ¬ ∃ a, T.weight a i = -1) :
     T.loweringMatrix i = 0 := by
   ext a b
@@ -1042,8 +1068,8 @@ theorem loweringMatrix_eq_zero (i : B) (hi : ¬ ∃ a, T.weight a i = -1) :
   refine fun hb => absurd ⟨T.reflection i b, ?_⟩ hi
   rw [T.weight_reflection_self, hb.1]
 
-/-- **The integral matrices of a minuscule weight table satisfy the Serre relations of its Cartan
-matrix.** -/
+/-- *The integral matrices of a minuscule weight table satisfy the Serre relations of its Cartan
+matrix.* -/
 theorem isSerreSystem :
     TauCeti.IsSerreSystem ℤ T.cartanMatrix T.cartanGeneratorMatrix T.raisingMatrix
       T.loweringMatrix where

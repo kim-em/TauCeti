@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.Derivation.LocallyNilpotent
 public import TauCeti.Algebra.Lie.Derivation.Quotient
 public import Mathlib.RingTheory.Finiteness.Nilpotent
 
+set_option doc.verso true
+
 /-!
 # Nilpotent derivations on finite enveloping quotients
 
@@ -18,15 +20,14 @@ enveloping algebra. On any stable quotient that is finitely generated as a modul
 coefficient ring, the induced derivation is nilpotent with a uniform bound. In particular this
 applies to finite-dimensional stable quotients over a field.
 
-The enveloping algebra itself need not have a uniform bound: in characteristic zero,
-the lift of `x ↦ y, y ↦ 0` on a two-dimensional abelian Lie algebra is `y ∂/∂x`
-on the polynomial algebra and has no uniform nilpotence bound.
-The finite-quotient statement supplies the derivation part of the multiplication-plus-derivation
-representations of split Lie extensions.
+The enveloping algebra itself need not have a uniform bound: in characteristic zero, the lift of
+$`x \mapsto y, y \mapsto 0` on a two-dimensional abelian Lie algebra is $`y \partial/\partial x` on
+the polynomial algebra and has no uniform nilpotence bound. The finite-quotient statement supplies
+the derivation part of the multiplication-plus-derivation representations of split Lie extensions.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2,
   Proposition E.5, for nilpotent derivations on finite enveloping quotients.
 -/
 
@@ -51,8 +52,8 @@ theorem envelopingDerivation_pow_apply_ι (D : LieDerivation R L L) (n : ℕ) (x
       pow_succ', mul_apply_eq_comp]
     simp only [LieDerivation.coeFn_coe]
 
-/-- The `simp`-normal form of `envelopingDerivation_pow_apply_ι`, stated for the canonical
-generators as `simp` writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`envelopingDerivation_pow_apply_ι`, stated for the
+canonical generators as {tactic}`simp` writes them. -/
 @[simp]
 theorem envelopingDerivation_pow_apply_ι' (D : LieDerivation R L L) (n : ℕ) (x : L) :
     ((envelopingDerivation R L D : Module.End R U) ^ n)

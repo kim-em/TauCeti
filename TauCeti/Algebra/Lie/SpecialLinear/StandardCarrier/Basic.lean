@@ -16,94 +16,104 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Schem
 public import TauCeti.Algebra.Lie.UniversalEnveloping.MatrixRepresentation
 import TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.RootInToral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The full-weight Chevalley carrier of type `A`
+# The full-weight Chevalley carrier of type $`A`
 
-Fix `r` and let `sl_{r+1}` act on the standard module `Fin (r+1) → ℚ`. This file feeds that
-representation, its coordinate `ℤ`-lattice and the Bourbaki-numbered Chevalley generators
+Fix $`r` and let $`sl_{r+1}` act on the standard module {forward_lean}`Fin (r+1) → ℚ`. This file
+feeds that representation, its coordinate $`\mathbb{Z}`-lattice and the Bourbaki-numbered Chevalley
+generators
 
-```text
+```
 e_i = E_{i,i+1},    f_i = E_{i+1,i},    h_i = E_{i,i} - E_{i+1,i+1}
 ```
 
 into the Kostant toral-closure construction, and so produces an explicit affine group scheme over
-`ℤ` for every rank: `TauCeti.SlStd.groupScheme`, the smallest closed subgroup scheme of `GL_{r+1}`
-containing the divided-power exponential root subgroups of those generators together with the
-weight torus of the standard lattice.
+$`\mathbb{Z}` for every rank: {forward}`TauCeti.SlStd.groupScheme`, the smallest closed subgroup
+scheme of $`\operatorname{GL}_{r+1}` containing the divided-power exponential root subgroups of
+those generators together with the weight torus of the standard lattice.
 
 What distinguishes the standard module from the adjoint one is its weights. The Cartan generator
-`h_i` acts on the coordinate vector at `k` by `δ_{k,i} - δ_{k,i+1}`, so the weights are the `ε_k`,
-and `TauCeti.SlStd.span_range_weight_eq_top` says they generate the *whole* character lattice
-`Fin r → ℤ` of the rank-`r` split torus, whose cocharacter lattice is spanned by the simple
-coroots. That character lattice is the weight lattice `P` of type `A_r`, whereas the weights of the
-adjoint module generate only the root lattice `Q`, of index `r + 1` in it. Consequently the split
-torus of rank `r` is a *closed* subgroup of the carrier built here
-(`TauCeti.SlStd.isClosedImmersion_weightTorus`), which is the property the pinned simply connected
-Chevalley--Demazure group of type `A_r` is asked for and which the adjoint carrier does not have.
+$`h_i` acts on the coordinate vector at $`k` by $`\delta_{k,i} - \delta_{k,i+1}`, so the weights are
+the $`\varepsilon_k`, and {forward}`TauCeti.SlStd.span_range_weight_eq_top` says they generate the
+_whole_ character lattice {forward_lean}`Fin r → ℤ` of the rank-$`r` split torus, whose cocharacter
+lattice is spanned by the simple coroots. That character lattice is the weight lattice $`P` of type
+$`A_r`, whereas the weights of the adjoint module generate only the root lattice $`Q`, of index
+$`r + 1` in it. Consequently the split torus of rank $`r` is a _closed_ subgroup of the carrier
+built here ({forward}`TauCeti.SlStd.isClosedImmersion_weightTorus`), which is the property the
+pinned simply connected Chevalley--Demazure group of type $`A_r` is asked for and which the adjoint
+carrier does not have.
 
-The whole ambient Lie algebra used is Mathlib's `LieAlgebra.SpecialLinear.sl`, and the Kostant form
-depends only on the numbered generators above, so every carrier below traces back to explicit
+The whole ambient Lie algebra used is Mathlib's {name}`LieAlgebra.SpecialLinear.sl`, and the Kostant
+form depends only on the numbered generators above, so every carrier below traces back to explicit
 matrices; no existence or classification theorem is invoked anywhere.
 
-This file works over `ℤ` and proves neither reductivity, maximality of the torus, nor an
+This file works over $`\mathbb{Z}` and proves neither reductivity, maximality of the torus, nor an
 identification with the special linear group scheme. Those are proved over fields in the modules
-built on it: `TauCeti.SlStd.reductiveCommHopfAlgProperty_finiteTypeSpecialization` (reductive over
-every algebraically closed field),
-`TauCeti.SlStd.eq_range_weightTorusPoints_of_le_of_isMulCommutative` (the weight torus is maximal
-among commutative subgroups of the points over an infinite field) and
-`TauCeti.SlStd.baseChangeDefiningIdeal_eq_specialLinearDefiningHopfIdeal` (the carrier is
-scheme-theoretically `SL_{r+1}` over an algebraically closed field). No group here is claimed to be
-finite or simple.
+built on it:
+{name (scope := "TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Reductive")}`TauCeti.SlStd.reductiveCommHopfAlgProperty_finiteTypeSpecialization`
+(reductive over every algebraically closed field),
+{name (scope := "TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.MaximalTorus")}`TauCeti.SlStd.eq_range_weightTorusPoints_of_le_of_isMulCommutative`
+(the weight torus is maximal among commutative subgroups of the points over an infinite field) and
+{name (scope := "TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.SpecialLinear")}`TauCeti.SlStd.baseChangeDefiningIdeal_eq_specialLinearDefiningHopfIdeal`
+(the carrier is scheme-theoretically $`\operatorname{SL}_{r+1}` over an algebraically closed field).
+No group here is claimed to be finite or simple.
 
 ## Main definitions
 
-* `TauCeti.SlStd.rootGenerator` and `TauCeti.SlStd.cartanGenerator`: the Bourbaki-numbered
-  Chevalley generators of `sl_{r+1}`, as elements of `LieAlgebra.SpecialLinear.sl`.
-* `TauCeti.SlStd.rep`: the standard representation, extended to the universal enveloping algebra.
-* `TauCeti.SlStd.weight` and `TauCeti.SlStd.rootGeneratorWeight`: the integral weights of the
-  coordinate vectors and the roots of the numbered generators.
-* `TauCeti.SlStd.lattice` and `TauCeti.SlStd.latticeBasis`: the standard admissible lattice and its
-  coordinate basis.
-* `TauCeti.SlStd.definingIdeal` and `TauCeti.SlStd.definingIdeal_def`: the Hopf ideal cutting the
-  carrier out of the coordinate Hopf algebra of `GL_{r+1}`, in terms of which
-  `TauCeti.SlStd.points_def` presents its points, together with its characterization as the
-  generic Kostant toral defining ideal.
-* `TauCeti.SlStd.groupScheme`, `TauCeti.SlStd.carrierι`, `TauCeti.SlStd.rootSubgroup`,
-  `TauCeti.SlStd.weightTorus`, `TauCeti.SlStd.points`, `TauCeti.SlStd.rootSubgroupPoints`, and
-  `TauCeti.SlStd.weightTorusPoints`: the carrier, its closed immersion into `GL_{r+1}`, its pinned
-  generating morphisms, its matrix points, and the parametrized root subgroups and split torus
-  inside those points.
+* {forward}`TauCeti.SlStd.rootGenerator` and {forward}`TauCeti.SlStd.cartanGenerator`: the
+  Bourbaki-numbered Chevalley generators of $`sl_{r+1}`, as elements of
+  {name}`LieAlgebra.SpecialLinear.sl`.
+* {forward}`TauCeti.SlStd.rep`: the standard representation, extended to the universal enveloping
+  algebra.
+* {forward}`TauCeti.SlStd.weight` and {forward}`TauCeti.SlStd.rootGeneratorWeight`: the integral
+  weights of the coordinate vectors and the roots of the numbered generators.
+* {forward}`TauCeti.SlStd.lattice` and {forward}`TauCeti.SlStd.latticeBasis`: the standard
+  admissible lattice and its coordinate basis.
+* {forward}`TauCeti.SlStd.definingIdeal` and {forward}`TauCeti.SlStd.definingIdeal_def`: the Hopf
+  ideal cutting the carrier out of the coordinate Hopf algebra of $`\operatorname{GL}_{r+1}`, in
+  terms of which {forward}`TauCeti.SlStd.points_def` presents its points, together with its
+  characterization as the generic Kostant toral defining ideal.
+* {forward}`TauCeti.SlStd.groupScheme`, {forward}`TauCeti.SlStd.carrierι`,
+  {forward}`TauCeti.SlStd.rootSubgroup`, {forward}`TauCeti.SlStd.weightTorus`,
+  {forward}`TauCeti.SlStd.points`, {forward}`TauCeti.SlStd.rootSubgroupPoints`, and
+  {forward}`TauCeti.SlStd.weightTorusPoints`: the carrier, its closed immersion into
+  $`\operatorname{GL}_{r+1}`, its pinned generating morphisms, its matrix points, and the
+  parametrized root subgroups and split torus inside those points.
 
 ## Main results
 
-* `TauCeti.SlStd.lie_cartanGenerator_rootGenerator`: the numbered Cartan generators act on the
-  numbered root generators through the type `A_r` Cartan matrix.
-* `TauCeti.SlStd.isSl2Triple_rootGenerator`: the numbered generators at a Bourbaki node form an
-  `sl₂` triple, from the identification of them with matrix units of `sl_{r+1}`.
-* `TauCeti.SlStd.isSl2Triple_rep_rootGenerator`: the numbered generators at a Bourbaki node form
-  an `sl₂` triple in the standard representation.
-* `TauCeti.SlStd.rep_kostantForm_mem_lattice`: the Kostant `ℤ`-form preserves the standard lattice,
-  so the lattice is admissible.
-* `TauCeti.SlStd.span_range_weight_eq_top`: the weights of the standard module generate the full
-  character lattice.
-* `TauCeti.SlStd.isClosedImmersion_rootSubgroup` and
-  `TauCeti.SlStd.isClosedImmersion_weightTorus`: the root subgroups and the split torus are closed
-  subgroups of the carrier.
-* `TauCeti.SlStd.torusPoints_conj_rootSubgroupParam` and
-  `TauCeti.SlStd.weightTorus_conj_rootSubgroup`: the pinning equation
-  `t(s) x_k(u) t(s)⁻¹ = x_k(α_k(s) u)`, in the linear automorphisms of the base-changed lattice
-  `A ⊗[ℤ] lattice r` and on `A`-valued scheme points after corestriction to the carrier.
+* {forward}`TauCeti.SlStd.lie_cartanGenerator_rootGenerator`: the numbered Cartan generators act on
+  the numbered root generators through the type $`A_r` Cartan matrix.
+* {forward}`TauCeti.SlStd.isSl2Triple_rootGenerator`: the numbered generators at a Bourbaki node
+  form an $`sl_2` triple, from the identification of them with matrix units of $`sl_{r+1}`.
+* {forward}`TauCeti.SlStd.isSl2Triple_rep_rootGenerator`: the numbered generators at a Bourbaki node
+  form an $`sl_2` triple in the standard representation.
+* {forward}`TauCeti.SlStd.rep_kostantForm_mem_lattice`: the Kostant $`\mathbb{Z}`-form preserves the
+  standard lattice, so the lattice is admissible.
+* {forward}`TauCeti.SlStd.span_range_weight_eq_top`: the weights of the standard module generate the
+  full character lattice.
+* {forward}`TauCeti.SlStd.isClosedImmersion_rootSubgroup` and
+  {forward}`TauCeti.SlStd.isClosedImmersion_weightTorus`: the root subgroups and the split torus are
+  closed subgroups of the carrier.
+* {forward}`TauCeti.SlStd.torusPoints_conj_rootSubgroupParam` and
+  {forward}`TauCeti.SlStd.weightTorus_conj_rootSubgroup`: the pinning equation
+  $`t(s) x_k(u) t(s)^{-1} = x_k(\alpha_k(s) u)`, in the linear automorphisms of the base-changed
+  lattice $`A \otimes_{\mathbb{Z}} \operatorname{lattice}(r)` and on $`A`-valued scheme points after
+  corestriction to the carrier.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27, and
-  *Linear Algebraic Groups*, §§26--27, for admissible lattices and the weights that distinguish
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27, and
+  _Linear Algebraic Groups_, §§26--27, for admissible lattices and the weights that distinguish
   the simply connected form from the adjoint one.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate I, for the numbering of the type
-  `A` diagram and the index `r + 1` of the root lattice in the weight lattice.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate I, for the numbering of the type
+  $`A` diagram and the index $`r + 1` of the root lattice in the weight lattice.
 -/
 
 public section
@@ -147,13 +157,13 @@ theorem odd_rootTarget_add_rootSource (k : Fin r ⊕ Fin r) :
 
 /-! ## The pinned Chevalley generators -/
 
-/-- The Bourbaki-numbered raising and lowering generators of `sl_{r+1}`: the matrix unit
-`E_{i, i+1}` at `Sum.inl i` and `E_{i+1, i}` at `Sum.inr i`. -/
+/-- The Bourbaki-numbered raising and lowering generators of $`sl_{r+1}`: the matrix unit
+$`E_{i, i+1}` at {forward_lean}`Sum.inl i` and $`E_{i+1, i}` at {forward_lean}`Sum.inr i`. -/
 def rootGenerator (k : Fin r ⊕ Fin r) : sl (Fin (r + 1)) ℚ :=
   single (rootTarget r k) (rootSource r k) (rootTarget_ne_rootSource r k) 1
 
-/-- The Bourbaki-numbered Cartan generators of `sl_{r+1}`: the diagonal matrix
-`E_{i,i} - E_{i+1,i+1}`. -/
+/-- The Bourbaki-numbered Cartan generators of $`sl_{r+1}`: the diagonal matrix
+$`E_{i,i} - E_{i+1,i+1}`. -/
 def cartanGenerator (i : Fin r) : sl (Fin (r + 1)) ℚ :=
   singleSubSingle i.castSucc i.succ 1
 
@@ -167,9 +177,9 @@ theorem val_cartanGenerator (i : Fin r) :
     (cartanGenerator r i : Matrix (Fin (r + 1)) (Fin (r + 1)) ℚ) =
       Matrix.single i.castSucc i.castSucc 1 - Matrix.single i.succ i.succ 1 := (rfl)
 
-/-- **The numbered Chevalley generators at a Bourbaki node form an `sl₂` triple** in `sl_{r+1}`:
-they are the matrix units `E_{i, i+1}`, `E_{i+1, i}` and the diagonal difference
-`E_{i,i} - E_{i+1,i+1}`. -/
+/-- *The numbered Chevalley generators at a Bourbaki node form an $`sl_2` triple* in $`sl_{r+1}`:
+they are the matrix units $`E_{i, i+1}`, $`E_{i+1, i}` and the diagonal difference
+$`E_{i,i} - E_{i+1,i+1}`. -/
 theorem isSl2Triple_rootGenerator (i : Fin r) :
     _root_.IsSl2Triple (cartanGenerator r i) (rootGenerator r (.inl i))
       (rootGenerator r (.inr i)) := by
@@ -178,7 +188,7 @@ theorem isSl2Triple_rootGenerator (i : Fin r) :
 
 /-! ## The standard representation -/
 
-/-- The standard representation of `sl_{r+1}` on coordinate vectors, extended to the universal
+/-- The standard representation of $`sl_{r+1}` on coordinate vectors, extended to the universal
 enveloping algebra. -/
 noncomputable def rep :
     _root_.UniversalEnvelopingAlgebra ℚ (sl (Fin (r + 1)) ℚ) →ₐ[ℚ]
@@ -211,7 +221,7 @@ theorem rep_rootGenerator_rep_rootGenerator_eq_zero (k : Fin r ⊕ Fin r) (v : F
   rw [rep_rootGenerator_apply r k v, map_smul, rep_rootGenerator_apply,
     Pi.single_eq_of_ne (rootTarget_ne_rootSource r k).symm 1, zero_smul, smul_zero]
 
-/-- **Every numbered root generator squares to zero in the standard representation.** -/
+/-- *Every numbered root generator squares to zero in the standard representation.* -/
 theorem pow_two_rep_rootGenerator_eq_zero (k : Fin r ⊕ Fin r) :
     rep r (_root_.UniversalEnvelopingAlgebra.ι ℚ (rootGenerator r k)) ^ 2 = 0 := by
   refine LinearMap.ext fun v => ?_
@@ -238,9 +248,9 @@ theorem nilpotencyClass_rep_rootGenerator (k : Fin r ⊕ Fin r) :
 
 /-! ## Weights and roots -/
 
-/-- The integral weight of the `k`-th standard coordinate vector on the numbered Cartan
-generators. These are the weights `ε₀, …, ε_r` of the standard module, written in the basis of
-fundamental weights. -/
+/-- The integral weight of the {lean}`k`-th standard coordinate vector on the numbered Cartan
+generators. These are the weights $`\varepsilon_0, \ldots, \varepsilon_r` of the standard module,
+written in the basis of fundamental weights. -/
 def weight (k : Fin (r + 1)) (i : Fin r) : ℤ :=
   (if k = i.castSucc then 1 else 0) - (if k = i.succ then 1 else 0)
 
@@ -273,7 +283,7 @@ theorem weight_eq_dite_single_sub_dite_single (k : Fin (r + 1)) :
   all_goals simp only [Fin.ext_iff, Fin.val_castSucc, Fin.val_succ] at *
   all_goals omega
 
-/-- The weights of the standard representation of `sl_{r+1}` are pairwise distinct. -/
+/-- The weights of the standard representation of $`sl_{r+1}` are pairwise distinct. -/
 theorem weight_injective : Function.Injective (weight r) := by
   intro k l hkl
   by_contra hne
@@ -296,7 +306,7 @@ theorem sum_weight_eq_zero : ∑ k, weight r k = 0 := by
   simp [weight]
 
 /-- The root of a numbered raising or lowering generator, as an integral character of the
-numbered Cartan generators: the `i`-th row of the type `A` Cartan matrix on a raising generator
+numbered Cartan generators: the $`i`-th row of the type $`A` Cartan matrix on a raising generator
 and its negative on a lowering one. -/
 def rootGeneratorWeight : Fin r ⊕ Fin r → Fin r → ℤ
   | .inl i => fun j => CartanMatrix.A r i j
@@ -309,7 +319,7 @@ def rootGeneratorWeight : Fin r ⊕ Fin r → Fin r → ℤ
     rootGeneratorWeight r (.inr i) j = -CartanMatrix.A r i j := (rfl)
 
 /-- Every standard coordinate vector is a Cartan weight vector, of the weight recorded by
-`TauCeti.SlStd.weight`. -/
+{name}`TauCeti.SlStd.weight`. -/
 theorem isCartanWeightVector_single (k : Fin (r + 1)) :
     TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector (cartanGenerator r) (rep r)
       (weight r k) (Pi.single k 1) := by
@@ -321,7 +331,7 @@ theorem isCartanWeightVector_single (k : Fin (r + 1)) :
   simp [weight, Pi.single_apply]
 
 /-- The Kronecker coefficient produced by bracketing a numbered Cartan generator with a numbered
-root generator is the corresponding entry of the type `A` Cartan matrix, with a sign for the
+root generator is the corresponding entry of the type $`A` Cartan matrix, with a sign for the
 lowering generators. -/
 private theorem ite_sub_ite_sub_ite_sub_ite_eq_rootGeneratorWeight (k : Fin r ⊕ Fin r)
     (j : Fin r) :
@@ -339,9 +349,9 @@ private theorem ite_sub_ite_sub_ite_sub_ite_eq_rootGeneratorWeight (k : Fin r �
       simp only [Matrix.of_apply, Fin.ext_iff, Fin.val_succ, Fin.val_castSucc]
       split_ifs <;> omega
 
-/-- **The numbered Cartan generators act on the numbered root generators through the type `A`
-Cartan matrix.** This is the relation that makes the split torus of the carrier below act on the
-root subgroup at `k` through the character `TauCeti.SlStd.rootGeneratorWeight r k`. -/
+/-- *The numbered Cartan generators act on the numbered root generators through the type $`A`
+Cartan matrix.* This is the relation that makes the split torus of the carrier below act on the
+root subgroup at {lean}`k` through the character {lean}`TauCeti.SlStd.rootGeneratorWeight r k`. -/
 theorem lie_cartanGenerator_rootGenerator (k : Fin r ⊕ Fin r) (j : Fin r) :
     ⁅cartanGenerator r j, rootGenerator r k⁆ =
       ((rootGeneratorWeight r k j : ℤ) : ℚ) • rootGenerator r k := by
@@ -363,8 +373,8 @@ theorem lie_cartanGenerator_rootGenerator (k : Fin r ⊕ Fin r) (j : Fin r) :
 
 /-! ## The standard admissible lattice -/
 
-/-- **The standard `ℤ`-lattice of the standard `sl_{r+1}`-module**, spanned by the coordinate
-vectors. -/
+/-- *The standard $`\mathbb{Z}`-lattice of the standard $`sl_{r+1}`-module*, spanned by the
+coordinate vectors. -/
 noncomputable def lattice : Submodule ℤ (Fin (r + 1) → ℚ) :=
   TauCeti.coordinateLattice (Fin (r + 1))
 
@@ -380,8 +390,9 @@ theorem single_mem_lattice (i : Fin (r + 1)) : Pi.single i (1 : ℚ) ∈ lattice
 
 /-- The coordinate basis of the standard lattice.
 
-The carrier subtype and `ℤ`-module structure of a submodule are definitionally equal to those of
-its underlying additive subgroup, so the restricted-scalars basis has the displayed target type. -/
+The carrier subtype and $`\mathbb{Z}`-module structure of a submodule are definitionally equal to
+those of its underlying additive subgroup, so the restricted-scalars basis has the displayed target
+type. -/
 noncomputable def latticeBasis : Module.Basis (Fin (r + 1)) ℤ (lattice r).toAddSubgroup :=
   TauCeti.coordinateLatticeBasis (Fin (r + 1))
 
@@ -401,11 +412,11 @@ theorem rep_rootGenerator_mem_lattice (k : Fin r ⊕ Fin r) {v : Fin (r + 1) →
   rw [rep_rootGenerator_apply, ← hz, Int.cast_smul_eq_zsmul]
   exact zsmul_mem (single_mem_lattice r _) z
 
-/-- **The standard lattice is an admissible lattice**: the Kostant `ℤ`-form presented by the
+/-- *The standard lattice is an admissible lattice*: the Kostant $`\mathbb{Z}`-form presented by the
 numbered Chevalley generators preserves it. It is stated in the form of the lattice-stability
-hypothesis of `TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme` and the other generic
-Kostant constructions, which take the lattice as an additive subgroup, so it is passed to them as
-`rep_kostantForm_mem_lattice r`. -/
+hypothesis of {name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme` and the other
+generic Kostant constructions, which take the lattice as an additive subgroup, so it is passed to
+them as {lean}`rep_kostantForm_mem_lattice r`. -/
 theorem rep_kostantForm_mem_lattice :
     ∀ u ∈ TauCeti.UniversalEnvelopingAlgebra.kostantForm (rootGenerator r) (cartanGenerator r),
       ∀ v ∈ (lattice r).toAddSubgroup, rep r u v ∈ (lattice r).toAddSubgroup :=
@@ -417,9 +428,9 @@ theorem rep_kostantForm_mem_lattice :
 
 /-! ## The weights generate the full character lattice -/
 
-/-- **The weights of the standard module generate the full character lattice.** This is the
-property that separates the standard module from the adjoint one, whose weights are the roots and
-generate the root lattice, of index `r + 1`. It is what makes the rank-`r` split torus a closed
+/-- *The weights of the standard module generate the full character lattice.* This is the property
+that separates the standard module from the adjoint one, whose weights are the roots and generate
+the root lattice, of index $`r + 1`. It is what makes the rank-{lean}`r` split torus a closed
 subgroup of the carrier assembled below. -/
 theorem span_range_weight_eq_top : Submodule.span ℤ (Set.range (weight r)) = ⊤ := by
   rw [eq_top_iff, ← (Pi.basisFun ℤ (Fin r)).span_eq, Submodule.span_le]
@@ -433,7 +444,7 @@ theorem span_range_weight_eq_top : Submodule.span ℤ (Set.range (weight r)) = �
     split_ifs <;> omega
   exact h ▸ Submodule.sum_mem _ fun k _ => Submodule.subset_span ⟨k, rfl⟩
 
-/-! ## The pinned carrier of type `A_r` -/
+/-! ## The pinned carrier of type $`A_r` -/
 
 section Carrier
 
@@ -443,8 +454,8 @@ open AlgebraicGeometry CategoryTheory
 attribute [local instance high] Algebra.toModule
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-/-- The standard representation carries the numbered `sl₂` triple at node `i` to an `sl₂` triple
-of endomorphisms of the standard module. -/
+/-- The standard representation carries the numbered $`sl_2` triple at node {lean}`i` to an $`sl_2`
+triple of endomorphisms of the standard module. -/
 theorem isSl2Triple_rep_rootGenerator (i : Fin r) :
     _root_.IsSl2Triple (rep r (_root_.UniversalEnvelopingAlgebra.ι ℚ (cartanGenerator r i)))
       (rep r (_root_.UniversalEnvelopingAlgebra.ι ℚ (rootGenerator r (.inl i))))
@@ -464,16 +475,16 @@ theorem isCartanWeightVector_latticeBasis (k : Fin (r + 1)) :
   rw [coe_latticeBasis]
   exact isCartanWeightVector_single r k
 
-/-- The Hopf ideal cutting the type `A_r` carrier out of the coordinate Hopf algebra of
-`GL_{r+1}` over `ℤ`.
+/-- The Hopf ideal cutting the type $`A_r` carrier out of the coordinate Hopf algebra of
+$`\operatorname{GL}_{r+1}` over $`\mathbb{Z}`.
 
-Like `TauCeti.SlStd.groupScheme` below, and like the generic
-`TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme` it is cut out of, this is an
-`abbrev`: the descent arguments of
-`TauCeti/Algebra/Lie/SpecialLinear/StandardCarrier/GraphAutomorphism.lean` feed it straight into
-the generic Kostant comap lemmas and the generic toral coordinate maps, which are stated for the
-ideal it names. Consumers that only need to know which ideal this is should rewrite with
-`TauCeti.SlStd.definingIdeal_def` rather than unfold it. -/
+Like {forward}`TauCeti.SlStd.groupScheme` below, and like the generic
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme` it is cut out of, this is an
+{kw}`abbrev`: the descent arguments of
+{module -checked}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.GraphAutomorphism` feed it
+straight into the generic Kostant comap lemmas and the generic toral coordinate maps, which are
+stated for the ideal it names. Consumers that only need to know which ideal this is should rewrite
+with {forward}`TauCeti.SlStd.definingIdeal_def` rather than unfold it. -/
 noncomputable abbrev definingIdeal :
     HopfIdeal ℤ (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ (r + 1)) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal (rootGenerator r)
@@ -490,29 +501,30 @@ theorem definingIdeal_def :
         (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) := by
   rw [definingIdeal]
 
-/-- The coordinate Hopf algebra of the existing integral full-weight type `A_r` carrier. -/
+/-- The coordinate Hopf algebra of the existing integral full-weight type $`A_r` carrier. -/
 noncomputable abbrev coordinateHopfAlgebra : CommHopfAlgCat ℤ :=
   CommHopfAlgCat.quotient (GeneralLinear.coordinateHopfAlgebra ℤ (r + 1)) (definingIdeal r)
 
-/-- **The full-weight Chevalley carrier of type `A_r`**: the smallest closed subgroup scheme of
-`GL_{r+1}` over `ℤ` containing the divided-power exponential root subgroups of the numbered
-Chevalley generators of `sl_{r+1}` and the weight torus of the standard lattice. -/
+/-- *The full-weight Chevalley carrier of type $`A_r`*: the smallest closed subgroup scheme of
+$`\operatorname{GL}_{r+1}` over $`\mathbb{Z}` containing the divided-power exponential root
+subgroups of the numbered Chevalley generators of $`sl_{r+1}` and the weight torus of the standard
+lattice. -/
 noncomputable abbrev groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme (rootGenerator r)
     (cartanGenerator r) (rep r) (lattice r).toAddSubgroup
     (rep_kostantForm_mem_lattice r)
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r)
 
-/-- **The canonical closed immersion of the type `A_r` carrier into `GL_{r+1}`**: the carrier is
-by construction a closed subgroup scheme of the general linear group scheme of the standard
-lattice. -/
+/-- *The canonical closed immersion of the type $`A_r` carrier into $`\operatorname{GL}_{r+1}`*: the
+carrier is by construction a closed subgroup scheme of the general linear group scheme of the
+standard lattice. -/
 noncomputable def carrierι : groupScheme r ⟶ TauCeti.GeneralLinear.groupScheme ℤ (r + 1) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupSchemeι (rootGenerator r)
     (cartanGenerator r) (rep r) (lattice r).toAddSubgroup
     (rep_kostantForm_mem_lattice r)
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r)
 
-/-- The ambient inclusion of the type `A_r` carrier is the inclusion supplied by the generic
+/-- The ambient inclusion of the type $`A_r` carrier is the inclusion supplied by the generic
 Kostant toral-closure construction. -/
 theorem carrierι_def :
     carrierι r =
@@ -522,12 +534,12 @@ theorem carrierι_def :
         (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) := by
   rw [carrierι]
 
-/-- **The type `A_r` carrier is a closed subgroup scheme of `GL_{r+1}`.** -/
+/-- *The type $`A_r` carrier is a closed subgroup scheme of $`\operatorname{GL}_{r+1}`.* -/
 instance isClosedImmersion_carrierι : IsClosedImmersion (carrierι r).hom.hom.left := by
   rw [carrierι]
   infer_instance
 
-/-- The numbered root subgroup `x_k : 𝔾ₐ → G` of the type `A_r` carrier. -/
+/-- The numbered root subgroup $`x_k : \mathbb{G}_a \to G` of the type $`A_r` carrier. -/
 noncomputable def rootSubgroup (k : Fin r ⊕ Fin r) :
     AdditiveGroup.groupScheme ℤ ⟶ groupScheme r :=
   TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral (rootGenerator r)
@@ -544,8 +556,10 @@ theorem rootSubgroup_def (k : Fin r ⊕ Fin r) :
         (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) k := by
   rw [rootSubgroup]
 
-/-- The rank-`r` split weight torus `T → G` of the type `A_r` carrier. Its maximality over an
-infinite field is `TauCeti.SlStd.eq_range_weightTorusPoints_of_le_of_isMulCommutative`. -/
+/-- The rank-{lean}`r` split weight torus $`T \to G` of the type $`A_r` carrier. Its maximality over
+an infinite field is
+{name (scope := "TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.MaximalTorus")}`TauCeti.SlStd.eq_range_weightTorusPoints_of_le_of_isMulCommutative`.
+-/
 noncomputable def weightTorus : SplitTorus.groupScheme ℤ (Fin r) ⟶ groupScheme r :=
   TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToToral (rootGenerator r)
     (cartanGenerator r) (rep r) (lattice r).toAddSubgroup
@@ -561,8 +575,8 @@ theorem weightTorus_def :
         (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) := by
   rw [weightTorus]
 
-/-- Including a numbered root subgroup of the type `A_r` carrier into `GL_{r+1}` recovers the
-Kostant root subgroup of the numbered generator. -/
+/-- Including a numbered root subgroup of the type $`A_r` carrier into $`\operatorname{GL}_{r+1}`
+recovers the Kostant root subgroup of the numbered generator. -/
 @[simp]
 theorem rootSubgroup_comp_carrierι (k : Fin r ⊕ Fin r) :
     rootSubgroup r k ≫ carrierι r =
@@ -573,15 +587,15 @@ theorem rootSubgroup_comp_carrierι (k : Fin r ⊕ Fin r) :
   rw [rootSubgroup, carrierι,
     TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral_comp_ι]
 
-/-- Including the split torus of the type `A_r` carrier into `GL_{r+1}` recovers the weight torus
-of the weights of the standard module. -/
+/-- Including the split torus of the type $`A_r` carrier into $`\operatorname{GL}_{r+1}` recovers
+the weight torus of the weights of the standard module. -/
 @[simp]
 theorem weightTorus_comp_carrierι :
     weightTorus r ≫ carrierι r = TauCeti.GeneralLinear.weightTorus (R := ℤ) (weight r) := by
   rw [weightTorus, carrierι,
     TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToToral_comp_ι]
 
-/-- The `A`-valued points of the type `A_r` carrier, as matrices. -/
+/-- The {lean}`A`-valued points of the type $`A_r` carrier, as matrices. -/
 noncomputable def points (A : Type v) [CommRing A] :
     Subgroup (Matrix.GeneralLinearGroup (Fin (r + 1)) A) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup (rootGenerator r)
@@ -589,7 +603,7 @@ noncomputable def points (A : Type v) [CommRing A] :
     (rep_kostantForm_mem_lattice r)
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A
 
-/-- The points of the type `A_r` carrier are the invertible matrices cut out by its defining Hopf
+/-- The points of the type $`A_r` carrier are the invertible matrices cut out by its defining Hopf
 ideal. This is the presentation the functoriality of the points is read off. -/
 theorem points_def (A : Type v) [CommRing A] :
     points r A =
@@ -598,8 +612,8 @@ theorem points_def (A : Type v) [CommRing A] :
   exact TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup_def
     _ _ _ _ _ _ _ _ A
 
-/-- **The parametrized numbered root subgroup inside the type-`A_r` carrier points.** The
-parameter is read through the canonical multiplicative copy of the additive group of `A`. -/
+/-- *The parametrized numbered root subgroup inside the type-$`A_r` carrier points.* The
+parameter is read through the canonical multiplicative copy of the additive group of {lean}`A`. -/
 noncomputable def rootSubgroupPoints (i : Fin r ⊕ Fin r) (A : Type v) [CommRing A] :
     Multiplicative A →* points r A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints
@@ -620,7 +634,7 @@ theorem coe_rootSubgroupPoints (i : Fin r ⊕ Fin r) (A : Type v) [CommRing A]
   exact TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralRootSubgroupPoints
     _ _ _ _ _ _ _ _ i A u
 
-/-- **The split weight torus inside the type-`A_r` carrier points.** -/
+/-- *The split weight torus inside the type-$`A_r` carrier points.* -/
 noncomputable def weightTorusPoints (A : Type v) [CommRing A] :
     (Fin r → Aˣ) →* points r A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralWeightTorusPoints
@@ -639,7 +653,7 @@ theorem coe_weightTorusPoints (A : Type v) [CommRing A] (s : Fin r → Aˣ) :
   exact TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralWeightTorusPoints
     _ _ _ _ _ _ _ _ A s
 
-/-- A matrix is a point of the type `A_r` carrier exactly when the associated convolution point
+/-- A matrix is a point of the type $`A_r` carrier exactly when the associated convolution point
 kills its toral defining Hopf ideal. -/
 -- Not `@[simp]`: rewriting membership into this raw condition defeats the membership lemmas.
 theorem mem_points_iff (A : Type v) [CommRing A]
@@ -672,7 +686,7 @@ theorem rep_rootGenerator_latticeBasis_apply (k : Fin r ⊕ Fin r) (s : Fin (r +
   · simp [hs]
 
 /-- A numbered root generator carries the coordinate basis vector at its source to the one at its
-target. This is the root step that makes the root subgroup a closed copy of `𝔾ₐ`. -/
+target. This is the root step that makes the root subgroup a closed copy of $`\mathbb{G}_a`. -/
 private theorem rep_rootGenerator_latticeBasis (k : Fin r ⊕ Fin r) :
     rep r (_root_.UniversalEnvelopingAlgebra.ι ℚ (rootGenerator r k))
         ((latticeBasis r (rootSource r k) : (lattice r).toAddSubgroup) : Fin (r + 1) → ℚ) =
@@ -680,8 +694,8 @@ private theorem rep_rootGenerator_latticeBasis (k : Fin r ⊕ Fin r) :
         Fin (r + 1) → ℚ) := by
   rw [rep_rootGenerator_latticeBasis_apply, ite_eq_left rfl, one_smul]
 
-/-- **The coordinate morphism of every numbered root subgroup of the type `A_r` carrier is
-surjective.** -/
+/-- *The coordinate morphism of every numbered root subgroup of the type $`A_r` carrier is
+surjective.* -/
 theorem rootSubgroupCoordinateMap_surjective (k : Fin r ⊕ Fin r) :
     Function.Surjective
       (TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralCoordinateMap (rootGenerator r)
@@ -692,7 +706,7 @@ theorem rootSubgroupCoordinateMap_surjective (k : Fin r ⊕ Fin r) :
     _ _ _ _ _ k _ _ _ isUnit_one (rep_rootGenerator_latticeBasis r k)
     (rep_rootGenerator_rep_rootGenerator_eq_zero r k _)
 
-/-- **Every numbered root subgroup of the type `A_r` carrier is a closed immersion.** -/
+/-- *Every numbered root subgroup of the type $`A_r` carrier is a closed immersion.* -/
 instance isClosedImmersion_rootSubgroup (k : Fin r ⊕ Fin r) :
     IsClosedImmersion (rootSubgroup r k).hom.hom.left := by
   rw [rootSubgroup]
@@ -700,9 +714,9 @@ instance isClosedImmersion_rootSubgroup (k : Fin r ⊕ Fin r) :
     _ _ _ _ _ k _ _ _ isUnit_one (rep_rootGenerator_latticeBasis r k)
     (rep_rootGenerator_rep_rootGenerator_eq_zero r k _)
 
-/-- **The split torus of the type `A_r` carrier is a closed immersion.** This is exactly where the
+/-- *The split torus of the type $`A_r` carrier is a closed immersion.* This is exactly where the
 full-weight property is used: the weights of the standard module generate the whole character
-lattice, so the rank-`r` split torus embeds rather than mapping onto a proper quotient. -/
+lattice, so the rank-{lean}`r` split torus embeds rather than mapping onto a proper quotient. -/
 instance isClosedImmersion_weightTorus :
     IsClosedImmersion (weightTorus r).hom.hom.left :=
   TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantWeightTorusToToral _ _ _ _ _ _ _ _
@@ -739,10 +753,10 @@ theorem torusPoints_def (A : CommAlgCat ℤ) :
         (latticeBasis r) (weight r) A := by
   rw [torusPoints]
 
-/-- **The pinning equation on the base-changed lattice.** In the linear automorphisms of
-`A ⊗[ℤ] lattice r`, a torus point `s` conjugates the root-subgroup element of parameter `u` into the
-one of parameter `α_k(s) u`, where `α_k` is the `k`-th row of the type `A_r` Cartan matrix on a
-raising generator and its negative on a lowering one. -/
+/-- *The pinning equation on the base-changed lattice.* In the linear automorphisms of
+{lean}`A ⊗[ℤ] lattice r`, a torus point {lean}`s` conjugates the root-subgroup element of parameter
+{lean}`u` into the one of parameter $`\alpha_k(s) u`, where $`\alpha_k` is the {lean}`k`-th row of
+the type $`A_r` Cartan matrix on a raising generator and its negative on a lowering one. -/
 theorem torusPoints_conj_rootSubgroupParam (k : Fin r ⊕ Fin r) (A : CommAlgCat ℤ)
     (s : Fin r → Aˣ) (u : Multiplicative A) :
     torusPoints r A s * rootSubgroupParam r k A u * (torusPoints r A s)⁻¹ =
@@ -754,7 +768,7 @@ theorem torusPoints_conj_rootSubgroupParam (k : Fin r ⊕ Fin r) (A : CommAlgCat
     _ _ _ _ _ _ _ (isCartanWeightVector_latticeBasis r)
     (fun j => lie_cartanGenerator_rootGenerator r k j) _ A s u
 
-/-- **The pinning equation on `A`-valued scheme points of the type `A_r` carrier.** After
+/-- *The pinning equation on {lean}`A`-valued scheme points of the type $`A_r` carrier.* After
 corestriction to the carrier, conjugation by a split-torus point rescales the parameter of a
 numbered root subgroup by the corresponding root character. -/
 theorem weightTorus_conj_rootSubgroup (k : Fin r ⊕ Fin r) (A : Type) [CommRing A]

@@ -9,14 +9,17 @@ public import Mathlib.Data.Finset.Sort
 public import TauCeti.Data.Finsupp.Multiset
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Evaluation
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Ordered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered Poincaré--Birkhoff--Witt basis
 
-For any ordered basis `b` of a Lie algebra over a commutative ring, the products of its canonical
+For any ordered basis $`b` of a Lie algebra over a commutative ring, the products of its canonical
 generators in increasing order form a basis of the enveloping algebra. The indices are finitely
 supported natural exponents. The value at an exponent is the corresponding ordered product,
-with coefficient `1`, including the empty product `1`.
+with coefficient $`1`, including the empty product $`1`.
 
 The evaluation of the polynomial representation gives a linear equivalence with multivariate
 polynomials carrying these basis vectors to the usual monomials. This is an equivalence of
@@ -24,16 +27,17 @@ modules; the enveloping algebra need not be commutative.
 
 ## Main results
 
-* `Module.Basis.pbwBasis`: the ordered monomial basis of the enveloping algebra.
-* `Module.Basis.pbwBasis_eq_prod_pow`: its value as the increasing product of generator powers.
-* `Module.Basis.mem_pbwFiltration_iff_pbwBasis_repr`: the basis is adapted to the PBW filtration,
-  which in degree `k` is spanned by the basis vectors of total degree at most `k`.
-* `Module.Basis.pbwEquiv`: the linear equivalence with multivariate polynomials.
+* {forward}`Module.Basis.pbwBasis`: the ordered monomial basis of the enveloping algebra.
+* {forward}`Module.Basis.pbwBasis_eq_prod_pow`: its value as the increasing product of generator
+  powers.
+* {forward}`Module.Basis.mem_pbwFiltration_iff_pbwBasis_repr`: the basis is adapted to the PBW
+  filtration, which in degree $`k` is spanned by the basis vectors of total degree at most $`k`.
+* {forward}`Module.Basis.pbwEquiv`: the linear equivalence with multivariate polynomials.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section
@@ -49,7 +53,7 @@ variable {R : Type u} {L : Type v} {ι : Type w}
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
-/-- The ordered monomial with exponent vector `n`: repeat each generator `n i` times and
+/-- The ordered monomial with exponent vector {lean}`n`: repeat each generator $`n(i)` times and
 multiply the resulting word in increasing order. -/
 private noncomputable def pbwBasisMonomial (n : ι →₀ ℕ) : U :=
   pbwMonomial R L b (n.toMultiset.sort (· ≤ ·))
@@ -99,7 +103,7 @@ noncomputable def pbwBasis : Basis (ι →₀ ℕ) R U :=
 private theorem pbwBasis_apply_aux (n : ι →₀ ℕ) : b.pbwBasis n = b.pbwBasisMonomial n :=
   Basis.mk_apply _ _ n
 
-/-- The basis vector at `n` is the word containing `n i` copies of each generator, sorted in
+/-- The basis vector at {lean}`n` is the word containing $`n(i)` copies of each generator, sorted in
 increasing order. -/
 theorem pbwBasis_apply (n : ι →₀ ℕ) :
     b.pbwBasis n = pbwMonomial R L b (n.toMultiset.sort (· ≤ ·)) := by
@@ -109,8 +113,8 @@ theorem pbwBasis_apply (n : ι →₀ ℕ) :
 theorem pbwBasis_zero : b.pbwBasis 0 = 1 := by
   rw [pbwBasis_apply_aux, pbwBasisMonomial_zero]
 
-/-- The ordered PBW monomials of word length at most `k` are exactly the PBW basis vectors whose
-exponent vectors have total degree at most `k`. -/
+/-- The ordered PBW monomials of word length at most {lean}`k` are exactly the PBW basis vectors
+whose exponent vectors have total degree at most {lean}`k`. -/
 theorem orderedPBWMonomials_eq_image_pbwBasis (k : ℕ) :
     orderedPBWMonomials R L b k = b.pbwBasis '' {n | n.degree ≤ k} := by
   ext a
@@ -126,15 +130,15 @@ theorem orderedPBWMonomials_eq_image_pbwBasis (k : ℕ) :
     refine ⟨_, Multiset.pairwise_sort _ _, ?_, (b.pbwBasis_apply n).symm⟩
     rwa [Multiset.length_sort, Finsupp.card_toMultiset_eq_degree]
 
-/-- **The PBW basis is adapted to the PBW filtration.** Filtration degree `k` is spanned by the PBW
-basis vectors of total degree at most `k`. -/
+/-- *The PBW basis is adapted to the PBW filtration.* Filtration degree {lean}`k` is spanned by the
+PBW basis vectors of total degree at most {lean}`k`. -/
 theorem span_image_pbwBasis_eq_pbwFiltration (k : ℕ) :
     Submodule.span R (b.pbwBasis '' {n | n.degree ≤ k}) = pbwFiltration R L k := by
   rw [← orderedPBWMonomials_eq_image_pbwBasis b, span_orderedPBWMonomials_eq_pbwFiltration R L (⇑b)
     b.span_eq]
 
-/-- An element has PBW filtration degree at most `k` exactly when its PBW coordinates are
-supported on exponent vectors of total degree at most `k`. -/
+/-- An element has PBW filtration degree at most {lean}`k` exactly when its PBW coordinates are
+supported on exponent vectors of total degree at most {lean}`k`. -/
 theorem mem_pbwFiltration_iff_pbwBasis_repr {k : ℕ} {a : U} :
     a ∈ pbwFiltration R L k ↔ ∀ n ∈ (b.pbwBasis.repr a).support, n.degree ≤ k := by
   rw [← span_image_pbwBasis_eq_pbwFiltration b, Basis.mem_span_image]
@@ -170,7 +174,7 @@ theorem pbwEquiv_symm_monomial (n : ι →₀ ℕ) :
   apply b.pbwEquiv.injective
   simp
 
-/-- The basis vector at `n` is the product of `ι(b i) ^ n i`, with the support traversed in
+/-- The basis vector at {lean}`n` is the product of $`\iota(b i)^n i`, with the support traversed in
 increasing order. No commutativity of the enveloping algebra is assumed. -/
 theorem pbwBasis_eq_prod_pow (n : ι →₀ ℕ) :
     b.pbwBasis n = ((n.support.sort (· ≤ ·)).map
@@ -205,7 +209,7 @@ theorem pbwBasis_eq_prod_pow (n : ι →₀ ℕ) :
           Function.comp_apply]
   rw [← hprod, ← b.pbwBasisMonomial_toFinsupp hword, hmult, pbwBasis_apply_aux]
 
-/-- For a basis indexed by `Fin n`, the PBW vector is the product of generator powers in
+/-- For a basis indexed by {lean}`Fin n`, the PBW vector is the product of generator powers in
 index order, including the factors with exponent zero. -/
 theorem pbwBasis_eq_prod_pow_fin {n : ℕ} (b : Basis (Fin n) R L) (c : Fin n → ℕ) :
     b.pbwBasis (Finsupp.equivFunOnFinite.symm c) =

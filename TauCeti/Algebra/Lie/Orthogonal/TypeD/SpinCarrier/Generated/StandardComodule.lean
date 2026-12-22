@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Basic
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.CompletelyReducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full spin representation of the generated type-D subgroup
 
-The subgroup of `GL_(2^n)` generated over a commutative ring by the numbered type-D root
-subgroups and weight torus has a faithful standard comodule. Over every field it is completely
-reducible: distinct torus characters extract coordinate lines, and the root matrices connect
-all lines of each half-spin parity. Its matrix coefficients do not mix the two parities.
+The subgroup of $`\operatorname{GL}_{2^n}` generated over a commutative ring by the numbered type-D
+root subgroups and weight torus has a faithful standard comodule. Over every field it is completely
+reducible: distinct torus characters extract coordinate lines, and the root matrices connect all
+lines of each half-spin parity. Its matrix coefficients do not mix the two parities.
 
 This concerns the subgroup generated over the coefficient ring, not the specialization of the
 integral toral closure. No identification between those subgroup schemes is asserted.
 
 ## Main results
 
-* `TauCeti.TypeDSpinCarrier.isFaithful_generatedStandardComodule`: faithfulness over every ring.
-* `TauCeti.TypeDSpinCarrier.isCompletelyReducible_generatedStandardComodule`: complete
+* {forward}`TauCeti.TypeDSpinCarrier.isFaithful_generatedStandardComodule`: faithfulness over every
+  ring.
+* {forward}`TauCeti.TypeDSpinCarrier.isCompletelyReducible_generatedStandardComodule`: complete
   reducibility over every field, including characteristic two.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
 The quotient-comodule and generator-lift construction follows
-`TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule`. The weight-graph argument is
-shared with `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.CompletelyReducible`.
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.Generated.StandardComodule`. The weight-graph
+argument is shared with
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.CompletelyReducible`.
 -/
 
 public section

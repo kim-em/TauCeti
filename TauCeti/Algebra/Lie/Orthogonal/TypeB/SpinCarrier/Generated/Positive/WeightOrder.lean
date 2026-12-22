@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.StandardComodule
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.Positive
 
+set_option doc.verso true
+
 /-!
 # The weight order on invariant type-B spin subspaces
 
@@ -20,12 +22,12 @@ subgroup, extending the one-step raising criterion to arbitrary positive-cone di
 The statements concern the universal coaction, over every nontrivial commutative coefficient
 ring for the equivalence, not just the action of field-valued points. They combine the existing
 spin raising-operator calculation with
-`TauCeti.DynkinType.typeBSpin_raisingPath_iff_mem_posRootCone`.
+{name}`TauCeti.DynkinType.typeBSpin_raisingPath_iff_mem_posRootCone`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §21.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §21.
 -/
 
 public section

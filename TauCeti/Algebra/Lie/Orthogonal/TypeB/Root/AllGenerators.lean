@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Space
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.SumGenerators
 
+set_option doc.verso true
+
 /-!
 # Root-space membership of the split type-B generators
 

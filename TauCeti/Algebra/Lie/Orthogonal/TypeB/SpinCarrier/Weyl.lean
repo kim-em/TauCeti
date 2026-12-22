@@ -9,10 +9,12 @@ public import TauCeti.Algebra.Group.Subgroup.Normalizer
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.PointsFunctor
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 
+set_option doc.verso true
+
 /-!
 # Weyl representatives in the full-weight type-B spin carrier
 
-The pinned words `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` normalize the represented weight torus. Their
+The pinned words $`x_i(1) x_{-i}(-1) x_i(1)` normalize the represented weight torus. Their
 conjugation action is the simple reflection attached to the Bourbaki-numbered root and
 coroot of the simply connected type-B datum. Conjugation also sends the corresponding
 positive simple-root subgroup to the negative one, negating its parameter.
@@ -24,15 +26,15 @@ rings, including nonreduced rings and characteristic two. No identification of t
 normalizer quotient with the Weyl group, or of the carrier with an independently pinned
 simply connected group scheme, is asserted.
 
-The proofs specialize the integral Kostant `sl₂` conjugation theorems and follow
-`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic` and
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
+The proofs specialize the integral Kostant $`sl_2` conjugation theorems and follow
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic` and
+{module}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 public section
@@ -53,7 +55,7 @@ variable (n : ℕ)
 local notation "rootGen" => TauCeti.typeBSimpleRootGeneratorFamily (K := ℚ)
 local notation "cartanGen" => TauCeti.typeBSimpleCorootGenerator (K := ℚ)
 
-/-- The pinned simple Weyl representative `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the full-spin carrier. -/
+/-- The pinned simple Weyl representative $`x_i(1) x_{-i}(-1) x_i(1)` in the full-spin carrier. -/
 def simpleWeylPoint (i : Fin (n + 1)) (A : Type v) [CommRing A] : points n A :=
   rootSubgroupPoints n (.inl i) A (Multiplicative.ofAdd 1) *
     rootSubgroupPoints n (.inr i) A (Multiplicative.ofAdd (-1)) *

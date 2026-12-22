@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 public import TauCeti.Algebra.Lie.TropicalVertex.Basic
 
+set_option doc.verso true
+
 /-!
 # The tropical vertex group
 

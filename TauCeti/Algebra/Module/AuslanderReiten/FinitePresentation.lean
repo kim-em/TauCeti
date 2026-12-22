@@ -11,26 +11,28 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import TauCeti.RingTheory.Artinian.FiniteLength
 import TauCeti.RingTheory.Noetherian.LinearMap
 
+set_option doc.verso true
+
 /-!
 # Finite presentation of the Auslander–Bridger transpose
 
-The transpose of an arrow `P₁ → P₀` between finite projective left `A`-modules is a finitely
-presented left `Aᵐᵒᵖ`-module. Thus transposing a finite projective presentation stays within
+The transpose of an arrow $`P_1 \to P_0` between finite projective left $`A`-modules is a finitely
+presented left $`A^{mop}`-module. Thus transposing a finite projective presentation stays within
 finitely presented modules even when the ring is not Noetherian. Finite generation of the
-transpose needs only finite projectivity of `P₁`; over an algebra finite over a Noetherian ring
-`R`, finite generation of `P₁` suffices for finite generation over `R`.
+transpose needs only finite projectivity of $`P_1`; over an algebra finite over a Noetherian ring
+$`R`, finite generation of $`P_1` suffices for finite generation over $`R`.
 
-Over an algebra finite over a Noetherian ring `R`, the translate with values in a finitely
-generated `R`-module is finitely generated over `R` and over the algebra; over an Artin algebra it
-has finite length over `R`. The case of a finite-dimensional algebra over a field `k` is `E = k`.
+Over an algebra finite over a Noetherian ring $`R`, the translate with values in a finitely
+generated $`R`-module is finitely generated over $`R` and over the algebra; over an Artin algebra it
+has finite length over $`R`. The case of a finite-dimensional algebra over a field $`k` is $`E = k`.
 
 These instances complement the presentation comparison in
-`TauCeti.Algebra.Module.AuslanderReiten.StableTranspose`: the dual summands in that comparison
-are finite projective, and the transposes themselves are finitely presented.
+{module -checked}`TauCeti.Algebra.Module.AuslanderReiten.StableTranspose`: the dual summands in that
+comparison are finite projective, and the transposes themselves are finitely presented.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
 -/
 
 public section
@@ -66,10 +68,10 @@ variable {R A P₀ P₁ : Type*} [CommRing R] [IsNoetherianRing R] [Ring A] [Alg
   [Module.Finite R A] [AddCommMonoid P₀] [Module A P₀] [AddCommMonoid P₁] [Module A P₁]
   [Module.Finite A P₁]
 
-/-- Over an algebra finite over a Noetherian ring `R`, the transpose of an arrow with finitely
-generated source is finitely generated over `R`, with no projectivity: `Hom_A(P₁, A)` is a
-Noetherian `R`-module (`TauCeti.isNoetherian_linearMap_of_finite`), and the transpose is a quotient
-of it. -/
+/-- Over an algebra finite over a Noetherian ring {lean}`R`, the transpose of an arrow with finitely
+generated source is finitely generated over {lean}`R`, with no projectivity:
+$`\operatorname{Hom}_A(P_1, A)` is a Noetherian {lean}`R`-module
+({name}`TauCeti.isNoetherian_linearMap_of_finite`), and the transpose is a quotient of it. -/
 instance finite_base (f : P₁ →ₗ[A] P₀) : Module.Finite R (AuslanderReitenTranspose f) :=
   have := isNoetherian_of_isNoetherianRing_of_finite R A
   Module.Finite.of_surjective ((mk f).restrictScalars R) (mk_surjective f)
@@ -87,7 +89,7 @@ variable {R A E P₀ P₁ : Type*} [CommRing R] [IsNoetherianRing R] [Ring A] [A
 /-- The translate of an arrow with finitely generated source over an algebra finite over a
 Noetherian ring, with values in a finitely generated module, is finitely generated over the
 algebra. Its finite generation over the base ring is the instance on Matlis duals, through
-`TauCeti.AuslanderReitenTranspose.finite_base`. -/
+{name}`TauCeti.AuslanderReitenTranspose.finite_base`. -/
 instance finite (f : P₁ →ₗ[A] P₀) : Module.Finite A (AuslanderReitenTranslate R E f) :=
   Module.Finite.of_restrictScalars_finite R A _
 

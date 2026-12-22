@@ -9,27 +9,31 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Bialgebra
 
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Equiv
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive elements of universal enveloping algebras
 
 Over a commutative rational algebra, the canonical Lie map into a universal enveloping algebra
 identifies the Lie algebra with its primitive elements: those with counit zero and coproduct
-`1 ⊗ x + x ⊗ 1`. Every primitive element lies in this canonical Lie image, without a freeness or
-flatness hypothesis. The primitive submodule is `Coalgebra.skewPrimitive R 1 1`.
+$`1 \otimes x + x \otimes 1`. Every primitive element lies in this canonical Lie image, without a
+freeness or flatness hypothesis. The primitive submodule is {name}`Coalgebra.skewPrimitive` applied
+to $`R`, $`1` and $`1`.
 
-`UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` recovers a Lie element from a
-primitive element. `TauCeti.UniversalEnvelopingAlgebra.primitiveEquiv` gives the resulting linear
-equivalence, with forward and inverse equations and compatibility of the Lie bracket with the
+{forward}`UniversalEnvelopingAlgebra.isPrimitiveElem_iff_mem_range_ι` recovers a Lie element from a
+primitive element. {forward}`TauCeti.UniversalEnvelopingAlgebra.primitiveEquiv` gives the resulting
+linear equivalence, with forward and inverse equations and compatibility of the Lie bracket with the
 commutator. Primitivity of canonical generators itself needs only a commutative ring and is
-available in `TauCeti.Algebra.Lie.UniversalEnveloping.Bialgebra`.
+available in {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Bialgebra`.
 
 ## References
 
-Formal dependencies: `SymmetricAlgebra.isPrimitiveElem_iff_mem_range_ι` and
-`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationCoalgEquiv`.
+Formal dependencies: {name}`SymmetricAlgebra.isPrimitiveElem_iff_mem_range_ι` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationCoalgEquiv`.
 
-* E. Petracci, *Universal representations of Lie algebras by coderivations*
+* E. Petracci, _Universal representations of Lie algebras by coderivations_
   (arXiv:math/0303020), §8, for the symmetrization coalgebra equivalence.
 -/
 

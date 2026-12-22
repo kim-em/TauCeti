@@ -9,25 +9,29 @@ public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.LieGeneration
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Basis
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 import TauCeti.Algebra.Lie.Symplectic.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinned type-C algebra on the standard symplectic module
 
-`TauCeti.SpStd.pinnedLieEquiv` identifies the independently constructed rational Lie algebra
-of type C with the native symplectic matrix Lie algebra. It matches the Cartan generators and
-both signs of the simple-root generators in Bourbaki order, including the terminal long root.
-Thus the standard symplectic representation can be read as a faithful representation of the
-pinned algebra, with the same operators on its integral lattice.
+{forward}`TauCeti.SpStd.pinnedLieEquiv` identifies the independently constructed rational Lie
+algebra of type C with the native symplectic matrix Lie algebra. It matches the Cartan generators
+and both signs of the simple-root generators in Bourbaki order, including the terminal long root.
+Thus the standard symplectic representation can be read as a faithful representation of the pinned
+algebra, with the same operators on its integral lattice.
 
-The construction applies `TauCeti.DynkinType.lieEquivOfIsSerreSystem` to
-`SpStd.isSerreSystem_rootGenerator`, `SpStd.lieSpan_range_rootGenerator_eq_top`, and the
-native matrix-entry dimension `TauCeti.LieAlgebra.Symplectic.finrank_sp`. This is a
+The construction applies {name}`TauCeti.DynkinType.lieEquivOfIsSerreSystem` to
+{name (full := TauCeti.SpStd.isSerreSystem_rootGenerator)}`SpStd.isSerreSystem_rootGenerator`,
+{name (full := TauCeti.SpStd.lieSpan_range_rootGenerator_eq_top)}`SpStd.lieSpan_range_rootGenerator_eq_top`,
+and the native matrix-entry dimension {name}`TauCeti.LieAlgebra.Symplectic.finrank_sp`. This is a
 Lie-algebra comparison, not an identification of group schemes or of their points.
 
 ## References
 
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, appendix.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Plate III.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, appendix.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Plate III.
 -/
 
 public section

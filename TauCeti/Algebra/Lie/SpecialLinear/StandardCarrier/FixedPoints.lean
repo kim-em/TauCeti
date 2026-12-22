@@ -8,35 +8,40 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.FieldPoints
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Frobenius
 public import TauCeti.FieldTheory.Finite.SepClosedSubfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius-fixed points of the type-A carrier
 
-`TauCeti.SlStd.groupScheme r` is the explicit full-weight Chevalley carrier of type `A_r`, and
-`TauCeti.SlStd.frobenius r p k K` is the `p ^ k`-power Frobenius endomorphism of its point group
-over a field `K` of exponential characteristic `p`. This file identifies the subgroup that
-endomorphism fixes: writing `𝔽` for the Frobenius-fixed subfield
-`TauCeti.frobeniusFixedSubfield K p k`, it is `SL_{r+1}(𝔽)`.
+{forward_lean}`TauCeti.SlStd.groupScheme r` is the explicit full-weight Chevalley carrier of type
+$`A_r`, and {forward_lean}`TauCeti.SlStd.frobenius r p k K` is the $`p^k`-power Frobenius
+endomorphism of its point group over a field $`K` of exponential characteristic $`p`. This file
+identifies the subgroup that endomorphism fixes: writing $`\mathbb{F}` for the Frobenius-fixed
+subfield {name}`TauCeti.frobeniusFixedSubfield` applied to $`K`, $`p` and $`k`, it is
+$`\operatorname{SL}_{r+1}(\mathbb{F})`.
 
-Two results on `main` come close without pinning the fixed group down.
-`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq` says the fixed points are the carrier's
-points over the Frobenius-fixed *subring*, which is a statement about the carrier and not about a
-matrix group; `TauCeti.SlStd.points_eq_range_toGL` identifies the carrier's points over a field
-with `SL_{r+1}` of that field, but says nothing about a Frobenius. Composing them needs the
-observation that over a field the fixed subring is a subfield, which is
-`TauCeti.toSubring_frobeniusFixedSubfield`, and the composite is what turns the fixed group into
-an explicit matrix group.
+Two results on main come close without pinning the fixed group down.
+{name}`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq` says the fixed points are the carrier's
+points over the Frobenius-fixed _subring_, which is a statement about the carrier and not about a
+matrix group; {name}`TauCeti.SlStd.points_eq_range_toGL` identifies the carrier's points over a
+field with $`\operatorname{SL}_{r+1}` of that field, but says nothing about a Frobenius. Composing
+them needs the observation that over a field the fixed subring is a subfield, which is
+{name}`TauCeti.toSubring_frobeniusFixedSubfield`, and the composite is what turns the fixed group
+into an explicit matrix group.
 
 The consequence that makes the construction worth performing is finiteness: over a field of
-characteristic `p` and for `k ≠ 0` the subfield `𝔽` is finite, so the fixed group is a finite
-matrix group. For `p` prime, `k ≠ 0` and `K` separably closed of characteristic `p`, `𝔽` has
-exactly `p ^ k` elements by `TauCeti.card_frobeniusFixedSubfield`, so that group is `SL_{r+1}(q)`
-with `q = p ^ k`. The isomorphism `𝔽 ≃+* GaloisField p k` is not canonical, so nothing below
-phrases the fixed group over `GaloisField p k`.
+characteristic $`p` and for $`k \ne 0` the subfield $`\mathbb{F}` is finite, so the fixed group is a
+finite matrix group. For $`p` prime, $`k \ne 0` and $`K` separably closed of characteristic $`p`,
+$`\mathbb{F}` has exactly $`p^k` elements by {name}`TauCeti.card_frobeniusFixedSubfield`, so that
+group is $`\operatorname{SL}_{r+1}(q)` with $`q = p^k`. The isomorphism
+$`\mathbb{F} \simeq_{+*} \operatorname{GaloisField}(p, k)` is not canonical, so nothing below
+phrases the fixed group over $`\operatorname{GaloisField}(p, k)`.
 
-At `k = 0` the fixed subfield is all of `K` and the statements degenerate to
-`TauCeti.SlStd.points_eq_range_toGL`, which is correct rather than vacuous: the zeroth Frobenius
-iterate is the identity and fixes every point.
+At $`k = 0` the fixed subfield is all of $`K` and the statements degenerate to
+{name}`TauCeti.SlStd.points_eq_range_toGL`, which is correct rather than vacuous: the zeroth
+Frobenius iterate is the identity and fixes every point.
 
 Nothing here asserts that the carrier is reductive, that the fixed group is perfect or simple, or
 that it is isomorphic to any other construction of a finite group of Lie type. The corresponding
@@ -45,32 +50,34 @@ the matrix entries, so its fixed set is not the points over a subfield.
 
 ## Main definitions
 
-* `TauCeti.SlStd.specialLinearToFixedSubgroupFrobenius`: the homomorphism from `SL_{r+1}(𝔽)` to the
-  Frobenius-fixed points of the type-`A_r` carrier, given by including the matrix entries.
-* `TauCeti.SlStd.specialLinearMulEquivFixedSubgroupFrobenius`: it is an isomorphism.
+* {forward}`TauCeti.SlStd.specialLinearToFixedSubgroupFrobenius`: the homomorphism from
+  $`\operatorname{SL}_{r+1}(\mathbb{F})` to the Frobenius-fixed points of the type-$`A_r` carrier,
+  given by including the matrix entries.
+* {forward}`TauCeti.SlStd.specialLinearMulEquivFixedSubgroupFrobenius`: it is an isomorphism.
 
 ## Main results
 
-* `TauCeti.SlStd.mem_fixedSubgroup_frobenius_iff`: a carrier point is Frobenius-fixed exactly when
-  all of its matrix entries lie in the Frobenius-fixed subfield.
-* `TauCeti.SlStd.mapGL_mem_fixedSubgroup_frobenius` and
-  `TauCeti.SlStd.exists_mapGL_eq_of_mem_fixedSubgroup_frobenius`: the two directions of the
+* {forward}`TauCeti.SlStd.mem_fixedSubgroup_frobenius_iff`: a carrier point is Frobenius-fixed
+  exactly when all of its matrix entries lie in the Frobenius-fixed subfield.
+* {forward}`TauCeti.SlStd.mapGL_mem_fixedSubgroup_frobenius` and
+  {forward}`TauCeti.SlStd.exists_mapGL_eq_of_mem_fixedSubgroup_frobenius`: the two directions of the
   identification, before it is packaged as a homomorphism.
-* `TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq_range_mapGL`: read inside `GL_{r+1}(K)`,
-  the Frobenius-fixed points are exactly the image of `SL_{r+1}(𝔽)`, and
-  `TauCeti.SlStd.mem_map_subtype_fixedSubgroup_frobenius_iff` is the entrywise form of that: they
-  are the invertible matrices of determinant one with entries in `𝔽`.
-* `TauCeti.SlStd.finite_fixedSubgroup_frobenius` and
-  `TauCeti.SlStd.finite_fixedSubgroup_frobenius_of_charP`: the fixed group is finite.
+* {forward}`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq_range_mapGL`: read inside
+  $`\operatorname{GL}_{r+1}(K)`, the Frobenius-fixed points are exactly the image of
+  $`\operatorname{SL}_{r+1}(\mathbb{F})`, and
+  {forward}`TauCeti.SlStd.mem_map_subtype_fixedSubgroup_frobenius_iff` is the entrywise form of
+  that: they are the invertible matrices of determinant one with entries in $`\mathbb{F}`.
+* {forward}`TauCeti.SlStd.finite_fixedSubgroup_frobenius` and
+  {forward}`TauCeti.SlStd.finite_fixedSubgroup_frobenius_of_charP`: the fixed group is finite.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3--4.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3--4.
 
 A finite group of Lie type is read from the fixed subgroup of a Steinberg map. For the untwisted
-type-`A` family the Steinberg map is this Frobenius, and this file says what its fixed subgroup
+type-$`A` family the Steinberg map is this Frobenius, and this file says what its fixed subgroup
 is.
 -/
 
@@ -90,9 +97,10 @@ variable [ExpChar K p]
 
 /-! ## The fixed points as matrices over the fixed subfield -/
 
-/-- **A type-`A_r` carrier point over a field is fixed by the `p ^ k`-power Frobenius exactly when
-all of its matrix entries lie in the Frobenius-fixed subfield.** This is
-`TauCeti.SlStd.frobenius_eq_self_iff` read over a field, where the fixed subring is a subfield. -/
+/-- *A type-$`A_r` carrier point over a field is fixed by the $`p^k`-power Frobenius exactly when
+all of its matrix entries lie in the Frobenius-fixed subfield.* This is
+{name}`TauCeti.SlStd.frobenius_eq_self_iff` read over a field, where the fixed subring is a
+subfield. -/
 theorem mem_fixedSubgroup_frobenius_iff (g : points r K) :
     g ∈ fixedSubgroup (frobenius r p k K) ↔
       ∀ i j, ((g : Matrix.GeneralLinearGroup (Fin (r + 1)) K) :
@@ -100,8 +108,8 @@ theorem mem_fixedSubgroup_frobenius_iff (g : points r K) :
   rw [mem_fixedSubgroup, frobenius_eq_self_iff]
   simp only [mem_frobeniusFixedSubring, mem_frobeniusFixedSubfield]
 
-/-- **The image of a determinant-one matrix over the Frobenius-fixed subfield is a Frobenius-fixed
-carrier point**: its entries lie in the fixed subfield by construction. -/
+/-- *The image of a determinant-one matrix over the Frobenius-fixed subfield is a Frobenius-fixed
+carrier point*: its entries lie in the fixed subfield by construction. -/
 theorem mapGL_mem_fixedSubgroup_frobenius
     (x : Matrix.SpecialLinearGroup (Fin (r + 1)) ↥(frobeniusFixedSubfield K p k)) :
     (⟨Matrix.SpecialLinearGroup.mapGL K x, toGL_mem_points r _⟩ : points r K) ∈
@@ -110,11 +118,13 @@ theorem mapGL_mem_fixedSubgroup_frobenius
   intro i j
   exact (x i j).property
 
-/-- **The homomorphism from `SL_{r+1}` over the Frobenius-fixed subfield to the Frobenius-fixed
-points of the full-weight type-`A_r` carrier**, given by including the matrix entries into `K`.
+/-- *The homomorphism from $`\operatorname{SL}_{r+1}` over the Frobenius-fixed subfield to the
+Frobenius-fixed points of the full-weight type-$`A_r` carrier*, given by including the matrix
+entries into {lean}`K`.
 
-`TauCeti.SlStd.coe_specialLinearToFixedSubgroupFrobenius` below, which says that the underlying
-general linear matrix is the entrywise inclusion, is the whole content of the definition. -/
+{forward}`TauCeti.SlStd.coe_specialLinearToFixedSubgroupFrobenius` below, which says that the
+underlying general linear matrix is the entrywise inclusion, is the whole content of the definition.
+-/
 def specialLinearToFixedSubgroupFrobenius :
     Matrix.SpecialLinearGroup (Fin (r + 1)) ↥(frobeniusFixedSubfield K p k) →*
       ↥(fixedSubgroup (frobenius r p k K)) :=
@@ -123,7 +133,8 @@ def specialLinearToFixedSubgroupFrobenius :
       (R := ↥(frobeniusFixedSubfield K p k)) K) (points r K) (fun _ => toGL_mem_points r _))
     (fixedSubgroup (frobenius r p k K)) (mapGL_mem_fixedSubgroup_frobenius r p k)
 
-/-- The general linear matrix underlying the image of `x` is the entrywise inclusion of `x`. -/
+/-- The general linear matrix underlying the image of {lean}`x` is the entrywise inclusion of
+{lean}`x`. -/
 @[simp]
 theorem coe_specialLinearToFixedSubgroupFrobenius
     (x : Matrix.SpecialLinearGroup (Fin (r + 1)) ↥(frobeniusFixedSubfield K p k)) :
@@ -137,7 +148,7 @@ theorem coe_specialLinearToFixedSubgroupFrobenius
 
 /-! ## Bijectivity -/
 
-/-- Including the entries of a determinant-one matrix into `K` loses nothing. -/
+/-- Including the entries of a determinant-one matrix into {lean}`K` loses nothing. -/
 private theorem specialLinearToFixedSubgroupFrobenius_injective :
     Function.Injective (specialLinearToFixedSubgroupFrobenius r p k (K := K)) := by
   intro x y hxy
@@ -145,9 +156,9 @@ private theorem specialLinearToFixedSubgroupFrobenius_injective :
   rw [← coe_specialLinearToFixedSubgroupFrobenius r p k x,
     ← coe_specialLinearToFixedSubgroupFrobenius r p k y, hxy]
 
-/-- **Every Frobenius-fixed carrier point comes from a determinant-one matrix over the
-Frobenius-fixed subfield.** Its entries lie in that subfield, and its determinant is one there
-because the inclusion into `K` is injective. -/
+/-- *Every Frobenius-fixed carrier point comes from a determinant-one matrix over the
+Frobenius-fixed subfield.* Its entries lie in that subfield, and its determinant is one there
+because the inclusion into {lean}`K` is injective. -/
 theorem exists_mapGL_eq_of_mem_fixedSubgroup_frobenius {g : points r K}
     (hg : g ∈ fixedSubgroup (frobenius r p k K)) :
     ∃ x : Matrix.SpecialLinearGroup (Fin (r + 1)) ↥(frobeniusFixedSubfield K p k),
@@ -185,20 +196,20 @@ private theorem specialLinearToFixedSubgroupFrobenius_surjective :
   rw [coe_specialLinearToFixedSubgroupFrobenius, hx]
 
 /-- The homomorphism onto the Frobenius-fixed points is bijective. Consumers should read this off
-`TauCeti.SlStd.specialLinearMulEquivFixedSubgroupFrobenius` instead. -/
+{forward}`TauCeti.SlStd.specialLinearMulEquivFixedSubgroupFrobenius` instead. -/
 private theorem specialLinearToFixedSubgroupFrobenius_bijective :
     Function.Bijective (specialLinearToFixedSubgroupFrobenius r p k (K := K)) :=
   ⟨specialLinearToFixedSubgroupFrobenius_injective r p k,
     specialLinearToFixedSubgroupFrobenius_surjective r p k⟩
 
-/-- **The Frobenius-fixed points of the full-weight type-`A_r` carrier over a field are
-`SL_{r+1}` over the Frobenius-fixed subfield.** For `p` prime, `k ≠ 0` and `K` separably closed of
-characteristic `p`, the subfield is the field of `p ^ k` elements, so this is the finite group
-`SL_{r+1}(q)`.
+/-- *The Frobenius-fixed points of the full-weight type-$`A_r` carrier over a field are
+$`\operatorname{SL}_{r+1}` over the Frobenius-fixed subfield.* For {lean}`p` prime, $`k \ne 0` and
+{lean}`K` separably closed of characteristic {lean}`p`, the subfield is the field of $`p^k`
+elements, so this is the finite group $`\operatorname{SL}_{r+1}(q)`.
 
-`TauCeti.SlStd.specialLinearMulEquivFixedSubgroupFrobenius_apply` below identifies the underlying
-map with `TauCeti.SlStd.specialLinearToFixedSubgroupFrobenius`, and hence gives the matrix
-description of the isomorphism. -/
+{forward}`TauCeti.SlStd.specialLinearMulEquivFixedSubgroupFrobenius_apply` below identifies the
+underlying map with {name}`TauCeti.SlStd.specialLinearToFixedSubgroupFrobenius`, and hence gives the
+matrix description of the isomorphism. -/
 def specialLinearMulEquivFixedSubgroupFrobenius :
     Matrix.SpecialLinearGroup (Fin (r + 1)) ↥(frobeniusFixedSubfield K p k) ≃*
       ↥(fixedSubgroup (frobenius r p k K)) :=
@@ -215,11 +226,12 @@ theorem specialLinearMulEquivFixedSubgroupFrobenius_apply
 
 /-! ## The fixed points inside the general linear group -/
 
-/-- **Read inside `GL_{r+1}(K)`, the Frobenius-fixed points of the full-weight type-`A_r` carrier
-are exactly the image of `SL_{r+1}` over the Frobenius-fixed subfield.** This is the subgroup form
-of `TauCeti.SlStd.specialLinearMulEquivFixedSubgroupFrobenius`, and refines
-`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq` from the carrier's points over the fixed
-subring to a matrix group. -/
+/-- *Read inside $`\operatorname{GL}_{r+1}(K)`, the Frobenius-fixed points of the full-weight
+type-$`A_r` carrier are exactly the image of $`\operatorname{SL}_{r+1}` over the Frobenius-fixed
+subfield.* This is the subgroup form of
+{name}`TauCeti.SlStd.specialLinearMulEquivFixedSubgroupFrobenius`, and refines
+{name}`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq` from the carrier's points over the
+fixed subring to a matrix group. -/
 theorem map_subtype_fixedSubgroup_frobenius_eq_range_mapGL :
     (fixedSubgroup (frobenius r p k K)).map (points r K).subtype =
       (Matrix.SpecialLinearGroup.mapGL (n := Fin (r + 1))
@@ -232,10 +244,10 @@ theorem map_subtype_fixedSubgroup_frobenius_eq_range_mapGL :
     exact ⟨specialLinearToFixedSubgroupFrobenius r p k x,
       (specialLinearToFixedSubgroupFrobenius r p k x).property, rfl⟩
 
-/-- **Which matrices the Frobenius-fixed points of the type-`A_r` carrier consist of**: an
-invertible matrix over `K` is one exactly when its determinant is one and its entries lie in the
+/-- *Which matrices the Frobenius-fixed points of the type-$`A_r` carrier consist of*: an invertible
+matrix over {lean}`K` is one exactly when its determinant is one and its entries lie in the
 Frobenius-fixed subfield. This is the entrywise reading of
-`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq_range_mapGL`. -/
+{name}`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq_range_mapGL`. -/
 theorem mem_map_subtype_fixedSubgroup_frobenius_iff
     (g : Matrix.GeneralLinearGroup (Fin (r + 1)) K) :
     g ∈ (fixedSubgroup (frobenius r p k K)).map (points r K).subtype ↔
@@ -251,7 +263,7 @@ theorem mem_map_subtype_fixedSubgroup_frobenius_iff
 
 /-! ## Finiteness -/
 
-/-- The Frobenius-fixed points of the type-`A_r` carrier form a finite group as soon as the
+/-- The Frobenius-fixed points of the type-$`A_r` carrier form a finite group as soon as the
 Frobenius-fixed subfield is finite. -/
 theorem finite_fixedSubgroup_frobenius [Finite ↥(frobeniusFixedSubfield K p k)] :
     Finite ↥(fixedSubgroup (frobenius r p k K)) :=
@@ -259,15 +271,16 @@ theorem finite_fixedSubgroup_frobenius [Finite ↥(frobeniusFixedSubfield K p k)
 
 end
 
-/-- **The Frobenius-fixed points of the type-`A_r` carrier over a field of characteristic `p` form
-a finite group**, for every nonzero exponent: the Frobenius-fixed subfield is a set of roots of
-`X ^ p ^ k - X`, hence finite.
+/-- *The Frobenius-fixed points of the type-$`A_r` carrier over a field of characteristic {lean}`p`
+form a finite group*, for every nonzero exponent: the Frobenius-fixed subfield is a set of roots of
+$`X^{p^k} - X`, hence finite.
 
-Separable closedness is not needed for finiteness, only for the count: when `K` is separably closed
-the subfield has exactly `p ^ k` elements by `TauCeti.card_frobeniusFixedSubfield`, so the fixed
-group is `SL_{r+1}(q)` with `q = p ^ k`, while over an arbitrary field of characteristic `p` it is
-`SL_{r+1}` of a possibly smaller finite field. This is the first point at which the construction
-produces a finite group; no order formula, perfectness or simplicity statement is claimed. -/
+Separable closedness is not needed for finiteness, only for the count: when {lean}`K` is separably
+closed the subfield has exactly $`p^k` elements by {name}`TauCeti.card_frobeniusFixedSubfield`, so
+the fixed group is $`\operatorname{SL}_{r+1}(q)` with $`q = p^k`, while over an arbitrary field of
+characteristic {lean}`p` it is $`\operatorname{SL}_{r+1}` of a possibly smaller finite field. This
+is the first point at which the construction produces a finite group; no order formula, perfectness
+or simplicity statement is claimed. -/
 theorem finite_fixedSubgroup_frobenius_of_charP [Fact p.Prime] [CharP K p]
     (hk : k ≠ 0) : Finite ↥(fixedSubgroup (frobenius r p k K)) :=
   have : Finite ↥(frobeniusFixedSubfield K p k) := finite_frobeniusFixedSubfield K p k hk

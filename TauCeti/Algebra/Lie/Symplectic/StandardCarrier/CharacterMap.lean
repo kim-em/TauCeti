@@ -8,26 +8,31 @@ module
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.SpecialIsogeny
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 public import TauCeti.LinearAlgebra.RootSystem.Isogeny.Special
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character pullback of the rank-two symplectic special isogeny
 
 The special isogeny of the rank-two standard carrier sends fundamental-weight torus parameters
-`(s₀, s₁)` in type-C numbering to `(s₁, s₀²)`. To read the same carrier in Bourbaki type-B₂
-numbering, both the simple nodes and the fundamental-weight coordinates must be swapped.
-The resulting torus parameters transform as `(s₀, s₁) ↦ (s₁², s₀)`, whose character pullback is
-exactly `DynkinType.b2SpecialIsogeny.weightMap`, not its transpose.
+$`(s_0, s_1)` in type-C numbering to $`(s_1, s_0^2)`. To read the same carrier in Bourbaki type-B₂
+numbering, both the simple nodes and the fundamental-weight coordinates must be swapped. The
+resulting torus parameters transform as $`(s_0, s_1) \mapsto (s_1^2, s_0)`, whose character pullback
+is exactly {forward_lean (ns := TauCeti.SpStd)}`DynkinType.b2SpecialIsogeny.weightMap`, not its
+transpose.
 
 These identities compare the independently constructed matrix-of-minors endomorphism with the
 integral root-datum map. They retain the actual torus parametrization used for this comparison.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 28.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 28.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
 
 The matrix endomorphism and its point-group transport are those of
-`Matrix.symplecticSpecialIsogeny` and `SpStd.specialIsogeny`.
+{name}`Matrix.symplecticSpecialIsogeny` and
+{name (full := TauCeti.SpStd.specialIsogeny)}`SpStd.specialIsogeny`.
 -/
 
 public section
@@ -40,8 +45,8 @@ universe v
 
 variable (A : Type v) [CommRing A]
 
-/-- In type-C fundamental-weight coordinates the special isogeny sends `(s₀, s₁)` to
-`(s₁, s₀²)`. -/
+/-- In type-C fundamental-weight coordinates the special isogeny sends $`(s_0, s_1)` to
+$`(s_1, s_0^2)`. -/
 @[simp]
 theorem specialIsogeny_weightTorusPoints [CharP A 2] (s : Fin 2 → Aˣ) :
     specialIsogeny A (weightTorusPoints 1 A s) =
@@ -78,8 +83,8 @@ theorem b2WeightTorusPoints_apply (s : Fin 2 → Aˣ) :
   ext i
   fin_cases i <;> simp
 
-/-- In type-B₂ fundamental-weight coordinates the special isogeny sends `(s₀, s₁)` to
-`(s₁², s₀)`. -/
+/-- In type-B₂ fundamental-weight coordinates the special isogeny sends $`(s_0, s_1)` to
+$`(s_1^2, s_0)`. -/
 @[simp]
 theorem specialIsogeny_b2WeightTorusPoints [CharP A 2] (s : Fin 2 → Aˣ) :
     specialIsogeny A (b2WeightTorusPoints A s) =

@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.GraphAutomorphism
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.ToralGeneration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinned graph automorphism of the type-A standard carrier
 
-The signed reverse-inverse-transpose automorphism of `GL_{r+1}` preserves the full-weight
-type-`A_r` Chevalley carrier. This file descends it to an automorphism of
-`TauCeti.SlStd.groupScheme r`. On the chosen pinning it reverses the Bourbaki numbering without
-changing root-subgroup parameters, and on the split torus it reverses the coordinates.
+The signed reverse-inverse-transpose automorphism of $`\operatorname{GL}_{r+1}` preserves the
+full-weight type-$`A_r` Chevalley carrier. This file descends it to an automorphism of
+{forward_lean}`TauCeti.SlStd.groupScheme r`. On the chosen pinning it reverses the Bourbaki
+numbering without changing root-subgroup parameters, and on the split torus it reverses the
+coordinates.
 
 The proof first recovers the ambient coordinate Hopf-algebra automorphism from its natural action
 on matrix points. The root subgroups are permuted among themselves and the weight torus is carried
@@ -23,27 +27,27 @@ invariant. The automorphism therefore descends to the quotient.
 
 ## Main declarations
 
-* `TauCeti.SlStd.graphRootPerm`: reversal on the positive and negative simple-root indices.
-* `TauCeti.SlStd.graphAutomorphism`: the pinned graph automorphism of the standard carrier.
-* `TauCeti.SlStd.graphAutomorphismPoints`: its induced automorphism on algebra-valued matrix
-  points.
-* `TauCeti.SlStd.generalLinearSchemePointsMulEquiv_graphAutomorphism_comp_carrierι`: its signed
-  reverse-inverse-transpose formula on arbitrary carrier points.
-* `TauCeti.SlStd.graphAutomorphism_hom_comp_self` and
-  `TauCeti.SlStd.graphAutomorphismPoints_graphAutomorphismPoints`: its involutivity, on the carrier
-  and on points.
-* `TauCeti.SlStd.rootSubgroup_comp_graphAutomorphism_hom`: its action on root subgroups.
-* `TauCeti.SlStd.eq_graphAutomorphism_hom_of_rootSubgroup` and
-  `TauCeti.SlStd.eq_graphAutomorphism_of_rootSubgroup`: that action determines it, among
+* {forward}`TauCeti.SlStd.graphRootPerm`: reversal on the positive and negative simple-root indices.
+* {forward}`TauCeti.SlStd.graphAutomorphism`: the pinned graph automorphism of the standard carrier.
+* {forward}`TauCeti.SlStd.graphAutomorphismPoints`: its induced automorphism on algebra-valued
+  matrix points.
+* {forward}`TauCeti.SlStd.generalLinearSchemePointsMulEquiv_graphAutomorphism_comp_carrierι`: its
+  signed reverse-inverse-transpose formula on arbitrary carrier points.
+* {forward}`TauCeti.SlStd.graphAutomorphism_hom_comp_self` and
+  {forward}`TauCeti.SlStd.graphAutomorphismPoints_graphAutomorphismPoints`: its involutivity, on the
+  carrier and on points.
+* {forward}`TauCeti.SlStd.rootSubgroup_comp_graphAutomorphism_hom`: its action on root subgroups.
+* {forward}`TauCeti.SlStd.eq_graphAutomorphism_hom_of_rootSubgroup` and
+  {forward}`TauCeti.SlStd.eq_graphAutomorphism_of_rootSubgroup`: that action determines it, among
   endomorphisms and among automorphisms of the carrier.
-* `TauCeti.SlStd.weightTorus_comp_graphAutomorphism_hom`: its action on the split torus.
+* {forward}`TauCeti.SlStd.weightTorus_comp_graphAutomorphism_hom`: its action on the split torus.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
-* R. Steinberg, *Lectures on Chevalley Groups*, §10.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
+* R. Steinberg, _Lectures on Chevalley Groups_, §10.
 
-This supplies the graph part of the Steinberg map of the twisted family `²A_r(q)`.
+This supplies the graph part of the Steinberg map of the twisted family $`{}^2A_r(q)`.
 -/
 
 public section
@@ -421,7 +425,7 @@ private theorem graphCoordinateIso_hom_comp_torusMap :
         TauCeti.UniversalEnvelopingAlgebra.mkQuotient_comp_kostantWeightTorusToralCoordinateMap])
   exact hleft.trans hright.symm
 
-/-- **The pinned graph automorphism of the full-weight type-`A_r` standard carrier.** -/
+/-- *The pinned graph automorphism of the full-weight type-$`A_r` standard carrier.* -/
 noncomputable def graphAutomorphism : Aut (groupScheme r) :=
   .of ((AlgebraicGeometry.hopfSpec (CommRingCat.of ℤ)).mapIso (graphCoordinateIso r).op)
 
@@ -487,7 +491,7 @@ private theorem groupSchemePointMulEquiv_comp_carrierι
         (definingIdeal r)) q
 
 /-- On every algebra-valued carrier point, the graph automorphism is signed
-reverse-inverse-transpose after the canonical inclusion into `GL_{r+1}`. -/
+reverse-inverse-transpose after the canonical inclusion into $`\operatorname{GL}_{r+1}`. -/
 theorem generalLinearSchemePointsMulEquiv_graphAutomorphism_comp_carrierι
     {A : Type} [CommRing A]
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶ (groupScheme r).X) :
@@ -557,7 +561,7 @@ theorem typeAGraphAutomorphism_mem_points {A : Type} [CommRing A]
   rw [definingIdeal_comap_ambientGraphCoordinateIso]
   exact hx
 
-/-- **The pinned graph automorphism on algebra-valued points of the standard carrier.** -/
+/-- *The pinned graph automorphism on algebra-valued points of the standard carrier.* -/
 noncomputable def graphAutomorphismPoints (A : Type) [CommRing A] :
     points r A ≃* points r A where
   toFun g := ⟨TauCeti.typeAGraphAutomorphism r A
@@ -584,9 +588,9 @@ theorem coe_graphAutomorphismPoints {A : Type} [CommRing A] (g : points r A) :
   unfold graphAutomorphismPoints
   rfl
 
-/-- **The point-group graph automorphism is an involution.** This is the relation `γ² = 1` read on
-algebra-valued points, where `TauCeti.SlStd.graphAutomorphism_hom_comp_self` reads it on the
-carrier itself. -/
+/-- *The point-group graph automorphism is an involution.* This is the relation $`\gamma^2 = 1` read
+on algebra-valued points, where {forward}`TauCeti.SlStd.graphAutomorphism_hom_comp_self` reads it on
+the carrier itself. -/
 @[simp]
 theorem graphAutomorphismPoints_graphAutomorphismPoints {A : Type} [CommRing A]
     (g : points r A) :
@@ -642,7 +646,7 @@ theorem rootSubgroup_comp_graphAutomorphism_hom (k : Fin r ⊕ Fin r) :
     (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r)
     (graphRootPerm r k)).symm
 
-/-- **The reversal of the type-`A_r` diagram has exactly one realization on the carrier.** An
+/-- *The reversal of the type-$`A_r` diagram has exactly one realization on the carrier.* An
 endomorphism of the carrier carrying each numbered raising and lowering root subgroup to the one at
 the reversed node, with the same additive parameter, is the graph automorphism. The numbered root
 subgroups generate the carrier, so these equations leave nothing free; in particular no condition
@@ -653,8 +657,8 @@ theorem eq_graphAutomorphism_hom_of_rootSubgroup (φ : groupScheme r ⟶ groupSc
   groupScheme_hom_ext_of_rootSubgroup r φ _ fun k => by
     rw [hroot k, rootSubgroup_comp_graphAutomorphism_hom]
 
-/-- **The graph automorphism is the unique automorphism of the carrier reversing the Bourbaki
-numbering of the parametrized simple-root subgroups while preserving their additive parameters.** -/
+/-- *The graph automorphism is the unique automorphism of the carrier reversing the Bourbaki
+numbering of the parametrized simple-root subgroups while preserving their additive parameters.* -/
 theorem eq_graphAutomorphism_of_rootSubgroup (γ : Aut (groupScheme r))
     (hroot : ∀ k, rootSubgroup r k ≫ γ.asIso.hom = rootSubgroup r (graphRootPerm r k)) :
     γ = graphAutomorphism r :=

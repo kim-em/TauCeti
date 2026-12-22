@@ -8,71 +8,84 @@ module
 public import Mathlib.Algebra.Lie.AdjointAction.Derivation
 public import TauCeti.Algebra.Lie.Derivation.TaylorExp
 public import TauCeti.Algebra.Lie.Presentation.Serre.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simple reflections of a Serre system permute its weight spaces
 
-Let `(H, E, F)` be a Serre system for a matrix of integers `CM` in a Lie algebra `L`
-(`TauCeti.IsSerreSystem`), and suppose that the raising and lowering families `E` and `F` generate
-`L`. The motivating example is the Lie algebra `Matrix.ToLieAlgebra K CM` presented by Serre's
-relations, with its own generators. By `TauCeti/Algebra/Lie/Presentation/Serre/Integrable.lean`,
-`ad Eᵢ` and `ad Fᵢ` act locally nilpotently on `L`, so when the additive group of `L` is a
-`ℚ`-module their Taylor exponentials (`LieDerivation.taylorExp`) are automorphisms of `L`, and so is
+Let $`(H, E, F)` be a Serre system for a matrix of integers $`CM` in a Lie algebra $`L`
+({name}`TauCeti.IsSerreSystem`), and suppose that the raising and lowering families $`E` and $`F`
+generate $`L`. The motivating example is the Lie algebra $`\operatorname{ToLieAlgebra}(K, CM)`
+presented by Serre's relations, with its own generators. By
+{module}`TauCeti.Algebra.Lie.Presentation.Serre.Integrable`, $`ad E_i` and $`ad F_i` act locally
+nilpotently on $`L`, so when the additive group of $`L` is a $`\mathbb{Q}`-module their Taylor
+exponentials ({name}`LieDerivation.taylorExp`) are automorphisms of $`L`, and so is
 
-`θᵢ = exp (ad Eᵢ) ∘ exp (ad (-Fᵢ)) ∘ exp (ad Eᵢ)`
+$`\theta_i = \exp(ad(E_i)) \circ \exp(ad(-F_i)) \circ \exp(ad(E_i))`
 
-(`TauCeti.IsSerreSystem.weylAut`). These are Kac's automorphisms (written `rᵢ` with a
-tilde), the Lie-algebra shadows of the group elements `x_{αᵢ}(1) x_{-αᵢ}(-1) x_{αᵢ}(1)`
-representing the simple reflections. The construction has the same shape as the Weyl automorphism
-`TauCeti.weylAut` of an `sl₂` triple: if moreover `CMᵢᵢ = 2` and `Hᵢ ≠ 0`, so that `(Hᵢ, Eᵢ, Fᵢ)` is
-an `sl₂` triple, and `ad Eᵢ` and `ad Fᵢ` are nilpotent, then the three Taylor exponentials are
-Mathlib's exponentials (`LieDerivation.taylorExp_eq_exp`), which are the ones `TauCeti.weylAut`
-composes. No comparison lemma between the two automorphisms is stated here. Only the local
-nilpotence of `ad Eᵢ` and `ad Fᵢ` is used, and no global nilpotence bound is assumed.
+({forward}`TauCeti.IsSerreSystem.weylAut`). These are Kac's automorphisms (written $`r_i` with a
+tilde), the Lie-algebra shadows of the group elements
+$`x_{\alpha_i}(1) x_{-\alpha_i}(-1) x_{\alpha_i}(1)` representing the simple reflections. The
+construction has the same shape as the Weyl automorphism
+{name (scope := "TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism")}`TauCeti.weylAut` of an $`sl_2` triple:
+if moreover $`CM_{ii} = 2` and $`H_i \ne 0`, so that $`(H_i, E_i, F_i)` is an $`sl_2` triple, and
+$`ad E_i` and $`ad F_i` are nilpotent, then the three Taylor exponentials are Mathlib's exponentials
+({name}`LieDerivation.taylorExp_eq_exp`), which are the ones
+{name (scope := "TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism")}`TauCeti.weylAut` composes. No
+comparison lemma between the two automorphisms is stated here. Only the local nilpotence of
+$`ad E_i` and $`ad F_i` is used, and no global nilpotence bound is assumed.
 
-When `CMᵢᵢ = 2`, the automorphism `θᵢ` acts on the Cartan generators by the simple coreflection
+When $`CM_{ii} = 2`, the automorphism $`\theta_i` acts on the Cartan generators by the simple
+coreflection
 
-`θᵢ (Hₖ) = Hₖ - CMₖᵢ • Hᵢ`
+$`\theta_i(H_k) = H_k - CM_{ki} \cdot H_i`
 
-(`TauCeti.IsSerreSystem.weylAut_apply_H`), and so does its inverse. Write `L_χ` for the
-simultaneous eigenspace `⨅ k, (ad Hₖ).eigenspace χₖ` of an integral weight `χ : B → ℤ`, and
-`sᵢ χ = χ - χᵢ • CM.col i` for its reflection in the weight `CM.col i` of `Eᵢ`. Transporting the
-eigenvalue equations along `θᵢ` gives
+({forward}`TauCeti.IsSerreSystem.weylAut_apply_H`), and so does its inverse. Write $`L_{\chi}` for
+the simultaneous eigenspace $`\bigcap_k \ker(\operatorname{ad}(H_k) - \chi_k)` of an integral weight
+$`\chi : B \to \mathbb{Z}`, and $`s_i \chi = \chi - \chi_i \cdot \operatorname{col}(CM, i)` for its
+reflection in the weight $`\operatorname{col}(CM, i)` of $`E_i`. Transporting the eigenvalue
+equations along $`\theta_i` gives
 
-`θᵢ (L_χ) = L_{sᵢ χ}`
+$`\theta_i (L_{\chi}) = L_{s_i \chi}`
 
-(`TauCeti.IsSerreSystem.map_weylAut_iInf_eigenspace`). So the weight spaces `L_χ` and
-`L_{sᵢ χ}` are isomorphic, and the set of weights of `L` is stable under the simple reflections
-`sᵢ`. This is the Weyl-group symmetry of the weight spaces used in Serre's theorem. Under the
-additional hypotheses of that theorem (a Cartan matrix of finite type, whose roots are all real),
-it reduces the study of the weight spaces at roots and their multiples to those at simple roots
-and their multiples, which are treated, under their own hypotheses, by
-`TauCeti.IsSerreSystem.iInf_eigenspace_ad_col_eq_span_singleton` and
-`TauCeti.IsSerreSystem.iInf_eigenspace_ad_nsmul_col_eq_bot`.
+({forward}`TauCeti.IsSerreSystem.map_weylAut_iInf_eigenspace`). So the weight spaces $`L_{\chi}` and
+$`L_{s_i \chi}` are isomorphic, and the set of weights of $`L` is stable under the simple
+reflections $`s_i`. This is the Weyl-group symmetry of the weight spaces used in Serre's theorem.
+Under the additional hypotheses of that theorem (a Cartan matrix of finite type, whose roots are all
+real), it reduces the study of the weight spaces at roots and their multiples to those at simple
+roots and their multiples, which are treated, under their own hypotheses, by
+{name (scope := "TauCeti.Algebra.Lie.Presentation.Serre.Word")}`TauCeti.IsSerreSystem.iInf_eigenspace_ad_col_eq_span_singleton`
+and
+{name (scope := "TauCeti.Algebra.Lie.Presentation.Serre.Word")}`TauCeti.IsSerreSystem.iInf_eigenspace_ad_nsmul_col_eq_bot`.
 
 ## Main definitions
 
-* `TauCeti.IsSerreSystem.weylAut`: the automorphism `exp (ad Eᵢ) ∘ exp (ad (-Fᵢ)) ∘ exp (ad Eᵢ)`
-  of a Lie algebra generated by a Serre system.
+* {forward}`TauCeti.IsSerreSystem.weylAut`: the automorphism
+  $`\exp(ad(E_i)) \circ \exp(ad(-F_i)) \circ \exp(ad(E_i))` of a Lie algebra generated by a Serre
+  system.
 
 ## Main results
 
-* `TauCeti.IsSerreSystem.weylAut_apply_H` and `TauCeti.IsSerreSystem.weylAut_symm_apply_H`:
-  the automorphism and its inverse act on the `Hₖ` by the simple coreflection.
-* `TauCeti.IsSerreSystem.weylAut_mem_iInf_eigenspace`: the automorphism carries `L_χ` into
-  `L_{sᵢ χ}`.
-* `TauCeti.IsSerreSystem.map_weylAut_iInf_eigenspace`: it carries `L_χ` onto `L_{sᵢ χ}`.
-* `TauCeti.IsSerreSystem.exists_lieEquiv_map_iInf_eigenspace` and
-  `TauCeti.exists_lieEquiv_map_iInf_eigenspace_serreH`: over a field of characteristic zero, every
-  simple reflection of weights is realised by an automorphism of a Lie algebra generated by a Serre
-  system, in particular of the Lie algebra presented by Serre's relations.
+* {forward}`TauCeti.IsSerreSystem.weylAut_apply_H` and
+  {forward}`TauCeti.IsSerreSystem.weylAut_symm_apply_H`: the automorphism and its inverse act on the
+  $`H_k` by the simple coreflection.
+* {forward}`TauCeti.IsSerreSystem.weylAut_mem_iInf_eigenspace`: the automorphism carries $`L_{\chi}`
+  into $`L_{s_i \chi}`.
+* {forward}`TauCeti.IsSerreSystem.map_weylAut_iInf_eigenspace`: it carries $`L_{\chi}` onto
+  $`L_{s_i \chi}`.
+* {forward}`TauCeti.IsSerreSystem.exists_lieEquiv_map_iInf_eigenspace` and
+  {forward}`TauCeti.exists_lieEquiv_map_iInf_eigenspace_serreH`: over a field of characteristic
+  zero, every simple reflection of weights is realised by an automorphism of a Lie algebra generated
+  by a Serre system, in particular of the Lie algebra presented by Serre's relations.
 
 ## References
 
-* [J.P. Serre, *Complex Semisimple Lie Algebras*][serre1965], chapter VI, appendix
-* [J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972],
+* {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_], chapter VI, appendix
+* {cite "humphreys1972"}[J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_],
   §18.3
-* V. G. Kac, *Infinite Dimensional Lie Algebras*, 3rd ed., Cambridge University Press (1990),
+* V. G. Kac, _Infinite Dimensional Lie Algebras_, 3rd ed., Cambridge University Press (1990),
   §3.8.
 -/
 
@@ -96,7 +109,7 @@ variable [Module ℚ L] (h : IsSerreSystem R CM H E F)
 
 omit [Module ℚ L] in
 include h hspan in
-/-- `ad Eᵢ` is locally nilpotent, in the form required by `LieDerivation.taylorExp`. -/
+/-- $`ad E_i` is locally nilpotent, in the form required by {name}`LieDerivation.taylorExp`. -/
 theorem exists_iterate_ad_E_eq_zero (i : B) (y : L) :
     ∃ n, (LieDerivation.ad R L (E i))^[n] y = 0 := by
   obtain ⟨n, hn⟩ := (LieSubalgebra.mem_engel_iff R (E i) y).1
@@ -106,7 +119,7 @@ theorem exists_iterate_ad_E_eq_zero (i : B) (y : L) :
 
 omit [Module ℚ L] in
 include h hspan in
-/-- `ad (-Fᵢ)` is locally nilpotent, in the form required by `LieDerivation.taylorExp`. -/
+/-- $`ad (-F_i)` is locally nilpotent, in the form required by {name}`LieDerivation.taylorExp`. -/
 theorem exists_iterate_ad_neg_F_eq_zero (i : B) (y : L) :
     ∃ n, (LieDerivation.ad R L (-F i))^[n] y = 0 := by
   have hF : LieSubalgebra.engel R (-F i) = ⊤ := by
@@ -115,10 +128,10 @@ theorem exists_iterate_ad_neg_F_eq_zero (i : B) (y : L) :
   have hc : ⇑(LieDerivation.ad R L (-F i)) = ⇑(ad R L (-F i)) := funext fun z => by simp
   exact ⟨n, by rw [hc, ← pow_apply_eq_iterate, hn]⟩
 
-/-- The **Weyl automorphism** `exp (ad Eᵢ) ∘ exp (ad (-Fᵢ)) ∘ exp (ad Eᵢ)` of a Lie algebra
-generated by a Serre system, Kac's automorphism (written `rᵢ` with a tilde) realising the simple
-reflection of weights. The exponentials are Taylor exponentials of the locally nilpotent
-derivations `ad Eᵢ` and `ad (-Fᵢ)`; the Serre system and the generation hypothesis are what make
+/-- The *Weyl automorphism* $`\exp(ad(E_i)) \circ \exp(ad(-F_i)) \circ \exp(ad(E_i))` of a Lie
+algebra generated by a Serre system, Kac's automorphism (written $`r_i` with a tilde) realising the
+simple reflection of weights. The exponentials are Taylor exponentials of the locally nilpotent
+derivations $`ad E_i` and $`ad (-F_i)`; the Serre system and the generation hypothesis are what make
 them locally nilpotent. -/
 noncomputable def weylAut (i : B) : L ≃ₗ⁅R⁆ L :=
   (LieDerivation.taylorExp _ (h.exists_iterate_ad_E_eq_zero hspan i)).trans
@@ -139,7 +152,7 @@ section Generators
 
 variable (i : B)
 
-/-- `exp (ad Eᵢ)` sends `Hₖ` to `Hₖ - CMₖᵢ • Eᵢ`. -/
+/-- $`\exp(ad(E_i))` sends $`H_k` to $`H_k - CM_{ki} \cdot E_i`. -/
 private theorem expE_apply_H (k : B) :
     LieDerivation.taylorExp _ (h.exists_iterate_ad_E_eq_zero hspan i) (H k) =
       H k - CM k i • E i := by
@@ -149,12 +162,12 @@ private theorem expE_apply_H (k : B) :
       neg_zero]),
     LieDerivation.ad_apply_apply, h₁, sub_eq_add_neg]
 
-/-- `exp (ad Eᵢ)` fixes `Eᵢ`. -/
+/-- $`\exp(ad(E_i))` fixes $`E_i`. -/
 private theorem expE_apply_E :
     LieDerivation.taylorExp _ (h.exists_iterate_ad_E_eq_zero hspan i) (E i) = E i :=
   LieDerivation.taylorExp_apply_of_apply_eq_zero _ _ (by simp)
 
-/-- `exp (ad (-Fᵢ))` sends `Hₖ` to `Hₖ - CMₖᵢ • Fᵢ`. -/
+/-- $`\exp (ad (-F_i))` sends $`H_k` to $`H_k - CM_{ki} \cdot F_i`. -/
 private theorem expF_apply_H (k : B) :
     LieDerivation.taylorExp _ (h.exists_iterate_ad_neg_F_eq_zero hspan i) (H k) =
       H k - CM k i • F i := by
@@ -164,7 +177,7 @@ private theorem expF_apply_H (k : B) :
       smul_zero, neg_zero]),
     LieDerivation.ad_apply_apply, h₁, sub_eq_add_neg]
 
-/-- `exp (ad (-Fᵢ))` sends `Eᵢ` to `Eᵢ + Hᵢ - Fᵢ` when `CMᵢᵢ = 2`. -/
+/-- $`\exp (ad (-F_i))` sends $`E_i` to $`E_i + H_i - F_i` when $`CM_{ii} = 2`. -/
 private theorem expF_apply_E (hii : CM i i = 2) :
     LieDerivation.taylorExp _ (h.exists_iterate_ad_neg_F_eq_zero hspan i) (E i) =
       E i + H i - F i := by
@@ -179,8 +192,8 @@ private theorem expF_apply_E (hii : CM i i = 2) :
   norm_num
   abel
 
-/-- **The Weyl automorphism acts on the Cartan generators by the simple coreflection**:
-`θᵢ (Hₖ) = Hₖ - CMₖᵢ • Hᵢ` when `CMᵢᵢ = 2`. -/
+/-- *The Weyl automorphism acts on the Cartan generators by the simple coreflection*:
+$`\theta_i(H_k) = H_k - CM_{ki} \cdot H_i` when $`CM_{ii} = 2`. -/
 @[simp]
 theorem weylAut_apply_H (hii : CM i i = 2) (k : B) :
     h.weylAut hspan i (H k) = H k - CM k i • H i := by
@@ -190,7 +203,7 @@ theorem weylAut_apply_H (hii : CM i i = 2) (k : B) :
   module
 
 /-- The inverse of the Weyl automorphism also acts on the Cartan generators by the simple
-coreflection, which is an involution when `CMᵢᵢ = 2`. -/
+coreflection, which is an involution when $`CM_{ii} = 2`. -/
 @[simp]
 theorem weylAut_symm_apply_H (hii : CM i i = 2) (k : B) :
     (h.weylAut hspan i).symm (H k) = H k - CM k i • H i := by
@@ -204,8 +217,9 @@ end Generators
 
 variable {i : B}
 
-/-- **The Weyl automorphism carries weight vectors to weight vectors**: when `CMᵢᵢ = 2`, it maps
-the weight space `L_χ` into the weight space of the reflected weight `χ - χᵢ • CM.col i`. -/
+/-- *The Weyl automorphism carries weight vectors to weight vectors*: when $`CM_{ii} = 2`, it maps
+the weight space $`L_{\chi}` into the weight space of the reflected weight
+$`\chi - \chi_i \cdot \operatorname{col}(CM, i)`. -/
 theorem weylAut_mem_iInf_eigenspace (hii : CM i i = 2) {χ : B → ℤ} {x : L}
     (hx : x ∈ ⨅ k, (ad R L (H k)).eigenspace (χ k : R)) :
     h.weylAut hspan i x ∈ ⨅ k, (ad R L (H k)).eigenspace ((χ - χ i • CM.col i) k : R) := by
@@ -214,8 +228,9 @@ theorem weylAut_mem_iInf_eigenspace (hii : CM i i = 2) {χ : B → ℤ} {x : L}
     hx
   simpa [Matrix.col_apply, mul_comm] using this
 
-/-- **The Weyl automorphism permutes the weight spaces**: when `CMᵢᵢ = 2`, it carries the weight
-space `L_χ` onto the weight space of the reflected weight `χ - χᵢ • CM.col i`. -/
+/-- *The Weyl automorphism permutes the weight spaces*: when $`CM_{ii} = 2`, it carries the weight
+space $`L_{\chi}` onto the weight space of the reflected weight
+$`\chi - \chi_i \cdot \operatorname{col}(CM, i)`. -/
 theorem map_weylAut_iInf_eigenspace (hii : CM i i = 2) (χ : B → ℤ) :
     (⨅ k, (ad R L (H k)).eigenspace (χ k : R)).map
         ((h.weylAut hspan i).toLinearEquiv : L →ₗ[R] L) =
@@ -240,11 +255,12 @@ theorem map_weylAut_iInf_eigenspace (hii : CM i i = 2) (χ : B → ℤ) :
 
 end Reflection
 
-/-- **Every simple reflection of weights is realised by an automorphism.** In a Lie algebra over a
-field of characteristic zero generated by a Serre system with `CMᵢᵢ = 2`, there is an automorphism
-acting on the `Hₖ` by the simple coreflection and carrying each weight space `L_χ` onto the weight
-space of `χ - χᵢ • CM.col i`. It is the Weyl automorphism `TauCeti.IsSerreSystem.weylAut`, for
-the `ℚ`-module structure obtained by restricting scalars. -/
+/-- *Every simple reflection of weights is realised by an automorphism.* In a Lie algebra over a
+field of characteristic zero generated by a Serre system with $`CM_{ii} = 2`, there is an
+automorphism acting on the $`H_k` by the simple coreflection and carrying each weight space
+$`L_{\chi}` onto the weight space of $`\chi - \chi_i \cdot \operatorname{col}(CM, i)`. It is the
+Weyl automorphism {name}`TauCeti.IsSerreSystem.weylAut`, for the $`\mathbb{Q}`-module structure
+obtained by restricting scalars. -/
 theorem exists_lieEquiv_map_iInf_eigenspace {K : Type*} [Field K] [CharZero K] [LieAlgebra K L]
     (h : IsSerreSystem K CM H E F)
     (hspan : LieSubalgebra.lieSpan K L (Set.range E ∪ Set.range F) = ⊤) {i : B}
@@ -258,10 +274,10 @@ theorem exists_lieEquiv_map_iInf_eigenspace {K : Type*} [Field K] [CharZero K] [
 
 end IsSerreSystem
 
-/-- **The simple reflections of the presented algebra.** Over a field of characteristic zero, for
-every index `i` with `CMᵢᵢ = 2` the Lie algebra presented by Serre's relations has an automorphism
-acting on the generators `Hₖ` by the simple coreflection and carrying each weight space `L_χ` onto
-the weight space of `χ - χᵢ • CM.col i`. -/
+/-- *The simple reflections of the presented algebra.* Over a field of characteristic zero, for
+every index {lean}`i` with $`CM_{ii} = 2` the Lie algebra presented by Serre's relations has an
+automorphism acting on the generators $`H_k` by the simple coreflection and carrying each weight
+space $`L_{\chi}` onto the weight space of $`\chi - \chi_i \cdot \operatorname{col}(CM, i)`. -/
 theorem exists_lieEquiv_map_iInf_eigenspace_serreH [DecidableEq B] (CM : Matrix B B ℤ)
     (K : Type*) [Field K] [CharZero K] {i : B} (hii : CM i i = 2) :
     ∃ τ : Matrix.ToLieAlgebra K CM ≃ₗ⁅K⁆ Matrix.ToLieAlgebra K CM,

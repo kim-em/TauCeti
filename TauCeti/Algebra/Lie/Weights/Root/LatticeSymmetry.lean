@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.Root.IntegralLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetries of the integral root--coroot lattice
@@ -23,20 +26,21 @@ vectors.
 
 This is the integral descent step for the graph automorphisms of the Chevalley--Demazure
 construction. The signs are essential: graph automorphisms need not carry every non-simple root
-vector with sign `+1`, while both signs are units over `ℤ` and hence preserve the lattice.
+vector with sign $`+1`, while both signs are units over $`\mathbb{Z}` and hence preserve the
+lattice.
 
 ## Main declarations
 
-* `TauCeti.map_rootCorootSpan_eq_of_map_root_eq_or_eq_neg`: a signed permutation of the root
-  vectors and coroots preserves the integral root--coroot span.
-* `TauCeti.rootCorootSpanEquiv`: the resulting integral linear automorphism.
-* `TauCeti.IsChevalleySystem.chevalleyLieLatticeEquiv`: its restriction to the Chevalley Lie
-  lattice as an integral Lie algebra automorphism.
+* {forward}`TauCeti.map_rootCorootSpan_eq_of_map_root_eq_or_eq_neg`: a signed permutation of the
+  root vectors and coroots preserves the integral root--coroot span.
+* {forward}`TauCeti.rootCorootSpanEquiv`: the resulting integral linear automorphism.
+* {forward}`TauCeti.IsChevalleySystem.chevalleyLieLatticeEquiv`: its restriction to the Chevalley
+  Lie lattice as an integral Lie algebra automorphism.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.1 and 12.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.1 and 12.2.
 -/
 
 public section
@@ -60,12 +64,12 @@ variable (hcoroot : ∀ α, g (coroot α : L) = (coroot (σ α) : L) ∨
 
 include σ hroot hcoroot
 
-/-- **A signed permutation of the root vectors and coroots along the same root permutation
-preserves the integral root--coroot span.**
+/-- *A signed permutation of the root vectors and coroots along the same root permutation
+preserves the integral root--coroot span.*
 
 Both inclusions are recorded: the forward one uses closure under negation, while the reverse one
-uses preimages under `σ` and changes the sign of the source vector when necessary. Thus this is an
-equality of integral lattices, not only forward stability. -/
+uses preimages under {lean}`σ` and changes the sign of the source vector when necessary. Thus this
+is an equality of integral lattices, not only forward stability. -/
 theorem map_rootCorootSpan_eq_of_map_root_eq_or_eq_neg :
     (rootCorootSpan x).map (g.restrictScalars ℤ).toLinearMap =
       rootCorootSpan x := by
@@ -111,8 +115,8 @@ theorem map_rootCorootSpan_eq_of_map_root_eq_or_eq_neg :
 permutation. This is the form used when an ambient automorphism must be shown to preserve an
 admissible lattice.
 
-This is not a `simp` lemma: the permutation `σ` occurs only in the hypotheses, so `simp` could
-never infer it from the left-hand side. -/
+This is not a {tactic}`simp` lemma: the permutation {lean}`σ` occurs only in the hypotheses, so
+{tactic}`simp` could never infer it from the left-hand side. -/
 theorem map_mem_rootCorootSpan_iff (z : L) :
     g z ∈ rootCorootSpan x ↔ z ∈ rootCorootSpan x := by
   have hmap := map_rootCorootSpan_eq_of_map_root_eq_or_eq_neg g σ hroot hcoroot
@@ -179,15 +183,16 @@ theorem map_chevalleyLieLattice_eq :
 
 /-- Membership in the Chevalley Lie lattice is invariant under the ambient Lie automorphism.
 
-As for `map_mem_rootCorootSpan_iff`, this is not a `simp` lemma: `simp` cannot infer `σ` from the
-left-hand side, which it would in any case rewrite through `mem_chevalleyLieLattice_iff`. -/
+As for {name}`map_mem_rootCorootSpan_iff`, this is not a {tactic}`simp` lemma: {tactic}`simp` cannot
+infer {lean}`σ` from the left-hand side, which it would in any case rewrite through
+{name}`mem_chevalleyLieLattice_iff`. -/
 theorem map_mem_chevalleyLieLattice_iff (z : L) :
     g z ∈ hx.chevalleyLieLattice ↔ z ∈ hx.chevalleyLieLattice := by
   simp only [hx.mem_chevalleyLieLattice_iff]
   exact map_mem_rootCorootSpan_iff g σ hroot hcoroot z
 
-/-- **A compatible signed root permutation restricts to an integral Lie automorphism of the
-Chevalley lattice.** This is the integral automorphism descended from the pinned Lie algebra
+/-- *A compatible signed root permutation restricts to an integral Lie automorphism of the
+Chevalley lattice.* This is the integral automorphism descended from the pinned Lie algebra
 symmetry. -/
 noncomputable def chevalleyLieLatticeEquiv :
     hx.chevalleyLieLattice ≃ₗ⁅ℤ⁆ hx.chevalleyLieLattice where

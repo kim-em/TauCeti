@@ -9,30 +9,36 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Subalgebra
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Triangular
 public import TauCeti.Algebra.Lie.Weights.Borel
 import TauCeti.Algebra.Lie.Subalgebra.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorizations of the universal enveloping algebra
 
-Let `L` be a finite-dimensional Killing-semisimple Lie algebra in characteristic zero, with a
-splitting Cartan subalgebra `H` and a base of its root system. The spanning statements identify
-`U(n⁻) · U(𝔟)` and `U(n⁻) · U(H) · U(n⁺)` with `U(L)`, where each factor is viewed as a
-subalgebra of `U(L)`.
+Let $`L` be a finite-dimensional Killing-semisimple Lie algebra in characteristic zero, with a
+splitting Cartan subalgebra $`H` and a base of its root system. The spanning statements identify
+$`U(n^-) \cdot U(\mathfrak{b})` and $`U(n^-) \cdot U(H) \cdot U(n^+)` with $`U(L)`, where each
+factor is viewed as a subalgebra of $`U(L)`.
 
 For the Borel algebra, the sharper tensor decomposition is available:
-`borelMulEquiv` is the linear equivalence `U(H) ⊗ U(n⁺) ≃ U(𝔟)` given by multiplication.
-It has forward and inverse computation rules on products. This factorization separates the
-Cartan part from the positive root operators in triangular decomposition and highest weight
-constructions.
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.borelMulEquiv)}`borelMulEquiv` is the linear
+equivalence $`U(H) \otimes U(n^+) \simeq U(\mathfrak{b})` given by multiplication. It has forward
+and inverse computation rules on products. This factorization separates the Cartan part from the
+positive root operators in triangular decomposition and highest weight constructions.
 
-Combined with the decomposition `L = n⁻ ⊕ 𝔟`, it gives the **triangular decomposition**
-`triangularMulEquiv : U(n⁻) ⊗ (U(H) ⊗ U(n⁺)) ≃ U(L)`, `f ⊗ h ⊗ e ↦ f h e`: every element of `U(L)`
-is uniquely a sum of such ordered products, up to the relations of the tensor product, so a linear
-map out of `U(L)` is determined by its values on them (`linearMap_ext_triangular`). Its inverse
-is what the Harish-Chandra projection `U(L) → U(H)` is built from.
+Combined with the decomposition $`L = n^- \oplus \mathfrak{b}`, it gives the *triangular
+decomposition*
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.triangularMulEquiv)}`triangularMulEquiv` :
+$`U(n^-) \otimes (U(H) \otimes U(n^+)) \simeq U(L)`, $`f \otimes h \otimes e \mapsto f h e`: every
+element of $`U(L)` is uniquely a sum of such ordered products, up to the relations of the tensor
+product, so a linear map out of $`U(L)` is determined by its values on them
+({forward (full := TauCeti.UniversalEnvelopingAlgebra.linearMap_ext_triangular)}`linearMap_ext_triangular`).
+Its inverse is what the Harish-Chandra projection $`U(L) \to U(H)` is built from.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.4 and §20.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.4 and §20.3.
 -/
 
 public section
@@ -49,21 +55,21 @@ variable {K : Type u} {L : Type v} [Field K] [CharZero K] [LieRing L] [LieAlgebr
   (H : LieSubalgebra K L) [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   (b : (IsKilling.rootSystem H).Base)
 
-/-- **`U(n⁻) · U(𝔟) = U(L)`**: the enveloping algebra of `L` is spanned by the products of the
-enveloping subalgebra of the negative nilradical with that of the Borel subalgebra.
+/-- *$`U(n^-) \cdot U(\mathfrak{b}) = U(L)`*: the enveloping algebra of {lean}`L` is spanned by the
+products of the enveloping subalgebra of the negative nilradical with that of the Borel subalgebra.
 
-This is the enveloping-algebra form of the spanning statement `L = n⁻ + 𝔟`
-(`TauCeti.negativeNilradical_sup_borelSubalgebra_eq_top`); it does not assert that the factors of
-a product are determined by it. -/
+This is the enveloping-algebra form of the spanning statement $`L = n^- + \mathfrak{b}`
+({name}`TauCeti.negativeNilradical_sup_borelSubalgebra_eq_top`); it does not assert that the factors
+of a product are determined by it. -/
 theorem negativeNilradical_mul_borelSubalgebra_eq_top :
     Subalgebra.toSubmodule (envelopingSubalgebra K (negativeNilradical H b)) *
         Subalgebra.toSubmodule (envelopingSubalgebra K (borelSubalgebra H b)) = ⊤ :=
   envelopingSubalgebra_mul_envelopingSubalgebra_eq_top
     (negativeNilradical_sup_borelSubalgebra_eq_top H b)
 
-/-- **`U(H) · U(n⁺) = U(𝔟)`**: the enveloping subalgebra of the Borel subalgebra is spanned by the
-products of the enveloping subalgebra of the Cartan subalgebra with that of the positive
-nilradical. -/
+/-- *$`U(H) \cdot U(n^+) = U(\mathfrak{b})`*: the enveloping subalgebra of the Borel subalgebra is
+spanned by the products of the enveloping subalgebra of the Cartan subalgebra with that of the
+positive nilradical. -/
 theorem cartan_mul_positiveNilradical_eq_envelopingSubalgebra_borelSubalgebra :
     Subalgebra.toSubmodule (envelopingSubalgebra K H) *
         Subalgebra.toSubmodule (envelopingSubalgebra K (positiveNilradical H b)) =
@@ -71,13 +77,13 @@ theorem cartan_mul_positiveNilradical_eq_envelopingSubalgebra_borelSubalgebra :
   envelopingSubalgebra_mul_envelopingSubalgebra_eq_envelopingSubalgebra
     (borelSubalgebra_toSubmodule H b)
 
-/-- **The triangular decomposition of `U(L)`, in its spanning form**:
-`U(n⁻) · U(H) · U(n⁺) = U(L)`.
+/-- *The triangular decomposition of $`U(L)`, in its spanning form*:
+$`U(n^-) \cdot U(H) \cdot U(n^+) = U(L)`.
 
-Every element of `U(L)` is a sum of products `f · h · e` with `f` in the subalgebra generated by
-the negative root vectors, `h` in the subalgebra generated by the Cartan subalgebra, and `e` in the
-subalgebra generated by the positive root vectors. Uniqueness of such an expression is the
-Poincaré--Birkhoff--Witt half and is not claimed. -/
+Every element of $`U(L)` is a sum of products $`f \cdot h \cdot e` with $`f` in the subalgebra
+generated by the negative root vectors, $`h` in the subalgebra generated by the Cartan subalgebra,
+and $`e` in the subalgebra generated by the positive root vectors. Uniqueness of such an expression
+is the Poincaré--Birkhoff--Witt half and is not claimed. -/
 theorem negativeNilradical_mul_cartan_mul_positiveNilradical_eq_top :
     Subalgebra.toSubmodule (envelopingSubalgebra K (negativeNilradical H b)) *
         Subalgebra.toSubmodule (envelopingSubalgebra K H) *
@@ -123,11 +129,12 @@ theorem borelMulEquiv_symm_mul (h : U H) (n : U (positiveNilradical H b)) :
       (positiveNilradical_le_borelSubalgebra H b) (disjoint_cartan_positiveNilradical H b)
       (borelSubalgebra_toSubmodule H b).symm) h n
 
-/-- **The triangular decomposition of `U(L)`**: multiplication identifies
-`U(n⁻) ⊗ (U(H) ⊗ U(n⁺))` with `U(L)`, sending `f ⊗ h ⊗ e` to the ordered product `f h e` of the
-images of the three factors (`TauCeti.UniversalEnvelopingAlgebra.triangularMulEquiv_tmul`). It is
-the Borel decomposition `TauCeti.UniversalEnvelopingAlgebra.borelMulEquiv` followed by the
-decomposition of `U(L)` along `L = n⁻ ⊕ 𝔟`. -/
+/-- *The triangular decomposition of $`U(L)`*: multiplication identifies
+$`U(n^-) \otimes (U(H) \otimes U(n^+))` with $`U(L)`, sending $`f \otimes h \otimes e` to the
+ordered product $`f h e` of the images of the three factors
+({forward}`TauCeti.UniversalEnvelopingAlgebra.triangularMulEquiv_tmul`). It is the Borel
+decomposition {name}`TauCeti.UniversalEnvelopingAlgebra.borelMulEquiv` followed by the decomposition
+of $`U(L)` along $`L = n^- \oplus \mathfrak{b}`. -/
 noncomputable def triangularMulEquiv :
     U (negativeNilradical H b) ⊗[K] (U H ⊗[K] U (positiveNilradical H b)) ≃ₗ[K] U L :=
   LieSubalgebra.triangularMulEquiv (le_borelSubalgebra H b)
@@ -170,8 +177,8 @@ theorem triangularMulEquiv_symm_mul_mul (f : U (negativeNilradical H b)) (h : U 
     (negativeNilradical H b) (isCompl_negativeNilradical_borelSubalgebra H b) f h e
 
 variable {H} in
-/-- **Linear maps out of `U(L)` are determined on ordered products**: two linear maps from `U(L)`
-agree once they agree on every ordered product `f h e` of the triangular decomposition. -/
+/-- *Linear maps out of $`U(L)` are determined on ordered products*: two linear maps from $`U(L)`
+agree once they agree on every ordered product $`f h e` of the triangular decomposition. -/
 theorem linearMap_ext_triangular {M : Type*} [AddCommMonoid M] [Module K M]
     {g g' : _root_.UniversalEnvelopingAlgebra K L →ₗ[K] M}
     (hg : ∀ (f : _root_.UniversalEnvelopingAlgebra K (negativeNilradical H b))

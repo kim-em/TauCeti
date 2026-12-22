@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Algebra.Lie.Weights.Root.String
 public import TauCeti.Algebra.Lie.Weights.Sl2System
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structure constants of a normalised root-vector system
 
-Let `x` be an `IsSl2System` in a finite-dimensional Lie algebra with non-degenerate Killing form.
-Thus `x α` is a root vector of `α`, and opposite root vectors are normalised by
+Let $`x` be an {name (full := TauCeti.IsSl2System)}`IsSl2System` in a finite-dimensional Lie algebra
+with non-degenerate Killing form. Thus $`x \alpha` is a root vector of $`\alpha`, and opposite root
+vectors are normalised by
 
-```text
-⁅x α, x (-α)⁆ = α∨.
-```
+$$`[x \alpha, x (-\alpha)] = \alpha^\vee.`
 
-When `γ = α + β` is a non-zero root, the root space of `γ` is the line spanned by `x γ`.
-Consequently there is a unique scalar `N` such that
+When $`\gamma = \alpha + \beta` is a non-zero root, the root space of $`\gamma` is the line spanned
+by $`x \gamma`. Consequently there is a unique scalar $`N` such that
 
-```text
-⁅x α, x β⁆ = N • x γ.
-```
+$$`[x \alpha, x \beta] = N \cdot x \gamma.`
 
-This file packages that scalar as `TauCeti.IsSl2System.structureConstant`. Its characteristic
-equation and uniqueness theorem keep downstream arguments independent of its choice-based
-implementation. The constants are non-zero when all three weights are roots, are skew-symmetric in
-`α` and `β`, transform by the expected ratio when a normalised system is rescaled, and satisfy the
-root-string product formula proved in `TauCeti/Algebra/Lie/Weights/Root/String.lean`.
+This file packages that scalar as {forward}`TauCeti.IsSl2System.structureConstant`. Its
+characteristic equation and uniqueness theorem keep downstream arguments independent of its
+choice-based implementation. The constants are non-zero when all three weights are roots, are
+skew-symmetric in $`\alpha` and $`\beta`, transform by the expected ratio when a normalised system
+is rescaled, and satisfy the root-string product formula proved in
+{module}`TauCeti.Algebra.Lie.Weights.Root.String`.
 
-These are the scalar identities used when a coherent choice of signs upgrades an `IsSl2System` to a
-Chevalley basis with constants `±(p + 1)`; this file does not assert that an arbitrary normalised
-system already has integral structure constants.
+These are the scalar identities used when a coherent choice of signs upgrades an
+{name (full := TauCeti.IsSl2System)}`IsSl2System` to a Chevalley basis with constants $`\pm(p + 1)`;
+this file does not assert that an arbitrary normalised system already has integral structure
+constants.
 
 ## Main definitions and results
 
-* `TauCeti.IsSl2System.structureConstant`: the coefficient of `x γ` in `⁅x α, x β⁆` when
-  `γ = α + β`.
-* `TauCeti.IsSl2System.lie_eq_structureConstant_smul` and
-  `TauCeti.IsSl2System.eq_structureConstant_iff`: the characteristic equation and uniqueness.
-* `TauCeti.IsSl2System.structureConstant_ne_zero`: nonvanishing when `α`, `β`, and `γ` are roots.
-* `TauCeti.IsSl2System.structureConstant_skew`: skew-symmetry in the first two roots.
-* `TauCeti.IsSl2System.mul_structureConstant_eq_of_eq_smul`: transformation under a rescaling of
-  the root vectors.
-* `TauCeti.IsSl2System.structureConstant_mul_structureConstant`: the root-string product formula.
+* {forward}`TauCeti.IsSl2System.structureConstant`: the coefficient of $`x \gamma` in
+  $`[x(\alpha), x(\beta)]` when $`\gamma = \alpha + \beta`.
+* {forward}`TauCeti.IsSl2System.lie_eq_structureConstant_smul` and
+  {forward}`TauCeti.IsSl2System.eq_structureConstant_iff`: the characteristic equation and
+  uniqueness.
+* {forward}`TauCeti.IsSl2System.structureConstant_ne_zero`: nonvanishing when $`\alpha`, $`\beta`,
+  and $`\gamma` are roots.
+* {forward}`TauCeti.IsSl2System.structureConstant_skew`: skew-symmetry in the first two roots.
+* {forward}`TauCeti.IsSl2System.mul_structureConstant_eq_of_eq_smul`: transformation under a
+  rescaling of the root vectors.
+* {forward}`TauCeti.IsSl2System.structureConstant_mul_structureConstant`: the root-string product
+  formula.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25.1--25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25.1--25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
 -/
 
 public section
@@ -73,12 +78,13 @@ variable {x y : Weight K H L → L} (hx : IsSl2System x)
 
 include hx
 
-/-- The structure constant of a normalised root-vector system: the unique scalar `N` satisfying
-`⁅x α, x β⁆ = N • x γ` when the non-zero root `γ` is the sum of `α` and `β`.
+/-- The structure constant of a normalised root-vector system: the unique scalar $`N` satisfying
+$`[x(\alpha), x(\beta)] = N \cdot x(\gamma)` when the non-zero root {lean}`γ` is the sum of
+{lean}`α` and {lean}`β`.
 
 The public interface is the characteristic equation
-`TauCeti.IsSl2System.lie_eq_structureConstant_smul` and its uniqueness restatement
-`TauCeti.IsSl2System.eq_structureConstant_iff`; consumers need not unfold this choice. -/
+{forward}`TauCeti.IsSl2System.lie_eq_structureConstant_smul` and its uniqueness restatement
+{forward}`TauCeti.IsSl2System.eq_structureConstant_iff`; consumers need not unfold this choice. -/
 noncomputable def structureConstant : K :=
   Classical.choose (hx.exists_lie_eq_smul_of_coe_eq_add α β γ hγ hαβ)
 
@@ -129,11 +135,11 @@ variable (hy : IsSl2System y)
 include hy
 
 /-- Structure constants transform by the expected ratio under a rescaling of a normalised
-root-vector system. If `y α = a • x α`, `y β = b • x β`, and `y γ = c • x γ`, then
-`c * N_y(α, β) = a * b * N_x(α, β)`.
+root-vector system. If {lean}`y α = a • x α`, {lean}`y β = b • x β`, and {lean}`y γ = c • x γ`, then
+$`c \cdot N_y(\alpha, \beta) = a \cdot b \cdot N_x(\alpha, \beta)`.
 
 The division-free form is valid over the ambient field without asking callers to supply the
-already implied fact `c ≠ 0`. -/
+already implied fact $`c \ne 0`. -/
 theorem mul_structureConstant_eq_of_eq_smul (a b c : K)
     (ha : y α = a • x α) (hb : y β = b • x β) (hc : y γ = c • x γ) :
     c * hy.structureConstant α β γ hγ hαβ =
@@ -153,13 +159,14 @@ theorem mul_structureConstant_eq_of_eq_smul (a b c : K)
 
 omit hy in
 /-- The two structure constants in one root string multiply to the combinatorial root-string
-coefficient. If `γ = α + β`, then
+coefficient. If $`\gamma = \alpha + \beta`, then
 
-```text
+```
 N(α, β) * N(-α, γ) = q * (p + 1),
 ```
 
-where `β - pα, …, β, …, β + qα` is the `α`-string through `β`. -/
+where $`\beta - p\alpha, \ldots, \beta, \ldots, \beta + q\alpha` is the {lean}`α`-string through
+{lean}`β`. -/
 theorem structureConstant_mul_structureConstant (hβ : β.IsNonZero) :
     hx.structureConstant α β γ hγ hαβ *
         hx.structureConstant (-α) γ β hβ (by

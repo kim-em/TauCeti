@@ -8,76 +8,83 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Adjoint.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.Basis
 public import TauCeti.Algebra.Module.Submodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight basis of a Chevalley lattice
 
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` produces a basis of weight vectors for an
-admissible lattice `M ≤ V` from three inputs: stability of `M` under the Kostant integral form,
-finite generation of `M` over `ℤ`, and the requirement that `M` lie in the span of the integral
-joint weight spaces of the designated Cartan vectors.
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` produces a basis of weight vectors for
+an admissible lattice $`M \le V` from three inputs: stability of $`M` under the Kostant integral
+form, finite generation of $`M` over $`\mathbb{Z}`, and the requirement that $`M` lie in the span of
+the integral joint weight spaces of the designated Cartan vectors.
 
-This file discharges them for the Chevalley lattice `L_ℤ = (rootCorootSpan x).toAddSubgroup` of a
-Chevalley system `x`, whose admissibility for the adjoint representation is
-`TauCeti.IsChevalleySystem.chevalleyKostantForm_apply_mem` and whose finite generation is
-`TauCeti.instModuleFiniteRootCorootSpan` read through `TauCeti.instModuleFiniteToAddSubgroup`. The
-distinguished Cartan vectors are `TauCeti.corootFamily`, and the missing input is the weight datum:
-`L_ℤ` is spanned by the root vectors and the coroots, and each of those is a joint eigenvector of
-the operators `ad α∨`. A root vector `x β` has the integer weight `TauCeti.rootCartanWeight β`,
-while a coroot is annihilated by every `ad α∨` and so has weight zero. That is exactly the span
-condition, so the Chevalley lattice acquires a weight basis with nothing left to assume. Only the
-stability input needs the Chevalley system; the weight datum holds for any normalized system of
-root vectors.
+This file discharges them for the Chevalley lattice
+$`L_{\mathbb{Z}} = \operatorname{rootCorootSpan}(x)`, viewed as an additive subgroup of a Chevalley
+system $`x`, whose admissibility for the adjoint representation is
+{name}`TauCeti.IsChevalleySystem.chevalleyKostantForm_apply_mem` and whose finite generation is
+{name}`TauCeti.instModuleFiniteRootCorootSpan` read through
+{name}`TauCeti.instModuleFiniteToAddSubgroup`. The distinguished Cartan vectors are
+{name}`TauCeti.corootFamily`, and the missing input is the weight datum: $`L_{\mathbb{Z}}` is
+spanned by the root vectors and the coroots, and each of those is a joint eigenvector of the
+operators $`ad \alpha\lor`. A root vector $`x \beta` has the integer weight
+$`\operatorname{rootCartanWeight}(\beta)`, while a coroot is annihilated by every $`ad \alpha\lor`
+and so has weight zero. That is exactly the span condition, so the Chevalley lattice acquires a
+weight basis with nothing left to assume. Only the stability input needs the Chevalley system; the
+weight datum holds for any normalized system of root vectors.
 
-That the resulting basis is a basis of a full `ℤ`-form, rather than of a proper subspace, is
-`TauCeti.IsSl2System.span_rootCorootSpan_eq_top` read through `Submodule.coe_toAddSubgroup`.
+That the resulting basis is a basis of a full $`\mathbb{Z}`-form, rather than of a proper subspace,
+is {name}`TauCeti.IsSl2System.span_rootCorootSpan_eq_top` read through
+{name}`Submodule.coe_toAddSubgroup`.
 
 Two consequences are recorded. The lattice is the internal direct sum of the sublattices it cuts out
 of the weight spaces, and over any commutative ring the torus of coroot cocharacters acts diagonally
 on the base change of the lattice, scaling a weight vector by the value of its character. That last
 equation identifies the character by which the torus acts on each weight component. It is not by
-itself a pinning: the pinning equation `t(s) xᵢ(u) t(s)⁻¹ = xᵢ(α(s) u)` relating the torus to the
-root subgroups needs the separate hypothesis that the root vectors act nilpotently, which this file
-does not supply, and exhibiting the *maximal* torus of the pinning needs a rank-`ℓ` cocharacter
-datum — equivalently the simply connected lattice — which the adjoint lattice does not provide.
+itself a pinning: the pinning equation $`t(s) x_i(u) t(s)^{-1} = x_i(\alpha(s) u)` relating the
+torus to the root subgroups needs the separate hypothesis that the root vectors act nilpotently,
+which this file does not supply, and exhibiting the _maximal_ torus of the pinning needs a
+rank-$`\mathcal{l}` cocharacter datum — equivalently the simply connected lattice — which the
+adjoint lattice does not provide.
 
-A `ℤ`-basis of a lattice is not canonical and this one is no exception: the underlying
-`kostantWeightBasis` chooses a basis of each weight sublattice. What is canonical is the weight
-decomposition, and the Chevalley basis itself is one of the admissible choices rather than the one
-this construction returns.
+A $`\mathbb{Z}`-basis of a lattice is not canonical and this one is no exception: the underlying
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` chooses a basis of each weight
+sublattice. What is canonical is the weight decomposition, and the Chevalley basis itself is one of
+the admissible choices rather than the one this construction returns.
 
 ## Main definitions
 
-* `TauCeti.rootCorootWeightBasisCard`: the number of index values of the weight basis of the
-  integral root--coroot span.
-* `TauCeti.IsChevalleySystem.chevalleyWeightBasis` and
-  `TauCeti.IsChevalleySystem.chevalleyWeightBasisFin`: the weight basis of the Chevalley lattice,
-  the latter numbered by `Fin`, paired with `TauCeti.rootCorootWeightFin`.
-* `TauCeti.IsChevalleySystem.chevalleyTorusPoints`: the torus of coroot cocharacters on the points
-  of the Chevalley lattice.
+* {forward}`TauCeti.rootCorootWeightBasisCard`: the number of index values of the weight basis of
+  the integral root--coroot span.
+* {forward}`TauCeti.IsChevalleySystem.chevalleyWeightBasis` and
+  {forward}`TauCeti.IsChevalleySystem.chevalleyWeightBasisFin`: the weight basis of the Chevalley
+  lattice, the latter numbered by {name}`Fin`, paired with {forward}`TauCeti.rootCorootWeightFin`.
+* {forward}`TauCeti.IsChevalleySystem.chevalleyTorusPoints`: the torus of coroot cocharacters on the
+  points of the Chevalley lattice.
 
 ## Main results
 
-* `TauCeti.IsSl2System.isCartanWeightVector_rootVector` and
-  `TauCeti.isCartanWeightVector_cartan`, specialized to a coroot in
-  `TauCeti.isCartanWeightVector_coroot`: the generators of the Chevalley lattice are joint
+* {forward}`TauCeti.IsSl2System.isCartanWeightVector_rootVector` and
+  {forward}`TauCeti.isCartanWeightVector_cartan`, specialized to a coroot in
+  {forward}`TauCeti.isCartanWeightVector_coroot`: the generators of the Chevalley lattice are joint
   eigenvectors of the coroot operators, of the stated integral weights.
-* `TauCeti.IsSl2System.mem_iSup_jointWeightSpace`: the Chevalley lattice lies in the span of the
-  integral joint weight spaces.
-* `TauCeti.IsChevalleySystem.kostantForm_apply_mem_rootCorootSpan`: the Chevalley lattice is stable
-  under its Kostant form, in the shape the weight-basis API consumes.
-* `TauCeti.IsChevalleySystem.isInternal_weightSublattice`: the Chevalley lattice is the internal
-  direct sum of its weight sublattices.
-* `TauCeti.IsChevalleySystem.isCartanWeightVector_chevalleyWeightBasisFin`: the numbered weight
-  basis consists of weight vectors of the recorded weights.
-* `TauCeti.IsChevalleySystem.chevalleyTorusPoints_tmul_of_isCartanWeightVector`: a torus point
-  scales a weight vector by the value of its character.
+* {forward}`TauCeti.IsSl2System.mem_iSup_jointWeightSpace`: the Chevalley lattice lies in the span
+  of the integral joint weight spaces.
+* {forward}`TauCeti.IsChevalleySystem.kostantForm_apply_mem_rootCorootSpan`: the Chevalley lattice
+  is stable under its Kostant form, in the shape the weight-basis API consumes.
+* {forward}`TauCeti.IsChevalleySystem.isInternal_weightSublattice`: the Chevalley lattice is the
+  internal direct sum of its weight sublattices.
+* {forward}`TauCeti.IsChevalleySystem.isCartanWeightVector_chevalleyWeightBasisFin`: the numbered
+  weight basis consists of weight vectors of the recorded weights.
+* {forward}`TauCeti.IsChevalleySystem.chevalleyTorusPoints_tmul_of_isCartanWeightVector`: a torus
+  point scales a weight vector by the value of its character.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §27.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §27.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -100,8 +107,8 @@ variable {L : Type v} [LieRing L] [LieAlgebra ℚ L] [LieAlgebra.IsKilling ℚ L
 /-! ## The generators of the Chevalley lattice are weight vectors -/
 
 omit [LieModule.IsTriangularizable ℚ H L] in
-/-- **An element of the Cartan subalgebra is a joint eigenvector of the coroot operators of weight
-zero**: the Cartan subalgebra is abelian, so every `ad α∨` annihilates it. -/
+/-- *An element of the Cartan subalgebra is a joint eigenvector of the coroot operators of weight
+zero*: the Cartan subalgebra is abelian, so every $`ad \alpha\lor` annihilates it. -/
 theorem isCartanWeightVector_cartan (y : H) :
     UniversalEnvelopingAlgebra.IsCartanWeightVector (corootFamily H)
       (UniversalEnvelopingAlgebra.representation ℚ L L) 0 (y : L) :=
@@ -111,7 +118,7 @@ theorem isCartanWeightVector_cartan (y : H) :
     simp
 
 omit [LieModule.IsTriangularizable ℚ H L] in
-/-- **A coroot is a joint eigenvector of the coroot operators of weight zero**, being an element of
+/-- *A coroot is a joint eigenvector of the coroot operators of weight zero*, being an element of
 the Cartan subalgebra. -/
 theorem isCartanWeightVector_coroot (β : Weight ℚ H L) :
     UniversalEnvelopingAlgebra.IsCartanWeightVector (corootFamily H)
@@ -124,8 +131,8 @@ variable {x : Weight ℚ H L → L} (hx : IsSl2System x)
 
 include hx
 
-/-- **A root vector is a joint eigenvector of the coroot operators**, of the integral weight
-`TauCeti.rootCartanWeight β`. -/
+/-- *A root vector is a joint eigenvector of the coroot operators*, of the integral weight
+{lean}`TauCeti.rootCartanWeight β`. -/
 theorem isCartanWeightVector_rootVector (β : Weight ℚ H L) :
     UniversalEnvelopingAlgebra.IsCartanWeightVector (corootFamily H)
       (UniversalEnvelopingAlgebra.representation ℚ L L) (rootCartanWeight β) (x β) :=
@@ -133,7 +140,7 @@ theorem isCartanWeightVector_rootVector (β : Weight ℚ H L) :
     rw [corootFamily_apply, UniversalEnvelopingAlgebra.representation_ι_ad,
       LieAlgebra.ad_apply, hx.lie_coroot_rootVector α β]
 
-/-- **The integral root--coroot span lies in the span of the integral joint weight spaces.** Its
+/-- *The integral root--coroot span lies in the span of the integral joint weight spaces.* Its
 generators are the root vectors and the coroots, and each of them is a joint eigenvector of the
 coroot operators with integer eigenvalues. -/
 theorem mem_iSup_jointWeightSpace (y : (rootCorootSpan x).toAddSubgroup) :
@@ -158,10 +165,11 @@ end IsSl2System
 
 /-! ## The weight basis of the Chevalley lattice -/
 
-/-- The number of index values of `TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` for the
-integral root--coroot span of `x` against the coroot family. For a Chevalley system this is the
-rank of that lattice, by `TauCeti.IsChevalleySystem.rootCorootWeightBasisCard_eq_finrank`; for an
-arbitrary family `x` no such claim is made. -/
+/-- The number of index values of {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` for
+the integral root--coroot span of {lean}`x` against the coroot family. For a Chevalley system this
+is the rank of that lattice, by
+{forward}`TauCeti.IsChevalleySystem.rootCorootWeightBasisCard_eq_finrank`; for an arbitrary family
+{lean}`x` no such claim is made. -/
 noncomputable abbrev rootCorootWeightBasisCard (x : Weight ℚ H L → L) : ℕ :=
   Nat.card (Σ μ : Weight ℚ H L → ℤ, Module.Free.ChooseBasisIndex ℤ
     (UniversalEnvelopingAlgebra.weightSublattice (corootFamily H)
@@ -169,18 +177,18 @@ noncomputable abbrev rootCorootWeightBasisCard (x : Weight ℚ H L → L) : ℕ 
       (rootCorootSpan x).toAddSubgroup μ))
 
 omit [LieModule.IsTriangularizable ℚ H L] in
-/-- The weight carried by each vector of the numbered weight basis of the integral root--coroot
-span of `x`: the first component of the index numbered `i`. Like
-`TauCeti.rootCorootWeightBasisCard` it is defined for an arbitrary family `x`, since the numbering
-of the index needs no Chevalley system; for a Chevalley system it is the weight function paired
-with `TauCeti.IsChevalleySystem.chevalleyWeightBasisFin`. -/
+/-- The weight carried by each vector of the numbered weight basis of the integral root--coroot span
+of {lean}`x`: the first component of the index numbered $`i`. Like
+{name}`TauCeti.rootCorootWeightBasisCard` it is defined for an arbitrary family {lean}`x`, since the
+numbering of the index needs no Chevalley system; for a Chevalley system it is the weight function
+paired with {forward}`TauCeti.IsChevalleySystem.chevalleyWeightBasisFin`. -/
 noncomputable def rootCorootWeightFin (x : Weight ℚ H L → L) :
     Fin (rootCorootWeightBasisCard x) → Weight ℚ H L → ℤ :=
   UniversalEnvelopingAlgebra.kostantWeightFin (corootFamily H)
     (UniversalEnvelopingAlgebra.representation ℚ L L) (rootCorootSpan x).toAddSubgroup
 
 omit [LieModule.IsTriangularizable ℚ H L] in
-/-- The defining equation of `TauCeti.rootCorootWeightFin`. -/
+/-- The defining equation of {name}`TauCeti.rootCorootWeightFin`. -/
 theorem rootCorootWeightFin_def (x : Weight ℚ H L → L) :
     rootCorootWeightFin x =
       UniversalEnvelopingAlgebra.kostantWeightFin (corootFamily H)
@@ -193,8 +201,8 @@ variable {ω : L ≃ₗ⁅ℚ⁆ L} {x : Weight ℚ H L → L} (hx : IsChevalley
 
 include hx
 
-/-- **The Chevalley lattice is stable under its Kostant form**, in the shape
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` consumes. -/
+/-- *The Chevalley lattice is stable under its Kostant form*, in the shape
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` consumes. -/
 theorem kostantForm_apply_mem_rootCorootSpan :
     ∀ u ∈ UniversalEnvelopingAlgebra.kostantForm x (corootFamily H),
       ∀ y ∈ (rootCorootSpan x).toAddSubgroup,
@@ -204,7 +212,7 @@ theorem kostantForm_apply_mem_rootCorootSpan :
   rw [Submodule.mem_toAddSubgroup, ← hx.mem_chevalleyLieLattice_iff] at hy ⊢
   exact hx.chevalleyKostantForm_apply_mem ((chevalleyKostantForm_def x).ge hu) hy
 
-/-- **The Chevalley lattice is the internal direct sum of its weight sublattices.** This is
+/-- *The Chevalley lattice is the internal direct sum of its weight sublattices.* This is
 Humphreys' Lemma 27.1 for the adjoint admissible lattice: the decomposition itself is canonical,
 unlike the bases of the summands chosen below. -/
 theorem isInternal_weightSublattice [DecidableEq (Weight ℚ H L → ℤ)] :
@@ -214,9 +222,9 @@ theorem isInternal_weightSublattice [DecidableEq (Weight ℚ H L → ℤ)] :
   UniversalEnvelopingAlgebra.isInternal_weightSublattice x (corootFamily H) _ _
     hx.kostantForm_apply_mem_rootCorootSpan hx.toIsSl2System.mem_iSup_jointWeightSpace
 
-/-- **A weight basis of the Chevalley lattice.** All three hypotheses of
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` hold for the adjoint admissible lattice of a
-Chevalley system, so it has a basis of joint eigenvectors of the coroot operators. -/
+/-- *A weight basis of the Chevalley lattice.* All three hypotheses of
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` hold for the adjoint admissible
+lattice of a Chevalley system, so it has a basis of joint eigenvectors of the coroot operators. -/
 noncomputable def chevalleyWeightBasis :
     Module.Basis
       (Σ μ : Weight ℚ H L → ℤ, Module.Free.ChooseBasisIndex ℤ
@@ -227,8 +235,10 @@ noncomputable def chevalleyWeightBasis :
   UniversalEnvelopingAlgebra.kostantWeightBasis x (corootFamily H) _ _
     hx.kostantForm_apply_mem_rootCorootSpan hx.toIsSl2System.mem_iSup_jointWeightSpace
 
-/-- The defining equation of `TauCeti.IsChevalleySystem.chevalleyWeightBasis`: it is the Kostant
-weight basis of the Chevalley lattice, so the whole `kostantWeightBasis` API applies to it. -/
+/-- The defining equation of {name}`TauCeti.IsChevalleySystem.chevalleyWeightBasis`: it is the
+Kostant weight basis of the Chevalley lattice, so the whole
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasis` API applies to it.
+-/
 theorem chevalleyWeightBasis_def :
     hx.chevalleyWeightBasis =
       UniversalEnvelopingAlgebra.kostantWeightBasis x (corootFamily H)
@@ -236,7 +246,7 @@ theorem chevalleyWeightBasis_def :
         hx.kostantForm_apply_mem_rootCorootSpan hx.toIsSl2System.mem_iSup_jointWeightSpace :=
   (rfl)
 
-/-- **The weight basis consists of weight vectors** of the weights recorded by the first component
+/-- *The weight basis consists of weight vectors* of the weights recorded by the first component
 of its index. -/
 theorem isCartanWeightVector_chevalleyWeightBasis
     (a : Σ μ : Weight ℚ H L → ℤ, Module.Free.ChooseBasisIndex ℤ
@@ -250,16 +260,16 @@ theorem isCartanWeightVector_chevalleyWeightBasis
   exact UniversalEnvelopingAlgebra.isCartanWeightVector_kostantWeightBasis x (corootFamily H) _ _
     hx.kostantForm_apply_mem_rootCorootSpan hx.toIsSl2System.mem_iSup_jointWeightSpace a
 
-/-- The weight basis of the Chevalley lattice, numbered by `Fin`: the shape in which the split
+/-- The weight basis of the Chevalley lattice, numbered by {name}`Fin`: the shape in which the split
 torus, the matrix coordinates and the generated group scheme read a basis. -/
 noncomputable def chevalleyWeightBasisFin :
     Module.Basis (Fin (rootCorootWeightBasisCard x)) ℤ (rootCorootSpan x).toAddSubgroup :=
   UniversalEnvelopingAlgebra.kostantWeightBasisFin x (corootFamily H) _ _
     hx.kostantForm_apply_mem_rootCorootSpan hx.toIsSl2System.mem_iSup_jointWeightSpace
 
-/-- The defining equation of `TauCeti.IsChevalleySystem.chevalleyWeightBasisFin`, through which
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasisFin_apply` and the rest of the numbered-basis
-API apply to it. -/
+/-- The defining equation of {name}`TauCeti.IsChevalleySystem.chevalleyWeightBasisFin`, through
+which {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightBasisFin_apply` and the rest of the
+numbered-basis API apply to it. -/
 theorem chevalleyWeightBasisFin_def :
     hx.chevalleyWeightBasisFin =
       UniversalEnvelopingAlgebra.kostantWeightBasisFin x (corootFamily H)
@@ -267,9 +277,9 @@ theorem chevalleyWeightBasisFin_def :
         hx.kostantForm_apply_mem_rootCorootSpan hx.toIsSl2System.mem_iSup_jointWeightSpace :=
   (rfl)
 
-/-- **The numbered weight basis consists of weight vectors** of the recorded weights. Together with
-`TauCeti.IsChevalleySystem.chevalleyWeightBasisFin` this is the weight datum that the split torus of
-the pinning takes as given. -/
+/-- *The numbered weight basis consists of weight vectors* of the recorded weights. Together with
+{name}`TauCeti.IsChevalleySystem.chevalleyWeightBasisFin` this is the weight datum that the split
+torus of the pinning takes as given. -/
 theorem isCartanWeightVector_chevalleyWeightBasisFin (i : Fin (rootCorootWeightBasisCard x)) :
     UniversalEnvelopingAlgebra.IsCartanWeightVector (corootFamily H)
       (UniversalEnvelopingAlgebra.representation ℚ L L) (rootCorootWeightFin x i)
@@ -287,15 +297,16 @@ theorem rootCorootWeightBasisCard_eq_finrank :
 
 section Torus
 
-/-- **The diagonal coroot-parameter torus action on the Chevalley lattice.** Over any commutative
-ring `A` it acts on `A ⊗[ℤ] L_ℤ`, scaling the base-changed weight-basis vector `b i` by the value at
-`s` of its character `rootCorootWeightFin x i`.
+/-- *The diagonal coroot-parameter torus action on the Chevalley lattice.* Over any commutative ring
+{lean}`A` it acts on $`A \otimes_{\mathbb{Z}} L_{\mathbb{Z}}`, scaling the base-changed weight-basis
+vector $`b(i)` by the value at $`s` of its character {name}`TauCeti.rootCorootWeightFin` of $`x` and
+$`i`.
 
-The parameter is indexed by all weights of `L` rather than by the roots alone; at the zero weight
-the coroot vanishes, and with it both the cocharacter
-(`TauCeti.corootFamily_eq_zero_of_isZero`) and the weights of the generators
-(`TauCeti.rootCartanWeight_eq_zero_of_isZero`). This is not the maximal torus of a pinning:
-exhibiting that needs a rank-`ℓ` cocharacter datum, equivalently the simply connected
+The parameter is indexed by all weights of {lean}`L` rather than by the roots alone; at the zero
+weight the coroot vanishes, and with it both the cocharacter
+({forward}`TauCeti.corootFamily_eq_zero_of_isZero`) and the weights of the generators
+({name}`TauCeti.rootCartanWeight_eq_zero_of_isZero`). This is not the maximal torus of a pinning:
+exhibiting that needs a rank-$`\mathcal{l}` cocharacter datum, equivalently the simply connected
 lattice, which the adjoint lattice does not supply. -/
 noncomputable def chevalleyTorusPoints (A : Type*) [CommRing A] [Algebra ℤ A] :
     (Weight ℚ H L → Aˣ) →*
@@ -313,10 +324,11 @@ theorem chevalleyTorusSubgroup_eq_range (A : Type*) [CommRing A] [Algebra ℤ A]
     hx.chevalleyTorusSubgroup A = (hx.chevalleyTorusPoints A).range :=
   (rfl)
 
-/-- **A torus point acts on a weight vector of the Chevalley lattice by the value of its
-character.** In particular the root vector `x β` is scaled by
-`torusCharacter s (rootCartanWeight β)`, that is by `∏ α, (s α) ^ (β α∨)`. This is the equation
-that identifies the character by which the torus acts on each weight component. -/
+/-- *A torus point acts on a weight vector of the Chevalley lattice by the value of its character.*
+In particular the root vector $`x \beta` is scaled by
+$`\operatorname{torusCharacter}(s, \operatorname{rootCartanWeight}(\beta))`, that is by
+$`\prod_{\alpha} s(\alpha)^{\beta(\alpha^\vee)}`. This is the equation that identifies the character
+by which the torus acts on each weight component. -/
 theorem chevalleyTorusPoints_tmul_of_isCartanWeightVector {A : Type*} [CommRing A] [Algebra ℤ A]
     {μ : Weight ℚ H L → ℤ} {m : (rootCorootSpan x).toAddSubgroup}
     (hm : UniversalEnvelopingAlgebra.IsCartanWeightVector (corootFamily H)

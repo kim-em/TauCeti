@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.CartanSubalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan subalgebras under Lie algebra equivalences
 
-An equivalence of Lie algebras `e : L ≃ₗ⁅R⁆ L'` carries the normalizer of a Lie subalgebra `H` to
-the normalizer of its image (`LieSubalgebra.normalizer_map_lieEquiv`), and `H` to an isomorphic
-Lie algebra. Hence `H` is a Cartan subalgebra exactly when its image is
-(`LieSubalgebra.isCartanSubalgebra_map_lieEquiv_iff`).
+An equivalence of Lie algebras $`e` from $`L` to $`L'` over $`R` (a Lie algebra equivalence, written
+$`e : L \simeq_{\mathrm{Lie}, R} L'`) carries the normalizer of a Lie subalgebra $`H` to the
+normalizer of its image ({forward}`LieSubalgebra.normalizer_map_lieEquiv`), and $`H` to an
+isomorphic Lie algebra. Hence $`H` is a Cartan subalgebra exactly when its image is
+({forward}`LieSubalgebra.isCartanSubalgebra_map_lieEquiv_iff`).
 -/
 
 public section
@@ -36,8 +40,8 @@ theorem normalizer_map_lieEquiv :
   · simpa [LieEquiv.map_lie] using h (e y) (by simpa using hy)
   · simpa [LieEquiv.map_lie] using h _ hy
 
-/-- **Cartan subalgebras are preserved by Lie algebra equivalences.** The image of a Lie subalgebra
-`H` under an equivalence of Lie algebras is a Cartan subalgebra exactly when `H` is. -/
+/-- *Cartan subalgebras are preserved by Lie algebra equivalences.* The image of a Lie subalgebra
+{lean}`H` under an equivalence of Lie algebras is a Cartan subalgebra exactly when {lean}`H` is. -/
 theorem isCartanSubalgebra_map_lieEquiv_iff :
     (H.map (e : L →ₗ⁅R⁆ L')).IsCartanSubalgebra ↔ H.IsCartanSubalgebra := by
   have hnil : LieRing.IsNilpotent (H.map (e : L →ₗ⁅R⁆ L')) ↔ LieRing.IsNilpotent H :=

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.DiagonalBasis
 
+set_option doc.verso true
+
 /-!
 # A native type-D basis with the numbered simple coroots
 
@@ -37,8 +39,8 @@ theorem pinnedRootBasis_diagonal (n : ℕ) (hn : 4 ≤ n) (i : Fin n) :
   rw [pinnedRootBasis, basisOfDiagonal_diagonal, DynkinType.typeDSimpleRootBasis_apply,
     cartanGenerator_eq_typeDDiagonalEquiv]
 
-/-- The simple-coroot coefficients are prefix sums up to `k.rev` for `2 ≤ k`. At the two fork
-nodes `1` and `0` they are, respectively, half the total of the upper diagonal minus its last
+/-- The simple-coroot coefficients are prefix sums up to {lean}`k.rev` for $`2 \le k`. At the two
+fork nodes $`1` and $`0` they are, respectively, half the total of the upper diagonal minus its last
 entry, and half the total. -/
 theorem pinnedRootBasis_repr_diagonal (n : ℕ) (hn : 4 ≤ n)
     (X : LieAlgebra.Orthogonal.typeD (Fin n) R) (k : Fin n) :

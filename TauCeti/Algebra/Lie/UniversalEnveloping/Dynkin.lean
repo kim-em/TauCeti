@@ -9,6 +9,8 @@ public import TauCeti.Algebra.HopfAlgebra.Dynkin
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Derivation.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.HopfAlgebra
 
+set_option doc.verso true
+
 /-!
 # Dynkin operators in universal enveloping algebras
 
@@ -18,9 +20,12 @@ Lie image whenever its eigenvalue is a unit. Applied to Euler derivations, this 
 homogeneous primitive elements of invertible weight as Lie elements. No basis, grading,
 or injectivity assumption on the canonical Lie map is needed.
 
-Adapted from `Mei/Algebra/Lie/UniversalEnveloping/Dynkin/Basic.lean` in
+Adapted from [Mei/Algebra/Lie/UniversalEnveloping/Dynkin/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `97304cc1bd51a202db1a705709fb4763f61e190a` (Apache 2.0).
+commit [97304cc1bd51a202db1a705709fb4763f61e190a][Mei-97304cc] (Apache 2.0).
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/97304cc1bd51a202db1a705709fb4763f61e190a/Mei/Algebra/Lie/UniversalEnveloping/Dynkin/Basic.lean
+[Mei-97304cc]: https://github.com/yuma-mizuno-lean/Mei/tree/97304cc1bd51a202db1a705709fb4763f61e190a
 -/
 
 public section

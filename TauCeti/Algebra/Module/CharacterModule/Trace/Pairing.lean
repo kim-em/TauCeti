@@ -9,18 +9,21 @@ public import TauCeti.Algebra.Module.CharacterModule.Trace.Dual
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 import TauCeti.Algebra.Module.Injective.Bidual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting additive pairings through a Matlis trace
 
-Let `R` be a finite commutative ring and `χ : CharacterModule R` a Matlis generator.
-`CharacterModule.IsMatlisGenerator.liftPairing` recovers an `R`-valued bilinear pairing from an
-`R`-linear pairing into additive characters using the trace comparison from
-`TauCeti.Algebra.Module.CharacterModule.Trace.Dual`. Its trace determines it uniquely. Scaling
-both the trace and the additive pairing by the same unit leaves it unchanged. If the additive
-pairing identifies one module with the character module of a finitely generated module, the
-recovered pairing is perfect. Its orthogonals in either argument agree with those computed by
-the additive pairing.
+Let $`R` be a finite commutative ring and `χ : CharacterModule R` a Matlis generator.
+{forward}`CharacterModule.IsMatlisGenerator.liftPairing` recovers an $`R`-valued bilinear pairing
+from an $`R`-linear pairing into additive characters using the trace comparison from
+{module}`TauCeti.Algebra.Module.CharacterModule.Trace.Dual`. Its trace determines it uniquely.
+Scaling both the trace and the additive pairing by the same unit leaves it unchanged. If the
+additive pairing identifies one module with the character module of a finitely generated module, the
+recovered pairing is perfect. Its orthogonals in either argument agree with those computed by the
+additive pairing.
 
 These are the algebraic pairing comparisons used for finite Cartier duality over self-injective
 coefficient rings.
@@ -42,8 +45,8 @@ variable {R : Type*} [CommRing R] [Finite R]
   (hχ : χ.IsMatlisGenerator)
   {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- The `R`-valued bilinear pairing whose trace is the given `R`-linear pairing into additive
-characters. -/
+/-- The {lean}`R`-valued bilinear pairing whose trace is the given {lean}`R`-linear pairing into
+additive characters. -/
 def IsMatlisGenerator.liftPairing (b : M →ₗ[R] CharacterModule N) : M →ₗ[R] N →ₗ[R] R :=
   (hχ.dualEquiv N).symm.toLinearMap.comp b
 
@@ -65,7 +68,7 @@ theorem IsMatlisGenerator.trace_liftPairing_apply (b : M →ₗ[R] CharacterModu
     χ (hχ.liftPairing b m n) = b m n := by
   rw [← hχ.dualEquiv_apply, hχ.dualEquiv_liftPairing]
 
-/-- The trace identity holds with every scalar inserted, as required to recover an `R`-valued
+/-- The trace identity holds with every scalar inserted, as required to recover an {lean}`R`-valued
 pairing from an additive duality. -/
 theorem IsMatlisGenerator.trace_mul_liftPairing_apply
     (b : M →ₗ[R] CharacterModule N) (r : R) (m : M) (n : N) :
@@ -85,7 +88,7 @@ theorem IsMatlisGenerator.liftPairing_eq_iff (b : M →ₗ[R] CharacterModule N)
   simp only [hχ.dualEquiv_apply, hχ.trace_liftPairing_apply, h]
 
 /-- Scaling the trace and the additive pairing by the same unit leaves the recovered
-`R`-valued pairing unchanged. -/
+{lean}`R`-valued pairing unchanged. -/
 theorem IsMatlisGenerator.liftPairing_units_smul (b : M →ₗ[R] CharacterModule N) (u : Rˣ) :
     (hχ.units_smul u).liftPairing ((u : R) • b) = hχ.liftPairing b := by
   apply ((hχ.units_smul u).liftPairing_eq_iff _ _).mpr
@@ -99,7 +102,7 @@ theorem IsMatlisGenerator.bijective_liftPairing_iff (b : M →ₗ[R] CharacterMo
   (hχ.dualEquiv N).symm.bijective.of_comp_iff' b
 
 /-- A perfect additive duality with a finitely generated module over a finite ring with a
-Matlis generator lifts to a perfect `R`-valued pairing. Reflexivity is supplied by
+Matlis generator lifts to a perfect {lean}`R`-valued pairing. Reflexivity is supplied by
 self-injectivity of the ring, so neither module is required to be free. -/
 theorem IsMatlisGenerator.isPerfPair_liftPairing [Module.Finite R N]
     (b : M →ₗ[R] CharacterModule N) (hb : Function.Bijective b) :

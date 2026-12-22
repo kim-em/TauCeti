@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.StandardComodule
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus weight lines of the type-D spin carrier
@@ -22,20 +25,21 @@ reduce simplicity of the half-spin summands to connectivity of their weight grap
 
 ## Main results
 
-* `TauCeti.TypeDSpinCarrier.single_smul_mem`: extraction of a scaled coordinate component.
-* `TauCeti.TypeDSpinCarrier.toSubmodule_eq_sup_inf_halfSpinSubcomodule`: every invariant
+* {forward}`TauCeti.TypeDSpinCarrier.single_smul_mem`: extraction of a scaled coordinate component.
+* {forward}`TauCeti.TypeDSpinCarrier.toSubmodule_eq_sup_inf_halfSpinSubcomodule`: every invariant
   submodule splits along the two half-spin summands, over any commutative ring.
-* `TauCeti.TypeDSpinCarrier.toSubmodule_eq_span`: coordinate description of every subcomodule
-  over a field.
+* {forward}`TauCeti.TypeDSpinCarrier.toSubmodule_eq_span`: coordinate description of every
+  subcomodule over a field.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
 The character and restriction computations follow
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.StandardComodule`. Coordinate extraction uses
-`TauCeti.Subcomodule.single_smul_mem_of_corestrict_eq_ofWeights` and its span counterpart.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.StandardComodule`. Coordinate
+extraction uses {name}`TauCeti.Subcomodule.single_smul_mem_of_corestrict_eq_ofWeights` and its span
+counterpart.
 -/
 
 public section

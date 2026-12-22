@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Commutator.Basic
 public import TauCeti.RingTheory.Nilpotent.RootString.G2.ShortPair
 
+set_option doc.verso true
+
 /-!
 # The G₂ short-pair exponential relation from Lie brackets
 
-For the roots `α, β, α + β, 2α + β, α + 2β` of a short pair, write `x, y, z, w, s` for the
-corresponding vectors. The structure constants determine three additional exponential
-parameters `2cuv`, `3du²v` and `3auv²`. Only the brackets `[x,w]`, `[x,s]` and `[y,s]` need
-to vanish explicitly.
+For the roots $`\alpha, \beta, \alpha + \beta, 2\alpha + \beta, \alpha + 2\beta` of a short pair,
+write $`x, y, z, w, s` for the corresponding vectors. The structure constants determine three
+additional exponential parameters $`2cuv`, $`3du^2v` and $`3auv^2`. Only the brackets $`[x,w]`,
+$`[x,s]` and $`[y,s]` need to vanish explicitly.
 
 The Kostant and pinned Chevalley relations use this identity in a representation on a rational
 vector space. More generally, the Lie algebra can have any commutative base ring. The divided
 powers are taken in a rational algebra acting on a module, and the five families of divided
-powers must preserve the additive subgroup `M`. The parameter ring may have any characteristic.
+powers must preserve the additive subgroup $`M`. The parameter ring may have any characteristic.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2.
 -/
 
 public section
@@ -43,9 +45,10 @@ variable {V : Type*} [AddCommGroup V] [Module B V]
 variable {S : Type*} [SetLike S V] [AddSubgroupClass S V]
 variable {A : Type*} [CommRing A] [Algebra ℤ A]
 
-/-- The short-pair relation on `A ⊗[ℤ] M`, with the integer scalars absorbed into the parameters.
-Each of `z`, `w` and `s` needs a nilpotent image only if its coefficient vanishes in `ℤ`.
-If either `x` or `y` has non-nilpotent image, both products vanish. -/
+/-- The short-pair relation on $`A \otimes_{\mathbb{Z}} M`, with the integer scalars absorbed into
+the parameters. Each of {lean}`z`, {lean}`w` and {lean}`s` needs a nilpotent image only if its
+coefficient vanishes in $`\mathbb{Z}`. If either {lean}`x` or {lean}`y` has non-nilpotent image,
+both products vanish. -/
 theorem baseChangeExp_mul_baseChangeExp_of_g2_short_pair_lie (ρ : F) (M : S)
     {x y z w s : L} {c d a : ℤ}
     (hxy : ⁅x, y⁆ = (2 * c) • z)

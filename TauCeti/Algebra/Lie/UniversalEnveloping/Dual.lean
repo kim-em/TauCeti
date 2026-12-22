@@ -9,6 +9,8 @@ public import TauCeti.Algebra.HopfAlgebra.Module.Dual
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.HopfAlgebra
 
+set_option doc.verso true
+
 /-!
 # Contragredient actions of an enveloping algebra
 
@@ -17,8 +19,8 @@ contragredient of the enveloping representation. Thus its action on a functional
 is precomposition with the antipode action. This comparison lets integral
 stability results for the Hopf action apply to the usual dual Lie module.
 
-The constructions compared are `AlgHom.hopfDual` and
-`TauCeti.UniversalEnvelopingAlgebra.representation`.
+The constructions compared are {name}`AlgHom.hopfDual` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.representation`.
 -/
 
 public section

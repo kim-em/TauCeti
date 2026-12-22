@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie subalgebra inclusions after restricting scalars
 
-A Lie subalgebra over an algebra `A` includes into its ambient Lie algebra over the smaller
-scalar ring `R`. The domain uses `RestrictScalars`, so this inclusion can be composed with
-Lie homomorphisms defined on the underlying `R`-Lie algebra.
+A Lie subalgebra over an algebra $`A` includes into its ambient Lie algebra over the smaller
+scalar ring $`R`. The domain uses {name}`RestrictScalars`, so this inclusion can be composed with
+Lie homomorphisms defined on the underlying $`R`-Lie algebra.
 
 ## Main results
 
-* `LieSubalgebra.restrictScalarsIncl`: inclusion over the smaller scalar ring.
-* `LieSubalgebra.restrictScalarsIncl_apply`: its underlying inclusion formula.
-* `LieSubalgebra.restrictScalarsIncl_injective`: the inclusion is injective.
-* `LieSubalgebra.mem_range_restrictScalarsIncl`: its range has the original carrier.
-* `LieSubalgebra.center_range_restrictScalarsIncl_eq_bot`: a Lie subalgebra with trivial centre
-  still has trivial centre after restricting scalars, for instance from `ℂ` to `ℝ`.
+* {forward}`LieSubalgebra.restrictScalarsIncl`: inclusion over the smaller scalar ring.
+* {forward}`LieSubalgebra.restrictScalarsIncl_apply`: its underlying inclusion formula.
+* {forward}`LieSubalgebra.restrictScalarsIncl_injective`: the inclusion is injective.
+* {forward}`LieSubalgebra.mem_range_restrictScalarsIncl`: its range has the original carrier.
+* {forward}`LieSubalgebra.center_range_restrictScalarsIncl_eq_bot`: a Lie subalgebra with trivial
+  centre still has trivial centre after restricting scalars, for instance from $`\mathbb{C}` to
+  $`\mathbb{R}`.
 
 ## References
 
-* `Mathlib.Algebra.Lie.BaseChange`, for scalar restriction of Lie algebras.
-* `Mathlib.Algebra.Lie.Subalgebra`, for inclusions and ranges of Lie homomorphisms.
+* {module}`Mathlib.Algebra.Lie.BaseChange`, for scalar restriction of Lie algebras.
+* {module}`Mathlib.Algebra.Lie.Subalgebra`, for inclusions and ranges of Lie homomorphisms.
 -/
 
 public section
@@ -73,8 +77,8 @@ theorem mem_range_restrictScalarsIncl (x : L) :
     simp only [restrictScalarsIncl_apply, AddEquiv.apply_symm_apply]
 
 open LieAlgebra in
-/-- A Lie subalgebra with trivial centre over `A` still has trivial centre over a smaller scalar
-ring `R`: the brackets over `R` and over `A` agree. -/
+/-- A Lie subalgebra with trivial centre over {lean}`A` still has trivial centre over a smaller
+scalar ring {lean}`R`: the brackets over {lean}`R` and over {lean}`A` agree. -/
 theorem center_range_restrictScalarsIncl_eq_bot (hK : center A K = ⊥) :
     center R (K.restrictScalarsIncl R).range = ⊥ := by
   refine (LieSubmodule.eq_bot_iff _).mpr fun ⟨Z, hZ⟩ hZc ↦ Subtype.ext ?_

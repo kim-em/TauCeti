@@ -11,97 +11,108 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Ba
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split maximal torus of a Kostant elementary group
 
-Let `U_ℤ = kostantForm e h` act on a rational representation `V` through `ρ` and preserve an
-additive subgroup `M ≤ V`. A **weight basis** of `M` is an integral basis `b : Basis η ℤ M` each of
-whose vectors is a joint eigenvector of the designated Cartan operators `ρ(hⱼ)`, with integer
-eigenvalues recorded by `wt : η → κ → ℤ`. Over any commutative ring `A` of points, the split torus
-`𝔾ₘ^κ` then acts diagonally on `A ⊗[ℤ] M`: a point `s : κ → Aˣ` scales the basis vector `b x` by
-the value `∏ⱼ sⱼ ^ wt x j` of the character `wt x`.
+Let $`U_{\mathbb{Z}} = \operatorname{kostantForm}(e, h)` act on a rational representation $`V`
+through $`\rho` and preserve an additive subgroup $`M \le V`. A *weight basis* of $`M` is an
+integral basis $`b : \operatorname{Basis}(\eta, \mathbb{Z}, M)` each of whose vectors is a joint
+eigenvector of the designated Cartan operators $`\rho(h_j)`, with integer eigenvalues recorded by
+$`wt : \eta \to \kappa \to \mathbb{Z}`. Over any commutative ring $`A` of points, the split torus
+$`\mathbb{G}_m^{\kappa}` then acts diagonally on $`A \otimes_{\mathbb{Z}} M`: a point
+$`s : \kappa \to A^x` scales the basis vector $`b(x)` by the value
+$`\prod_j s_j^{\operatorname{wt}(x, j)}` of the character $`\operatorname{wt}(x)`.
 
-This is the split maximal torus of the pinning. What makes it a *pinned* torus rather than an
+This is the split maximal torus of the pinning. What makes it a _pinned_ torus rather than an
 arbitrary diagonal group is its interaction with the root subgroups. If the designated root vector
-`eᵢ` has weight `α`, meaning `⁅hⱼ, eᵢ⁆ = αⱼ eᵢ` for every `j`, then
+$`e_i` has weight $`\alpha`, meaning $`[h_j, e_i] = \alpha_j e_i` for every $`j`, then
 
-```text
+```
 t(s) xᵢ(u) t(s)⁻¹ = xᵢ(α(s) u),
 ```
 
-with `α(s) = ∏ⱼ sⱼ ^ αⱼ` the value at `s` of the same character. So the torus normalizes each root
-subgroup, acting on its parameter by the root, and consequently normalizes the whole elementary
-group `E(A) = ⟨xᵢ(u)⟩`. Nothing here divides by a factorial, so the equations hold over a value
-ring of any characteristic.
+with $`\alpha(s) = \prod_j s_j^{\alpha_j}` the value at $`s` of the same character. So the torus
+normalizes each root subgroup, acting on its parameter by the root, and consequently normalizes the
+whole elementary group $`E(A) = \langle x_i(u)\rangle`. Nothing here divides by a factorial, so the
+equations hold over a value ring of any characteristic.
 
-The same equation has an infinitesimal form. The designated root vector `eᵢ` restricts to the
-integral operator `kostantRootOperator` on `M`, the pinning's `X_α`; it raises weights by `α`,
-so a torus point conjugates it to `α(s) X_α`. This is
-`kostantTorusPoints_conj_kostantRootOperator`, the other half of what pins the root subgroups
-against the torus.
+The same equation has an infinitesimal form. The designated root vector $`e_i` restricts to the
+integral operator
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootOperator)}`kostantRootOperator` on
+$`M`, the pinning's $`X_{\alpha}`; it raises weights by $`\alpha`, so a torus point conjugates it to
+$`\alpha(s) X_{\alpha}`. This is
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_conj_kostantRootOperator)}`kostantTorusPoints_conj_kostantRootOperator`,
+the other half of what pins the root subgroups against the torus.
 
-The analogous statement for the worked `GLₙ` example is
-`TauCeti.GeneralLinear.diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv`; here the diagonal group
-is cut down to rank `κ` by the weight function, and the character by which it acts on a root
-subgroup is the root rather than a difference `εᵢ - εⱼ` of coordinates.
+The analogous statement for the worked $`\operatorname{GL}_n` example is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus.Basic")}`TauCeti.GeneralLinear.diagonalTorusPoints_mul_rootSubgroupPoints_mul_inv`;
+here the diagonal group is cut down to rank $`\kappa` by the weight function, and the character by
+which it acts on a root subgroup is the root rather than a difference
+$`\varepsilon_i - \varepsilon_j` of coordinates.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector`: a joint eigenvector of the designated
-  Cartan operators with prescribed integer eigenvalues.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantCartanOperator`: a designated Cartan vector as an
-  integral operator on a Kostant-stable subgroup.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootOperator`: a designated root vector as an
-  integral operator on a Kostant-stable subgroup — the pinning's `X_α`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints`: the split torus of rank `κ` on the
-  points of a Kostant-stable lattice presented in a weight basis.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantCoordinateCocharacter`: the cocharacter supported at
-  one coordinate of the split torus.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusSubgroup`: the image of that torus in the general
-  linear group of the base-changed lattice.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusMatrix`: the same action in matrix coordinates.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector`: a joint eigenvector of the
+  designated Cartan operators with prescribed integer eigenvalues.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantCartanOperator`: a designated Cartan vector as
+  an integral operator on a Kostant-stable subgroup.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootOperator`: a designated root vector as an
+  integral operator on a Kostant-stable subgroup — the pinning's $`X_{\alpha}`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints`: the split torus of rank
+  $`\kappa` on the points of a Kostant-stable lattice presented in a weight basis.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantCoordinateCocharacter`: the cocharacter
+  supported at one coordinate of the split torus.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusSubgroup`: the image of that torus in the
+  general linear group of the base-changed lattice.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusMatrix`: the same action in matrix
+  coordinates.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector.integralDividedPower`: a divided power
-  of a root vector of weight `α` raises the weight of a weight vector by a multiple of `α`.
-* `TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector.map`: a morphism of Lie modules
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector.integralDividedPower`: a divided
+  power of a root vector of weight $`\alpha` raises the weight of a weight vector by a multiple of
+  $`\alpha`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector.map`: a morphism of Lie modules
   preserves weight vectors and their weights.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_tmul_of_isCartanWeightVector`: a torus
-  point acts on a weight vector by the value of its character.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantCoordinateCocharacter_tmul_basis`: the coordinate
-  cocharacter scales a weight vector by the corresponding coordinate of its weight.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_mul_inv_weylReflectTorusPoint`: a torus
-  point divided by its Weyl reflection is a value of the cocharacter supported at the reflecting
-  index.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_injective`: weights generating the whole
-  character lattice make the torus a monomorphism on points.
-* `TauCeti.UniversalEnvelopingAlgebra.basisMatrix_kostantTorusPoints_mem_upperTriangular`: a
-  torus point is diagonal, hence upper triangular, in every ordering of a weight basis.
-* `TauCeti.UniversalEnvelopingAlgebra.map_kostantTorusPoints`: naturality in the value ring.
-* `TauCeti.UniversalEnvelopingAlgebra.mapScalarExtensionAutomorphisms_kostantTorusPoints`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_tmul_of_isCartanWeightVector`: a
+  torus point acts on a weight vector by the value of its character.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantCoordinateCocharacter_tmul_basis`: the
+  coordinate cocharacter scales a weight vector by the corresponding coordinate of its weight.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_mul_inv_weylReflectTorusPoint`: a
+  torus point divided by its Weyl reflection is a value of the cocharacter supported at the
+  reflecting index.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_injective`: weights generating the
+  whole character lattice make the torus a monomorphism on points.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.basisMatrix_kostantTorusPoints_mem_upperTriangular`:
+  a torus point is diagonal, hence upper triangular, in every ordering of a weight basis.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_kostantTorusPoints`: naturality in the value
+  ring.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapScalarExtensionAutomorphisms_kostantTorusPoints`:
   scalar extension of a torus point is the torus point with mapped parameter.
-* `TauCeti.UniversalEnvelopingAlgebra.mapScalarExtensionAutomorphisms_kostantCoordinateCocharacter`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapScalarExtensionAutomorphisms_kostantCoordinateCocharacter`:
   the same for a coroot value.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_conj_kostantRootSubgroupParam`: the
-  pinning equation `t(s) xᵢ(u) t(s)⁻¹ = xᵢ(α(s) u)`.
-* `TauCeti.UniversalEnvelopingAlgebra.torusCharacter_eq_one_of_commute_kostantRootSubgroupParam`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_conj_kostantRootSubgroupParam`:
+  the pinning equation $`t(s) x_i(u) t(s)^{-1} = x_i(\alpha(s) u)`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.torusCharacter_eq_one_of_commute_kostantRootSubgroupParam`:
   a torus point commuting with a faithful root subgroup is killed by its root.
-* `TauCeti.UniversalEnvelopingAlgebra.isCartanWeightVector_coe_kostantRootOperator`: the root
-  operator raises weights by the root `α`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_mul_baseChange_kostantRootOperator`: the
-  torus intertwines the root operator up to the value of the root, and
-  `TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_conj_kostantRootOperator` is its
-  conjugated form `t(s) X_α t(s)⁻¹ = α(s) X_α`.
-* `TauCeti.UniversalEnvelopingAlgebra.map_kostantElementarySubgroup_conj_kostantTorusPoints`: the
-  torus normalizes the elementary group.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isCartanWeightVector_coe_kostantRootOperator`: the
+  root operator raises weights by the root $`\alpha`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_mul_baseChange_kostantRootOperator`:
+  the torus intertwines the root operator up to the value of the root, and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_conj_kostantRootOperator` is its
+  conjugated form $`t(s) X_{\alpha} t(s)^{-1} = \alpha(s) X_{\alpha}`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_kostantElementarySubgroup_conj_kostantTorusPoints`:
+  the torus normalizes the elementary group.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -132,8 +143,8 @@ variable (hM : ∀ u ∈ kostantForm e h, ∀ v ∈ M, ρ u v ∈ M)
 
 /-! ## Weight vectors -/
 
-/-- A vector of `V` is a **weight vector of weight `μ`** when it is a joint eigenvector of the
-designated Cartan operators `ρ(hⱼ)` with the integer eigenvalues `μ j`. -/
+/-- A vector of {lean}`V` is a *weight vector of weight {lean}`μ`* when it is a joint eigenvector of
+the designated Cartan operators $`\rho(h_j)` with the integer eigenvalues $`\mu j`. -/
 def IsCartanWeightVector (h : κ → L)
     (ρ : _root_.UniversalEnvelopingAlgebra ℚ L →ₐ[ℚ] Module.End ℚ V) (μ : κ → ℤ) (m : V) : Prop :=
   ∀ j, ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (h j)) m = (μ j : ℚ) • m
@@ -179,8 +190,8 @@ theorem smul {μ : κ → ℤ} {m : V} (hm : IsCartanWeightVector h ρ μ m) (c 
     IsCartanWeightVector h ρ μ (c • m) := fun j => by
   rw [map_smul, hm j, smul_comm]
 
-/-- If the root vector `eᵢ` has weight `α`, then applying its action `n` times to a weight vector
-of weight `μ` produces a weight vector of weight `μ + n α`. -/
+/-- If the root vector $`e_i` has weight {lean}`α`, then applying its action {lean}`n` times to a
+weight vector of weight {lean}`μ` produces a weight vector of weight $`\mu + n \alpha`. -/
 theorem pow_rootVector {i : ι} {α μ : κ → ℤ} {m : V}
     (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i) (hm : IsCartanWeightVector h ρ μ m) (n : ℕ) :
     IsCartanWeightVector h ρ (μ + n • α)
@@ -211,9 +222,9 @@ theorem pow_rootVector {i : ι} {α μ : κ → ℤ} {m : V}
       push_cast
       module
 
-/-- If the root vector `eᵢ` has weight `α`, its `n`-th divided power raises the weight of a weight
-vector by `n α`. This is the statement that makes the torus act on a root subgroup through the
-root. -/
+/-- If the root vector $`e_i` has weight {lean}`α`, its {lean}`n`-th divided power raises the weight
+of a weight vector by $`n \alpha`. This is the statement that makes the torus act on a root subgroup
+through the root. -/
 theorem integralDividedPower {i : ι} {α μ : κ → ℤ} {m : V}
     (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i) (hm : IsCartanWeightVector h ρ μ m) (n : ℕ) :
     IsCartanWeightVector h ρ (μ + n • α)
@@ -221,7 +232,7 @@ theorem integralDividedPower {i : ι} {α μ : κ → ℤ} {m : V}
   rw [Associative.dividedPower_def, smul_assoc]
   exact (pow_rootVector e hα hm n).smul _
 
-/-- **A morphism of Lie modules preserves weight vectors**: it carries a joint eigenvector of the
+/-- *A morphism of Lie modules preserves weight vectors*: it carries a joint eigenvector of the
 designated Cartan vectors to one of the same integral weight. -/
 theorem map {M N : Type*} [AddCommGroup M] [Module ℚ M] [LieRingModule L M]
     [LieModule ℚ L M] [AddCommGroup N] [Module ℚ N] [LieRingModule L N] [LieModule ℚ L N]
@@ -237,8 +248,8 @@ end IsCartanWeightVector
 variable {η : Type*} (b : Module.Basis η ℤ M) (wt : η → κ → ℤ)
 
 /-- A designated Cartan vector acting on a Kostant-stable additive subgroup, as an integral
-operator. It is the restriction of `ρ(hⱼ)`, which preserves `M` because `hⱼ` lies in the Kostant
-form. -/
+operator. It is the restriction of $`\rho(h_j)`, which preserves {lean}`M` because $`h_j` lies in
+the Kostant form. -/
 noncomputable def kostantCartanOperator (j : κ) : Module.End ℤ M where
   toFun v := ⟨ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (h j)) (v : V),
     hM _ (cartanVector_mem_kostantForm e h j) v v.property⟩
@@ -257,16 +268,16 @@ theorem kostantCartanOperator_apply_of_isCartanWeightVector {μ : κ → ℤ} {v
   Subtype.ext (by rw [coe_kostantCartanOperator_apply, hv j, AddSubgroup.coe_zsmul,
     Int.cast_smul_eq_zsmul])
 
-/-- In a weight basis, the integral Cartan operator is diagonal: it multiplies the `y`-th
-coordinate by `wt y j`. -/
+/-- In a weight basis, the integral Cartan operator is diagonal: it multiplies the {lean}`y`-th
+coordinate by {lean}`wt y j`. -/
 theorem repr_kostantCartanOperator
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V)) (j : κ) (m : M) (y : η) :
     b.repr (kostantCartanOperator e h ρ M hM j m) y = wt y j * b.repr m y :=
   b.repr_apply_eq_mul_of_apply_eq_smul b
     (fun x => kostantCartanOperator_apply_of_isCartanWeightVector e h ρ M hM (hwt x) j) m y
 
-/-- A weight basis separates weights: a weight vector of weight `μ` has vanishing coordinates at
-every basis vector of a different weight. No Kostant-stability assumption is needed. -/
+/-- A weight basis separates weights: a weight vector of weight {lean}`μ` has vanishing coordinates
+at every basis vector of a different weight. No Kostant-stability assumption is needed. -/
 theorem repr_eq_zero_of_isCartanWeightVector
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
     {μ : κ → ℤ} {m : M} (hm : IsCartanWeightVector h ρ μ (m : V)) {y : η} (hy : wt y ≠ μ) :
@@ -296,11 +307,11 @@ section RootOperator
 
 variable (i : ι)
 
-/-- The designated root vector `eᵢ` acting on a Kostant-stable additive subgroup, as an integral
+/-- The designated root vector $`e_i` acting on a Kostant-stable additive subgroup, as an integral
 operator.
 
-It is the first restricted divided power of `ρ(eᵢ)`, so it is the linear coefficient of the
-divided-power exponential defining the root subgroup, and it is the root vector `X_α` of the
+It is the first restricted divided power of $`\rho(e_i)`, so it is the linear coefficient of the
+divided-power exponential defining the root subgroup, and it is the root vector $`X_{\alpha}` of the
 pinning. -/
 noncomputable def kostantRootOperator : Module.End ℤ M :=
   integralDividedPower (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))) M 1
@@ -413,7 +424,7 @@ theorem kostantRootOperator_lie_lie_eq {k l n p : ι}
   rw [coe_kostantRootOperator_lie_lie_apply, hkln, coe_kostantRootOperator_apply]
 
 /-- The public unfolding equation of the integral root operator: it is the first restricted
-divided power of `ρ(eᵢ)`, the linear coefficient of the divided-power exponential. -/
+divided power of $`\rho(e_i)`, the linear coefficient of the divided-power exponential. -/
 theorem kostantRootOperator_def :
     kostantRootOperator e h ρ M hM i =
       integralDividedPower (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))) M 1
@@ -422,7 +433,7 @@ theorem kostantRootOperator_def :
 
 include e hM in
 /-- The integral root operator raises weights by the root: it is the first divided power of a
-root vector of weight `α`. -/
+root vector of weight {lean}`α`. -/
 theorem isCartanWeightVector_coe_kostantRootOperator {α μ : κ → ℤ} {v : M}
     (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i)
     (hv : IsCartanWeightVector h ρ μ ((v : M) : V)) :
@@ -446,9 +457,9 @@ variable {V : Type v} [AddCommGroup V]
 variable (M : AddSubgroup V)
 variable {η : Type*} (b : Module.Basis η ℤ M) (wt : η → κ → ℤ)
 
-/-- The split maximal torus of rank `κ` on the `A`-points of a Kostant-stable lattice presented in
-a weight basis: the point `s` scales the base-changed basis vector `b x` by the value at `s` of the
-character `wt x`. -/
+/-- The split maximal torus of rank {lean}`κ` on the {lean}`A`-points of a Kostant-stable lattice
+presented in a weight basis: the point $`s` scales the base-changed basis vector $`b(x)` by the
+value at $`s` of the character $`\operatorname{wt}(x)`. -/
 noncomputable def kostantTorusPoints (A : Type*) [CommRing A] [Algebra ℤ A] :
     (κ → Aˣ) →* LinearMap.GeneralLinearGroup A (A ⊗[ℤ] M) :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv A (A ⊗[ℤ] M)).symm.toMonoidHom.comp
@@ -465,8 +476,8 @@ private theorem kostantTorusSubgroup_eq_range_def (A : Type*) [CommRing A] [Alge
     kostantTorusSubgroup M b wt A = (kostantTorusPoints M b wt A).range :=
   rfl
 
-/-- The defining equation of `kostantTorusSubgroup`: it is the range of the torus points
-homomorphism, so Mathlib's `MonoidHom.mem_range` characterizes its elements. -/
+/-- The defining equation of {name}`kostantTorusSubgroup`: it is the range of the torus points
+homomorphism, so Mathlib's {name}`MonoidHom.mem_range` characterizes its elements. -/
 theorem kostantTorusSubgroup_eq_range (A : Type*) [CommRing A] [Algebra ℤ A] :
     kostantTorusSubgroup M b wt A = (kostantTorusPoints M b wt A).range :=
   kostantTorusSubgroup_eq_range_def M b wt A
@@ -486,7 +497,7 @@ theorem kostantTorusPoints_apply (s : κ → Aˣ) (z : A ⊗[ℤ] M) :
     (kostantTorusPoints M b wt A s).val z = basisWeightTorus (b.baseChange A) wt s z := by
   rw [← LinearMap.GeneralLinearGroup.coe_toLinearEquiv, kostantTorusPoints_toLinearEquiv]
 
-/-- **Spanning weights make the split torus a monomorphism on points.** When the weights of the
+/-- *Spanning weights make the split torus a monomorphism on points.* When the weights of the
 basis generate the whole character lattice, distinct torus points act differently on the
 base-changed lattice, over every value ring. -/
 theorem kostantTorusPoints_injective
@@ -529,8 +540,8 @@ section CoordinateCocharacter
 variable [DecidableEq κ]
 variable (A : Type*) [CommRing A] [Algebra ℤ A]
 
-/-- The cocharacter of the Kostant weight torus supported at the coordinate `c`. Its value at `u`
-scales a weight vector of weight `μ` by `u ^ μ(c)`. -/
+/-- The cocharacter of the Kostant weight torus supported at the coordinate {lean}`c`. Its value at
+$`u` scales a weight vector of weight $`\mu` by $`u^{\mu}(c)`. -/
 noncomputable def kostantCoordinateCocharacter (c : κ) :
     Aˣ →* LinearMap.GeneralLinearGroup A (A ⊗[ℤ] M) :=
   (kostantTorusPoints M b wt A).comp (MonoidHom.mulSingle (fun _ : κ ↦ Aˣ) c)
@@ -541,7 +552,8 @@ private theorem kostantCoordinateCocharacter_apply_def (c : κ) (u : Aˣ) :
     kostantCoordinateCocharacter M b wt A c u =
       kostantTorusPoints M b wt A (Pi.mulSingle c u) := rfl
 
-/-- Evaluating the coordinate cocharacter at `u` gives the torus point supported at `c`. -/
+/-- Evaluating the coordinate cocharacter at {lean}`u` gives the torus point supported at {lean}`c`.
+-/
 -- Not `@[simp]`: it would rewrite under `kostantCoordinateCocharacter_tmul_basis`, whose left-hand
 -- side simp would then reach through `kostantTorusPoints_tmul_basis`, so `simpNF` rejects that
 -- lemma. This mirrors `kostantTorusPoints_apply`, which is not `@[simp]` either.
@@ -558,10 +570,11 @@ theorem kostantCoordinateCocharacter_apply (c : κ) (u : Aˣ) :
   rw [kostantCoordinateCocharacter_apply, kostantTorusPoints_tmul_basis,
     torusCharacter_mulSingle]
 
-/-- **A torus point divided by its Weyl reflection is a coordinate-cocharacter value.** The
-reflection `s_α` changes only the `c`-th coordinate of a point, dividing it by the value `α(s)`, so
-the quotient is the value at `α(s)` of the cocharacter supported at `c`. This is the image under
-the torus of `TauCeti.mul_inv_weylReflectTorusPoint`, the same identity in `κ → Aˣ`. -/
+/-- *A torus point divided by its Weyl reflection is a coordinate-cocharacter value.* The reflection
+$`s_{\alpha}` changes only the {lean}`c`-th coordinate of a point, dividing it by the value
+$`\alpha(s)`, so the quotient is the value at $`\alpha(s)` of the cocharacter supported at
+{lean}`c`. This is the image under the torus of {name}`TauCeti.mul_inv_weylReflectTorusPoint`, the
+same identity in $`\kappa \to A^x`. -/
 theorem kostantTorusPoints_mul_inv_weylReflectTorusPoint (α : κ → ℤ)
     (c : κ) (s : κ → Aˣ) :
     kostantTorusPoints M b wt A s *
@@ -613,7 +626,7 @@ section CommAlgCatNaturality
 
 variable {A B : CommAlgCat.{w} ℤ}
 
-/-- **Scalar extension of a torus point.** Extending the scalars of the torus point `s` along a
+/-- *Scalar extension of a torus point.* Extending the scalars of the torus point {lean}`s` along a
 morphism of value rings gives the torus point whose parameter is mapped into the target ring. -/
 theorem mapScalarExtensionAutomorphisms_kostantTorusPoints (φ : A ⟶ B) (s : κ → Aˣ) :
     GeneralLinear.mapScalarExtensionAutomorphisms (V := M) φ (kostantTorusPoints M b wt A s) =
@@ -627,9 +640,9 @@ theorem mapScalarExtensionAutomorphisms_kostantTorusPoints (φ : A ⟶ B) (s : �
   simp only [map_one, mul_one]
   exact congrArg (· ⊗ₜ[ℤ] (b x : M)) hchar
 
-/-- **Scalar extension of a coroot value.** Extending the scalars of the value at `u` of the
-cocharacter supported at `c` along a morphism of value rings gives its value at the image of
-`u`. -/
+/-- *Scalar extension of a coroot value.* Extending the scalars of the value at {lean}`u` of the
+cocharacter supported at {lean}`c` along a morphism of value rings gives its value at the image of
+{lean}`u`. -/
 theorem mapScalarExtensionAutomorphisms_kostantCoordinateCocharacter [DecidableEq κ] (φ : A ⟶ B)
     (c : κ) (u : Aˣ) :
     GeneralLinear.mapScalarExtensionAutomorphisms (V := M) φ
@@ -662,7 +675,7 @@ noncomputable def kostantTorusMatrix :
   (Units.map (LinearMap.toMatrixAlgEquiv (b.baseChange A)).toMonoidHom).comp
     (kostantTorusPoints M b wt A)
 
-/-- Writing a Kostant torus point in the chosen basis gives `kostantTorusMatrix`. -/
+/-- Writing a Kostant torus point in the chosen basis gives {name}`kostantTorusMatrix`. -/
 @[simp]
 theorem basisMatrix_kostantTorusPoints (s : κ → Aˣ) :
     Units.map (LinearMap.toMatrixAlgEquiv (b.baseChange A)).toMulEquiv
@@ -688,10 +701,11 @@ theorem kostantTorusMatrix_apply (s : κ → Aˣ) :
   rw [hlinear, basisWeightTorus_apply, toMatrix_basisDiagonal,
       Matrix.GeneralLinearGroup.coe_diagonal_apply]
 
-/-- **The matrix torus is natural in the value ring.** Applying a ring homomorphism entrywise to a
+/-- *The matrix torus is natural in the value ring.* Applying a ring homomorphism entrywise to a
 torus point written in a weight basis gives the torus point of the transported parameters. The
-`p ^ k`-power Frobenius is the case
-`TauCeti.UniversalEnvelopingAlgebra.map_iterateFrobenius_kostantTorusMatrix`. -/
+$`p^k`-power Frobenius is the case
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Frobenius")}`TauCeti.UniversalEnvelopingAlgebra.map_iterateFrobenius_kostantTorusMatrix`.
+-/
 -- Not `@[simp]`: `kostantTorusMatrix_apply` already simplifies the left-hand side to its
 -- diagonal form, so `simpNF` rejects this higher-level equation as not being in normal form.
 theorem map_kostantTorusMatrix {B : Type*} [CommRing B] [Algebra ℤ B] (φ : A →+* B) (s : κ → Aˣ) :
@@ -761,9 +775,9 @@ theorem kostantTorusPoints_tmul_of_isCartanWeightVector
 
 section Pinning
 
-/-- **The pinning equation for the torus and a root subgroup.** If the designated root vector `eᵢ`
-has weight `α`, then the torus point `s` conjugates the root-subgroup element with parameter `u`
-into the one with parameter `α(s) u`. -/
+/-- *The pinning equation for the torus and a root subgroup.* If the designated root vector $`e_i`
+has weight {lean}`α`, then the torus point {lean}`s` conjugates the root-subgroup element with
+parameter $`u` into the one with parameter $`\alpha(s) u`. -/
 theorem kostantTorusPoints_mul_kostantRootSubgroupPoints
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
     {i : ι} {α : κ → ℤ} (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i)
@@ -798,7 +812,7 @@ theorem kostantTorusPoints_mul_kostantRootSubgroupPoints
 variable (i : ι) {α : κ → ℤ}
 
 include e hM in
-/-- The base-changed root operator carries a basis tensor to a tensor of weight `wt x + α`, on
+/-- The base-changed root operator carries a basis tensor to a tensor of weight {lean}`wt x + α`, on
 which a torus point acts by the product of the two characters. This is the single basis-vector
 calculation behind the two intertwining statements below. -/
 private theorem kostantTorusPoints_baseChange_kostantRootOperator_tmul_basis
@@ -815,11 +829,11 @@ private theorem kostantTorusPoints_baseChange_kostantRootOperator_tmul_basis
     mul_left_comm (torusCharacter s (wt x) : A)]
 
 include e hM in
-/-- **The torus acts on the root operator through the root.** A torus point intertwines the
-base-changed root operator with itself, up to the value `α(s)` of the root.
+/-- *The torus acts on the root operator through the root.* A torus point intertwines the
+base-changed root operator with itself, up to the value $`\alpha(s)` of the root.
 
 This is the infinitesimal form of the pinning equation
-`kostantTorusPoints_conj_kostantRootSubgroupParam`. -/
+{forward}`kostantTorusPoints_conj_kostantRootSubgroupParam`. -/
 theorem kostantTorusPoints_mul_baseChange_kostantRootOperator
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
     (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i) (s : κ → Aˣ) :
@@ -835,9 +849,9 @@ theorem kostantTorusPoints_mul_baseChange_kostantRootOperator
     LinearMap.baseChange_tmul, smul_tmul', smul_eq_mul]
 
 include e hM in
-/-- **The pinning relation for the root vector**, in conjugated form: `t(s) X_α t(s)⁻¹` is
-`α(s) X_α`. It says that the tangent vector of the root subgroup lies in the `α`-weight space of
-the adjoint action of the split maximal torus. -/
+/-- *The pinning relation for the root vector*, in conjugated form: $`t(s) X_{\alpha} t(s)^{-1}` is
+$`\alpha(s) X_{\alpha}`. It says that the tangent vector of the root subgroup lies in the
+{lean}`α`-weight space of the adjoint action of the split maximal torus. -/
 theorem kostantTorusPoints_conj_kostantRootOperator
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
     (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i) (s : κ → Aˣ) :
@@ -854,9 +868,9 @@ end Pinning
 
 section Elementary
 
-/-- **The pinning equation with the parameter read in the value ring.** Conjugation by the torus
-point `s` carries the root-subgroup element `xᵢ(u)` to `xᵢ(α(s) u)`, where `α` is the weight of the
-root vector `eᵢ`. -/
+/-- *The pinning equation with the parameter read in the value ring.* Conjugation by the torus point
+{lean}`s` carries the root-subgroup element $`x_i(u)` to $`x_i(\alpha(s) u)`, where {lean}`α` is the
+weight of the root vector $`e_i`. -/
 theorem kostantTorusPoints_conj_kostantRootSubgroupParam
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
     {i : ι} {α : κ → ℤ} (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i)
@@ -870,9 +884,10 @@ theorem kostantTorusPoints_conj_kostantRootSubgroupParam
   refine kostantTorusPoints_mul_kostantRootSubgroupPoints e h ρ M hM b wt hwt hα hnil s _ _ ?_
   simp
 
-/-- **A torus point commuting with a faithful root subgroup is killed by its root.** If the root
-vector `eᵢ` has weight `α`, the root subgroup `xᵢ` is injective over `A`, and `t(s)` commutes
-with `xᵢ(1)`, then the root character `α` takes the value one at `s`. -/
+/-- *A torus point commuting with a faithful root subgroup is killed by its root.* If the root
+vector $`e_i` has weight {lean}`α`, the root subgroup $`x_i` is injective over {lean}`A`, and
+$`t(s)` commutes with $`x_i(1)`, then the root character {lean}`α` takes the value one at {lean}`s`.
+-/
 theorem torusCharacter_eq_one_of_commute_kostantRootSubgroupParam
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
     {i : ι} {α : κ → ℤ} (hα : ∀ j, ⁅h j, e i⁆ = (α j : ℚ) • e i)
@@ -890,9 +905,9 @@ theorem torusCharacter_eq_one_of_commute_kostantRootSubgroupParam
   exact Units.ext hval.symm
 
 include e hM in
-/-- **The torus normalizes the elementary group.** Conjugation by a torus point permutes the root
-subgroups, acting on the parameter of the `i`-th one through the root `α i`, so it carries the
-group they generate onto itself. -/
+/-- *The torus normalizes the elementary group.* Conjugation by a torus point permutes the root
+subgroups, acting on the parameter of the $`i`-th one through the root $`\alpha i`, so it carries
+the group they generate onto itself. -/
 theorem map_kostantElementarySubgroup_conj_kostantTorusPoints
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V))
     (α : ι → κ → ℤ) (hα : ∀ i j, ⁅h j, e i⁆ = (α i j : ℚ) • e i)

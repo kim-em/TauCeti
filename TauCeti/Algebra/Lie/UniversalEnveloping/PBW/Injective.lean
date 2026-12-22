@@ -8,45 +8,49 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Homogeneous
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Evaluation
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré--Birkhoff--Witt theorem
 
-For a Lie algebra `L` over a commutative ring `R` that is free as an `R`-module, the canonical
+For a Lie algebra $`L` over a commutative ring $`R` that is free as an $`R`-module, the canonical
 algebra map
 
-`Sym(L) → gr U(L)`
+$`\operatorname{Sym}(L) \to gr U(L)`
 
 from the symmetric algebra to the associated graded of the PBW filtration is an isomorphism. It
-is surjective for every `L`
-(`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_surjective`); this file proves
+is surjective for every $`L`
+({name}`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_surjective`); this file proves
 injectivity, the linear-independence half of the theorem.
 
 ## The argument
 
-Choose a basis `b` of `L` indexed by a linearly ordered type, and let `U(L)` act on the polynomial
-algebra `S` through the PBW representation `Module.Basis.pbwPolynomialRep` of
-`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Polynomial/Rep.lean`. Evaluating that action at `1`
-sends the PBW filtration step `Uₙ` into the polynomials of total degree at most `n`, and sends a
-word `ι(x₁) ⋯ ι(xₙ)` to the product of the linear forms `zₓ₁ ⋯ zₓₙ` up to terms of lower degree.
-Taking the degree-`n` homogeneous component therefore kills `Uₙ₋₁` and descends to a linear map
-on the `n`-th graded piece, which composed with the degree-`n` component of `Sym(L) → gr U(L)`
-is the polynomial algebra isomorphism `Sym(L) ≃ S` attached to `b`. A map with an injective
-composite is injective.
+Choose a basis $`b` of $`L` indexed by a linearly ordered type, and let $`U(L)` act on the
+polynomial algebra $`S` through the PBW representation {name}`Module.Basis.pbwPolynomialRep` of
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Polynomial.Rep`. Evaluating that action at $`1`
+sends the PBW filtration step $`U_n` into the polynomials of total degree at most $`n`, and sends a
+word $`\iota(x_1) \cdots \iota(x_n)` to the product of the linear forms $`z_{x1} \cdots z_{xn}` up
+to terms of lower degree. Taking the degree-$`n` homogeneous component therefore kills $`U_{n-1}`
+and descends to a linear map on the $`n`-th graded piece, which composed with the degree-$`n`
+component of $`\operatorname{Sym}(L) \to gr U(L)` is the polynomial algebra isomorphism
+$`\operatorname{Sym}(L) \simeq S` attached to $`b`. A map with an injective composite is injective.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousComponentMap_injective`: every degreewise
-  component of the canonical map is injective.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_injective`: the canonical map
-  `Sym(L) → gr U(L)` is injective.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`: **the Poincaré--Birkhoff--Witt
-  theorem**, the algebra isomorphism `Sym(L) ≃ₐ[R] gr U(L)` for free `L`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousComponentMap_injective`: every
+  degreewise component of the canonical map is injective.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedMap_injective`: the canonical map
+  $`\operatorname{Sym}(L) \to gr U(L)` is injective.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`: *the
+  Poincaré--Birkhoff--Witt theorem*, the algebra isomorphism
+  $`\operatorname{Sym}(L) \simeq_{\mathrm{alg}[R]} \operatorname{gr} U(L)` for free $`L`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section
@@ -90,8 +94,8 @@ private theorem pbwEval_mem {n : ℕ} {a : U} (ha : a ∈ pbwFiltration R L n) :
       restrictTotalDegree_mono ι R hl (pbwEval_prod_mem b l)
   exact this ha
 
-/-- A word of length `n + 1` evaluates to the product of its linear forms, up to total degree at
-most `n`. -/
+/-- A word of length $`n + 1` evaluates to the product of its linear forms, up to total degree at
+most $`n`. -/
 private theorem pbwEval_prod_sub_mem (x : L) (l : List L) :
     b.pbwEval ((x :: l).map (_root_.UniversalEnvelopingAlgebra.ι R)).prod -
         ((x :: l).map (b.constr R X)).prod ∈ restrictTotalDegree ι R l.length := by
@@ -110,9 +114,9 @@ private theorem pbwEval_prod_sub_mem (x : L) (l : List L) :
         (b.constr_X_mul_mem_restrictTotalDegree x (ih y))
       rwa [mul_sub, sub_add_sub_cancel] at h
 
-/-- The degree-`n` homogeneous component of the evaluation, as a linear map on the `n`-th PBW
-graded piece. It kills the preceding filtration step because the evaluation sends it into total
-degree less than `n`. -/
+/-- The degree-{lean}`n` homogeneous component of the evaluation, as a linear map on the
+{lean}`n`-th PBW graded piece. It kills the preceding filtration step because the evaluation sends
+it into total degree less than {lean}`n`. -/
 private noncomputable def pbwBasisSymbol (n : ℕ) : PBWGradedPiece R L n →ₗ[R] MvPolynomial ι R :=
   (previousRestricted (_root_.UniversalEnvelopingAlgebra.ι R (L := L)).toLinearMap n).liftQ
     (homogeneousComponent n ∘ₗ b.pbwEval ∘ₗ
@@ -157,8 +161,8 @@ private theorem pbwBasisSymbol_mk_prod (l : List L) :
           (pbwEval_prod_sub_mem b x l))), zero_add, ← hprod,
         homogeneousComponent_of_mem hhom, ite_eq_left rfl]
 
-/-- The degree-`n` basis symbol is a left inverse of the degree-`n` component of the canonical
-map, up to the polynomial algebra isomorphism attached to `b`. -/
+/-- The degree-{lean}`n` basis symbol is a left inverse of the degree-{lean}`n` component of the
+canonical map, up to the polynomial algebra isomorphism attached to {lean}`b`. -/
 private theorem pbwBasisSymbol_pbwHomogeneousComponentMap (n : ℕ)
     (p : homogeneousSubmodule R L n) :
     pbwBasisSymbol b n (pbwHomogeneousComponentMap R L n p) =
@@ -192,25 +196,26 @@ end Basis
 
 variable [Module.Free R L]
 
-/-- Every degreewise component of the canonical map `Sym(L) → gr U(L)` is injective when `L` is a
-free module. -/
+/-- Every degreewise component of the canonical map $`\operatorname{Sym}(L) \to gr U(L)` is
+injective when {lean}`L` is a free module. -/
 theorem pbwHomogeneousComponentMap_injective (n : ℕ) :
     Function.Injective (pbwHomogeneousComponentMap R L n) :=
   letI : LinearOrder (Module.Free.ChooseBasisIndex R L) := IsWellOrder.linearOrder WellOrderingRel
   pbwHomogeneousComponentMap_injective_of_basis (Module.Free.chooseBasis R L) n
 
-/-- **The linear-independence half of the Poincaré--Birkhoff--Witt theorem.** The canonical map
-`Sym(L) → gr U(L)` is injective when `L` is a free module. -/
+/-- *The linear-independence half of the Poincaré--Birkhoff--Witt theorem.* The canonical map
+$`\operatorname{Sym}(L) \to gr U(L)` is injective when {lean}`L` is a free module. -/
 theorem pbwAssociatedGradedMap_injective : Function.Injective (pbwAssociatedGradedMap R L) :=
   (pbwAssociatedGradedMap_injective_iff R L).2 (pbwHomogeneousComponentMap_injective R L)
 
-/-- The canonical map `Sym(L) → gr U(L)` is bijective when `L` is a free module. -/
+/-- The canonical map $`\operatorname{Sym}(L) \to gr U(L)` is bijective when {lean}`L` is a free
+module. -/
 theorem pbwAssociatedGradedMap_bijective : Function.Bijective (pbwAssociatedGradedMap R L) :=
   ⟨pbwAssociatedGradedMap_injective R L, pbwAssociatedGradedMap_surjective R L⟩
 
-/-- **The Poincaré--Birkhoff--Witt theorem.** For a Lie algebra that is free as a module, the
+/-- *The Poincaré--Birkhoff--Witt theorem.* For a Lie algebra that is free as a module, the
 symmetric algebra is isomorphic to the associated graded of the PBW filtration of the enveloping
-algebra, by the algebra map sending `x ∈ L` to the degree-one class of `ι(x)`. -/
+algebra, by the algebra map sending $`x \in L` to the degree-one class of $`\iota(x)`. -/
 noncomputable def pbwAssociatedGradedEquiv : SymmetricAlgebra R L ≃ₐ[R] PBWAssociatedGraded R L :=
   AlgEquiv.ofBijective (pbwAssociatedGradedMap R L) (pbwAssociatedGradedMap_bijective R L)
 

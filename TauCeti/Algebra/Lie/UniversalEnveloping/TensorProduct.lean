@@ -10,16 +10,18 @@ public import TauCeti.Algebra.Bialgebra.Module.TensorProduct
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Bialgebra
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 
+set_option doc.verso true
+
 /-!
 # Enveloping actions on tensor products
 
-The enveloping action of the diagonal Lie action on a tensor product is the coproduct
-representation `BialgebraModule.tensorAction`. This comparison allows integral coproduct
-formulas to control tensor products of Lie representations.
+The enveloping action of the diagonal Lie action on a tensor product is the coproduct representation
+{name (full := TauCeti.BialgebraModule.tensorAction)}`BialgebraModule.tensorAction`. This comparison
+allows integral coproduct formulas to control tensor products of Lie representations.
 
 The constructions being compared are Mathlib's Lie tensor product and the coproduct module
-construction in `TauCeti.Algebra.Bialgebra.Module.TensorProduct`. See Humphreys,
-*Introduction to Lie Algebras and Representation Theory*, §17.
+construction in {module}`TauCeti.Algebra.Bialgebra.Module.TensorProduct`. See Humphreys,
+_Introduction to Lie Algebras and Representation Theory_, §17.
 -/
 
 public section

@@ -11,39 +11,46 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.CartanBasis
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Generation
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Serre.Relations
 import TauCeti.LinearAlgebra.Matrix.Cartan.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Lie algebra basis for the split odd orthogonal Lie algebra
 
 The diagonal Cartan and the Bourbaki-numbered simple-root matrices of the split odd orthogonal Lie
-algebra `LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K` form a `LieAlgebra.Basis`. Its Cartan matrix
-is the type-`B` Cartan matrix `CartanMatrix.B (n + 1)`, the terminal node `Fin.last n` being the
-short simple root `εₙ`; its Cartan generators are the simple coroots, and its raising and lowering
-generators are the positive and negative simple-root matrices.
+algebra {name}`LieAlgebra.Orthogonal.typeB` of $`\operatorname{Fin}(n + 1)` over $`K` form a
+{name}`LieAlgebra.Basis`. Its Cartan matrix is the type-$`B` Cartan matrix
+{forward_lean}`CartanMatrix.B (n + 1)`, the terminal node {forward_lean}`Fin.last n` being the short
+simple root $`\varepsilon_n`; its Cartan generators are the simple coroots, and its raising and
+lowering generators are the positive and negative simple-root matrices.
 
 This package makes the concrete matrix realization available to the generic Lie-basis API. The
-numbered generators lie in the simple-root spaces (`TauCeti.lieBasis_e_mem_rootSpace` and
-`TauCeti.lieBasis_f_mem_rootSpace`), in characteristic zero the Cartan action is triangularizable
-(`LieAlgebra.Basis.isTriangularizable`), and the basis dual to the simple coroots
-`LieAlgebra.Basis.cartanBasis` is the basis of fundamental weights. Over a field of characteristic
-zero, once the Killing form is known to be nondegenerate, the generic results also describe the
-compatible Borel subalgebra
-(`LieAlgebra.Basis.borelSubalgebra_eq_sup_lieSpan_e`) and reduce highest-weight vectors to
-annihilation by the raising generators (`LieAlgebra.Basis.isHighestWeightVector_iff_forall_e`).
+numbered generators lie in the simple-root spaces ({name}`TauCeti.lieBasis_e_mem_rootSpace` and
+{name}`TauCeti.lieBasis_f_mem_rootSpace`), in characteristic zero the Cartan action is
+triangularizable ({name}`LieAlgebra.Basis.isTriangularizable`), and the basis dual to the simple
+coroots {name}`LieAlgebra.Basis.cartanBasis` is the basis of fundamental weights. Over a field of
+characteristic zero, once the Killing form is known to be nondegenerate, the generic results also
+describe the compatible Borel subalgebra
+({name (scope := "TauCeti.Algebra.Lie.Basis.Borel")}`LieAlgebra.Basis.borelSubalgebra_eq_sup_lieSpan_e`)
+and reduce highest-weight vectors to annihilation by the raising generators
+({name (scope := "TauCeti.Algebra.Lie.HighestWeight.Basis")}`LieAlgebra.Basis.isHighestWeightVector_iff_forall_e`).
 
 ## Main declarations
 
-* `TauCeti.typeBLieBasis`: the standard type-`Bₙ₊₁` Lie algebra basis.
-* `TauCeti.typeBLieBasis_A`: its Cartan matrix is `CartanMatrix.B (n + 1)`.
-* `TauCeti.typeBLieBasis_h`, `TauCeti.typeBLieBasis_e` and `TauCeti.typeBLieBasis_f`: its
-  generators are the numbered simple coroots and simple-root matrices.
+* {forward}`TauCeti.typeBLieBasis`: the standard type-$`B_{n+1}` Lie algebra basis.
+* {forward}`TauCeti.typeBLieBasis_A`: its Cartan matrix is {forward_lean}`CartanMatrix.B (n + 1)`.
+* {forward}`TauCeti.typeBLieBasis_h`, {forward}`TauCeti.typeBLieBasis_e` and
+  {forward}`TauCeti.typeBLieBasis_f`: its generators are the numbered simple coroots and simple-root
+  matrices.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Plate II.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§12--14.
-* The construction follows the split type-`D` Lie algebra basis `TauCeti.TypeDStd.lieBasis` in
-  `TauCeti/Algebra/Lie/Orthogonal/TypeD/Basis.lean`.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Plate II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§12--14.
+* The construction follows the split type-$`D` Lie algebra basis
+  {name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeD.Basis")}`TauCeti.TypeDStd.lieBasis` in
+  {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.Basis`.
 -/
 
 public section
@@ -52,10 +59,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NeZero (2 : K)]
 
-/-- The standard Chevalley-style basis of the split odd orthogonal Lie algebra of type `Bₙ₊₁`,
+/-- The standard Chevalley-style basis of the split odd orthogonal Lie algebra of type $`B_{n+1}`,
 on the diagonal Cartan.
 
-The Cartan matrix and the generators use Bourbaki's numbering, the terminal node `Fin.last n`
+The Cartan matrix and the generators use Bourbaki's numbering, the terminal node {lean}`Fin.last n`
 being the short simple root. -/
 noncomputable def typeBLieBasis (n : ℕ) :
     LieAlgebra.Basis (Fin (n + 1)) (typeBDiagonalCartan K (Fin (n + 1))) where
@@ -83,23 +90,23 @@ noncomputable def typeBLieBasis (n : ℕ) :
 
 variable (n : ℕ)
 
-/-- The Cartan matrix of the standard split type-`B` basis is `CartanMatrix.B (n + 1)`. -/
+/-- The Cartan matrix of the standard split type-$`B` basis is {lean}`CartanMatrix.B (n + 1)`. -/
 @[simp]
 theorem typeBLieBasis_A : (typeBLieBasis (K := K) n).A = CartanMatrix.B (n + 1) := (rfl)
 
-/-- The Cartan generators of the standard split type-`B` basis are the numbered simple
+/-- The Cartan generators of the standard split type-$`B` basis are the numbered simple
 coroots. -/
 @[simp]
 theorem typeBLieBasis_h (i : Fin (n + 1)) :
     (typeBLieBasis (K := K) n).h i = typeBSimpleCorootGenerator i := (rfl)
 
-/-- The raising generators of the standard split type-`B` basis are the positive simple-root
+/-- The raising generators of the standard split type-$`B` basis are the positive simple-root
 generators. -/
 @[simp]
 theorem typeBLieBasis_e (i : Fin (n + 1)) :
     (typeBLieBasis (K := K) n).e i = typeBSimpleRootGenerator i := (rfl)
 
-/-- The lowering generators of the standard split type-`B` basis are the negative simple-root
+/-- The lowering generators of the standard split type-$`B` basis are the negative simple-root
 generators. -/
 @[simp]
 theorem typeBLieBasis_f (i : Fin (n + 1)) :

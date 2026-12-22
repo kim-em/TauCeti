@@ -9,22 +9,24 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Abelian
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Augmentation.Basic
 import Mathlib.RingTheory.Finiteness.Prod
 
+set_option doc.verso true
+
 /-!
 # The first augmentation quotient of an abelian enveloping algebra
 
-For an abelian Lie algebra `L` over a commutative ring `R`, the quotient of `U(L)` by the
-square of its augmentation ideal is canonically the trivial square-zero extension `R ⊕ L`.
+For an abelian Lie algebra $`L` over a commutative ring $`R`, the quotient of $`U(L)` by the
+square of its augmentation ideal is canonically the trivial square-zero extension $`R \oplus L`.
 The comparison sends scalars to the first summand and Lie generators to the second.
 In particular this quotient retains every Lie generator, without freeness or characteristic
-assumptions. Its left-multiplication action is the faithful square-zero action on `R × L`.
+assumptions. Its left-multiplication action is the faithful square-zero action on $`R \times L`.
 
 The construction uses the existing identification of an abelian enveloping algebra with its
-symmetric algebra, and Mathlib's `TrivSqZeroExt.liftEquivOfComm` for the inverse map.
+symmetric algebra, and Mathlib's {name}`TrivSqZeroExt.liftEquivOfComm` for the inverse map.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2,
   for faithful nilpotent representations from augmentation quotients.
 -/
 
@@ -115,7 +117,7 @@ theorem augmentationSqEquiv_mk_ι (x : L) :
   simp only [augmentationSqEquiv, AlgEquiv.ofAlgHom_apply, quotientToSquareZero_mk,
     toSquareZero_ι]
 
-/-- The generator computation in the normal form used by `simp`. -/
+/-- The generator computation in the normal form used by {tactic}`simp`. -/
 @[simp]
 theorem augmentationSqEquiv_mk_ι' (x : L) :
     augmentationSqEquiv R L (Ideal.Quotient.mk (I ^ 2)
@@ -176,8 +178,8 @@ instance instModuleFiniteQuotientAugmentationSq [Module.Finite R L] : Module.Fin
 variable (K : Type u) [Field K] (A : Type v) [LieRing A] [LieAlgebra K A]
   [IsLieAbelian A] [FiniteDimensional K A]
 
-/-- The first augmentation quotient of an `n`-dimensional abelian Lie algebra has dimension
-`n + 1`: its coordinates are one scalar and one Lie-algebra element. -/
+/-- The first augmentation quotient of an $`n`-dimensional abelian Lie algebra has dimension
+$`n + 1`: its coordinates are one scalar and one Lie-algebra element. -/
 theorem finrank_quotient_augmentation_sq :
     Module.finrank K (_root_.UniversalEnvelopingAlgebra K A ⧸
       (HopfIdeal.augmentation K (_root_.UniversalEnvelopingAlgebra K A)).toIdeal ^ 2) =

@@ -11,6 +11,8 @@ import TauCeti.Algebra.Lie.Orthogonal.Basic
 import TauCeti.Algebra.Lie.SkewAdjoint.BlockDiagonal
 import TauCeti.Algebra.Lie.SkewAdjoint.Compression
 
+set_option doc.verso true
+
 /-!
 # Restriction and extension for the type-D graph involution
 
@@ -60,7 +62,7 @@ private theorem typeDGraphExtension_mem (Y : typeB {i : I // i ≠ c} A) :
     (typeDGraphInclusion_transpose_mul_form c A).symm Y.property
 
 /-- The compression of a native even orthogonal operator to the anti-invariant line vanishes:
-the line has the regular norm `-2`, so its skew-adjoint Lie algebra is zero. -/
+the line has the regular norm $`-2`, so its skew-adjoint Lie algebra is zero. -/
 private theorem typeDGraphAntiProjection_mul_mul_antiInclusion (X : typeD I A) :
     typeDGraphAntiProjection c A * X.val * typeDGraphAntiInclusion c A = 0 := by
   have hmem := mul_mul_mem_skewAdjointMatricesLieSubalgebra

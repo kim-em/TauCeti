@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Center.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The associated graded algebra of the enveloping centre
 
 The associated graded of the centre, with the filtration induced from the enveloping algebra, is
 realized by its homogeneous PBW symbols inside the ambient associated graded algebra.
-When `L` is free and every factorial is a unit in the base ring, the PBW isomorphism identifies
+When $`L` is free and every factorial is a unit in the base ring, the PBW isomorphism identifies
 it with the Lie invariants in the symmetric algebra. This identification is canonical and agrees
 in each degree with the symbol comparison for the successive quotients of the centre filtration.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGraded`: the algebra of central symbols.
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWTotalSymbolEquiv`: its direct sum decomposition.
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGradedInvariantIso`: its canonical
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGraded`: the algebra of central
+  symbols.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWTotalSymbolEquiv`: its direct sum
+  decomposition.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGradedInvariantIso`: its canonical
   algebra isomorphism to the Lie invariants.
 -/
 
@@ -43,7 +48,8 @@ local notation "Z" => Subalgebra.center R U
 def centerPBWSymbol (n : ℕ) : CenterPBWGradedPiece R L n →ₗ[R] PBWAssociatedGraded R L :=
   (DirectSum.lof R ℕ (PBWGradedPiece R L) n).comp (centerPBWGradedToPBWGraded R L n)
 
-/-- A homogeneous central symbol is the degree-`n` component given by the degreewise symbol. -/
+/-- A homogeneous central symbol is the degree-{lean}`n` component given by the degreewise symbol.
+-/
 theorem centerPBWSymbol_apply (n : ℕ) (z : CenterPBWGradedPiece R L n) :
     centerPBWSymbol R L n z =
       DirectSum.of (PBWGradedPiece R L) n (centerPBWGradedToPBWGraded R L n z) := by

@@ -8,19 +8,21 @@ module
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
 public import TauCeti.LinearAlgebra.Matrix.UnipotentCommutator
 
+set_option doc.verso true
+
 /-!
 # Adjacent-root nested commutators for minuscule weight tables
 
 The square-zero matrices of a minuscule weight table satisfy the nested Chevalley commutator
-identity over every commutative ring at nodes whose two Cartan entries are `-1`.
+identity over every commutative ring at nodes whose two Cartan entries are $`-1`.
 The raising and lowering forms below apply to any units with the specified matrix values.
 
 The argument is extracted from the adjacent-root calculation in
-`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
 -/
 
 public section

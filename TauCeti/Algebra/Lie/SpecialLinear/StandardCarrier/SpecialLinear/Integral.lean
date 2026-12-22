@@ -11,17 +11,19 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.RootSubgroup.Basic
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.AllRootSubgroups.Basic
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.SpecialLinear
 
+set_option doc.verso true
+
 /-!
 # Integral comparison of the type A carrier with the special linear group
 
-The full-weight type `A_r` Kostant carrier has exactly the determinant-one defining ideal
-already over `ℤ`. To descend the known equality over an algebraic closure of `ℚ`, we use
-flatness of the smooth special-linear coordinate algebra. No flatness assumption on the
-Kostant carrier is needed.
+The full-weight type $`A_r` Kostant carrier has exactly the determinant-one defining ideal already
+over $`\mathbb{Z}`. To descend the known equality over an algebraic closure of $`\mathbb{Q}`, we use
+flatness of the smooth special-linear coordinate algebra. No flatness assumption on the Kostant
+carrier is needed.
 
 The resulting coordinate Hopf isomorphism preserves every pair-indexed root map and transfers
 smoothness to the integral carrier. These are the inputs for its stored pinning in
-`StandardCarrier.SpecialLinear.Pinning`.
+the module on the special linear pinning.
 -/
 
 public section
@@ -37,8 +39,8 @@ attribute [local instance high] Algebra.toModule
 
 variable (r : ℕ)
 
-/-- The full-weight type `A_r` carrier is cut out by the determinant-one equation over `ℤ`,
-including rank zero. -/
+/-- The full-weight type $`A_r` carrier is cut out by the determinant-one equation over
+$`\mathbb{Z}`, including rank zero. -/
 theorem definingIdeal_eq_specialLinearDefiningHopfIdeal :
     definingIdeal r = SpecialLinear.definingHopfIdeal ℤ (r + 1) := by
   apply le_antisymm

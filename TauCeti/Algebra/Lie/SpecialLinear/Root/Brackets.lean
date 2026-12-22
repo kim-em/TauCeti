@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.SpecialLinear.Root.Basis
 
+set_option doc.verso true
+
 /-!
 # Brackets of signed special linear root vectors
 
@@ -82,7 +84,7 @@ theorem lie_specialLinearCoroot_signedRoot
   rw [lie_single_of_mem_diagonalCartan (mem_diagonalCartan_iff_isDiag.mpr hd)]
   simp [specialLinearCorootBasis_apply, val_singleSubSingle, Matrix.single_apply]
 
-/-- Opposite roots on `[i, j]` bracket to `(-1) ^ (j.val - i.val)` times the sum
+/-- Opposite roots on $`[i, j]` bracket to {lean}`(-1) ^ (j.val - i.val)` times the sum
 of its simple coroots. The displayed coefficient is the product of the two root signs. -/
 theorem lie_specialLinearSignedRoot_interval (i j : Fin r) (hij : i ≤ j) :
     ⁅specialLinearSignedRoot r A i.castSucc j.succ
@@ -95,7 +97,7 @@ theorem lie_specialLinearSignedRoot_interval (i j : Fin r) (hij : i ≤ j) :
   rw [lie_specialLinearSignedRoot_reverse, sum_Icc_specialLinearCoroot r A i j hij]
 
 /-- Reversing the two roots negates the signed interval-coroot expansion, whose coefficient
-is `(-1) ^ (j.val - i.val)`. -/
+is {lean}`(-1) ^ (j.val - i.val)`. -/
 theorem lie_specialLinearSignedRoot_interval_reverse (i j : Fin r) (hij : i ≤ j) :
     ⁅specialLinearSignedRoot r A j.succ i.castSucc
         (show i.castSucc < j.succ from Nat.lt_succ_of_le hij).ne',

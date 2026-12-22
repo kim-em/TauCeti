@@ -6,6 +6,8 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Basic
+
+set_option doc.verso true
 public import
   TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.RootInToral
 
@@ -33,9 +35,9 @@ criterion then makes the coordinate-ring homomorphism surjective.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Linear Algebraic Groups*, Section 26.
-* R. W. Carter, *Simple Groups of Lie Type*, Sections 4.4 and 7.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Linear Algebraic Groups_, Section 26.
+* R. W. Carter, _Simple Groups of Lie Type_, Sections 4.4 and 7.1.
 * `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.ClosedRootSubgroup`, for the corresponding
   type-`D` closed-root-subgroup construction.
 -/

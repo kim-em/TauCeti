@@ -6,68 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PBW symbols of central elements
 
-Restrict the PBW filtration of `U(L)` to its centre `Z(U(L))`: the `n`-th step
-`TauCeti.UniversalEnvelopingAlgebra.centerPBWFiltration R L n` consists of the central elements
-of PBW degree at most `n`, and `TauCeti.UniversalEnvelopingAlgebra.CenterPBWGradedPiece R L n` is
-the quotient by the central elements of degree below `n`. Taking PBW symbols embeds this quotient
-in the graded piece `gr_n U(L)` (`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedToPBWGraded`).
+Restrict the PBW filtration of $`U(L)` to its centre $`Z(U(L))`: the $`n`-th step
+{forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWFiltration` applied to $`R`, $`L` and $`n`
+consists of the central elements of PBW degree at most $`n`, and
+{forward}`TauCeti.UniversalEnvelopingAlgebra.CenterPBWGradedPiece` applied to $`R`, $`L` and
+$`n` is the quotient by the central elements of degree below $`n`. Taking PBW symbols embeds
+this quotient in the graded piece
+$`gr_n U(L)` ({forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedToPBWGraded`).
 
-This file identifies the image. For `L` free over `R` and `n!` a unit in `R`, the PBW
-theorem reads `gr_n U(L)` as the homogeneous component `S^n(L)`, and the symbols of the central
-elements of degree `n` are exactly the homogeneous Lie invariants `S^n(L)^L`. This gives the
+This file identifies the image. For $`L` free over $`R` and $`n!` a unit in $`R`, the PBW
+theorem reads $`gr_n U(L)` as the homogeneous component $`S^n(L)`, and the symbols of the central
+elements of degree $`n` are exactly the homogeneous Lie invariants $`S^n(L)^L`. This gives the
 linear isomorphism
 
-`Z_n / Z_{n-1} ≃ S^n(L)^L`
+$`Z_n / Z_{n-1} \simeq S^n(L)^L`
 
-(`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso`), compatible with the PBW
-symbol and inverted by symmetrization. This is the graded comparison between `Z(U(L))` and
-`S(L)^L` that, combined with Chevalley's restriction theorem, drives the degree induction in the
+({forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso`), compatible with the PBW
+symbol and inverted by symmetrization. This is the graded comparison between $`Z(U(L))` and
+$`S(L)^L` that, combined with Chevalley's restriction theorem, drives the degree induction in the
 proof of the Harish-Chandra isomorphism.
 
 The two inclusions are proved as follows.
 
-* An invariant `p ∈ S^n(L)^L` is the symbol of its symmetrization, which is central
-  (`TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousSymmetrization_mem_center`).
-* Conversely let `z` be central of degree `n` with symbol `p ∈ S^n(L)`, so that `z` and the
-  symmetrization `sym p` differ by an element of lower degree. Symmetrization intertwines the
-  adjoint actions, so for `x ∈ L` the symmetrization of `x • p` is
-  `⁅ι x, sym p⁆ = ⁅ι x, sym p - z⁆`, and bracketing with `ι x` does not raise the degree. Hence
-  `sym (x • p)` has degree below `n`, its symbol `x • p` vanishes, and `p` is invariant
-  (`TauCeti.UniversalEnvelopingAlgebra.mem_lieInvariants_of_pbwHomogeneousComponentMap_eq_mk`).
+* An invariant $`p \in S^n(L)^L` is the symbol of its symmetrization, which is central
+  ({name}`TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousSymmetrization_mem_center`).
+* Conversely let $`z` be central of degree $`n` with symbol $`p \in S^n(L)`, so that $`z` and the
+  symmetrization $`\operatorname{sym}(p)` differ by an element of lower degree. Symmetrization
+  intertwines the adjoint actions, so for $`x \in L` the symmetrization of $`x \cdot p` is
+  $`[\iota(x), \operatorname{sym}(p)] = [\iota(x), \operatorname{sym}(p) - z]`, and bracketing with
+  $`\iota x` does not raise the degree. Hence $`\operatorname{sym}(x \cdot p)` has degree below
+  $`n`, its symbol $`x \cdot p` vanishes, and $`p` is invariant
+  ({forward}`TauCeti.UniversalEnvelopingAlgebra.mem_lieInvariants_of_pbwHomogeneousComponentMap_eq_mk`).
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWFiltration` and
-  `TauCeti.UniversalEnvelopingAlgebra.centerPBWFiltrationPrevious`: the PBW filtration restricted
-  to the centre, and its preceding step.
-* `TauCeti.UniversalEnvelopingAlgebra.CenterPBWGradedPiece`: the successive quotients of the
-  restricted filtration.
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedToPBWGraded`: the PBW symbol of the centre.
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso`: the isomorphism with the
-  homogeneous Lie invariants `S^n(L)^L`
-  (`TauCeti.SymmetricAlgebra.homogeneousLieInvariant`).
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWFiltration` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWFiltrationPrevious`: the PBW filtration
+  restricted to the centre, and its preceding step.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.CenterPBWGradedPiece`: the successive quotients of
+  the restricted filtration.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedToPBWGraded`: the PBW symbol of the
+  centre.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso`: the isomorphism with
+  the homogeneous Lie invariants $`S^n(L)^L`
+  ({name}`TauCeti.SymmetricAlgebra.homogeneousLieInvariant`).
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWFiltration_mono` and
-  `TauCeti.UniversalEnvelopingAlgebra.iSup_centerPBWFiltration_eq_top`: the restricted filtration
-  is monotone and exhaustive.
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedToPBWGraded_injective`: the PBW symbol of
-  the centre is injective.
-* `TauCeti.UniversalEnvelopingAlgebra.mem_lieInvariants_of_pbwHomogeneousComponentMap_eq_mk`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWFiltration_mono` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.iSup_centerPBWFiltration_eq_top`: the restricted
+  filtration is monotone and exhaustive.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedToPBWGraded_injective`: the PBW symbol
+  of the centre is injective.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mem_lieInvariants_of_pbwHomogeneousComponentMap_eq_mk`:
   the symbol of a central element is a Lie invariant.
-* `TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso_symbol` and
-  `TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso_symm_apply`: the isomorphism is
-  the PBW symbol, and its inverse is symmetrization.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso_symbol` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso_symm_apply`: the
+  isomorphism is the PBW symbol, and its inverse is symmetrization.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §23.3.
-* J. Dixmier, *Enveloping Algebras*, §2.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §23.3.
+* J. Dixmier, _Enveloping Algebras_, §2.4.
 -/
 
 public section
@@ -89,35 +96,35 @@ variable (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L]
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 local notation "ι" => _root_.UniversalEnvelopingAlgebra.ι R (L := L)
 
-/-- The PBW filtration of the centre of `U(L)`: its `n`-th step consists of the central elements
-of PBW degree at most `n`. -/
+/-- The PBW filtration of the centre of $`U(L)`: its {lean}`n`-th step consists of the central
+elements of PBW degree at most {lean}`n`. -/
 def centerPBWFiltration (n : ℕ) : Submodule R (Subalgebra.center R U) :=
   (pbwFiltration R L n).comap (Subalgebra.center R U).val.toLinearMap
 
-/-- The step preceding degree `n` in the PBW filtration of the centre: the central elements of PBW
-degree strictly below `n`. -/
+/-- The step preceding degree {lean}`n` in the PBW filtration of the centre: the central elements of
+PBW degree strictly below {lean}`n`. -/
 def centerPBWFiltrationPrevious (n : ℕ) : Submodule R (Subalgebra.center R U) :=
   (pbwFiltrationPrevious R L n).comap (Subalgebra.center R U).val.toLinearMap
 
 variable {R L} in
-/-- A central element lies in the `n`-th step of the centre exactly when it has PBW degree at most
-`n` in `U(L)`. -/
+/-- A central element lies in the {lean}`n`-th step of the centre exactly when it has PBW degree at
+most {lean}`n` in $`U(L)`. -/
 @[simp]
 theorem mem_centerPBWFiltration {n : ℕ} {z : Subalgebra.center R U} :
     z ∈ centerPBWFiltration R L n ↔ (z : U) ∈ pbwFiltration R L n :=
   Iff.rfl
 
 variable {R L} in
-/-- A central element lies in the step of the centre preceding degree `n` exactly when it has PBW
-degree below `n` in `U(L)`. -/
+/-- A central element lies in the step of the centre preceding degree {lean}`n` exactly when it has
+PBW degree below {lean}`n` in $`U(L)`. -/
 @[simp]
 theorem mem_centerPBWFiltrationPrevious {n : ℕ} {z : Subalgebra.center R U} :
     z ∈ centerPBWFiltrationPrevious R L n ↔ (z : U) ∈ pbwFiltrationPrevious R L n :=
   Iff.rfl
 
 variable {R L} in
-/-- A central element of PBW degree at most `n` lies in the `n`-th step of the word filtration of
-`U(L)`. -/
+/-- A central element of PBW degree at most {lean}`n` lies in the {lean}`n`-th step of the word
+filtration of $`U(L)`. -/
 theorem coe_mem_wordFiltration_of_mem_centerPBWFiltration {n : ℕ} {z : Subalgebra.center R U}
     (hz : z ∈ centerPBWFiltration R L n) : (z : U) ∈ wordFiltration (ι).toLinearMap n := by
   rw [← pbwFiltration_def]
@@ -152,13 +159,13 @@ theorem centerPBWFiltrationPrevious_succ (n : ℕ) :
   ext z
   simp
 
-/-- The degree-`n` successive quotient of the PBW filtration of the centre of `U(L)`. -/
+/-- The degree-{lean}`n` successive quotient of the PBW filtration of the centre of $`U(L)`. -/
 abbrev CenterPBWGradedPiece (n : ℕ) : Type max u v :=
   centerPBWFiltration R L n ⧸
     (centerPBWFiltrationPrevious R L n).submoduleOf (centerPBWFiltration R L n)
 
-/-- **The PBW symbol of the centre**: the class of a central element of degree at most `n` in the
-degree-`n` graded piece of `U(L)`. -/
+/-- *The PBW symbol of the centre*: the class of a central element of degree at most {lean}`n` in
+the degree-{lean}`n` graded piece of $`U(L)`. -/
 noncomputable def centerPBWGradedToPBWGraded (n : ℕ) :
     CenterPBWGradedPiece R L n →ₗ[R] PBWGradedPiece R L n :=
   Submodule.mapQ _ _
@@ -177,8 +184,8 @@ theorem centerPBWGradedToPBWGraded_mk {n : ℕ} (z : centerPBWFiltration R L n) 
         coe_mem_wordFiltration_of_mem_centerPBWFiltration z.property⟩ :=
   (rfl)
 
-/-- **The PBW symbol of the centre is injective**: a central element of degree at most `n` whose
-degree-`n` symbol vanishes has degree below `n`. -/
+/-- *The PBW symbol of the centre is injective*: a central element of degree at most {lean}`n` whose
+degree-{lean}`n` symbol vanishes has degree below {lean}`n`. -/
 theorem centerPBWGradedToPBWGraded_injective (n : ℕ) :
     Function.Injective (centerPBWGradedToPBWGraded R L n) := by
   refine (injective_iff_map_eq_zero _).mpr fun x hx ↦ ?_
@@ -199,10 +206,10 @@ variable {R : Type u} {L : Type v} [CommRing R] [LieRing L] [LieAlgebra R L]
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 local notation "ι" => _root_.UniversalEnvelopingAlgebra.ι R (L := L)
 
-/-- **The PBW symbol of a central element is a Lie invariant.** If `z` is central of PBW degree at
-most `n` and the homogeneous polynomial `p ∈ S^n(L)` has the degree-`n` class of `z` as its PBW
-image, then `p` is killed by the adjoint action of `L`. This needs `L` free, so that `S^n(L)` embeds
-in `gr_n U(L)`, and `n!` a unit, to symmetrize. -/
+/-- *The PBW symbol of a central element is a Lie invariant.* If {lean}`z` is central of PBW degree
+at most {lean}`n` and the homogeneous polynomial $`p \in S^n(L)` has the degree-{lean}`n` class of
+{lean}`z` as its PBW image, then {lean}`p` is killed by the adjoint action of {lean}`L`. This needs
+{lean}`L` free, so that $`S^n(L)` embeds in $`gr_n U(L)`, and $`n!` a unit, to symmetrize. -/
 theorem mem_lieInvariants_of_pbwHomogeneousComponentMap_eq_mk [Module.Free R L] {n : ℕ}
     (hn : IsUnit (n.factorial : R)) {z : U} (hz : z ∈ Subalgebra.center R U)
     (hzn : z ∈ wordFiltration (ι).toLinearMap n) {p : homogeneousSubmodule R L n}
@@ -231,7 +238,8 @@ theorem mem_lieInvariants_of_pbwHomogeneousComponentMap_eq_mk [Module.Free R L] 
 
 /-! ### The centre symbols are the homogeneous invariants -/
 
-/-- The homogeneous Lie invariants of degree `n`, mapped to `gr_n U(L)` by the PBW component. -/
+/-- The homogeneous Lie invariants of degree {lean}`n`, mapped to $`gr_n U(L)` by the PBW component.
+-/
 private noncomputable def invariantToPBWGraded (n : ℕ) :
     homogeneousLieInvariant R L L n →ₗ[R] PBWGradedPiece R L n :=
   (pbwHomogeneousComponentMap R L n).comp
@@ -247,7 +255,8 @@ private theorem invariantToPBWGraded_injective [Module.Free R L] (n : ℕ) :
     Function.Injective (invariantToPBWGraded (R := R) (L := L) n) :=
   (pbwHomogeneousComponentMap_injective R L n).comp (Submodule.inclusion_injective _)
 
-/-- The symmetrization of a homogeneous invariant, as a central element of degree at most `n`. -/
+/-- The symmetrization of a homogeneous invariant, as a central element of degree at most {lean}`n`.
+-/
 private noncomputable def symmetrizationCenter {n : ℕ} (hn : IsUnit (n.factorial : R))
     (p : homogeneousLieInvariant R L L n) :
     centerPBWFiltration R L n :=
@@ -284,9 +293,9 @@ private theorem range_centerPBWGradedToPBWGraded [Module.Free R L] {n : ℕ}
 
 variable (R L)
 
-/-- **The central elements of degree `n`, modulo those of lower degree, are the homogeneous Lie
-invariants of degree `n`**, for `L` free over `R` and `n!` a unit in `R`: the isomorphism
-`Z_n / Z_{n-1} ≃ S^n(L)^L` taking a central element to its PBW symbol. -/
+/-- *The central elements of degree {lean}`n`, modulo those of lower degree, are the homogeneous Lie
+invariants of degree {lean}`n`*, for {lean}`L` free over {lean}`R` and $`n!` a unit in {lean}`R`:
+the isomorphism $`Z_n / Z_{n-1} \simeq S^n(L)^L` taking a central element to its PBW symbol. -/
 noncomputable def centerPBWGradedInvariantIso [Module.Free R L] (n : ℕ)
     (hn : IsUnit (n.factorial : R)) :
     CenterPBWGradedPiece R L n ≃ₗ[R] homogeneousLieInvariant R L L n :=
@@ -294,8 +303,9 @@ noncomputable def centerPBWGradedInvariantIso [Module.Free R L] (n : ℕ)
     (LinearEquiv.ofEq _ _ (range_centerPBWGradedToPBWGraded hn)).trans
       (LinearEquiv.ofInjective _ (invariantToPBWGraded_injective n)).symm
 
-/-- **The isomorphism `Z_n / Z_{n-1} ≃ S^n(L)^L` is the PBW symbol**: the PBW image of the
-invariant attached to a class of central elements is the degree-`n` class of those elements. -/
+/-- *The isomorphism $`Z_n / Z_{n-1} \simeq S^n(L)^L` is the PBW symbol*: the PBW image of the
+invariant attached to a class of central elements is the degree-{lean}`n` class of those elements.
+-/
 theorem centerPBWGradedInvariantIso_symbol [Module.Free R L] (n : ℕ)
     (hn : IsUnit (n.factorial : R)) (z : CenterPBWGradedPiece R L n) :
     centerPBWGradedToPBWGraded R L n z =
@@ -308,7 +318,7 @@ theorem centerPBWGradedInvariantIso_symbol [Module.Free R L] (n : ℕ)
   simp only [centerPBWGradedInvariantIso, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
     LinearEquiv.coe_ofEq_apply, LinearEquiv.ofInjective_apply]
 
-/-- **The inverse of `Z_n / Z_{n-1} ≃ S^n(L)^L` is symmetrization**: a homogeneous invariant
+/-- *The inverse of $`Z_n / Z_{n-1} \simeq S^n(L)^L` is symmetrization*: a homogeneous invariant
 corresponds to the class of its symmetrization, which is central. -/
 theorem centerPBWGradedInvariantIso_symm_apply [Module.Free R L] (n : ℕ)
     (hn : IsUnit (n.factorial : R))

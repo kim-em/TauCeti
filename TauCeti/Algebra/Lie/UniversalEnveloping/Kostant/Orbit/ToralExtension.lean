@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Orbit.HighestWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending the toral action on a highest-weight integral orbit
 
-Let `b` be a rational Lie algebra basis and `φ` a Lie homomorphism into a possibly larger
+Let $`b` be a rational Lie algebra basis and $`\varphi` a Lie homomorphism into a possibly larger
 Lie algebra. A highest-weight vector generates an integral orbit under the simple-generator
-Kostant form of `b`. This file proves that adjoining binomial coefficients of additional toral
+Kostant form of $`b`. This file proves that adjoining binomial coefficients of additional toral
 vectors does not enlarge that orbit, provided their highest weights and their weights on the
 lowering generators are integers.
 
@@ -21,15 +24,16 @@ lattice, including central directions and toral vectors outside the integral cor
 No integral splitting of the center and derived algebra is required. The result concerns the
 simple-generator form; its comparison with an all-root form is a separate question.
 
-The main result `LieAlgebra.Basis.orbitOfRep_kostantForm_sumElim_eq` identifies the enlarged
-orbit with the original one. Consequently `fg_orbitOfRep_kostantForm_sumElim` supplies
-finite generation in a finite-dimensional representation. The weight formula and binomial
+The main result {forward}`LieAlgebra.Basis.orbitOfRep_kostantForm_sumElim_eq` identifies the
+enlarged orbit with the original one. Consequently
+{forward (full := LieAlgebra.Basis.fg_orbitOfRep_kostantForm_sumElim)}`fg_orbitOfRep_kostantForm_sumElim`
+supplies finite generation in a finite-dimensional representation. The weight formula and binomial
 stability theorem also apply without finite dimensionality.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26.2, 27.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26.2, 27.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -50,7 +54,7 @@ attribute [local instance] TauCeti.moduleNNRat
 local notation "σ" => ρ.comp (TauCeti.UniversalEnvelopingAlgebra.map ℚ φ)
 
 /-- A lowering monomial has integral weight for every additional toral direction, with shift
-obtained by adding the weights of its letters with their multiplicities. The homomorphism `φ`
+obtained by adding the weights of its letters with their multiplicities. The homomorphism {lean}`φ`
 allows the toral vectors to lie outside the source Lie algebra. -/
 theorem isCartanWeightVector_map_loweringMonomial
     (hα : ∀ i j, ⁅t j, φ (b.f i)⁆ = (α i j : ℚ) • φ (b.f i))
@@ -88,7 +92,7 @@ theorem ringChoose_apply_mem_orbitOfRep_kostantForm
 
 /-- Adjoining the binomial coefficients of integral toral directions leaves the highest-weight
 integral orbit unchanged. The enlarged Cartan family retains the original coroot operators and
-adds the specified vectors `t`; neither an integral coroot-span condition nor an integral
+adds the specified vectors {lean}`t`; neither an integral coroot-span condition nor an integral
 center/derived splitting is assumed. -/
 theorem orbitOfRep_kostantForm_sumElim_eq
     {μ : ι → ℤ} (hv : IsCartanWeightVector b.h σ μ v)

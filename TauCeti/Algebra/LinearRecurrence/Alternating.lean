@@ -12,33 +12,38 @@ public import Mathlib.Order.Monotone.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.LinearRecurrence.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The alternating rank-two recurrence
 
-For integers `b` and `c`, `TauCeti.rankTwoDenom b c x₀ x₁` is the sequence with initial values
-`x₀`, `x₁` satisfying
+For integers $`b` and $`c`, {forward_lean}`TauCeti.rankTwoDenom b c x₀ x₁` is the sequence with
+initial values $`x_0`, $`x_1` satisfying
 
-`d (n + 2) = (if Even n then b else c) * d (n + 1) - d n`,
+{forward_lean (ns := TauCeti)}`fun (b c : ℤ) (d : ℕ → ℤ) (n : ℕ) => d (n + 2) = (if Even n then b else c) * d (n + 1) - d n`,
 
-which alternates the multipliers `b` and `c`. Along alternating mutations in two directions of a
-cluster seed whose exchange matrix has entries `b` and `-c` (up to sign), the two coordinates of
+which alternates the multipliers $`b` and $`c`. Along alternating mutations in two directions of a
+cluster seed whose exchange matrix has entries $`b` and $`-c` (up to sign), the two coordinates of
 the denominator vectors follow this recurrence. Stepping by four gives the constant-coefficient
-recurrence `d (n + 4) = (b * c - 2) * d (n + 2) - d n`, so for `4 ≤ b * c` the results of
-`TauCeti.Algebra.LinearRecurrence.Monotone` apply to the even and odd subsequences.
+recurrence $`d(n + 4) = (b \cdot c - 2) \cdot d(n + 2) - d(n)`, so for $`4 \le b \cdot c` the
+results of {module}`TauCeti.Algebra.LinearRecurrence.Monotone` apply to the even and odd
+subsequences.
 
 ## Main results
 
-* `TauCeti.rankTwoDenom_add_four`: the four-step constant-coefficient recurrence.
-* `TauCeti.eq_rankTwoDenom`: every solution of the alternating recurrence is `rankTwoDenom`.
-* `TauCeti.rankTwoDenom_first_pos` and `TauCeti.rankTwoDenom_second_nonneg`: positivity of the
-  solutions starting from `(1, c)` and from `(0, 1)` when `4 ≤ b * c`.
-* `TauCeti.strictMono_rankTwoDenom_second_odd`: the odd terms of the solution starting from
-  `(0, 1)` are strictly increasing when `4 ≤ b * c`.
+* {forward}`TauCeti.rankTwoDenom_add_four`: the four-step constant-coefficient recurrence.
+* {forward}`TauCeti.eq_rankTwoDenom`: every solution of the alternating recurrence is
+  {forward (full := TauCeti.rankTwoDenom)}`rankTwoDenom`.
+* {forward}`TauCeti.rankTwoDenom_first_pos` and {forward}`TauCeti.rankTwoDenom_second_nonneg`:
+  positivity of the solutions starting from $`(1, c)` and from $`(0, 1)` when $`4 \le b \cdot c`.
+* {forward}`TauCeti.strictMono_rankTwoDenom_second_odd`: the odd terms of the solution starting from
+  $`(0, 1)` are strictly increasing when $`4 \le b \cdot c`.
 
 ## References
 
-* S. Fomin and A. Zelevinsky, *Cluster algebras II: Finite type classification*,
+* S. Fomin and A. Zelevinsky, _Cluster algebras II: Finite type classification_,
   Inventiones Mathematicae 154 (2003), §5.
 -/
 
@@ -46,8 +51,9 @@ public section
 
 namespace TauCeti
 
-/-- The integer recurrence `d_{n+2} = (if Even n then b else c) * d_{n+1} - d_n` governing the
-denominator vectors along alternating mutations in two directions. -/
+/-- The integer recurrence
+$`d_{n+2} = (\text{if } \operatorname{Even}(n) \text{ then } b \text{ else } c) \cdot d_{n+1} - d_n`
+governing the denominator vectors along alternating mutations in two directions. -/
 def rankTwoDenom (b c x₀ x₁ : ℤ) : ℕ → ℤ
   | 0 => x₀
   | 1 => x₁
@@ -69,14 +75,14 @@ theorem rankTwoDenom_add_two (b c x₀ x₁ : ℤ) (n : ℕ) :
   (rfl)
 
 /-- Stepping by four turns the alternating recurrence into a constant-coefficient linear
-recurrence with multiplier `b * c - 2`. -/
+recurrence with multiplier $`b \cdot c - 2`. -/
 theorem rankTwoDenom_add_four (b c x₀ x₁ : ℤ) (n : ℕ) :
     rankTwoDenom b c x₀ x₁ (n + 4) =
       (b * c - 2) * rankTwoDenom b c x₀ x₁ (n + 2) - rankTwoDenom b c x₀ x₁ n := by
   by_cases h : Even n <;> simp [rankTwoDenom_add_two, Nat.even_add_one, h] <;> ring
 
-/-- A sequence with the initial values `x₀`, `x₁` satisfying the alternating recurrence is
-`rankTwoDenom b c x₀ x₁`. -/
+/-- A sequence with the initial values {lean}`x₀`, {lean}`x₁` satisfying the alternating recurrence
+is {lean}`rankTwoDenom b c x₀ x₁`. -/
 theorem eq_rankTwoDenom {b c x₀ x₁ : ℤ} {f : ℕ → ℤ} (h0 : f 0 = x₀) (h1 : f 1 = x₁)
     (hrec : ∀ n, f (n + 2) = (if Even n then b else c) * f (n + 1) - f n) :
     f = rankTwoDenom b c x₀ x₁ := by
@@ -87,7 +93,7 @@ theorem eq_rankTwoDenom {b c x₀ x₁ : ℤ} {f : ℕ → ℤ} (h0 : f 0 = x₀
     | succ n ih => exact ⟨ih.2, by rw [hrec, ih.1, ih.2, rankTwoDenom_add_two]⟩
   exact funext fun n ↦ (key n).1
 
-/-- When `1 ≤ c` and `4 ≤ b * c`, the first coordinate of the rank-two denominator
+/-- When $`1 \le c` and $`4 \le b \cdot c`, the first coordinate of the rank-two denominator
 recurrence stays strictly positive. -/
 theorem rankTwoDenom_first_pos {b c : ℤ} (hc : 1 ≤ c) (hbc : 4 ≤ b * c) (n : ℕ) :
     0 < rankTwoDenom b c 1 c n := by
@@ -109,7 +115,7 @@ theorem rankTwoDenom_first_pos {b c : ℤ} (hc : 1 ≤ c) (hbc : 4 ≤ b * c) (n
   · exact (show (0 : ℤ) < c by omega).trans_le
       ((monotone_nat_of_le_succ fun m ↦ (hodd m).2) (Nat.zero_le m))
 
-/-- When `4 ≤ b * c`, the odd subsequence of the second denominator coordinate is strictly
+/-- When $`4 \le b \cdot c`, the odd subsequence of the second denominator coordinate is strictly
 increasing. -/
 theorem strictMono_rankTwoDenom_second_odd {b c : ℤ} (hbc : 4 ≤ b * c) :
     StrictMono fun m ↦ rankTwoDenom b c 0 1 (2 * m + 1) := by
@@ -122,7 +128,7 @@ theorem strictMono_rankTwoDenom_second_odd {b c : ℤ} (hbc : 4 ≤ b * c) :
     fun m ↦ rankTwoDenom_add_four b c 0 1 (2 * m + 1)
   exact strictMono_nat_of_lt_succ fun m ↦ (hstep m).2
 
-/-- When `1 ≤ b` and `4 ≤ b * c`, the second coordinate of the rank-two denominator
+/-- When $`1 \le b` and $`4 \le b \cdot c`, the second coordinate of the rank-two denominator
 recurrence stays nonnegative. -/
 theorem rankTwoDenom_second_nonneg {b c : ℤ} (hb : 1 ≤ b) (hbc : 4 ≤ b * c)
     (n : ℕ) : 0 ≤ rankTwoDenom b c 0 1 n := by

@@ -18,94 +18,109 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orthogonal Lie algebra `so(3)` and the cross product
+# The orthogonal Lie algebra $`\operatorname{so}(3)` and the cross product
 
-The skew-symmetric `3 × 3` matrices are the matrices of the maps `v ↦ u ⨯₃ v`. The **hat map**
-`u ↦ û` (`TauCeti.crossProductMatrix`, in `TauCeti.LinearAlgebra.Matrix.CrossProduct`) sends `u`
-to the matrix of this map; `û` is skew-symmetric, and the commutator of two such matrices is the
-matrix of the cross product of their vectors:
+The skew-symmetric $`3 \times 3` matrices are the matrices of the maps $`v \mapsto u \times v`. The
+*hat map* $`u \mapsto \hat{u}` ({name}`TauCeti.crossProductMatrix`, in
+{module}`TauCeti.LinearAlgebra.Matrix.CrossProduct`) sends $`u` to the matrix of this map;
+{forward_lean}`û` is skew-symmetric, and the commutator of two such matrices is the matrix of the
+cross product of their vectors:
 
-`[û, v̂] = (u ⨯₃ v)^`.
+$`[\hat{u}, \hat{v}] = \widehat{u \times v}`.
 
-When `R` has no zero divisors and `2 ≠ 0` in `R`, the hat map is a linear isomorphism
-`TauCeti.soThreeEquiv` from `R³`, with the cross product as its bracket, onto the orthogonal Lie
-algebra `so(3) = LieAlgebra.Orthogonal.so (Fin 3) R`. (In characteristic `2` a skew-symmetric
-matrix need not have zero diagonal.) Composing the dot product `n ↦ n ⬝ᵥ ·` with this isomorphism
-identifies `R³` with the dual `so(3)*` (`TauCeti.soThreeDualEquiv`): a linear functional on `so(3)`
-is `ν_n : û ↦ n ⬝ᵥ u` for a unique vector `n`.
+When $`R` has no zero divisors and $`2 \ne 0` in $`R`, the hat map is a linear isomorphism
+{forward}`TauCeti.soThreeEquiv` from $`R^3`, with the cross product as its bracket, onto the
+orthogonal Lie algebra $`\operatorname{so}(3)`, that is {name}`LieAlgebra.Orthogonal.so` applied to
+{lean}`Fin 3` and $`R`. (In characteristic $`2` a skew-symmetric matrix need not have zero
+diagonal.) Composing the dot product $`n \mapsto n \cdot (\,\cdot\,)` with this isomorphism
+identifies $`R^3` with the dual $`\operatorname{so}(3)^*` ({forward}`TauCeti.soThreeDualEquiv`): a
+linear functional on $`\operatorname{so}(3)` is $`\nu_n : \hat{u} \mapsto n \cdot u` for a unique
+vector $`n`.
 
 ## Coadjoint orbits
 
-Through these identifications the coadjoint action of `so(3)` on its dual is the infinitesimal
-rotation of `R³`:
+Through these identifications the coadjoint action of $`\operatorname{so}(3)` on its dual is the
+infinitesimal rotation of $`R^3`:
 
-`⁅ξ̂, ν_n⁆ = ν_(ξ ⨯₃ n)`
+$`[\hat{\xi}, \nu_n] = \nu_{\xi \times n}`
 
-(`TauCeti.lie_soThreeEquiv_soThreeDualEquiv`). Hence `ξ̂` stabilizes `ν_n` exactly when
-`ξ ⨯₃ n = 0`. Over a field and for `n ≠ 0` the stabilizer is the line spanned by `n̂`
-(`TauCeti.lieAnnihilator_soThreeDualEquiv_toSubmodule_eq_span_soThreeEquiv`), so the algebraic
-tangent model `so(3) ⧸ so(3)_ν` of the coadjoint orbit through `ν_n` has dimension `2`, and the
-orbit derivative `[ξ̂] ↦ ν_(ξ ⨯₃ n)` maps it onto the plane `n^⊥`
-(`TauCeti.soThreeDualEquiv_mem_range_coadjointTangentMap_iff`). Over `ℝ`, `n^⊥` is the tangent
-plane at `n` of the sphere of radius `r = ‖n‖` about the origin; this sphere is the coadjoint orbit
-of the rotation group `SO(3)` through `ν_n`
-(`TauCeti.range_specialOrthogonalCoadjointRepresentation_soThreeDualEquiv`, in
-`TauCeti.Algebra.Lie.Orthogonal.CoadjointOrbit`).
+({forward}`TauCeti.lie_soThreeEquiv_soThreeDualEquiv`). Hence $`\hat{\xi}` stabilizes $`\nu_n`
+exactly when $`\xi \times n = 0`. Over a field and for $`n \ne 0` the stabilizer is the line spanned
+by $`\hat{n}` ({forward}`TauCeti.lieAnnihilator_soThreeDualEquiv_toSubmodule_eq_span_soThreeEquiv`),
+so the algebraic tangent model $`so(3) / so(3)_{\nu}` of the coadjoint orbit through $`\nu_n` has
+dimension $`2`, and the orbit derivative $`[\hat{\xi}] \mapsto \nu_{\xi \times n}` maps it onto the
+plane $`n^\perp` ({forward}`TauCeti.soThreeDualEquiv_mem_range_coadjointTangentMap_iff`). Over
+$`\mathbb{R}`, $`n^\perp` is the tangent plane at $`n` of the sphere of radius $`r = \|n\|` about
+the origin; this sphere is the coadjoint orbit of the rotation group $`\operatorname{SO}(3)` through
+$`\nu_n`
+({name (scope := "TauCeti.Algebra.Lie.Orthogonal.CoadjointOrbit")}`TauCeti.range_specialOrthogonalCoadjointRepresentation_soThreeDualEquiv`,
+in {module -checked}`TauCeti.Algebra.Lie.Orthogonal.CoadjointOrbit`).
 
-The Kirillov–Kostant–Souriau form of `ν_n` is the triple product
+The Kirillov–Kostant–Souriau form of $`\nu_n` is the triple product
 
-`ω_n([ξ̂], [η̂]) = n ⬝ᵥ (ξ ⨯₃ η)`
+$`\omega_n([\hat{\xi}], [\hat{\eta}]) = n \cdot (\xi \times \eta)`
 
-(`TauCeti.kksForm_soThreeDualEquiv_mk`). Its value on the tangent vectors `a = ξ ⨯₃ n` and
-`b = η ⨯₃ n` compares with the area form `(n / r) ⬝ᵥ (a ⨯₃ b)` of that sphere, with its outward
-normal, by
+({forward}`TauCeti.kksForm_soThreeDualEquiv_mk`). Its value on the tangent vectors
+$`a = \xi \times n` and $`b = \eta \times n` compares with the area form
+$`(n / r) \cdot (a \times b)` of that sphere, with its outward normal, by
 
-`(n ⬝ᵥ n) ω_n([ξ̂], [η̂]) = n ⬝ᵥ (a ⨯₃ b)`
+$`(n \cdot n)\, \omega_n([\hat{\xi}], [\hat{\eta}]) = n \cdot (a \times b)`
 
-(`TauCeti.dotProduct_self_mul_kksForm_soThreeDualEquiv_mk`). So on the sphere of radius `r > 0`
-the KKS form is `1 / r` times the area form, and its total KKS area is `4πr² / r = 4πr`; that
-integral is not formalized here.
+({forward}`TauCeti.dotProduct_self_mul_kksForm_soThreeDualEquiv_mk`). So on the sphere of radius
+$`r > 0` the KKS form is $`1 / r` times the area form, and its total KKS area is
+$`4\pi r^2 / r = 4\pi r`; that integral is not formalized here.
 
 ## The invariant form
 
-Read through the hat map, the dot product is a bilinear form `B(û, v̂) = u ⬝ᵥ v` on `so(3)`
-(`TauCeti.soThreeForm`), with `B û = ν_u`. It is symmetric, nondegenerate, and invariant, since
-`⁅ξ̂, ν_n⁆ = ν_(ξ ⨯₃ n)` (`TauCeti.lieInvariant_soThreeForm`). Over `ℝ` it is an inner product
-for which the bracket has norm `1` (`TauCeti.lieBracketNorm_soThreeForm`): Lagrange's identity
-gives `|u ⨯₃ v| ≤ |u| |v|`, with equality for orthonormal `u` and `v`.
+Read through the hat map, the dot product is a bilinear form $`B(\hat{u}, \hat{v}) = u \cdot v` on
+$`\operatorname{so}(3)` ({forward}`TauCeti.soThreeForm`), with $`B(\hat{u}) = \nu_u`. It is
+symmetric, nondegenerate, and invariant, since $`[\hat{\xi}, \nu_n] = \nu_{\xi \times n}`
+({forward}`TauCeti.lieInvariant_soThreeForm`). Over $`\mathbb{R}` it is an inner product for which
+the bracket has norm $`1` ({forward}`TauCeti.lieBracketNorm_soThreeForm`): Lagrange's identity gives
+$`|u \times v| \le |u|\,|v|`, with equality for orthonormal $`u` and $`v`.
 
 ## Main definitions
 
-* `TauCeti.soThreeEquiv R`: the isomorphism `u ↦ û` from `R³` onto `so(3)`.
-* `TauCeti.soThreeDualEquiv R`: the identification of `R³` with `so(3)*` by the dot product.
-* `TauCeti.soThreeForm R`: the dot product on `so(3)`, read through the hat map.
+* {forward}`TauCeti.soThreeEquiv` $`R`: the isomorphism $`u \mapsto \hat{u}` from $`R^3` onto
+  $`\operatorname{so}(3)`.
+* {forward}`TauCeti.soThreeDualEquiv` $`R`: the identification of $`R^3` with
+  $`\operatorname{so}(3)^*` by the dot product.
+* {forward}`TauCeti.soThreeForm` $`R`: the dot product on $`\operatorname{so}(3)`, read through the
+  hat map.
 
 ## Main results
 
-* `TauCeti.lie_soThreeEquiv`: `⁅û, v̂⁆ = (u ⨯₃ v)^` in `so(3)`.
-* `TauCeti.finrank_so_three`: `so(3)` has dimension `3`.
-* `TauCeti.lie_soThreeEquiv_soThreeDualEquiv`: the coadjoint action is the rotation `n ↦ ξ ⨯₃ n`.
-* `TauCeti.lieAnnihilator_soThreeDualEquiv_toSubmodule_eq_span_soThreeEquiv`,
-  `TauCeti.lieAnnihilator_soThreeDualEquiv_eq_top_iff`: the coadjoint stabilizers.
-* `TauCeti.finrank_quotient_lieAnnihilator_soThreeDualEquiv`: nonzero coadjoint orbits are
+* {forward}`TauCeti.lie_soThreeEquiv`: $`[\hat{u}, \hat{v}] = \widehat{u \times v}` in
+  $`\operatorname{so}(3)`.
+* {forward}`TauCeti.finrank_so_three`: $`\operatorname{so}(3)` has dimension $`3`.
+* {forward}`TauCeti.lie_soThreeEquiv_soThreeDualEquiv`: the coadjoint action is the rotation
+  $`n \mapsto \xi \times n`.
+* {forward}`TauCeti.lieAnnihilator_soThreeDualEquiv_toSubmodule_eq_span_soThreeEquiv`,
+  {forward}`TauCeti.lieAnnihilator_soThreeDualEquiv_eq_top_iff`: the coadjoint stabilizers.
+* {forward}`TauCeti.finrank_quotient_lieAnnihilator_soThreeDualEquiv`: nonzero coadjoint orbits are
   two-dimensional.
-* `TauCeti.soThreeDualEquiv_mem_range_coadjointTangentMap_iff`: the orbit tangent plane at `ν_n`
-  is `n^⊥`.
-* `TauCeti.kksForm_soThreeDualEquiv_mk`, `TauCeti.dotProduct_self_mul_kksForm_soThreeDualEquiv_mk`:
-  the KKS form is the triple product, and it is `1 / ‖n‖` times the area form of the sphere.
-* `TauCeti.isSymm_soThreeForm`, `TauCeti.lieInvariant_soThreeForm`,
-  `TauCeti.separatingLeft_soThreeForm`, `TauCeti.nondegenerate_soThreeForm`: the dot product on
-  `so(3)` is a symmetric, invariant, nondegenerate form.
-* `TauCeti.lieBracketNorm_soThreeForm`: for the dot product, the bracket of `so(3)` has norm `1`.
+* {forward}`TauCeti.soThreeDualEquiv_mem_range_coadjointTangentMap_iff`: the orbit tangent plane at
+  $`\nu_n` is $`n^\perp`.
+* {forward}`TauCeti.kksForm_soThreeDualEquiv_mk`,
+  {forward}`TauCeti.dotProduct_self_mul_kksForm_soThreeDualEquiv_mk`: the KKS form is the triple
+  product, and it is $`1 / \|n\|` times the area form of the sphere.
+* {forward}`TauCeti.isSymm_soThreeForm`, {forward}`TauCeti.lieInvariant_soThreeForm`,
+  {forward}`TauCeti.separatingLeft_soThreeForm`, {forward}`TauCeti.nondegenerate_soThreeForm`: the
+  dot product on $`\operatorname{so}(3)` is a symmetric, invariant, nondegenerate form.
+* {forward}`TauCeti.lieBracketNorm_soThreeForm`: for the dot product, the bracket of
+  $`\operatorname{so}(3)` has norm $`1`.
 
 ## References
 
-* J. E. Marsden and T. S. Ratiu, *Introduction to Mechanics and Symmetry*, second edition, Texts
+* J. E. Marsden and T. S. Ratiu, _Introduction to Mechanics and Symmetry_, second edition, Texts
   in Applied Mathematics 17, Springer, 1999, Chapters 9 and 14 (the hat map and the coadjoint
-  orbits of `SO(3)`).
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+  orbits of $`\operatorname{SO}(3)`).
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
 -/
 
@@ -117,13 +132,13 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti
 
-/-! ### The hat map onto `so(3)` -/
+/-! ### The hat map onto $`\operatorname{so}(3)` -/
 
 section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The matrix `û` lies in the orthogonal Lie algebra `so(3)`. -/
+/-- The matrix {forward_lean}`û` lies in the orthogonal Lie algebra $`\operatorname{so}(3)`. -/
 theorem crossProductMatrix_mem_so (u : Fin 3 → R) : crossProductMatrix R u ∈ so (Fin 3) R :=
   (mem_so _ _ _).mpr (transpose_crossProductMatrix u)
 
@@ -133,10 +148,11 @@ section CharNeTwo
 
 variable (R : Type*) [CommRing R] [NoZeroDivisors R] [NeZero (2 : R)]
 
-/-- The hat map `u ↦ û` as a linear isomorphism from `R³` onto the orthogonal Lie algebra `so(3)`.
-It carries the cross product to the bracket (`TauCeti.lie_soThreeEquiv`). Since `2 ≠ 0` and `R`
-has no zero divisors, skew-symmetric matrices have zero diagonal, so every element of `so(3)` is
-some `û`. -/
+/-- The hat map $`u \mapsto \hat{u}` as a linear isomorphism from $`R^3` onto the orthogonal Lie
+algebra $`\operatorname{so}(3)`. It carries the cross product to the bracket
+({forward}`TauCeti.lie_soThreeEquiv`). Since $`2 \ne 0` and {lean}`R` has no zero divisors,
+skew-symmetric matrices have zero diagonal, so every element of $`\operatorname{so}(3)` is some
+{forward_lean}`û`. -/
 def soThreeEquiv : (Fin 3 → R) ≃ₗ[R] so (Fin 3) R where
   toFun u := ⟨crossProductMatrix R u, crossProductMatrix_mem_so u⟩
   map_add' u v := Subtype.ext (map_add _ u v)
@@ -163,20 +179,22 @@ theorem coe_soThreeEquiv (u : Fin 3 → R) :
     (soThreeEquiv R u : Matrix (Fin 3) (Fin 3) R) = crossProductMatrix R u :=
   (rfl)
 
-/-- The inverse of the hat map reads `u` off the off-diagonal entries of `A = û`:
-`u = (A₂₁, A₀₂, A₁₀)`. -/
+/-- The inverse of the hat map reads $`u` off the off-diagonal entries of {forward_lean}`A = û`:
+$`u = (A_{21}, A_{02}, A_{10})`. -/
 theorem soThreeEquiv_symm_apply (A : so (Fin 3) R) :
     (soThreeEquiv R).symm A = ![(A : Matrix (Fin 3) (Fin 3) R) 2 1,
       (A : Matrix (Fin 3) (Fin 3) R) 0 2, (A : Matrix (Fin 3) (Fin 3) R) 1 0] :=
   (rfl)
 
-/-- The bracket of `so(3)` is the cross product: `⁅û, v̂⁆ = (u ⨯₃ v)^`. -/
+/-- The bracket of $`\operatorname{so}(3)` is the cross product:
+$`[\hat{u}, \hat{v}] = \widehat{u \times v}`. -/
 @[simp]
 theorem lie_soThreeEquiv (u v : Fin 3 → R) :
     ⁅soThreeEquiv R u, soThreeEquiv R v⁆ = soThreeEquiv R (u ⨯₃ v) :=
   Subtype.ext (crossProductMatrix_cross u v).symm
 
-/-- The basis `ê₀, ê₁, ê₂` of `so(3)` satisfies `⁅ê₀, ê₁⁆ = ê₂`. -/
+/-- The basis $`\hat{e}_0, \hat{e}_1, \hat{e}_2` of $`\operatorname{so}(3)` satisfies
+$`[\hat{e}_0, \hat{e}_1] = \hat{e}_2`. -/
 theorem lie_soThreeEquiv_single_zero_one :
     ⁅soThreeEquiv R (Pi.single 0 1), soThreeEquiv R (Pi.single 1 1)⁆ =
       soThreeEquiv R (Pi.single 2 1) := by
@@ -185,7 +203,8 @@ theorem lie_soThreeEquiv_single_zero_one :
   ext i
   fin_cases i <;> simp [cross_apply]
 
-/-- The basis `ê₀, ê₁, ê₂` of `so(3)` satisfies `⁅ê₁, ê₂⁆ = ê₀`. -/
+/-- The basis $`\hat{e}_0, \hat{e}_1, \hat{e}_2` of $`\operatorname{so}(3)` satisfies
+$`[\hat{e}_1, \hat{e}_2] = \hat{e}_0`. -/
 theorem lie_soThreeEquiv_single_one_two :
     ⁅soThreeEquiv R (Pi.single 1 1), soThreeEquiv R (Pi.single 2 1)⁆ =
       soThreeEquiv R (Pi.single 0 1) := by
@@ -194,7 +213,8 @@ theorem lie_soThreeEquiv_single_one_two :
   ext i
   fin_cases i <;> simp [cross_apply]
 
-/-- The basis `ê₀, ê₁, ê₂` of `so(3)` satisfies `⁅ê₂, ê₀⁆ = ê₁`. -/
+/-- The basis $`\hat{e}_0, \hat{e}_1, \hat{e}_2` of $`\operatorname{so}(3)` satisfies
+$`[\hat{e}_2, \hat{e}_0] = \hat{e}_1`. -/
 theorem lie_soThreeEquiv_single_two_zero :
     ⁅soThreeEquiv R (Pi.single 2 1), soThreeEquiv R (Pi.single 0 1)⁆ =
       soThreeEquiv R (Pi.single 1 1) := by
@@ -203,37 +223,39 @@ theorem lie_soThreeEquiv_single_two_zero :
   ext i
   fin_cases i <;> simp [cross_apply]
 
-/-- **`so(3)` is not abelian**: `⁅ê₁, ê₂⁆ = ê₀ ≠ 0`. -/
+/-- *$`\operatorname{so}(3)` is not abelian*: $`[\hat{e}_1, \hat{e}_2] = \hat{e}_0 \ne 0`. -/
 theorem not_isLieAbelian_so_three : ¬IsLieAbelian (so (Fin 3) R) := fun _ ↦ by
   have : Nontrivial R := nontrivial_of_ne 2 0 two_ne_zero
   have h := lie_soThreeEquiv_single_one_two (R := R)
   rw [trivial_lie_zero, eq_comm, (soThreeEquiv R).map_eq_zero_iff] at h
   simpa using congrFun h 0
 
-/-- The orthogonal Lie algebra `so(3)` has dimension `3`. -/
+/-- The orthogonal Lie algebra $`\operatorname{so}(3)` has dimension $`3`. -/
 theorem finrank_so_three : finrank R (so (Fin 3) R) = 3 := by
   have : Nontrivial R := nontrivial_of_ne 2 0 two_ne_zero
   rw [← (soThreeEquiv R).finrank_eq, finrank_fin_fun]
 
 variable (R) in
-/-- The dot product identifies `R³` with the dual of `so(3)`: the vector `n` gives the functional
-`ν_n : û ↦ n ⬝ᵥ u` (`TauCeti.soThreeDualEquiv_apply_soThreeEquiv`). -/
+/-- The dot product identifies $`R^3` with the dual of $`\operatorname{so}(3)`: the vector $`n`
+gives the functional $`\nu_n : \hat{u} \mapsto n \cdot u`
+({forward}`TauCeti.soThreeDualEquiv_apply_soThreeEquiv`). -/
 def soThreeDualEquiv : (Fin 3 → R) ≃ₗ[R] Dual R (so (Fin 3) R) :=
   (dotProductEquiv R (Fin 3)).trans (soThreeEquiv R).symm.dualMap
 
-/-- The functional `ν_n` pairs `A ∈ so(3)` with `n ⬝ᵥ u`, where `A = û`. -/
+/-- The functional $`\nu_n` pairs $`A \in so(3)` with $`n \cdot u`, where {forward_lean}`A = û`. -/
 theorem soThreeDualEquiv_apply (n : Fin 3 → R) (A : so (Fin 3) R) :
     soThreeDualEquiv R n A = n ⬝ᵥ (soThreeEquiv R).symm A :=
   (rfl)
 
-/-- The functional `ν_n` pairs `û` with `n ⬝ᵥ u`. -/
+/-- The functional $`\nu_n` pairs {forward_lean}`û` with {lean}`n ⬝ᵥ u`. -/
 @[simp]
 theorem soThreeDualEquiv_apply_soThreeEquiv (n u : Fin 3 → R) :
     soThreeDualEquiv R n (soThreeEquiv R u) = n ⬝ᵥ u := by
   simp [soThreeDualEquiv_apply]
 
-/-- The inverse of `soThreeDualEquiv` reads off the vector of a functional `f` on `so(3)` from
-its values `f(êᵢ)` on the hat matrices of the standard basis vectors `eᵢ`. -/
+/-- The inverse of {name}`soThreeDualEquiv` reads off the vector of a functional {lean}`f` on
+$`\operatorname{so}(3)` from its values $`f(\hat{e}_i)` on the hat matrices of the standard basis
+vectors $`e_i`. -/
 theorem soThreeDualEquiv_symm_apply (f : Dual R (so (Fin 3) R)) :
     (soThreeDualEquiv R).symm f = fun i ↦ f (soThreeEquiv R (Pi.single i 1)) := by
   rw [LinearEquiv.symm_apply_eq]
@@ -251,8 +273,8 @@ section Coadjoint
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R] [NeZero (2 : R)]
 
-/-- **The coadjoint action of `so(3)` is the infinitesimal rotation of `R³`**:
-`⁅ξ̂, ν_n⁆ = ν_(ξ ⨯₃ n)`. -/
+/-- *The coadjoint action of $`\operatorname{so}(3)` is the infinitesimal rotation of $`R^3`*:
+$`[\hat{\xi}, \nu_n] = \nu_{\xi \times n}`. -/
 @[simp]
 theorem lie_soThreeEquiv_soThreeDualEquiv (ξ n : Fin 3 → R) :
     ⁅soThreeEquiv R ξ, soThreeDualEquiv R n⁆ = soThreeDualEquiv R (ξ ⨯₃ n) := by
@@ -262,12 +284,12 @@ theorem lie_soThreeEquiv_soThreeDualEquiv (ξ n : Fin 3 → R) :
     soThreeDualEquiv_apply_soThreeEquiv, ← cross_anticomm n ξ, neg_dotProduct,
     dotProduct_comm (n ⨯₃ ξ), triple_product_permutation η n ξ]
 
-/-- The element `ξ̂` stabilizes `ν_n` exactly when `ξ ⨯₃ n = 0`. -/
+/-- The element $`\hat{\xi}` stabilizes $`\nu_n` exactly when {lean}`ξ ⨯₃ n = 0`. -/
 theorem soThreeEquiv_mem_lieAnnihilator_iff (ξ n : Fin 3 → R) :
     soThreeEquiv R ξ ∈ lieAnnihilator R (so (Fin 3) R) (soThreeDualEquiv R n) ↔ ξ ⨯₃ n = 0 := by
   rw [mem_lieAnnihilator, lie_soThreeEquiv_soThreeDualEquiv, LinearEquiv.map_eq_zero_iff]
 
-/-- The zero functional is the only one stabilized by all of `so(3)`. -/
+/-- The zero functional is the only one stabilized by all of $`\operatorname{so}(3)`. -/
 theorem lieAnnihilator_soThreeDualEquiv_eq_top_iff (n : Fin 3 → R) :
     lieAnnihilator R (so (Fin 3) R) (soThreeDualEquiv R n) = ⊤ ↔ n = 0 := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -289,8 +311,8 @@ theorem lieAnnihilator_soThreeDualEquiv_eq_top_iff (n : Fin 3 → R) :
 
 variable {K : Type*} [Field K] [NeZero (2 : K)]
 
-/-- **The coadjoint stabilizer of a nonzero `ν_n` is the line spanned by `n̂`**, the infinitesimal
-rotations about the axis `n`. -/
+/-- *The coadjoint stabilizer of a nonzero $`\nu_n` is the line spanned by $`\hat{n}`*, the
+infinitesimal rotations about the axis {lean}`n`. -/
 theorem lieAnnihilator_soThreeDualEquiv_toSubmodule_eq_span_soThreeEquiv {n : Fin 3 → K}
     (hn : n ≠ 0) :
     (lieAnnihilator K (so (Fin 3) K) (soThreeDualEquiv K n)).toSubmodule =
@@ -303,8 +325,9 @@ theorem lieAnnihilator_soThreeDualEquiv_toSubmodule_eq_span_soThreeEquiv {n : Fi
     LinearIndependent.pair_iff' hn, Submodule.mem_span_singleton]
   simp only [ne_eq, not_forall, not_not, ← map_smul, (soThreeEquiv K).injective.eq_iff]
 
-/-- **The coadjoint orbits of `so(3)` through nonzero functionals are two-dimensional**: the
-algebraic tangent model `so(3) ⧸ so(3)_ν` at a nonzero `ν_n` has dimension `2`. -/
+/-- *The coadjoint orbits of $`\operatorname{so}(3)` through nonzero functionals are
+two-dimensional*: the algebraic tangent model $`so(3) / so(3)_{\nu}` at a nonzero $`\nu_n` has
+dimension $`2`. -/
 theorem finrank_quotient_lieAnnihilator_soThreeDualEquiv {n : Fin 3 → K} (hn : n ≠ 0) :
     finrank K
       (so (Fin 3) K ⧸ (lieAnnihilator K (so (Fin 3) K) (soThreeDualEquiv K n)).toSubmodule) =
@@ -316,8 +339,9 @@ theorem finrank_quotient_lieAnnihilator_soThreeDualEquiv {n : Fin 3 → K} (hn :
   rw [lieAnnihilator_soThreeDualEquiv_toSubmodule_eq_span_soThreeEquiv hn]
   omega
 
-/-- **The tangent plane of the coadjoint orbit through `ν_n` is `n^⊥`.** For `n ≠ 0`, the image of
-the algebraic orbit derivative `[ξ̂] ↦ ν_(ξ ⨯₃ n)` consists of the `ν_m` with `n ⬝ᵥ m = 0`. -/
+/-- *The tangent plane of the coadjoint orbit through $`\nu_n` is {lean}`n^⊥`.* For $`n \ne 0`, the
+image of the algebraic orbit derivative $`[\hat{\xi}] \mapsto \nu_{\xi \times n}` consists of the
+$`\nu_m` with {lean}`n ⬝ᵥ m = 0`. -/
 theorem soThreeDualEquiv_mem_range_coadjointTangentMap_iff {n : Fin 3 → K} (hn : n ≠ 0)
     (m : Fin 3 → K) :
     soThreeDualEquiv K m ∈ LinearMap.range (soThreeDualEquiv K n).coadjointTangentMap ↔
@@ -357,16 +381,19 @@ section KKS
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R] [NeZero (2 : R)]
 
-/-- **The KKS form of `so(3)` is the triple product**: `ω_n([ξ̂], [η̂]) = n ⬝ᵥ (ξ ⨯₃ η)`. -/
+/-- *The KKS form of $`\operatorname{so}(3)` is the triple product*:
+$`\omega_n([\hat{\xi}], [\hat{\eta}]) = n \cdot (\xi \times \eta)`. -/
 theorem kksForm_soThreeDualEquiv_mk (n ξ η : Fin 3 → R) :
     (soThreeDualEquiv R n).kksForm (Submodule.Quotient.mk (soThreeEquiv R ξ))
       (Submodule.Quotient.mk (soThreeEquiv R η)) = n ⬝ᵥ ξ ⨯₃ η := by
   rw [Dual.kksForm_mk, lie_soThreeEquiv, soThreeDualEquiv_apply_soThreeEquiv]
 
-/-- **The KKS form compared with the area form of the sphere.** For the orbit tangent vectors
-`a = ξ ⨯₃ n` and `b = η ⨯₃ n` at `n`, `(n ⬝ᵥ n) ω_n([ξ̂], [η̂]) = n ⬝ᵥ (a ⨯₃ b)`. Over `ℝ` and
-for `r = ‖n‖ > 0` the area form of the sphere of radius `r` is `(a, b) ↦ (n / r) ⬝ᵥ (a ⨯₃ b)`, so
-this says that the KKS form is `1 / r` times the area form. -/
+/-- *The KKS form compared with the area form of the sphere.* For the orbit tangent vectors
+$`a = \xi \times n` and $`b = \eta \times n` at {lean}`n`,
+$`(n \cdot n)\, \omega_n([\hat{\xi}], [\hat{\eta}]) = n \cdot (a \times b)`. Over $`\mathbb{R}` and
+for $`r = \|n\| > 0` the area form of the sphere of radius $`r` is
+$`(a, b) \mapsto (n / r) \cdot (a \times b)`, so this says that the KKS form is $`1 / r` times the
+area form. -/
 theorem dotProduct_self_mul_kksForm_soThreeDualEquiv_mk (n ξ η : Fin 3 → R) :
     (n ⬝ᵥ n) * (soThreeDualEquiv R n).kksForm (Submodule.Quotient.mk (soThreeEquiv R ξ))
       (Submodule.Quotient.mk (soThreeEquiv R η)) = n ⬝ᵥ (ξ ⨯₃ n) ⨯₃ (η ⨯₃ n) := by
@@ -382,34 +409,38 @@ section Form
 
 variable (R : Type*) [CommRing R] [NoZeroDivisors R] [NeZero (2 : R)]
 
-/-- The dot product on `so(3)`, read through the hat map: `B(û, v̂) = u ⬝ᵥ v`. -/
+/-- The dot product on $`\operatorname{so}(3)`, read through the hat map:
+$`B(\hat{u}, \hat{v}) = u \cdot v`. -/
 def soThreeForm : LinearMap.BilinForm R (so (Fin 3) R) :=
   ((soThreeEquiv R).symm.trans (soThreeDualEquiv R)).toLinearMap
 
 variable {R}
 
-/-- The dot product of `A, C ∈ so(3)` is that of their vectors `A = û`, `C = v̂`. -/
+/-- The dot product of $`A, C \in so(3)` is that of their vectors {forward_lean}`A = û`,
+$`C = \hat{v}`. -/
 theorem soThreeForm_apply (A C : so (Fin 3) R) :
     soThreeForm R A C = (soThreeEquiv R).symm A ⬝ᵥ (soThreeEquiv R).symm C :=
   (rfl)
 
-/-- The dot product pairs `û` with the functional `ν_u`. -/
+/-- The dot product pairs {forward_lean}`û` with the functional $`\nu_u`. -/
 @[simp]
 theorem soThreeForm_soThreeEquiv (u : Fin 3 → R) :
     soThreeForm R (soThreeEquiv R u) = soThreeDualEquiv R u := by
   simp [soThreeForm]
 
-/-- The dot product on `so(3)` pairs `û` and `v̂` to `u ⬝ᵥ v`. -/
+/-- The dot product on $`\operatorname{so}(3)` pairs {forward_lean}`û` and $`\hat{v}` to
+{lean}`u ⬝ᵥ v`. -/
 theorem soThreeForm_apply_soThreeEquiv (u v : Fin 3 → R) :
     soThreeForm R (soThreeEquiv R u) (soThreeEquiv R v) = u ⬝ᵥ v := by
   simp
 
-/-- The dot product on `so(3)` is symmetric. -/
+/-- The dot product on $`\operatorname{so}(3)` is symmetric. -/
 theorem isSymm_soThreeForm : (soThreeForm R).IsSymm :=
   ⟨fun A C ↦ by rw [soThreeForm_apply, soThreeForm_apply, dotProduct_comm]⟩
 
-/-- **The dot product on `so(3)` is invariant**, because the coadjoint action is the infinitesimal
-rotation: `B ⁅û, v̂⁆ = ν_(u ⨯₃ v) = ⁅û, ν_v⁆ = ⁅û, B v̂⁆`. -/
+/-- *The dot product on $`\operatorname{so}(3)` is invariant*, because the coadjoint action is the
+infinitesimal rotation:
+$`B([\hat{u}, \hat{v}]) = \nu_{u \times v} = [\hat{u}, \nu_v] = [\hat{u}, B(\hat{v})]`. -/
 theorem lieInvariant_soThreeForm : (soThreeForm R).lieInvariant (so (Fin 3) R) := by
   intro x y z
   obtain ⟨u, rfl⟩ := (soThreeEquiv R).surjective x
@@ -417,11 +448,13 @@ theorem lieInvariant_soThreeForm : (soThreeForm R).lieInvariant (so (Fin 3) R) :
   rw [lie_soThreeEquiv, soThreeForm_soThreeEquiv, soThreeForm_soThreeEquiv,
     ← lie_soThreeEquiv_soThreeDualEquiv, Dual.lie_apply]
 
-/-- The dot product on `so(3)` is nondegenerate: `û ↦ ν_u` is a linear equivalence. -/
+/-- The dot product on $`\operatorname{so}(3)` is nondegenerate: $`\hat{u} \mapsto \nu_u` is a
+linear equivalence.
+-/
 theorem separatingLeft_soThreeForm : (soThreeForm R).SeparatingLeft :=
   LinearMap.separatingLeft_iff_ker_eq_bot.mpr (LinearEquiv.ker _)
 
-/-- The dot product on `so(3)` is nondegenerate: it is separating and symmetric. -/
+/-- The dot product on $`\operatorname{so}(3)` is nondegenerate: it is separating and symmetric. -/
 theorem nondegenerate_soThreeForm : (soThreeForm R).Nondegenerate :=
   (LinearMap.IsRefl.nondegenerate_iff_separatingLeft (isSymm_soThreeForm (R := R)).isRefl).mpr
     separatingLeft_soThreeForm
@@ -430,9 +463,9 @@ end Form
 
 /-! ### The norm of the bracket -/
 
-/-- **The norm of the bracket of `so(3)` for the dot product is `1`**: Lagrange's identity
-`|u ⨯₃ v|² = |u|² |v|² - (u ⬝ᵥ v)²` gives `|u ⨯₃ v| ≤ |u| |v|`, with equality for orthonormal
-`u` and `v`. -/
+/-- *The norm of the bracket of $`\operatorname{so}(3)` for the dot product is $`1`*: Lagrange's
+identity $`|u \times v|^2 = |u|^2 |v|^2 - (u \cdot v)^2` gives $`|u \times v| \le |u|\,|v|`, with
+equality for orthonormal $`u` and $`v`. -/
 theorem lieBracketNorm_soThreeForm : (soThreeForm ℝ).toQuadraticMap.lieBracketNorm = 1 := by
   have hQ (u : Fin 3 → ℝ) : (soThreeForm ℝ).toQuadraticMap (soThreeEquiv ℝ u) = u ⬝ᵥ u := by
     simp

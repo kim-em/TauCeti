@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic
 
+set_option doc.verso true
+
 /-!
 # The integral type-C carrier as the symplectic group scheme
 
-The full-weight type-`C_(n+1)` Kostant carrier is the standard symplectic group scheme over
-`ℤ`. This file packages the integral defining-ideal equality as a group-scheme isomorphism
+The full-weight type-$`C_{n+1}` Kostant carrier is the standard symplectic group scheme over
+$`\mathbb{Z}`. This file packages the integral defining-ideal equality as a group-scheme isomorphism
 compatible with the ambient matrix realization. In particular, the comparison retains the
 integral model, rather than identifying only its field fibres.
 
-The ambient compatibility transports the carrier's numbered root subgroups and weight torus
-to the symplectic scheme without changing their matrices. It does not construct a Borel subgroup
-or assert a complete pinning. Scalar extension to every commutative ring is
-provided by `SpStd.baseChangeSymplecticIso` in the imported module.
+The ambient compatibility transports the carrier's numbered root subgroups and weight torus to the
+symplectic scheme without changing their matrices. It does not construct a Borel subgroup or assert
+a complete pinning. Scalar extension to every commutative ring is provided by
+{name (full := TauCeti.SpStd.baseChangeSymplecticIso)}`SpStd.baseChangeSymplecticIso` in the
+imported module.
 
-The construction uses `SpStd.definingIdeal_eq_symplecticDefiningHopfIdeal` and the
-quotient-spectrum transport API `CommHopfAlgCat.eqToHom_comp_quotientSpecι`.
+The construction uses
+{name (full := TauCeti.SpStd.definingIdeal_eq_symplecticDefiningHopfIdeal)}`SpStd.definingIdeal_eq_symplecticDefiningHopfIdeal`
+and the quotient-spectrum transport API
+{name (full := TauCeti.CommHopfAlgCat.eqToHom_comp_quotientSpecι)}`CommHopfAlgCat.eqToHom_comp_quotientSpecι`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3--4.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3--4.
 -/
 
 public section
@@ -53,8 +58,9 @@ private theorem quotientSymplecticIso_hom_comp_inclusion
   rw [GeneralLinear.hopfIdealInclusion_def, GeneralLinear.hopfIdealInclusion_def,
     ← Category.assoc, CommHopfAlgCat.eqToHom_comp_quotientSpecι _ h]
 
-/-- The integral full-weight type-`C_(n+1)` Kostant carrier is canonically isomorphic to
-`Sp_(2n+2)` over `ℤ`. The comparison uses the same ambient general-linear coordinates. -/
+/-- The integral full-weight type-$`C_{n+1}` Kostant carrier is canonically isomorphic to
+$`\operatorname{Sp}_{2n+2}` over $`\mathbb{Z}`. The comparison uses the same ambient general-linear
+coordinates. -/
 noncomputable def symplecticIso :
     groupScheme n ≅ Symplectic.groupScheme ℤ (n + 1) :=
   eqToIso (groupScheme_def n) ≪≫

@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Algebra.Lie.Basis.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kostant form attached to a Lie algebra basis
 
-A `LieAlgebra.Basis` supplies raising, lowering, and Cartan generators. This file combines the
+A {name}`LieAlgebra.Basis` supplies raising, lowering, and Cartan generators. This file combines the
 raising and lowering generators into one family and attaches the corresponding simple-generator
-Kostant form. The basis axiom `span_ef` immediately implies that this form spans the rational
-universal enveloping algebra.
+Kostant form. The basis axiom {name (full := LieAlgebra.Basis.span_ef)}`span_ef` immediately implies
+that this form spans the rational universal enveloping algebra.
 
 The resulting subring is defined using only the simple raising and lowering generators. Its
 identification with the classical all-root Kostant form requires a separate comparison theorem.
 
 ## Main definitions and results
 
-* `LieAlgebra.Basis.rootGenerator`: the combined raising and lowering generators.
-* `LieAlgebra.Basis.rootGeneratorWeight`: their weights against the Cartan generators.
-* `LieAlgebra.Basis.lie_h_rootGenerator`: the corresponding Cartan-action relation.
-* `LieAlgebra.Basis.isSl2Triple_rootGenerator`: the basis `sl₂` triples on the combined family.
-* `LieAlgebra.Basis.kostantForm`: the associated simple-generator Kostant form.
-* `LieAlgebra.Basis.kostantForm_le_iff`: its universal property.
-* `LieAlgebra.Basis.span_kostantForm_eq_top`: the form spans the enveloping algebra.
+* {forward}`LieAlgebra.Basis.rootGenerator`: the combined raising and lowering generators.
+* {forward}`LieAlgebra.Basis.rootGeneratorWeight`: their weights against the Cartan generators.
+* {forward}`LieAlgebra.Basis.lie_h_rootGenerator`: the corresponding Cartan-action relation.
+* {forward}`LieAlgebra.Basis.isSl2Triple_rootGenerator`: the basis $`sl_2` triples on the combined
+  family.
+* {forward}`LieAlgebra.Basis.kostantForm`: the associated simple-generator Kostant form.
+* {forward}`LieAlgebra.Basis.kostantForm_le_iff`: its universal property.
+* {forward}`LieAlgebra.Basis.span_kostantForm_eq_top`: the form spans the enveloping algebra.
 -/
 
 public section
@@ -82,8 +86,8 @@ theorem lie_h_rootGenerator (i : ι ⊕ ι) (j : ι) :
   | inr i =>
     rw [rootGenerator_inr, rootGeneratorWeight_inr, b.lie_h_f, Int.cast_smul_eq_zsmul]
 
-/-- The combined root generators at `i` form the basis `sl₂` triple `(hᵢ, eᵢ, fᵢ)`, read through
-the combined family. -/
+/-- The combined root generators at {lean}`i` form the basis $`sl_2` triple $`(h_i, e_i, f_i)`, read
+through the combined family. -/
 theorem isSl2Triple_rootGenerator (i : ι) :
     IsSl2Triple (b.h i : L) (rootGenerator b (.inl i)) (rootGenerator b (.inr i)) :=
   b.sl2 i

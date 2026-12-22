@@ -11,6 +11,9 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Serre
 public import TauCeti.RingTheory.Nilpotent.Exp.Basic
 import TauCeti.Algebra.Lie.Sl2.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The admissible lattice of a minuscule weight table
@@ -20,8 +23,8 @@ its index type, and the Kostant form of its Serre generators carries the integra
 space into itself.
 
 Two properties of the table make that so. Each root generator is square-zero: the raising
-operator at a node carries a weight of coordinate `-1` to its reflection, whose coordinate is
-`1`, and kills every weight of coordinate `1`. And each root generator has integer entries, so it
+operator at a node carries a weight of coordinate $`-1` to its reflection, whose coordinate is
+$`1`, and kills every weight of coordinate $`1`. And each root generator has integer entries, so it
 carries integral coordinate vectors to integral coordinate vectors. The Cartan generators are
 diagonal with the table's weights on the diagonal, so every standard coordinate vector is a
 weight vector with an integral weight. Divided powers of a square-zero operator and binomial
@@ -29,32 +32,37 @@ coefficients of an operator with integral eigenvalues are what the Kostant form 
 
 ## Main declarations
 
-* `TauCeti.MinusculeWeightTable.rep`: the rational representation extended to the universal
+* {forward}`TauCeti.MinusculeWeightTable.rep`: the rational representation extended to the universal
   enveloping algebra.
 
 ## Main results
 
-* `TauCeti.MinusculeWeightTable.rep_serreRootGenerator_pow_two` and
-  `isNilpotent_rep_serreRootGenerator`: the represented root generators are square-zero.
-* `TauCeti.MinusculeWeightTable.rep_serreRootGenerator_inl_coordinateLatticeBasis_eq_sum` and
-  `rep_serreRootGenerator_inr_coordinateLatticeBasis_eq_sum`: their matrices in the coordinate
-  lattice basis are the table's integral raising and lowering matrices.
-* `TauCeti.MinusculeWeightTable.isCartanWeightVector_single`: each standard coordinate vector is a
-  Cartan weight vector with its weight in the table.
-* `TauCeti.MinusculeWeightTable.isSl2Triple_rep_serreRootGenerator`: the represented positive,
-  negative, and Cartan generators at a node form an `sl₂` triple.
-* `TauCeti.MinusculeWeightTable.rep_serreKostantForm_mem_lattice`: the Serre Kostant form carries
-  `TauCeti.coordinateLattice` into itself.
-* `TauCeti.MinusculeWeightTable.Symmetry.moduleEquiv_rep_ι_serreRootGenerator`: the coordinate
-  permutation `TauCeti.MinusculeWeightTable.Symmetry.moduleEquiv` of a table symmetry intertwines
-  the represented root generators along `TauCeti.MinusculeWeightTable.Symmetry.rootPerm`, and it
-  preserves the coordinate lattice by `moduleEquiv_mem_coordinateLattice_iff`. These are the
-  module-level inputs for descending a table symmetry to a Kostant toral-closure carrier.
+* {forward}`TauCeti.MinusculeWeightTable.rep_serreRootGenerator_pow_two` and
+  {forward (full := TauCeti.MinusculeWeightTable.isNilpotent_rep_serreRootGenerator)}`isNilpotent_rep_serreRootGenerator`:
+  the represented root generators are square-zero.
+* {forward}`TauCeti.MinusculeWeightTable.rep_serreRootGenerator_inl_coordinateLatticeBasis_eq_sum`
+  and
+  {forward (full := TauCeti.MinusculeWeightTable.rep_serreRootGenerator_inr_coordinateLatticeBasis_eq_sum)}`rep_serreRootGenerator_inr_coordinateLatticeBasis_eq_sum`:
+  their matrices in the coordinate lattice basis are the table's integral raising and lowering
+  matrices.
+* {forward}`TauCeti.MinusculeWeightTable.isCartanWeightVector_single`: each standard coordinate
+  vector is a Cartan weight vector with its weight in the table.
+* {forward}`TauCeti.MinusculeWeightTable.isSl2Triple_rep_serreRootGenerator`: the represented
+  positive, negative, and Cartan generators at a node form an $`sl_2` triple.
+* {forward}`TauCeti.MinusculeWeightTable.rep_serreKostantForm_mem_lattice`: the Serre Kostant form
+  carries {name}`TauCeti.coordinateLattice` into itself.
+* {forward}`TauCeti.MinusculeWeightTable.Symmetry.moduleEquiv_rep_ι_serreRootGenerator`: the
+  coordinate permutation {name}`TauCeti.MinusculeWeightTable.Symmetry.moduleEquiv` of a table
+  symmetry intertwines the represented root generators along
+  {name}`TauCeti.MinusculeWeightTable.Symmetry.rootPerm`, and it preserves the coordinate lattice by
+  {forward (full := TauCeti.MinusculeWeightTable.Symmetry.moduleEquiv_mem_coordinateLattice_iff)}`moduleEquiv_mem_coordinateLattice_iff`.
+  These are the module-level inputs for descending a table symmetry to a Kostant toral-closure
+  carrier.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1--2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1--2.
 -/
 
 public section
@@ -163,7 +171,7 @@ theorem rep_serreRootGenerator_inr_coordinateLatticeBasis_eq_sum (i : B) (s : ι
   ext a b
   simp
 
-/-- The represented Cartan, positive, and negative Serre generators at a node form an `sl₂`
+/-- The represented Cartan, positive, and negative Serre generators at a node form an $`sl_2`
 triple whenever the weight table contains a weight of nonzero coordinate at that node. -/
 theorem isSl2Triple_rep_serreRootGenerator (i : B) (hi : ∃ a, T.weight a i ≠ 0) :
     _root_.IsSl2Triple
@@ -252,8 +260,8 @@ theorem isCartanWeightVector_coordinateLatticeBasis (a : ι) :
   rw [TauCeti.coe_coordinateLatticeBasis, Pi.basisFun_apply]
   exact T.isCartanWeightVector_single a
 
-/-- **The coordinate lattice is admissible for the Serre Kostant form of a minuscule weight
-table.** -/
+/-- *The coordinate lattice is admissible for the Serre Kostant form of a minuscule weight
+table.* -/
 theorem rep_serreKostantForm_mem_lattice
     {u : _root_.UniversalEnvelopingAlgebra ℚ (Matrix.ToLieAlgebra ℚ T.cartanMatrix)}
     (hu : u ∈ TauCeti.serreKostantForm T.cartanMatrix) {v : ι → ℚ}
@@ -283,8 +291,8 @@ namespace Symmetry
 
 variable {T} (S : T.Symmetry)
 
-/-- **The coordinate permutation of a table symmetry intertwines the represented positive and
-negative simple-root generators along the induced root permutation.** -/
+/-- *The coordinate permutation of a table symmetry intertwines the represented positive and
+negative simple-root generators along the induced root permutation.* -/
 theorem moduleEquiv_rep_ι_serreRootGenerator (k : B ⊕ B) (v : ι → ℚ) :
     S.moduleEquiv
         (T.rep (_root_.UniversalEnvelopingAlgebra.ι ℚ

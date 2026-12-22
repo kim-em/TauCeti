@@ -7,36 +7,40 @@ module
 
 public import TauCeti.Algebra.Lie.Subalgebra.Rationalization
 public import TauCeti.Algebra.Lie.Weights.Root.IntegralLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rationalizing the Chevalley Lie lattice
 
 A Chevalley system supplies the integral root--coroot Lie lattice
-`IsChevalleySystem.chevalleyLieLattice`. Its underlying integer module is finite and free, and its
-rational span is the whole ambient Lie algebra. This file packages those facts as a full lattice
-instance and applies the generic Lie-lattice rationalization theorem to obtain
+{name (full := TauCeti.IsChevalleySystem.chevalleyLieLattice)}`IsChevalleySystem.chevalleyLieLattice`.
+Its underlying integer module is finite and free, and its rational span is the whole ambient Lie
+algebra. This file packages those facts as a full lattice instance and applies the generic
+Lie-lattice rationalization theorem to obtain
 
-```text
+```
 ℚ ⊗[ℤ] hx.chevalleyLieLattice ≃ₗ⁅ℚ⁆ L.
 ```
 
-No basis of the integral lattice is chosen here: the `Fin`-indexed basis that the matrix-coordinate
-and Kostant root-subgroup constructions read is the weight basis
-`TauCeti.IsChevalleySystem.chevalleyWeightBasisFin`, a basis of weight vectors rather than an
-arbitrary one.
+No basis of the integral lattice is chosen here: the {name}`Fin`-indexed basis that the
+matrix-coordinate and Kostant root-subgroup constructions read is the weight basis
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.Chevalley")}`TauCeti.IsChevalleySystem.chevalleyWeightBasisFin`,
+a basis of weight vectors rather than an arbitrary one.
 
 ## Main declarations
 
-* `TauCeti.IsChevalleySystem.instIsFullLatticeChevalleyLieLattice`: the root--coroot Lie lattice
-  is a full integral lattice.
-* `TauCeti.IsChevalleySystem.chevalleyLieLatticeRationalization`: its scalar extension recovers
-  the ambient rational Lie algebra as a Lie algebra.
+* {forward}`TauCeti.IsChevalleySystem.instIsFullLatticeChevalleyLieLattice`: the root--coroot Lie
+  lattice is a full integral lattice.
+* {forward}`TauCeti.IsChevalleySystem.chevalleyLieLatticeRationalization`: its scalar extension
+  recovers the ambient rational Lie algebra as a Lie algebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section

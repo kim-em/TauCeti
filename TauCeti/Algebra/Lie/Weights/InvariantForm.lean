@@ -9,103 +9,120 @@ public import Mathlib.Algebra.Lie.Weights.RootSystem
 public import Mathlib.LinearAlgebra.RootSystem.RootPositive
 public import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant form on the weights of a Killing Lie algebra
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field `K` of
-characteristic zero and let `H` be a splitting Cartan subalgebra. The Killing form restricts to a
-non-degenerate form on `H`, which Mathlib packages as the linear equivalence
-`LieAlgebra.IsKilling.cartanEquivDual : H ≃ₗ[K] Module.Dual K H`. Transporting the form along that
-equivalence puts a symmetric non-degenerate bilinear form `⟨·,·⟩` on the space of weights
-`Module.Dual K H`. This file builds that form as `TauCeti.invForm` and proves the two facts that
-make it the right object: it is invariant under the reflections of the root system
-(`TauCeti.rootInvariantForm`), and it is normalised against the coroots by
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field $`K` of
+characteristic zero and let $`H` be a splitting Cartan subalgebra. The Killing form restricts to a
+non-degenerate form on $`H`, which Mathlib packages as the $`K`-linear equivalence
+{name}`LieAlgebra.IsKilling.cartanEquivDual` from $`H` to its dual {name}`Module.Dual`
+$`\operatorname{Dual}_K H`. Transporting the form along that equivalence puts a symmetric
+non-degenerate bilinear form $`\langle\cdot,\cdot\rangle` on the space of weights
+$`\operatorname{Dual}_K H`. This file builds that form as {forward}`TauCeti.invForm` and proves
+the two facts that make it the right object: it is invariant under the reflections of the root
+system ({forward}`TauCeti.rootInvariantForm`), and it is normalised against the coroots by
 
-```text
+```
 ⟨λ, α^∨⟩ ⟨α, α⟩ = 2 ⟨λ, α⟩,
 ```
 
-that is, `α^∨` is the weight `2α / ⟨α, α⟩` (`TauCeti.invForm_coroot`).
+that is, $`\alpha^\vee` is the weight $`2\alpha / \langle\alpha, \alpha\rangle`
+({forward}`TauCeti.invForm_coroot`).
 
 That normalisation is what makes the form usable. The Cartan integers of
-`LieAlgebra.IsKilling.rootSystem` are the numbers `λ(α^∨)`, whereas the Casimir scalar and the Weyl
-character and dimension formulas are written with `⟨·,·⟩`; the identity above is the dictionary
-between the two, and it is what makes an expression such as `⟨λ + ρ, λ + ρ⟩ - ⟨ρ, ρ⟩` agree with the
-coroot pairings. So the form has to be fixed, with this normalisation proved, before any of that can
-be stated.
+{name}`LieAlgebra.IsKilling.rootSystem` are the numbers $`\lambda(\alpha^\vee)`, whereas the Casimir
+scalar and the Weyl character and dimension formulas are written with $`\langle\cdot,\cdot\rangle`;
+the identity above is the dictionary between the two, and it is what makes an expression such as
+$`\langle\lambda + \rho, \lambda + \rho\rangle - \langle\rho, \rho\rangle` agree with the coroot
+pairings. So the form has to be fixed, with this normalisation proved, before any of that can be
+stated.
 
 ## Main definitions
 
-* `TauCeti.invForm`: the symmetric bilinear form `⟨·,·⟩` on `Module.Dual K H` induced by the
-  Killing form through `LieAlgebra.IsKilling.cartanEquivDual`.
-* `TauCeti.rootInvariantForm`: `invForm` packaged as an invariant form on the root system
-  `LieAlgebra.IsKilling.rootSystem H`, which makes Mathlib's `RootPairing.InvariantForm` API
-  available for it.
-* `TauCeti.killingExtend`: a weight, extended to a linear form on `L` by pairing with the vector
-  that represents it under the Killing form.
+* {forward}`TauCeti.invForm`: the symmetric bilinear form $`\langle\cdot,\cdot\rangle` on
+  $`\operatorname{Dual}_K H` induced by the Killing form through
+  {name}`LieAlgebra.IsKilling.cartanEquivDual`.
+* {forward}`TauCeti.rootInvariantForm`: {forward (full := TauCeti.invForm)}`invForm` packaged as an
+  invariant form on the root system {name}`LieAlgebra.IsKilling.rootSystem` of $`H`, which makes
+  Mathlib's {name}`RootPairing.InvariantForm` API available for it.
+* {forward}`TauCeti.killingExtend`: a weight, extended to a linear form on $`L` by pairing with the
+  vector that represents it under the Killing form.
 
 ## Main results
 
-* `TauCeti.invForm_isSymm` and `TauCeti.invForm_nondegenerate`: the form is symmetric and
-  non-degenerate.
-* `TauCeti.invForm_apply_apply_eq_traceForm`: the form is the transport of the Killing form.
-* `TauCeti.invForm_self_sub_invForm_self`: `⟨a, a⟩ - ⟨b, b⟩ = ⟨a + b, a - b⟩`.
-* `TauCeti.invForm_cartanEquivDual_right` and `TauCeti.invForm_cartanEquivDual_left`: pairing a
-  weight against one of the shape `cartanEquivDual H x` evaluates the other weight at `x`.
-* `TauCeti.invForm_self_eq_zero_iff`: a weight has length zero exactly when it is the zero
+* {forward}`TauCeti.invForm_isSymm` and {forward}`TauCeti.invForm_nondegenerate`: the form is
+  symmetric and non-degenerate.
+* {forward}`TauCeti.invForm_apply_apply_eq_traceForm`: the form is the transport of the Killing
+  form.
+* {forward}`TauCeti.invForm_self_sub_invForm_self`:
+  $`\langle a, a\rangle - \langle b, b\rangle = \langle a + b, a - b\rangle`.
+* {forward}`TauCeti.invForm_cartanEquivDual_right` and
+  {forward}`TauCeti.invForm_cartanEquivDual_left`: pairing a weight against one of the shape
+  $`\operatorname{cartanEquivDual}(H, x)` evaluates the other weight at $`x`.
+* {forward}`TauCeti.invForm_self_eq_zero_iff`: a weight has length zero exactly when it is the zero
   weight, so a root has non-zero length.
-* `TauCeti.cartanEquivDual_coroot`: the coroot `α^∨` is the weight `2α / ⟨α, α⟩`, read through
-  `cartanEquivDual`.
-* `TauCeti.invForm_coroot` and `TauCeti.invForm_coroot_weight`: the normalisation
-  `⟨λ, α^∨⟩ ⟨α, α⟩ = 2 ⟨λ, α⟩`.
-* `TauCeti.invForm_weylGroup_smul_left`: the Weyl invariance of the form, in the shape
-  `⟨w λ, μ⟩ = ⟨λ, w⁻¹ μ⟩`.
-* `TauCeti.weylGroupCorootRep_cartanEquivDual_symm` and `TauCeti.cartanEquivDual_coweightEquiv`:
-  the Killing duality is Weyl-equivariant, the Weyl group acting on `H` through the coroot
-  representation (`coweightEquiv`).
-* `TauCeti.traceForm_coroot_self_mul_invForm_self_eq_four`: `⟨α^∨, α^∨⟩ ⟨α, α⟩ = 4`, so a long
-  root has a short coroot.
-* `TauCeti.killingExtend_apply_cartan` and `TauCeti.killingExtend_apply_eq_zero`: the extension of
-  a weight is the weight itself on `H` and vanishes on every root space of a nonzero weight, so it
-  sees the zero-weight component of a vector and nothing else.
-* `TauCeti.cartanEquivDual_apply_apply_eq_killingForm`: on `H`, `cartanEquivDual` is the Killing
-  form of `L`.
+* {forward}`TauCeti.cartanEquivDual_coroot`: the coroot $`\alpha^\vee` is the weight
+  $`2\alpha / \langle\alpha, \alpha\rangle`, read through
+  {name (full := LieAlgebra.IsKilling.cartanEquivDual)}`cartanEquivDual`.
+* {forward}`TauCeti.invForm_coroot` and {forward}`TauCeti.invForm_coroot_weight`: the normalisation
+  $`\langle\lambda, \alpha^\vee\rangle \langle\alpha, \alpha\rangle = 2 \langle\lambda, \alpha\rangle`.
+* {forward}`TauCeti.invForm_weylGroup_smul_left`: the Weyl invariance of the form, in the shape
+  $`\langle w\lambda, \mu\rangle = \langle\lambda, w^{-1}\mu\rangle`.
+* {forward}`TauCeti.weylGroupCorootRep_cartanEquivDual_symm` and
+  {forward}`TauCeti.cartanEquivDual_coweightEquiv`: the Killing duality is Weyl-equivariant, the
+  Weyl group acting on $`H` through the coroot representation
+  ({name (full := RootPairing.Equiv.coweightEquiv)}`coweightEquiv`).
+* {forward}`TauCeti.traceForm_coroot_self_mul_invForm_self_eq_four`:
+  $`\langle\alpha^\vee, \alpha^\vee\rangle \langle\alpha, \alpha\rangle = 4`, so a long root has a
+  short coroot.
+* {forward}`TauCeti.killingExtend_apply_cartan` and {forward}`TauCeti.killingExtend_apply_eq_zero`:
+  the extension of a weight is the weight itself on $`H` and vanishes on every root space of a
+  nonzero weight, so it sees the zero-weight component of a vector and nothing else.
+* {forward}`TauCeti.cartanEquivDual_apply_apply_eq_killingForm`: on $`H`,
+  {name (full := LieAlgebra.IsKilling.cartanEquivDual)}`cartanEquivDual` is the Killing form of
+  $`L`.
 
-The compatibility with `LieAlgebra.IsKilling.rootSystem_pairing_apply` — that a Cartan integer is
-`2 ⟨α, β⟩ / ⟨β, β⟩` — and the orthogonality criterion and reflection invariance of the form are not
-restated here: `TauCeti.rootInvariantForm` makes them
-`RootPairing.InvariantForm.two_mul_apply_root_root`,
-`RootPairing.InvariantForm.apply_root_root_zero_iff` and
-`RootPairing.InvariantForm.apply_reflection_reflection`.
+The compatibility with {name}`LieAlgebra.IsKilling.rootSystem_pairing_apply` — that a Cartan integer
+is $`2 \langle\alpha, \beta\rangle / \langle\beta, \beta\rangle` — and the orthogonality criterion
+and reflection invariance of the form are not restated here: {forward}`TauCeti.rootInvariantForm`
+makes them {name}`RootPairing.InvariantForm.two_mul_apply_root_root`,
+{name}`RootPairing.InvariantForm.apply_root_root_zero_iff` and
+{name}`RootPairing.InvariantForm.apply_reflection_reflection`.
 
 ## Implementation notes
 
-`invForm` is bundled as a `LinearMap.BilinForm`, so that `invForm a b` still reads as the value of
-the form at a pair of weights while the bilinearity is available as data; the latter is what
-`RootPairing.InvariantForm` asks for.
+{forward (full := TauCeti.invForm)}`invForm` is bundled as a {name}`LinearMap.BilinForm`, so that
+$`\operatorname{invForm}(a, b)` still reads as the value of the form at a pair of weights while the
+bilinearity is available as data; the latter is what {name}`RootPairing.InvariantForm` asks for.
 
-The definition is Mathlib's transport combinator `LinearMap.BilinForm.congr` applied to
-`cartanEquivDual`, and `TauCeti.invForm_apply_apply_eq_traceForm` is the resulting bridge back to
-the restricted Killing form. The unfolding lemma `TauCeti.invForm_apply_apply` reads the form as a
-dual pairing instead, because Mathlib's `LieAlgebra.IsKilling.coroot` is defined that way: keeping
-the two on the same side of the equivalence is what makes `TauCeti.cartanEquivDual_coroot`, and
-with it the normalisation, a computation rather than a transport argument.
+The definition is Mathlib's transport combinator {name}`LinearMap.BilinForm.congr` applied to
+{name (full := LieAlgebra.IsKilling.cartanEquivDual)}`cartanEquivDual`, and
+{forward}`TauCeti.invForm_apply_apply_eq_traceForm` is the resulting bridge back to the restricted
+Killing form. The unfolding lemma {forward}`TauCeti.invForm_apply_apply` reads the form as a dual
+pairing instead, because Mathlib's {name}`LieAlgebra.IsKilling.coroot` is defined that way: keeping
+the two on the same side of the equivalence is what makes {forward}`TauCeti.cartanEquivDual_coroot`,
+and with it the normalisation, a computation rather than a transport argument.
 
-The simp-normal form keeps `invForm` folded: `TauCeti.invForm_apply_apply` is not a `simp` lemma,
-and it is the eliminators `TauCeti.invForm_cartanEquivDual_left` and
-`TauCeti.invForm_cartanEquivDual_right` that carry `@[simp]`. That way `simp` normalises towards
-the form rather than away from it, and the `RootPairing.InvariantForm` lemmas that
-`TauCeti.rootInvariantForm` buys can still fire.
+The simp-normal form keeps {forward (full := TauCeti.invForm)}`invForm` folded:
+{forward}`TauCeti.invForm_apply_apply` is not a {tactic}`simp` lemma, and it is the eliminators
+{forward}`TauCeti.invForm_cartanEquivDual_left` and {forward}`TauCeti.invForm_cartanEquivDual_right`
+that carry {attr}`@[simp]`. That way {tactic}`simp` normalises towards the form rather than away
+from it, and the {name}`RootPairing.InvariantForm` lemmas that {forward}`TauCeti.rootInvariantForm`
+buys can still fire.
 
-Only from `TauCeti.invForm_self_eq_zero_iff` on do the results need the root-theory instances
-`CharZero K` and `IsTriangularizable K H L`, so the general theory of the form is stated first
-without them. The split is by typeclass, not by root-ness: `TauCeti.invForm_coroot_weight` still
-takes an arbitrary weight.
+Only from {forward}`TauCeti.invForm_self_eq_zero_iff` on do the results need the root-theory
+instances {name}`CharZero` $`K` and
+{name (full := LieModule.IsTriangularizable)}`IsTriangularizable` ($`K`, $`H`, $`L`), so the general
+theory of the form is stated first without them. The split is by typeclass, not by root-ness:
+{forward}`TauCeti.invForm_coroot_weight` still takes an arbitrary weight.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §8.2-8.5.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §8.2-8.5.
 -/
 
 public section
@@ -120,28 +137,30 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 
 /-! ## The form -/
 
-/-- The symmetric bilinear form `⟨·,·⟩` on the space of weights `Module.Dual K H` induced by the
-Killing form of `L` through `LieAlgebra.IsKilling.cartanEquivDual`.
+/-- The symmetric bilinear form $`\langle\cdot,\cdot\rangle` on the space of weights
+{lean}`Module.Dual K H` induced by the Killing form of {lean}`L` through
+{name}`LieAlgebra.IsKilling.cartanEquivDual`.
 
 This is the form in which the Casimir scalar and the Weyl character and dimension formulas are
-written; `TauCeti.invForm_coroot` is its normalisation against the coroots. -/
+written; {forward}`TauCeti.invForm_coroot` is its normalisation against the coroots. -/
 noncomputable def invForm : LinearMap.BilinForm K (Module.Dual K H) :=
   LinearMap.BilinForm.congr (cartanEquivDual H) (traceForm K H L)
 
-/-- The form is the transport of the restricted Killing form along `cartanEquivDual`. -/
+/-- The form is the transport of the restricted Killing form along {name}`cartanEquivDual`. -/
 theorem invForm_apply_apply_eq_traceForm (a b : Module.Dual K H) :
     invForm a b =
       traceForm K H L ((cartanEquivDual H).symm a) ((cartanEquivDual H).symm b) :=
   LinearMap.BilinForm.congr_apply _ _ a b
 
-/-- The form read as a dual pairing: `cartanEquivDual` is the Killing form, so the transport of
-that form pairs `a` with the vector representing `b`. -/
+/-- The form read as a dual pairing: {name}`cartanEquivDual` is the Killing form, so the transport
+of that form pairs {lean}`a` with the vector representing {lean}`b`. -/
 theorem invForm_apply_apply (a b : Module.Dual K H) :
     invForm a b = a ((cartanEquivDual H).symm b) :=
   LinearMap.BilinForm.apply_toDual_symm_apply (hB := traceForm_cartan_nondegenerate K L H) a _
 
-/-- Pairing a weight against one of the shape `cartanEquivDual H x` is evaluation at `x`. This is
-the shape of the transport used most often, because it mentions no inverse equivalence. -/
+/-- Pairing a weight against one of the shape {lean}`cartanEquivDual H x` is evaluation at
+{lean}`x`. This is the shape of the transport used most often, because it mentions no inverse
+equivalence. -/
 @[simp]
 theorem invForm_cartanEquivDual_right (a : Module.Dual K H) (x : H) :
     invForm a (cartanEquivDual H x) = a x := by
@@ -154,30 +173,31 @@ theorem invForm_isSymm : (invForm (H := H)).IsSymm := by
   rw [invForm_apply_apply_eq_traceForm, invForm_apply_apply_eq_traceForm]
   exact ((traceForm_isSymm K H L).eq _ _).symm
 
-/-- **A difference of squared lengths** factors as `⟨a, a⟩ - ⟨b, b⟩ = ⟨a + b, a - b⟩`, by the
-symmetry of the form. -/
+/-- *A difference of squared lengths* factors as
+$`\langle a, a\rangle - \langle b, b\rangle = \langle a + b, a - b\rangle`, by the symmetry of the
+form. -/
 theorem invForm_self_sub_invForm_self (a b : Module.Dual K H) :
     invForm a a - invForm b b = invForm (a + b) (a - b) := by
   simp only [map_add, map_sub, LinearMap.add_apply]
   rw [(invForm_isSymm (H := H)).eq b a]
   ring
 
-/-- Pairing a weight of the shape `cartanEquivDual H x` on the left evaluates the other weight at
-`x`; the left-hand companion of `TauCeti.invForm_cartanEquivDual_right`. -/
+/-- Pairing a weight of the shape {lean}`cartanEquivDual H x` on the left evaluates the other weight
+at {lean}`x`; the left-hand companion of {name}`TauCeti.invForm_cartanEquivDual_right`. -/
 @[simp]
 theorem invForm_cartanEquivDual_left (x : H) (a : Module.Dual K H) :
     invForm (cartanEquivDual H x) a = a x := by
   rw [(invForm_isSymm (H := H)).eq, invForm_cartanEquivDual_right]
 
-/-- The form is non-degenerate, inheriting the non-degeneracy of the Killing form on `H`. -/
+/-- The form is non-degenerate, inheriting the non-degeneracy of the Killing form on {lean}`H`. -/
 theorem invForm_nondegenerate : (invForm (H := H)).Nondegenerate :=
   (traceForm_cartan_nondegenerate K L H).congr (cartanEquivDual H)
 
-/-- **The coroot as a weight**: `α^∨ = 2α / ⟨α, α⟩`, read through `cartanEquivDual`. This says that
-`LieAlgebra.IsKilling.coroot` is the coroot *of the invariant form*, and every compatibility below
-is a consequence of it.
+/-- *The coroot as a weight*: $`\alpha^\vee = 2\alpha / \langle\alpha, \alpha\rangle`, read through
+{name}`cartanEquivDual`. This says that {name}`LieAlgebra.IsKilling.coroot` is the coroot _of the
+invariant form_, and every compatibility below is a consequence of it.
 
-No hypothesis on `α` is needed: at a zero weight both sides vanish. -/
+No hypothesis on {lean}`α` is needed: at a zero weight both sides vanish. -/
 theorem cartanEquivDual_coroot (α : Weight K H L) :
     cartanEquivDual H (coroot α) =
       (2 * (invForm (α : Module.Dual K H) α)⁻¹) • (α : Module.Dual K H) := by
@@ -187,11 +207,11 @@ theorem cartanEquivDual_coroot (α : Weight K H L) :
 
 /-! ## A weight, extended to the Lie algebra -/
 
-/-- **A weight, extended to a linear form on `L`** by pairing with the vector that represents it
-under the Killing form. It agrees with the weight on `H`
-(`TauCeti.killingExtend_apply_cartan`) and vanishes on every root space of a nonzero weight
-(`TauCeti.killingExtend_apply_eq_zero`), so it sees the zero-weight component of a vector and
-nothing else. -/
+/-- *A weight, extended to a linear form on {lean}`L`* by pairing with the vector that represents it
+under the Killing form. It agrees with the weight on {lean}`H`
+({forward}`TauCeti.killingExtend_apply_cartan`) and vanishes on every root space of a nonzero weight
+({forward}`TauCeti.killingExtend_apply_eq_zero`), so it sees the zero-weight component of a vector
+and nothing else. -/
 noncomputable def killingExtend (lam : Module.Dual K H) : L →ₗ[K] K :=
   killingForm K L (((cartanEquivDual H).symm lam : H) : L)
 
@@ -211,8 +231,8 @@ theorem killingExtend_apply_cartan (lam : Module.Dual K H) (x : H) :
   conv_rhs => rw [← (cartanEquivDual H).apply_symm_apply lam]
   rw [cartanEquivDual_apply_apply, traceForm_apply_apply, Module.End.mul_eq_comp]
 
-/-- On `H`, the duality `cartanEquivDual` is the Killing form of `L`: `cartanEquivDual H x` is the
-linear form `y ↦ κ(x, y)` on `H`. -/
+/-- On {lean}`H`, the duality {name}`cartanEquivDual` is the Killing form of {lean}`L`:
+{lean}`cartanEquivDual H x` is the linear form $`y \mapsto \kappa(x, y)` on {lean}`H`. -/
 theorem cartanEquivDual_apply_apply_eq_killingForm (x y : H) :
     cartanEquivDual H x y = killingForm K L x y := by
   rw [← killingExtend_apply_cartan, killingExtend_apply, LinearEquiv.symm_apply_apply]
@@ -242,11 +262,12 @@ theorem invForm_self_eq_zero_iff {α : Weight K H L} :
     exact root_apply_cartanEquivDual_symm_ne_zero hα h
   · rw [Weight.coe_toLinear_eq_zero_iff.mpr hα, map_zero]
 
-/-- **The normalisation of the invariant form against the coroots**: `⟨λ, α^∨⟩ ⟨α, α⟩ = 2 ⟨λ, α⟩`,
-that is, `α^∨` is the weight `2α / ⟨α, α⟩`.
+/-- *The normalisation of the invariant form against the coroots*:
+$`\langle\lambda, \alpha^\vee\rangle \langle\alpha, \alpha\rangle = 2 \langle\lambda, \alpha\rangle`,
+that is, $`\alpha^\vee` is the weight $`2\alpha / \langle\alpha, \alpha\rangle`.
 
-Like `TauCeti.cartanEquivDual_coroot`, this needs no hypothesis on `α`: at a zero weight both
-sides vanish. -/
+Like {name}`TauCeti.cartanEquivDual_coroot`, this needs no hypothesis on {lean}`α`: at a zero weight
+both sides vanish. -/
 theorem invForm_coroot_weight (lam : Module.Dual K H) (α : Weight K H L) :
     lam (coroot α) * invForm (α : Module.Dual K H) α = 2 * invForm lam α := by
   by_cases hα : α.IsZero
@@ -259,8 +280,10 @@ theorem invForm_coroot_weight (lam : Module.Dual K H) (α : Weight K H L) :
     rw [← h]
     field_simp
 
-/-- **The normalisation of the invariant form against the coroots**, indexed by the roots of
-`LieAlgebra.IsKilling.rootSystem`: `⟨λ, α^∨⟩ ⟨α, α⟩ = 2 ⟨λ, α⟩`. -/
+/-- *The normalisation of the invariant form against the coroots*, indexed by the roots of
+{name}`LieAlgebra.IsKilling.rootSystem`:
+$`\langle\lambda, \alpha^\vee\rangle \langle\alpha, \alpha\rangle = 2 \langle\lambda, \alpha\rangle`.
+-/
 theorem invForm_coroot (lam : Module.Dual K H) (i : H.root) :
     lam ((rootSystem H).coroot i) *
         invForm ((rootSystem H).root i) ((rootSystem H).root i) =
@@ -269,7 +292,7 @@ theorem invForm_coroot (lam : Module.Dual K H) (i : H.root) :
 
 /-! ## The invariant form of the root system -/
 
-/-- `TauCeti.invForm` as an invariant form on `LieAlgebra.IsKilling.rootSystem H`. -/
+/-- {name}`TauCeti.invForm` as an invariant form on {lean}`LieAlgebra.IsKilling.rootSystem H`. -/
 noncomputable def rootInvariantForm : (rootSystem H).InvariantForm where
   form := invForm
   symm := LinearMap.BilinForm.isSymm_iff.mp invForm_isSymm
@@ -290,16 +313,17 @@ noncomputable def rootInvariantForm : (rootSystem H).InvariantForm where
 @[simp]
 theorem rootInvariantForm_form : (rootInvariantForm (H := H)).form = invForm := (rfl)
 
-/-- **The Weyl invariance of the form**, with the Weyl group element moved to the other side:
-`⟨w λ, μ⟩ = ⟨λ, w⁻¹ μ⟩`. -/
+/-- *The Weyl invariance of the form*, with the Weyl group element moved to the other side:
+$`\langle w\lambda, \mu\rangle = \langle\lambda, w^{-1}\mu\rangle`. -/
 theorem invForm_weylGroup_smul_left (w : (rootSystem H).weylGroup) (lam mu : Module.Dual K H) :
     invForm (w • lam) mu = invForm lam (w⁻¹ • mu) := by
   rw [← rootInvariantForm_form, ← (rootInvariantForm (H := H)).apply_weylGroup_smul (rootSystem H)
     w lam (w⁻¹ • mu), smul_inv_smul]
 
-/-- **The Killing duality is Weyl-equivariant.** The opposite of a Weyl group element `w`, acting
-on `H` through the coroot representation `RootPairing.weylGroupCorootRep`, sends the vector `t_λ`
-representing a weight `λ` under the Killing form to `t_{w⁻¹ λ}`. -/
+/-- *The Killing duality is Weyl-equivariant.* The opposite of a Weyl group element {lean}`w`,
+acting on {lean}`H` through the coroot representation {name}`RootPairing.weylGroupCorootRep`, sends
+the vector $`t_\lambda` representing a weight $`\lambda` under the Killing form to
+$`t_{w^{-1}\lambda}`. -/
 theorem weylGroupCorootRep_cartanEquivDual_symm (w : (rootSystem H).weylGroup)
     (lam : Module.Dual K H) :
     (rootSystem H).weylGroupCorootRep (Subgroup.equivOp _ w) ((cartanEquivDual H).symm lam) =
@@ -313,8 +337,8 @@ theorem weylGroupCorootRep_cartanEquivDual_symm (w : (rootSystem H).weylGroup)
   -- makes this their transposition law
   exact (RootPairing.Equiv.toLinearMap_weightEquiv (w : (rootSystem H).Aut) nu _).symm
 
-/-- Under `LieAlgebra.IsKilling.cartanEquivDual`, the coweight action of `w` on `H` corresponds to
-the linear action of `w⁻¹` on `H*`. -/
+/-- Under {name}`LieAlgebra.IsKilling.cartanEquivDual`, the coweight action of {lean}`w` on
+{lean}`H` corresponds to the linear action of $`w^{-1}` on $`H^*`. -/
 theorem cartanEquivDual_coweightEquiv (w : (rootSystem H).weylGroup) (h : H) :
     cartanEquivDual H ((w : (rootSystem H).Aut).coweightEquiv h) =
       w⁻¹ • cartanEquivDual H h := by
@@ -322,12 +346,15 @@ theorem cartanEquivDual_coweightEquiv (w : (rootSystem H).weylGroup) (h : H) :
   rw [LinearEquiv.symm_apply_apply, RootPairing.weylGroupCorootRep_equivOp_apply] at hrep
   simpa only [LinearEquiv.apply_symm_apply] using congrArg (cartanEquivDual H) hrep
 
-/-- **The length of a coroot**: `⟨α^∨, α^∨⟩ ⟨α, α⟩ = 4`, so a long root has a short coroot.
+/-- *The length of a coroot*:
+$`\langle\alpha^\vee, \alpha^\vee\rangle \langle\alpha, \alpha\rangle = 4`, so a long root has a
+short coroot.
 
-The length `⟨α^∨, α^∨⟩` of the coroot is spelled as the Killing form of `α^∨` with itself rather
-than as `invForm (cartanEquivDual H (coroot α)) (cartanEquivDual H (coroot α))`: the eliminator
-`TauCeti.invForm_cartanEquivDual_right` is a `simp` lemma, so the latter shape does not survive a
-`simp` call. -/
+The length $`\langle\alpha^\vee, \alpha^\vee\rangle` of the coroot is spelled as the Killing form of
+$`\alpha^\vee` with itself rather than as
+{lean}`invForm (cartanEquivDual H (coroot α)) (cartanEquivDual H (coroot α))`: the eliminator
+{name}`TauCeti.invForm_cartanEquivDual_right` is a {tactic}`simp` lemma, so the latter shape does
+not survive a {tactic}`simp` call. -/
 theorem traceForm_coroot_self_mul_invForm_self_eq_four {α : Weight K H L} (hα : α.IsNonZero) :
     traceForm K H L (coroot α) (coroot α) * invForm (α : Module.Dual K H) α = 4 := by
   have hi := invForm_self_eq_zero_iff.not.mpr hα

@@ -8,24 +8,29 @@ module
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 public import Mathlib.Algebra.Lie.SemiDirect
 public import TauCeti.Algebra.Lie.SemiDirect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semidirect sums over an abelian ideal
 
-Let `K ⋊⁅ψ⁆ L` be the semidirect sum of Lie algebras twisted by `ψ : L →ₗ⁅R⁆ LieDerivation R K K`
-(Mathlib's `LieAlgebra.SemiDirectSum`). When `K` is abelian, the kernel of the projection
-`K ⋊⁅ψ⁆ L → L` is an abelian, hence solvable, ideal, so it lies in the radical. If moreover some
-`x : L` acts nontrivially on `K`, that ideal is not central, so the semidirect sum does not have
-central radical: over a field of characteristic zero, it is not reductive. This is the Lie-algebra
-reason why groups such as the Euclidean motion groups `ℝⁿ ⋊ O(n)`, `n ≥ 2`, are not reductive.
+Let $`K \rtimes_{\psi} L` be the semidirect sum of Lie algebras twisted by $`\psi`, a Lie algebra
+morphism over $`R` from $`L` to the Lie algebra {name}`LieDerivation` of $`R`-derivations of $`K`
+(Mathlib's {name}`LieAlgebra.SemiDirectSum`). When $`K` is abelian, the kernel of the projection
+$`K \rtimes_{\psi} L \to L` is an abelian, hence solvable, ideal, so it lies in the radical. If
+moreover some $`x : L` acts nontrivially on $`K`, that ideal is not central, so the semidirect sum
+does not have central radical: over a field of characteristic zero, it is not reductive. This is the
+Lie-algebra reason why groups such as the Euclidean motion groups $`\mathbb{R}^n \rtimes O(n)`,
+$`n \ge 2`, are not reductive.
 
 ## Main declarations
 
-* `LieAlgebra.SemiDirectSum.isLieAbelian_ker_projr`: for abelian `K`, the kernel of
-  `projr : K ⋊⁅ψ⁆ L → L` is abelian.
-* `LieAlgebra.SemiDirectSum.ker_projr_le_radical`: that kernel lies in the radical.
-* `LieAlgebra.SemiDirectSum.not_hasCentralRadical`: if `ψ x y ≠ 0` for some `x` and `y`, the
-  semidirect sum does not have central radical.
+* {forward}`LieAlgebra.SemiDirectSum.isLieAbelian_ker_projr`: for abelian $`K`, the kernel of
+  $`\operatorname{projr} : K \rtimes_{\psi} L \to L` is abelian.
+* {forward}`LieAlgebra.SemiDirectSum.ker_projr_le_radical`: that kernel lies in the radical.
+* {forward}`LieAlgebra.SemiDirectSum.not_hasCentralRadical`: if $`\psi x y \ne 0` for some $`x` and
+  $`y`, the semidirect sum does not have central radical.
 -/
 
 public section
@@ -37,7 +42,8 @@ variable {R K L : Type*} [CommRing R] [LieRing K] [LieAlgebra R K] [LieRing L] [
 
 variable [IsLieAbelian K]
 
-/-- If `K` is abelian, the kernel of the projection `K ⋊⁅ψ⁆ L → L` is an abelian ideal. -/
+/-- If {lean}`K` is abelian, the kernel of the projection {lean}`K ⋊⁅ψ⁆ L → L` is an abelian ideal.
+-/
 instance isLieAbelian_ker_projr : IsLieAbelian (projr ψ).ker :=
   -- Mathlib's `IsLieAbelian E.proj.ker` instance for a bundled extension `E`, applied to the
   -- extension built from the registered `IsExtension (inl ψ) (projr ψ)`. `IsExtension.extension`
@@ -46,17 +52,17 @@ instance isLieAbelian_ker_projr : IsLieAbelian (projr ψ).ker :=
   inferInstanceAs (IsLieAbelian (IsExtension.extension (inferInstance :
     IsExtension (inl ψ) (projr ψ))).proj.ker)
 
-/-- If `K` is abelian, the kernel of the projection `K ⋊⁅ψ⁆ L → L` is a solvable ideal, so it lies
-in the radical. -/
+/-- If {lean}`K` is abelian, the kernel of the projection {lean}`K ⋊⁅ψ⁆ L → L` is a solvable ideal,
+so it lies in the radical. -/
 theorem ker_projr_le_radical : (projr ψ).ker ≤ radical R (K ⋊⁅ψ⁆ L) :=
   -- `radical` is the `sSup` of `{I | IsSolvable I}`, so membership in that set is `IsSolvable`
   -- by definition (Mathlib's `center_le_radical` argues the same way; the named lemma
   -- `LieIdeal.solvable_iff_le_radical` needs `IsNoetherian`, which is not assumed here).
   le_sSup (show IsSolvable (projr ψ).ker from inferInstance)
 
-/-- **A semidirect sum by a nontrivial action on an abelian Lie algebra does not have central
-radical.** If `ψ x y ≠ 0`, the element `(y, 0)` of the abelian ideal `ker projr` does not commute
-with `(0, x)`. -/
+/-- *A semidirect sum by a nontrivial action on an abelian Lie algebra does not have central
+radical.* If {lean}`ψ x y ≠ 0`, the element $`(y, 0)` of the abelian ideal
+$`\ker(\operatorname{projr})` does not commute with $`(0, x)`. -/
 theorem not_hasCentralRadical {x : L} {y : K} (h : ψ x y ≠ 0) :
     ¬ HasCentralRadical R (K ⋊⁅ψ⁆ L) := by
   intro hc

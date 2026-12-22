@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordering a Kostant weight basis
@@ -14,38 +17,41 @@ The positive-root triangularity results for Kostant root subgroups require an in
 basis ordered so that adding a positive multiple of a root moves to a smaller index. This file
 constructs such an ordering from a degree functional which is positive on the chosen roots.
 
-For a finite weight-basis index `η`, `orderedWeightIndexEquiv degree wt` numbers the indices by
-`Fin (Fintype.card η)`. It first orders indices by decreasing value of `degree (wt x)` and uses an
-arbitrary finite numbering only to break ties. Thus the mathematical property of the numbering
-does not depend on the tie-breaker: `orderedWeight_lt_of_eq_add_nsmul` proves that every positive
-weight shift moves strictly towards the beginning.
+For a finite weight-basis index $`\eta`,
+{forward}`TauCeti.UniversalEnvelopingAlgebra.orderedWeightIndexEquiv` applied to
+$`\operatorname{degree}` and $`\operatorname{wt}` (written degree and wt in Lean) numbers the
+indices by $`\operatorname{Fin}(\operatorname{card}(\eta))`. It first orders indices by decreasing
+value of $`\operatorname{degree}(\operatorname{wt}(x))` and uses an arbitrary finite numbering only
+to break ties. Thus the mathematical property of the numbering does not depend on the tie-breaker:
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.orderedWeight_lt_of_eq_add_nsmul)}`orderedWeight_lt_of_eq_add_nsmul`
+proves that every positive weight shift moves strictly towards the beginning.
 
 The final results apply this construction to the triangularity API. In particular,
-`range_kostantRootSubgroupMatrix_le_upperUnitriangular_orderedWeightBasis` places each root subgroup
-whose root has positive degree in the upper-unitriangular group without retaining an ordering
-hypothesis.
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.range_kostantRootSubgroupMatrix_le_upperUnitriangular_orderedWeightBasis)}`range_kostantRootSubgroupMatrix_le_upperUnitriangular_orderedWeightBasis`
+places each root subgroup whose root has positive degree in the upper-unitriangular group without
+retaining an ordering hypothesis.
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.orderedWeightIndexEquiv`: a finite numbering by decreasing
-  degree.
-* `TauCeti.UniversalEnvelopingAlgebra.orderedWeightBasis`: a weight basis reindexed by that
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.orderedWeightIndexEquiv`: a finite numbering by
+  decreasing degree.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.orderedWeightBasis`: a weight basis reindexed by that
   numbering.
-* `TauCeti.UniversalEnvelopingAlgebra.orderedWeight`: the corresponding weight function.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.orderedWeight`: the corresponding weight function.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.orderedWeight_lt_of_eq_add_nsmul`: a positive root shift
-  strictly decreases the numbered index.
-* `isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.orderedWeight_lt_of_eq_add_nsmul`: a positive root
+  shift strictly decreases the numbered index.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis)}`isUpperUnitriangular_kostantRootSubgroupMatrix_orderedWeightBasis`:
   a positive-degree root subgroup is upper unitriangular in the ordered basis.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_reindex_apply`: reindexing the
-  basis reindexes the root-subgroup matrix.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_reindex_apply`: reindexing
+  the basis reindexes the root-subgroup matrix.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§21, 26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 8.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§21, 26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 8.2.
 -/
 
 public section
@@ -72,8 +78,9 @@ private noncomputable def weightIndexLinearOrder [Fintype η]
     (fun x => toLex (OrderDual.toDual (degree (wt x)), Fintype.equivFin η x))
     (fun _ _ h => (Fintype.equivFin η).injective (congrArg (fun z => (ofLex z).2) h))
 
-/-- Number a finite family of weights by decreasing value under `degree`. Indices of equal degree
-are ordered by an arbitrary finite numbering; no theorem below depends on that tie-breaker. -/
+/-- Number a finite family of weights by decreasing value under {lean}`degree`. Indices of equal
+degree are ordered by an arbitrary finite numbering; no theorem below depends on that tie-breaker.
+-/
 def orderedWeightIndexEquiv [Fintype η]
     (degree : (κ → ℤ) →+ D) (wt : η → κ → ℤ) : η ≃ Fin (Fintype.card η) :=
   letI := weightIndexLinearOrder degree wt
@@ -120,7 +127,7 @@ def orderedWeightBasis [Fintype η] (degree : (κ → ℤ) →+ D) (wt : η → 
     (b : Module.Basis η ℤ V) : Module.Basis (Fin (Fintype.card η)) ℤ V :=
   b.reindex (orderedWeightIndexEquiv degree wt)
 
-/-- The weight attached to an index of `orderedWeightBasis`. -/
+/-- The weight attached to an index of {name}`orderedWeightBasis`. -/
 def orderedWeight [Fintype η] (degree : (κ → ℤ) →+ D) (wt : η → κ → ℤ) :
     Fin (Fintype.card η) → κ → ℤ :=
   wt ∘ (orderedWeightIndexEquiv degree wt).symm
@@ -180,8 +187,8 @@ theorem isCartanWeightVector_coe_orderedWeightBasis
   rw [orderedWeightBasis_apply, orderedWeight_apply]
   exact hwt _
 
-/-- Reindexing the integral basis reindexes the rows and columns of a Kostant root-subgroup
-matrix. This transports triangularity in `orderedWeightBasis` to a basis numbered differently. -/
+/-- Reindexing the integral basis reindexes the rows and columns of a Kostant root-subgroup matrix.
+This transports triangularity in {name}`orderedWeightBasis` to a basis numbered differently. -/
 theorem kostantRootSubgroupMatrix_reindex_apply [DecidableEq η] {η' : Type*} [Fintype η']
     [DecidableEq η'] (σ : η ≃ η') (i : ι)
     (hnil : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))

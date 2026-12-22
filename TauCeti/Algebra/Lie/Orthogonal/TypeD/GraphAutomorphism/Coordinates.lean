@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Folding.Eigenspaces
 import TauCeti.Algebra.Lie.Orthogonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates for the type-D graph involution
@@ -17,11 +20,12 @@ Inclusion and averaging projection split this space from the anti-invariant line
 These rectangular matrices supply the coordinate maps for restriction and extension
 of fixed orthogonal operators.
 
-The linear equivalence `typeDGraphSplitAt` is the eigenspace decomposition `typeDGraphSplit`
-with its distinguished index moved from `none` to an arbitrary index `c`, along
-`Equiv.optionSubtypeNe c`. The four coordinate matrices are the matrices of the blocks of this
-equivalence and of its inverse. Their identities are therefore its inverse laws, its swap
-action and its Gram decomposition, each inherited from `typeDGraphSplit`.
+The linear equivalence {forward (full := TauCeti.typeDGraphSplitAt)}`typeDGraphSplitAt` is the
+eigenspace decomposition {forward_lean (ns := TauCeti)}`typeDGraphSplit` with its distinguished
+index moved from {name}`none` to an arbitrary index $`c`, along {name}`Equiv.optionSubtypeNe`
+applied to $`c`. The four coordinate matrices are the matrices of the blocks of this equivalence and
+of its inverse. Their identities are therefore its inverse laws, its swap action and its Gram
+decomposition, each inherited from {forward_lean (ns := TauCeti)}`typeDGraphSplit`.
 -/
 
 public section
@@ -32,7 +36,8 @@ namespace TauCeti
 
 variable {I : Type*} [DecidableEq I] (c : I) (A : Type*) [CommRing A]
 
-/-- Moving the distinguished index from `none` to `c` commutes with the hyperbolic-pair swap. -/
+/-- Moving the distinguished index from {name}`none` to {lean}`c` commutes with the hyperbolic-pair
+swap. -/
 private theorem sumMap_optionSubtypeNe_symm_typeDGraphIndex (s : I ⊕ I) :
     Sum.map (Equiv.optionSubtypeNe c).symm (Equiv.optionSubtypeNe c).symm (typeDGraphIndex c s) =
       typeDGraphIndex (none : Option {i : I // i ≠ c})
@@ -41,8 +46,8 @@ private theorem sumMap_optionSubtypeNe_symm_typeDGraphIndex (s : I ⊕ I) :
 
 variable [Invertible (2 : A)]
 
-/-- The eigenspace coordinates `typeDGraphSplit` of the hyperbolic-pair swap, with the
-distinguished pair at an arbitrary index `c` and the remaining pairs indexed by the other
+/-- The eigenspace coordinates {name}`typeDGraphSplit` of the hyperbolic-pair swap, with the
+distinguished pair at an arbitrary index {lean}`c` and the remaining pairs indexed by the other
 indices. The first summand is the fixed space and the second is the anti-fixed line. -/
 def typeDGraphSplitAt :
     (((Unit ⊕ {i : I // i ≠ c} ⊕ {i : I // i ≠ c}) → A) × A) ≃ₗ[A] ((I ⊕ I) → A) :=
@@ -50,15 +55,16 @@ def typeDGraphSplitAt :
     LinearEquiv.funCongrLeft A A
       ((Equiv.optionSubtypeNe c).sumCongr (Equiv.optionSubtypeNe c)).symm
 
-/-- The coordinates at `c` are those of `typeDGraphSplit` after renaming `c` to `none`. -/
+/-- The coordinates at {lean}`c` are those of {name}`typeDGraphSplit` after renaming {lean}`c` to
+{name}`none`. -/
 theorem typeDGraphSplitAt_apply (p : ((Unit ⊕ {i : I // i ≠ c} ⊕ {i : I // i ≠ c}) → A) × A)
     (s : I ⊕ I) :
     typeDGraphSplitAt c A p s = typeDGraphSplit {i : I // i ≠ c} A p
       (Sum.map (Equiv.optionSubtypeNe c).symm (Equiv.optionSubtypeNe c).symm s) :=
   (rfl)
 
-/-- The inverse coordinates at `c` are those of `typeDGraphSplit` after renaming `none`
-to `c`. -/
+/-- The inverse coordinates at {lean}`c` are those of {name}`typeDGraphSplit` after renaming
+{name}`none` to {lean}`c`. -/
 theorem typeDGraphSplitAt_symm_apply (v : I ⊕ I → A) :
     (typeDGraphSplitAt c A).symm v = (typeDGraphSplit {i : I // i ≠ c} A).symm
       fun s => v (Sum.map (Equiv.optionSubtypeNe c) (Equiv.optionSubtypeNe c) s) :=
@@ -117,7 +123,7 @@ theorem typeDGraphSplitAt_symm_snd (v : I ⊕ I → A) :
     ((typeDGraphSplitAt c A).symm v).2 = ⅟(2 : A) * (v (.inl c) - v (.inr c)) := by
   simp [typeDGraphSplitAt_symm_apply]
 
-/-- In the coordinates at `c`, the hyperbolic-pair swap acts by `(x, t) ↦ (x, -t)`. -/
+/-- In the coordinates at {lean}`c`, the hyperbolic-pair swap acts by $`(x, t) \mapsto (x, -t)`. -/
 theorem typeDGraphSplitAt_graphIndex
     (p : ((Unit ⊕ {i : I // i ≠ c} ⊕ {i : I // i ≠ c}) → A) × A) :
     (fun s => typeDGraphSplitAt c A p (typeDGraphIndex c s)) =
@@ -129,8 +135,8 @@ theorem typeDGraphSplitAt_graphIndex
 
 variable [Fintype I]
 
-/-- The coordinates at `c` split the even orthogonal form into the native odd orthogonal
-form and a line of norm `-2`. -/
+/-- The coordinates at {lean}`c` split the even orthogonal form into the native odd orthogonal
+form and a line of norm $`-2`. -/
 @[simp]
 theorem typeDGraphSplitAt_bilin
     (p q : ((Unit ⊕ {i : I // i ≠ c} ⊕ {i : I // i ≠ c}) → A) × A) :
@@ -140,23 +146,23 @@ theorem typeDGraphSplitAt_bilin
   exact toBilin'_JD_comp_sumMap (Equiv.optionSubtypeNe c).symm _ _
 
 /-- Include the native odd coordinates by repeating the distinguished coordinate: the matrix
-of the fixed-space summand of `typeDGraphSplitAt`. -/
+of the fixed-space summand of {name}`typeDGraphSplitAt`. -/
 def typeDGraphInclusion : Matrix (I ⊕ I) (Unit ⊕ {i : I // i ≠ c} ⊕ {i : I // i ≠ c}) A :=
   LinearMap.toMatrix' ((typeDGraphSplitAt c A).toLinearMap ∘ₗ LinearMap.inl A _ A)
 
 /-- The anti-invariant line is generated by the difference of the chosen coordinates: the
-matrix of the anti-fixed summand of `typeDGraphSplitAt`. -/
+matrix of the anti-fixed summand of {name}`typeDGraphSplitAt`. -/
 def typeDGraphAntiInclusion : Matrix (I ⊕ I) Unit A :=
   LinearMap.toMatrix' ((typeDGraphSplitAt c A).toLinearMap ∘ₗ LinearMap.inr A _ A ∘ₗ
     LinearMap.proj ())
 
 /-- Average the chosen coordinates and retain every remaining hyperbolic pair: the matrix of
-the fixed-space component of the inverse of `typeDGraphSplitAt`. -/
+the fixed-space component of the inverse of {name}`typeDGraphSplitAt`. -/
 def typeDGraphProjection : Matrix (Unit ⊕ {i : I // i ≠ c} ⊕ {i : I // i ≠ c}) (I ⊕ I) A :=
   LinearMap.toMatrix' (LinearMap.fst A _ A ∘ₗ (typeDGraphSplitAt c A).symm.toLinearMap)
 
 /-- Read half the difference of the two chosen coordinates: the matrix of the anti-fixed
-component of the inverse of `typeDGraphSplitAt`. -/
+component of the inverse of {name}`typeDGraphSplitAt`. -/
 def typeDGraphAntiProjection : Matrix Unit (I ⊕ I) A :=
   LinearMap.toMatrix' (LinearMap.pi fun _ : Unit =>
     LinearMap.snd A _ A ∘ₗ (typeDGraphSplitAt c A).symm.toLinearMap)
@@ -247,7 +253,7 @@ theorem typeDGraphInclusion_mul_projection_add :
     typeDGraphAntiInclusion_mulVec, ← map_add, Prod.mk_add_mk, add_zero, zero_add,
     Prod.mk.eta, LinearEquiv.apply_symm_apply, Matrix.one_mulVec]
 
-/-- A matrix with rows indexed by `I ⊕ I` is the sum of its parts through the invariant
+/-- A matrix with rows indexed by $`I \oplus I` is the sum of its parts through the invariant
 coordinates and through the anti-invariant line. -/
 theorem typeDGraphInclusion_mul_projection_mul_add {n : Type*} (M : Matrix (I ⊕ I) n A) :
     typeDGraphInclusion c A * (typeDGraphProjection c A * M) +
@@ -303,7 +309,7 @@ theorem typeDGraphAntiInclusion_mul_antiProjection :
   rw [hdiff, smul_smul, invOf_mul_self, one_smul]
 
 /-- The even orthogonal form is the orthogonal sum of the odd orthogonal form on the invariant
-coordinates and the form of norm `-2` on the anti-invariant line. -/
+coordinates and the form of norm $`-2` on the anti-invariant line. -/
 theorem typeDGraphProjection_gram_add_antiProjection_gram :
     (typeDGraphProjection c A)ᵀ * JB {i : I // i ≠ c} A * typeDGraphProjection c A +
       (typeDGraphAntiProjection c A)ᵀ * ((-2 : A) • (1 : Matrix Unit Unit A)) *
@@ -325,7 +331,7 @@ theorem typeDGraphInclusion_form_transport :
     typeDGraphAntiProjection_mul_inclusion, Matrix.mul_one, Matrix.mul_zero, add_zero]
 
 /-- Anti-inclusion and anti-projection intertwine the native even orthogonal form and the form
-of norm `-2` on the anti-invariant line. -/
+of norm $`-2` on the anti-invariant line. -/
 theorem typeDGraphAntiInclusion_form_transport :
     JD I A * typeDGraphAntiInclusion c A =
       (typeDGraphAntiProjection c A)ᵀ * ((-2 : A) • (1 : Matrix Unit Unit A)) := by

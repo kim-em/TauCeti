@@ -18,11 +18,11 @@ set_option doc.verso true
 # The derivative and residue pairing of the formal loop algebra
 
 Let $`L` be a Lie algebra over a commutative ring $`R`. The formal loop algebra $`L((t))` is
-`HahnModule ℤ R L` with the coefficient convolution bracket. Its derivative
-`D = HahnModule.derivative R`, the coefficientwise derivative `d/dt`, is a derivation of this Lie
-algebra:
+$`\operatorname{HahnModule}(\mathbb{Z}, R, L)` with the coefficient convolution bracket. Its
+derivative $`D`, given by {name}`HahnModule.derivative` over $`R`, the coefficientwise derivative
+$`d/dt`, is a derivation of this Lie algebra:
 
-`D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆`.
+$`D[x, y] = [D x, y] + [x, D y]`.
 
 On the polynomial loops $`t^n \otimes x`, embedded by {name}`LieAlgebra.LoopAlgebra.toHahnModule`,
 the derivative is $`D (t^n \otimes x) = t^{n - 1} \otimes n x`. Accordingly, for a bilinear form
@@ -38,11 +38,11 @@ pairing of the pulled-back form ({name}`HahnModule.residuePairing_hahnModuleMap`
 
 ## Main definitions
 
-* `HahnModule.lieDerivation R L`: the derivative of $`L((t))` as a Lie derivation.
+* {forward}`HahnModule.lieDerivation` $`R` $`L`: the derivative of $`L((t))` as a Lie derivation.
 
 ## Main results
 
-* {forward}`HahnModule.derivative_lie`: the Leibniz rule `D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆`.
+* {forward}`HahnModule.derivative_lie`: the Leibniz rule $`D[x, y] = [D x, y] + [x, D y]`.
 * {forward}`LieAlgebra.LoopAlgebra.derivative_toHahnModule_single_tmul`: the derivative of a
   polynomial loop $`t^n \otimes x` is the image of $`t^{n - 1} \otimes n x`.
 * {forward}`LieAlgebra.LoopAlgebra.residuePairing_toHahnModule`: the residue pairing of formal loops
@@ -67,7 +67,7 @@ namespace HahnModule
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
 /-- *The Leibniz rule* for the derivative of the formal loop algebra:
-`D ⁅x, y⁆ = ⁅D x, y⁆ + ⁅x, D y⁆`. The bracket is the coefficientwise extension of the bracket
+$`D[x, y] = [D x, y] + [x, D y]`. The bracket is the coefficientwise extension of the bracket
 of {lean}`L`. -/
 theorem derivative_lie (x y : HahnModule ℤ R L) :
     derivative R ⁅x, y⁆ = ⁅derivative R x, y⁆ + ⁅x, derivative R y⁆ :=
@@ -76,7 +76,7 @@ theorem derivative_lie (x y : HahnModule ℤ R L) :
     exact derivative_convolutionAddMonoidHom _ x y
 
 variable (R L) in
-/-- The derivative `d/dt` of the formal loop algebra $`L((t))`, as a derivation of its Lie
+/-- The derivative $`d/dt` of the formal loop algebra $`L((t))`, as a derivation of its Lie
 bracket. -/
 def lieDerivation : LieDerivation R (HahnModule ℤ R L) (HahnModule ℤ R L) where
   toLinearMap := derivative R
@@ -105,7 +105,7 @@ theorem hahnModuleMap_int_apply (f : L →ₗ⁅R⁆ L') (x : HahnModule ℤ R L
   ext n
   simp
 
-/-- The morphism of formal loop algebras induced by {lean}`f` commutes with the derivative `d/dt`.
+/-- The morphism of formal loop algebras induced by {lean}`f` commutes with the derivative $`d/dt`.
 -/
 theorem derivative_hahnModuleMap (f : L →ₗ⁅R⁆ L') (x : HahnModule ℤ R L) :
     derivative R (f.hahnModuleMap ℤ x) = f.hahnModuleMap ℤ (derivative R x) := by

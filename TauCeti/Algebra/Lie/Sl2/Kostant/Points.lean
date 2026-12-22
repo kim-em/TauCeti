@@ -8,39 +8,44 @@ module
 public import TauCeti.Algebra.Lie.Sl2.Kostant.RootSubgroup
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Points
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-one Kostant elementary group on field-valued points
 
 This file identifies the elementary group obtained by applying the Kostant construction to the
-standard two-dimensional representation of `sl₂` with the determinant-one matrices.  Over an
+standard two-dimensional representation of $`sl_2` with the determinant-one matrices. Over an
 arbitrary commutative ring its two Kostant root subgroups are the upper and lower elementary
-transvections `TauCeti.transvectionUnit`, so the elementary group always lies in the image of
-`SL₂`; only the reverse inclusion needs a field, where those transvections generate `SL₂`.
+transvections {name}`TauCeti.transvectionUnit`, so the elementary group always lies in the image of
+$`\operatorname{SL}_2`; only the reverse inclusion needs a field, where those transvections generate
+$`\operatorname{SL}_2`.
 
 ## Main declarations
 
-* `TauCeti.Sl2Std.kostantRootSubgroupMatrix_eq_transvectionUnit` and
-  `TauCeti.Sl2Std.map_kostantRootSubgroupParam_eq_transvectionUnit`: over any commutative ring the
-  two Kostant root subgroups are the standard upper and lower root subgroups of `SL₂`, in matrix
-  and in parameter form.
-* `TauCeti.Sl2Std.transvectionUnit_mem_map_kostantElementarySubgroup` and
-  `TauCeti.Sl2Std.map_kostantElementarySubgroup_le_range_toGL`: over any commutative ring the
-  standard transvections lie in the matrix image of the Kostant elementary group, and that image
-  lies in the image of `SL₂`.
-* `TauCeti.Sl2Std.map_kostantElementarySubgroup_eq_range_toGL`: over a field, the standard
-  rank-one Kostant elementary group is exactly the image of `SL₂` in `GL₂`.
+* {forward}`TauCeti.Sl2Std.kostantRootSubgroupMatrix_eq_transvectionUnit` and
+  {forward}`TauCeti.Sl2Std.map_kostantRootSubgroupParam_eq_transvectionUnit`: over any commutative
+  ring the two Kostant root subgroups are the standard upper and lower root subgroups of
+  $`\operatorname{SL}_2`, in matrix and in parameter form.
+* {forward}`TauCeti.Sl2Std.transvectionUnit_mem_map_kostantElementarySubgroup` and
+  {forward}`TauCeti.Sl2Std.map_kostantElementarySubgroup_le_range_toGL`: over any commutative ring
+  the standard transvections lie in the matrix image of the Kostant elementary group, and that image
+  lies in the image of $`\operatorname{SL}_2`.
+* {forward}`TauCeti.Sl2Std.map_kostantElementarySubgroup_eq_range_toGL`: over a field, the standard
+  rank-one Kostant elementary group is exactly the image of $`\operatorname{SL}_2` in
+  $`\operatorname{GL}_2`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 8.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 8.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
 
 This verifies the elementary-group side of the rank-one case of point generation for the pinned
-Chevalley--Demazure group schemes over `ℤ`. Together with
-`TauCeti.UniversalEnvelopingAlgebra.map_kostantElementarySubgroup_le_generatedPoints`, it places
-every `SL₂` point inside the points of the constructed group scheme; identifying that scheme with
-the standard special-linear scheme is a separate scheme-theoretic step.
+Chevalley--Demazure group schemes over $`\mathbb{Z}`. Together with
+{name}`TauCeti.UniversalEnvelopingAlgebra.map_kostantElementarySubgroup_le_generatedPoints`, it
+places every $`\operatorname{SL}_2` point inside the points of the constructed group scheme;
+identifying that scheme with the standard special-linear scheme is a separate scheme-theoretic step.
 -/
 
 public section
@@ -72,9 +77,9 @@ private theorem kostantRootSubgroupMatrix_apply_rankOne {A : Type*} [CommRing A]
     Matrix.transvection, Matrix.add_apply]
   fin_cases i <;> fin_cases r <;> fin_cases s <;> simp
 
-/-- **The rank-one Kostant root subgroups are the standard transvections.** The matrix of a
-Kostant root-subgroup element for the root `i` is the determinant-one transvection at the index
-pair `(i, i.rev)`, over an arbitrary commutative ring. -/
+/-- *The rank-one Kostant root subgroups are the standard transvections.* The matrix of a Kostant
+root-subgroup element for the root {lean}`i` is the determinant-one transvection at the index pair
+{lean}`(i, i.rev)`, over an arbitrary commutative ring. -/
 theorem kostantRootSubgroupMatrix_eq_transvectionUnit {A : Type*} [CommRing A]
     (i : Fin 2) (t : Multiplicative A) :
     kostantRootSubgroupMatrix e h ρ (integralLattice 1).toAddSubgroup
@@ -116,9 +121,9 @@ theorem transvectionUnit_mem_map_kostantElementarySubgroup
         (isNilpotent_repEnveloping_root ℚ 1) (CommAlgCat.of ℤ A) i (Multiplicative.ofAdd t),
     map_kostantRootSubgroupParam_eq_transvectionUnit A i (Multiplicative.ofAdd t)⟩
 
-/-- Over an arbitrary commutative ring the matrix image of the standard rank-one Kostant
-elementary group lies in the image of `SL₂` in `GL₂`: it is generated by transvections, which have
-determinant one. -/
+/-- Over an arbitrary commutative ring the matrix image of the standard rank-one Kostant elementary
+group lies in the image of $`\operatorname{SL}_2` in $`\operatorname{GL}_2`: it is generated by
+transvections, which have determinant one. -/
 theorem map_kostantElementarySubgroup_le_range_toGL (A : Type) [CommRing A] :
     (kostantElementarySubgroup e h ρ (integralLattice 1).toAddSubgroup
       (kostantForm_apply_mem_integralLattice 1) (isNilpotent_repEnveloping_root ℚ 1)
@@ -133,9 +138,9 @@ theorem map_kostantElementarySubgroup_le_range_toGL (A : Type) [CommRing A] :
     kostantRootSubgroupMatrix_eq_transvectionUnit]
   exact ⟨_, TauCeti.toGL_transvection_eq_transvectionUnit hrev _⟩
 
-/-- **The rank-one elementary-group identification for the Kostant construction.** Over a field,
-the matrix image of the elementary group constructed from the standard two-dimensional `sl₂`
-lattice is exactly the image of `SL₂` in `GL₂`. -/
+/-- *The rank-one elementary-group identification for the Kostant construction.* Over a field,
+the matrix image of the elementary group constructed from the standard two-dimensional $`sl_2`
+lattice is exactly the image of $`\operatorname{SL}_2` in $`\operatorname{GL}_2`. -/
 theorem map_kostantElementarySubgroup_eq_range_toGL (F : Type) [Field F] :
     (kostantElementarySubgroup e h ρ (integralLattice 1).toAddSubgroup
       (kostantForm_apply_mem_integralLattice 1) (isNilpotent_repEnveloping_root ℚ 1)

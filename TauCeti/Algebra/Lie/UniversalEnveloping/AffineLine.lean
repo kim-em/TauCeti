@@ -8,54 +8,60 @@ module
 public import TauCeti.Algebra.Lie.AffineLine
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PCenter
 import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Central `p`-polynomials for the two-dimensional nonabelian Lie algebra
+# Central $`p`-polynomials for the two-dimensional nonabelian Lie algebra
 
-`TauCeti.LieAlgebra.AffineLine K` is the Lie algebra of the affine line, spanned by a dilation `x`
-and a translation `y` with `⁅x, y⁆ = y`.  This file computes, explicitly and for every element,
-the central `p`-polynomial in `U(L)` whose existence
-`TauCeti.UniversalEnvelopingAlgebra.exists_pCentralPolynomial` asserts abstractly.
+{forward_lean}`TauCeti.LieAlgebra.AffineLine K` is the Lie algebra of the affine line, spanned by a
+dilation $`x` and a translation $`y` with $`[x, y] = y`. This file computes, explicitly and for
+every element, the central $`p`-polynomial in $`U(L)` whose existence
+{name}`TauCeti.UniversalEnvelopingAlgebra.exists_pCentralPolynomial` asserts abstractly.
 
 The computation is driven by one identity at the Lie-algebra level: the adjoint action of
-`u : AffineLine K` satisfies `T ^ n = u.1 ^ (n - 1) • T` for `n ≠ 0`
-(`TauCeti.LieAlgebra.AffineLine.ad_pow`), because `T` kills the dilation direction into the
-translation line and scales that line by the dilation coordinate `u.1`.  Taking `n = p` turns it
-into a monic linearized relation of degree `p`, so
+{forward_lean (ns := TauCeti.LieAlgebra)}`(u : AffineLine K)` satisfies $`T^n = u_1^{n-1} \cdot T`
+for $`n \ne 0` ({name}`TauCeti.LieAlgebra.AffineLine.ad_pow`), because $`T` kills the dilation
+direction into the translation line and scales that line by the dilation coordinate
+{forward_lean (ns := TauCeti.LieAlgebra)}`(u : AffineLine K).1`. Taking $`n = p` turns it into a
+monic linearized relation of degree $`p`, so
 
-`ι u ^ p - u.1 ^ (p - 1) • ι u`
+$`\iota(u)^p - u_1^{p-1} \cdot \iota(u)`
 
-is central in `U(L)`; having zero constant term it also lies in the augmentation ideal, by
-`TauCeti.UniversalEnvelopingAlgebra.pPolynomial_ι_mem_augmentation_toIdeal`, so it belongs to
-Hochschild's `Z(U(L)) ∩ U⁺(L)`.  At the two generators this reads
-`ι x ^ p - ι x` and `ι y ^ p`, the two shapes a linearized polynomial can take: the adjoint action
-of the dilation is idempotent, and that of the translation squares to zero.
+is central in $`U(L)`; having zero constant term it also lies in the augmentation ideal, by
+{name}`TauCeti.UniversalEnvelopingAlgebra.pPolynomial_ι_mem_augmentation_toIdeal`, so it belongs to
+Hochschild's $`Z(U(L)) \cap U^+(L)`. At the two generators this reads $`\iota x^p - \iota x` and
+$`\iota y^p`, the two shapes a linearized polynomial can take: the adjoint action of the dilation is
+idempotent, and that of the translation squares to zero.
 
-The polynomial statements assume positive characteristic, that is `p ≠ 1`: in characteristic
-zero the displayed polynomial is `ι u - ι u = 0` and would say nothing.
+The polynomial statements assume positive characteristic, that is $`p \ne 1`: in characteristic
+zero the displayed polynomial is $`\iota u - \iota u = 0` and would say nothing.
 
-The exponent is genuinely needed.  No nonzero element of `AffineLine K` becomes central in `U(L)`
-(`TauCeti.LieAlgebra.AffineLine.ι_mem_center_iff_eq_zero`), so the polynomials above are not
-central for the trivial reason that their linear parts already are.
+The exponent is genuinely needed. No nonzero element of
+{forward_lean (ns := TauCeti.LieAlgebra.AffineLine)}`AffineLine K` becomes central in $`U(L)`
+({forward}`TauCeti.LieAlgebra.AffineLine.ι_mem_center_iff_eq_zero`), so the polynomials above are
+not central for the trivial reason that their linear parts already are.
 
-For contrast, in the one-dimensional abelian Lie algebra the exponent may be taken to be
-`p ^ 0 = 1`: `U(L)` is commutative there
-(`TauCeti.UniversalEnvelopingAlgebra.instCommRing`), so `Subalgebra.center_eq_top` makes every
-element central and `ι x` is itself a central `p`-polynomial.
+For contrast, in the one-dimensional abelian Lie algebra the exponent may be taken to be $`p^0 = 1`:
+$`U(L)` is commutative there
+({name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Abelian")}`TauCeti.UniversalEnvelopingAlgebra.instCommRing`),
+so {name}`Subalgebra.center_eq_top` makes every element central and $`\iota x` is itself a central
+$`p`-polynomial.
 
 ## Main statements
 
-* `TauCeti.LieAlgebra.AffineLine.ι_pow_sub_smul_ι_mem_center`: the explicit central
-  `p`-polynomial of an arbitrary element.
-* `TauCeti.LieAlgebra.AffineLine.ι_dilation_pow_sub_ι_dilation_mem_center` and
-  `TauCeti.LieAlgebra.AffineLine.ι_translation_pow_mem_center`: the two generators.
-* `TauCeti.LieAlgebra.AffineLine.ι_mem_center_iff_eq_zero`: over any commutative ring, the
-  canonical copy of the Lie algebra meets the centre of `U(L)` only in `0`.
+* {forward}`TauCeti.LieAlgebra.AffineLine.ι_pow_sub_smul_ι_mem_center`: the explicit central
+  $`p`-polynomial of an arbitrary element.
+* {forward}`TauCeti.LieAlgebra.AffineLine.ι_dilation_pow_sub_ι_dilation_mem_center` and
+  {forward}`TauCeti.LieAlgebra.AffineLine.ι_translation_pow_mem_center`: the two generators.
+* {forward}`TauCeti.LieAlgebra.AffineLine.ι_mem_center_iff_eq_zero`: over any commutative ring, the
+  canonical copy of the Lie algebra meets the centre of $`U(L)` only in $`0`.
 
 ## References
 
-* G. Hochschild, *An Addition to Ado's Theorem*, Proc. Amer. Math. Soc. **17** (1966), 531--533.
-* N. Jacobson, *Lie Algebras*, Interscience (1962), pp. 202--203.
+* G. Hochschild, _An Addition to Ado's Theorem_, Proc. Amer. Math. Soc. *17* (1966), 531--533.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), pp. 202--203.
 -/
 
 public section
@@ -74,12 +80,12 @@ section CommRing
 
 variable {K : Type*} [CommRing K]
 
-/-- **The explicit central `p`-polynomial of an element of the affine line.**  For every
-`u : AffineLine K` the linearized polynomial `ι u ^ p - u.1 ^ (p - 1) • ι u` is central in
-`U(L)`, where `u.1` is the dilation coordinate of `u`.  It is monic of degree `p` and has zero
-constant term, so it is a central `p`-polynomial in the sense of
-`TauCeti.UniversalEnvelopingAlgebra.exists_pCentralPolynomial`, exhibited here with no
-Noetherian search.  The characteristic is positive: for `p = 1` the polynomial `T ^ p - T` is the
+/-- *The explicit central {lean}`p`-polynomial of an element of the affine line.* For every
+{lean}`u : AffineLine K` the linearized polynomial $`\iota(u)^p - u_1^{p-1} \cdot \iota(u)` is
+central in $`U(L)`, where {lean}`u.1` is the dilation coordinate of {lean}`u`. It is monic of degree
+{lean}`p` and has zero constant term, so it is a central {lean}`p`-polynomial in the sense of
+{name}`TauCeti.UniversalEnvelopingAlgebra.exists_pCentralPolynomial`, exhibited here with no
+Noetherian search. The characteristic is positive: for $`p = 1` the polynomial $`T^p - T` is the
 zero polynomial and the statement would be empty. -/
 theorem ι_pow_sub_smul_ι_mem_center (p : ℕ) [ExpChar K p] (hp : p ≠ 1) (u : AffineLine K) :
     _root_.UniversalEnvelopingAlgebra.ι K u ^ p -
@@ -94,28 +100,28 @@ theorem ι_pow_sub_smul_ι_mem_center (p : ℕ) [ExpChar K p] (hp : p ≠ 1) (u 
 
 variable (K)
 
-/-- **The central `p`-polynomial of the dilation** `x` is `ι x ^ p - ι x`: the adjoint action of
-`x` is the projection onto the translation line, hence idempotent, so the linearized relation it
-satisfies is `T ^ p = T`. -/
+/-- *The central {lean}`p`-polynomial of the dilation* $`x` is $`\iota x^p - \iota x`: the adjoint
+action of $`x` is the projection onto the translation line, hence idempotent, so the linearized
+relation it satisfies is $`T^p = T`. -/
 theorem ι_dilation_pow_sub_ι_dilation_mem_center (p : ℕ) [ExpChar K p] (hp : p ≠ 1) :
     _root_.UniversalEnvelopingAlgebra.ι K (dilation K) ^ p -
         _root_.UniversalEnvelopingAlgebra.ι K (dilation K) ∈
       Subalgebra.center K (_root_.UniversalEnvelopingAlgebra K (AffineLine K)) := by
   simpa using ι_pow_sub_smul_ι_mem_center p hp (dilation K)
 
-/-- **The central `p`-polynomial of the translation** `y` is the single Frobenius power
-`ι y ^ p`: the adjoint action of `y` squares to zero, so already `T ^ p = 0` in positive
+/-- *The central {lean}`p`-polynomial of the translation* $`y` is the single Frobenius power
+$`\iota y^p`: the adjoint action of $`y` squares to zero, so already $`T^p = 0` in positive
 characteristic.  This is the shape
-`TauCeti.UniversalEnvelopingAlgebra.exists_pow_ι_mem_center_of_isNilpotent_ad` predicts for an
-adjoint-nilpotent element, here with the exponent `p ^ 1`. -/
+{name}`TauCeti.UniversalEnvelopingAlgebra.exists_pow_ι_mem_center_of_isNilpotent_ad` predicts for an
+adjoint-nilpotent element, here with the exponent $`p^1`. -/
 theorem ι_translation_pow_mem_center (p : ℕ) [ExpChar K p] (hp : p ≠ 1) :
     _root_.UniversalEnvelopingAlgebra.ι K (translation K) ^ p ∈
       Subalgebra.center K (_root_.UniversalEnvelopingAlgebra K (AffineLine K)) := by
   have hp1 : p - 1 ≠ 0 := by have := expChar_pos K p; omega
   simpa [zero_pow hp1] using ι_pow_sub_smul_ι_mem_center p hp (translation K)
 
-/-- The canonical Lie generator attached to the translation `y` is nonzero: the adjoint
-representation of `U(L)` sends it to `LieAlgebra.ad K (AffineLine K) y`, which moves the
+/-- The canonical Lie generator attached to the translation $`y` is nonzero: the adjoint
+representation of $`U(L)` sends it to $`\operatorname{ad}(y)`, which moves the
 dilation. -/
 theorem ι_translation_ne_zero [Nontrivial K] :
     _root_.UniversalEnvelopingAlgebra.ι K (translation K) ≠ 0 := by
@@ -125,9 +131,9 @@ theorem ι_translation_ne_zero [Nontrivial K] :
   rw [UniversalEnvelopingAlgebra.representation_ι_ad, map_zero] at hrep
   exact ad_translation_ne_zero K hrep
 
-/-- **The canonical copy of the affine line meets the centre of `U(L)` only in `0`.**  Hence the
-passage to `p`-th powers in `TauCeti.LieAlgebra.AffineLine.ι_pow_sub_smul_ι_mem_center` is not an
-artifact: apart from `0`, no element of the Lie algebra is already central in its enveloping
+/-- *The canonical copy of the affine line meets the centre of $`U(L)` only in $`0`.* Hence the
+passage to $`p`-th powers in {name}`TauCeti.LieAlgebra.AffineLine.ι_pow_sub_smul_ι_mem_center` is
+not an artifact: apart from $`0`, no element of the Lie algebra is already central in its enveloping
 algebra. -/
 @[simp↓]
 theorem ι_mem_center_iff_eq_zero {u : AffineLine K} :
@@ -156,10 +162,10 @@ end CommRing
 
 section WorkedExamples
 
-/-! ### Examples in characteristics `2` and `3`
+/-! ### Examples in characteristics $`2` and $`3`
 
 The two smallest positive characteristics, over the prime fields, with the two central
-`p`-polynomials made completely explicit. -/
+$`p`-polynomials made completely explicit. -/
 
 example :
     _root_.UniversalEnvelopingAlgebra.ι (ZMod 2) (dilation (ZMod 2)) ^ 2 -

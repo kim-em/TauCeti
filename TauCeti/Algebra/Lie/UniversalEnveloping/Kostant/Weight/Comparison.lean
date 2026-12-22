@@ -13,6 +13,8 @@ public import TauCeti.Algebra.Lie.Weights.Basis
 import TauCeti.Algebra.Lie.Weights.Basic
 import TauCeti.Algebra.Module.Submodule.Finite
 
+set_option doc.verso true
+
 /-!
 # Comparing integral and rational weight spaces
 
@@ -26,8 +28,8 @@ These are fundamental-weight coordinates when those generators are the simple co
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 2, Corollary 1 to Theorem 2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 2, Corollary 1 to Theorem 2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.1.
 -/
 
 public section

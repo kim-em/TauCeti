@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.Diagonal
 public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism
 
+set_option doc.verso true
+
 /-!
 # Diagonal coordinates for the type-A graph automorphism
 

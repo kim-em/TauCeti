@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of the type-B spin weight torus
 
-Over an infinite field, a point of the integral type-`Bₙ₊₁` spin carrier centralizes its
+Over an infinite field, a point of the integral type-$`B_{n+1}` spin carrier centralizes its
 weight torus exactly when its spin matrix is diagonal. The spin weights are distinct, so
 characters separate every pair of exterior-basis vectors, including in characteristic two.
 The centralizer is therefore the intersection of the carrier with the ambient diagonal torus.
@@ -25,22 +28,22 @@ image, or identify the carrier with an independently pinned simply connected gro
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.diagonalPoints`: the diagonal points of the spin carrier.
-* `TauCeti.TypeBSpinCarrier.centralizer_range_weightTorusPoints_eq_diagonalPoints`: over an
+* {forward}`TauCeti.TypeBSpinCarrier.diagonalPoints`: the diagonal points of the spin carrier.
+* {forward}`TauCeti.TypeBSpinCarrier.centralizer_range_weightTorusPoints_eq_diagonalPoints`: over an
   infinite field, the weight-torus centralizer is the subgroup of diagonal carrier points.
-* `TauCeti.TypeBSpinCarrier.centralizer_diagonalPoints_eq_diagonalPoints`: over an infinite field,
-  the diagonal carrier points are self-centralizing.
-* `TauCeti.TypeBSpinCarrier.eq_diagonalPoints_of_le_of_isMulCommutative`: no commutative subgroup
-  properly contains all diagonal carrier points.
+* {forward}`TauCeti.TypeBSpinCarrier.centralizer_diagonalPoints_eq_diagonalPoints`: over an infinite
+  field, the diagonal carrier points are self-centralizing.
+* {forward}`TauCeti.TypeBSpinCarrier.eq_diagonalPoints_of_le_of_isMulCommutative`: no commutative
+  subgroup properly contains all diagonal carrier points.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
 * The character-separation argument follows
-  `TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.TorusCentralizer`. Unlike that representation,
-  the spin representation has no repeated weights.
+  {module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.TorusCentralizer`. Unlike that
+  representation, the spin representation has no repeated weights.
 * The diagonal-point API follows
-  `TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.TorusCentralizer`.
+  {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.TorusCentralizer`.
 -/
 
 public section
@@ -57,11 +60,12 @@ variable (n : ℕ) {A : Type u} [CommRing A] [IsLeftCancelMulZero A]
 
 /-! ## Diagonal carrier points -/
 
-/-- The subgroup of type-`Bₙ₊₁` spin-carrier points whose ambient matrices are diagonal. -/
+/-- The subgroup of type-$`B_{n+1}` spin-carrier points whose ambient matrices are diagonal. -/
 def diagonalPoints (K : Type u) [CommRing K] : Subgroup (points n K) :=
   (diagonalTorus K (dimension n)).comap (points n K).subtype
 
-/-- A spin-carrier point belongs to `diagonalPoints` exactly when its ambient matrix is diagonal. -/
+/-- A spin-carrier point belongs to {name}`diagonalPoints` exactly when its ambient matrix is
+diagonal. -/
 @[simp]
 theorem mem_diagonalPoints_iff {K : Type u} [CommRing K] {g : points n K} :
     g ∈ diagonalPoints n K ↔ g.val.val.IsDiag := by

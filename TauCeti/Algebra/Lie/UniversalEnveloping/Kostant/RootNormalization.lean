@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Form
 
+set_option doc.verso true
+
 /-!
 # Root normalization and transport of Kostant integral forms
 
@@ -22,8 +24,8 @@ root relations or independence of the supplied families is needed for these stat
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -55,7 +57,7 @@ theorem kostantForm_le_of_root_zsmul (e : ι → L) (h : κ → L)
     · simpa using Ring.choose_neg_mem (fun k _ => ringChoose_mem_kostantForm e h j k)
 
 /-- Independent integral unit scalings of the root and Cartan vectors preserve the Kostant form.
-Over `ℤ`, these units are exactly the choices of signs. -/
+Over $`\mathbb{Z}`, these units are exactly the choices of signs. -/
 @[simp]
 theorem kostantForm_units_smul (e : ι → L) (h : κ → L) (u : ι → ℤˣ) (v : κ → ℤˣ) :
     kostantForm (fun i => (u i : ℤ) • e i) (fun i => (v i : ℤ) • h i) =

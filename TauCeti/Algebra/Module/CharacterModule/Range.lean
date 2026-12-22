@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.CharacterModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters detect the range of a homomorphism
 
 An element of an abelian group lies in the image of a homomorphism exactly when every character
 vanishing on the image vanishes on it: this is
-`AddMonoidHom.mem_range_iff_forall_characterModule`. It is how one shows that a linear system over a
-noncommutative ring is solvable by passing to character modules.
+{forward}`AddMonoidHom.mem_range_iff_forall_characterModule`. It is how one shows that a linear
+system over a noncommutative ring is solvable by passing to character modules.
 -/
 
 public section

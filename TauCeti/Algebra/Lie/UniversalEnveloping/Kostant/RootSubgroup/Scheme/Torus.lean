@@ -11,31 +11,35 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Weight
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal split-torus representations and the Kostant weight torus
 
-A basis `b` of an integral module together with weights `wt` gives a diagonal representation of
-the split torus `𝔾ₘ^κ`: a point `s : κ → Aˣ` scales the basis vector `b x` by the value
-`∏ⱼ sⱼ ^ wt x j` of its weight character. This file packages that representation as a morphism of
-affine group schemes over `ℤ`,
+A basis $`b` of an integral module together with weights $`\operatorname{wt}` gives a diagonal
+representation of the split torus $`\mathbb{G}_m^{\kappa}`: a point $`s : \kappa \to A^x` scales the
+basis vector $`b(x)` by the value $`\prod_j s_j^{\operatorname{wt}(x, j)}` of its weight character.
+This file packages that representation as a morphism of affine group schemes over $`\mathbb{Z}`,
 
-```text
+```
 𝔾ₘ^κ ⟶ GLₙ,
 ```
 
 by reading the weights as characters of the split torus and taking the associated diagonal
-representation. When `b` and `wt` are the weight data used by
-`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints`, the two descriptions agree on points of
-every value ring, so all the pinning equations proved for that point action — in particular
-`kostantTorusPoints_conj_kostantRootSubgroupParam`, the conjugation formula
-`t(s) xᵢ(u) t(s)⁻¹ = xᵢ(α(s) u)` — are statements about this morphism.
+representation. When $`b` and $`\operatorname{wt}` are the weight data used by
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints`, the two descriptions agree on points
+of every value ring, so all the pinning equations proved for that point action — in particular
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints_conj_kostantRootSubgroupParam)}`kostantTorusPoints_conj_kostantRootSubgroupParam`,
+the conjugation formula $`t(s) x_i(u) t(s)^{-1} = x_i(\alpha(s) u)` — are statements about this
+morphism.
 
-When the weights span the lattice of exponent vectors the representation is faithful, and the
-source torus is then represented as a *closed* subgroup scheme of `GLₙ`. Identifying this closed
-subgroup with a maximal torus of a Chevalley group requires the appropriate Kostant lattice,
-Cartan weights, and ambient-group construction; those hypotheses are not part of the declarations
-in this file.
+When the weights span the lattice of exponent vectors the representation is faithful, and the source
+torus is then represented as a _closed_ subgroup scheme of $`\operatorname{GL}_n`. Identifying this
+closed subgroup with a maximal torus of a Chevalley group requires the appropriate Kostant lattice,
+Cartan weights, and ambient-group construction; those hypotheses are not part of the declarations in
+this file.
 
 Integral PBW must still supply the finite free admissible lattices used by the
 Chevalley--Demazure construction; the results here apply once such a lattice and weight basis are
@@ -44,27 +48,30 @@ requires the base, coordinate Hopf algebra, and comodule to inhabit the same uni
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.schemePointsMulEquiv_weightTorus_eq_kostantTorusMatrix`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.schemePointsMulEquiv_weightTorus_eq_kostantTorusMatrix`:
   composing a scheme-valued torus point with the represented weight torus gives the matrix of the
   existing Kostant torus action.
-* `TauCeti.UniversalEnvelopingAlgebra.weightTorusRepresentation`: the diagonal representation
-  morphism of affine group schemes `𝔾ₘ^κ ⟶ GLₙ`.
-* `TauCeti.UniversalEnvelopingAlgebra.weightTorusClosedSubgroup`: the resulting closed subgroup
-  scheme of `GLₙ` when the weights span.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.weightTorusRepresentation`: the diagonal
+  representation morphism of affine group schemes
+  $`\mathbb{G}_m^{\kappa} \longrightarrow \operatorname{GL}_n`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.weightTorusClosedSubgroup`: the resulting closed
+  subgroup scheme of $`\operatorname{GL}_n` when the weights span.
 
 ## Main results
 
-* `schemePointsMulEquiv_comp_weightTorusRepresentation_apply`: the named scheme morphism induces
-  the diagonal action `kostantTorusPoints` on scheme-valued points.
-* `TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_weightTorusRepresentation`: spanning
-  weights make the representation a closed immersion.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.schemePointsMulEquiv_comp_weightTorusRepresentation_apply)}`schemePointsMulEquiv_comp_weightTorusRepresentation_apply`:
+  the named scheme morphism induces the diagonal action
+  {name (full := TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints)}`kostantTorusPoints` on
+  scheme-valued points.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_weightTorusRepresentation`:
+  spanning weights make the representation a closed immersion.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* J. S. Milne, *Algebraic Groups* (2017), §12.c.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* J. S. Milne, _Algebraic Groups_ (2017), §12.c.
 -/
 
 public section
@@ -107,8 +114,9 @@ variable [Fintype κ]
 -- Match tensor products to the `ℤ`-algebra structure used by scalar extension.
 attribute [local instance high] Algebra.toModule
 
-/-- The diagonal representation of a split torus attached to a basis and its weights, as a
-morphism of affine group schemes `𝔾ₘ^κ ⟶ GLₙ` over `ℤ`.
+/-- The diagonal representation of a split torus attached to a basis and its weights, as a morphism
+of affine group schemes $`\mathbb{G}_m^{\kappa} \longrightarrow \operatorname{GL}_n` over
+$`\mathbb{Z}`.
 
 It is the diagonal representation of the split torus whose weight characters are the weights of
 the basis. -/
@@ -125,8 +133,8 @@ theorem weightTorusRepresentation_def :
         SplitTorus.weightCharacter (wt x) := by
   rw [weightTorusRepresentation]
 
-/-- **A weight basis whose weights span the lattice of exponent vectors presents the split torus
-as a closed subgroup of `GLₙ`.** -/
+/-- *A weight basis whose weights span the lattice of exponent vectors presents the split torus
+as a closed subgroup of $`\operatorname{GL}_n`.* -/
 theorem isClosedImmersion_weightTorusRepresentation
     (hwt : Submodule.span ℤ (Set.range wt) = ⊤) :
     IsClosedImmersion (weightTorusRepresentation b wt).hom.hom.left :=
@@ -134,7 +142,7 @@ theorem isClosedImmersion_weightTorusRepresentation
     (SplitTorus.closure_range_weightCharacter_eq_top wt hwt)
 
 /-- The split torus represented by a weight basis with spanning weights, as a closed subgroup
-scheme of `GLₙ`. This does not assert maximality in an ambient reductive group. -/
+scheme of $`\operatorname{GL}_n`. This does not assert maximality in an ambient reductive group. -/
 noncomputable def weightTorusClosedSubgroup (hwt : Submodule.span ℤ (Set.range wt) = ⊤) :
     ClosedSubgroupScheme (GeneralLinear.groupScheme ℤ n) :=
   have _ := isClosedImmersion_weightTorusRepresentation b wt hwt
@@ -213,9 +221,9 @@ private theorem groupSchemePoint_comp_weightTorusRepresentation
       Spec.map (CommRingCat.ofHom f.hom.toAlgHom.toRingHom) at hmapLeft
   rw [← Category.assoc, ← hmapLeft]
 
-/-- **On points, the represented split torus is the original diagonal action.** The matrix of the
-point `q` of `𝔾ₘ^κ` in the basis `bL` is the matrix of `kostantTorusPoints` at the coordinate
-family of `q`. -/
+/-- *On points, the represented split torus is the original diagonal action.* The matrix of the
+point {lean}`q` of $`\mathbb{G}_m^{\kappa}` in the basis {lean}`bL` is the matrix of
+{name}`kostantTorusPoints` at the coordinate family of {lean}`q`. -/
 theorem pointToGeneralLinear_comp_diagonalCoordinateMap_eq_kostantTorusPoints_apply
     (A : Type) [CommRing A]
     (q : WithConv (MonoidAlgebra ℤ (Multiplicative (κ →₀ ℤ)) →ₐ[ℤ] A)) (i j : Fin n) :
@@ -237,7 +245,7 @@ theorem pointToGeneralLinear_comp_diagonalCoordinateMap_eq_kostantTorusPoints_ap
   · simp [Matrix.diagonal_apply_ne _ hij, Finsupp.single_eq_of_ne hij]
 
 /-- On scheme-valued points, the named weight-torus representation induces the diagonal action
-`kostantTorusPoints` associated to the same basis and weight data. -/
+{name}`kostantTorusPoints` associated to the same basis and weight data. -/
 @[simp]
 theorem schemePointsMulEquiv_comp_weightTorusRepresentation_apply
     (A : Type) [CommRing A]

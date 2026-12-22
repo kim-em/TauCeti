@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.GraphAutomorphism
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
 public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal eigenspace decomposition of the type-D graph involution
@@ -15,20 +18,20 @@ public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 Exchange the two vectors of one hyperbolic pair in the standard even orthogonal module.
 When two is invertible, their sum and difference, together with the unchanged hyperbolic
 pairs, give coordinates adapted to this involution. The fixed space has exactly the native
-odd orthogonal Gram matrix `LieAlgebra.Orthogonal.JB`; the anti-fixed line has Gram entry
-`-2`. In particular the distinguished fixed vector has norm two, not norm one.
+odd orthogonal Gram matrix {name}`LieAlgebra.Orthogonal.JB`; the anti-fixed line has Gram entry
+$`-2`. In particular the distinguished fixed vector has norm two, not norm one.
 
-We index the distinguished pair by `none` and the remaining pairs by `some i`. The explicit
-linear equivalence `typeDGraphSplit` and its inverse retain the scalar factors needed to
-restrict skew-adjoint endomorphisms to the fixed space. The bilinear isometry
-`typeDGraphSplitIsometry` records the orthogonal direct sum, and the two eigenspace
-characterizations identify its summands with the actual coordinate-swap eigenspaces.
-These statements include an empty set of remaining pairs and work over any commutative
-ring in which two is invertible.
+We index the distinguished pair by {name}`none` and the remaining pairs by {forward_lean}`some i`.
+The explicit linear equivalence {forward (full := TauCeti.typeDGraphSplit)}`typeDGraphSplit` and its
+inverse retain the scalar factors needed to restrict skew-adjoint endomorphisms to the fixed space.
+The bilinear isometry {forward (full := TauCeti.typeDGraphSplitIsometry)}`typeDGraphSplitIsometry`
+records the orthogonal direct sum, and the two eigenspace characterizations identify its summands
+with the actual coordinate-swap eigenspaces. These statements include an empty set of remaining
+pairs and work over any commutative ring in which two is invertible.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §8.2, for the
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §8.2, for the
   orthogonal realization of the type-D diagram involution and its type-B fixed algebra.
 -/
 
@@ -113,7 +116,7 @@ theorem typeDGraphSplit_symm_snd (v : (Option I ⊕ Option I) → A) :
 
 variable [DecidableEq I]
 
-/-- In the adapted coordinates the hyperbolic-pair swap acts by `(x,t) ↦ (x,-t)`. -/
+/-- In the adapted coordinates the hyperbolic-pair swap acts by $`(x,t) \mapsto (x,-t)`. -/
 theorem typeDGraphSplit_graphIndex (p : ((Unit ⊕ (I ⊕ I)) → A) × A) :
     (fun s => typeDGraphSplit I A p (typeDGraphIndex (none : Option I) s)) =
       typeDGraphSplit I A (p.1, -p.2) := by
@@ -160,7 +163,7 @@ theorem comp_typeDGraphIndex_eq_neg_iff (v : (Option I ⊕ Option I) → A) :
 variable [Fintype I]
 
 /-- The adapted coordinates split the even orthogonal form into the native odd orthogonal
-form and a line of norm `-2`. -/
+form and a line of norm $`-2`. -/
 @[simp]
 theorem typeDGraphSplit_bilin (p q : ((Unit ⊕ (I ⊕ I)) → A) × A) :
     (JD (Option I) A).toBilin' (typeDGraphSplit I A p) (typeDGraphSplit I A q) =
@@ -170,7 +173,7 @@ theorem typeDGraphSplit_bilin (p q : ((Unit ⊕ (I ⊕ I)) → A) × A) :
   ring
 
 /-- The orthogonal direct-sum isometry associated to the graph involution. The first
-factor has Gram matrix `JB` and the second has Gram entry `-2`. -/
+factor has Gram matrix {name}`JB` and the second has Gram entry $`-2`. -/
 def typeDGraphSplitIsometry :
     ((JB I A).toBilin'.prod ((-2 : A) • LinearMap.mul A A)).IsometryEquiv
       (JD (Option I) A).toBilin' where

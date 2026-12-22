@@ -9,16 +9,20 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Eleme
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Basic
 public import TauCeti.RingTheory.Nilpotent.Primitive
 
+set_option doc.verso true
+
 /-!
 # Injective Kostant root parameters
 
-A primitive two-step string in an integral Kostant module detects the root parameter
-over any commutative ring. This specializes the basis-free exponential criterion
-`TauCeti.baseChangeExp_injective_of_isPrimitive` to `kostantRootSubgroupParam`.
+A primitive two-step string in an integral Kostant module detects the root parameter over any
+commutative ring. This specializes the basis-free exponential criterion
+{name}`TauCeti.baseChangeExp_injective_of_isPrimitive` to
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupParam`.
 
 Likewise, when the lattice is finite free and the coordinate Hopf-algebra morphism
-`kostantRootSubgroupCoordinateMap` is surjective, `kostantRootSubgroupParam` is injective over
-every commutative ring.
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap` is surjective,
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupParam` is injective over every
+commutative ring.
 -/
 
 public section

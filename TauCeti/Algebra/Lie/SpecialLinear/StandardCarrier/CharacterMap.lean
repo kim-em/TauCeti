@@ -8,26 +8,32 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.TwistedFrobenius
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 
+set_option doc.verso true
+
 /-!
 # Character pullbacks on the standard type-A carrier
 
-The weight-torus coordinates of `SlStd.points r A` are fundamental-weight coordinates. The
-signed reverse-inverse-transpose graph automorphism reverses those coordinates, so its character
-pullback is reversal as well. Composing it with the `p ^ k`-power Frobenius multiplies this
-pullback by `p ^ k`. These computations identify the character actions of the represented
-endomorphisms, independently of any comparison with another group scheme.
+The weight-torus coordinates of the rank-$`r` points
+{name (full := TauCeti.SlStd.points)}`SlStd.points` over $`A` are fundamental-weight
+coordinates. The signed reverse-inverse-transpose graph automorphism reverses those
+coordinates, so its character pullback is reversal as well. Composing it with the
+$`p^k`-power Frobenius multiplies this pullback by $`p^k`. These computations identify the
+character actions of the represented endomorphisms, independently of any comparison
+with another group scheme.
 
-The Frobenius result holds over every commutative ring of exponential characteristic `p`;
+The Frobenius result holds over every commutative ring of exponential characteristic $`p`;
 the graph result requires no characteristic assumption, including in rank zero.
 
-The argument uses the torus equations of `SlStd.graphAutomorphismPoints` and `SlStd.frobenius`
-and the contravariant composition law `IsCharacterMap.comp`, as in
-`DynkinType.isCharacterMap_geckTwistedFrobenius`.
+The argument uses the torus equations of
+{name (full := TauCeti.SlStd.graphAutomorphismPoints)}`SlStd.graphAutomorphismPoints` and
+{name (full := TauCeti.SlStd.frobenius)}`SlStd.frobenius` and the contravariant composition law
+{name (full := TauCeti.IsCharacterMap.comp)}`IsCharacterMap.comp`, as in
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.CharacterMap")}`TauCeti.DynkinType.isCharacterMap_geckTwistedFrobenius`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -53,14 +59,14 @@ theorem isCharacterMap_graphAutomorphismPoints :
 
 variable (p k : ℕ) [ExpChar A p]
 
-/-- The character pullback of the `p ^ k`-power Frobenius is multiplication by `p ^ k`. -/
+/-- The character pullback of the $`p^k`-power Frobenius is multiplication by $`p^k`. -/
 theorem isCharacterMap_frobenius (A : Type*) [CommRing A] (p k : ℕ) [ExpChar A p] :
     IsCharacterMap (weightTorusPoints r A) (frobenius r p k A) ((p ^ k : ℕ) • 1) :=
   isCharacterMap_iff.mpr fun s => by
     rw [frobenius_weightTorusPoints, torusPointMap_nsmul, torusPointMap_one,
       MonoidHom.pow_apply, MonoidHom.id_apply]
 
-/-- The character pullback of graph-twisted Frobenius is `p ^ k` times reversal. -/
+/-- The character pullback of graph-twisted Frobenius is $`p^k` times reversal. -/
 theorem isCharacterMap_twistedFrobenius :
     IsCharacterMap (weightTorusPoints r A) (twistedFrobenius r p k A)
       ((p ^ k : ℕ) •

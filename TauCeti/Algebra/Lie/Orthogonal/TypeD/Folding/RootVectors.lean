@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Coordinates
 import TauCeti.LinearAlgebra.Span.Basic
 import TauCeti.LinearAlgebra.End.OrderTwoThree
 
+set_option doc.verso true
+
 /-!
 # Root vectors for the type-D graph involution
 
@@ -27,12 +29,12 @@ hold over arbitrary commutative rings, including characteristic two.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Plate IV.
-* V. Kac, *Infinite dimensional Lie algebras*, §8.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Plate IV.
+* V. Kac, _Infinite dimensional Lie algebras_, §8.2.
 
 The root conventions and native basis are those of
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.AllGenerators` and
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Coordinates`.
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.AllGenerators` and
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Coordinates`.
 -/
 
 public section

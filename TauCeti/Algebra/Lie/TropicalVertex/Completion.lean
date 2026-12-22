@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Filtered.BCH
 public import TauCeti.Algebra.Lie.TropicalVertex.FilteredAction
 public import TauCeti.Algebra.Lie.TropicalVertex.Group
 
+set_option doc.verso true
+
 /-!
 # Completed tropical vertex actions
 
@@ -18,15 +20,18 @@ action of the completed BCH group by algebra automorphisms. For coefficients in 
 monoid itself, rationally spanning spatial exponents detect every Lie character, so the
 completed action is faithful.
 
-Use `open scoped TauCeti.TropicalVertex` to select the Lie module and rational Lie algebra
-instances.
+Use {syntax command}`open scoped TauCeti.TropicalVertex` to select the Lie module
+and rational Lie algebra instances.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0), in
-`Mei/Algebra/Lie/Logarithmic/Faithful.lean`.
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0), in
+[Mei/Algebra/Lie/Logarithmic/Faithful.lean][Faithful].
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
-See T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+See T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 Example 2.1(i).
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Faithful]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Faithful.lean
 -/
 
 public noncomputable section
@@ -45,7 +50,7 @@ variable [DecidableEq Γ] [Algebra ℚ R]
 
 local notation "ℒ" => grading (R := R) d ρ
 
-/-- The order-`k` BCH group acts on the matching coefficient quotient by algebra
+/-- The order-{lean}`k` BCH group acts on the matching coefficient quotient by algebra
 automorphisms. -/
 def truncatedAction (hQ : d.monoid ≤ Q) (k : ℕ) :
     BCHGroup (d.truncatedLie (R := ℚ) (fun n => (grading (R := R) d ρ n).restrictScalars ℚ) k) →*
@@ -54,7 +59,7 @@ def truncatedAction (hQ : d.monoid ≤ Q) (k : ℕ) :
   letI : Fact (d.monoid ≤ Q) := ⟨hQ⟩
   (d.coefficientFiltration Q R).truncatedBCHAction d ℒ k
 
-/-- The finite tropical vertex action is the exponential of the order-`k` logarithm
+/-- The finite tropical vertex action is the exponential of the order-{lean}`k` logarithm
 on the coefficient quotient. -/
 @[simp]
 theorem truncatedAction_apply [hQ : Fact (d.monoid ≤ Q)] (k : ℕ)
@@ -65,7 +70,7 @@ theorem truncatedAction_apply [hQ : Fact (d.monoid ≤ Q)] (k : ℕ)
         (d.truncatedRestrictScalarsEquiv (R := ℚ) ℒ k (BCHGroup.log g)) f :=
   (d.coefficientFiltration Q R).truncatedBCHAction_apply d ℒ k g f
 
-/-- The exponential of a field acts at order `k` by exponentiating its induced derivation
+/-- The exponential of a field acts at order {lean}`k` by exponentiating its induced derivation
 on the coefficient quotient. -/
 @[simp]
 theorem truncatedAction_exp_mk [hQ : Fact (d.monoid ≤ Q)] (k : ℕ)

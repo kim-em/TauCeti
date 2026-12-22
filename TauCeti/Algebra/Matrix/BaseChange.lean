@@ -25,39 +25,44 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of a matrix algebra
 
-Extending scalars along an algebra map `R → S` of commutative semirings turns matrices over `R`
-into matrices over `S`, entrywise:
-`TauCeti.Algebra.matrixBaseChangeAlgEquiv : S ⊗[R] Matrix n n R ≃ₐ[S] Matrix n n S`.
+Extending scalars along an algebra map $`R \to S` of commutative semirings turns matrices over $`R`
+into matrices over $`S`, entrywise: {forward}`TauCeti.Algebra.matrixBaseChangeAlgEquiv` is the
+$`S`-algebra isomorphism
+$`S \otimes_R \operatorname{Matrix}(n, n, R) \simeq_{S\text{-alg}} \operatorname{Matrix}(n, n, S)`.
 
-Mathlib's `matrixEquivTensor` is this isomorphism read as an `R`-algebra isomorphism; the content
-here is that it is `S`-linear, which is the form base change is used in. Mathlib's Kronecker
-version `Matrix.kroneckerTMulAlgEquiv` is the two-sided statement and does not specialize to this
-one without reindexing.
+Mathlib's {name}`matrixEquivTensor` is this isomorphism read as an $`R`-algebra isomorphism; the
+content here is that it is $`S`-linear, which is the form base change is used in. Mathlib's
+Kronecker version {name}`Matrix.kroneckerTMulAlgEquiv` is the two-sided statement and does not
+specialize to this one without reindexing.
 
-Both directions are characterized on generators by the `simp` lemmas
-`TauCeti.Algebra.matrixBaseChangeAlgEquiv_tmul` and
-`TauCeti.Algebra.matrixBaseChangeAlgEquiv_symm_single`, so the definition need never be unfolded.
-The isomorphism is natural in `S`: an `R`-algebra map `S → S'` acts on the matrices entrywise
-(`TauCeti.Algebra.matrixBaseChangeAlgEquiv_rTensor`). Base change of the block-diagonal
-representation `AlgHom.fromBlocks ρ₁ ρ₂` is block diagonal with the base changes of `ρ₁` and `ρ₂`
-as blocks (`TauCeti.Algebra.matrixBaseChangeAlgEquiv_map_fromBlocks`), and base change of a
+Both directions are characterized on generators by the {tactic}`simp` lemmas
+{forward}`TauCeti.Algebra.matrixBaseChangeAlgEquiv_tmul` and
+{forward}`TauCeti.Algebra.matrixBaseChangeAlgEquiv_symm_single`, so the definition need never be
+unfolded. The isomorphism is natural in $`S`: an $`R`-algebra map $`S \to S'` acts on the matrices
+entrywise ({forward}`TauCeti.Algebra.matrixBaseChangeAlgEquiv_rTensor`). Base change of the
+block-diagonal representation {name}`AlgHom.fromBlocks` of $`\rho_1` and $`\rho_2` is block
+diagonal with the base changes of $`\rho_1` and $`\rho_2` as blocks
+({forward}`TauCeti.Algebra.matrixBaseChangeAlgEquiv_map_fromBlocks`), and base change of a
 representation with block-triangular image is block triangular
-(`TauCeti.Algebra.blockTriangular_matrixBaseChangeAlgEquiv_map`).
+({forward}`TauCeti.Algebra.blockTriangular_matrixBaseChangeAlgEquiv_map`).
 
-The same statement with an arbitrary, possibly noncommutative, coefficient algebra `A` in place of
-`R` is `TauCeti.Algebra.matrixCoeffBaseChangeAlgEquiv`:
-`S ⊗[R] Matrix n n A ≃ₐ[S] Matrix n n (S ⊗[R] A)`. It is *not* a generalization of the first
-equivalence, whose target `Matrix n n S` is `Matrix n n (S ⊗[R] R)` only up to
-`Algebra.TensorProduct.rid`; and it is the first equivalence, applied to the scalar matrices, that
-makes the second one go through.
+The same statement with an arbitrary, possibly noncommutative, coefficient algebra $`A` in place of
+$`R` is {forward}`TauCeti.Algebra.matrixCoeffBaseChangeAlgEquiv`: an $`S`-algebra isomorphism from
+$`S \otimes_R \operatorname{Matrix}(n, n, A)` to $`\operatorname{Matrix}(n, n, S \otimes_R A)`. It
+is _not_ a generalization of the first equivalence, whose target {forward_lean}`Matrix n n S` is
+$`\operatorname{Matrix}(n, n, S \otimes_R R)` only up to {name}`Algebra.TensorProduct.rid`; and it
+is the first equivalence, applied to the scalar matrices, that makes the second one go through.
 
-The dimension calculation `TauCeti.Algebra.finrank_eq_sq_of_algEquiv_matrix` recovers the square
-dimension of a `K`-algebra from a matrix presentation after scalar extension. The extension algebra
-may be any nontrivial commutative `K`-algebra; it need not be a field.
+The dimension calculation {forward}`TauCeti.Algebra.finrank_eq_sq_of_algEquiv_matrix` recovers the
+square dimension of a $`K`-algebra from a matrix presentation after scalar extension. The extension
+algebra may be any nontrivial commutative $`K`-algebra; it need not be a field.
 -/
 
 public section
@@ -71,11 +76,11 @@ namespace Algebra
 variable (R : Type*) [CommSemiring R] (S : Type*) [CommSemiring S] [Algebra R S]
   (n : Type*) [Fintype n] [DecidableEq n]
 
-/-- **Extending scalars turns matrices over `R` into matrices over `S`**:
-`S ⊗[R] Matrix n n R ≃ₐ[S] Matrix n n S`, entrywise.
+/-- *Extending scalars turns matrices over {lean}`R` into matrices over {lean}`S`*:
+{lean}`S ⊗[R] Matrix n n R ≃ₐ[S] Matrix n n S`, entrywise.
 
-Mathlib's `matrixEquivTensor` is this isomorphism read as an `R`-algebra isomorphism; the content
-here is that it is `S`-linear. -/
+Mathlib's {name}`matrixEquivTensor` is this isomorphism read as an {lean}`R`-algebra isomorphism;
+the content here is that it is {lean}`S`-linear. -/
 def matrixBaseChangeAlgEquiv : S ⊗[R] Matrix n n R ≃ₐ[S] Matrix n n S :=
   AlgEquiv.ofCommutes (e := (matrixEquivTensor n R S).symm.toRingEquiv) fun s ↦ by
     simp [Algebra.algebraMap_eq_smul_one, Algebra.TensorProduct.one_def, TensorProduct.smul_tmul',
@@ -92,9 +97,9 @@ theorem matrixBaseChangeAlgEquiv_symm_single (i j : n) (x : S) :
   simp [matrixBaseChangeAlgEquiv]
 
 variable {R S n} in
-/-- Extending scalars to matrices is natural in the commutative algebra: for an `R`-algebra map
-`φ : S → S'`, applying `φ` to the scalar factor of `S ⊗[R] Matrix n n R` applies it to the
-entries of the corresponding matrix over `S`. -/
+/-- Extending scalars to matrices is natural in the commutative algebra: for an {lean}`R`-algebra
+map $`\varphi : S \to S'`, applying {lean}`φ` to the scalar factor of {lean}`S ⊗[R] Matrix n n R`
+applies it to the entries of the corresponding matrix over {lean}`S`. -/
 @[simp]
 theorem matrixBaseChangeAlgEquiv_rTensor {S' : Type*} [CommSemiring S'] [Algebra R S']
     (φ : S →ₐ[R] S') (x : S ⊗[R] Matrix n n R) :
@@ -105,9 +110,9 @@ theorem matrixBaseChangeAlgEquiv_rTensor {S' : Type*} [CommSemiring S'] [Algebra
   | add x y hx hy => simp [hx, hy, Matrix.map_add]
 
 variable {R} in
-/-- **Scalar extension commutes with block sums**: after extending scalars to `S`, the
-block-diagonal representation `AlgHom.fromBlocks ρ₁ ρ₂` is block diagonal, with the scalar
-extensions of `ρ₁` and `ρ₂` as its blocks. -/
+/-- *Scalar extension commutes with block sums*: after extending scalars to {lean}`S`, the
+block-diagonal representation {lean}`AlgHom.fromBlocks ρ₁ ρ₂` is block diagonal, with the scalar
+extensions of {lean}`ρ₁` and {lean}`ρ₂` as its blocks. -/
 @[simp]
 theorem matrixBaseChangeAlgEquiv_map_fromBlocks {A : Type*} [Semiring A] [Algebra R A]
     {n₁ n₂ : Type*} [Fintype n₁] [Fintype n₂] [DecidableEq n₁] [DecidableEq n₂]
@@ -122,9 +127,9 @@ theorem matrixBaseChangeAlgEquiv_map_fromBlocks {A : Type*} [Semiring A] [Algebr
   | add x y hx hy => simp only [map_add, hx, hy, Matrix.fromBlocks_add, add_zero]
 
 variable {R S n} in
-/-- **Scalar extension preserves block-triangular image**: if every matrix `ρ a` is block
-triangular for `b : n → α`, then so is every matrix of the extension of `ρ` to `S`. Upper
-triangular image is the case `b = id`. -/
+/-- *Scalar extension preserves block-triangular image*: if every matrix $`\rho a` is block
+triangular for $`b : n \to \alpha`, then so is every matrix of the extension of {lean}`ρ` to
+{lean}`S`. Upper triangular image is the case $`b = \operatorname{id}`. -/
 theorem blockTriangular_matrixBaseChangeAlgEquiv_map {A : Type*} [Semiring A] [Algebra R A]
     {α : Type*} [LT α] {b : n → α} (ρ : A →ₐ[R] Matrix n n R) (hρ : ∀ a, (ρ a).BlockTriangular b)
     (x : S ⊗[R] A) :
@@ -138,15 +143,15 @@ theorem blockTriangular_matrixBaseChangeAlgEquiv_map {A : Type*} [Semiring A] [A
 
 variable (A : Type*) [Semiring A] [Algebra R A]
 
-/-- **Base change commutes with forming a matrix algebra**:
-`S ⊗[R] Matrix n n A ≃ₐ[S] Matrix n n (S ⊗[R] A)`, entrywise, for an arbitrary and possibly
-noncommutative coefficient algebra `A`.
+/-- *Base change commutes with forming a matrix algebra*:
+{lean}`S ⊗[R] Matrix n n A ≃ₐ[S] Matrix n n (S ⊗[R] A)`, entrywise, for an arbitrary and possibly
+noncommutative coefficient algebra {lean}`A`.
 
-The four steps are Mathlib's `matrixEquivTensor`, splitting off the scalar matrices as
-`Matrix n n A ≃ₐ[R] A ⊗[R] Matrix n n R`; the distributivity
-`TauCeti.Algebra.TensorProduct.baseChangeTensorAlgEquiv` of base change over `⊗`;
-`TauCeti.Algebra.matrixBaseChangeAlgEquiv` on the scalar factor; and `matrixEquivTensor` again,
-backwards, over `S`. -/
+The four steps are Mathlib's {name}`matrixEquivTensor`, splitting off the scalar matrices as
+{lean}`Matrix n n A ≃ₐ[R] A ⊗[R] Matrix n n R`; the distributivity
+{name}`TauCeti.Algebra.TensorProduct.baseChangeTensorAlgEquiv` of base change over $`\otimes`;
+{name}`TauCeti.Algebra.matrixBaseChangeAlgEquiv` on the scalar factor; and {name}`matrixEquivTensor`
+again, backwards, over {lean}`S`. -/
 def matrixCoeffBaseChangeAlgEquiv : S ⊗[R] Matrix n n A ≃ₐ[S] Matrix n n (S ⊗[R] A) :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl (R := S) (A₁ := S)) (matrixEquivTensor n R A)).trans
     ((TensorProduct.baseChangeTensorAlgEquiv R S A (Matrix n n R)).trans
@@ -172,10 +177,12 @@ theorem matrixCoeffBaseChangeAlgEquiv_symm_single (i j : n) (s : S) (a : A) :
     ext p q
     simp [Matrix.single_apply, apply_ite (s ⊗ₜ[R] ·)]
 
-/-- If scalar extension of a `K`-algebra to a nontrivial commutative `K`-algebra `L` is an
-`n × n` matrix algebra over `L`, then its dimension over `K` is `n ^ 2`.
+/-- If scalar extension of a {lean}`K`-algebra to a nontrivial commutative {lean}`K`-algebra
+{lean}`L` is an $`n \times n` matrix algebra over {lean}`L`, then its dimension over {lean}`K` is
+$`n^2`.
 
-Neither finite-dimensionality of `A` nor a field structure on `L` needs to be assumed. -/
+Neither finite-dimensionality of {lean}`A` nor a field structure on {lean}`L` needs to be assumed.
+-/
 theorem finrank_eq_sq_of_algEquiv_matrix (K : Type*) [Field K] (A : Type*) [Ring A]
     [Algebra K A] (L : Type*) [CommRing L] [Nontrivial L] [Algebra K L]
     {n : ℕ} (e : L ⊗[K] A ≃ₐ[L] Matrix (Fin n) (Fin n) L) :

@@ -8,35 +8,38 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Induced.FrobeniusReciprocity
 public import TauCeti.Algebra.Lie.TensorProduct.LieModule
 import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor identity for induced Lie modules
 
-Let `H` be a Lie subalgebra of a Lie algebra `L` over a commutative ring `R`, let `V` be a Lie
-module over `L` and `W` a Lie module over `H`. The **tensor identity** is the isomorphism of Lie
-modules over `L`
-`U(L) ⊗_{U(H)} (V ⊗ W) ≃ V ⊗ (U(L) ⊗_{U(H)} W)`, `1 ⊗ (v ⊗ w) ↦ v ⊗ (1 ⊗ w)`,
-where `H` acts on `V ⊗ W` diagonally, through the restriction of `V` to `H`, and `L` acts diagonally
-on the right-hand side. So inducing from `H` commutes with tensoring with a Lie module over `L`.
+Let $`H` be a Lie subalgebra of a Lie algebra $`L` over a commutative ring $`R`, let $`V` be a Lie
+module over $`L` and $`W` a Lie module over $`H`. The *tensor identity* is the isomorphism of Lie
+modules over $`L` $`U(L) \otimes_{U(H)} (V \otimes W) \simeq V \otimes (U(L) \otimes_{U(H)} W)`,
+$`1 \otimes (v \otimes w) \mapsto v \otimes (1 \otimes w)`, where $`H` acts on $`V \otimes W`
+diagonally, through the restriction of $`V` to $`H`, and $`L` acts diagonally on the right-hand
+side. So inducing from $`H` commutes with tensoring with a Lie module over $`L`.
 
-By Frobenius reciprocity (`LieSubalgebra.balancedExtensionLieHomEquiv`) and the tensor-hom
-adjunction, the homomorphisms from either side to a Lie module `P` over `L` are the homomorphisms
-of Lie `H`-modules `W → Hom(V, P)`. The tensor identity is the isomorphism that induces this
-bijection for every `P`, so nothing is assumed on `V` and `W`.
+By Frobenius reciprocity ({name}`LieSubalgebra.balancedExtensionLieHomEquiv`) and the tensor-hom
+adjunction, the homomorphisms from either side to a Lie module $`P` over $`L` are the homomorphisms
+of Lie $`H`-modules $`W \to \operatorname{Hom}(V, P)`. The tensor identity is the isomorphism that
+induces this bijection for every $`P`, so nothing is assumed on $`V` and $`W`.
 
-The module over `L` is the left factor because an instance on the left factor of a tensor product
-is also one on the tensor product: the action of `U(H)` on `W` alone would compete with the diagonal
-action on `W ⊗ V`.
+The module over $`L` is the left factor because an instance on the left factor of a tensor product
+is also one on the tensor product: the action of $`U(H)` on $`W` alone would compete with the
+diagonal action on $`W \otimes V`.
 
 ## Main definitions
 
-* `LieSubalgebra.balancedExtensionTensorEquiv`: the tensor identity.
+* {forward}`LieSubalgebra.balancedExtensionTensorEquiv`: the tensor identity.
 
 ## References
 
-* H. Garland and J. Lepowsky, *Lie algebra homology and the Macdonald–Kac formulas*, Invent. Math.
+* H. Garland and J. Lepowsky, _Lie algebra homology and the Macdonald–Kac formulas_, Invent. Math.
   34 (1976), 37–76, Proposition 1.7.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   §3.6.
 -/
 
@@ -61,9 +64,11 @@ variable (V : Type*) [AddCommGroup V] [Module R V] [LieRingModule L V] [LieModul
   [IsScalarTower R (_root_.UniversalEnvelopingAlgebra R H) (V ⊗[R] W)]
 
 open TensorProduct.LieModule in
-/-- The homomorphisms of Lie `L`-modules from `U(L) ⊗_{U(H)} (V ⊗ W)` to `P` are the homomorphisms
-from `V ⊗ (U(L) ⊗_{U(H)} W)` to `P`: by Frobenius reciprocity and the tensor-hom adjunction, both
-are the homomorphisms of Lie `H`-modules `W → Hom(V, P)`. -/
+/-- The homomorphisms of Lie {lean}`L`-modules from $`U(L) \otimes_{U(H)} (V \otimes W)` to
+{lean}`P` are the homomorphisms from $`V \otimes (U(L) \otimes_{U(H)} W)` to {lean}`P`: by Frobenius
+reciprocity and the tensor-hom adjunction, both are the homomorphisms of Lie {lean}`H`-modules
+$`W \to \operatorname{Hom}(V, P)`.
+-/
 private noncomputable def tensorHomEquiv
     (hW : ∀ (y : H) (w : W), _root_.UniversalEnvelopingAlgebra.ι R y • w = ⁅y, w⁆)
     (hVW : ∀ (y : H) (t : V ⊗[R] W), _root_.UniversalEnvelopingAlgebra.ι R y • t = ⁅y, t⁆)
@@ -107,11 +112,12 @@ private theorem tensorHomEquiv_symm_id_comp_id
   ext v w
   simp [tensorHomEquiv_apply_tmul, tensorHomEquiv_symm_apply_tmul]
 
-/-- **The tensor identity.** For a Lie module `V` over `L` and a Lie module `W` over a Lie
-subalgebra `H` of `L`, the module induced from `V ⊗ W` is the tensor product of `V` with the module
-induced from `W`: `U(L) ⊗_{U(H)} (V ⊗ W) ≃ V ⊗ (U(L) ⊗_{U(H)} W)`, `1 ⊗ (v ⊗ w) ↦ v ⊗ (1 ⊗ w)`, as
-Lie modules over `L`. Here `H` acts on `V ⊗ W` diagonally, through the restriction of `V` to
-`H`. -/
+/-- *The tensor identity.* For a Lie module {lean}`V` over {lean}`L` and a Lie module {lean}`W` over
+a Lie subalgebra {lean}`H` of {lean}`L`, the module induced from $`V \otimes W` is the tensor
+product of {lean}`V` with the module induced from {lean}`W`:
+$`U(L) \otimes_{U(H)} (V \otimes W) \simeq V \otimes (U(L) \otimes_{U(H)} W)`,
+$`1 \otimes (v \otimes w) \mapsto v \otimes (1 \otimes w)`, as Lie modules over {lean}`L`. Here
+{lean}`H` acts on $`V \otimes W` diagonally, through the restriction of {lean}`V` to {lean}`H`. -/
 noncomputable def balancedExtensionTensorEquiv
     (hW : ∀ (y : H) (w : W), _root_.UniversalEnvelopingAlgebra.ι R y • w = ⁅y, w⁆)
     (hVW : ∀ (y : H) (t : V ⊗[R] W), _root_.UniversalEnvelopingAlgebra.ι R y • t = ⁅y, t⁆) :
@@ -125,8 +131,9 @@ noncomputable def balancedExtensionTensorEquiv
 
 variable {H V}
 
-/-- The tensor identity sends `u ⊗ (v ⊗ w)` to `u • (v ⊗ (1 ⊗ w))`, where `U(L)` acts on the tensor
-product of Lie modules through `TauCeti.UniversalEnvelopingAlgebra.representation`. -/
+/-- The tensor identity sends $`u \otimes (v \otimes w)` to $`u \cdot (v \otimes (1 \otimes w))`,
+where $`U(L)` acts on the tensor product of Lie modules through
+{name}`TauCeti.UniversalEnvelopingAlgebra.representation`. -/
 @[simp]
 theorem balancedExtensionTensorEquiv_tmul_tmul
     (hW : ∀ (y : H) (w : W), _root_.UniversalEnvelopingAlgebra.ι R y • w = ⁅y, w⁆)
@@ -137,7 +144,8 @@ theorem balancedExtensionTensorEquiv_tmul_tmul
         (v ⊗ₜ BalancedExtension.tmul Φ 1 w) := by
   simp [balancedExtensionTensorEquiv, tensorHomEquiv_symm_apply_tmul]
 
-/-- The inverse of the tensor identity sends `v ⊗ (1 ⊗ w)` to `1 ⊗ (v ⊗ w)`. -/
+/-- The inverse of the tensor identity sends $`v \otimes (1 \otimes w)` to
+$`1 \otimes (v \otimes w)`. -/
 @[simp]
 theorem balancedExtensionTensorEquiv_symm_tmul_tmul
     (hW : ∀ (y : H) (w : W), _root_.UniversalEnvelopingAlgebra.ι R y • w = ⁅y, w⁆)

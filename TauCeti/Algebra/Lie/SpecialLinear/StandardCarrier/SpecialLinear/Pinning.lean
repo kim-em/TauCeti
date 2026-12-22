@@ -10,13 +10,15 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Pinning.Basic
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.SpecialLinear.Integral
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.UpperTriangular
 
+set_option doc.verso true
+
 /-!
 # An integral pinning on the explicit type A carrier
 
 Transport the standard special-linear pinning to the actual full-weight Kostant carrier over
-`ℤ`. Its stored Borel pulls back to the existing integral upper-triangular carrier ideal, and
-its stored root vectors are the differentials of the existing numbered Kostant root maps,
-at additive parameter zero applied to tangent vector one.
+$`\mathbb{Z}`. Its stored Borel pulls back to the existing integral upper-triangular carrier ideal,
+and its stored root vectors are the differentials of the existing numbered Kostant root maps, at
+additive parameter zero applied to tangent vector one.
 
 The stored torus uses the classical determinant-one diagonal coordinates. No identification
 with the fundamental-weight parametrization of the original carrier torus is asserted here.
@@ -34,7 +36,7 @@ attribute [local instance high] Algebra.toModule
 
 variable (r : ℕ)
 
-/-- The integral pinning on the full-weight type `A_r` Kostant carrier. -/
+/-- The integral pinning on the full-weight type $`A_r` Kostant carrier. -/
 def pinning : Pinning ℤ (coordinateHopfAlgebra r) r :=
   (SpecialLinear.standardPinning ℤ r).comapOfIso (coordinateSpecialLinearIso r)
 

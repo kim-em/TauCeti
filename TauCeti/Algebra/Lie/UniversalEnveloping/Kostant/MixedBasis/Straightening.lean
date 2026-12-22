@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.WordFiltration.Ordered
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.MixedBasis.Basic
 
+set_option doc.verso true
+
 /-!
 # Conditional integral straightening for mixed PBW monomials
 
@@ -18,13 +20,14 @@ suffice to identify the existing mixed PBW lattice with the Kostant form generat
 coordinates. The exchange relations are explicit hypotheses; no Chevalley straightening
 identity is assumed to follow from an arbitrary choice of Lie basis.
 
-This applies the weighted word argument to `Module.Basis.pbwKostantBasis_apply` and uses
-`TauCeti.Associative.mul_dividedPower` and `TauCeti.ringChoose_mul_ringChoose` for compression.
+This applies the weighted word argument to {name}`Module.Basis.pbwKostantBasis_apply` and uses
+{name}`TauCeti.Associative.mul_dividedPower` and {name}`TauCeti.ringChoose_mul_ringChoose` for
+compression.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
 -/
 
 public section

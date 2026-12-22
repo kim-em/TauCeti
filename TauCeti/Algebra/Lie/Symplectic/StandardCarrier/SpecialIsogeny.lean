@@ -8,54 +8,59 @@ module
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Frobenius
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.SpecialIsogeny
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The special isogeny of the rank-two type-`C` carrier
+# The special isogeny of the rank-two type-$`C` carrier
 
-The rank-two member of the explicit full-weight type-`C` Chevalley carrier is the ambient group
-of the two classification-list families on the `B₂` diagram, the untwisted `B₂(q)` and the Suzuki
-family `²B₂(2^(2m+1))`. Over a commutative ring of characteristic two its points carry the special
-isogeny, the endomorphism exchanging the two root lengths whose odd powers cut out the Suzuki
-groups. This file transports that endomorphism from the symplectic group to the carrier.
+The rank-two member of the explicit full-weight type-$`C` Chevalley carrier is the ambient group of
+the two classification-list families on the $`B_2` diagram, the untwisted $`B_2(q)` and the Suzuki
+family $`{}^2B_2(2^{2m+1})`. Over a commutative ring of characteristic two its points carry the
+special isogeny, the endomorphism exchanging the two root lengths whose odd powers cut out the
+Suzuki groups. This file transports that endomorphism from the symplectic group to the carrier.
 
 The transport is possible because the two point groups coincide:
-`TauCeti.SpStd.points_eq_GLSymplecticFin` identifies the carrier's points with the symplectic
-matrices over every commutative ring, so the special isogeny of `Sp₄` restricts to an endomorphism
-of the carrier rather than merely mapping it into a larger group. The four pinning equations,
-naturality in the value ring, and the square relation below are the symplectic-group statements
-read through `TauCeti.SpStd.pointsMulEquivGLSymplecticFin`.
+{name}`TauCeti.SpStd.points_eq_GLSymplecticFin` identifies the carrier's points with the symplectic
+matrices over every commutative ring, so the special isogeny of $`\operatorname{Sp}_4` restricts to
+an endomorphism of the carrier rather than merely mapping it into a larger group. The four pinning
+equations, naturality in the value ring, and the square relation below are the symplectic-group
+statements read through {name}`TauCeti.SpStd.pointsMulEquivGLSymplecticFin`.
 
 ## Main definitions
 
-* `TauCeti.SpStd.specialIsogeny`: the special isogeny of the carrier over any commutative ring of
-  characteristic two.
+* {forward}`TauCeti.SpStd.specialIsogeny`: the special isogeny of the carrier over any commutative
+  ring of characteristic two.
 
 ## Main results
 
-* `TauCeti.SpStd.pointsMulEquivGLSymplecticFin_specialIsogeny` and
-  `TauCeti.SpStd.pointsMulEquivGLSymplecticFin_symm_specialIsogeny`: intertwining with
-  `TauCeti.specialIsogeny`.
-* `TauCeti.SpStd.map_specialIsogeny` and `TauCeti.SpStd.specialIsogeny_frobenius`: naturality
-  along homomorphisms of characteristic-two commutative rings and commutation with Frobenius.
-* `TauCeti.SpStd.specialIsogeny_rootSubgroupPoints_inl_zero` and its three siblings: the pinning
-  equations on the four numbered simple root subgroups. The short root at the nonfinal node goes to
-  the long root at the final one with the parameter squared, and the long root goes back to the
-  short one with the parameter unchanged, which is the exponent convention `1` on a long simple
+* {forward}`TauCeti.SpStd.pointsMulEquivGLSymplecticFin_specialIsogeny` and
+  {forward}`TauCeti.SpStd.pointsMulEquivGLSymplecticFin_symm_specialIsogeny`: intertwining with
+  {name}`TauCeti.specialIsogeny`.
+* {forward}`TauCeti.SpStd.map_specialIsogeny` and {forward}`TauCeti.SpStd.specialIsogeny_frobenius`:
+  naturality along homomorphisms of characteristic-two commutative rings and commutation with
+  Frobenius.
+* {forward}`TauCeti.SpStd.specialIsogeny_rootSubgroupPoints_inl_zero` and its three siblings: the
+  pinning equations on the four numbered simple root subgroups. The short root at the nonfinal node
+  goes to the long root at the final one with the parameter squared, and the long root goes back to
+  the short one with the parameter unchanged, which is the exponent convention $`1` on a long simple
   root and the defining characteristic on a short one.
-* `TauCeti.SpStd.specialIsogeny_specialIsogeny`: the square relation, that the isogeny composed
-  with itself is the Frobenius `TauCeti.SpStd.frobenius 1 2 1`, transported from the symplectic
-  group along the identification, with `TauCeti.SpStd.specialIsogeny_comp_specialIsogeny` stating
-  it for the composite endomorphism itself.
+* {forward}`TauCeti.SpStd.specialIsogeny_specialIsogeny`: the square relation, that the isogeny
+  composed with itself is the Frobenius {lean}`TauCeti.SpStd.frobenius 1 2 1`, transported from the
+  symplectic group along the identification, with
+  {forward}`TauCeti.SpStd.specialIsogeny_comp_specialIsogeny` stating it for the composite
+  endomorphism itself.
 
 ## What is not here
 
-No fixed-point subgroup is formed, no odd power `τ ^ (2m+1)` is taken, and nothing is claimed to be
-finite or simple. The isogeny is built on the carrier alone, with no Lie-type index in sight.
+No fixed-point subgroup is formed, no odd power $`\tau^{2m+1}` is taken, and nothing is claimed to
+be finite or simple. The isogeny is built on the carrier alone, with no Lie-type index in sight.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
 -/
 public section
 
@@ -67,13 +72,13 @@ universe v v'
 
 variable (A : Type v) [CommRing A] [CharP A 2]
 
-/-- **The special isogeny of the rank-two type-`C` carrier in characteristic two.** -/
+/-- *The special isogeny of the rank-two type-$`C` carrier in characteristic two.* -/
 noncomputable def specialIsogeny : points 1 A →* points 1 A :=
   (pointsMulEquivGLSymplecticFin 1 A).symm.toMonoidHom.comp
     ((TauCeti.specialIsogeny (R := A)).comp
       (pointsMulEquivGLSymplecticFin 1 A).toMonoidHom)
 
-/-- The matrix of the carrier's special isogeny is the matrix of `2 × 2` minors. -/
+/-- The matrix of the carrier's special isogeny is the matrix of $`2 \times 2` minors. -/
 @[simp]
 theorem coe_specialIsogeny (g : points 1 A) :
     ((specialIsogeny A g : GL (Fin (1 + 1 + (1 + 1))) A) :
@@ -94,7 +99,7 @@ theorem coe_specialIsogeny_gl (g : points 1 A) :
   simp only [MulEquiv.coe_toMonoidHom]
   rw [coe_pointsMulEquivGLSymplecticFin_symm_apply]
 
-/-- `pointsMulEquivGLSymplecticFin` intertwines the two special isogenies. -/
+/-- {name}`pointsMulEquivGLSymplecticFin` intertwines the two special isogenies. -/
 @[simp]
 theorem pointsMulEquivGLSymplecticFin_specialIsogeny (g : points 1 A) :
     pointsMulEquivGLSymplecticFin 1 A (specialIsogeny A g) =
@@ -102,8 +107,8 @@ theorem pointsMulEquivGLSymplecticFin_specialIsogeny (g : points 1 A) :
   rw [specialIsogeny]
   simp
 
-/-- The inverse of `pointsMulEquivGLSymplecticFin` intertwines `TauCeti.specialIsogeny`
-with `specialIsogeny`. -/
+/-- The inverse of {name}`pointsMulEquivGLSymplecticFin` intertwines {name}`TauCeti.specialIsogeny`
+with {name}`specialIsogeny`. -/
 @[simp]
 theorem pointsMulEquivGLSymplecticFin_symm_specialIsogeny (g : GLSymplecticFin 2 A) :
     (pointsMulEquivGLSymplecticFin 1 A).symm (TauCeti.specialIsogeny g) =
@@ -112,7 +117,7 @@ theorem pointsMulEquivGLSymplecticFin_symm_specialIsogeny (g : GLSymplecticFin 2
     MulEquiv.apply_symm_apply]
 
 omit [CommRing A] [CharP A 2] in
-/-- `specialIsogeny` is natural with respect to ring homomorphisms `f : A →+* B` between
+/-- {name}`specialIsogeny` is natural with respect to ring homomorphisms {lean}`f : A →+* B` between
 commutative rings of characteristic two. -/
 @[simp]
 theorem map_specialIsogeny {A : Type v} {B : Type v'} [CommRing A] [CharP A 2]
@@ -125,12 +130,12 @@ theorem map_specialIsogeny {A : Type v} {B : Type v'} [CommRing A] [CharP A 2]
     pointsMulEquivGLSymplecticFin_specialIsogeny,
     pointsMulEquivGLSymplecticFin_map, TauCeti.map_specialIsogeny]
 
-/-- `specialIsogeny` commutes with the `2 ^ k`-power Frobenius endomorphism. -/
+/-- {name}`specialIsogeny` commutes with the $`2^k`-power Frobenius endomorphism. -/
 theorem specialIsogeny_frobenius (k : ℕ) (g : points 1 A) :
     specialIsogeny A (frobenius 1 2 k A g) = frobenius 1 2 k A (specialIsogeny A g) := by
   rw [frobenius_eq_map, map_specialIsogeny]
 
-/-- **The square of the carrier's special isogeny is the Frobenius.** -/
+/-- *The square of the carrier's special isogeny is the Frobenius.* -/
 @[simp]
 theorem specialIsogeny_specialIsogeny (g : points 1 A) :
     specialIsogeny A (specialIsogeny A g) = frobenius 1 2 1 A g := by
@@ -144,7 +149,7 @@ theorem specialIsogeny_specialIsogeny (g : points 1 A) :
   rw [coe_frobenius_apply]
   simp [frobenius_def]
 
-/-- **The square of the carrier's special isogeny is the Frobenius**, as an identity of monoid
+/-- *The square of the carrier's special isogeny is the Frobenius*, as an identity of monoid
 homomorphisms, so a consumer taking odd powers can rewrite the composite itself. -/
 @[simp]
 theorem specialIsogeny_comp_specialIsogeny :

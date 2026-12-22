@@ -9,38 +9,48 @@ public import TauCeti.Algebra.Lie.Sl2.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
 import TauCeti.Algebra.Group.OneParameterGauss
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite-root Gauss factorization in the Kostant toral closure
 
-Let `(eᵢ, eⱼ)` be an `sl₂` root pair of weights `α` and `-α` with Cartan coroot coordinate `c` in a
-Kostant-stable lattice `M` equipped with a finite Cartan weight basis `(b, wt)`. Over any
-commutative ring `A`, the represented root subgroups and split weight torus define homomorphisms
-`kostantToralRootSubgroupPoints` and `kostantToralWeightTorusPoints` into the point group
-`kostantToralPointsSubgroup` of the toral Kostant closure.
+Let $`(e_i, e_j)` be an $`sl_2` root pair of weights $`\alpha` and $`-\alpha` with Cartan coroot
+coordinate $`c` in a Kostant-stable lattice $`M` equipped with a finite Cartan weight basis
+$`(b, \operatorname{wt})`. Over any commutative ring $`A`, the represented root subgroups and split
+weight torus define homomorphisms
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints)}`kostantToralRootSubgroupPoints`
+and
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralWeightTorusPoints)}`kostantToralWeightTorusPoints`
+into the point group
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup)}`kostantToralPointsSubgroup`
+of the toral Kostant closure.
 
 This file transports the opposite-root Gauss factorizations from
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Gauss` into the point group of
-the toral closure: whenever `u = 1 + r s` is a unit of `A`,
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Gauss` into the point
+group of the toral closure: whenever $`u = 1 + r s` is a unit of $`A`,
 
-```text
+```
 xᵢ(r) xⱼ(s) = xⱼ(s u⁻¹) t(Pi.mulSingle c u) xᵢ(r u⁻¹),
 xⱼ(s) xᵢ(r) = xᵢ(r u⁻¹) t(Pi.mulSingle c u⁻¹) xⱼ(s u⁻¹).
 ```
 
 ## Main results
 
-* `kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_e_f`:
-  the raising-times-lowering Gauss factorization in `kostantToralPointsSubgroup`.
-* `kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_f_e`:
-  the lowering-times-raising Gauss factorization in `kostantToralPointsSubgroup`.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_e_f)}`kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_e_f`:
+  the raising-times-lowering Gauss factorization in
+  {name (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup)}`kostantToralPointsSubgroup`.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_f_e)}`kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_f_e`:
+  the lowering-times-raising Gauss factorization in
+  {name (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup)}`kostantToralPointsSubgroup`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 3, Lemmas 19--20.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 12.1.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 12.1.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
 -/
 
 public section
@@ -77,9 +87,10 @@ variable (hαneg : ∀ q, ⁅h q, e j⁆ = -((α q : ℚ) • e j))
 
 include hwt hT hα hαneg
 
-/-- **Opposite-root Gauss factorization in the Kostant toral closure (raising times lowering).**
-Whenever `u = 1 + r s` is a unit of the commutative ring `A`, the product `xᵢ(r) xⱼ(s)` in
-`kostantToralPointsSubgroup` factors through the represented coroot torus point at `c`. -/
+/-- *Opposite-root Gauss factorization in the Kostant toral closure (raising times lowering).*
+Whenever $`u = 1 + r s` is a unit of the commutative ring {lean}`A`, the product $`x_i(r) x_j(s)` in
+{name}`kostantToralPointsSubgroup` factors through the represented coroot torus point at {lean}`c`.
+-/
 theorem kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_e_f
     (A : Type v) [CommRing A] (r s : A) (u : Aˣ) (hu : (u : A) = 1 + r * s) :
     kostantToralRootSubgroupPoints e h ρ M hM hnil b wt i A (Multiplicative.ofAdd r) *
@@ -100,9 +111,10 @@ theorem kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_e_f
     basisMatrix_kostantRootSubgroupParam e h ρ M hM hnil b A j,
     basisMatrix_kostantTorusPoints M b wt (A := A)] using hmatrix
 
-/-- **Opposite-root Gauss factorization in the Kostant toral closure (lowering times raising).**
-Whenever `u = 1 + r s` is a unit of the commutative ring `A`, the product `xⱼ(s) xᵢ(r)` in
-`kostantToralPointsSubgroup` factors through the inverse coroot torus point at coordinate `c`. -/
+/-- *Opposite-root Gauss factorization in the Kostant toral closure (lowering times raising).*
+Whenever $`u = 1 + r s` is a unit of the commutative ring {lean}`A`, the product $`x_j(s) x_i(r)` in
+{name}`kostantToralPointsSubgroup` factors through the inverse coroot torus point at coordinate
+{lean}`c`. -/
 theorem kostantToralRootSubgroupPoints_mul_kostantToralRootSubgroupPoints_f_e
     (A : Type v) [CommRing A] (r s : A) (u : Aˣ) (hu : (u : A) = 1 + r * s) :
     kostantToralRootSubgroupPoints e h ρ M hM hnil b wt j A (Multiplicative.ofAdd s) *

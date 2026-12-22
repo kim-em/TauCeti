@@ -10,51 +10,56 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Schem
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Relations.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Relations.G2.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Relations.G2.ShortPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley relations in the generated Kostant group scheme
 
-The represented Kostant root subgroups factor through the closed group scheme they generate.
-This file proves that the factored root subgroups satisfy their Chevalley relations intrinsically
-in that generated carrier. The earlier matrix and scheme-point relations only identify the
-images of these points in `GLₙ`; the closed immersion of the generated group scheme makes the
-map on points injective, so those identities descend uniquely.
+The represented Kostant root subgroups factor through the closed group scheme they generate. This
+file proves that the factored root subgroups satisfy their Chevalley relations intrinsically in that
+generated carrier. The earlier matrix and scheme-point relations only identify the images of these
+points in $`\operatorname{GL}_n`; the closed immersion of the generated group scheme makes the map
+on points injective, so those identities descend uniquely.
 
-The results are stated on points over every commutative ring `A : Type`. Commuting root vectors
+The results are stated on points over every commutative ring $`A`. Commuting root vectors
 give commuting generated-group points, while a class-two root string
-`⁅eᵢ, eⱼ⁆ = c • eₖ` gives
+$`[e_i, e_j] = c \cdot e_k` gives
 
-```text
+```
 [xᵢ(s), xⱼ(t)] = xₖ(cst).
 ```
 
 The file also transports the multiply-laced relations from
-`Scheme/MultiplyLacedRelations.lean` and the type-`G₂` relation from
-`Scheme/Relations/G2/Basic.lean`, together with its short-pair counterpart in
-`Scheme/Relations/G2/ShortPair.lean`. All these relations hold intrinsically on the
-`kostantRootSubgroupToGenerated` interface.
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.MultiplyLacedRelations`
+and the type-$`G_2` relation from
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Relations.G2.Basic`,
+together with its short-pair counterpart in
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Relations.G2.ShortPair`.
+All these relations hold intrinsically on the
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToGenerated)}`kostantRootSubgroupToGenerated`
+interface.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupToGenerated`: commuting root
-  vectors give commuting points of the generated group scheme.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_kostantRootSubgroupToGenerated_of_lie_eq`: the class-two Chevalley relation
-  inside the generated group scheme.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_eq` and
-  `commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_rev_eq`: the multiply-laced
-  Chevalley relations inside the generated group scheme in both root orders.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  kostantRootSubgroupToGenerated_mul_of_lie_eq_three_nsmul`: the type-`G₂` Chevalley relation
-  inside the generated group scheme.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupToGenerated`: commuting
+  root vectors give commuting points of the generated group scheme.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupToGenerated_of_lie_eq`:
+  the class-two Chevalley relation inside the generated group scheme.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_eq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_rev_eq)}`commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_rev_eq`:
+  the multiply-laced Chevalley relations inside the generated group scheme in both root orders.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToGenerated_mul_of_lie_eq_three_nsmul`:
+  the type-$`G_2` Chevalley relation inside the generated group scheme.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Sections 26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Sections 26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -109,10 +114,12 @@ theorem commute_kostantRootSubgroupToGenerated {i j : I} (hij : ⁅e i, e j⁆ =
     (commute_schemePointsMulEquiv_kostantRootSubgroup
       e h ρ M hM b A hij (hnil i) (hnil j) p q)
 
-/-- **The class-two Chevalley commutator relation inside the generated Kostant group scheme.**
-Suppose `⁅eᵢ, eⱼ⁆ = c • eₖ`, with `eₖ` commuting with both `eᵢ` and `eⱼ`. If the additive
-parameter of `r` is `c` times the product of those of `p` and `q`, then the commutator of the
-factored `i`- and `j`-root points is the factored `k`-root point at `r`. -/
+/-- *The class-two Chevalley commutator relation inside the generated Kostant group scheme.* Suppose
+$`[e_i, e_j] = c \cdot e_k`, with $`e_k` commuting with both $`e_i` and $`e_j`. If the additive
+parameter of {lean}`r` is {lean}`c` times the product of those of {lean}`p` and {lean}`q`, then the
+commutator of the factored {lean}`i`- and {lean}`j`-root points is the factored {lean}`k`-root point
+at {lean}`r`.
+-/
 theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_eq
     {i j k : I} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
@@ -133,8 +140,8 @@ theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_eq
     commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_eq
       e h ρ M hM b A hij hik hjk (hnil i) (hnil j) (hnil k) p q r hr
 
-/-- The class-two Chevalley commutator relation inside the generated group scheme, with the
-third point written explicitly at parameter `c` times the product of the first two parameters. -/
+/-- The class-two Chevalley commutator relation inside the generated group scheme, with the third
+point written explicitly at parameter {lean}`c` times the product of the first two parameters. -/
 @[simp]
 theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_eq'
     {i j k : I} {c : ℤ}
@@ -153,10 +160,11 @@ theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_eq'
       (congrArg Multiplicative.toAdd
         ((AdditiveGroup.schemePointsMulEquiv A).apply_symm_apply _))
 
-/-- **The multiply-laced Chevalley commutator relation inside the generated Kostant group
-scheme.** The indices `i, j, k, l` correspond to `α, β, α + β, 2α + β`. If `r` and `s`
-have parameters `c t u` and `d t² u`, then the commutator of the factored `i`- and `j`-root
-points is the product of the factored `k`- and `l`-root points. -/
+/-- *The multiply-laced Chevalley commutator relation inside the generated Kostant group scheme.*
+The indices $`i, j, k, l` correspond to $`\alpha, \beta, \alpha + \beta, 2\alpha + \beta`. If
+{lean}`r` and {lean}`s` have parameters $`c t u` and $`d t^2 u`, then the commutator of the factored
+{lean}`i`- and {lean}`j`-root points is the product of the factored {lean}`k`- and {lean}`l`-root
+points. -/
 theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_eq
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
@@ -184,7 +192,7 @@ theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_eq
         (hnil i) (hnil j) (hnil k) (hnil l) p q r s hr hs
 
 /-- The multiply-laced Chevalley commutator relation inside the generated group scheme, with
-both output points written explicitly at parameters `c t u` and `d t² u`. -/
+both output points written explicitly at parameters $`c t u` and $`d t^2 u`. -/
 theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_eq'
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
@@ -210,10 +218,11 @@ theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_eq'
       (congrArg Multiplicative.toAdd
         ((AdditiveGroup.schemePointsMulEquiv A).apply_symm_apply _))
 
-/-- **Steinberg's reversed multiply-laced Chevalley commutator relation inside the generated Kostant
-group scheme.** The indices `i, j, k, l` correspond to `α, β, α + β, α + 2β`. If `r` and `s` have
-parameters `c t u` and `-d t u²`, then the commutator of the factored `i`- and `j`-root points is
-the product of the factored `k`- and `l`-root points. -/
+/-- *Steinberg's reversed multiply-laced Chevalley commutator relation inside the generated Kostant
+group scheme.* The indices $`i, j, k, l` correspond to
+$`\alpha, \beta, \alpha + \beta, \alpha + 2\beta`. If {lean}`r` and {lean}`s` have parameters
+$`c t u` and $`-d t u^2`, then the commutator of the factored {lean}`i`- and {lean}`j`-root points
+is the product of the factored {lean}`k`- and {lean}`l`-root points. -/
 theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_rev_eq
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hjji : ⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l)
@@ -241,7 +250,7 @@ theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_rev_eq
         (hnil i) (hnil j) (hnil k) (hnil l) p q r s hr hs
 
 /-- The reversed multiply-laced Chevalley commutator relation inside the generated group scheme,
-with both output points written explicitly at parameters `c t u` and `-d t u²`. -/
+with both output points written explicitly at parameters $`c t u` and $`-d t u^2`. -/
 theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_rev_eq'
     {i j k l : I} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hjji : ⁅e j, ⁅e j, e i⁆⁆ = (2 * d) • e l)
@@ -267,10 +276,10 @@ theorem commutatorElement_kostantRootSubgroupToGenerated_of_lie_lie_rev_eq'
       (congrArg Multiplicative.toAdd
         ((AdditiveGroup.schemePointsMulEquiv A).apply_symm_apply _))
 
-/-- **The type-`G₂` Chevalley product relation inside the generated Kostant group scheme.**
-The indices `i, j, k, l, m, o` correspond to
-`α, β, α + β, 2α + β, 3α + β, 3α + 2β`. The four supplied output points have parameters
-`c t u`, `d t² u`, `a t³ u`, and `b t³ u²`. -/
+/-- *The type-$`G_2` Chevalley product relation inside the generated Kostant group scheme.* The
+indices $`i, j, k, l, m, o` correspond to
+$`\alpha, \beta, \alpha + \beta, 2\alpha + \beta, 3\alpha + \beta, 3\alpha + 2\beta`. The four
+supplied output points have parameters $`c t u`, $`d t^2 u`, $`a t^3 u`, and $`b t^3 u^2`. -/
 theorem kostantRootSubgroupToGenerated_mul_of_lie_eq_three_nsmul
     {i j k l m o : I} {c d a b' : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k)
@@ -310,8 +319,9 @@ theorem kostantRootSubgroupToGenerated_mul_of_lie_eq_three_nsmul
         (hnil i) (hnil j) (hnil k) (hnil l) (hnil m) (hnil o)
         f g p q r s hp hq hr hs
 
-/-- The type-`G₂` Chevalley product relation inside the generated group scheme with the four
-output points written explicitly at parameters `c t u`, `d t² u`, `a t³ u`, and `b t³ u²`. -/
+/-- The type-$`G_2` Chevalley product relation inside the generated group scheme with the four
+output points written explicitly at parameters $`c t u`, $`d t^2 u`, $`a t^3 u`, and $`b t^3 u^2`.
+-/
 theorem kostantRootSubgroupToGenerated_mul_of_lie_eq_three_nsmul'
     {i j k l m o : I} {c d a b' : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k)
@@ -358,8 +368,8 @@ theorem kostantRootSubgroupToGenerated_mul_of_lie_eq_three_nsmul'
         ((AdditiveGroup.schemePointsMulEquiv A).apply_symm_apply _))
 
 /-- The G₂ short-pair relation inside the generated group scheme, with the output points
-at parameters `2ctu`, `3dt²u`, and `3atu²`. The indices `i, j, k, l, m` correspond to
-`α, α + β, 2α + β, 3α + β, 3α + 2β`. -/
+at parameters $`2ctu`, $`3dt^2u`, and $`3atu^2`. The indices $`i, j, k, l, m` correspond to
+$`\alpha, \alpha + \beta, 2\alpha + \beta, 3\alpha + \beta, 3\alpha + 2\beta`. -/
 theorem kostantRootSubgroupToGenerated_mul_of_g2_short_pair
     {i j k l m : I} {c d a : ℤ}
     (hij : ⁅e i, e j⁆ = (2 * c) • e k)
@@ -394,7 +404,7 @@ theorem kostantRootSubgroupToGenerated_mul_of_g2_short_pair
         (hnil i) (hnil j) (hnil k) (hnil l) (hnil m) f g p q r hp hq hr
 
 /-- The G₂ short-pair product relation inside the generated group scheme, with the three output
-points written explicitly at parameters `2ctu`, `3dt²u`, and `3atu²`. -/
+points written explicitly at parameters $`2ctu`, $`3dt^2u`, and $`3atu^2`. -/
 theorem kostantRootSubgroupToGenerated_mul_of_g2_short_pair'
     {i j k l m : I} {c d a : ℤ}
     (hij : ⁅e i, e j⁆ = (2 * c) • e k)

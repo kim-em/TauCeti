@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.NormTwoShell.FixedBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bracket coordinates of signed root orbits
@@ -18,22 +21,29 @@ root; a Cartan coordinate receives exactly the opposite pairs, with their ordere
 actual first root coordinate. In particular, negative-root sections are not replaced by inverse
 lifts, which would change the opposite-root coefficients.
 
-The formulas `basis_repr_orbitRoot_lie_orbitRoot_inl` and
-`basis_repr_orbitRoot_lie_orbitRoot_inr` apply even to cycles
-of negative monodromy. For cycles of positive monodromy, `fixedBasis_repr_inl` and
-`fixedBasis_repr_inr` turn these into coordinates in the integral fixed basis simply by evaluating
-at its chosen representatives. The mixed brackets are diagonal: an invariant Cartan vector acts
-on a signed root orbit by its pairing with any representative (`cartan_lie_orbitRoot`). Together
+The formulas
+{forward (full := Matrix.ShellLieAlgebra.basis_repr_orbitRoot_lie_orbitRoot_inl)}`basis_repr_orbitRoot_lie_orbitRoot_inl`
+and
+{forward (full := Matrix.ShellLieAlgebra.basis_repr_orbitRoot_lie_orbitRoot_inr)}`basis_repr_orbitRoot_lie_orbitRoot_inr`
+apply even to cycles of negative monodromy. For cycles of positive monodromy,
+{name (full := Matrix.ShellLieAlgebra.fixedBasis_repr_inl)}`fixedBasis_repr_inl` and
+{name (full := Matrix.ShellLieAlgebra.fixedBasis_repr_inr)}`fixedBasis_repr_inr` turn these into
+coordinates in the integral fixed basis simply by evaluating at its chosen representatives. The
+mixed brackets are diagonal: an invariant Cartan vector acts on a signed root orbit by its pairing
+with any representative
+({forward (full := Matrix.ShellLieAlgebra.cartan_lie_orbitRoot)}`cartan_lie_orbitRoot`). Together
 with the vanishing Cartan--Cartan brackets, these give the fixed basis's complete bracket table,
 without assuming that it is a normalized Chevalley basis of a folded root system. The double-sum
 formulas are intended for explicit rewriting, not automatic expansion by the simplifier.
 
-The construction uses the existing `Matrix.ShellLieAlgebra.fixedBasis`, `orbitRoot`, and
-`rootBracket`, retaining their section and numbering conventions.
+The construction uses the existing {name}`Matrix.ShellLieAlgebra.fixedBasis`,
+{name (full := Matrix.ShellLieAlgebra.orbitRoot)}`orbitRoot`, and
+{name (full := Matrix.ShellLieAlgebra.rootBracket)}`rootBracket`, retaining their section and
+numbering conventions.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §§7.8--7.9.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §§7.8--7.9.
 -/
 
 public section
@@ -60,7 +70,7 @@ private theorem lie_orbitRoot_expansion
 
 /-- The Cartan coefficient of a bracket of signed root orbits is the signed sum over opposite
 pairs, weighted by the first root's coordinate. For positive cycles, evaluating at a vertex-orbit
-representative gives the corresponding coefficient in `fixedBasis`. -/
+representative gives the corresponding coefficient in {name}`fixedBasis`. -/
 theorem basis_repr_orbitRoot_lie_orbitRoot_inl
     (C D : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ))) (i : I) :
     (basis B).repr ⁅orbitRoot σ hσ C, orbitRoot σ hσ D⁆ (.inl i) =
@@ -78,7 +88,7 @@ theorem basis_repr_orbitRoot_lie_orbitRoot_inl
 
 /-- The root coefficient of a bracket of signed root orbits is the signed sum over pairs adding
 to that root. For positive cycles, evaluating at a positive-cycle representative gives the
-corresponding coefficient in `fixedBasis`. -/
+corresponding coefficient in {name}`fixedBasis`. -/
 theorem basis_repr_orbitRoot_lie_orbitRoot_inr
     (C D : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr hσ))) (c : B.normTwoShell) :
     (basis B).repr ⁅orbitRoot σ hσ C, orbitRoot σ hσ D⁆ (.inr c) =

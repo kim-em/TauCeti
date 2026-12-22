@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Comultiplication
 public import TauCeti.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts of ordered mixed Kostant monomials
 
-The root divided powers and Cartan binomial coefficients have the same coefficient-one
-coproduct. `kostantGenerator` puts both families in the integral form, indexed by a disjoint
-union. The coproduct of an ordered product is the sum over all coordinatewise splittings
-of its exponents, with the original factor order retained in both tensor factors.
+The root divided powers and Cartan binomial coefficients have the same coefficient-one coproduct.
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantGenerator` puts both families in the integral form,
+indexed by a disjoint union. The coproduct of an ordered product is the sum over all coordinatewise
+splittings of its exponents, with the original factor order retained in both tensor factors.
 
 In particular, the formula applies to negative-root / Cartan / positive-root ordered
 monomials without commuting or reordering any factors. It describes their actual integral
@@ -24,13 +27,13 @@ Chevalley relations, or finite-dimensionality hypothesis is needed.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantFormComul_prod_ofFn_generator`: the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantFormComul_prod_ofFn_generator`: the
   coefficient-one expansion for any ordered mixed product, including the empty product.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -46,7 +49,7 @@ variable {ι : Type v} {κ : Type w}
 
 attribute [local instance] TauCeti.moduleNNRat
 
-/-- **The integral coproduct of an ordered mixed Kostant monomial.** Split each exponent
+/-- *The integral coproduct of an ordered mixed Kostant monomial.* Split each exponent
 independently into two nonnegative parts and retain the original order in each tensor leg.
 Every coefficient is one; repeated indices and noncommuting factors are allowed. -/
 theorem kostantFormComul_prod_ofFn_generator (e : ι → L) (h : κ → L)

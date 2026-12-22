@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Graded.Subalgebra
 public import TauCeti.Algebra.Lie.TropicalVertex.Basic
 import TauCeti.Algebra.Lie.Basic
 
+set_option doc.verso true
+
 /-!
 # Character restrictions of the tropical vertex Lie algebra
 
@@ -16,12 +18,17 @@ Logarithmic fields whose homogeneous characters lie in a chosen submodule form a
 subalgebra. It inherits the positive grading, and its homogeneous characters can be
 inserted as single fields and recovered by projection.
 
-The bracket is the logarithmic bracket of Mandel, *Scattering diagrams, theta functions,
-and refined tropical curve counts*, Example 2.1(i). The construction is adapted from
-[Mei](https://github.com/yuma-mizuno-lean/Mei), `Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean`
-and `Mei/Algebra/Lie/Logarithmic/Grading.lean` at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+The bracket is the logarithmic bracket of Mandel, *Scattering diagrams, theta functions, and refined
+tropical curve counts*, Example 2.1(i). The construction is adapted from
+[Mei](https://github.com/yuma-mizuno-lean/Mei),
+[Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean][Basic] and
+[Mei/Algebra/Lie/Logarithmic/Grading.lean][Grading] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original notice: Copyright (c)
+2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Grading.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -40,7 +47,7 @@ section Characters
 
 variable [CommSemiring R] (U : Submodule R (Λ →+ R))
 
-/-- The degree-`n` tangent characters that belong to `U`. -/
+/-- The degree-{lean}`n` tangent characters that belong to {lean}`U`. -/
 def restrictedCharacters (n : Γ) : Submodule R (characters d ρ R n) :=
   U.comap (characters d ρ R n).subtype
 
@@ -81,7 +88,7 @@ private theorem lie_mem_characterPiece {n j : Γ} {x y : tropicalVertexLieAlgebr
   rw [lie_single_single]
   exact Submodule.mem_map_of_mem (bracketCharacter_mem_restrictedCharacters d ρ U hm ha)
 
-/-- Logarithmic fields whose homogeneous characters are all in `U`. -/
+/-- Logarithmic fields whose homogeneous characters are all in {lean}`U`. -/
 def characterSubalgebra : LieSubalgebra R (tropicalVertexLieAlgebra R d ρ) where
   toSubmodule := ⨆ n, characterPiece d ρ U n
   lie_mem' hx hy := lie_mem_of_mem_iSup _ _ _
@@ -112,7 +119,8 @@ theorem mem_characterSubalgebra_iff (x : tropicalVertexLieAlgebra R d ρ) :
       rw [directSumEquiv_of]
       exact le_iSup (characterPiece d ρ U) n (Submodule.mem_map_of_mem (hx n))
 
-/-- A single field belongs to the restricted subalgebra exactly when its character is in `U`. -/
+/-- A single field belongs to the restricted subalgebra exactly when its character is in {lean}`U`.
+-/
 @[simp]
 theorem single_mem_characterSubalgebra_iff (n : Γ) (m : characters d ρ R n) :
     single d ρ n m ∈ characterSubalgebra d ρ U ↔ m.val ∈ U := by
@@ -133,7 +141,7 @@ def restrictedSingle (n : Γ) :
 theorem coe_restrictedSingle (n : Γ) (m : restrictedCharacters d ρ U n) :
     (restrictedSingle d ρ U n m).val = single d ρ n m.val := (rfl)
 
-/-- The degree-`n` character of a field in the restricted subalgebra. -/
+/-- The degree-{lean}`n` character of a field in the restricted subalgebra. -/
 def characterComponent (n : Γ) :
     characterSubalgebra d ρ U →ₗ[R] restrictedCharacters d ρ U n :=
   let K := characterSubalgebra d ρ U
@@ -143,12 +151,13 @@ def characterComponent (n : Γ) :
       (fun x ↦ (mem_restrictedCharacters d ρ U).mpr
         ((mem_characterSubalgebra_iff d ρ U x.val).mp x.property n))
 
-/-- The underlying character of the restricted projection is the degree-`n` character of the
+/-- The underlying character of the restricted projection is the degree-{lean}`n` character of the
 ambient field. -/
 theorem coe_characterComponent (n : Γ) (x : characterSubalgebra d ρ U) :
     (characterComponent d ρ U n x).val = ((directSumEquiv d ρ).symm x.val) n := (rfl)
 
-/-- The degree-`n` character of a restricted single field of degree `n` is its input character. -/
+/-- The degree-{lean}`n` character of a restricted single field of degree {lean}`n` is its input
+character. -/
 @[simp]
 theorem characterComponent_restrictedSingle (n : Γ)
     (m : restrictedCharacters d ρ U n) :

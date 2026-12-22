@@ -15,24 +15,27 @@ import TauCeti.Algebra.Lie.SpecialLinear.Diagonal
 import TauCeti.Algebra.Lie.GeneralLinear.Finrank
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.Dimension
 
+set_option doc.verso true
+
 /-!
 # Equivalence between the pinned type-A Lie algebra and the special linear Lie algebra
 
-The adjacent matrix units of `SlStd` satisfy the type-A Serre relations. They therefore
-supply an equivalence from the independently constructed pinned Lie algebra to the native
-special linear Lie algebra, matching both signs of the numbered generators and the Cartan
-generators. Adjacent-root generation gives surjectivity, and the root-space dimension count
-gives injectivity.
+The adjacent matrix units {name}`TauCeti.SlStd.rootGenerator` of the standard special linear
+carrier satisfy the type-A Serre relations. They therefore supply an equivalence from the
+independently constructed pinned Lie algebra to the native special linear Lie algebra, matching
+both signs of the numbered generators and the Cartan generators. Adjacent-root generation gives
+surjectivity, and the root-space dimension count gives injectivity.
 
-This is the Lie-algebra input for regarding the standard integral lattice as a Chevalley
-datum. It does not identify either integral group scheme or assert point generation.
-The construction uses `TauCeti.serreLift`, `DynkinType.serreLiftEquiv`, and
-`TauCeti.lieSpan_specialLinear_adjacent_single_eq_top`.
+This is the Lie-algebra input for regarding the standard integral lattice as a Chevalley datum. It
+does not identify either integral group scheme or assert point generation. The construction uses
+{name}`TauCeti.serreLift`,
+{name (full := TauCeti.DynkinType.serreLiftEquiv)}`DynkinType.serreLiftEquiv`, and
+{name (scope := "TauCeti.Algebra.Lie.SpecialLinear.Root.Generation")}`TauCeti.lieSpan_specialLinear_adjacent_single_eq_top`.
 
 ## References
 
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, appendix.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate I.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, appendix.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate I.
 -/
 
 public section

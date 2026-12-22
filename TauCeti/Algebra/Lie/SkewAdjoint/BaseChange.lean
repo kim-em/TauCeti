@@ -9,28 +9,32 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.SkewAdjoint
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.Algebra.Matrix.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars for skew-adjoint matrix Lie algebras
 
-For a square matrix `J` over a commutative ring `R` and a flat `R`-algebra `S`, extending scalars
-identifies `S ⊗[R] skewAdjointMatricesLieSubalgebra J` with the Lie algebra of matrices over `S`
-that are skew-adjoint for the image `J.map (algebraMap R S)` of `J`, entrywise. The orthogonal and
-symplectic Lie algebras `LieAlgebra.Orthogonal.so` and `LieAlgebra.Symplectic.sp` are of this
-form, so their scalar extensions are again orthogonal and symplectic Lie algebras. This lets
-properties of these Lie algebras that are proved over an algebraic closure be descended to the
-base field.
+For a square matrix $`J` over a commutative ring $`R` and a flat $`R`-algebra $`S`, extending
+scalars identifies $`S \otimes_{R} \operatorname{skewAdjointMatricesLieSubalgebra}(J)` with the Lie
+algebra of matrices over $`S` that are skew-adjoint for the image {name}`Matrix.map` $`J`
+({name}`algebraMap` $`R` $`S`) of $`J`, entrywise. The orthogonal and symplectic Lie algebras
+{name (scope := "Mathlib.Algebra.Lie.Classical")}`LieAlgebra.Orthogonal.so` and
+{name (scope := "Mathlib.Algebra.Lie.Classical")}`LieAlgebra.Symplectic.sp` are of this form, so
+their scalar extensions are again orthogonal and symplectic Lie algebras. This lets properties of
+these Lie algebras that are proved over an algebraic closure be descended to the base field.
 
-Skew-adjointness for `J` is the vanishing of the linear map `A ↦ Aᵀ * J + J * A`, and over a flat
-algebra extension of scalars commutes with kernels.
+Skew-adjointness for $`J` is the vanishing of the linear map $`A \mapsto A^T \cdot J + J \cdot A`,
+and over a flat algebra extension of scalars commutes with kernels.
 
 ## Main declarations
 
-* `TauCeti.skewAdjointMatricesLieSubalgebraBaseChangeEquiv`: the Lie algebra isomorphism
-  `S ⊗[R] skewAdjointMatricesLieSubalgebra J ≃ₗ⁅S⁆
-  skewAdjointMatricesLieSubalgebra (J.map (algebraMap R S))`.
-* `TauCeti.skewAdjointMatricesLieSubalgebraBaseChangeEquiv_tmul`: it sends `s ⊗ₜ A` to
-  `s • A.map (algebraMap R S)`.
+* {forward}`TauCeti.skewAdjointMatricesLieSubalgebraBaseChangeEquiv`: the Lie algebra isomorphism
+  $`S \otimes_{R} \operatorname{skewAdjointMatricesLieSubalgebra}(J) \simeq \operatorname{skewAdjointMatricesLieSubalgebra}(\operatorname{map}(J, \operatorname{algebraMap}(R, S)))`
+  of Lie algebras over $`S`.
+* {forward}`TauCeti.skewAdjointMatricesLieSubalgebraBaseChangeEquiv_tmul`: it sends $`s \otimes A`
+  to $`s \cdot \operatorname{map}(A, \operatorname{algebraMap}(R, S))`.
 -/
 
 public section
@@ -44,8 +48,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The linear map `A ↦ Aᵀ * J + J * A`, whose kernel consists of the matrices skew-adjoint for
-`J`. -/
+/-- The linear map $`A \mapsto A^T \cdot J + J \cdot A`, whose kernel consists of the matrices
+skew-adjoint for {lean}`J`. -/
 private def skewAdjointDefect {T : Type*} [CommRing T] (J : Matrix n n T) :
     Matrix n n T →ₗ[T] Matrix n n T where
   toFun A := Aᵀ * J + J * A
@@ -68,7 +72,8 @@ private theorem matrixBaseChangeAlgEquiv_skewAdjointDefect (x : S ⊗[R] Matrix 
     simp [skewAdjointDefect, Matrix.map_add, Matrix.map_mul, Matrix.transpose_map, smul_add]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- Extension of scalars of a skew-adjoint matrix, as a Lie algebra map into matrices over `S`. -/
+/-- Extension of scalars of a skew-adjoint matrix, as a Lie algebra map into matrices over
+{lean}`S`. -/
 private def skewAdjointBaseChangeToMatrix :
     S ⊗[R] skewAdjointMatricesLieSubalgebra J →ₗ⁅S⁆ Matrix n n S :=
   { (Algebra.matrixBaseChangeAlgEquiv R S n).toLinearMap.comp
@@ -112,7 +117,7 @@ private theorem skewAdjointBaseChangeToMatrix_mem (x : S ⊗[R] skewAdjointMatri
     simp [hA]
 
 /-- Extension of scalars of a skew-adjoint matrix, with values in the skew-adjoint matrices over
-`S`. -/
+{lean}`S`. -/
 private def skewAdjointBaseChangeToSubalgebra :
     S ⊗[R] skewAdjointMatricesLieSubalgebra J →ₗ⁅S⁆
       skewAdjointMatricesLieSubalgebra (J.map (algebraMap R S)) where
@@ -156,16 +161,17 @@ private theorem skewAdjointBaseChangeToSubalgebra_bijective :
     rw [coe_skewAdjointBaseChangeToSubalgebra_apply, skewAdjointBaseChangeToMatrix_apply]
     exact (congrArg e hw).trans (e.apply_symm_apply z)
 
-/-- **Extension of scalars for skew-adjoint matrix Lie algebras.** Over a flat `R`-algebra `S`,
-`S ⊗[R] skewAdjointMatricesLieSubalgebra J` is the Lie algebra of matrices over `S` that are
-skew-adjoint for `J.map (algebraMap R S)`, entrywise. -/
+/-- *Extension of scalars for skew-adjoint matrix Lie algebras.* Over a flat {lean}`R`-algebra
+{lean}`S`, {lean}`S ⊗[R] skewAdjointMatricesLieSubalgebra J` is the Lie algebra of matrices over
+{lean}`S` that are skew-adjoint for {lean}`J.map (algebraMap R S)`, entrywise. -/
 noncomputable def skewAdjointMatricesLieSubalgebraBaseChangeEquiv :
     S ⊗[R] skewAdjointMatricesLieSubalgebra J ≃ₗ⁅S⁆
       skewAdjointMatricesLieSubalgebra (J.map (algebraMap R S)) :=
   LieEquiv.ofBijective (skewAdjointBaseChangeToSubalgebra S J)
     (skewAdjointBaseChangeToSubalgebra_bijective S J)
 
-/-- The extension-of-scalars isomorphism sends `s ⊗ₜ A` to `s • A.map (algebraMap R S)`. -/
+/-- The extension-of-scalars isomorphism sends $`s \otimes A` to
+$`s \cdot \operatorname{map}(A, \operatorname{algebraMap}(R, S))`. -/
 @[simp]
 theorem skewAdjointMatricesLieSubalgebraBaseChangeEquiv_tmul (s : S)
     (A : skewAdjointMatricesLieSubalgebra J) :

@@ -10,27 +10,29 @@ public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Weyl
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.UpperTriangular
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 public import Mathlib.FieldTheory.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A non-based Frobenius-square endomorphism of the rank-one carrier
 
-Conjugating Frobenius on the standard type-`A₁` carrier by the pinned Weyl representative
-`n = !![0, 1; -1, 0]` gives an endomorphism whose square is a Frobenius, but which exchanges
-the positive and negative root subgroups over a perfect field. It has the negative Frobenius
-scaling as a character map.
-Thus preserving a torus and having a Frobenius power do not imply preservation of the
-chosen positive system or Borel subgroup.
+Conjugating Frobenius on the standard type-$`A_1` carrier by the pinned Weyl representative
+{forward_lean}`n = !![0, 1; -1, 0]` gives an endomorphism whose square is a Frobenius, but which
+exchanges the positive and negative root subgroups over a perfect field. It has the negative
+Frobenius scaling as a character map. Thus preserving a torus and having a Frobenius power do not
+imply preservation of the chosen positive system or Borel subgroup.
 
-`TauCeti.SlStd.rankOneWeylFrobenius` uses the existing standard carrier, its root subgroups,
-weight torus and Frobenius; it introduces no new group model. The formulas hold over any
-commutative ring of exponential characteristic `p`. Over a perfect ring the two root subgroup
+{forward}`TauCeti.SlStd.rankOneWeylFrobenius` uses the existing standard carrier, its root
+subgroups, weight torus and Frobenius; it introduces no new group model. The formulas hold over any
+commutative ring of exponential characteristic $`p`. Over a perfect ring the two root subgroup
 images are exactly the opposite root subgroups. Over every nontrivial value ring the standard
 upper-triangular subgroup is not preserved, witnessed by the positive root element at one.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Mem. Amer. Math. Soc. **80** (1968).
-* R. W. Carter, *Finite Groups of Lie Type*, §1.17.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Mem. Amer. Math. Soc. *80* (1968).
+* R. W. Carter, _Finite Groups of Lie Type_, §1.17.
 -/
 
 public section
@@ -41,8 +43,8 @@ noncomputable section
 
 variable (p k : ℕ) (A : Type*) [CommRing A] [ExpChar A p]
 
-/-- Conjugate the `p ^ k`-power Frobenius of the standard rank-one carrier by its pinned
-Weyl representative. Its square is the `p ^ (2 * k)`-power Frobenius, but it sends each
+/-- Conjugate the $`p^k`-power Frobenius of the standard rank-one carrier by its pinned
+Weyl representative. Its square is the $`p^{2 \cdot k}`-power Frobenius, but it sends each
 signed root subgroup into the opposite one. -/
 def rankOneWeylFrobenius : points 1 A →* points 1 A :=
   (MulAut.conj (simpleWeylPoint 1 0 A)).toMonoidHom.comp (frobenius 1 p k A)
@@ -83,7 +85,7 @@ theorem coe_rankOneWeylFrobenius (g : points 1 A) :
     simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two,
       coe_frobenius_apply, iterateFrobenius_def]
 
-/-- The square of the Weyl-conjugated `p ^ k`-Frobenius is the `p ^ (k + k)`-power
+/-- The square of the Weyl-conjugated $`p^k`-Frobenius is the $`p^{k + k}`-power
 Frobenius. -/
 theorem rankOneWeylFrobenius_comp_self :
     (rankOneWeylFrobenius p k A).comp (rankOneWeylFrobenius p k A) =
@@ -117,8 +119,8 @@ theorem rankOneWeylFrobenius_rootSubgroupPoints_inr (u : A) :
     simpleWeylPoint_conj_rootSubgroupPoints_inr]
   simp only [toAdd_ofAdd, iterateFrobenius_def]
 
-/-- On the rank-one weight torus this endomorphism sends `s` to `(s ^ p ^ k)⁻¹`,
-the group inverse of its `p ^ k`-th power. -/
+/-- On the rank-one weight torus this endomorphism sends {lean}`s` to $`(s^{p^k})^{-1}`,
+the group inverse of its $`p^k`-th power. -/
 @[simp]
 theorem rankOneWeylFrobenius_weightTorusPoints (s : Fin 1 → Aˣ) :
     rankOneWeylFrobenius p k A (weightTorusPoints 1 A s) =
@@ -130,7 +132,7 @@ theorem rankOneWeylFrobenius_weightTorusPoints (s : Fin 1 → Aˣ) :
   fin_cases i
   simp [rootGeneratorWeight_inl, CartanMatrix.A, torusCharacter_def, pow_two]
 
-/-- The negative Frobenius scaling `-p ^ k` is a character map of this endomorphism. -/
+/-- The negative Frobenius scaling $`-p^k` is a character map of this endomorphism. -/
 theorem isCharacterMap_rankOneWeylFrobenius :
     IsCharacterMap (weightTorusPoints 1 A) (rankOneWeylFrobenius p k A)
       (-((p ^ k : ℕ) • (1 : Module.End ℤ (Fin 1 → ℤ)))) := by

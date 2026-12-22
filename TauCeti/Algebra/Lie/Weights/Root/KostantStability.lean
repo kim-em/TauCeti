@@ -7,61 +7,64 @@ module
 
 public import TauCeti.Algebra.Lie.Weights.Root.IntegralLattice
 public import TauCeti.Algebra.Lie.Weights.Chevalley.System
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley lattice is stable under divided powers of the adjoint action
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, let `H` be a splitting Cartan subalgebra, and let `x` be a Chevalley system
-of root vectors. `TauCeti.IsChevalleySystem.chevalleyLieLattice` is the `ℤ`-span of the root
-vectors and the coroots; it is a finite free full integral form of `L`.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, let $`H` be a splitting Cartan subalgebra, and let $`x` be a Chevalley system
+of root vectors. {name}`TauCeti.IsChevalleySystem.chevalleyLieLattice` is the $`\mathbb{Z}`-span of
+the root vectors and the coroots; it is a finite free full integral form of $`L`.
 
-This file proves that this lattice is stable under the *divided powers*
+This file proves that this lattice is stable under the _divided powers_
 
-```text
+```
 (ad (x α)) ^ n / n !
 ```
 
-of the adjoint action of each root vector. Stability under `ad (x α)` itself is the statement
-that the lattice is a Lie subalgebra, and it already follows from integrality of the structure
-constants; the content here is that the factorial in the denominator cancels.
+of the adjoint action of each root vector. Stability under $`\operatorname{ad}(x(\alpha))` itself is
+the statement that the lattice is a Lie subalgebra, and it already follows from integrality of the
+structure constants; the content here is that the factorial in the denominator cancels.
 
-The mechanism is the root string. Writing `p = chainBotCoeff α β` for the length of the
-descending part of the `α`-chain through `β`, an induction along that chain gives
+The mechanism is the root string. Writing $`p = \operatorname{chainBotCoeff}(\alpha, \beta)` for the
+length of the descending part of the $`\alpha`-chain through $`\beta`, an induction along that chain
+gives
 
-```text
+```
 (ad (x α)) ^ n (x β) = ± (p + 1)(p + 2) ⋯ (p + n) • x (β + n α),
 ```
 
-or zero once the chain has been left. The coefficient is a rising factorial, hence is divisible
-by `n !` — this is the classical computation of Humphreys §25.5. Two ingredients make the
-induction go through: Mathlib's `LieAlgebra.IsKilling.chainBotCoeff_of_eq_zsmul_add`, which says
-that moving one step up a root string lengthens its descending part by exactly one, and the
-Chevalley normalization
-`TauCeti.IsChevalleySystem.structureConstant_eq_natCast_or_eq_neg_natCast`, which identifies each
-bracket coefficient as `± (p + 1)`.
+or zero once the chain has been left. The coefficient is a rising factorial, hence is divisible by
+$`n!` — this is the classical computation of Humphreys §25.5. Two ingredients make the induction go
+through: Mathlib's {name}`LieAlgebra.IsKilling.chainBotCoeff_of_eq_zsmul_add`, which says that
+moving one step up a root string lengthens its descending part by exactly one, and the Chevalley
+normalization {name}`TauCeti.IsChevalleySystem.structureConstant_eq_natCast_or_eq_neg_natCast`,
+which identifies each bracket coefficient as $`\pm (p + 1)`.
 
-The remaining generators of the lattice are handled directly: `x (-α)` spans an `sl₂`-triple with
-`x α`, where the chain is short enough to compute by hand, and a coroot `β∨` is sent by the first
-bracket to `-α β∨ • x α`, an integral multiple of `x α` because Cartan integers are integers, and
-by the second bracket to zero.
+The remaining generators of the lattice are handled directly: $`x (-\alpha)` spans an $`sl_2`-triple
+with $`x \alpha`, where the chain is short enough to compute by hand, and a coroot $`\beta\lor` is
+sent by the first bracket to $`-\alpha \beta\lor \cdot x \alpha`, an integral multiple of
+$`x \alpha` because Cartan integers are integers, and by the second bracket to zero.
 
 Together with the binomial coefficients of the Cartan generators, which act diagonally on root
-vectors, this is exactly the invariance needed to make `L` a module over the Kostant `ℤ`-form of
-`U(L)` preserving a finite free lattice; that consequence is drawn in
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Adjoint.Basic`.
+vectors, this is exactly the invariance needed to make $`L` a module over the Kostant
+$`\mathbb{Z}`-form of $`U(L)` preserving a finite free lattice; that consequence is drawn in
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Adjoint.Basic`.
 
 ## Main results
 
-* `TauCeti.IsChevalleySystem.ad_pow_rootVector_eq_zero_or_exists`: the root-string form of the
-  iterated adjoint action, with its rising-factorial coefficient.
-* `TauCeti.IsChevalleySystem.inv_factorial_smul_ad_pow_mem_chevalleyLieLattice`: the Chevalley
-  lattice is stable under every divided power of `ad (x α)`.
+* {forward}`TauCeti.IsChevalleySystem.ad_pow_rootVector_eq_zero_or_exists`: the root-string form of
+  the iterated adjoint action, with its rising-factorial coefficient.
+* {forward}`TauCeti.IsChevalleySystem.inv_factorial_smul_ad_pow_mem_chevalleyLieLattice`: the
+  Chevalley lattice is stable under every divided power of $`\operatorname{ad}(x(\alpha))`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §25.5.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §25.5.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
 -/
 
 public section
@@ -82,12 +85,13 @@ variable {ω : L ≃ₗ⁅K⁆ L} {x : Weight K H L → L} (hx : IsChevalleySyst
 
 include hx
 
-/-- **The iterated adjoint action along a root string.** For roots `α` and `β` with `β ≠ -α`, the
-`n`-th power of `ad (x α)` sends `x β` either to zero or to an integer multiple of the root
-vector at `β + n α`, and the integer is the rising factorial
-`(p + 1)(p + 2) ⋯ (p + n)`, where `p` is the descending `α`-chain coefficient at `β`.
+/-- *The iterated adjoint action along a root string.* For roots {lean}`α` and {lean}`β` with
+$`\beta \ne -\alpha`, the {lean}`n`-th power of $`\operatorname{ad}(x(\alpha))` sends {lean}`x β`
+either to zero or to an integer multiple of the root vector at $`\beta + n \alpha`, and the integer
+is the rising factorial $`(p + 1)(p + 2) \cdots (p + n)`, where $`p` is the descending
+{lean}`α`-chain coefficient at {lean}`β`.
 
-Each step multiplies the coefficient by a Chevalley structure constant, which is `± (p + n + 1)`
+Each step multiplies the coefficient by a Chevalley structure constant, which is $`\pm (p + n + 1)`
 by the normalization of a Chevalley system. -/
 theorem ad_pow_rootVector_eq_zero_or_exists {α β : Weight K H L}
     (hαβ : (α : H → K) + β ≠ 0) (n : ℕ) :
@@ -175,9 +179,10 @@ theorem exists_int_inv_factorial_smul_ad_pow_eq_zsmul
   push_cast
   exact inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 n.factorial_ne_zero) _
 
-/-- **The root string through `-α`.** The divided powers of `ad (x α)` send the root vector at
-`-α` into the Chevalley lattice. This is the exceptional string, excluded by the hypothesis
-`(α : H → K) + β ≠ 0` of the general estimate `ad_pow_rootVector_eq_zero_or_exists`. -/
+/-- *The root string through $`-\alpha`.* The divided powers of $`\operatorname{ad}(x(\alpha))` send
+the root vector at $`-\alpha` into the Chevalley lattice. This is the exceptional string, excluded
+by the hypothesis $`(\alpha : H \to K) + \beta \ne 0` of the general estimate
+{name}`ad_pow_rootVector_eq_zero_or_exists`. -/
 private theorem inv_factorial_smul_ad_pow_root_neg_mem (α : Weight K H L)
     (hα : α.IsNonZero) (n : ℕ) :
     (n.factorial : K)⁻¹ • ((ad K L (x α)) ^ n) (x (-α)) ∈ hx.chevalleyLieLattice := by
@@ -208,9 +213,9 @@ private theorem inv_factorial_smul_ad_pow_root_neg_mem (α : Weight K H L)
     rw [pow_add, mul_apply_eq_comp, h3', map_zero, smul_zero]
     exact zero_mem _
 
-/-- **Divided powers of the adjoint action of a root vector send root vectors into the Chevalley
-lattice.** The rising factorial produced by the root-string computation is divisible by `n !`,
-and the two exceptional strings — the one through `-α` and the degenerate ones — are handled
+/-- *Divided powers of the adjoint action of a root vector send root vectors into the Chevalley
+lattice.* The rising factorial produced by the root-string computation is divisible by $`n!`,
+and the two exceptional strings — the one through $`-\alpha` and the degenerate ones — are handled
 directly. -/
 theorem inv_factorial_smul_ad_pow_rootVector_mem (α β : Weight K H L) (n : ℕ) :
     (n.factorial : K)⁻¹ • ((ad K L (x α)) ^ n) (x β) ∈ hx.chevalleyLieLattice := by
@@ -240,8 +245,8 @@ theorem inv_factorial_smul_ad_pow_rootVector_mem (α β : Weight K H L) (n : ℕ
   rw [hw]
   exact zsmul_mem (hx.rootVector_mem_chevalleyLieLattice γ) w
 
-/-- **Divided powers of the adjoint action of a root vector send coroots into the Chevalley
-lattice.** A coroot is annihilated after two brackets, and the single surviving coefficient is a
+/-- *Divided powers of the adjoint action of a root vector send coroots into the Chevalley
+lattice.* A coroot is annihilated after two brackets, and the single surviving coefficient is a
 Cartan integer. -/
 theorem inv_factorial_smul_ad_pow_coroot_mem (α β : Weight K H L) (n : ℕ) :
     (n.factorial : K)⁻¹ • ((ad K L (x α)) ^ n) ((coroot β : L)) ∈ hx.chevalleyLieLattice := by
@@ -264,15 +269,17 @@ theorem inv_factorial_smul_ad_pow_coroot_mem (α β : Weight K H L) (n : ℕ) :
     rw [pow_add, mul_apply_eq_comp, h2', map_zero, smul_zero]
     exact zero_mem _
 
-/-- **The Chevalley lattice is stable under the divided powers of the adjoint action of a root
-vector.** Every divided power `(ad (x α)) ^ n / n !` maps the lattice into itself.
+/-- *The Chevalley lattice is stable under the divided powers of the adjoint action of a root
+vector.* Every divided power $`\operatorname{ad}(x(\alpha))^n / n!` maps the lattice into itself.
 
-Since the lattice is spanned over `ℤ` by the root vectors and the coroots, and each divided power
-is an additive map, it suffices to check the two families of generators.
+Since the lattice is spanned over $`\mathbb{Z}` by the root vectors and the coroots, and each
+divided power is an additive map, it suffices to check the two families of generators.
 
 This is stability under the root-vector generators of the Kostant form only; the binomial
-coefficients of the Cartan generators are treated separately, and stability under the whole
-Kostant form is `TauCeti.IsChevalleySystem.chevalleyKostantForm_le_stabilizer`. -/
+coefficients of the Cartan generators are treated separately, and stability under the whole Kostant
+form is
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Adjoint.Basic")}`TauCeti.IsChevalleySystem.chevalleyKostantForm_le_stabilizer`.
+-/
 theorem inv_factorial_smul_ad_pow_mem_chevalleyLieLattice (α : Weight K H L) (n : ℕ) {y : L}
     (hy : y ∈ hx.chevalleyLieLattice) :
     (n.factorial : K)⁻¹ • ((ad K L (x α)) ^ n) y ∈ hx.chevalleyLieLattice := by

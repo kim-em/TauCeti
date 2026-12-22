@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight torus inside the Kostant toral closure
@@ -19,8 +22,8 @@ to it.
 
 The proof compares two constructions of the diagonal weight representation: the coordinate-map
 construction used by the toral closure and the comodule construction, which has a closed-immersion
-criterion. Since the inclusion of the toral closure in `GL_n` is a closed immersion, closedness
-descends from their composite to the factored torus.
+criterion. Since the inclusion of the toral closure in $`\operatorname{GL}_n` is a closed immersion,
+closedness descends from their composite to the factored torus.
 
 For Chevalley weight data this gives the closed embedding of the torus that a pinning on the
 assembled carrier requires; identifying it as a maximal torus and constructing the compatible Borel
@@ -28,15 +31,15 @@ subgroup are not treated here.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantWeightTorusToToral`: spanning
-  weights make the factored weight torus a closed immersion.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusInToral`: the corresponding closed
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantWeightTorusToToral`:
+  spanning weights make the factored weight torus a closed immersion.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusInToral`: the corresponding closed
   subgroup scheme of the Kostant toral closure.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
 -/
 
 public section
@@ -120,8 +123,8 @@ variable (hnil : ∀ i, IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι �
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (wt : Fin n → κ → ℤ)
 
-/-- **Spanning weights embed the represented split torus as a closed subgroup of the Kostant
-toral closure.** -/
+/-- *Spanning weights embed the represented split torus as a closed subgroup of the Kostant
+toral closure.* -/
 theorem isClosedImmersion_kostantWeightTorusToToral
     (hwt : Submodule.span ℤ (Set.range wt) = ⊤) :
     IsClosedImmersion

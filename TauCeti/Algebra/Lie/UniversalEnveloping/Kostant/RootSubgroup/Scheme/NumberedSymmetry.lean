@@ -10,74 +10,82 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Torus
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.NumberedSymmetry
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ambient coordinate automorphism of a numbered Kostant symmetry
 
-A symmetry of numbered Kostant data is a self-map `σ` of the index set together with a rational
-automorphism `θ` of the representation which preserves the integral lattice `M` and carries the
-action of `eᵢ` to the action of `e_{σ i}`. Conjugating by the scalar extension of `θ` is then an
-automorphism of the general linear group of `A ⊗[ℤ] M`, natural in the value ring `A`.
+A symmetry of numbered Kostant data is a self-map $`\sigma` of the index set together with a
+rational automorphism $`\theta` of the representation which preserves the integral lattice $`M` and
+carries the action of $`e_i` to the action of $`e_{\sigma i}`. Conjugating by the scalar extension
+of $`\theta` is then an automorphism of the general linear group of $`A \otimes_{\mathbb{Z}} M`,
+natural in the value ring $`A`.
 
 This file turns that natural automorphism into an automorphism of the coordinate Hopf algebra of
-`GLₙ` itself, and records the two compositional identities a closed subgroup scheme of `GLₙ` needs
-in order to inherit it:
+$`\operatorname{GL}_n` itself, and records the two compositional identities a closed subgroup scheme
+of $`\operatorname{GL}_n` needs in order to inherit it:
 
-```text
+```
 γ ≫ xᵢ = x_{σ i},        γ ≫ (weight torus of wt) = weight torus of wt'.
 ```
 
 The first says that conjugation permutes the represented Kostant root subgroups without touching
-their additive parameters. The second holds whenever `θ` maps each basis vector `b j` into the span
-of the basis vectors `b i` with `wt' i = wt j`, that is, whenever the coordinate of `b i` in the
-image of `b j` vanishes unless `wt' i = wt j`. The symmetry need not permute the lattice
-basis: a weight space of dimension greater than one may be mapped by an arbitrary integral matrix.
-When `θ` does act monomially, with coordinate permutation `π` and integral scaling coefficients,
-`wt'` is the relabelled family `wt ∘ π⁻¹` and the scaling coefficients cancel from diagonal
-conjugation. Preserving a subgroup scheme cut out by both families additionally requires
-identifying `wt'` with the original family through a permutation of the torus index and
-`GeneralLinear.weightTorusCoordinateMap_reindex`.
+their additive parameters. The second holds whenever $`\theta` maps each basis vector $`b(j)` into
+the span of the basis vectors $`b(i)` with $`\operatorname{wt}'(i) = \operatorname{wt}(j)`, that is,
+whenever the coordinate of $`b(i)` in the image of $`b(j)` vanishes unless
+$`\operatorname{wt}'(i) = \operatorname{wt}(j)`. The symmetry need not permute the lattice basis: a
+weight space of dimension greater than one may be mapped by an arbitrary integral matrix. When
+$`\theta` does act monomially, with coordinate permutation $`\pi` and integral scaling coefficients,
+$`\operatorname{wt}'` is the relabelled family $`wt \circ \pi^{-1}` and the scaling coefficients
+cancel from diagonal conjugation. Preserving a subgroup scheme cut out by both families additionally
+requires identifying $`\operatorname{wt}'` with the original family through a permutation of the
+torus index and
+{name (full := TauCeti.GeneralLinear.weightTorusCoordinateMap_reindex)}`GeneralLinear.weightTorusCoordinateMap_reindex`.
 
 Neither identity is available from the construction of the coordinate automorphism, which goes
 through the functor of points: full faithfulness of the functor of points on commutative Hopf
 algebras recovers the coordinate morphism from the natural conjugation, and each identity is then
 proved by evaluating both sides at the generic point of the relevant codomain.
 
-Nothing here assumes that `σ` comes from a Dynkin-diagram symmetry, that `θ` is unique, or that the
-weights are the weights of an admissible lattice: all of that is supplied by the caller.
+Nothing here assumes that $`\sigma` comes from a Dynkin-diagram symmetry, that $`\theta` is unique,
+or that the weights are the weights of an admissible lattice: all of that is supplied by the caller.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryMatrix`: the matrix of the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryMatrix`: the matrix of the
   base-changed lattice symmetry in the chosen basis.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryCoordinateIso`: the resulting
-  automorphism of the coordinate Hopf algebra of `GLₙ`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryPoints`: conjugation by that matrix,
-  as an automorphism of any subgroup of `GLₙ` it normalizes, together with its coordinate
-  formula, its naturality in the value ring, and its order relation.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryCoordinateIso`: the resulting
+  automorphism of the coordinate Hopf algebra of $`\operatorname{GL}_n`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryPoints`: conjugation by that
+  matrix, as an automorphism of any subgroup of $`\operatorname{GL}_n` it normalizes, together with
+  its coordinate formula, its naturality in the value ring, and its order relation.
 
 ## Main results
 
-* `pointsMulEquiv_mapPointsFunctor_kostantNumberedSymmetryCoordinateIso`: on algebra-valued points
-  the coordinate automorphism is conjugation by the base-changed matrix.
-* `pointsMulEquiv_toConv_comp_kostantNumberedSymmetryCoordinateIso`: the explicit precomposition
-  form of the same statement.
-* `kostantNumberedSymmetryCoordinateIso_hom_comp_rootSubgroupCoordinateMap`: the pinning equation
-  `γ ≫ xᵢ = x_{σ i}` on coordinate algebras.
-* `kostantNumberedSymmetryMatrix_conj_diagGL`: a symmetry respecting a block decomposition of the
-  lattice basis conjugates a diagonal matrix that is constant on blocks to the correspondingly
-  relabelled diagonal matrix; `kostantNumberedSymmetryMatrix_conj_diagGL_of_monomial` is the case
-  of a monomial basis action.
-* `kostantNumberedSymmetryCoordinateIso_hom_comp_weightTorusCoordinateMap`: a symmetry respecting
-  the weights carries the represented weight torus to the weight torus of the relabelled family.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.pointsMulEquiv_mapPointsFunctor_kostantNumberedSymmetryCoordinateIso)}`pointsMulEquiv_mapPointsFunctor_kostantNumberedSymmetryCoordinateIso`:
+  on algebra-valued points the coordinate automorphism is conjugation by the base-changed matrix.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.pointsMulEquiv_toConv_comp_kostantNumberedSymmetryCoordinateIso)}`pointsMulEquiv_toConv_comp_kostantNumberedSymmetryCoordinateIso`:
+  the explicit precomposition form of the same statement.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryCoordinateIso_hom_comp_rootSubgroupCoordinateMap)}`kostantNumberedSymmetryCoordinateIso_hom_comp_rootSubgroupCoordinateMap`:
+  the pinning equation $`\gamma \gg x_i = x_{\sigma i}` on coordinate algebras.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryMatrix_conj_diagGL)}`kostantNumberedSymmetryMatrix_conj_diagGL`:
+  a symmetry respecting a block decomposition of the lattice basis conjugates a diagonal matrix that
+  is constant on blocks to the correspondingly relabelled diagonal matrix;
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryMatrix_conj_diagGL_of_monomial)}`kostantNumberedSymmetryMatrix_conj_diagGL_of_monomial`
+  is the case of a monomial basis action.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantNumberedSymmetryCoordinateIso_hom_comp_weightTorusCoordinateMap)}`kostantNumberedSymmetryCoordinateIso_hom_comp_weightTorusCoordinateMap`:
+  a symmetry respecting the weights carries the represented weight torus to the weight torus of the
+  relabelled family.
 
-All of these live in the `TauCeti.UniversalEnvelopingAlgebra` namespace.
+All of these live in the TauCeti.UniversalEnvelopingAlgebra namespace.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
-* J. E. Humphreys, *Linear Algebraic Groups*, §27.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
+* J. E. Humphreys, _Linear Algebraic Groups_, §27.
 -/
 
 public section
@@ -200,10 +208,10 @@ theorem kostantNumberedSymmetryMatrix_pow_eq_one (A : Type v) [CommRing A] {m : 
 
 /-! ## The symmetry on a normalized group of matrix-valued points -/
 
-/-- **The automorphism of a group of matrix-valued points induced by a numbered symmetry**, given
-by conjugation by the symmetry's matrix on any subgroup `P` of `GLₙ` that matrix normalizes. A
-carrier cut out inside `GLₙ` supplies `P` and the normalization hypothesis; everything the
-conjugation satisfies is then read off the matrix. -/
+/-- *The automorphism of a group of matrix-valued points induced by a numbered symmetry*, given by
+conjugation by the symmetry's matrix on any subgroup {lean}`P` of $`\operatorname{GL}_n` that matrix
+normalizes. A carrier cut out inside $`\operatorname{GL}_n` supplies {lean}`P` and the normalization
+hypothesis; everything the conjugation satisfies is then read off the matrix. -/
 noncomputable def kostantNumberedSymmetryPoints (A : Type v) [CommRing A]
     (P : Subgroup (Matrix.GeneralLinearGroup (Fin n) A))
     (hP : P.map (MulAut.conj (kostantNumberedSymmetryMatrix M b θ hθM A)).toMonoidHom = P) :
@@ -236,10 +244,10 @@ theorem coe_kostantNumberedSymmetryPoints_symm (A : Type v) [CommRing A]
         kostantNumberedSymmetryMatrix M b θ hθM A :=
   (rfl)
 
-/-- **The numbered symmetry on points is natural in the value ring.** The naturality is stated
-against any homomorphism `F` of point groups which is the entrywise map on matrices, which is what
-a carrier's own base-change map on points is; in particular the symmetry commutes with every
-Frobenius map. -/
+/-- *The numbered symmetry on points is natural in the value ring.* The naturality is stated against
+any homomorphism {lean}`F` of point groups which is the entrywise map on matrices, which is what a
+carrier's own base-change map on points is; in particular the symmetry commutes with every Frobenius
+map. -/
 theorem comp_kostantNumberedSymmetryPoints {A : Type v} {B : Type v'} [CommRing A] [CommRing B]
     (P : Subgroup (Matrix.GeneralLinearGroup (Fin n) A))
     (hP : P.map (MulAut.conj (kostantNumberedSymmetryMatrix M b θ hθM A)).toMonoidHom = P)
@@ -256,7 +264,7 @@ theorem comp_kostantNumberedSymmetryPoints {A : Type v} {B : Type v'} [CommRing 
     coe_kostantNumberedSymmetryPoints, hF, map_mul, map_mul, map_inv,
     map_kostantNumberedSymmetryMatrix]
 
-/-- **The numbered symmetry on points inherits every order relation its matrix satisfies.** -/
+/-- *The numbered symmetry on points inherits every order relation its matrix satisfies.* -/
 theorem kostantNumberedSymmetryPoints_pow_eq_one (A : Type v) [CommRing A]
     (P : Subgroup (Matrix.GeneralLinearGroup (Fin n) A))
     (hP : P.map (MulAut.conj (kostantNumberedSymmetryMatrix M b θ hθM A)).toMonoidHom = P)
@@ -399,9 +407,9 @@ theorem kostantNumberedSymmetryCoordinateIso_hom_comp_rootSubgroupCoordinateMap
   rw [_root_.CommHopfAlgCat.comp_apply]
   exact hx
 
-/-- **The entries of the numbered-symmetry matrix are integral.** Over any value ring, the entry
-in row `i` and column `j` is the image of the integral coordinate of `b i` in the image of `b j`
-under the lattice symmetry. -/
+/-- *The entries of the numbered-symmetry matrix are integral.* Over any value ring, the entry in
+row {lean}`i` and column {lean}`j` is the image of the integral coordinate of {lean}`b i` in the
+image of {lean}`b j` under the lattice symmetry. -/
 theorem coe_kostantNumberedSymmetryMatrix_apply (A : Type v) [CommRing A] (i j : Fin n) :
     (kostantNumberedSymmetryMatrix M b θ hθM A : Matrix (Fin n) (Fin n) A) i j =
       algebraMap ℤ A (b.repr (θ.toAddEquiv.invariantRestrict M hθM (b j)) i) := by
@@ -410,10 +418,11 @@ theorem coe_kostantNumberedSymmetryMatrix_apply (A : Type v) [CommRing A] (i j :
   rw [Module.Basis.baseChange_apply, AddEquiv.val_baseChangeInvariantRestrictUnit_tmul,
     Module.Basis.baseChange_repr_tmul, zsmul_one, eq_intCast]
 
-/-- **Conjugating a diagonal matrix by a numbered symmetry that respects a block decomposition.**
-If the coordinate of `b i` in the image of `b j` vanishes unless `d' i = d j`, the symmetry carries
-each block on which `d` is constant to a block on which `d'` takes the same value, so its matrix
-conjugates `diag d` to `diag d'`. The symmetry need not permute the lattice basis. -/
+/-- *Conjugating a diagonal matrix by a numbered symmetry that respects a block decomposition.* If
+the coordinate of $`b(i)` in the image of $`b(j)` vanishes unless $`d'(i) = d(j)`, the symmetry
+carries each block on which {lean}`d` is constant to a block on which {lean}`d'` takes the same
+value, so its matrix conjugates $`\operatorname{diag}(d)` to $`\operatorname{diag}(d')`. The
+symmetry need not permute the lattice basis. -/
 theorem kostantNumberedSymmetryMatrix_conj_diagGL (A : Type v) [CommRing A] (d d' : Fin n → Aˣ)
     (hd : ∀ i j, b.repr (θ.toAddEquiv.invariantRestrict M hθM (b j)) i ≠ 0 → d' i = d j) :
     kostantNumberedSymmetryMatrix M b θ hθM A * Matrix.GeneralLinearGroup.diagonal d *
@@ -428,8 +437,8 @@ theorem kostantNumberedSymmetryMatrix_conj_diagGL (A : Type v) [CommRing A] (d d
   · simp [hij]
   · rw [hd i j hij, mul_comm]
 
-/-- **The matrix of a symmetry acting monomially on the chosen lattice basis.** Its `j`th column
-has the integral scaling coefficient at row `basisPerm j` and is zero elsewhere. Allowing the
+/-- *The matrix of a symmetry acting monomially on the chosen lattice basis.* Its {lean}`j`th column
+has the integral scaling coefficient at row {lean}`basisPerm j` and is zero elsewhere. Allowing the
 coefficient is necessary for graph symmetries whose pinned lift is a signed coordinate
 permutation. -/
 theorem coe_kostantNumberedSymmetryMatrix_apply_of_monomial
@@ -444,9 +453,9 @@ theorem coe_kostantNumberedSymmetryMatrix_apply_of_monomial
       hbasis]
   split_ifs <;> simp
 
-/-- **Conjugating a diagonal matrix by a monomial basis symmetry relabels its entries by the
-inverse permutation.** The integral scaling coefficients cancel from the conjugation, so in
-particular every signed permutation normalizes the diagonal torus of `GLₙ`. -/
+/-- *Conjugating a diagonal matrix by a monomial basis symmetry relabels its entries by the
+inverse permutation.* The integral scaling coefficients cancel from the conjugation, so in
+particular every signed permutation normalizes the diagonal torus of $`\operatorname{GL}_n`. -/
 theorem kostantNumberedSymmetryMatrix_conj_diagGL_of_monomial (basisPerm : Equiv.Perm (Fin n))
     (basisScale : Fin n → ℤ)
     (hbasis : ∀ i, θ ((b i : M) : V) =
@@ -459,12 +468,13 @@ theorem kostantNumberedSymmetryMatrix_conj_diagGL_of_monomial (basisPerm : Equiv
   rw [AddEquiv.eq_of_repr_invariantRestrict_basis_ne_zero_of_monomial θ.toAddEquiv M hθM b
     basisPerm basisScale hbasis hij, Equiv.Perm.inv_def, Equiv.symm_apply_apply]
 
-/-- **A numbered symmetry respecting the weights carries the represented weight torus of `wt` to
-the weight torus of `wt'`.** The hypothesis says that the coordinate of `b i` in the image of `b j`
-vanishes unless `wt' i = wt j`: the symmetry maps each basis vector `b j` into the span of the basis
-vectors `b i` with `wt' i = wt j`. Stability of a closed subgroup scheme cut out by the
-root subgroups and a weight torus additionally requires identifying `wt'` with a relabelling of
-`wt`, via `GeneralLinear.weightTorusCoordinateMap_reindex`. -/
+/-- *A numbered symmetry respecting the weights carries the represented weight torus of {lean}`wt`
+to the weight torus of {lean}`wt'`.* The hypothesis says that the coordinate of $`b(i)` in the image
+of $`b(j)` vanishes unless $`\operatorname{wt}'(i) = \operatorname{wt}(j)`: the symmetry maps each
+basis vector $`b(j)` into the span of the basis vectors $`b(i)` with
+$`\operatorname{wt}'(i) = \operatorname{wt}(j)`. Stability of a closed subgroup scheme cut out by
+the root subgroups and a weight torus additionally requires identifying {lean}`wt'` with a
+relabelling of {lean}`wt`, via {name}`GeneralLinear.weightTorusCoordinateMap_reindex`. -/
 theorem kostantNumberedSymmetryCoordinateIso_hom_comp_weightTorusCoordinateMap
     {ι : Type} [Finite ι] (wt wt' : Fin n → ι → ℤ)
     (hwt : ∀ i j, b.repr (θ.toAddEquiv.invariantRestrict M hθM (b j)) i ≠ 0 → wt' i = wt j) :

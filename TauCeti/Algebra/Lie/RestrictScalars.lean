@@ -10,28 +10,34 @@ public import Mathlib.Algebra.Lie.Nilpotent
 public import Mathlib.Algebra.Module.LinearMap.Rat
 public import Mathlib.Algebra.Lie.Quotient
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for Lie ideals and quotients
 
-`LieAlgebra.restrictScalars` equips a compatible scalar action with its restricted
+{forward}`LieAlgebra.restrictScalars` equips a compatible scalar action with its restricted
 Lie algebra structure. Lie subalgebras inherit this structure, and Lie
 submodules restrict scalars on the same carrier. In particular, an ideal of
-an `S`-Lie algebra remains an ideal for a compatible `R`-Lie algebra structure.
+an $`S`-Lie algebra remains an ideal for a compatible $`R`-Lie algebra structure.
 The quotient by the restricted ideal is canonically isomorphic to the scalar
 restriction of the original quotient. Lie homomorphisms also restrict scalars,
 and the quotient comparison commutes with the canonical quotient maps.
-`RestrictScalars.lieHom` transports a Lie homomorphism to the `RestrictScalars` types
-with their Lie algebra structures from `Mathlib.Algebra.Lie.BaseChange`.
-The restricted carrier inherits Lie ring nilpotence, and `RestrictScalars.ratLieEquiv`
+{forward}`RestrictScalars.lieHom` transports a Lie homomorphism to the {name}`RestrictScalars` types
+with their Lie algebra structures from {module}`Mathlib.Algebra.Lie.BaseChange`.
+The restricted carrier inherits Lie ring nilpotence, and {forward}`RestrictScalars.ratLieEquiv`
 identifies the two carriers as Lie algebras whenever both have rational Lie algebra structures.
 
 The quotient comparison refines Mathlib's
-`Submodule.Quotient.restrictScalarsEquiv` by retaining the Lie bracket.
+{name}`Submodule.Quotient.restrictScalarsEquiv` by retaining the Lie bracket.
 
-Adapted from `Mei/Algebra/Lie/RestrictScalars.lean` in
+Adapted from [Mei/Algebra/Lie/RestrictScalars.lean][RestrictScalars] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[RestrictScalars]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Algebra/Lie/RestrictScalars.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -77,7 +83,7 @@ variable {R S L M : Type*} [CommRing R] [CommRing S] [LieRing L]
   [AddCommGroup M] [Module S M] [Module R M] [SMul R S]
   [IsScalarTower R S M] [LieRingModule L M]
 
-/-- Regard a Lie submodule over `S` as a Lie submodule over `R` on the same carrier. -/
+/-- Regard a Lie submodule over {lean}`S` as a Lie submodule over {lean}`R` on the same carrier. -/
 def restrictScalars (N : LieSubmodule S L M) (R : Type*) [CommRing R]
     [Module R M] [SMul R S] [IsScalarTower R S M] : LieSubmodule R L M where
   toSubmodule := N.toSubmodule.restrictScalars R
@@ -202,15 +208,15 @@ theorem ratLieEquiv_symm_apply (R S L : Type*) [LieRing L] [LieAlgebra ℚ L]
 variable {S L L' : Type*} [CommRing S] [LieRing L] [LieRing L']
   [LieAlgebra S L] [LieAlgebra S L'] (R : Type*) [CommRing R] [Algebra R S]
 
-/-- The `R`-linear Lie homomorphism induced by an `S`-linear Lie homomorphism.
-Unlike `LieHom.restrictScalars`, this acts on the `RestrictScalars` carriers. -/
+/-- The {lean}`R`-linear Lie homomorphism induced by an {lean}`S`-linear Lie homomorphism.
+Unlike {name}`LieHom.restrictScalars`, this acts on the {name}`RestrictScalars` carriers. -/
 def lieHom (f : L →ₗ⁅S⁆ L') : RestrictScalars R S L →ₗ⁅R⁆ RestrictScalars R S L' where
   toFun x := (RestrictScalars.addEquiv R S L').symm (f (RestrictScalars.addEquiv R S L x))
   map_add' x y := f.map_add x y
   map_smul' r x := f.map_smul (algebraMap R S r) x
   map_lie' {x y} := f.map_lie x y
 
-/-- On elements, `RestrictScalars.lieHom` applies the original map between the carrier
+/-- On elements, {name}`RestrictScalars.lieHom` applies the original map between the carrier
 identifications. -/
 @[simp]
 theorem lieHom_apply (f : L →ₗ⁅S⁆ L') (x : RestrictScalars R S L) :
@@ -261,7 +267,7 @@ def quotientRestrictScalarsEquiv (I : LieIdeal S L) (R : Type*) [CommRing R]
     -- The underlying equivalence preserves representatives definitionally.
     rfl
 
-/-- The comparison sends the class of `x` to its class in the original quotient. -/
+/-- The comparison sends the class of {lean}`x` to its class in the original quotient. -/
 @[simp]
 theorem quotientRestrictScalarsEquiv_mk (I : LieIdeal S L) (x : L) :
     I.quotientRestrictScalarsEquiv R (Submodule.Quotient.mk x) =

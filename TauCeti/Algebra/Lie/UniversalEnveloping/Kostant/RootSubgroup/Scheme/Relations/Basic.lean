@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley relations for Kostant root-subgroup scheme morphisms
 
 The divided-power construction represents a root action by an affine group-scheme morphism
-`𝔾ₐ → GLₙ`. This file proves the commuting and class-two Chevalley relations on the
-scheme-valued points of those actual morphisms. It transports the universe-polymorphic matrix
-relations from `ChevalleyRelations.lean` through the point comparison proved in `Scheme/Basic.lean`.
-The longer exceptional relation is developed separately in `Scheme/Relations/G2/Basic.lean`.
+$`\mathbb{G}_a \to \operatorname{GL}_n`. This file proves the commuting and class-two Chevalley
+relations on the scheme-valued points of those actual morphisms. It transports the
+universe-polymorphic matrix relations from
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations` through
+the point comparison proved in
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Basic`. The longer
+exceptional relation is developed separately in
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Relations.G2.Basic`.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.commute_schemePointsMulEquiv_kostantRootSubgroup`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commute_schemePointsMulEquiv_kostantRootSubgroup`:
   commuting root vectors give commuting scheme-valued root-subgroup points.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_eq`: the class-two
-  Chevalley commutator relation for scheme-valued points.
-* `TauCeti.UniversalEnvelopingAlgebra.
-  commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_eq'`: the same relation
-  with the third scheme-valued point written out.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_eq`:
+  the class-two Chevalley commutator relation for scheme-valued points.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_eq'`:
+  the same relation with the third scheme-valued point written out.
 
 The representation carrier is universe-zero because the current group-scheme reconstruction API
 requires the base, coordinate Hopf algebra, and comodule to inhabit the same universe.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Sections 26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Sections 26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -78,11 +83,11 @@ theorem commute_schemePointsMulEquiv_kostantRootSubgroup {i j : I} (hij : ⁅e i
     schemePointsMulEquiv_kostantRootSubgroup]
   exact commute_kostantRootSubgroupMatrix e h ρ M hM b hij hi hj _ _
 
-/-- **The class-two Chevalley commutator relation on scheme-valued points of represented Kostant
-root subgroups.** Suppose `⁅eᵢ, eⱼ⁆ = c • eₖ`, with `eₖ` commuting with `eᵢ` and `eⱼ`, and
-let `r` have additive parameter `c` times the product of the parameters of `p` and `q`. Then the
-matrix commutator of the represented `i`- and `j`-root values is the represented `k`-root value
-at `r`. -/
+/-- *The class-two Chevalley commutator relation on scheme-valued points of represented Kostant root
+subgroups.* Suppose $`[e_i, e_j] = c \cdot e_k`, with $`e_k` commuting with $`e_i` and $`e_j`, and
+let {lean}`r` have additive parameter {lean}`c` times the product of the parameters of {lean}`p` and
+{lean}`q`. Then the matrix commutator of the represented {lean}`i`- and {lean}`j`-root values is the
+represented {lean}`k`-root value at {lean}`r`. -/
 theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_eq
     {i j k : I} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
@@ -107,8 +112,8 @@ theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_eq
     e h ρ M hM b hij hik hjk hi hj hk
   simpa only [AdditiveGroup.schemePointsMulEquiv_apply] using hr
 
-/-- The class-two Chevalley commutator relation on scheme-valued points with the third point
-written out at parameter `c` times the product of the parameters of `p` and `q`. -/
+/-- The class-two Chevalley commutator relation on scheme-valued points with the third point written
+out at parameter {lean}`c` times the product of the parameters of {lean}`p` and {lean}`q`. -/
 theorem commutatorElement_schemePointsMulEquiv_kostantRootSubgroup_of_lie_eq'
     {i j k : I} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)

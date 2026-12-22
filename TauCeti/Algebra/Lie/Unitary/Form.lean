@@ -7,49 +7,58 @@ module
 
 public import TauCeti.Algebra.Lie.Unitary
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary Lie algebra of a Hermitian form
 
-Let `J` be a complex matrix, the Gram matrix of a Hermitian form. Its unitary Lie algebra
-`𝔲(J)` is the real Lie subalgebra of `𝔤𝔩_n(ℂ)` of the matrices `X` with `Xᴴ * J = -(J * X)`,
-the Lie algebra of the unitary group `Matrix.unitaryGroupOf J`. For `J = 1` it is the compact
-unitary Lie algebra `TauCeti.unitaryLieAlgebra n`; the indefinite unitary Lie algebra
-`TauCeti.indefiniteUnitaryLieAlgebra p q` is defined as the case of the indefinite diagonal
-matrix.
+Let $`J` be a complex matrix, the Gram matrix of a Hermitian form. Its unitary Lie algebra
+$`\mathfrak{u}(J)` is the real Lie subalgebra of $`\mathfrak{gl}_n(\mathbb{C})` of the matrices $`X`
+with $`X^H \cdot J = -(J \cdot X)`, the Lie algebra of the unitary group
+$`\operatorname{unitaryGroupOf}(J)`. For $`J = 1` it is the compact unitary Lie algebra
+{name}`TauCeti.unitaryLieAlgebra` $`n`; the indefinite unitary Lie algebra
+{forward}`TauCeti.indefiniteUnitaryLieAlgebra` $`p` $`q` is defined as the case of the indefinite
+diagonal matrix.
 
-For a Hermitian involution `J` (that is, `Jᴴ = J` and `J * J = 1`), the map
-`X ↦ (X - J * Xᴴ * J) / 2` projects `𝔤𝔩_n(ℂ)` onto `𝔲(J)` along `i • 𝔲(J)`, and
-`𝔤𝔩_n(ℂ) = 𝔲(J) ⊕ i • 𝔲(J)` is the complexification of `𝔲(J)`. Writing `X = Y₁ + i • Y₂` and
-`Y = Z₁ + i • Z₂` along this splitting, the bracket `⁅X, Y⁆` splits as
-`(⁅Y₁, Z₁⁆ - ⁅Y₂, Z₂⁆) + i • (⁅Y₁, Z₂⁆ + ⁅Y₂, Z₁⁆)`.
+For a Hermitian involution $`J` (that is, $`J^H = J` and $`J \cdot J = 1`), the map
+$`X \mapsto (X - J \cdot X^H \cdot J) / 2` projects $`\mathfrak{gl}_n(\mathbb{C})` onto
+$`\mathfrak{u}(J)` along $`i \cdot \mathfrak{u}(J)`, and
+$`\mathfrak{gl}_n(\mathbb{C}) = \mathfrak{u}(J) \oplus i \cdot \mathfrak{u}(J)` is the
+complexification of $`\mathfrak{u}(J)`. Writing $`X = Y_1 + i \cdot Y_2` and
+$`Y = Z_1 + i \cdot Z_2` along this splitting, the bracket $`[X, Y]` splits as
+$`([Y_1, Z_1] - [Y_2, Z_2]) + i \cdot ([Y_1, Z_2] + [Y_2, Z_1])`.
 
 ## Main definitions
 
-* `Matrix.unitaryLieAlgebraOf J`: the real Lie algebra `𝔲(J)`.
-* `TauCeti.unitaryLiePart`: the projection of a complex matrix onto `𝔲(J)`, for a Hermitian
-  involution `J`.
+* {forward}`Matrix.unitaryLieAlgebraOf` $`J`: the real Lie algebra $`\mathfrak{u}(J)`.
+* {forward}`TauCeti.unitaryLiePart`: the projection of a complex matrix onto $`\mathfrak{u}(J)`, for
+  a Hermitian involution $`J`.
 
 ## Main results
 
-* `Matrix.unitaryLieAlgebraOf_one`: `𝔲(1)` is the compact unitary Lie algebra.
-* `Matrix.mem_unitaryLieAlgebraOf_iff'`: for `J * J = 1`, membership as `J * Xᴴ * J = -X`.
-* `Matrix.mul_mem_skewAdjoint_iff_mem_unitaryLieAlgebraOf`: for Hermitian `J`, `X ∈ 𝔲(J)`
-  exactly when `J * X` is skew-Hermitian.
-* `Matrix.sub_mul_conjTranspose_mul_mem_unitaryLieAlgebraOf`: for a Hermitian involution `J`,
-  `X - J * Xᴴ * J ∈ 𝔲(J)`.
-* `TauCeti.eq_unitaryLiePart_add_I_smul`: the complexification splitting
-  `X = Y₁ + i • Y₂`, with `Y₁ = unitaryLiePart X` and `Y₂ = unitaryLiePart (-i • X)`.
-* `TauCeti.lie_eq_unitaryLiePart`, `TauCeti.coe_unitaryLiePart_lie`,
-  `TauCeti.coe_unitaryLiePart_neg_I_smul_lie`: the bracket along the splitting.
+* {forward}`Matrix.unitaryLieAlgebraOf_one`: $`\mathfrak{u}(1)` is the compact unitary Lie algebra.
+* {forward}`Matrix.mem_unitaryLieAlgebraOf_iff'`: for $`J \cdot J = 1`, membership as
+  $`J \cdot X^H \cdot J = -X`.
+* {forward}`Matrix.mul_mem_skewAdjoint_iff_mem_unitaryLieAlgebraOf`: for Hermitian $`J`,
+  $`X \in \mathfrak{u}(J)` exactly when $`J \cdot X` is skew-Hermitian.
+* {forward}`Matrix.sub_mul_conjTranspose_mul_mem_unitaryLieAlgebraOf`: for a Hermitian involution
+  $`J`, $`X - J \cdot X^H \cdot J \in \mathfrak{u}(J)`.
+* {forward}`TauCeti.eq_unitaryLiePart_add_I_smul`: the complexification splitting
+  $`X = Y_1 + i \cdot Y_2`, with $`Y_1 = \operatorname{unitaryLiePart}(X)` and
+  $`Y_2 = \operatorname{unitaryLiePart}(-i \cdot X)`.
+* {forward}`TauCeti.lie_eq_unitaryLiePart`, {forward}`TauCeti.coe_unitaryLiePart_lie`,
+  {forward}`TauCeti.coe_unitaryLiePart_neg_I_smul_lie`: the bracket along the splitting.
 
 ## Provenance
 
-Adapted from `New.unitaryLie` (`src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean`) and
-`New.unitaryLiePart`, `New.eq_unitaryLiePart_add_I_smul`
-(`src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean`) of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), for a general
-Gram matrix `J` in place of the source's sign matrices.
+Adapted from New.unitaryLie
+([src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean))
+and New.unitaryLiePart, the source's complexification splitting lemma
+([src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean))
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+for a general Gram matrix $`J` in place of the source's sign matrices.
 -/
 
 public section
@@ -65,9 +74,10 @@ namespace Matrix
 /-! ### The unitary Lie algebra of a Hermitian form -/
 
 variable (J) in
-/-- The **unitary Lie algebra** `𝔲(J)` of a Hermitian form with Gram matrix `J`: the real
-Lie subalgebra of `𝔤𝔩_n(ℂ)` consisting of the matrices `X` with `Xᴴ * J = -(J * X)`. It is
-the Lie algebra of the unitary group `Matrix.unitaryGroupOf J`. -/
+/-- The *unitary Lie algebra* $`\mathfrak{u}(J)` of a Hermitian form with Gram matrix {lean}`J`: the
+real Lie subalgebra of $`\mathfrak{gl}_n(\mathbb{C})` consisting of the matrices $`X` with
+$`X^H \cdot J = -(J \cdot X)`. It is the Lie algebra of the unitary group
+$`\operatorname{unitaryGroupOf}(J)`. -/
 def unitaryLieAlgebraOf : LieSubalgebra ℝ (Matrix n n ℂ) where
   carrier := {X | Xᴴ * J = -(J * X)}
   add_mem' {X Y} hX hY := by
@@ -89,30 +99,32 @@ def unitaryLieAlgebraOf : LieSubalgebra ℝ (Matrix n n ℂ) where
       Matrix.mul_sub, Matrix.mul_assoc, hX, hY, hX', hY', Matrix.mul_neg, neg_neg]
     abel
 
-/-- Membership in `𝔲(J)` as the equation `Xᴴ * J = -(J * X)`. -/
+/-- Membership in $`\mathfrak{u}(J)` as the equation {lean}`Xᴴ * J = -(J * X)`. -/
 @[simp]
 theorem mem_unitaryLieAlgebraOf_iff {X : Matrix n n ℂ} :
     X ∈ unitaryLieAlgebraOf J ↔ Xᴴ * J = -(J * X) :=
   Iff.rfl
 
-/-- For Hermitian `J`, a matrix `X` lies in `𝔲(J)` exactly when `J * X` is skew-Hermitian. -/
+/-- For Hermitian {lean}`J`, a matrix {lean}`X` lies in $`\mathfrak{u}(J)` exactly when $`J \cdot X`
+is skew-Hermitian. -/
 theorem mul_mem_skewAdjoint_iff_mem_unitaryLieAlgebraOf (hJ : Jᴴ = J) {X : Matrix n n ℂ} :
     J * X ∈ skewAdjoint (Matrix n n ℂ) ↔ X ∈ unitaryLieAlgebraOf J := by
   rw [skewAdjoint.mem_iff, star_eq_conjTranspose, conjTranspose_mul, hJ,
     mem_unitaryLieAlgebraOf_iff]
 
-/-- An element `X` of `𝔲(J)` satisfies `Xᴴ * J = -(J * X)`. -/
+/-- An element {lean}`X` of $`\mathfrak{u}(J)` satisfies $`X^H \cdot J = -(J \cdot X)`. -/
 theorem conjTranspose_coe_unitaryLieAlgebraOf (X : unitaryLieAlgebraOf J) :
     (X : Matrix n n ℂ)ᴴ * J = -(J * (X : Matrix n n ℂ)) :=
   X.property
 
-/-- For `J = 1`, the unitary Lie algebra `𝔲(1)` is the compact unitary Lie algebra. -/
+/-- For $`J = 1`, the unitary Lie algebra $`\mathfrak{u}(1)` is the compact unitary Lie algebra. -/
 theorem unitaryLieAlgebraOf_one :
     unitaryLieAlgebraOf (1 : Matrix n n ℂ) = TauCeti.unitaryLieAlgebra n := by
   ext X
   simp
 
-/-- Membership in `𝔲(J)`, for `J * J = 1`, as the equation `J * Xᴴ * J = -X`. -/
+/-- Membership in $`\mathfrak{u}(J)`, for $`J \cdot J = 1`, as the equation {lean}`J * Xᴴ * J = -X`.
+-/
 theorem mem_unitaryLieAlgebraOf_iff' (hJJ : J * J = 1) {X : Matrix n n ℂ} :
     X ∈ unitaryLieAlgebraOf J ↔ J * Xᴴ * J = -X := by
   rw [mem_unitaryLieAlgebraOf_iff]
@@ -124,7 +136,8 @@ theorem mem_unitaryLieAlgebraOf_iff' (hJJ : J * J = 1) {X : Matrix n n ℂ} :
           rw [Matrix.mul_assoc J Xᴴ J, ← Matrix.mul_assoc, hJJ, Matrix.one_mul]
       _ = -(J * X) := by rw [h, Matrix.mul_neg]
 
-/-- For a Hermitian involution `J`, the matrix `X - J * Xᴴ * J` lies in `𝔲(J)`. -/
+/-- For a Hermitian involution {lean}`J`, the matrix {lean}`X - J * Xᴴ * J` lies in
+$`\mathfrak{u}(J)`. -/
 theorem sub_mul_conjTranspose_mul_mem_unitaryLieAlgebraOf (hJ : Jᴴ = J) (hJJ : J * J = 1)
     (X : Matrix n n ℂ) : X - J * Xᴴ * J ∈ unitaryLieAlgebraOf J := by
   rw [mem_unitaryLieAlgebraOf_iff' hJJ]
@@ -139,21 +152,21 @@ namespace TauCeti
 
 /-! ### The unitary part of a matrix -/
 
-/-- The **unitary part** of a complex matrix `X`: its projection
-`(X - J * Xᴴ * J) / 2` onto `𝔲(J)` along `i • 𝔲(J)`, for a Hermitian involution `J`. -/
+/-- The *unitary part* of a complex matrix {lean}`X`: its projection {lean}`(X - J * Xᴴ * J) / 2`
+onto $`\mathfrak{u}(J)` along $`i \cdot \mathfrak{u}(J)`, for a Hermitian involution {lean}`J`. -/
 noncomputable def unitaryLiePart (hJ : Jᴴ = J) (hJJ : J * J = 1) (X : Matrix n n ℂ) :
     unitaryLieAlgebraOf J :=
   ⟨(2⁻¹ : ℝ) • (X - J * Xᴴ * J),
     (unitaryLieAlgebraOf J).smul_mem _ (sub_mul_conjTranspose_mul_mem_unitaryLieAlgebraOf hJ hJJ X)⟩
 
-/-- The matrix underlying the unitary part of `X` is `(X - J * Xᴴ * J) / 2`. -/
+/-- The matrix underlying the unitary part of {lean}`X` is {lean}`(X - J * Xᴴ * J) / 2`. -/
 @[simp]
 theorem coe_unitaryLiePart (hJ : Jᴴ = J) (hJJ : J * J = 1) (X : Matrix n n ℂ) :
     (unitaryLiePart hJ hJJ X : Matrix n n ℂ) = (2⁻¹ : ℝ) • (X - J * Xᴴ * J) :=
   (rfl)
 
 /-- The complexification splitting: every complex matrix is the sum of its unitary part
-and `i` times the unitary part of `-i • X`. -/
+and $`i` times the unitary part of $`-i \cdot X`. -/
 theorem eq_unitaryLiePart_add_I_smul (hJ : Jᴴ = J) (hJJ : J * J = 1) (X : Matrix n n ℂ) :
     X = unitaryLiePart hJ hJJ X +
       Complex.I • (unitaryLiePart hJ hJJ (-Complex.I • X) : Matrix n n ℂ) := by
@@ -162,14 +175,14 @@ theorem eq_unitaryLiePart_add_I_smul (hJ : Jᴴ = J) (hJJ : J * J = 1) (X : Matr
     Matrix.smul_mul]
   linear_combination (norm := module) Complex.I_mul_I • ((2⁻¹ : ℂ) • (X + J * Xᴴ * J))
 
-/-- The unitary part of an element of `𝔲(J)` is the element itself. -/
+/-- The unitary part of an element of $`\mathfrak{u}(J)` is the element itself. -/
 theorem coe_unitaryLiePart_of_mem (hJ : Jᴴ = J) (hJJ : J * J = 1) {X : Matrix n n ℂ}
     (hX : X ∈ unitaryLieAlgebraOf J) :
     (unitaryLiePart hJ hJJ X : Matrix n n ℂ) = X := by
   rw [coe_unitaryLiePart, (mem_unitaryLieAlgebraOf_iff' hJJ).1 hX]
   module
 
-/-- The unitary part of `-i` times an element of `𝔲(J)` is zero. -/
+/-- The unitary part of $`-i` times an element of $`\mathfrak{u}(J)` is zero. -/
 theorem unitaryLiePart_neg_I_smul_of_mem (hJ : Jᴴ = J) (hJJ : J * J = 1) {X : Matrix n n ℂ}
     (hX : X ∈ unitaryLieAlgebraOf J) : unitaryLiePart hJ hJJ (-Complex.I • X) = 0 := by
   ext1
@@ -184,7 +197,7 @@ theorem coe_unitaryLiePart_add (hJ : Jᴴ = J) (hJJ : J * J = 1) (X Y : Matrix n
   simp only [coe_unitaryLiePart, conjTranspose_add, Matrix.mul_add, Matrix.add_mul]
   module
 
-/-- The unitary part of `A + i • B` with `A, B ∈ 𝔲(J)` is `A`. -/
+/-- The unitary part of $`A + i \cdot B` with $`A, B \in \mathfrak{u}(J)` is {lean}`A`. -/
 theorem coe_unitaryLiePart_add_I_smul_of_mem (hJ : Jᴴ = J) (hJJ : J * J = 1)
     {A B : Matrix n n ℂ} (hA : A ∈ unitaryLieAlgebraOf J) (hB : B ∈ unitaryLieAlgebraOf J) :
     (unitaryLiePart hJ hJJ (A + Complex.I • B) : Matrix n n ℂ) = A := by
@@ -194,9 +207,11 @@ theorem coe_unitaryLiePart_add_I_smul_of_mem (hJ : Jᴴ = J) (hJJ : J * J = 1)
     ZeroMemClass.coe_zero, add_zero]
 
 /-- The Lie bracket of two matrices along the complexification splitting. With
-`X = Y₁ + i • Y₂` and `Y = Z₁ + i • Z₂`, where `Y₁ = unitaryLiePart X`,
-`Y₂ = unitaryLiePart (-i • X)`, `Z₁ = unitaryLiePart Y` and `Z₂ = unitaryLiePart (-i • Y)`, the
-bracket `⁅X, Y⁆` is `⁅Y₁, Z₁⁆ - ⁅Y₂, Z₂⁆` plus `i` times `⁅Y₁, Z₂⁆ + ⁅Y₂, Z₁⁆`. -/
+$`X = Y_1 + i \cdot Y_2` and $`Y = Z_1 + i \cdot Z_2`, where
+$`Y_1 = \operatorname{unitaryLiePart}(X)`, $`Y_2 = \operatorname{unitaryLiePart}(-i \cdot X)`,
+$`Z_1 = \operatorname{unitaryLiePart}(Y)` and $`Z_2 = \operatorname{unitaryLiePart}(-i \cdot Y)`,
+the bracket {lean}`⁅X, Y⁆` is $`[Y_1, Z_1] - [Y_2, Z_2]` plus $`i` times $`[Y_1, Z_2] + [Y_2, Z_1]`.
+-/
 theorem lie_eq_unitaryLiePart (hJ : Jᴴ = J) (hJJ : J * J = 1) (X Y : Matrix n n ℂ) :
     ⁅X, Y⁆
       = (⁅(unitaryLiePart hJ hJJ X : Matrix n n ℂ),
@@ -213,10 +228,10 @@ theorem lie_eq_unitaryLiePart (hJ : Jᴴ = J) (hJJ : J * J = 1) (X Y : Matrix n 
     neg_smul, one_smul]
   abel
 
-/-- The unitary part of a Lie bracket. With `Y₁ = unitaryLiePart X`,
-`Y₂ = unitaryLiePart (-i • X)`, `Z₁ = unitaryLiePart Y` and `Z₂ = unitaryLiePart (-i • Y)`, so
-that `X = Y₁ + i • Y₂` and `Y = Z₁ + i • Z₂`, the unitary part of `⁅X, Y⁆` is
-`⁅Y₁, Z₁⁆ - ⁅Y₂, Z₂⁆`. -/
+/-- The unitary part of a Lie bracket. With $`Y_1 = \operatorname{unitaryLiePart}(X)`,
+$`Y_2 = \operatorname{unitaryLiePart}(-i \cdot X)`, $`Z_1 = \operatorname{unitaryLiePart}(Y)` and
+$`Z_2 = \operatorname{unitaryLiePart}(-i \cdot Y)`, so that $`X = Y_1 + i \cdot Y_2` and
+$`Y = Z_1 + i \cdot Z_2`, the unitary part of {lean}`⁅X, Y⁆` is $`[Y_1, Z_1] - [Y_2, Z_2]`. -/
 theorem coe_unitaryLiePart_lie (hJ : Jᴴ = J) (hJJ : J * J = 1) (X Y : Matrix n n ℂ) :
     (unitaryLiePart hJ hJJ ⁅X, Y⁆ : Matrix n n ℂ)
       = ⁅(unitaryLiePart hJ hJJ X : Matrix n n ℂ),
@@ -229,10 +244,10 @@ theorem coe_unitaryLiePart_lie (hJ : Jᴴ = J) (hJJ : J * J = 1) (X Y : Matrix n
   exact_mod_cast coe_unitaryLiePart_add_I_smul_of_mem hJ hJJ (⁅Y₁, Z₁⁆ - ⁅Y₂, Z₂⁆).property
     (⁅Y₁, Z₂⁆ + ⁅Y₂, Z₁⁆).property
 
-/-- The unitary part of `-i` times a Lie bracket. With `Y₁ = unitaryLiePart X`,
-`Y₂ = unitaryLiePart (-i • X)`, `Z₁ = unitaryLiePart Y` and `Z₂ = unitaryLiePart (-i • Y)`, so
-that `X = Y₁ + i • Y₂` and `Y = Z₁ + i • Z₂`, the unitary part of `-i • ⁅X, Y⁆` is
-`⁅Y₁, Z₂⁆ + ⁅Y₂, Z₁⁆`. -/
+/-- The unitary part of $`-i` times a Lie bracket. With $`Y_1 = \operatorname{unitaryLiePart}(X)`,
+$`Y_2 = \operatorname{unitaryLiePart}(-i \cdot X)`, $`Z_1 = \operatorname{unitaryLiePart}(Y)` and
+$`Z_2 = \operatorname{unitaryLiePart}(-i \cdot Y)`, so that $`X = Y_1 + i \cdot Y_2` and
+$`Y = Z_1 + i \cdot Z_2`, the unitary part of $`-i \cdot [X, Y]` is $`[Y_1, Z_2] + [Y_2, Z_1]`. -/
 theorem coe_unitaryLiePart_neg_I_smul_lie (hJ : Jᴴ = J) (hJJ : J * J = 1)
     (X Y : Matrix n n ℂ) :
     (unitaryLiePart hJ hJJ (-Complex.I • ⁅X, Y⁆) : Matrix n n ℂ)

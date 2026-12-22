@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.StandardComodule
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Root.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Simple-coroot differentials in the generated type-B spin group
 
@@ -26,15 +28,15 @@ integral spin carrier. No equality of those groups, maximality of the torus, or 
 with an independently pinned group is asserted. The comparison with opposite-root brackets
 is separate from the toral differential calculation here.
 
-The construction follows `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` and the
-integral-carrier calculation in
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Root.Coroot`.
+The construction follows {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` and
+the integral-carrier calculation in
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Root.Coroot`.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21.1.
 -/
 
 public section
@@ -48,7 +50,7 @@ noncomputable section
 variable (n : ℕ) (R : Type*) [CommRing R]
 
 /-- The numbered coordinate cocharacter of the spin weight torus, included in the subgroup
-generated over `R`. -/
+generated over {lean}`R`. -/
 def generatedCorootCocharacter (i : Fin (n + 1)) :
     generatedCoordinateHopfAlgebra n R →ₐc[R] LaurentPolynomial R :=
   (generatedWeightTorusCoordinateMap n R).hom.cocharacter

@@ -10,6 +10,8 @@ public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.Data.Finsupp.MapDomain
 
+set_option doc.verso true
+
 /-!
 # Pushing normalized weight multiplicities along a lattice map
 
@@ -35,8 +37,8 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [LieRing.IsNilpote
   [LinearWeights K L M] [FiniteDimensional K M]
   {Q : AddSubgroup (Dual K L)} {A B : Type*} (φ : Q → A)
 
-/-- The sum of weight multiplicities in the fibre over `a`, divided by the dimension of
-`M`. Weights outside `Q` contribute zero. -/
+/-- The sum of weight multiplicities in the fibre over {lean}`a`, divided by the dimension of
+{lean}`M`. Weights outside {lean}`Q` contribute zero. -/
 noncomputable def normalizedWeightPushforward (a : A) : ℝ :=
   (((formalCharacter K L M).coeff.subtypeDomain (· ∈ Q)).mapDomain φ a : ℝ) / finrank K M
 

@@ -13,55 +13,66 @@ public import TauCeti.Algebra.Lie.Presentation.Serre.Automorphism
 public import TauCeti.Algebra.Lie.Presentation.Serre.Injective
 public import TauCeti.Algebra.Lie.Subalgebra.LieSpan
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.SimplyLaced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-D Serre presentation of the split orthogonal Lie algebra
 
-The explicit split orthogonal matrices `TauCeti.TypeDStd.rootGenerator` and
-`TauCeti.TypeDStd.cartanGenerator` satisfy Serre's relations for the Cartan
-matrix `CartanMatrix.D n`, which gives the homomorphism `TauCeti.TypeDStd.serreRepresentation`
-out of the presented Lie algebra. Over a field of characteristic zero this homomorphism is an
-isomorphism (`TauCeti.TypeDStd.serreEquiv`): it is the Serre presentation
-`LieAlgebra.Basis.serreLiftEquiv` of the Lie algebra basis `TauCeti.TypeDStd.lieBasis`, whose
-Killing form is nondegenerate by `TauCeti.TypeDStd.isKilling_typeD`. No dimension count is used.
+The explicit split orthogonal matrices {name}`TauCeti.TypeDStd.rootGenerator` and
+{name}`TauCeti.TypeDStd.cartanGenerator` satisfy Serre's relations for the Cartan matrix
+{forward_lean}`CartanMatrix.D n`, which gives the homomorphism
+{name}`TauCeti.TypeDStd.serreRepresentation` out of the presented Lie algebra. Over a field of
+characteristic zero this homomorphism is an isomorphism ({forward}`TauCeti.TypeDStd.serreEquiv`): it
+is the Serre presentation {name}`LieAlgebra.Basis.serreLiftEquiv` of the Lie algebra basis
+{name}`TauCeti.TypeDStd.lieBasis`, whose Killing form is nondegenerate by
+{name}`TauCeti.TypeDStd.isKilling_typeD`. No dimension count is used.
 
-Every permutation `σ` of the nodes preserving the Cartan matrix induces the automorphism
-`TauCeti.serreDiagramAut` of the presented algebra. Transporting it along `serreEquiv` gives the
-automorphism `TauCeti.TypeDStd.diagramAut` of the matrix algebra, which permutes the numbered
-Cartan, raising and lowering matrices along `σ`. It preserves the diagonal Cartan subalgebra and
-the standard positive Borel subalgebra. For the exchange of the two fork nodes it is the native
-conjugation `TauCeti.typeDGraphLieEquiv` by the swap of the last hyperbolic pair, and for `D₄` the
-triality permutation `TauCeti.trialityPermD4` gives an automorphism of order dividing three
-(`TauCeti.TypeDStd.trialityAut`).
+Every permutation $`\sigma` of the nodes preserving the Cartan matrix induces the automorphism
+{name}`TauCeti.serreDiagramAut` of the presented algebra. Transporting it along
+{forward (full := TauCeti.TypeDStd.serreEquiv)}`serreEquiv` gives the automorphism
+{forward}`TauCeti.TypeDStd.diagramAut` of the matrix algebra, which permutes the numbered Cartan,
+raising and lowering matrices along $`\sigma`. It preserves the diagonal Cartan subalgebra and the
+standard positive Borel subalgebra. For the exchange of the two fork nodes it is the native
+conjugation {name}`TauCeti.typeDGraphLieEquiv` by the swap of the last hyperbolic pair, and for
+$`D_4` the triality permutation {name}`TauCeti.trialityPermD4` gives an automorphism of order
+dividing three ({forward}`TauCeti.TypeDStd.trialityAut`).
 
 ## Main definitions
 
-* `TauCeti.TypeDStd.serreEquiv`: the Serre presentation
-  `Matrix.ToLieAlgebra K (CartanMatrix.D n) ≃ₗ⁅K⁆ LieAlgebra.Orthogonal.typeD (Fin n) K`.
-* `TauCeti.TypeDStd.diagramAut`: the diagram automorphism of the matrix algebra induced by a
-  symmetry of the Cartan matrix.
-* `TauCeti.TypeDStd.trialityAut`: the triality automorphism of the matrix algebra of type `D₄`.
+* {forward}`TauCeti.TypeDStd.serreEquiv`: the Serre presentation a $`K`-linear Lie algebra
+  equivalence from {name}`Matrix.ToLieAlgebra` over $`K` of {name}`CartanMatrix.D` $`n` to
+  {name}`LieAlgebra.Orthogonal.typeD` of {name}`Fin` $`n` over $`K`.
+* {forward}`TauCeti.TypeDStd.diagramAut`: the diagram automorphism of the matrix algebra induced by
+  a symmetry of the Cartan matrix.
+* {forward}`TauCeti.TypeDStd.trialityAut`: the triality automorphism of the matrix algebra of type
+  $`D_4`.
 
 ## Main results
 
-* `TauCeti.TypeDStd.serreRepresentation_injective`: Serre's theorem for the matrix realization.
-* `TauCeti.TypeDStd.lieHom_ext` and `TauCeti.TypeDStd.lieEquiv_ext`: a Lie homomorphism or
-  equivalence out of the matrix algebra is determined by its values on the numbered raising and
-  lowering matrices.
-* `TauCeti.TypeDStd.diagramAut_rootGenerator` and `TauCeti.TypeDStd.diagramAut_cartanGenerator`:
-  the diagram automorphism permutes the numbered generators.
-* `TauCeti.TypeDStd.map_diagramAut_typeDDiagonalCartan` and
-  `TauCeti.TypeDStd.map_diagramAut_borel`: it preserves the Cartan and positive Borel subalgebras.
-* `TauCeti.TypeDStd.diagramAut_refl`, `TauCeti.TypeDStd.diagramAut_symm` and
-  `TauCeti.TypeDStd.diagramAut_trans`: the group law of the permutations.
-* `TauCeti.TypeDStd.diagramAut_graphPermD`: for the fork exchange it is the native graph
+* {forward}`TauCeti.TypeDStd.serreRepresentation_injective`: Serre's theorem for the matrix
+  realization.
+* {forward}`TauCeti.TypeDStd.lieHom_ext` and {forward}`TauCeti.TypeDStd.lieEquiv_ext`: a Lie
+  homomorphism or equivalence out of the matrix algebra is determined by its values on the numbered
+  raising and lowering matrices.
+* {forward}`TauCeti.TypeDStd.diagramAut_rootGenerator` and
+  {forward}`TauCeti.TypeDStd.diagramAut_cartanGenerator`: the diagram automorphism permutes the
+  numbered generators.
+* {forward}`TauCeti.TypeDStd.map_diagramAut_typeDDiagonalCartan` and
+  {forward}`TauCeti.TypeDStd.map_diagramAut_borel`: it preserves the Cartan and positive Borel
+  subalgebras.
+* {forward}`TauCeti.TypeDStd.diagramAut_refl`, {forward}`TauCeti.TypeDStd.diagramAut_symm` and
+  {forward}`TauCeti.TypeDStd.diagramAut_trans`: the group law of the permutations.
+* {forward}`TauCeti.TypeDStd.diagramAut_graphPermD`: for the fork exchange it is the native graph
   involution.
-* `TauCeti.TypeDStd.trialityAut_trialityAut_trialityAut`: triality has order dividing three.
+* {forward}`TauCeti.TypeDStd.trialityAut_trialityAut_trialityAut`: triality has order dividing
+  three.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, Appendix.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, Appendix.
 -/
 
 public section
@@ -78,7 +89,7 @@ section NeZero
 
 variable [NeZero (2 : K)]
 
-/-- The matrix realization of the type-`D` Serre presentation is surjective: the numbered raising
+/-- The matrix realization of the type-$`D` Serre presentation is surjective: the numbered raising
 and lowering matrices generate the split orthogonal Lie algebra. -/
 theorem serreRepresentation_surjective :
     Function.Surjective (serreRepresentation (K := K) n hn) := by
@@ -86,8 +97,8 @@ theorem serreRepresentation_surjective :
     (h := isSerreSystem_rootGenerator (K := K) n hn) (fun i => by simp) fun i => by simp]
   exact serreLift_surjective _ (lieSpan_rootGenerator_eq_top n hn)
 
-/-- **A Lie homomorphism out of the split type-`D` matrix algebra is determined by its values on
-the numbered raising and lowering matrices.** -/
+/-- *A Lie homomorphism out of the split type-$`D` matrix algebra is determined by its values on
+the numbered raising and lowering matrices.* -/
 theorem lieHom_ext {L : Type*} [LieRing L] [LieAlgebra K L]
     {f g : typeD (Fin n) K →ₗ⁅K⁆ L}
     (h : ∀ k, f (rootGenerator n hn k) = g (rootGenerator n hn k)) : f = g := by
@@ -97,8 +108,8 @@ theorem lieHom_ext {L : Type*} [LieRing L] [LieAlgebra K L]
   obtain ⟨y, rfl⟩ := serreRepresentation_surjective n hn x
   exact DFunLike.congr_fun hcomp y
 
-/-- **A Lie equivalence out of the split type-`D` matrix algebra is determined by its values on
-the numbered raising and lowering matrices.** -/
+/-- *A Lie equivalence out of the split type-$`D` matrix algebra is determined by its values on
+the numbered raising and lowering matrices.* -/
 theorem lieEquiv_ext {L : Type*} [LieRing L] [LieAlgebra K L]
     {e e' : typeD (Fin n) K ≃ₗ⁅K⁆ L}
     (h : ∀ k, e (rootGenerator n hn k) = e' (rootGenerator n hn k)) : e = e' :=
@@ -109,11 +120,11 @@ end NeZero
 
 variable [CharZero K]
 
-/-- **The Serre presentation of the split type-`D` matrix algebra**: the isomorphism from the Lie
-algebra presented by Serre's relations for `CartanMatrix.D n` sending the numbered Cartan,
+/-- *The Serre presentation of the split type-$`D` matrix algebra*: the isomorphism from the Lie
+algebra presented by Serre's relations for {lean}`CartanMatrix.D n` sending the numbered Cartan,
 raising and lowering generators to the explicit split orthogonal matrices. It is
-`LieAlgebra.Basis.serreLiftEquiv` for the Lie algebra basis `TauCeti.TypeDStd.lieBasis`, whose
-Killing form is nondegenerate by `TauCeti.TypeDStd.isKilling_typeD`. -/
+{name}`LieAlgebra.Basis.serreLiftEquiv` for the Lie algebra basis {name}`TauCeti.TypeDStd.lieBasis`,
+whose Killing form is nondegenerate by {name}`TauCeti.TypeDStd.isKilling_typeD`. -/
 noncomputable def serreEquiv :
     Matrix.ToLieAlgebra K (CartanMatrix.D n) ≃ₗ⁅K⁆ typeD (Fin n) K :=
   haveI := isKilling_typeD (K := K) n hn
@@ -127,7 +138,7 @@ theorem coe_serreEquiv : ⇑(serreEquiv (K := K) n hn) = serreRepresentation n h
     ← TauCeti.eq_serreLift (g := serreRepresentation (K := K) n hn) (fun i => by simp)
       fun i => by simp]
 
-/-- **Serre's theorem for the split type-`D` matrix algebra**: its realization of the Serre
+/-- *Serre's theorem for the split type-$`D` matrix algebra*: its realization of the Serre
 presentation is injective. -/
 theorem serreRepresentation_injective :
     Function.Injective (serreRepresentation (K := K) n hn) :=
@@ -168,9 +179,10 @@ section Diagram
 
 variable {σ τ : Equiv.Perm (Fin n)}
 
-/-- **The diagram automorphism of the split type-`D` matrix algebra** induced by a permutation
-`σ` of the nodes preserving `CartanMatrix.D n`: the automorphism `TauCeti.serreDiagramAut` of the
-Serre presentation, transported along `TauCeti.TypeDStd.serreEquiv`. -/
+/-- *The diagram automorphism of the split type-$`D` matrix algebra* induced by a permutation
+{lean}`σ` of the nodes preserving {lean}`CartanMatrix.D n`: the automorphism
+{name}`TauCeti.serreDiagramAut` of the Serre presentation, transported along
+{name}`TauCeti.TypeDStd.serreEquiv`. -/
 noncomputable def diagramAut (hσ : (CartanMatrix.D n).submatrix σ σ = CartanMatrix.D n) :
     typeD (Fin n) K ≃ₗ⁅K⁆ typeD (Fin n) K :=
   ((serreEquiv n hn).symm.trans (serreDiagramAut K (CartanMatrix.D n) hσ)).trans
@@ -183,7 +195,7 @@ theorem diagramAut_apply (hσ : (CartanMatrix.D n).submatrix σ σ = CartanMatri
       serreEquiv n hn (serreDiagramAut K (CartanMatrix.D n) hσ ((serreEquiv n hn).symm x)) :=
   (rfl)
 
-/-- The diagram automorphism permutes the numbered raising and lowering matrices along `σ`. -/
+/-- The diagram automorphism permutes the numbered raising and lowering matrices along {lean}`σ`. -/
 @[simp]
 theorem diagramAut_rootGenerator (hσ : (CartanMatrix.D n).submatrix σ σ = CartanMatrix.D n)
     (k : Fin n ⊕ Fin n) :
@@ -191,15 +203,15 @@ theorem diagramAut_rootGenerator (hσ : (CartanMatrix.D n).submatrix σ σ = Car
       rootGenerator n hn (Sum.map σ σ k) := by
   rcases k with i | i <;> simp [diagramAut]
 
-/-- The diagram automorphism permutes the numbered coroot matrices along `σ`. -/
+/-- The diagram automorphism permutes the numbered coroot matrices along {lean}`σ`. -/
 @[simp]
 theorem diagramAut_cartanGenerator (hσ : (CartanMatrix.D n).submatrix σ σ = CartanMatrix.D n)
     (i : Fin n) :
     diagramAut (K := K) n hn hσ (cartanGenerator n hn i) = cartanGenerator n hn (σ i) := by
   simp [diagramAut]
 
-/-- `TauCeti.TypeDStd.diagramAut` is the unique Lie endomorphism permuting the numbered raising
-and lowering matrices along `σ`. -/
+/-- {name}`TauCeti.TypeDStd.diagramAut` is the unique Lie endomorphism permuting the numbered
+raising and lowering matrices along {lean}`σ`. -/
 theorem eq_diagramAut {hσ : (CartanMatrix.D n).submatrix σ σ = CartanMatrix.D n}
     {g : typeD (Fin n) K →ₗ⁅K⁆ typeD (Fin n) K}
     (h : ∀ k, g (rootGenerator n hn k) = rootGenerator n hn (Sum.map σ σ k)) :
@@ -248,7 +260,7 @@ theorem map_diagramAut_borel (hσ : (CartanMatrix.D n).submatrix σ σ = CartanM
     map_diagramAut_typeDDiagonalCartan, LieSubalgebra.map_lieSpan_range_of_surjective _
       (g := fun i => rootGenerator (K := K) n hn (.inl i)) σ.surjective fun i => by simp]
 
-/-- **The fork exchange induces the native graph involution**: the diagram automorphism of the
+/-- *The fork exchange induces the native graph involution*: the diagram automorphism of the
 permutation exchanging the two fork nodes is conjugation by the swap of the last hyperbolic
 pair. -/
 theorem diagramAut_graphPermD
@@ -262,8 +274,9 @@ end Diagram
 
 /-! ### Triality -/
 
-/-- **The triality automorphism of the split orthogonal Lie algebra of type `D₄`**: the diagram
-automorphism cycling the three outer nodes `0 → 2 → 3 → 0` and fixing the central node `1`. -/
+/-- *The triality automorphism of the split orthogonal Lie algebra of type $`D_4`*: the diagram
+automorphism cycling the three outer nodes $`0 \to 2 \to 3 \to 0` and fixing the central node $`1`.
+-/
 noncomputable def trialityAut : typeD (Fin 4) K ≃ₗ⁅K⁆ typeD (Fin 4) K :=
   diagramAut 4 le_rfl submatrix_cartanMatrix_D4_trialityPermD4
 
@@ -273,21 +286,21 @@ theorem trialityAut_eq_diagramAut
     trialityAut (K := K) = diagramAut 4 le_rfl h :=
   (rfl)
 
-/-- Triality permutes the numbered raising and lowering matrices along `trialityPermD4`. -/
+/-- Triality permutes the numbered raising and lowering matrices along {name}`trialityPermD4`. -/
 @[simp]
 theorem trialityAut_rootGenerator (k : Fin 4 ⊕ Fin 4) :
     trialityAut (K := K) (rootGenerator 4 le_rfl k) =
       rootGenerator 4 le_rfl (Sum.map trialityPermD4 trialityPermD4 k) :=
   diagramAut_rootGenerator 4 le_rfl _ k
 
-/-- Triality permutes the numbered coroot matrices along `trialityPermD4`. -/
+/-- Triality permutes the numbered coroot matrices along {name}`trialityPermD4`. -/
 @[simp]
 theorem trialityAut_cartanGenerator (i : Fin 4) :
     trialityAut (K := K) (cartanGenerator 4 le_rfl i) =
       cartanGenerator 4 le_rfl (trialityPermD4 i) :=
   diagramAut_cartanGenerator 4 le_rfl _ i
 
-/-- **Triality has order dividing three.** -/
+/-- *Triality has order dividing three.* -/
 @[simp]
 theorem trialityAut_trialityAut_trialityAut (x : typeD (Fin 4) K) :
     trialityAut (trialityAut (trialityAut x)) = x := by

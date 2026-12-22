@@ -8,18 +8,22 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.ClassTwo
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
 
+set_option doc.verso true
+
 /-!
 # Central-bracket root subgroups in the toral Kostant carrier
 
-The matrix image of `kostantBracketRootSubgroupParam` lies in the toral-closure points:
-the class-two Chevalley relation expresses each of its elements as a commutator of two
-of the original root-subgroup points. This gives a sum-root subgroup without adding the
-bracket to the distinguished generators. The relation is transported from
-`commutatorElement_kostantRootSubgroupParam_eq_bracket` and holds over every commutative ring.
+The matrix image of
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantBracketRootSubgroupParam)}`kostantBracketRootSubgroupParam`
+lies in the toral-closure points: the class-two Chevalley relation expresses each of its elements as
+a commutator of two of the original root-subgroup points. This gives a sum-root subgroup without
+adding the bracket to the distinguished generators. The relation is transported from
+{name (full := TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupParam_eq_bracket)}`commutatorElement_kostantRootSubgroupParam_eq_bracket`
+and holds over every commutative ring.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
 -/
 
 public section

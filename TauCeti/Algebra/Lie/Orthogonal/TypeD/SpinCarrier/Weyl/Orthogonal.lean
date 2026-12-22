@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal Weyl words in the type-D spin carrier
 
-For a unit `u`, the pinned rank-one word at node `i` is
-`nᵢ(u) = xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)`. At orthogonal nodes, these words commute,
+For a unit $`u`, the pinned rank-one word at node $`i` is
+$`n_i(u) = x_i(u) x_{-i}(-u^{-1}) x_i(u)`. At orthogonal nodes, these words commute,
 with independent unit parameters, over every commutative value ring. In particular the words
 at parameter one satisfy the length-two braid relation. The proof also records that each word
 centralizes both signed root subgroups at every orthogonal node. The results are stated for
@@ -24,20 +27,20 @@ torus normalizer splits. No identification with an independently pinned group is
 
 ## Main results
 
-* `TauCeti.TypeDSpinCarrier.commute_rootSubgroupPoints_mul_mul_rootSubgroupPoints`:
+* {forward}`TauCeti.TypeDSpinCarrier.commute_rootSubgroupPoints_mul_mul_rootSubgroupPoints`:
   a three-factor root product centralizes either signed root subgroup at an orthogonal node.
-* `TauCeti.TypeDSpinCarrier.commute_rootSubgroupPoints_mul_mul_rootSubgroupPoints_mul_mul`:
+* {forward}`TauCeti.TypeDSpinCarrier.commute_rootSubgroupPoints_mul_mul_rootSubgroupPoints_mul_mul`:
   three-factor root products at orthogonal nodes commute.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §§5.2 and 6.4.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Plate IV.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §§5.2 and 6.4.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Plate IV.
 
 The construction uses the zero-commutator relations of
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.ChevalleyRelations` and Mathlib's
-`Commute.mul_left` and `Commute.mul_right`.
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.ChevalleyRelations` and Mathlib's
+{name}`Commute.mul_left` and {name}`Commute.mul_right`.
 -/
 
 public section
@@ -48,7 +51,7 @@ universe u
 
 variable {n : ℕ} {hn : 4 ≤ n}
 
-/-- A positive-negative-positive root product at `i`, with arbitrary parameters, centralizes
+/-- A positive-negative-positive root product at {lean}`i`, with arbitrary parameters, centralizes
 either signed simple-root subgroup at an orthogonal node over every commutative ring. -/
 theorem commute_rootSubgroupPoints_mul_mul_rootSubgroupPoints
     {i : Fin n} {k : Fin n ⊕ Fin n} (hik : CartanMatrix.D n i (Sum.elim id id k) = 0)

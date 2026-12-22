@@ -10,56 +10,59 @@ public import TauCeti.Algebra.Lie.Weights.Chevalley.System
 public import TauCeti.Algebra.Lie.Weights.Dimension
 public import TauCeti.Algebra.Lie.Weights.StructureConstant.Opposite
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Chevalley involution exists exactly when the structure constants are integral
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero, let `H` be a splitting Cartan subalgebra, and let `x` be a normalised family
-of root vectors, so `⁅x α, x (-α)⁆ = α∨`. A *Chevalley system* asks in addition for a Lie
-automorphism `ω` with
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero, let $`H` be a splitting Cartan subalgebra, and let $`x` be a normalised family
+of root vectors, so $`[x(\alpha), x(-\alpha)] = \alpha^\vee`. A _Chevalley system_ asks in addition
+for a Lie automorphism $`\omega` with
 
-```text
-ω (x α) = -x (-α).
-```
+$$`\omega(x(\alpha)) = -x(-\alpha).`
 
-`TauCeti.IsChevalleySystem` carries `ω` as data, and every construction consuming a Chevalley
-system therefore has to be handed one. This file removes that obligation: `ω` exists precisely
-when the structure constants of `x` are the Chevalley integers `±(p + 1)`, and it is then unique.
+{name}`TauCeti.IsChevalleySystem` carries $`\omega` as data, and every construction consuming a
+Chevalley system therefore has to be handed one. This file removes that obligation: $`\omega` exists
+precisely when the structure constants of $`x` are the Chevalley integers $`\pm(p + 1)`, and it is
+then unique.
 
 The equivalence rests on the rescaling invariant
-`TauCeti.IsSl2System.structureConstant_mul_structureConstant_neg_neg`, which says that
-`N(α, β) N(-α, -β) = -(p + 1)²` for *every* normalised family. Integrality of `N(α, β)` is thus
-the same condition as the sign symmetry `N(-α, -β) = -N(α, β)`, and the sign symmetry is exactly
-what makes the linear map sending `x α` to `-x (-α)` and acting by `-1` on `H` respect the
-bracket.
+{name}`TauCeti.IsSl2System.structureConstant_mul_structureConstant_neg_neg`, which says that
+$`N(\alpha, \beta) N(-\alpha, -\beta) = -(p + 1)^2` for _every_ normalised family. Integrality of
+$`N(\alpha, \beta)` is thus the same condition as the sign symmetry
+$`N(-\alpha, -\beta) = -N(\alpha, \beta)`, and the sign symmetry is exactly what makes the linear
+map sending $`x \alpha` to $`-x (-\alpha)` and acting by $`-1` on $`H` respect the bracket.
 
-The map itself is assembled from the weight-space decomposition `L = ⨁ χ, L χ`: on `L χ` for a
-root `χ` it is `v ↦ -(B(v, x (-χ)) / B(x χ, x (-χ))) • x (-χ)`, which sends `x χ` to `-x (-χ)`,
-and on the zero weight space `H` it is `-1`. Since only its existence is asserted, the
-construction stays inside the proof.
+The map itself is assembled from the weight-space decomposition $`L = \bigoplus \chi, L \chi`: on
+$`L \chi` for a root $`\chi` it is
+$`v \mapsto -(B(v, x (-\chi)) / B(x \chi, x (-\chi))) \cdot x (-\chi)`, which sends $`x \chi` to
+$`-x (-\chi)`, and on the zero weight space $`H` it is $`-1`. Since only its existence is asserted,
+the construction stays inside the proof.
 
 ## Main definitions
 
-* `TauCeti.IsSl2System.IsChevalleyNormalized`: every genuine root-sum structure constant of the
-  normalised family is `±(p + 1)`.
+* {forward}`TauCeti.IsSl2System.IsChevalleyNormalized`: every genuine root-sum structure constant of
+  the normalised family is $`\pm(p + 1)`.
 
 ## Main results
 
-* `TauCeti.IsSl2System.exists_isChevalleySystem`: an integrally normalised family carries a
+* {forward}`TauCeti.IsSl2System.exists_isChevalleySystem`: an integrally normalised family carries a
   Chevalley involution.
-* `TauCeti.IsChevalleySystem.isChevalleyNormalized`: conversely, a Chevalley system is integrally
-  normalised.
-* `TauCeti.IsSl2System.isChevalleyNormalized_iff_exists_isChevalleySystem`: the resulting
+* {forward}`TauCeti.IsChevalleySystem.isChevalleyNormalized`: conversely, a Chevalley system is
+  integrally normalised.
+* {forward}`TauCeti.IsSl2System.isChevalleyNormalized_iff_exists_isChevalleySystem`: the resulting
   characterisation of Chevalley systems among normalised families.
-* `TauCeti.IsChevalleySystem.unique`: the Chevalley involution attached to a normalised family is
-  unique.
+* {forward}`TauCeti.IsChevalleySystem.unique`: the Chevalley involution attached to a normalised
+  family is unique.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter VIII, §2, no. 4.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter VIII, §2, no. 4.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
 -/
 
 public section
@@ -80,25 +83,27 @@ variable {x : Weight K H L → L} (hx : IsSl2System x)
 
 include hx
 
-/-- A normalised family of root vectors is **integrally normalised** when every genuine root-sum
-structure constant is one of the Chevalley integers `±(p + 1)`, with `p = chainBotCoeff α β`.
+/-- A normalised family of root vectors is *integrally normalised* when every genuine root-sum
+structure constant is one of the Chevalley integers $`\pm(p + 1)`, with
+$`p = \operatorname{chainBotCoeff}(\alpha, \beta)`.
 
 Only root-sums of two roots are constrained: at a zero weight the family vanishes, so its
-structure constants are `0` and carry no information. -/
+structure constants are $`0` and carry no information. -/
 def IsChevalleyNormalized : Prop :=
   ∀ (α β γ : Weight K H L), α.IsNonZero → β.IsNonZero → ∀ (hγ : γ.IsNonZero)
     (hαβ : (γ : H → K) = (α : H → K) + β),
     hx.structureConstant α β γ hγ hαβ = ((chainBotCoeff α β + 1 : ℕ) : K) ∨
       hx.structureConstant α β γ hγ hαβ = -((chainBotCoeff α β + 1 : ℕ) : K)
 
-/-- Compute the image of a bracket of root vectors under a linear map. If the map negates the
-coroot of `α` and sends the root vector of a root-sum `γ = α + β` to the negative of its opposite,
-then integral normalisation determines its value on `⁅x α, x β⁆`.
+/-- Compute the image of a bracket of root vectors under a linear map. If the map negates the coroot
+of {lean}`α` and sends the root vector of a root-sum $`\gamma = \alpha + \beta` to the negative of
+its opposite, then integral normalisation determines its value on {lean}`⁅x α, x β⁆`.
 
 The two hypotheses are exactly what the two non-trivial cases need: opposite roots bracket to the
-coroot, and a root-sum needs the value of the map at the sum alone. This is the only place the
-sign symmetry of the structure constants is used, and it is the reason integrality is the right
-hypothesis: on a root-sum `γ = α + β` the two sides differ by `N(-α, -β) + N(α, β)`. -/
+coroot, and a root-sum needs the value of the map at the sum alone. This is the only place the sign
+symmetry of the structure constants is used, and it is the reason integrality is the right
+hypothesis: on a root-sum $`\gamma = \alpha + \beta` the two sides differ by
+$`N(-\alpha, -\beta) + N(\alpha, \beta)`. -/
 private theorem map_lie_root_of_isChevalleyNormalized (hn : hx.IsChevalleyNormalized)
     {α β : Weight K H L} (hα : α.IsNonZero) (hβ : β.IsNonZero) (ω : L →ₗ[K] L)
     (hωsum : ∀ γ : Weight K H L, γ.IsNonZero → (γ : H → K) = (α : H → K) + β →
@@ -143,11 +148,12 @@ private theorem map_lie_root_of_isChevalleyNormalized (hn : hx.IsChevalleyNormal
         map_smul, hωsum γ hγ hαβ]
       module
 
-/-- The linear map underlying the Chevalley involution. It is `-1` on the zero weight space, it
-sends `x χ` to `-x (-χ)` for a root `χ`, and it carries the root space of `χ` into that of `-χ`.
+/-- The linear map underlying the Chevalley involution. It is $`-1` on the zero weight space, it
+sends $`x \chi` to $`-x (-\chi)` for a root $`\chi`, and it carries the root space of $`\chi` into
+that of $`-\chi`.
 
-It is assembled from the weight-space decomposition `L = ⨁ χ, L χ`: on the root space of `χ` it
-is `v ↦ -(B(v, x (-χ)) / B(x χ, x (-χ))) • x (-χ)`. -/
+It is assembled from the weight-space decomposition $`L = \bigoplus \chi, L \chi`: on the root space
+of $`\chi` it is $`v \mapsto -(B(v, x (-\chi)) / B(x \chi, x (-\chi))) \cdot x (-\chi)`. -/
 private theorem exists_linearMap_neg_cartan_and_root :
     ∃ ω : L →ₗ[K] L,
       (∀ χ : Weight K H L, χ.IsZero → ∀ v : L, v ∈ rootSpace H χ → ω v = -v) ∧
@@ -191,9 +197,9 @@ private theorem exists_linearMap_neg_cartan_and_root :
   · rw [hnonzero χ hχ v hv]
     exact Submodule.smul_mem _ _ (hx.mem_rootSpace (-χ))
 
-/-- The linear map `ω` respects the bracket of any two root-space vectors, provided it negates the
-Cartan subalgebra, exchanges each root vector with the negative of its opposite, and the family is
-integrally normalised. -/
+/-- The linear map {lean}`ω` respects the bracket of any two root-space vectors, provided it negates
+the Cartan subalgebra, exchanges each root vector with the negative of its opposite, and the family
+is integrally normalised. -/
 private theorem map_lie_eq_of_mem_rootSpace (hn : hx.IsChevalleyNormalized) (ω : L →ₗ[K] L)
     (hzero : ∀ χ : Weight K H L, χ.IsZero → ∀ v : L, v ∈ rootSpace H χ → ω v = -v)
     (hωroot : ∀ χ : Weight K H L, χ.IsNonZero → ω (x χ) = -x (-χ))
@@ -246,15 +252,15 @@ private theorem map_lie_eq_of_mem_rootSpace (hn : hx.IsChevalleyNormalized) (ω 
       rw [hlie, map_zero, hzero χ₁ (not_not.mp hχ₁) v hv, hzero χ₂ (not_not.mp hχ₂) w hw,
         neg_lie, _root_.lie_neg, neg_neg, hlie]
 
-/-- **A Chevalley involution exists for an integrally normalised family.** If every genuine
-root-sum structure constant of the normalised family `x` is `±(p + 1)`, then there is a Lie
-algebra automorphism exchanging each root vector with the negative of its opposite, so `x` is the
+/-- *A Chevalley involution exists for an integrally normalised family.* If every genuine root-sum
+structure constant of the normalised family {lean}`x` is $`\pm(p + 1)`, then there is a Lie algebra
+automorphism exchanging each root vector with the negative of its opposite, so {lean}`x` is the
 root-vector family of a Chevalley system.
 
-The automorphism is built from the weight-space decomposition of `L`: it is `-1` on the Cartan
-subalgebra, and on the root space of `χ` it sends `v` to
-`-(B(v, x (-χ)) / B(x χ, x (-χ))) • x (-χ)`. Only its existence is asserted, since
-`TauCeti.IsChevalleySystem.unique` shows there is nothing to choose. -/
+The automorphism is built from the weight-space decomposition of {lean}`L`: it is $`-1` on the
+Cartan subalgebra, and on the root space of $`\chi` it sends $`v` to
+$`-(B(v, x (-\chi)) / B(x \chi, x (-\chi))) \cdot x (-\chi)`. Only its existence is asserted, since
+{forward}`TauCeti.IsChevalleySystem.unique` shows there is nothing to choose. -/
 theorem exists_isChevalleySystem (hn : hx.IsChevalleyNormalized) :
     ∃ ω : L ≃ₗ⁅K⁆ L, IsChevalleySystem ω x := by
   obtain ⟨ω, hzero, hωroot, hωmem⟩ := hx.exists_linearMap_neg_cartan_and_root
@@ -283,16 +289,16 @@ namespace IsChevalleySystem
 
 variable {ω : L ≃ₗ⁅K⁆ L} {x : Weight K H L → L}
 
-/-- A Chevalley system is integrally normalised: the compatibility with `ω` forces every genuine
-root-sum structure constant to be `±(p + 1)`. -/
+/-- A Chevalley system is integrally normalised: the compatibility with {lean}`ω` forces every
+genuine root-sum structure constant to be $`\pm(p + 1)`. -/
 theorem isChevalleyNormalized (hx : IsChevalleySystem ω x) :
     hx.toIsSl2System.IsChevalleyNormalized :=
   fun α β γ hα hβ hγ hαβ ↦ hx.structureConstant_eq_natCast_or_eq_neg_natCast α β γ hα hβ hγ hαβ
 
-/-- **The Chevalley involution is unique.** Two Lie automorphisms exchanging each root vector of
+/-- *The Chevalley involution is unique.* Two Lie automorphisms exchanging each root vector of
 the same normalised family with the negative of its opposite are equal: they agree on the root
 vectors by hypothesis and on the Cartan subalgebra because both negate the coroots, and those
-span `L`. -/
+span {lean}`L`. -/
 theorem unique {ω₁ ω₂ : L ≃ₗ⁅K⁆ L}
     (h₁ : IsChevalleySystem ω₁ x) (h₂ : IsChevalleySystem ω₂ x) : ω₁ = ω₂ := by
   have hle : (⊤ : Submodule K L) ≤
@@ -311,9 +317,9 @@ namespace IsSl2System
 
 variable {x : Weight K H L → L} (hx : IsSl2System x)
 
-/-- **Chevalley systems are the integrally normalised families.** A normalised family of root
+/-- *Chevalley systems are the integrally normalised families.* A normalised family of root
 vectors extends to a Chevalley system exactly when its genuine root-sum structure constants are
-the Chevalley integers `±(p + 1)`, and the extending automorphism is then unique.
+the Chevalley integers $`\pm(p + 1)`, and the extending automorphism is then unique.
 
 This turns the Chevalley involution from data that a consumer must supply into a property of the
 structure constants that a consumer can check. -/

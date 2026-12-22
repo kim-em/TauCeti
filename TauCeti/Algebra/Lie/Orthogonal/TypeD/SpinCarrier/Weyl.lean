@@ -9,12 +9,14 @@ public import TauCeti.Algebra.Group.Subgroup.Normalizer
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.PointsFunctor
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.Weyl.Basic
 
+set_option doc.verso true
+
 /-!
 # Simple Weyl representatives in the full-weight type-D spin carrier
 
-The pinned word `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` normalizes the weight torus in the full spin
+The pinned word $`x_i(1) x_{-i}(-1) x_i(1)` normalizes the weight torus in the full spin
 carrier. Its conjugation action is the simple reflection of the named simply connected
-root datum, numbered as in `CartanMatrix.D`, and it sends the positive simple-root subgroup at
+root datum, numbered as in {name}`CartanMatrix.D`, and it sends the positive simple-root subgroup at
 that node to the negative one with negated parameter. All equations hold over arbitrary
 commutative rings, including nonreduced rings and characteristic two.
 
@@ -24,15 +26,15 @@ subgroups when constructing the other root subgroups. No independence of the cho
 word, normalizer-quotient identification, or identification of the carrier with an
 independently pinned simply connected group is asserted.
 
-The proofs specialize the integral Kostant conjugation theorems, using the existing
-spin representation's `sl₂` triples and lattice weight equations. The formal organization
-follows `TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic` and the Geck Weyl construction.
+The proofs specialize the integral Kostant conjugation theorems, using the existing spin
+representation's $`sl_2` triples and lattice weight equations. The formal organization follows
+{module -checked}`TauCeti.Algebra.Lie.F4.ShortRoot.Weyl.Basic` and the Geck Weyl construction.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
 -/
 
 public section
@@ -53,7 +55,7 @@ variable (n : ℕ) (hn : 4 ≤ n)
 local notation "rootGen" => serreRootGenerator (CartanMatrix.D n)
 local notation "cartanGen" => serreH ℚ (CartanMatrix.D n)
 
-/-- The pinned simple Weyl representative `xᵢ(1) x₋ᵢ(-1) xᵢ(1)` in the full spin carrier. -/
+/-- The pinned simple Weyl representative $`x_i(1) x_{-i}(-1) x_i(1)` in the full spin carrier. -/
 def simpleWeylPoint (i : Fin n) (A : Type v) [CommRing A] : points n hn A :=
   rootSubgroupPoints n hn (.inl i) A (Multiplicative.ofAdd 1) *
     rootSubgroupPoints n hn (.inr i) A (Multiplicative.ofAdd (-1)) *

@@ -10,39 +10,44 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 public import TauCeti.RingTheory.MvPolynomial.AffineStar
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
 import TauCeti.Algebra.MvPolynomial.Fin.Two.Ordered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered product and the enveloping algebra of the affine Lie algebra
 
-Let `L = TauCeti.LieAlgebra.AffineLine R` be the two-dimensional Lie algebra spanned by the
-dilation `x` and the translation `y`, with `[x, y] = y`. In `U(L)` the generators satisfy
-`ι x ι y = ι y (ι x + 1)`, so ordered evaluation `y ^ a x ^ b ↦ ι y ^ a ι x ^ b` is multiplicative:
-it carries the ordered product `TauCeti.affineStar` with parameter `1` to the multiplication of
-`U(L)`.
+Let {forward_lean}`L = TauCeti.LieAlgebra.AffineLine R` be the two-dimensional Lie algebra spanned
+by the dilation $`x` and the translation $`y`, with $`[x, y] = y`. In $`U(L)` the generators satisfy
+$`\iota x \, \iota y = \iota y \, (\iota x + 1)`, so ordered evaluation
+$`y^a x^b \mapsto \iota y^a \iota x^b` is multiplicative: it carries the ordered product
+{name}`TauCeti.affineStar` with parameter $`1` to the multiplication of $`U(L)`.
 
-By the Poincaré–Birkhoff–Witt theorem the ordered monomials `ι y ^ a ι x ^ b` form a basis of
-`U(L)` over any commutative ring, so this comparison is bijective. This makes the ordered product
-associative at parameter `1`; rescaling `x` by a unit moves any unit parameter to `1`
-(`TauCeti.rescale_affineStar`). Over a commutative semiring every parameter is a specialization of
-the polynomial variable `t` over `ℕ[t]`, and ordered monomials are images of ordered monomials over
-`ℕ[t]`. Over `ℕ[t]` associativity follows from the case of the unit parameter `t` over
-`ℤ[t, t⁻¹]`, into which `ℕ[t]` embeds.
+By the Poincaré–Birkhoff–Witt theorem the ordered monomials $`\iota y^a \iota x^b` form a basis of
+$`U(L)` over any commutative ring, so this comparison is bijective. This makes the ordered product
+associative at parameter $`1`; rescaling $`x` by a unit moves any unit parameter to $`1`
+({name}`TauCeti.rescale_affineStar`). Over a commutative semiring every parameter is a
+specialization of the polynomial variable $`t` over $`\mathbb{N}[t]`, and ordered monomials are
+images of ordered monomials over $`\mathbb{N}[t]`. Over $`\mathbb{N}[t]` associativity follows from
+the case of the unit parameter $`t` over $`\mathbb{Z}[t, t^{-1}]`, into which $`\mathbb{N}[t]`
+embeds.
 
 ## Main results
 
-* `TauCeti.LieAlgebra.AffineLine.ι_dilation_mul_ι_translation`: the relation
-  `ι x ι y = ι y (ι x + 1)`.
-* `TauCeti.LieAlgebra.AffineLine.orderedEval_ι_affineStar`: ordered evaluation into `U(L)` is
-  multiplicative, carrying the ordered product with parameter `1` to the multiplication of `U(L)`.
-* `TauCeti.LieAlgebra.AffineLine.orderedEval_ι_bijective`: the ordered comparison with `U(L)` is
-  bijective.
-* `TauCeti.affineStar_assoc`: the ordered product is associative.
+* {forward}`TauCeti.LieAlgebra.AffineLine.ι_dilation_mul_ι_translation`: the relation
+  $`\iota x \, \iota y = \iota y \, (\iota x + 1)`.
+* {forward}`TauCeti.LieAlgebra.AffineLine.orderedEval_ι_affineStar`: ordered evaluation into $`U(L)`
+  is multiplicative, carrying the ordered product with parameter $`1` to the multiplication of
+  $`U(L)`.
+* {forward}`TauCeti.LieAlgebra.AffineLine.orderedEval_ι_bijective`: the ordered comparison with
+  $`U(L)` is bijective.
+* {forward}`TauCeti.affineStar_assoc`: the ordered product is associative.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.3, for the
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.3, for the
   Poincaré–Birkhoff–Witt basis.
-* S. Gutt, *Deformation Quantization and Symmetries*, lectures, Würzburg (2019), Lecture 1, as
+* S. Gutt, _Deformation Quantization and Symmetries_, lectures, Würzburg (2019), Lecture 1, as
   background on star products on duals of Lie algebras.
 -/
 
@@ -60,7 +65,8 @@ local notation "L" => AffineLine R
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R (AffineLine R)
 
-/-- The enveloping-algebra relation of the affine Lie algebra: `ι x ι y = ι y (ι x + 1)`. -/
+/-- The enveloping-algebra relation of the affine Lie algebra:
+$`\iota x \, \iota y = \iota y \, (\iota x + 1)`. -/
 theorem ι_dilation_mul_ι_translation :
     _root_.UniversalEnvelopingAlgebra.ι R (dilation R) *
         _root_.UniversalEnvelopingAlgebra.ι R (translation R) =
@@ -70,8 +76,8 @@ theorem ι_dilation_mul_ι_translation :
   rw [lie_dilation_translation, sub_eq_iff_eq_add] at h
   simpa [mul_add, add_comm] using h
 
-/-- **Ordered evaluation into `U(L)` is multiplicative.** It carries the ordered product with
-parameter `1` to the multiplication of `U(L)`. -/
+/-- *Ordered evaluation into $`U(L)` is multiplicative.* It carries the ordered product with
+parameter $`1` to the multiplication of $`U(L)`. -/
 theorem orderedEval_ι_affineStar (p q : MvPolynomial (Fin 2) R) :
     orderedEval (_root_.UniversalEnvelopingAlgebra.ι R (dilation R))
         (_root_.UniversalEnvelopingAlgebra.ι R (translation R)) (affineStar 1 p q) =
@@ -88,8 +94,8 @@ open MvPolynomial
 variable {R}
 
 variable (R) in
-/-- The basis `(y, x)` of the affine Lie algebra, in which the translation precedes the
-dilation, so that its increasing PBW monomials are the ordered monomials `ι y ^ a ι x ^ b`. -/
+/-- The basis $`(y, x)` of the affine Lie algebra, in which the translation precedes the
+dilation, so that its increasing PBW monomials are the ordered monomials $`\iota y^a \iota x^b`. -/
 private noncomputable def translationFirstBasis : Module.Basis (Fin 2) R L :=
   (Module.Basis.finTwoProd R).reindex (Equiv.swap 0 1)
 
@@ -101,8 +107,8 @@ private theorem translationFirstBasis_one : translationFirstBasis R 1 = dilation
   ext <;> simp [translationFirstBasis]
 
 variable (R) in
-/-- **The ordered comparison for `U(L)`.** Ordered evaluation `y ^ a x ^ b ↦ ι y ^ a ι x ^ b` is
-a linear bijection from polynomials over `R` onto the enveloping algebra of the affine Lie
+/-- *The ordered comparison for $`U(L)`.* Ordered evaluation $`y^a x^b \mapsto \iota y^a \iota x^b`
+is a linear bijection from polynomials over {lean}`R` onto the enveloping algebra of the affine Lie
 algebra: the ordered monomials form its Poincaré–Birkhoff–Witt basis. -/
 theorem orderedEval_ι_bijective :
     Function.Bijective (orderedEval (_root_.UniversalEnvelopingAlgebra.ι R (dilation R))
@@ -147,8 +153,8 @@ namespace TauCeti
 
 open MvPolynomial LieAlgebra.AffineLine
 
-/-- **Associativity of the ordered product.** For every parameter `h` in a commutative semiring,
-the ordered product `TauCeti.affineStar h` is associative. -/
+/-- *Associativity of the ordered product.* For every parameter {lean}`h` in a commutative semiring,
+the ordered product {lean}`TauCeti.affineStar h` is associative. -/
 theorem affineStar_assoc {S : Type*} [CommSemiring S] (h : S) (p q r : MvPolynomial (Fin 2) S) :
     affineStar h (affineStar h p q) r = affineStar h p (affineStar h q r) := by
   -- Ordered monomials over `S` are images of ordered monomials over `ℕ[X]`, and the ordered

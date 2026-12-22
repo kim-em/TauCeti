@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Generators
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.DiagonalCartan
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.SimpleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simple-coroot basis of the split type-D Cartan
@@ -19,25 +22,30 @@ fork nodes they are half the upper diagonal total minus its last entry and half 
 respectively. The basis-span theorem gives the Lie-span result used by the native split Lie
 algebra basis.
 
-Independence over a commutative domain only requires that `2` be nonzero. This weaker result
-comes from `DynkinType.linearIndependent_typeDSimpleRoot_cast`: the doubled fundamental
-coweights pair with the simple roots diagonally by `2`, which is regular in such a domain.
-The generator membership and coordinate lemmas live in `Root/Generators.lean`.
+Independence over a commutative domain only requires that $`2` be nonzero. This weaker result comes
+from
+{name (full := TauCeti.DynkinType.linearIndependent_typeDSimpleRoot_cast)}`DynkinType.linearIndependent_typeDSimpleRoot_cast`:
+the doubled fundamental coweights pair with the simple roots diagonally by $`2`, which is regular in
+such a domain. The generator membership and coordinate lemmas live in
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Generators`.
 
 ## Main declarations
 
-* `TypeDStd.typeDSimpleCorootBasis`: the numbered simple coroots form a basis of the diagonal
-  Cartan when two is invertible.
-* `TypeDStd.typeDSimpleCorootBasis_repr_apply`: explicit coefficients from upper diagonal entries.
-* `TypeDStd.linearIndependent_cartanGenerator`: the ambient Cartan generators are independent.
-* `TypeDStd.typeDDiagonalCartan_eq_lieSpan_cartanGenerator_of_invertible`: they span the diagonal
-  Cartan as a Lie subalgebra when two is invertible.
-* `TypeDStd.typeDDiagonalCartan_eq_lieSpan_cartanGenerator`: the field corollary with nonzero two.
+* {forward (full := TauCeti.TypeDStd.typeDSimpleCorootBasis)}`TypeDStd.typeDSimpleCorootBasis`: the
+  numbered simple coroots form a basis of the diagonal Cartan when two is invertible.
+* {forward (full := TauCeti.TypeDStd.typeDSimpleCorootBasis_repr_apply)}`TypeDStd.typeDSimpleCorootBasis_repr_apply`:
+  explicit coefficients from upper diagonal entries.
+* {forward (full := TauCeti.TypeDStd.linearIndependent_cartanGenerator)}`TypeDStd.linearIndependent_cartanGenerator`:
+  the ambient Cartan generators are independent.
+* {forward (full := TauCeti.TypeDStd.typeDDiagonalCartan_eq_lieSpan_cartanGenerator_of_invertible)}`TypeDStd.typeDDiagonalCartan_eq_lieSpan_cartanGenerator_of_invertible`:
+  they span the diagonal Cartan as a Lie subalgebra when two is invertible.
+* {forward (full := TauCeti.TypeDStd.typeDDiagonalCartan_eq_lieSpan_cartanGenerator)}`TypeDStd.typeDDiagonalCartan_eq_lieSpan_cartanGenerator`:
+  the field corollary with nonzero two.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §13.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.
 -/
 
 public section
@@ -81,7 +89,7 @@ section InvertibleTwo
 
 variable {K : Type*} [CommRing K] [Invertible (2 : K)]
 
-/-- The simple coroots, numbered as in `CartanMatrix.D`, as a basis of the split type-`Dₙ`
+/-- The simple coroots, numbered as in {name}`CartanMatrix.D`, as a basis of the split type-$`D_n`
 diagonal Cartan. -/
 noncomputable def typeDSimpleCorootBasis (n : ℕ) (hn : 4 ≤ n) :
     Module.Basis (Fin n) K (typeDDiagonalCartan K (Fin n)) :=
@@ -95,9 +103,9 @@ theorem coe_typeDSimpleCorootBasis_apply (n : ℕ) (hn : 4 ≤ n) (i : Fin n) :
   rw [typeDSimpleCorootBasis, Module.Basis.map_apply, DynkinType.typeDSimpleRootBasis_apply]
   exact (cartanGenerator_eq_typeDDiagonalEquiv n hn i).symm
 
-/-- Simple-coroot coordinates are prefix sums of the upper diagonal entries up to `k.rev` for
-`2 ≤ k`. At the two fork nodes `1` and `0` they are, respectively, half that total minus its last
-entry and half that total. -/
+/-- Simple-coroot coordinates are prefix sums of the upper diagonal entries up to {lean}`k.rev` for
+$`2 \le k`. At the two fork nodes $`1` and $`0` they are, respectively, half that total minus its
+last entry and half that total. -/
 theorem typeDSimpleCorootBasis_repr_apply (n : ℕ) (hn : 4 ≤ n)
     (A : typeDDiagonalCartan K (Fin n)) (k : Fin n) :
     (typeDSimpleCorootBasis (K := K) n hn).repr A k =

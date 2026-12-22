@@ -6,64 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Weights.StructureConstant.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square of a Chevalley structure constant
 
-Let `x` be an `IsSl2System`, so its opposite root vectors are normalized by
+Let $`x` be an {name}`TauCeti.IsSl2System`, so its opposite root vectors are normalized by
 
-```text
-⁅x α, x (-α)⁆ = α∨.
-```
+$$`[x(\alpha), x(-\alpha)] = \alpha^\vee.`
 
-Suppose also that a Lie endomorphism sends the root vectors at `α`, `β`, and
-`γ = α + β` to the negatives of their opposite root vectors. This is the local part of the
-Chevalley-involution compatibility required of a Chevalley system. Writing
+Suppose also that a Lie endomorphism sends the root vectors at $`\alpha`, $`\beta`, and
+$`\gamma = \alpha + \beta` to the negatives of their opposite root vectors. This is the local part
+of the Chevalley-involution compatibility required of a Chevalley system. Writing
 
-```text
-⁅x α, x β⁆ = N x γ,
-⁅x (-α), x γ⁆ = M x β,
-```
+$$`[x(\alpha), x(\beta)] = N\,x(\gamma), \qquad [x(-\alpha), x(\gamma)] = M\,x(\beta),`
 
 the Chevalley-involution and cyclic Killing-form symmetries give
 
-```text
-M B(x β, x (-β)) = N B(x γ, x (-γ)).
-```
+$$`M\,B(x(\beta), x(-\beta)) = N\,B(x(\gamma), x(-\gamma)).`
 
-The root-string calculation gives `N M = q (p + 1)`, where
-`β - pα, ..., β, ..., β + qα` is the `α`-string through `β`. Combining them determines the
-square of `N`:
+The root-string calculation gives $`N M = q(p + 1)`, where
+$`\beta - p\alpha, \ldots, \beta, \ldots, \beta + q\alpha` is the $`\alpha`-string through $`\beta`.
+Combining them determines the square of $`N`:
 
-```text
-N² B(x γ, x (-γ)) = q (p + 1) B(x β, x (-β)).
-```
+$$`N^2\,B(x(\gamma), x(-\gamma)) = q(p + 1)\,B(x(\beta), x(-\beta)).`
 
 This weighted square identity is the local normalization calculation in the Chevalley basis
 theorem. The usual root-length identity
 
-```text
-q B(x β, x (-β)) = (p + 1) B(x γ, x (-γ))
-```
+$$`q\,B(x(\beta), x(-\beta)) = (p + 1)\,B(x(\gamma), x(-\gamma))`
 
-then gives `N = ±(p + 1)`. The last two theorems expose precisely that cancellation step, so the
+then gives $`N = \pm(p + 1)`. The last two theorems expose precisely that cancellation step, so the
 remaining global construction only has to supply a compatible Chevalley system and the standard
 root-length identity; it does not have to repeat the structure-constant algebra.
 
 ## Main results
 
-* `TauCeti.IsSl2System.structureConstant_neg_add_mul_killingForm_eq`: the two consecutive
+* {forward}`TauCeti.IsSl2System.structureConstant_neg_add_mul_killingForm_eq`: the two consecutive
   structure constants in the root string are related by the Killing pairings.
-* `TauCeti.IsSl2System.structureConstant_sq_mul_killingForm_eq`: the weighted square identity.
-* `TauCeti.IsSl2System.structureConstant_sq_eq_natCast_sq_of_killingForm_ratio`: the square is
-  `(p + 1)²` once the root-length ratio is supplied.
-* `TauCeti.IsSl2System.structureConstant_eq_natCast_or_eq_neg_natCast_of_killingForm_ratio`: the
-  resulting Chevalley normalization `N = ±(p + 1)`.
+* {forward}`TauCeti.IsSl2System.structureConstant_sq_mul_killingForm_eq`: the weighted square
+  identity.
+* {forward}`TauCeti.IsSl2System.structureConstant_sq_eq_natCast_sq_of_killingForm_ratio`: the square
+  is $`(p + 1)^2` once the root-length ratio is supplied.
+* {forward}`TauCeti.IsSl2System.structureConstant_eq_natCast_or_eq_neg_natCast_of_killingForm_ratio`:
+  the resulting Chevalley normalization $`N = \pm(p + 1)`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.2.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.2.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.1.
 -/
 
 public section
@@ -89,9 +82,9 @@ variable {x : Weight K H L → L} (hx : IsSl2System x)
 
 include hx hβ hγ hαβ heα heβ heγ
 
-/-- The structure constant for `⁅x (-α), x γ⁆` times the Killing pairing at `β` equals the
-structure constant for `⁅x α, x β⁆` times the Killing pairing at `γ`, provided the three root
-vectors are compatible with a Chevalley involution.
+/-- The structure constant for {lean}`⁅x (-α), x γ⁆` times the Killing pairing at {lean}`β` equals
+the structure constant for {lean}`⁅x α, x β⁆` times the Killing pairing at {lean}`γ`, provided the
+three root vectors are compatible with a Chevalley involution.
 
 This is the relation that lets the root-string product formula determine a square rather than only
 a product of two a priori unrelated constants. -/
@@ -104,17 +97,19 @@ theorem structureConstant_neg_add_mul_killingForm_eq :
   rw [hx.structureConstant_neg_neg_of_hom α β γ hγ hαβ e heα heβ heγ] at h
   simpa only [neg_mul, neg_inj] using h.symm
 
-/-- **Weighted square formula for a Chevalley structure constant.** If `γ = α + β` and the root
-vectors at `α`, `β`, and `γ` are compatible with a Chevalley involution, then
+/-- *Weighted square formula for a Chevalley structure constant.* If $`\gamma = \alpha + \beta` and
+the root vectors at {lean}`α`, {lean}`β`, and {lean}`γ` are compatible with a Chevalley involution,
+then
 
-```text
+```
 N(α, β)² B(x γ, x (-γ)) = q (p + 1) B(x β, x (-β)),
 ```
 
-where `p = chainBotCoeff α β` and `q = chainTopCoeff α β`.
+where $`p = \operatorname{chainBotCoeff}(\alpha, \beta)` and
+$`q = \operatorname{chainTopCoeff}(\alpha, \beta)`.
 
-Unlike the product formula in `TauCeti.IsSl2System.structureConstant_mul_structureConstant`, this
-determines the square of the single constant attached to `⁅x α, x β⁆`. -/
+Unlike the product formula in {name}`TauCeti.IsSl2System.structureConstant_mul_structureConstant`,
+this determines the square of the single constant attached to {lean}`⁅x α, x β⁆`. -/
 theorem structureConstant_sq_mul_killingForm_eq :
     hx.structureConstant α β γ hγ hαβ ^ 2 * killingForm K L (x γ) (x (-γ)) =
       (chainTopCoeff α β * (chainBotCoeff α β + 1) : ℕ) *
@@ -139,7 +134,7 @@ theorem structureConstant_sq_mul_killingForm_eq :
           killingForm K L (x β) (x (-β)) := by rw [hproduct]
 
 /-- If the Killing pairings along a root string satisfy the standard root-length ratio, then the
-square of the corresponding Chevalley-compatible structure constant is `(p + 1)²`.
+square of the corresponding Chevalley-compatible structure constant is $`(p + 1)^2`.
 
 The hypothesis is separated from the structure-constant calculation because it is a statement
 about the invariant form of the root system, independent of the choice of root vectors. -/
@@ -169,7 +164,7 @@ theorem structureConstant_sq_eq_natCast_sq_of_killingForm_ratio
         killingForm K L (x γ) (x (-γ)) := by ring
 
 /-- Under the standard root-length ratio, a Chevalley-compatible structure constant is
-`p + 1` or its negative. This is the integral normalization used by the Kostant form. -/
+$`p + 1` or its negative. This is the integral normalization used by the Kostant form. -/
 theorem structureConstant_eq_natCast_or_eq_neg_natCast_of_killingForm_ratio
     (hlength : (chainTopCoeff α β : K) * killingForm K L (x β) (x (-β)) =
       (chainBotCoeff α β + 1 : ℕ) * killingForm K L (x γ) (x (-γ))) :

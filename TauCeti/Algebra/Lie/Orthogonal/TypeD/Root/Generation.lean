@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.PositiveSpan
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Coordinates
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.CartanBasis
 
+set_option doc.verso true
+
 /-!
 # Generation of the split even orthogonal Lie algebra
 
@@ -24,8 +26,8 @@ the Lie-algebraic input for its Borel subalgebra.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, §1.8
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, §1.8
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25
 -/
 
 open scoped BigOperators

@@ -8,42 +8,51 @@ module
 public import TauCeti.Algebra.Lie.Matrix.IntegralCast
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
 import TauCeti.Algebra.Lie.Sl2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational form of a minuscule weight table
 
-The raising and lowering generators named by a minuscule weight table have zero-one integer
-entries, while its diagonal Cartan generators contain the integral weights. Coercing these entries
-into `ℚ` gives matrices satisfying the same Serre relations: entrywise coercion is a homomorphism
-of Lie rings and the adjoint action does not depend on the base ring. The resulting matrices define
-a representation of the rational Serre algebra on the rational coordinate space of the index type.
+The raising and lowering generators named by a minuscule weight table have zero-one integer entries,
+while its diagonal Cartan generators contain the integral weights. Coercing these entries into
+$`\mathbb{Q}` gives matrices satisfying the same Serre relations: entrywise coercion is a
+homomorphism of Lie rings and the adjoint action does not depend on the base ring. The resulting
+matrices define a representation of the rational Serre algebra on the rational coordinate space of
+the index type.
 
 ## Main declarations
 
-* `TauCeti.MinusculeWeightTable.Symmetry.moduleEquiv`: the rational coordinate permutation
+* {forward}`TauCeti.MinusculeWeightTable.Symmetry.moduleEquiv`: the rational coordinate permutation
   induced by a table symmetry.
-* `TauCeti.MinusculeWeightTable.raisingMatrixQ`, `loweringMatrixQ` and `cartanGeneratorMatrixQ`:
+* {forward}`TauCeti.MinusculeWeightTable.raisingMatrixQ`,
+  {forward (full := TauCeti.MinusculeWeightTable.loweringMatrixQ)}`loweringMatrixQ` and
+  {forward (full := TauCeti.MinusculeWeightTable.cartanGeneratorMatrixQ)}`cartanGeneratorMatrixQ`:
   the rational Chevalley generators.
-* `TauCeti.MinusculeWeightTable.rationalSerreRepresentation`: the representation of the rational
-  Serre presentation they define.
+* {forward}`TauCeti.MinusculeWeightTable.rationalSerreRepresentation`: the representation of the
+  rational Serre presentation they define.
 
 ## Main results
 
-* `TauCeti.MinusculeWeightTable.raisingMatrixQ_apply`, `loweringMatrixQ_apply` and
-  `cartanGeneratorMatrixQ_apply`: their entry formulas.
-* `TauCeti.MinusculeWeightTable.raisingMatrixQ_pow_two` and `loweringMatrixQ_pow_two`: the raising
-  and lowering matrices are square-zero.
-* `TauCeti.MinusculeWeightTable.Symmetry.raisingMatrixQ_submatrix` and
-  `loweringMatrixQ_submatrix`: a table symmetry carries each rational raising or lowering matrix to
-  the one at the image node.
-* `TauCeti.MinusculeWeightTable.isSerreSystemQ`: the rational generators satisfy the Serre
+* {forward}`TauCeti.MinusculeWeightTable.raisingMatrixQ_apply`,
+  {forward (full := TauCeti.MinusculeWeightTable.loweringMatrixQ_apply)}`loweringMatrixQ_apply` and
+  {forward (full := TauCeti.MinusculeWeightTable.cartanGeneratorMatrixQ_apply)}`cartanGeneratorMatrixQ_apply`:
+  their entry formulas.
+* {forward}`TauCeti.MinusculeWeightTable.raisingMatrixQ_pow_two` and
+  {forward (full := TauCeti.MinusculeWeightTable.loweringMatrixQ_pow_two)}`loweringMatrixQ_pow_two`:
+  the raising and lowering matrices are square-zero.
+* {forward}`TauCeti.MinusculeWeightTable.Symmetry.raisingMatrixQ_submatrix` and
+  {forward (full := TauCeti.MinusculeWeightTable.Symmetry.loweringMatrixQ_submatrix)}`loweringMatrixQ_submatrix`:
+  a table symmetry carries each rational raising or lowering matrix to the one at the image node.
+* {forward}`TauCeti.MinusculeWeightTable.isSerreSystemQ`: the rational generators satisfy the Serre
   relations of the table's Cartan matrix.
-* `TauCeti.MinusculeWeightTable.isSl2TripleQ`: the rational generators at a nonzero node form an
-  `sl₂` triple.
+* {forward}`TauCeti.MinusculeWeightTable.isSl2TripleQ`: the rational generators at a nonzero node
+  form an $`sl_2` triple.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
 -/
 
 public section
@@ -60,9 +69,9 @@ namespace Symmetry
 
 variable {B ι : Type*} {T : MinusculeWeightTable B ι} (S R : T.Symmetry)
 
-/-- **The coordinate permutation of the rational module induced by a table symmetry.** It carries
-the standard basis vector at `a` to the standard basis vector at `S.indexPerm a`, so a coordinate
-vector `v` to `v ∘ S.indexPerm⁻¹`. -/
+/-- *The coordinate permutation of the rational module induced by a table symmetry.* It carries the
+standard basis vector at $`a` to the standard basis vector at {lean}`S.indexPerm` applied to $`a`,
+so a coordinate vector $`v` to $`v` composed with the inverse of {lean}`S.indexPerm`. -/
 def moduleEquiv : (ι → ℚ) ≃ₗ[ℚ] (ι → ℚ) :=
   LinearEquiv.piCongrLeft' ℚ (fun _ => ℚ) S.indexPerm
 
@@ -102,15 +111,15 @@ variable {B ι : Type*} [Fintype ι] [DecidableEq ι] (T : MinusculeWeightTable 
 
 /-! ## The rational Chevalley generators -/
 
-/-- The rational raising matrix of the `i`-th simple root. -/
+/-- The rational raising matrix of the {lean}`i`-th simple root. -/
 noncomputable def raisingMatrixQ (i : B) : Matrix ι ι ℚ :=
   matrixIntCastLieHom ℚ (T.raisingMatrix i)
 
-/-- The rational lowering matrix of the `i`-th simple root. -/
+/-- The rational lowering matrix of the {lean}`i`-th simple root. -/
 noncomputable def loweringMatrixQ (i : B) : Matrix ι ι ℚ :=
   matrixIntCastLieHom ℚ (T.loweringMatrix i)
 
-/-- The rational Cartan generator matrix of the `i`-th simple coroot. -/
+/-- The rational Cartan generator matrix of the {lean}`i`-th simple coroot. -/
 noncomputable def cartanGeneratorMatrixQ (i : B) : Matrix ι ι ℚ :=
   matrixIntCastLieHom ℚ (T.cartanGeneratorMatrix i)
 
@@ -176,8 +185,8 @@ theorem Symmetry.loweringMatrixQ_submatrix (S : T.Symmetry) (i : B) :
 variable [DecidableEq B]
 
 omit [DecidableEq B] in
-/-- **The rational matrices of a minuscule weight table satisfy the Serre relations of its Cartan
-matrix.** -/
+/-- *The rational matrices of a minuscule weight table satisfy the Serre relations of its Cartan
+matrix.* -/
 theorem isSerreSystemQ :
     TauCeti.IsSerreSystem ℚ T.cartanMatrix T.cartanGeneratorMatrixQ T.raisingMatrixQ
       T.loweringMatrixQ := by
@@ -190,7 +199,7 @@ theorem isSerreSystemQ :
 
 omit [DecidableEq B] in
 /-- At a node carrying a weight of nonzero coordinate, the rational Cartan, raising, and lowering
-matrices form an `sl₂` triple. -/
+matrices form an $`sl_2` triple. -/
 theorem isSl2TripleQ (i : B) (hi : ∃ a, T.weight a i ≠ 0) :
     _root_.IsSl2Triple
       (T.cartanGeneratorMatrixQ i) (T.raisingMatrixQ i) (T.loweringMatrixQ i) := by

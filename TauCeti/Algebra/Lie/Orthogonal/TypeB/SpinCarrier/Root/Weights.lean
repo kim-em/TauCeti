@@ -8,42 +8,45 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 import TauCeti.Algebra.AlgebraicGroup.Tangent.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint characters of the integral type-B spin root vectors
 
-The normalized differentials of the `2(n + 1)` numbered root subgroups of the integral full-weight
-type-`Bₙ₊₁` spin carrier are eigenvectors for its weight torus. The eigencharacters are the
-integral signed simple roots `TauCeti.TypeBSpinCarrier.rootGeneratorWeight`, not their reductions
-modulo the characteristic of a value ring, so opposite roots stay distinct in characteristic two.
-The adjoint-action equation holds with values in every commutative ring, including nonreduced
-rings, without a smoothness assumption on the carrier.
+The normalized differentials of the $`2(n + 1)` numbered root subgroups of the integral full-weight
+type-$`B_{n+1}` spin carrier are eigenvectors for its weight torus. The eigencharacters are the
+integral signed simple roots {name}`TauCeti.TypeBSpinCarrier.rootGeneratorWeight`, not their
+reductions modulo the characteristic of a value ring, so opposite roots stay distinct in
+characteristic two. The adjoint-action equation holds with values in every commutative ring,
+including nonreduced rings, without a smoothness assumption on the carrier.
 
 When the integral augmentation cotangent module is projective, the same vectors, transported
-through `Derivation.cotangentLinearEquiv`, belong to the corresponding adjoint comodule weight
+through {name}`Derivation.cotangentLinearEquiv`, belong to the corresponding adjoint comodule weight
 spaces, and those characters are nontrivial adjoint weights. This is the weight compatibility of
 the normalized differentials used in a pinning. It does not prove cotangent projectivity, that the
 root lines exhaust their weight spaces, maximality of the torus, or the existence of a Borel
 subgroup, and the carrier is not identified with an independently pinned simply connected group
-scheme of type `Bₙ₊₁`. As in the generic adjoint API, projectivity refers to the cotangent
+scheme of type $`B_{n+1}`. As in the generic adjoint API, projectivity refers to the cotangent
 algebra's integer module.
 
 ## Main results
 
-* `TauCeti.TypeBSpinCarrier.adDerivation_weightTorus_rootVector`: torus points act on each
+* {forward}`TauCeti.TypeBSpinCarrier.adDerivation_weightTorus_rootVector`: torus points act on each
   normalized root differential through its signed simple-root character.
-* `TauCeti.TypeBSpinCarrier.mem_adjointWeightSpace_iff`: the integral carrier's adjoint
+* {forward}`TauCeti.TypeBSpinCarrier.mem_adjointWeightSpace_iff`: the integral carrier's adjoint
   weight-space criterion in matrix coordinates, assuming cotangent projectivity.
-* `TauCeti.TypeBSpinCarrier.rootVector_mem_adjointWeightSpace`: the normalized root
+* {forward}`TauCeti.TypeBSpinCarrier.rootVector_mem_adjointWeightSpace`: the normalized root
   differentials, viewed in the cotangent dual, have their prescribed adjoint weights.
-* `TauCeti.TypeBSpinCarrier.rootGeneratorWeight_mem_nontrivialAdjointWeights`: every signed
+* {forward}`TauCeti.TypeBSpinCarrier.rootGeneratorWeight_mem_nontrivialAdjointWeights`: every signed
   simple root is a nontrivial adjoint weight.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 -- The weight-space interpretation uses

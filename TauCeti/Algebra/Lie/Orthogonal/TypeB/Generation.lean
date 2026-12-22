@@ -8,31 +8,34 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Block
 import TauCeti.Algebra.Lie.Orthogonal.TypeB.CartanBasis
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generation of the split odd orthogonal Lie algebra
 
-The positive and negative Bourbaki simple-root generators of the split type-`B` orthogonal Lie
-algebra generate the whole Lie algebra over any commutative ring in which `2` is invertible.
+The positive and negative Bourbaki simple-root generators of the split type-$`B` orthogonal Lie
+algebra generate the whole Lie algebra over any commutative ring in which $`2` is invertible.
 Successive brackets along the long-root chain first produce every difference-root vector.
 Bracketing these with the terminal short-root vectors produces all short roots, and brackets
 between short roots then supply both families of long sum roots. Matching positive and negative
 short roots span the diagonal Cartan.
 
-Finally, `LieAlgebra.Orthogonal.typeB.blockEquiv` separates the short-root coordinates from the
-even orthogonal block. The native expansion `TauCeti.TypeDStd.eq_sum_rootEntryBasis` supplies
-the diagonal, difference-root, and sum-root families. The resulting generation theorem is the
-spanning input for the standard type-`B` Lie basis and its upper Borel.
+Finally, {name}`LieAlgebra.Orthogonal.typeB.blockEquiv` separates the short-root coordinates from
+the even orthogonal block. The native expansion {name}`TauCeti.TypeDStd.eq_sum_rootEntryBasis`
+supplies the diagonal, difference-root, and sum-root families. The resulting generation theorem is
+the spanning input for the standard type-$`B` Lie basis and its upper Borel.
 
 ## Main declaration
 
-* `lieSpan_range_typeBSimpleRootGenerator_union_range_typeBSimpleNegativeRootGenerator_eq_top`:
-  the numbered positive and negative simple root generators span the split type-`B` Lie algebra.
+* {forward (full := TauCeti.lieSpan_range_typeBSimpleRootGenerator_union_range_typeBSimpleNegativeRootGenerator_eq_top)}`lieSpan_range_typeBSimpleRootGenerator_union_range_typeBSimpleNegativeRootGenerator_eq_top`:
+  the numbered positive and negative simple root generators span the split type-$`B` Lie algebra.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Plate II.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §25.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Plate II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §25.
 -/
 
 open scoped BigOperators
@@ -197,7 +200,7 @@ private theorem diagonalCartan_le_lieSpan [Invertible (2 : K)] (n : ℕ) :
     (LieSubalgebra.subset_lieSpan (Or.inr ⟨i, rfl⟩))
 
 /-- The positive and negative Bourbaki simple-root generators generate the split odd orthogonal
-Lie algebra of type `B` over a commutative ring in which `2` is invertible. -/
+Lie algebra of type $`B` over a commutative ring in which $`2` is invertible. -/
 theorem lieSpan_range_typeBSimpleRootGenerator_union_range_typeBSimpleNegativeRootGenerator_eq_top
     [Invertible (2 : K)] (n : ℕ) :
     LieSubalgebra.lieSpan K (LieAlgebra.Orthogonal.typeB (Fin (n + 1)) K)

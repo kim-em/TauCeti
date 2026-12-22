@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
 public import TauCeti.Algebra.Lie.Symplectic.Automorphism.Extremal
 import TauCeti.LinearAlgebra.Submodule.Quotient
 
+set_option doc.verso true
+
 /-!
 # Conjugation realizes Lie equivalences of symplectic Lie algebras
 
@@ -17,19 +19,19 @@ endomorphisms of two alternating spaces is induced by a linear similitude if eit
 nondegenerate. When every scalar is a square, the similitude can be chosen to be an isometry.
 The spaces can have arbitrary dimension.
 
-For a vector `v`, write `N(v)` for the transvection generator `x ↦ B x v • v`.
+For a vector $`v`, write $`N(v)` for the transvection generator $`x \mapsto B x v \cdot v`.
 By passing to the inverse equivalence if necessary, take the target form to be nondegenerate.
-For a nontrivial source, the source form is then nonzero. Choose `e` outside its radical,
-so `B e ≠ 0`. The Lie equivalence sends `N(e)` to a nonzero multiple of `N(d)`.
-The centralizer of `N(e)` is the kernel of evaluation at `e`. Descending along evaluation
-therefore gives a linear bijection `A` between the spaces. The double-bracket formula identifies
-the images of all `N(v)` with the same scalar multiple of `N(A v)`, first off the orthogonal
-hyperplane of `e`, then everywhere by the parallelogram identity. Polarization now identifies
-the Lie equivalence with conjugation by `A`, and comparison on generators gives the multiplier.
+For a nontrivial source, the source form is then nonzero. Choose $`e` outside its radical,
+so $`B e \ne 0`. The Lie equivalence sends $`N(e)` to a nonzero multiple of $`N(d)`.
+The centralizer of $`N(e)` is the kernel of evaluation at $`e`. Descending along evaluation
+therefore gives a linear bijection $`A` between the spaces. The double-bracket formula identifies
+the images of all $`N(v)` with the same scalar multiple of $`N(A v)`, first off the orthogonal
+hyperplane of $`e`, then everywhere by the parallelogram identity. Polarization now identifies
+the Lie equivalence with conjugation by $`A`, and comparison on generators gives the multiplier.
 
 ## References
 
-* J. S. Milne, *Lie Algebras, Algebraic Groups, and Lie Groups*, the symplectic Lie algebra
+* J. S. Milne, _Lie Algebras, Algebraic Groups, and Lie Groups_, the symplectic Lie algebra
   and automorphisms of split semisimple Lie algebras.
 -/
 
@@ -77,7 +79,7 @@ private theorem exists_linearEquiv_eval [NeZero (2 : K)] (hB : B.IsAlt) (hC : C.
   rw [← hp_eval, ← hq_eval]
   simp
 
-/-- A linear identity on generators off the hyperplane `B e v = 0` holds on every generator.
+/-- A linear identity on generators off the hyperplane {lean}`B e v = 0` holds on every generator.
 The scalar and the linear map on the underlying vector spaces are arbitrary. -/
 private theorem map_generator_eq_of_pairing_ne_zero [NeZero (2 : K)] (hB : B.IsAlt) (hC : C.IsAlt)
     {e : V} (he : B e ≠ 0)

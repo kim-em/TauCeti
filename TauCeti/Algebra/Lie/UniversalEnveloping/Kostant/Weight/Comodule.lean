@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Internal
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical torus coaction on an admissible lattice
 
-A Kostant-stable subgroup lying in the sum of its integral Cartan weight spaces has a
-canonical coaction of the integral group algebra of the additive weight group `κ → ℤ`.
-For finite `κ`, this is a representation of the split torus with that character lattice.
-It does not require a choice of integral weight basis, finite generation, or that the
-subgroup span the ambient rational module.
+A Kostant-stable subgroup lying in the sum of its integral Cartan weight spaces has a canonical
+coaction of the integral group algebra of the additive weight group $`\kappa \to \mathbb{Z}`. For
+finite $`\kappa`, this is a representation of the split torus with that character lattice. It does
+not require a choice of integral weight basis, finite generation, or that the subgroup span the
+ambient rational module.
 
-`kostantWeightComodule` integrates the integral weight decomposition. Its character
-spaces are exactly `weightSublattice`, not eigenspaces formed by reducing Lie eigenvalues
-modulo a prime. The generic comodule base-change and point-action constructions can
-therefore specialize this representation while retaining the integral character labels.
-No identification with a torus in an independently constructed reductive group is asserted.
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeightComodule)}`kostantWeightComodule`
+integrates the integral weight decomposition. Its character spaces are exactly
+{name (full := TauCeti.UniversalEnvelopingAlgebra.weightSublattice)}`weightSublattice`, not
+eigenspaces formed by reducing Lie eigenvalues modulo a prime. The generic comodule base-change and
+point-action constructions can therefore specialize this representation while retaining the integral
+character labels. No identification with a torus in an independently constructed reductive group is
+asserted.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.1.
 -/
 
 public section

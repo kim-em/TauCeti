@@ -8,41 +8,45 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 public import TauCeti.Algebra.Module.Rat
 public import TauCeti.RingTheory.DividedPowers.Commutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan and root-vector commutation in a universal enveloping algebra
 
-Let `h` and `x` be elements of a Lie algebra over `ℚ` satisfying
+Let $`h` and $`x` be elements of a Lie algebra over $`\mathbb{Q}` satisfying
 
-```text
+```
 [h, x] = z x,     z : ℤ.
 ```
 
-Inside the universal enveloping algebra this becomes `h x = x (h + z)`.  The generic
+Inside the universal enveloping algebra this becomes $`h x = x (h + z)`.  The generic
 binomial/divided-power reordering identities therefore give
 
-```text
+```
 (h choose m) x⁽ⁿ⁾ = x⁽ⁿ⁾ (h + n z choose m),
 x⁽ⁿ⁾ (h choose m) = (h - n z choose m) x⁽ⁿ⁾.
 ```
 
-Here an integer such as `n z` denotes that integer times the unit of the enveloping algebra.
-For the Chevalley generators, `z` is the integral Cartan integer pairing a simple coroot with a
+Here an integer such as $`n z` denotes that integer times the unit of the enveloping algebra.
+For the Chevalley generators, $`z` is the integral Cartan integer pairing a simple coroot with a
 root.  These formulas are the Cartan/root-vector part of normal ordering the generators of the
 Kostant integral form; the root/root part requires the separate root-string formulas.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.ι_mul_ι_eq_ι_mul_ι_add_zsmul_one`: the associative-ring
-  form of an integral weight relation.
-* `TauCeti.UniversalEnvelopingAlgebra.ringChoose_ι_mul_dividedPower_ι`: move a Cartan binomial
-  coefficient to the right of a root-vector divided power.
-* `TauCeti.UniversalEnvelopingAlgebra.dividedPower_ι_mul_ringChoose_ι`: the reverse reordering.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.ι_mul_ι_eq_ι_mul_ι_add_zsmul_one`: the
+  associative-ring form of an integral weight relation.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.ringChoose_ι_mul_dividedPower_ι`: move a Cartan
+  binomial coefficient to the right of a root-vector divided power.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.dividedPower_ι_mul_ringChoose_ι`: the reverse
+  reordering.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -75,7 +79,7 @@ attribute [local instance] TauCeti.moduleNNRat
 variable [LieAlgebra ℚ L]
 
 /-- A Cartan binomial coefficient moves to the right of a root-vector divided power by adding
-`n` copies of the integral weight to its argument. -/
+{lean}`n` copies of the integral weight to its argument. -/
 theorem ringChoose_ι_mul_dividedPower_ι {h x : L} {z : ℤ} (hz : ⁅h, x⁆ = z • x)
     (m n : ℕ) :
     Ring.choose (_root_.UniversalEnvelopingAlgebra.ι ℚ h) m *
@@ -88,7 +92,7 @@ theorem ringChoose_ι_mul_dividedPower_ι {h x : L} {z : ℤ} (hz : ⁅h, x⁆ =
       (ι_mul_ι_eq_ι_mul_ι_add_zsmul_one hz) ((Commute.one_left _).smul_left z) n
 
 /-- A Cartan binomial coefficient moves to the left of a root-vector divided power by subtracting
-`n` copies of the integral weight from its argument. -/
+{lean}`n` copies of the integral weight from its argument. -/
 theorem dividedPower_ι_mul_ringChoose_ι {h x : L} {z : ℤ} (hz : ⁅h, x⁆ = z • x)
     (m n : ℕ) :
     Associative.dividedPower n (_root_.UniversalEnvelopingAlgebra.ι ℚ x) *

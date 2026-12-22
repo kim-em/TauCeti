@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.AllGenerators
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of the split even orthogonal Lie algebra
 
-This file classifies the nonzero roots of the split type-`D` Lie algebra relative to its diagonal
-Cartan. The coordinate-difference root `εᵢ - εⱼ` is spanned by the standard paired diagonal-block
-matrix, while `εᵢ + εⱼ` and `-εᵢ - εⱼ` are spanned by the standard skew matrices in the two
-off-diagonal blocks. Conversely, every nonzero functional whose root space is nontrivial belongs
-to one of these three families.
+This file classifies the nonzero roots of the split type-$`D` Lie algebra relative to its diagonal
+Cartan. The coordinate-difference root $`\varepsilon_i - \varepsilon_j` is spanned by the standard
+paired diagonal-block matrix, while $`\varepsilon_i + \varepsilon_j` and
+$`-\varepsilon_i - \varepsilon_j` are spanned by the standard skew matrices in the two off-diagonal
+blocks. Conversely, every nonzero functional whose root space is nontrivial belongs to one of these
+three families.
 
 These line descriptions provide the concrete root spaces needed to describe the positive
 nilradical, construct a compatible Borel subalgebra, and match the resulting split Cartan data to
-the abstract type-`D` root datum.
+the abstract type-$`D` root datum.
 
 ## Main results
 
-* `TauCeti.TypeDStd.rootSpace_typeDWeightSub_eq_span`: the root space of `εᵢ - εⱼ` is the
-  line through `differenceRootGenerator i j`.
-* `TauCeti.TypeDStd.rootSpace_typeDWeightAdd_eq_span`: the root space of `εᵢ + εⱼ` is the
-  line through `sumRootGenerator i j`.
-* `TauCeti.TypeDStd.rootSpace_neg_typeDWeightAdd_eq_span`: the root space of `-εᵢ - εⱼ` is
-  the line through `negSumRootGenerator i j`.
-* `TauCeti.TypeDStd.rootSpace_typeDDiagonalCartan_ne_bot_iff`: the three displayed families
+* {forward}`TauCeti.TypeDStd.rootSpace_typeDWeightSub_eq_span`: the root space of
+  $`\varepsilon_i - \varepsilon_j` is the line through
+  $`\operatorname{differenceRootGenerator}(i, j)`.
+* {forward}`TauCeti.TypeDStd.rootSpace_typeDWeightAdd_eq_span`: the root space of
+  $`\varepsilon_i + \varepsilon_j` is the line through $`\operatorname{sumRootGenerator}(i, j)`.
+* {forward}`TauCeti.TypeDStd.rootSpace_neg_typeDWeightAdd_eq_span`: the root space of
+  $`-\varepsilon_i - \varepsilon_j` is the line through $`\operatorname{negSumRootGenerator}(i, j)`.
+* {forward}`TauCeti.TypeDStd.rootSpace_typeDDiagonalCartan_ne_bot_iff`: the three displayed families
   exhaust the nonzero roots.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8, 12.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8, 12.
 -/
 
 open _root_.Matrix _root_.LieAlgebra.Orthogonal
@@ -206,8 +211,8 @@ private theorem smul_differenceRootGenerator_eq_of_support
       have hpos : ¬(i = b ∧ j = a) := fun h => hab ⟨h.1.symm, h.2.symm⟩
       simp [typeD.apply_inr_inr, val_differenceRootGenerator, differenceRootMatrix_def, hpos]
 
-/-- Over a ring in which `2` is regular, the root space of `εᵢ - εⱼ`, for `i ≠ j`,
-is the line through the standard difference-root generator. -/
+/-- Over a ring in which $`2` is regular, the root space of $`\varepsilon_i - \varepsilon_j`, for
+$`i \ne j`, is the line through the standard difference-root generator. -/
 @[simp]
 theorem rootSpace_typeDWeightSub_eq_span
     (h2 : IsRegular (2 : K))
@@ -267,8 +272,8 @@ private theorem smul_sumRootGenerator_eq_of_support
     rw [hz]
     simp [val_sumRootGenerator, sumRootMatrix_def]
 
-/-- Over a ring in which `2` is regular, the root space of `εᵢ + εⱼ`, for `i ≠ j`,
-is the line through the standard positive sum-root generator. -/
+/-- Over a ring in which $`2` is regular, the root space of $`\varepsilon_i + \varepsilon_j`, for
+$`i \ne j`, is the line through the standard positive sum-root generator. -/
 @[simp]
 theorem rootSpace_typeDWeightAdd_eq_span
     (h2 : IsRegular (2 : K))
@@ -328,8 +333,8 @@ private theorem smul_negSumRootGenerator_eq_of_support
     rw [hz]
     simp [val_negSumRootGenerator, negSumRootMatrix_def]
 
-/-- Over a ring in which `2` is regular, the root space of `-εᵢ - εⱼ`, for `i ≠ j`,
-is the line through the standard negative sum-root generator. -/
+/-- Over a ring in which $`2` is regular, the root space of $`-\varepsilon_i - \varepsilon_j`, for
+$`i \ne j`, is the line through the standard negative sum-root generator. -/
 @[simp]
 theorem rootSpace_neg_typeDWeightAdd_eq_span
     (h2 : IsRegular (2 : K))
@@ -350,8 +355,8 @@ theorem rootSpace_neg_typeDWeightAdd_eq_span
 
 /-! ## Exhaustion of the nonzero roots -/
 
-/-- If the root space of the diagonal Cartan for `chi` is nontrivial, then some element of the
-even orthogonal Lie algebra has a nonzero entry at a position whose weight is `chi`. -/
+/-- If the root space of the diagonal Cartan for {lean}`chi` is nontrivial, then some element of the
+even orthogonal Lie algebra has a nonzero entry at a position whose weight is {lean}`chi`. -/
 private theorem exists_entry_weight_eq_of_rootSpace_ne_bot [IsDomain K]
     (chi : Module.Dual K (typeDDiagonalCartan K ι))
     (hroot : LieAlgebra.rootSpace (typeDDiagonalCartan K ι) chi ≠ ⊥) :
@@ -370,11 +375,11 @@ private theorem exists_entry_weight_eq_of_rootSpace_ne_bot [IsDomain K]
     exact hab ((mem_rootSpace_typeDDiagonalCartan_iff chi X).mp hX a b hne)
   exact ⟨X, a, b, hab, hweight⟩
 
-/-- **The nonzero roots of the split even orthogonal Lie algebra are exactly the type-`D` roots.**
+/-- *The nonzero roots of the split even orthogonal Lie algebra are exactly the type-$`D` roots.*
 
-Over a domain, a nonzero functional on the diagonal Cartan has a
-nontrivial root space precisely when it is `εᵢ - εⱼ`, `εᵢ + εⱼ`, or `-εᵢ - εⱼ` for two
-distinct coordinates. -/
+Over a domain, a nonzero functional on the diagonal Cartan has a nontrivial root space precisely
+when it is $`\varepsilon_i - \varepsilon_j`, $`\varepsilon_i + \varepsilon_j`, or
+$`-\varepsilon_i - \varepsilon_j` for two distinct coordinates. -/
 theorem rootSpace_typeDDiagonalCartan_ne_bot_iff [IsDomain K]
     (chi : Module.Dual K (typeDDiagonalCartan K ι)) (hchi : chi ≠ 0) :
     LieAlgebra.rootSpace (typeDDiagonalCartan K ι) chi ≠ ⊥ ↔
@@ -438,7 +443,7 @@ theorem rootSpace_typeDDiagonalCartan_ne_bot_iff [IsDomain K]
 -- underlying submodule so that the corresponding root-space classification can rewrite it.
 
 /-- Over a field away from characteristic two, the root space of a coordinate-difference root
-`εᵢ - εⱼ` with `i ≠ j` has dimension one. -/
+$`\varepsilon_i - \varepsilon_j` with $`i \ne j` has dimension one. -/
 @[simp]
 theorem finrank_rootSpace_typeDWeightSub_eq_one {K : Type*} [Field K]
     (h2 : (2 : K) ≠ 0) {i j : ι} (hij : i ≠ j) :
@@ -450,7 +455,7 @@ theorem finrank_rootSpace_typeDWeightSub_eq_one {K : Type*} [Field K]
   exact finrank_span_singleton (differenceRootGenerator_ne_zero i j)
 
 /-- Over a field away from characteristic two, the root space of a positive coordinate-sum root
-`εᵢ + εⱼ` with `i ≠ j` has dimension one. -/
+$`\varepsilon_i + \varepsilon_j` with $`i \ne j` has dimension one. -/
 @[simp]
 theorem finrank_rootSpace_typeDWeightAdd_eq_one {K : Type*} [Field K]
     (h2 : (2 : K) ≠ 0) {i j : ι} (hij : i ≠ j) :
@@ -462,7 +467,7 @@ theorem finrank_rootSpace_typeDWeightAdd_eq_one {K : Type*} [Field K]
   exact finrank_span_singleton (sumRootGenerator_ne_zero i j hij)
 
 /-- Over a field away from characteristic two, the root space of a negative coordinate-sum root
-`-εᵢ - εⱼ` with `i ≠ j` has dimension one. -/
+$`-\varepsilon_i - \varepsilon_j` with $`i \ne j` has dimension one. -/
 @[simp]
 theorem finrank_rootSpace_neg_typeDWeightAdd_eq_one {K : Type*} [Field K]
     (h2 : (2 : K) ≠ 0) {i j : ι} (hij : i ≠ j) :

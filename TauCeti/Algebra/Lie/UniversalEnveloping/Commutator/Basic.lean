@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 public import TauCeti.RingTheory.Nilpotent.ChevalleyCommutator
 
+set_option doc.verso true
+
 /-!
 # Integral exponential relations from Lie brackets
 
@@ -16,12 +18,13 @@ multiplicative map out of an enveloping algebra preserves commuting pairs of gen
 For the single-term relation we also need additivity to transport the structure constant.
 
 The Lie algebra may have any commutative base ring. Divided powers are taken in the target
-`ℚ`-algebra acting on a module, and only the divided powers of the indicated generators need
-preserve the additive subgroup `M`. The resulting exponentials act on `A ⊗[ℤ] M`.
+$`\mathbb{Q}`-algebra acting on a module, and only the divided powers of the indicated generators
+need preserve the additive subgroup $`M`. The resulting exponentials act on
+$`A \otimes_{\mathbb{Z}} M`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
 -/
 
 public section
@@ -50,9 +53,9 @@ theorem commute_baseChangeExp_of_lie_eq_zero
   have h := commute_of_lie_eq_zero (RingHom.id (UniversalEnvelopingAlgebra R L)) hxy
   exact commute_baseChangeExp M (h.map ρ) hMx hMy u v
 
-/-- If `⁅x, y⁆ = c • z` and `z` commutes with both `x` and `y`, the single-term exponential
-relation absorbs `c` into the parameter of the third exponential. Only when `c = 0` do we
-require the image of `z` to be nilpotent. -/
+/-- If {lean}`⁅x, y⁆ = c • z` and {lean}`z` commutes with both {lean}`x` and {lean}`y`, the
+single-term exponential relation absorbs {lean}`c` into the parameter of the third exponential. Only
+when $`c = 0` do we require the image of {lean}`z` to be nilpotent. -/
 theorem baseChangeExp_mul_baseChangeExp_of_lie_eq
     [NonUnitalRingHomClass F (UniversalEnvelopingAlgebra R L) B] (ρ : F) (M : S)
     {x y z : L} {c : ℤ}

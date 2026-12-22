@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.ClosedRootSubgroup
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Subsystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive subgroup of the type-B spin carrier
 
 The positive numbered simple-root subgroups and the split weight torus generate a closed subgroup
 scheme of the integral full-spin carrier.  This file constructs that subgroup by specializing the
-Kostant torus-subsystem construction to the positive simple roots of type `Bₙ₊₁`.
+Kostant torus-subsystem construction to the positive simple roots of type $`B_{n+1}`.
 
 The positive simple-root subgroups and the weight torus factor canonically through this subgroup,
 and their factorizations recover the named maps into the full carrier.  The resulting universal
@@ -25,22 +28,23 @@ simply connected group scheme is asserted here.
 
 ## Main definitions
 
-* `TauCeti.TypeBSpinCarrier.Positive.definingIdeal`: the common-kernel Hopf ideal of the positive
-  simple-root maps and the weight torus.
-* `TauCeti.TypeBSpinCarrier.Positive.groupScheme`: the corresponding affine group scheme over
-  `ℤ`.
-* `TauCeti.TypeBSpinCarrier.Positive.inclusion`: its closed inclusion into the full spin carrier.
-* `TauCeti.TypeBSpinCarrier.Positive.rootSubgroup` and
-  `TauCeti.TypeBSpinCarrier.Positive.weightTorus`: the generators factored through the positive
-  subgroup.
+* {forward}`TauCeti.TypeBSpinCarrier.Positive.definingIdeal`: the common-kernel Hopf ideal of the
+  positive simple-root maps and the weight torus.
+* {forward}`TauCeti.TypeBSpinCarrier.Positive.groupScheme`: the corresponding affine group scheme
+  over $`\mathbb{Z}`.
+* {forward}`TauCeti.TypeBSpinCarrier.Positive.inclusion`: its closed inclusion into the full spin
+  carrier.
+* {forward}`TauCeti.TypeBSpinCarrier.Positive.rootSubgroup` and
+  {forward}`TauCeti.TypeBSpinCarrier.Positive.weightTorus`: the generators factored through the
+  positive subgroup.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4, 7.1 and 8.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--28.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4, 7.1 and 8.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--28.
 
 The construction specializes
-`TauCeti.UniversalEnvelopingAlgebra.kostantTorusSubsystemGroupScheme`.
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusSubsystemGroupScheme`.
 -/
 
 public section
@@ -55,7 +59,7 @@ open TauCeti.UniversalEnvelopingAlgebra
 
 variable (n : ℕ)
 
-/-- The defining Hopf ideal of the positive type-`Bₙ₊₁` spin subgroup.  It is the largest
+/-- The defining Hopf ideal of the positive type-$`B_{n+1}` spin subgroup.  It is the largest
 Hopf ideal killed by every positive numbered simple-root map and by the represented weight-torus
 map. -/
 def definingIdeal : HopfIdeal ℤ
@@ -129,13 +133,13 @@ theorem groupScheme_eq_kostantTorusSubsystemGroupScheme :
         (fun i ↦ isNilpotent_rep_rootGenerator n i.val) :=
   (rfl)
 
-/-- The positive subgroup is the quotient spectrum cut out by `definingIdeal`. -/
+/-- The positive subgroup is the quotient spectrum cut out by {name}`definingIdeal`. -/
 theorem groupScheme_eq_quotientSpec :
     groupScheme n = CommHopfAlgCat.quotientSpec
       (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ (dimension n)) (definingIdeal n) := by
   rw [groupScheme_eq_kostantTorusSubsystemGroupScheme, definingIdeal]
 
-/-- The closed inclusion of the positive subgroup into the full type-`Bₙ₊₁` spin carrier. -/
+/-- The closed inclusion of the positive subgroup into the full type-$`B_{n+1}` spin carrier. -/
 def inclusion : groupScheme n ⟶ TypeBSpinCarrier.groupScheme n :=
   eqToHom (groupScheme_eq_kostantTorusSubsystemGroupScheme n) ≫
     kostantTorusSubsystemToToral
@@ -190,7 +194,7 @@ def closedSubgroup : ClosedSubgroupScheme (TypeBSpinCarrier.groupScheme n) :=
 theorem coe_closedSubgroup : (closedSubgroup n).val = Subobject.mk (inclusion n) :=
   ClosedSubgroupScheme.coe_mk _
 
-/-- The `i`-th positive simple-root subgroup factored through the positive subgroup. -/
+/-- The {lean}`i`-th positive simple-root subgroup factored through the positive subgroup. -/
 def rootSubgroup (i : Fin (n + 1)) : AdditiveGroup.groupScheme ℤ ⟶ groupScheme n :=
   kostantRootSubgroupToTorusSubsystem
     (TauCeti.typeBSimpleRootGeneratorFamily (K := ℚ))
@@ -313,7 +317,7 @@ private theorem mapIso_closedSubgroup :
   exact Subobject.mk_eq_mk_of_comm _ _
     (eqToIso (groupScheme_eq_kostantTorusSubsystemGroupScheme n)) (by simp [inclusion_def])
 
-/-- **Universal property of the positive subgroup.** It is the smallest closed subgroup of the
+/-- *Universal property of the positive subgroup.* It is the smallest closed subgroup of the
 full spin carrier through which every positive simple-root map and the weight-torus map factor. -/
 theorem closedSubgroup_le_iff
     (P : ClosedSubgroupScheme (TypeBSpinCarrier.groupScheme n)) :

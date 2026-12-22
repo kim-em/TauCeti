@@ -14,28 +14,34 @@ public import TauCeti.Algebra.MonoidAlgebra.MonomialDerivation
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The Lie algebra of an alternating lattice form
 
-An alternating form `β : Γ →ₗ[ℤ] Γ →ₗ[ℤ] R` defines the Lie bracket `[X_n, X_m] = β(m, n) X_(n + m)`
-on the free `R`-module on an additive abelian group `Γ`. The construction retains all generators,
-including those in the radical of `β`. Its Poisson derivation action on `AddMonoidAlgebra R Γ`
-sends `X_n(z^p)` to `β(p, n) z^(n + p)`; this action can have a nontrivial kernel.
+An alternating form $`\beta`, $`\mathbb{Z}`-bilinear on $`\Gamma` with values in $`R`, defines the
+Lie bracket $`[X_n, X_m] = \beta(m, n) X_{n + m}` on the free $`R`-module on an additive abelian
+group $`\Gamma`. The construction retains all generators, including those in the radical of
+$`\beta`. Its Poisson derivation action on {forward_lean}`AddMonoidAlgebra R Γ` sends $`X_n(z^p)` to
+$`\beta(p, n) z^{n + p}`; this action can have a nontrivial kernel.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), 497–608, §1.1, arXiv:1411.1394v2.
 * M. Kontsevich and Y. Soibelman, *Stability structures, motivic Donaldson–Thomas invariants
   and cluster transformations*, arXiv:0811.2435v2; *Wall-crossing structures in Donaldson–Thomas
   invariants, integrable systems and mirror symmetry*, arXiv:1303.3253v2.
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   Example 2.1(ii), arXiv:1503.06183v5.
 
-Adapted from `Mei/Algebra/Lie/Skew/Basic.lean` in
+Adapted from [Mei/Algebra/Lie/Skew/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Algebra/Lie/Skew/Basic.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -72,7 +78,7 @@ def toFinsupp : SkewLieAlgebra β hβ ≃ₗ[R] Γ →₀ R where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The homogeneous inclusion `r ↦ r X_n`. -/
+/-- The homogeneous inclusion $`r \mapsto r X_n`. -/
 def single (n : Γ) : R →ₗ[R] SkewLieAlgebra β hβ :=
   (toFinsupp β hβ).symm.toLinearMap.comp (Finsupp.lsingle n)
 
@@ -80,12 +86,14 @@ def single (n : Γ) : R →ₗ[R] SkewLieAlgebra β hβ :=
 theorem single_def (n : Γ) :
     single β hβ n = (toFinsupp β hβ).symm.toLinearMap.comp (Finsupp.lsingle n) := (rfl)
 
-/-- Converting a homogeneous skew generator to coefficient coordinates yields `Finsupp.single`. -/
+/-- Converting a homogeneous skew generator to coefficient coordinates yields
+{name}`Finsupp.single`. -/
 @[simp]
 theorem toFinsupp_single (n : Γ) (r : R) :
     toFinsupp β hβ (single β hβ n r) = Finsupp.single n r := (rfl)
 
-/-- The inverse of `toFinsupp` sends `Finsupp.single` to a homogeneous skew generator. -/
+/-- The inverse of {name}`toFinsupp` sends {name}`Finsupp.single` to a homogeneous skew generator.
+-/
 @[simp]
 theorem toFinsupp_symm_single (n : Γ) (r : R) :
     (toFinsupp β hβ).symm (Finsupp.single n r) = single β hβ n r := (rfl)

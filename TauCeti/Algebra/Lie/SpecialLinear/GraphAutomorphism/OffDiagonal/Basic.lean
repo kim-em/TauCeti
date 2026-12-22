@@ -10,29 +10,32 @@ public import TauCeti.Algebra.Lie.SpecialLinear.OffDiagonal
 public import TauCeti.Data.Fin.DistinctPairs
 
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed type-A action on off-diagonal matrices
 
-The native graph automorphism preserves the zero-diagonal submodule. On its matrix-unit
-basis it is the signed permutation `TauCeti.finDistinctPairsRevSwap` reversing and interchanging
-the two indices. The signs are defined over the integers, so their cycle products retain their
-meaning in characteristic two.
+The native graph automorphism preserves the zero-diagonal submodule. On its matrix-unit basis it is
+the signed permutation {name}`TauCeti.finDistinctPairsRevSwap` reversing and interchanging the two
+indices. The signs are defined over the integers, so their cycle products retain their meaning in
+characteristic two.
 
 ## Main definitions
 
-* `TauCeti.typeAOffDiagonalSign`: the integral sign `(-1) ^ (i + j + 1)` of the matrix unit at
-  `(i, j)`, constant along the orbits of `TauCeti.finDistinctPairsRevSwap`.
-* `TauCeti.typeAOffDiagonalGraphEquiv`: the graph automorphism restricted to the zero-diagonal
-  submodule, an involutive linear equivalence.
+* {forward}`TauCeti.typeAOffDiagonalSign`: the integral sign $`(-1)^{i + j + 1}` of the matrix unit
+  at $`(i, j)`, constant along the orbits of {name}`TauCeti.finDistinctPairsRevSwap`.
+* {forward}`TauCeti.typeAOffDiagonalGraphEquiv`: the graph automorphism restricted to the
+  zero-diagonal submodule, an involutive linear equivalence.
 
 ## Main results
 
-* `TauCeti.typeAOffDiagonalGraphEquiv_typeAOffDiagonalGraphEquiv` and
-  `TauCeti.typeAOffDiagonalGraphEquiv_symm`: the restricted graph automorphism is its own
+* {forward}`TauCeti.typeAOffDiagonalGraphEquiv_typeAOffDiagonalGraphEquiv` and
+  {forward}`TauCeti.typeAOffDiagonalGraphEquiv_symm`: the restricted graph automorphism is its own
   inverse.
-* `TauCeti.typeAOffDiagonalGraphEquiv_basis`: on the matrix-unit basis the restricted graph
-  automorphism is the signed permutation `TauCeti.finDistinctPairsRevSwap`.
+* {forward}`TauCeti.typeAOffDiagonalGraphEquiv_basis`: on the matrix-unit basis the restricted graph
+  automorphism is the signed permutation {name}`TauCeti.finDistinctPairsRevSwap`.
 -/
 
 public section

@@ -8,28 +8,34 @@ module
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.RankOne.Basic
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Scheme
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic rank-one block representations
 
-The two-by-two block action of a minuscule weight table is a morphism of affine group
-schemes `SL₂ → GL_N` over any commutative ring. If the node has a weight of coordinate
-`-1`, this morphism is a closed immersion: the corresponding two-dimensional block
-recovers all four coordinate functions of `SL₂`.
+The two-by-two block action of a minuscule weight table is a morphism of affine group schemes
+$`\operatorname{SL}_2 \to \operatorname{GL}_N` over any commutative ring. If the node has a weight
+of coordinate $`-1`, this morphism is a closed immersion: the corresponding two-dimensional block
+recovers all four coordinate functions of $`\operatorname{SL}_2`.
 
-`sl2BlockCoordinateMap` gives the coordinate Hopf morphism, with its matrix-entry and
-algebra-valued point formulas. `sl2BlockGroupScheme` is the represented group morphism.
-These maps give algebraic rank-one representations for minuscule carriers, rather than
-only homomorphisms on field-valued points. Factorization through a particular closed
-carrier is a separate question.
+{forward (full := TauCeti.MinusculeWeightTable.sl2BlockCoordinateMap)}`sl2BlockCoordinateMap` gives
+the coordinate Hopf morphism, with its matrix-entry and algebra-valued point formulas.
+{forward (full := TauCeti.MinusculeWeightTable.sl2BlockGroupScheme)}`sl2BlockGroupScheme` is the
+represented group morphism. These maps give algebraic rank-one representations for minuscule
+carriers, rather than only homomorphisms on field-valued points. Factorization through a particular
+closed carrier is a separate question.
 
-The construction uses `CommHopfAlgCat.homOfPointsMap`, as in the special-linear root
-subgroup construction, and the existing `MinusculeWeightTable.sl2BlockSL` action.
+The construction uses
+{name (full := TauCeti.CommHopfAlgCat.homOfPointsMap)}`CommHopfAlgCat.homOfPointsMap`, as in the
+special-linear root subgroup construction, and the existing
+{name (full := TauCeti.MinusculeWeightTable.sl2BlockSL)}`MinusculeWeightTable.sl2BlockSL` action.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
 -/
 
 public section
@@ -80,8 +86,9 @@ theorem pointsMulEquiv_sl2BlockCoordinateMap (i : B) (A : CommAlgCat.{u} R)
   rw [sl2BlockCoordinateMap, CommHopfAlgCat.mapPointsFunctor_homOfPointsMap]
   exact MulEquiv.apply_symm_apply _ _
 
-/-- Restricting the ambient generic matrix gives the block action on the generic `SL₂`
-matrix. This determines every matrix-entry coordinate of the representation. -/
+/-- Restricting the ambient generic matrix gives the block action on the generic
+$`\operatorname{SL}_2` matrix. This determines every matrix-entry coordinate of the representation.
+-/
 @[simp]
 theorem map_genericMatrix_sl2BlockCoordinateMap (i : B) :
     (GeneralLinear.genericMatrix R N).map (T.sl2BlockCoordinateMap R i).hom =
@@ -108,7 +115,7 @@ theorem map_genericMatrix_sl2BlockCoordinateMap (i : B) :
   simpa only [q, H, ofConv_toConv, AlgHom.comp_apply, AlgHom.id_apply,
     Matrix.map_apply, GeneralLinear.genericMatrix_apply, BialgHom.coe_toAlgHom] using hab
 
-/-- A weight of coordinate `-1` makes the coordinate map surjective, over arbitrary
+/-- A weight of coordinate $`-1` makes the coordinate map surjective, over arbitrary
 commutative base rings. Thus faithfulness here is scheme-theoretic. -/
 theorem sl2BlockCoordinateMap_surjective (i : B) (hi : ∃ a, T.weight a i = -1) :
     Function.Surjective (T.sl2BlockCoordinateMap R i).hom := by
@@ -131,8 +138,8 @@ theorem sl2BlockCoordinateMap_surjective (i : B) (hi : ∃ a, T.weight a i = -1)
     simpa [row, col, sl2BlockMatrix_apply, ha, hs, Matrix.one_apply, hne, hne.symm,
       f] using h
 
-/-- The morphism `SL₂ → GL_N` acting on each pair of weights of coordinates `1,-1`
-and fixing the weight-zero vectors. -/
+/-- The morphism $`\operatorname{SL}_2 \to \operatorname{GL}_N` acting on each pair of weights of
+coordinates $`1,-1` and fixing the weight-zero vectors. -/
 noncomputable def sl2BlockGroupScheme (i : B) :
     SpecialLinear.groupScheme R 2 ⟶ GeneralLinear.groupScheme R N :=
   eqToHom (SpecialLinear.groupScheme_def R 2) ≫

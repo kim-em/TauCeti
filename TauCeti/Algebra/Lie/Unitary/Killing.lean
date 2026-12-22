@@ -14,75 +14,91 @@ import TauCeti.Algebra.Lie.InvariantForm.Positive
 import TauCeti.Algebra.Lie.Killing.Perfect
 import TauCeti.Algebra.Lie.Solvable.Basic
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Killing form, centre and derived algebra of `𝔲(n)`
+# The Killing form, centre and derived algebra of $`\mathfrak{u}(n)`
 
-Let `𝔲(n) = TauCeti.unitaryLieAlgebra ι` be the real Lie algebra of skew-Hermitian `n × n` complex
-matrices, `n = card ι`, the Lie algebra of the unitary group `U(n)`. This file computes the
-Lie-algebra data that the decomposition of a compact connected Lie group into a torus and a
-compact semisimple factor reads off, for `G = U(n)`:
+Let $`\mathfrak{u}(n)`, that is {name}`TauCeti.unitaryLieAlgebra` applied to $`\iota`, be the real
+Lie algebra of skew-Hermitian $`n \times n` complex matrices, $`n = \operatorname{card} \iota`, the
+Lie algebra of the unitary group $`U(n)`. This file computes the Lie-algebra data that the
+decomposition of a compact connected Lie group into a torus and a compact semisimple factor reads
+off, for $`G = U(n)`:
 
-* the centre of `𝔲(n)` is the line `iℝ · 1` of imaginary scalar matrices
-  (`TauCeti.mem_center_unitaryLieAlgebra_iff`);
-* the derived algebra `[𝔲(n), 𝔲(n)]` is `𝔰𝔲(n)`, the trace-free skew-Hermitian matrices
-  (`TauCeti.mem_derivedSeries_one_unitaryLieAlgebra_iff`), and `𝔲(n)` is the direct sum of the two
-  (`TauCeti.isCompl_center_derivedSeries_one_unitaryLieAlgebra`);
-* the Killing form is `κ(X, Y) = Re (2 n tr(X Y) - 2 tr X tr Y)`
-  (`TauCeti.killingForm_unitaryLieAlgebra_apply`);
-* it is negative semidefinite (`TauCeti.killingForm_unitaryLieAlgebra_self_nonpos`), with kernel
-  exactly the centre (`TauCeti.killingForm_unitaryLieAlgebra_self_eq_zero_iff`): it vanishes at
-  `X = i · 1`, where `2 n tr(X²) - 2 (tr X)² = -2 n² + 2 n² = 0`, and is negative at every
-  noncentral `X` (`TauCeti.killingForm_unitaryLieAlgebra_self_neg`);
-* under the trace pairing `⟨H, X⟩ = -i tr(H X)` (`TauCeti.unitaryTracePairing`), the centre and
-  `𝔰𝔲(n)` are orthogonal: a Hermitian `H` pairs to zero with the centre exactly when it is
-  traceless (`TauCeti.unitaryTracePairing_mem_dualAnnihilator_center_iff`), and with `𝔰𝔲(n)`
-  exactly when it is a real scalar `c · 1`
-  (`TauCeti.unitaryTracePairing_mem_dualAnnihilator_derivedSeries_iff`). For the latter, if
-  `⟨H, ·⟩` vanishes on `𝔰𝔲(n)`, then `⟨H, [X, Y]⟩ = ⟨[H, X], Y⟩ = 0` for all `X, Y ∈ 𝔲(n)`, where
-  `[H, X]` is Hermitian, so `i H` is central.
+* the centre of $`\mathfrak{u}(n)` is the line $`i\mathbb{R} \cdot 1` of imaginary scalar matrices
+  ({forward}`TauCeti.mem_center_unitaryLieAlgebra_iff`);
+* the derived algebra $`[\mathfrak{u}(n), \mathfrak{u}(n)]` is $`\mathfrak{su}(n)`, the trace-free
+  skew-Hermitian matrices ({forward}`TauCeti.mem_derivedSeries_one_unitaryLieAlgebra_iff`), and
+  $`\mathfrak{u}(n)` is the direct sum of the two
+  ({forward}`TauCeti.isCompl_center_derivedSeries_one_unitaryLieAlgebra`);
+* the Killing form is $`\kappa(X, Y) = \operatorname{Re} (2 n tr(X Y) - 2 tr X tr Y)`
+  ({forward}`TauCeti.killingForm_unitaryLieAlgebra_apply`);
+* it is negative semidefinite ({forward}`TauCeti.killingForm_unitaryLieAlgebra_self_nonpos`), with
+  kernel exactly the centre ({forward}`TauCeti.killingForm_unitaryLieAlgebra_self_eq_zero_iff`): it
+  vanishes at $`X = i \cdot 1`, where $`2 n tr(X^2) - 2 (tr X)^2 = -2 n^2 + 2 n^2 = 0`, and is
+  negative at every noncentral $`X` ({forward}`TauCeti.killingForm_unitaryLieAlgebra_self_neg`);
+* under the trace pairing $`\langle H, X\rangle = -i tr(H X)` ({name}`TauCeti.unitaryTracePairing`),
+  the centre and $`\mathfrak{su}(n)` are orthogonal: a Hermitian $`H` pairs to zero with the centre
+  exactly when it is traceless
+  ({forward}`TauCeti.unitaryTracePairing_mem_dualAnnihilator_center_iff`), and with
+  $`\mathfrak{su}(n)` exactly when it is a real scalar $`c \cdot 1`
+  ({forward}`TauCeti.unitaryTracePairing_mem_dualAnnihilator_derivedSeries_iff`). For the latter, if
+  $`\langle H, \cdot\rangle` vanishes on $`\mathfrak{su}(n)`, then
+  $`\langle H, [X, Y]\rangle = \langle[H, X], Y\rangle = 0` for all $`X, Y \in \mathfrak{u}(n)`,
+  where $`[H, X]` is Hermitian, so $`i H` is central.
 
-Reindexing along `ι ≃ ι ⊕ ∅` identifies `𝔲(n)` with the indefinite unitary Lie algebra `𝔲(n, 0)`,
-whose Killing form is `TauCeti.killingForm_indefiniteUnitaryLieAlgebra_apply`. Its trace-free part
-`𝔰𝔲(n, 0)` has nondegenerate Killing form, hence is perfect
-(`TauCeti.derivedSeries_one_eq_top_of_isKilling`), which gives `𝔰𝔲(n) ⊆ [𝔲(n), 𝔲(n)]`; the
-reverse inclusion holds because commutators are trace-free.
+Reindexing along $`\iota \simeq \iota \oplus \emptyset` identifies $`\mathfrak{u}(n)` with the
+indefinite unitary Lie algebra $`\mathfrak{u}(n, 0)`, whose Killing form is
+{name}`TauCeti.killingForm_indefiniteUnitaryLieAlgebra_apply`. Its trace-free part
+$`\mathfrak{su}(n, 0)` has nondegenerate Killing form, hence is perfect
+({name}`TauCeti.derivedSeries_one_eq_top_of_isKilling`), which gives
+$`\mathfrak{su}(n) \subseteq [\mathfrak{u}(n), \mathfrak{u}(n)]`; the reverse inclusion holds
+because commutators are trace-free.
 
-The sign of the Killing form comes from the positive-definite invariant form `Re tr(X Yᴴ)`
-(`LieSubalgebra.reTraceForm`) on `𝔲(n)`: for such a form, `ad X` is skew-adjoint, so
-`tr((ad X)²) ≤ 0` with equality exactly when `ad X = 0`
-(`LinearMap.BilinForm.killingForm_self_nonpos_of_posDef`,
-`LinearMap.BilinForm.killingForm_self_eq_zero_iff_of_posDef`). The centre is computed directly: a
-matrix commuting with every skew-Hermitian matrix commutes with every matrix, since every matrix is
-`-i (i ℜ M) + i ℑ M` with `i ℜ M` and `i ℑ M` skew-Hermitian
-(`TauCeti.commute_of_forall_mem_skewAdjoint_commute`), so it is scalar
-(`Matrix.mem_range_scalar_of_commute_single`), and a skew-Hermitian scalar is imaginary.
+The sign of the Killing form comes from the positive-definite invariant form
+$`\operatorname{Re} \operatorname{tr}(X Y^{\mathsf{H}})` ({name}`LieSubalgebra.reTraceForm`) on
+$`\mathfrak{u}(n)`: for such a form, $`\operatorname{ad}(X)` is skew-adjoint, so
+$`tr((ad X)^2) \le 0` with equality exactly when $`\operatorname{ad}(X) = 0`
+({name}`LinearMap.BilinForm.killingForm_self_nonpos_of_posDef`,
+{name}`LinearMap.BilinForm.killingForm_self_eq_zero_iff_of_posDef`). The centre is computed
+directly: a matrix commuting with every skew-Hermitian matrix commutes with every matrix, since
+every matrix is $`-i (i \mathfrak{R} M) + i \mathfrak{I} M` with $`i \mathfrak{R} M` and
+$`i \mathfrak{I} M` skew-Hermitian ({name}`TauCeti.commute_of_forall_mem_skewAdjoint_commute`), so
+it is scalar ({name}`Matrix.mem_range_scalar_of_commute_single`), and a skew-Hermitian scalar is
+imaginary.
 
-Compactness of `U(n)` is what makes the Killing form semidefinite: on the Lie algebra `𝔰𝔩(2, ℝ)` of
-the noncompact `SL(2, ℝ)`, the Killing form is positive at `diag(1, -1)`.
+Compactness of $`U(n)` is what makes the Killing form semidefinite: on the Lie algebra
+$`\mathfrak{sl}(2, \mathbb{R})` of the noncompact $`\operatorname{SL}(2, \mathbb{R})`, the Killing
+form is positive at $`\operatorname{diag}(1, -1)`.
 
 ## Main results
 
-* `TauCeti.lieInvariant_reTraceForm_unitaryLieAlgebra`: the trace form `Re tr(X Yᴴ)` is invariant.
-* `TauCeti.killingForm_unitaryLieAlgebra_apply`: the Killing form of `𝔲(n)`.
-* `TauCeti.mem_center_unitaryLieAlgebra_iff`: the centre of `𝔲(n)` is `iℝ · 1`.
-* `TauCeti.mem_derivedSeries_one_unitaryLieAlgebra_iff`: the derived algebra of `𝔲(n)` is `𝔰𝔲(n)`.
-* `TauCeti.isCompl_center_derivedSeries_one_unitaryLieAlgebra`: `𝔲(n) = iℝ · 1 ⊕ 𝔰𝔲(n)`.
-* `TauCeti.killingForm_unitaryLieAlgebra_self_nonpos`,
-  `TauCeti.killingForm_unitaryLieAlgebra_self_eq_zero_iff`,
-  `TauCeti.killingForm_unitaryLieAlgebra_self_neg`: the Killing form of `𝔲(n)` is negative
-  semidefinite with kernel the centre.
-* `TauCeti.unitaryTracePairing_mem_dualAnnihilator_center_iff`,
-  `TauCeti.unitaryTracePairing_mem_dualAnnihilator_derivedSeries_iff`: the covectors vanishing on
-  the centre are the traceless Hermitian matrices, and those vanishing on `𝔰𝔲(n)` are the real
-  scalars.
+* {forward}`TauCeti.lieInvariant_reTraceForm_unitaryLieAlgebra`: the trace form
+  $`\operatorname{Re} \operatorname{tr}(X Y^{\mathsf{H}})` is invariant.
+* {forward}`TauCeti.killingForm_unitaryLieAlgebra_apply`: the Killing form of $`\mathfrak{u}(n)`.
+* {forward}`TauCeti.mem_center_unitaryLieAlgebra_iff`: the centre of $`\mathfrak{u}(n)` is
+  $`i\mathbb{R} \cdot 1`.
+* {forward}`TauCeti.mem_derivedSeries_one_unitaryLieAlgebra_iff`: the derived algebra of
+  $`\mathfrak{u}(n)` is $`\mathfrak{su}(n)`.
+* {forward}`TauCeti.isCompl_center_derivedSeries_one_unitaryLieAlgebra`:
+  $`\mathfrak{u}(n) = i\mathbb{R} \cdot 1 \oplus \mathfrak{su}(n)`.
+* {forward}`TauCeti.killingForm_unitaryLieAlgebra_self_nonpos`,
+  {forward}`TauCeti.killingForm_unitaryLieAlgebra_self_eq_zero_iff`,
+  {forward}`TauCeti.killingForm_unitaryLieAlgebra_self_neg`: the Killing form of $`\mathfrak{u}(n)`
+  is negative semidefinite with kernel the centre.
+* {forward}`TauCeti.unitaryTracePairing_mem_dualAnnihilator_center_iff`,
+  {forward}`TauCeti.unitaryTracePairing_mem_dualAnnihilator_derivedSeries_iff`: the covectors
+  vanishing on the centre are the traceless Hermitian matrices, and those vanishing on
+  $`\mathfrak{su}(n)` are the real scalars.
 
 ## References
 
-* E. Meinrenken, *Lie groups and Lie algebras*, lecture notes, Proposition 8.33.
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* E. Meinrenken, _Lie groups and Lie algebras_, lecture notes, Proposition 8.33.
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics 140,
   Birkhäuser, 2002, Chapter I.
 -/
 
@@ -98,7 +114,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Reindexing along `ι ≃ ι ⊕ Empty`, as an isomorphism of real algebras. -/
+/-- Reindexing along {lean}`ι ≃ ι ⊕ Empty`, as an isomorphism of real algebras. -/
 private def reindexSumEmpty : Matrix ι ι ℂ ≃ₐ[ℝ] Matrix (ι ⊕ Empty) (ι ⊕ Empty) ℂ :=
   reindexAlgEquiv ℝ ℂ (Equiv.sumEmpty ι Empty).symm
 
@@ -117,7 +133,7 @@ private theorem map_unitaryLieAlgebra :
     rw [mem_unitaryLieAlgebra_iff]
     simp [reindexSumEmpty, hY, submatrix_neg]
 
-/-- `𝔲(n)` is `𝔲(n, 0)`. -/
+/-- $`\mathfrak{u}(n)` is $`\mathfrak{u}(n, 0)`. -/
 private def unitaryLieAlgebraEquivIndefinite :
     unitaryLieAlgebra ι ≃ₗ⁅ℝ⁆ indefiniteUnitaryLieAlgebra ι Empty :=
   (reindexSumEmpty (ι := ι)).toLieEquiv.ofSubalgebras _ _ map_unitaryLieAlgebra
@@ -127,8 +143,9 @@ private theorem trace_reindexSumEmpty (X : Matrix ι ι ℂ) :
     (reindexSumEmpty X).trace = X.trace := by
   simp [reindexSumEmpty, Matrix.trace, Fintype.sum_sum_type]
 
-/-- **The Killing form of `𝔲(n)`** is the real part of that of `𝔤𝔩_n(ℂ)`:
-`κ(X, Y) = Re (2 n tr(X Y) - 2 tr X tr Y)` for `n = card ι`. -/
+/-- *The Killing form of $`\mathfrak{u}(n)`* is the real part of that of
+$`\mathfrak{gl}_n(\mathbb{C})`: $`\kappa(X, Y) = \operatorname{Re} (2 n tr(X Y) - 2 tr X tr Y)` for
+$`n = \operatorname{card} \iota`. -/
 theorem killingForm_unitaryLieAlgebra_apply (X Y : unitaryLieAlgebra ι) :
     killingForm ℝ (unitaryLieAlgebra ι) X Y =
       (2 * Fintype.card ι * ((X : Matrix ι ι ℂ) * Y).trace -
@@ -141,7 +158,7 @@ theorem killingForm_unitaryLieAlgebra_apply (X Y : unitaryLieAlgebra ι) :
 
 /-! ### The centre -/
 
-/-- A scalar matrix of `𝔲(n)` is central. -/
+/-- A scalar matrix of $`\mathfrak{u}(n)` is central. -/
 private theorem mem_center_of_coe_eq_smul_one {X : unitaryLieAlgebra ι} {c : ℂ}
     (h : (X : Matrix ι ι ℂ) = c • 1) : X ∈ center ℝ (unitaryLieAlgebra ι) := by
   rw [LieModule.mem_maxTrivSubmodule]
@@ -149,7 +166,8 @@ private theorem mem_center_of_coe_eq_smul_one {X : unitaryLieAlgebra ι} {c : �
   ext1
   simp [LieSubalgebra.coe_bracket, Ring.lie_def, h]
 
-/-- **The centre of `𝔲(n)`** is the line `iℝ · 1` of imaginary scalar matrices. -/
+/-- *The centre of $`\mathfrak{u}(n)`* is the line $`i\mathbb{R} \cdot 1` of imaginary scalar
+matrices. -/
 theorem mem_center_unitaryLieAlgebra_iff {X : unitaryLieAlgebra ι} :
     X ∈ center ℝ (unitaryLieAlgebra ι) ↔ ∃ t : ℝ, (X : Matrix ι ι ℂ) = (t * I) • 1 := by
   refine ⟨fun h ↦ ?_, fun ⟨t, ht⟩ ↦ mem_center_of_coe_eq_smul_one ht⟩
@@ -173,7 +191,8 @@ theorem mem_center_unitaryLieAlgebra_iff {X : unitaryLieAlgebra ι} :
 
 /-! ### The derived algebra -/
 
-/-- **The derived algebra of `𝔲(n)`** is `𝔰𝔲(n)`, the trace-free matrices of `𝔲(n)`. -/
+/-- *The derived algebra of $`\mathfrak{u}(n)`* is $`\mathfrak{su}(n)`, the trace-free matrices of
+$`\mathfrak{u}(n)`. -/
 theorem mem_derivedSeries_one_unitaryLieAlgebra_iff {X : unitaryLieAlgebra ι} :
     X ∈ derivedSeries ℝ (unitaryLieAlgebra ι) 1 ↔ (X : Matrix ι ι ℂ).trace = 0 := by
   constructor
@@ -205,8 +224,9 @@ theorem mem_derivedSeries_one_unitaryLieAlgebra_iff {X : unitaryLieAlgebra ι} :
 
 /-! ### The sign of the Killing form -/
 
-/-- **The trace form `Re tr(X Yᴴ)` is invariant on `𝔲(n)`**, since `ad X` has adjoint
-`ad Xᴴ = -ad X`. -/
+/-- *The trace form $`\operatorname{Re} \operatorname{tr}(X Y^{\mathsf{H}})` is invariant on
+$`\mathfrak{u}(n)`*, since {forward_lean}`ad X` has adjoint
+$`\operatorname{ad}(X^{\mathsf{H}}) = -\operatorname{ad}(X)`. -/
 theorem lieInvariant_reTraceForm_unitaryLieAlgebra :
     (unitaryLieAlgebra ι).reTraceForm.lieInvariant (unitaryLieAlgebra ι) := by
   intro X Y Z
@@ -218,15 +238,16 @@ theorem lieInvariant_reTraceForm_unitaryLieAlgebra :
     Subtype.ext (conjTranspose_coe_unitaryLieAlgebra X), ad_apply, ad_apply, neg_lie,
     map_neg] at h
 
-/-- **The Killing form of `𝔲(n)` is negative semidefinite.** -/
+/-- *The Killing form of $`\mathfrak{u}(n)` is negative semidefinite.* -/
 theorem killingForm_unitaryLieAlgebra_self_nonpos (X : unitaryLieAlgebra ι) :
     killingForm ℝ (unitaryLieAlgebra ι) X X ≤ 0 :=
   LinearMap.BilinForm.killingForm_self_nonpos_of_posDef _
     (unitaryLieAlgebra ι).isSymm_reTraceForm
     (unitaryLieAlgebra ι).posDef_reTraceForm lieInvariant_reTraceForm_unitaryLieAlgebra X
 
-/-- **The kernel of the Killing form of `𝔲(n)` is its centre**: `κ(X, X) = 0` exactly when `X`
-lies in the centre `iℝ · 1` (`TauCeti.mem_center_unitaryLieAlgebra_iff`). -/
+/-- *The kernel of the Killing form of $`\mathfrak{u}(n)` is its centre*: $`\kappa(X, X) = 0`
+exactly when {lean}`X` lies in the centre $`i\mathbb{R} \cdot 1`
+({name}`TauCeti.mem_center_unitaryLieAlgebra_iff`). -/
 @[simp]
 theorem killingForm_unitaryLieAlgebra_self_eq_zero_iff {X : unitaryLieAlgebra ι} :
     killingForm ℝ (unitaryLieAlgebra ι) X X = 0 ↔ X ∈ center ℝ (unitaryLieAlgebra ι) :=
@@ -234,15 +255,16 @@ theorem killingForm_unitaryLieAlgebra_self_eq_zero_iff {X : unitaryLieAlgebra ι
     (unitaryLieAlgebra ι).isSymm_reTraceForm
     (unitaryLieAlgebra ι).posDef_reTraceForm lieInvariant_reTraceForm_unitaryLieAlgebra X
 
-/-- The Killing form of `𝔲(n)` is strictly negative off the centre. -/
+/-- The Killing form of $`\mathfrak{u}(n)` is strictly negative off the centre. -/
 theorem killingForm_unitaryLieAlgebra_self_neg {X : unitaryLieAlgebra ι}
     (hX : X ∉ center ℝ (unitaryLieAlgebra ι)) : killingForm ℝ (unitaryLieAlgebra ι) X X < 0 :=
   LinearMap.BilinForm.killingForm_self_neg_of_posDef_of_notMem_center _
     (unitaryLieAlgebra ι).isSymm_reTraceForm
     (unitaryLieAlgebra ι).posDef_reTraceForm lieInvariant_reTraceForm_unitaryLieAlgebra X hX
 
-/-- **`𝔲(n) = 𝔷 ⊕ [𝔲(n), 𝔲(n)]`**: the centre `iℝ · 1` and the derived algebra `𝔰𝔲(n)` of `𝔲(n)`
-are complementary. -/
+/-- *$`\mathfrak{u}(n) = \mathfrak{z} \oplus [\mathfrak{u}(n), \mathfrak{u}(n)]`*: the centre
+$`i\mathbb{R} \cdot 1` and the derived algebra $`\mathfrak{su}(n)` of $`\mathfrak{u}(n)` are
+complementary. -/
 theorem isCompl_center_derivedSeries_one_unitaryLieAlgebra :
     IsCompl (center ℝ (unitaryLieAlgebra ι)) (derivedSeries ℝ (unitaryLieAlgebra ι) 1) :=
   LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_anisotropic _
@@ -252,8 +274,9 @@ theorem isCompl_center_derivedSeries_one_unitaryLieAlgebra :
 
 /-! ### The centre and the derived algebra under the trace pairing -/
 
-/-- **The trace pairing with a central element**: for `X = i s · 1` in the centre of `𝔲(n)`,
-`⟨H, X⟩ = -i tr(H (i s · 1)) = s tr H`. -/
+/-- *The trace pairing with a central element*: for $`X = i s \cdot 1` in the centre of
+$`\mathfrak{u}(n)`,
+$`\langle H, X\rangle = -i \operatorname{tr}(H (i s \cdot 1)) = s \operatorname{tr} H`. -/
 theorem unitaryTracePairing_apply_of_coe_eq_smul_one (H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ))
     {X : unitaryLieAlgebra ι} {s : ℝ} (hX : (X : Matrix ι ι ℂ) = ((s : ℂ) * I) • 1) :
     unitaryTracePairing ι H X = s * ((H : Matrix ι ι ℂ).trace).re := by
@@ -261,9 +284,10 @@ theorem unitaryTracePairing_apply_of_coe_eq_smul_one (H : selfAdjoint.submodule 
     show -I * ((s : ℂ) * I * (H : Matrix ι ι ℂ).trace) = s * (H : Matrix ι ι ℂ).trace by
       linear_combination (-(s : ℂ) * (H : Matrix ι ι ℂ).trace) * I_sq, re_ofReal_mul]
 
-/-- **The covectors vanishing on the centre are the traceless Hermitian matrices.** A Hermitian
-matrix `H` pairs to zero with the centre `iℝ · 1` of `𝔲(n)` exactly when `tr H = 0`. So under the
-trace pairing the dual of `𝔰𝔲(n)` is the space of traceless Hermitian matrices. -/
+/-- *The covectors vanishing on the centre are the traceless Hermitian matrices.* A Hermitian matrix
+{lean}`H` pairs to zero with the centre $`i\mathbb{R} \cdot 1` of $`\mathfrak{u}(n)` exactly when
+$`\operatorname{tr} H = 0`. So under the trace pairing the dual of $`\mathfrak{su}(n)` is the space
+of traceless Hermitian matrices. -/
 theorem unitaryTracePairing_mem_dualAnnihilator_center_iff
     (H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ)) :
     unitaryTracePairing ι H ∈ (center ℝ (unitaryLieAlgebra ι)).toSubmodule.dualAnnihilator ↔
@@ -283,10 +307,13 @@ theorem unitaryTracePairing_mem_dualAnnihilator_center_iff
   · obtain ⟨s, hs⟩ := mem_center_unitaryLieAlgebra_iff.mp hX
     rw [unitaryTracePairing_apply_of_coe_eq_smul_one H hs, h, zero_re, mul_zero]
 
-/-- **The covectors vanishing on `𝔰𝔲(n)` are the real scalar matrices.** A Hermitian matrix `H`
-pairs to zero with every element of the derived algebra `[𝔲(n), 𝔲(n)] = 𝔰𝔲(n)` exactly when
-`H = c · 1` for a real number `c`. So the centre `iℝ · 1` of `𝔲(n)`, read through the trace pairing
-as the line `ℝ · 1`, is orthogonal to `𝔰𝔲(n)`, and nothing else is. -/
+/-- *The covectors vanishing on $`\mathfrak{su}(n)` are the real scalar matrices.* A Hermitian
+matrix {lean}`H` pairs to zero with every element of the derived algebra
+$`[\mathfrak{u}(n), \mathfrak{u}(n)] = \mathfrak{su}(n)` exactly when $`H = c \cdot 1` for a real
+number $`c`. So the centre $`i\mathbb{R} \cdot 1` of $`\mathfrak{u}(n)`, read through the trace
+pairing as the line $`\mathbb{R} \cdot 1`, is orthogonal to $`\mathfrak{su}(n)`, and nothing else
+is.
+-/
 theorem unitaryTracePairing_mem_dualAnnihilator_derivedSeries_iff
     (H : selfAdjoint.submodule ℝ (Matrix ι ι ℂ)) :
     unitaryTracePairing ι H ∈

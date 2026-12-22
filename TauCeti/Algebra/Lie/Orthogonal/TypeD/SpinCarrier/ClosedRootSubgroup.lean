@@ -6,6 +6,8 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic
+
+set_option doc.verso true
 public import
   TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.RootInToral
 
@@ -35,9 +37,9 @@ vacuum. The generic Kostant root-subgroup criterion then makes the coordinate ma
 
 * `TauCeti/Algebra/Lie/E6/Minuscule/ClosedRootSubgroup.lean`, the formal template for
   the declaration order and proof organization.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Linear Algebraic Groups*, Section 26.
-* R. W. Carter, *Simple Groups of Lie Type*, Sections 4.4 and 7.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Linear Algebraic Groups_, Section 26.
+* R. W. Carter, _Simple Groups of Lie Type_, Sections 4.4 and 7.1.
 
 This supplies the closed-root-subgroup component of a type-`D` pinning.
 -/

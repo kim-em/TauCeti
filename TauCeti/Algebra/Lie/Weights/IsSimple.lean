@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Weights.IsSimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A simple Lie algebra has a root
 
-Let `L` be a finite-dimensional simple Lie algebra over a field of characteristic zero, with a
-splitting Cartan subalgebra `H`. The root system `LieAlgebra.IsKilling.rootSystem H` is irreducible,
-so its weight space `H^*` is nontrivial; since the roots span `H^*`, there is at least one root.
+Let $`L` be a finite-dimensional simple Lie algebra over a field of characteristic zero, with a
+splitting Cartan subalgebra $`H`. The root system {name}`LieAlgebra.IsKilling.rootSystem` of $`H` is
+irreducible, so its weight space $`H^*` is nontrivial; since the roots span $`H^*`, there is at
+least one root.
 
 ## Main results
 
-* `TauCeti.LieAlgebra.IsKilling.nonempty_root_of_isSimple`: the type `H.root` of roots is
-  nonempty.
+* {forward}`TauCeti.LieAlgebra.IsKilling.nonempty_root_of_isSimple`: the type
+  $`\operatorname{root}(H)` of roots is nonempty.
 -/
 
 public section
@@ -29,8 +33,8 @@ namespace TauCeti.LieAlgebra.IsKilling
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- **A simple Lie algebra has a root** with respect to every splitting Cartan subalgebra: its root
-system is irreducible, so its weight space `H^*` is nontrivial and spanned by the roots. -/
+/-- *A simple Lie algebra has a root* with respect to every splitting Cartan subalgebra: its root
+system is irreducible, so its weight space $`H^*` is nontrivial and spanned by the roots. -/
 instance nonempty_root_of_isSimple [IsSimple K L] : Nonempty H.root := by
   by_contra h
   rw [not_nonempty_iff] at h

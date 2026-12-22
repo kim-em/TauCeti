@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Symplectic.Automorphism.Realization
 public import TauCeti.Algebra.Lie.Symplectic.Automorphism.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Automorphisms of the symplectic Lie algebra
 

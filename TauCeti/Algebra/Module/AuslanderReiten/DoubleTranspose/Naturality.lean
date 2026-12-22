@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.AuslanderReiten.DoubleTranspose.Basic
 public import TauCeti.Algebra.Module.AuslanderReiten.Morphism
 
+set_option doc.verso true
+
 /-!
 # Naturality of double-transpose recovery
 
@@ -23,7 +25,7 @@ transpose are identified with the original scalars through the double-opposite e
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
 -/
 
 public section

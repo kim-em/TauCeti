@@ -9,26 +9,29 @@ public import TauCeti.Algebra.Lie.Presentation.Serre.Automorphism
 public import TauCeti.Algebra.Lie.Presentation.Serre.Injective
 public import TauCeti.Algebra.Lie.Presentation.Serre.Killing
 import TauCeti.Algebra.Lie.Killing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley involution of a Lie algebra with nondegenerate Killing form
 
-Let `L` be a Lie algebra with nondegenerate Killing form over a field `K` of characteristic zero,
-and `H` a splitting Cartan subalgebra. Serre's theorem (`TauCeti.serreLiftEquiv`) identifies `L`
-with the Lie algebra presented by the Serre relations of the Cartan matrix of a base of the root
-system of `H`. That presented algebra carries the Chevalley involution
-`Hᵢ ↦ -Hᵢ`, `Eᵢ ↦ -Fᵢ`, `Fᵢ ↦ -Eᵢ` (`TauCeti.serreChevalleyInvolution`). Transported along
-Serre's theorem, it is a Lie automorphism of `L` acting by `-1` on `H`, since the simple coroots
-span `H`.
+Let $`L` be a Lie algebra with nondegenerate Killing form over a field $`K` of characteristic zero,
+and $`H` a splitting Cartan subalgebra. Serre's theorem ({name}`TauCeti.serreLiftEquiv`) identifies
+$`L` with the Lie algebra presented by the Serre relations of the Cartan matrix of a base of the
+root system of $`H`. That presented algebra carries the Chevalley involution $`H_i \mapsto -H_i`,
+$`E_i \mapsto -F_i`, $`F_i \mapsto -E_i` ({name}`TauCeti.serreChevalleyInvolution`). Transported
+along Serre's theorem, it is a Lie automorphism of $`L` acting by $`-1` on $`H`, since the simple
+coroots span $`H`.
 
 ## Main results
 
-* `LieSubalgebra.exists_lieEquiv_forall_mem_apply_eq_neg`: a Lie automorphism of `L` acting by
-  `-1` on a splitting Cartan subalgebra.
+* {forward}`LieSubalgebra.exists_lieEquiv_forall_mem_apply_eq_neg`: a Lie automorphism of $`L`
+  acting by $`-1` on a splitting Cartan subalgebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §14.3 and §18.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §14.3 and §18.
 -/
 
 public section
@@ -40,9 +43,9 @@ namespace TauCeti
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [IsKilling K L]
   (H : LieSubalgebra K L) [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-/-- **A Lie automorphism inverting a splitting Cartan subalgebra.** It is the Chevalley involution
-`Hᵢ ↦ -Hᵢ`, `Eᵢ ↦ -Fᵢ`, `Fᵢ ↦ -Eᵢ` of the Serre presentation, transported along Serre's
-theorem. -/
+/-- *A Lie automorphism inverting a splitting Cartan subalgebra.* It is the Chevalley involution
+$`H_i \mapsto -H_i`, $`E_i \mapsto -F_i`, $`F_i \mapsto -E_i` of the Serre presentation, transported
+along Serre's theorem. -/
 theorem _root_.LieSubalgebra.exists_lieEquiv_forall_mem_apply_eq_neg :
     ∃ ω : L ≃ₗ⁅K⁆ L, ∀ y ∈ H, ω y = -y := by
   classical

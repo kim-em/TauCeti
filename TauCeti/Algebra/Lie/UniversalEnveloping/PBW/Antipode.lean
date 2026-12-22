@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Antipode
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm
 
+set_option doc.verso true
+
 /-!
 # The antipode and PBW order
 
 The antipode preserves the PBW filtration of a universal enveloping algebra over any
 commutative ring. On a word it reverses the factors and contributes one minus sign per
-factor. Reordering a word changes it only by terms of lower PBW degree, so on degree `n`
-the antipode acts by `(-1)^n` modulo the preceding filtration step.
+factor. Reordering a word changes it only by terms of lower PBW degree, so on degree $`n`
+the antipode acts by $`(-1)^n` modulo the preceding filtration step.
 
 These statements require no freeness or characteristic hypothesis. In particular they apply
 to the rational enveloping algebra containing a Kostant integral form and control the order
@@ -22,8 +24,8 @@ of its restricted antipode.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§17 and 26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§17 and 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -74,8 +76,8 @@ theorem antipode_mem_pbwFiltrationPrevious_iff {n : ℕ} {a : U} :
       (_root_.UniversalEnvelopingAlgebra.antipode_bijective R).injective
   | succ n => simp only [pbwFiltrationPrevious_succ, antipode_mem_pbwFiltration_iff]
 
-/-- **The leading sign of the antipode.** For an element of PBW degree at most `n`, the
-antipode agrees with multiplication by `(-1)^n` modulo degree strictly below `n`. -/
+/-- *The leading sign of the antipode.* For an element of PBW degree at most {lean}`n`, the
+antipode agrees with multiplication by $`(-1)^n` modulo degree strictly below {lean}`n`. -/
 theorem antipode_sub_neg_one_pow_smul_mem_pbwFiltrationPrevious {n : ℕ} {a : U}
     (ha : a ∈ pbwFiltration R L n) :
     S a - (-1 : R) ^ n • a ∈ pbwFiltrationPrevious R L n := by

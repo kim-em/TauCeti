@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Algebra.Module.AuslanderReiten.AuslanderBridgerSequence
 public import TauCeti.CategoryTheory.ObjectProperty.Syzygy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `k`-torsionfree modules are `k`-th syzygies
+# $`k`-torsionfree modules are $`k`-th syzygies
 
-Let `A` be a right Noetherian ring and `M` a left `A`-module with a presentation `P₁ ⟶ P₀ ⟶ M ⟶ 0`
-by finitely generated projective modules, with transpose `Tr M`. Following Auslander and Bridger,
-`M` is **`k`-torsionfree** when `Ext^i(Tr M, A) = 0` for `1 ≤ i ≤ k`. This file proves that a
-`k`-torsionfree module is a `k`-th syzygy: there is an exact sequence `0 ⟶ M ⟶ Q₁ ⟶ ⋯ ⟶ Q_k` with
-every `Qᵢ` finitely generated projective (`CategoryTheory.ObjectProperty.IsSyzygy`). So vanishing of
-`Ext^i(Tr M, A)` in degrees `1, …, k`, which does not depend on the presentation since `Tr M` is
-determined up to projective summands, produces `k` steps of a finite projective coresolution of
-`M`. For `k = 1` this says
-that torsionless modules embed in finitely generated free modules, and for `k = 2` that reflexive
-modules (`TauCeti.opDualEval_bijective_iff_ext_eq_zero`) are second syzygies.
+Let $`A` be a right Noetherian ring and $`M` a left $`A`-module with a presentation
+$`P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` by finitely generated projective
+modules, with transpose $`\operatorname{Tr} M`. Following Auslander and Bridger, $`M` is
+*$`k`-torsionfree* when $`\operatorname{Ext}^i(\operatorname{Tr} M, A) = 0` for $`1 \le i \le k`.
+This file proves that a $`k`-torsionfree module is a $`k`-th syzygy: there is an exact sequence
+$`0 \longrightarrow M \longrightarrow Q_1 \longrightarrow \cdots \longrightarrow Q_k` with every
+$`Q_i` finitely generated projective ({name}`CategoryTheory.ObjectProperty.IsSyzygy`). So vanishing
+of $`\operatorname{Ext}^i(\operatorname{Tr} M, A)` in degrees $`1, \ldots, k`, which does not depend
+on the presentation since $`\operatorname{Tr} M` is determined up to projective summands, produces
+$`k` steps of a finite projective coresolution of $`M`. For $`k = 1` this says that torsionless
+modules embed in finitely generated free modules, and for $`k = 2` that reflexive modules
+({name}`TauCeti.opDualEval_bijective_iff_ext_eq_zero`) are second syzygies.
 
 ## Main results
 
-* `TauCeti.AuslanderReitenTranspose.isSyzygy_of_ext_eq_zero`: a `k`-torsionfree module is a `k`-th
-  syzygy.
+* {forward}`TauCeti.AuslanderReitenTranspose.isSyzygy_of_ext_eq_zero`: a $`k`-torsionfree module is
+  a $`k`-th syzygy.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Theorem 2.17.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Theorem 2.17.
 -/
 
 public section
@@ -44,8 +49,9 @@ variable {A : Type u} [Ring A] {P₀ P₁ M Q : Type u} [AddCommGroup P₀] [Mod
   [AddCommGroup P₁] [Module A P₁] [AddCommGroup M] [Module A M] [AddCommGroup Q] [Module A Q]
   {p : P₁ →ₗ[A] P₀} {π : P₀ →ₗ[A] M}
 
-/-- For a map `j : M ⟶ Q` whose dual is surjective, the transpose of the presentation
-`P₀ ⟶ Q ⟶ Q ⧸ j(M)` is the image of `p* : P₀* ⟶ P₁*`. -/
+/-- For a map $`j : M \longrightarrow Q` whose dual is surjective, the transpose of the presentation
+$`P_0 \longrightarrow Q \longrightarrow Q / j(M)` is the image of
+$`p^* : P_0^* \longrightarrow P_1^*`. -/
 private noncomputable def transposeCompEquiv (hexact : Function.Exact p π)
     (hπ : Function.Surjective π) (j : M →ₗ[A] Q)
     (hj : Function.Surjective (j.lcomp Aᵐᵒᵖ A)) :
@@ -71,9 +77,11 @@ section Ext
 
 variable [HasExt.{w} (ModuleCat.{u} Aᵐᵒᵖ)]
 
-/-- If `Ext^{i+1}(Tr M, A)` vanishes for `2 ≤ i + 1 ≤ k + 1`, then `Ext^i` of the transpose of
-`P₀ ⟶ Q ⟶ Q ⧸ j(M)` vanishes for `1 ≤ i ≤ k`: that transpose is the image `K` of `p*`, and
-`0 ⟶ K ⟶ P₁* ⟶ Tr M ⟶ 0` shifts the degree by one. -/
+/-- If $`\operatorname{Ext}^{i+1}(\operatorname{Tr} M, A)` vanishes for $`2 \le i + 1 \le k + 1`,
+then $`\operatorname{Ext}^i` of the transpose of $`P_0 \longrightarrow Q \longrightarrow Q / j(M)`
+vanishes for $`1 \le i \le k`: that transpose is the image $`K` of $`p^*`, and
+$`0 \longrightarrow K \longrightarrow P_1^* \longrightarrow \operatorname{Tr} M \longrightarrow 0`
+shifts the degree by one. -/
 private lemma ext_transpose_comp_eq_zero [Module.Finite A P₁] [Module.Projective A P₁]
     (hexact : Function.Exact p π) (hπ : Function.Surjective π) (j : M →ₗ[A] Q)
     (hj : Function.Surjective (j.lcomp Aᵐᵒᵖ A)) (k : ℕ)
@@ -100,7 +108,7 @@ private lemma ext_transpose_comp_eq_zero [Module.Finite A P₁] [Module.Projecti
   rw [← Ext.mk₀_id_comp e, ← φ.hom_inv_id, ← Ext.mk₀_comp_mk₀_assoc, hx, Ext.comp_zero]
 
 variable (A) in
-/-- The finitely generated projective left `A`-modules. -/
+/-- The finitely generated projective left {lean}`A`-modules. -/
 private abbrev finiteProjective : ObjectProperty (ModuleCat.{u} A) :=
   fun X ↦ Module.Finite A X ∧ Module.Projective A X
 
@@ -152,10 +160,13 @@ private lemma isSyzygy_of_ext_eq_zero_aux [IsNoetherianRing Aᵐᵒᵖ] (k : ℕ
     · rw [LinearMap.exact_iff, Submodule.ker_mkQ, LinearMap.range_comp_of_range_eq_top _
         (LinearMap.range_eq_top.2 hπ)]
 
-/-- **`k`-torsionfree modules are `k`-th syzygies** (Auslander-Bridger): over a right Noetherian
-ring `A`, if `M` has a presentation `P₁ ⟶ P₀ ⟶ M ⟶ 0` by finitely generated projective modules
-and `Ext^i(Tr M, A) = 0` for `1 ≤ i ≤ k`, then there is an exact sequence
-`0 ⟶ M ⟶ Q₁ ⟶ ⋯ ⟶ Q_k` with every `Qᵢ` finitely generated projective. -/
+/-- *{lean}`k`-torsionfree modules are {lean}`k`-th syzygies* (Auslander-Bridger): over a right
+Noetherian ring {lean}`A`, if {lean}`M` has a presentation
+$`P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` by finitely generated projective
+modules and $`\operatorname{Ext}^i(\operatorname{Tr} M, A) = 0` for $`1 \le i \le k`, then there is
+an exact sequence
+$`0 \longrightarrow M \longrightarrow Q_1 \longrightarrow \cdots \longrightarrow Q_k` with every
+$`Q_i` finitely generated projective. -/
 theorem AuslanderReitenTranspose.isSyzygy_of_ext_eq_zero [IsNoetherianRing Aᵐᵒᵖ]
     [Module.Finite A P₀] [Module.Projective A P₀] [Module.Finite A P₁] [Module.Projective A P₁]
     (hexact : Function.Exact p π) (hπ : Function.Surjective π) (k : ℕ)

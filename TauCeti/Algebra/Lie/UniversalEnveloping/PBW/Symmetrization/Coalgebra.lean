@@ -9,25 +9,30 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Map
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Bialgebra
 public import Mathlib.RingTheory.Bialgebra.SymmetricAlgebra
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Powers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PBW symmetrization preserves the coalgebra structure
 
-The canonical symmetrization from the symmetric algebra to the enveloping
-algebra preserves comultiplication and counit over every commutative rational
-algebra, without a freeness hypothesis. `pbwSymmetrizationCoalgHom` bundles
-these identities for use with coalgebra maps and primitive elements.
+The canonical symmetrization from the symmetric algebra to the enveloping algebra preserves
+comultiplication and counit over every commutative rational algebra, without a freeness hypothesis.
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationCoalgHom)}`pbwSymmetrizationCoalgHom`
+bundles these identities for use with coalgebra maps and primitive elements.
 
 Both coalgebras have primitive generators, and symmetrization sends powers of
 symmetric generators to powers of enveloping generators. Consequently the
 binomial coproduct formulas agree under symmetrization.
 
-See Dixmier, *Enveloping Algebras*, §2.4, and Petracci, *Universal
+See Dixmier, _Enveloping Algebras_, §2.4, and Petracci, *Universal
 representations of Lie algebras by coderivations*, §8 (arXiv:math/0303020v1).
 
 Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0).
+commit [bac6f02d25746bc1c2ec808601d4e9284911c475][Mei-bac6f02] (Apache 2.0).
 Modified for the Tau Ceti API.
+
+[Mei-bac6f02]: https://github.com/yuma-mizuno-lean/Mei/tree/bac6f02d25746bc1c2ec808601d4e9284911c475
 -/
 
 public noncomputable section
@@ -75,7 +80,7 @@ theorem counit_pbwSymmetrizationMap (p : S) :
   exact LinearMap.congr_fun he p
 
 /-- Canonical PBW symmetrization as a coalgebra homomorphism. Its underlying
-linear map is the permutation-averaging map `pbwSymmetrizationMap`. -/
+linear map is the permutation-averaging map {name}`pbwSymmetrizationMap`. -/
 def pbwSymmetrizationCoalgHom : S →ₗc[R] U where
   __ := pbwSymmetrizationMap R L
   counit_comp := LinearMap.ext (counit_pbwSymmetrizationMap R L)

@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.Lie.CartanInvolution.Matrix
 public import TauCeti.Algebra.Lie.Symplectic.QuaternionicUnitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan involution of the quaternionic unitary Lie algebras
 
-The real Lie algebra `𝔰𝔭(p, q)` is closed under conjugate transpose
-(`TauCeti.conjTranspose_mem_quaternionicUnitaryLieAlgebra`) and has trivial centre
-(`TauCeti.center_quaternionicUnitaryLieAlgebra_eq_bot`). So the matrix Cartan criterion
-`LieSubalgebra.isCartanInvolution_restrictNegConjTranspose_iff` makes `θ X = -Xᴴ` a Cartan
-involution of `𝔰𝔭(p, q)` (Knapp, Prop. 6.28).
+The real Lie algebra $`\mathfrak{sp}(p, q)` is closed under conjugate transpose
+({name}`TauCeti.conjTranspose_mem_quaternionicUnitaryLieAlgebra`) and has trivial centre
+({name}`TauCeti.center_quaternionicUnitaryLieAlgebra_eq_bot`). So the matrix Cartan criterion
+{name}`LieSubalgebra.isCartanInvolution_restrictNegConjTranspose_iff` makes $`\theta(X) = -X^{H}` a
+Cartan involution of $`\mathfrak{sp}(p, q)` (Knapp, Prop. 6.28).
 
 ## Main results
 
-* `TauCeti.isCartanInvolution_restrictNegConjTranspose_quaternionicUnitaryLieAlgebra`:
-  `X ↦ -Xᴴ` is a Cartan involution of `𝔰𝔭(p, q)`.
+* {forward}`TauCeti.isCartanInvolution_restrictNegConjTranspose_quaternionicUnitaryLieAlgebra`:
+  $`X \mapsto -X^{H}` is a Cartan involution of $`\mathfrak{sp}(p, q)`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §2, Proposition 6.28.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §2, Proposition 6.28.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti
 
 variable (p q : Type*) [Fintype p] [Fintype q] [DecidableEq p] [DecidableEq q]
 
-/-- **`X ↦ -Xᴴ` is a Cartan involution of `𝔰𝔭(p, q)`.** -/
+/-- *$`X \mapsto -X^{H}` is a Cartan involution of $`\mathfrak{sp}(p, q)`.* -/
 theorem isCartanInvolution_restrictNegConjTranspose_quaternionicUnitaryLieAlgebra :
     ((quaternionicUnitaryLieAlgebra p q).restrictNegConjTranspose
       fun _ ↦ conjTranspose_mem_quaternionicUnitaryLieAlgebra).IsCartanInvolution :=

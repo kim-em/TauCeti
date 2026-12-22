@@ -7,52 +7,56 @@ module
 
 public import TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal Cartan subalgebra of the split orthogonal Lie algebra of type D
 
-Mathlib's `LieAlgebra.Orthogonal.typeD ι K` is the Lie algebra of matrices skew-adjoint for the
-split symmetric form with matrix
+Mathlib's the Lie algebra {name}`LieAlgebra.Orthogonal.typeD` at $`\iota` and $`K` is the Lie
+algebra of matrices skew-adjoint for the split symmetric form with matrix
 
-```
-[ 0  1 ]
-[ 1  0 ].
-```
+$$`\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.`
 
-Its standard Cartan subalgebra consists of the diagonal matrices `diag(d, -d)`. This file bundles
-that subalgebra, proves that it is abelian, and gives its coordinate basis and dual coordinates.
-It is self-normalizing when `2` is regular. Over an algebraically closed field of characteristic not
-two, the existing finite-dimensional triangularizability instance therefore makes it a splitting
-Cartan subalgebra.
+Its standard Cartan subalgebra consists of the diagonal matrices $`\operatorname{diag}(d, -d)`. This
+file bundles that subalgebra, proves that it is abelian, and gives its coordinate basis and dual
+coordinates. It is self-normalizing when $`2` is regular. Over an algebraically closed field of
+characteristic not two, the existing finite-dimensional triangularizability instance therefore makes
+it a splitting Cartan subalgebra.
 
-The self-normalizing argument is entrywise. If `X` normalizes every `diag(d, -d)`, then the
-off-diagonal `(a, b)` entry of their bracket is
-`(weight d b - weight d a) * X a b`. Distinct indices in `ι ⊕ ι` have distinct weights when
-multiplication by `2` is injective, so every off-diagonal entry of `X` vanishes. Skew-adjointness
-then forces the two diagonal blocks to be negatives of one another.
+The self-normalizing argument is entrywise. If $`X` normalizes every $`\operatorname{diag}(d, -d)`,
+then the off-diagonal $`(a, b)` entry of their bracket is
+$`(\operatorname{weight}(d, b) - \operatorname{weight}(d, a)) \cdot X(a, b)`. Distinct indices in
+$`\iota \oplus \iota` have distinct weights when multiplication by $`2` is injective, so every
+off-diagonal entry of $`X` vanishes. Skew-adjointness then forces the two diagonal blocks to be
+negatives of one another.
 
 ## Main definitions
 
-* `TauCeti.typeDDiagonalCartan`: the diagonal Cartan subalgebra of
-  `LieAlgebra.Orthogonal.typeD ι K`.
-* `TauCeti.typeDDiagonalEquiv`: the coordinate equivalence
-  `(ι → K) ≃ₗ[K] typeDDiagonalCartan K ι`.
-* `TauCeti.typeDDiagonalCartanBasis`: its basis by the matrices with diagonal entries `1` and `-1`
-  in the paired positions.
-* `TauCeti.typeDWeightEquiv`: the corresponding coordinate equivalence with the dual Cartan.
-* `TauCeti.typeDEpsilon`: the coordinate functional `εᵢ`.
+* {forward}`TauCeti.typeDDiagonalCartan`: the diagonal Cartan subalgebra of
+  {name}`LieAlgebra.Orthogonal.typeD` at $`\iota` and $`K`.
+* {forward}`TauCeti.typeDDiagonalEquiv`: the coordinate equivalence, a $`K`-linear equivalence
+  from $`\iota \to K` to {forward}`TauCeti.typeDDiagonalCartan` at $`K` and $`\iota`.
+* {forward}`TauCeti.typeDDiagonalCartanBasis`: its basis by the matrices with diagonal entries $`1`
+  and $`-1` in the paired positions.
+* {forward}`TauCeti.typeDWeightEquiv`: the corresponding coordinate equivalence with the dual
+  Cartan.
+* {forward}`TauCeti.typeDEpsilon`: the coordinate functional $`\varepsilon_i`.
 
 ## Main results
 
-* `TauCeti.typeDDiagonalCartan_normalizer_eq_self`: the diagonal Cartan is self-normalizing.
-* `TauCeti.instIsCartanSubalgebraTypeDDiagonalCartan`: it is a Cartan subalgebra.
-* `TauCeti.finrank_typeDDiagonalCartan`: its dimension is `Fintype.card ι`.
+* {forward}`TauCeti.typeDDiagonalCartan_normalizer_eq_self`: the diagonal Cartan is
+  self-normalizing.
+* {forward}`TauCeti.instIsCartanSubalgebraTypeDDiagonalCartan`: it is a Cartan subalgebra.
+* {forward}`TauCeti.finrank_typeDDiagonalCartan`: its dimension is the cardinality
+  {name}`Fintype.card` of $`\iota`.
 
 ## References
 
 The declaration order and coordinate API adapt the existing formal template in
-`TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan` to the split orthogonal subalgebra.
-See Fulton--Harris, *Representation Theory*, Lecture 20, for the coordinate model.
+{module}`TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan` to the split orthogonal subalgebra.
+See Fulton--Harris, _Representation Theory_, Lecture 20, for the coordinate model.
 -/
 
 public section
@@ -74,8 +78,8 @@ section Neg
 
 variable [Neg K]
 
-/-- The weight of a coordinate in the standard type-`D` module: `d i` on the first copy of `ι`
-and `-d i` on the second. -/
+/-- The weight of a coordinate in the standard type-$`D` module: $`d(i)` on the first copy of
+{lean}`ι` and $`-d(i)` on the second. -/
 def typeDDiagonalValue (d : ι → K) : ι ⊕ ι → K :=
   Sum.elim d (-d)
 
@@ -95,7 +99,7 @@ section NegZero
 
 variable [Neg K] [Zero K] [DecidableEq ι]
 
-/-- The ambient matrix `diag(d, -d)` in the split type-`D` model. -/
+/-- The ambient matrix $`\operatorname{diag}(d, -d)` in the split type-$`D` model. -/
 def typeDDiagonalMatrix (d : ι → K) : Matrix (ι ⊕ ι) (ι ⊕ ι) K :=
   diagonal (typeDDiagonalValue d)
 
@@ -110,7 +114,7 @@ section NegZeroClass
 
 variable [NegZeroClass K] [DecidableEq ι]
 
-/-- `diag(d, -d)` as a block matrix. -/
+/-- $`\operatorname{diag}(d, -d)` as a block matrix. -/
 theorem typeDDiagonalMatrix_eq_fromBlocks (d : ι → K) :
     typeDDiagonalMatrix d = fromBlocks (diagonal d) 0 0 (-diagonal d) := by
   rw [typeDDiagonalMatrix, typeDDiagonalValue, Pi.neg_def d, ← fromBlocks_diagonal,
@@ -154,7 +158,7 @@ end Ring
 
 variable [CommRing K] [DecidableEq ι] [Fintype ι]
 
-/-- Every `diag(d, -d)` is skew-adjoint for the split type-`D` form. -/
+/-- Every $`\operatorname{diag}(d, -d)` is skew-adjoint for the split type-$`D` form. -/
 theorem typeDDiagonalMatrix_mem_typeD (d : ι → K) :
     typeDDiagonalMatrix d ∈ LieAlgebra.Orthogonal.typeD ι K := by
   rw [typeDDiagonalMatrix, typeDDiagonalValue, ← fromBlocks_diagonal]
@@ -164,20 +168,20 @@ theorem typeDDiagonalMatrix_mem_typeD (d : ι → K) :
 
 variable (K ι)
 
-/-- The diagonal matrices inside the split orthogonal Lie algebra of type `D`. -/
+/-- The diagonal matrices inside the split orthogonal Lie algebra of type $`D`. -/
 def typeDDiagonalCartan : LieSubalgebra K (LieAlgebra.Orthogonal.typeD ι K) :=
   (diagonalCartan K (ι ⊕ ι)).comap (LieAlgebra.Orthogonal.typeD ι K).incl
 
 variable {K ι}
 
-/-- Membership in the type-`D` diagonal Cartan means that the ambient matrix is diagonal. -/
+/-- Membership in the type-$`D` diagonal Cartan means that the ambient matrix is diagonal. -/
 @[simp]
 theorem mem_typeDDiagonalCartan_iff_isDiag {A : LieAlgebra.Orthogonal.typeD ι K} :
     A ∈ typeDDiagonalCartan K ι ↔
       (A : Matrix (ι ⊕ ι) (ι ⊕ ι) K).IsDiag :=
   by simp [typeDDiagonalCartan]
 
-/-- The coordinate equivalence from `ι`-tuples to the type-`D` diagonal Cartan. -/
+/-- The coordinate equivalence from {lean}`ι`-tuples to the type-$`D` diagonal Cartan. -/
 def typeDDiagonalEquiv : (ι → K) ≃ₗ[K] typeDDiagonalCartan K ι where
   toFun d := ⟨⟨typeDDiagonalMatrix d, typeDDiagonalMatrix_mem_typeD d⟩,
     by simp [typeDDiagonalMatrix]⟩
@@ -231,8 +235,8 @@ instance : IsLieAbelian (typeDDiagonalCartan K ι) where
 
 section
 
-/-- The adjoint action of the matrix `diag(d, -d)` scales each matrix entry by the difference of
-its two coordinate weights. -/
+/-- The adjoint action of the matrix $`\operatorname{diag}(d, -d)` scales each matrix entry by the
+difference of its two coordinate weights. -/
 @[simp]
 theorem typeDDiagonalMatrix_lie_apply (d : ι → K) (X : Matrix (ι ⊕ ι) (ι ⊕ ι) K)
     (a b : ι ⊕ ι) :
@@ -243,8 +247,8 @@ theorem typeDDiagonalMatrix_lie_apply (d : ι → K) (X : Matrix (ι ⊕ ι) (ι
       (diagonal_mem_diagonalCartan (typeDDiagonalValue d))
       X a b
 
-/-- The adjoint action of the bundled Cartan element `diag(d, -d)` has the same entrywise normal
-form. -/
+/-- The adjoint action of the bundled Cartan element $`\operatorname{diag}(d, -d)` has the same
+entrywise normal form. -/
 theorem typeDDiagonalEquiv_lie_apply (d : ι → K) (X : LieAlgebra.Orthogonal.typeD ι K)
     (a b : ι ⊕ ι) :
     ((⁅(typeDDiagonalEquiv (K := K) (ι := ι) d : typeDDiagonalCartan K ι), X⁆ :
@@ -254,8 +258,8 @@ theorem typeDDiagonalEquiv_lie_apply (d : ι → K) (X : LieAlgebra.Orthogonal.t
   simpa only [LieSubalgebra.coe_bracket_of_module, coe_typeDDiagonalEquiv_apply,
     LieSubalgebra.coe_bracket] using typeDDiagonalMatrix_lie_apply d X a b
 
-/-- Bracketing in the reverse order with the matrix `diag(d, -d)` scales each matrix entry by the
-reverse weight difference. -/
+/-- Bracketing in the reverse order with the matrix $`\operatorname{diag}(d, -d)` scales each matrix
+entry by the reverse weight difference. -/
 @[simp]
 theorem lie_typeDDiagonalMatrix_apply (X : Matrix (ι ⊕ ι) (ι ⊕ ι) K) (d : ι → K)
     (a b : ι ⊕ ι) :
@@ -267,8 +271,8 @@ theorem lie_typeDDiagonalMatrix_apply (X : Matrix (ι ⊕ ι) (ι ⊕ ι) K) (d 
   rw [hskew, Matrix.neg_apply, typeDDiagonalMatrix_lie_apply]
   ring
 
-/-- Bracketing in the reverse order with the bundled Cartan element `diag(d, -d)` has the same
-entrywise normal form. -/
+/-- Bracketing in the reverse order with the bundled Cartan element $`\operatorname{diag}(d, -d)`
+has the same entrywise normal form. -/
 theorem lie_typeDDiagonalEquiv_apply (X : LieAlgebra.Orthogonal.typeD ι K) (d : ι → K)
     (a b : ι ⊕ ι) :
     ((⁅X, (typeDDiagonalEquiv (K := K) (ι := ι) d : typeDDiagonalCartan K ι)⁆ :
@@ -280,7 +284,7 @@ theorem lie_typeDDiagonalEquiv_apply (X : LieAlgebra.Orthogonal.typeD ι K) (d :
 
 variable (K ι)
 
-/-- The diagonal Cartan of type `D` is self-normalizing. -/
+/-- The diagonal Cartan of type $`D` is self-normalizing. -/
 theorem typeDDiagonalCartan_normalizer_eq_self (h2 : IsRegular (2 : K)) :
     (typeDDiagonalCartan K ι).normalizer = typeDDiagonalCartan K ι := by
   refine le_antisymm (fun X hX => mem_typeDDiagonalCartan_iff_isDiag.mpr fun a b hab => ?_)
@@ -298,13 +302,13 @@ theorem typeDDiagonalCartan_normalizer_eq_self (h2 : IsRegular (2 : K)) :
   simpa using hzero
 
 /-- The diagonal matrices form a Cartan subalgebra of the split orthogonal Lie algebra of type
-`D`: they are abelian, hence nilpotent, and self-normalizing. -/
+$`D`: they are abelian, hence nilpotent, and self-normalizing. -/
 instance instIsCartanSubalgebraTypeDDiagonalCartan [h2 : Fact (IsRegular (2 : K))] :
     (typeDDiagonalCartan K ι).IsCartanSubalgebra where
   nilpotent := inferInstance
   self_normalizing := typeDDiagonalCartan_normalizer_eq_self K ι h2.out
 
-/-- Over a domain, nonvanishing of `2` supplies the regularity needed by the type-`D` Cartan
+/-- Over a domain, nonvanishing of $`2` supplies the regularity needed by the type-$`D` Cartan
 instance. -/
 instance (priority := low) instIsCartanSubalgebraTypeDDiagonalCartanOfNoZeroDivisors
     [NoZeroDivisors K] [NeZero (2 : K)] :
@@ -317,7 +321,7 @@ end
 
 /-! ### A basis and dual coordinates -/
 
-/-- The coordinate basis of the type-`D` diagonal Cartan. -/
+/-- The coordinate basis of the type-$`D` diagonal Cartan. -/
 noncomputable def typeDDiagonalCartanBasis : Module.Basis ι K (typeDDiagonalCartan K ι) :=
   Module.Basis.ofEquivFun (typeDDiagonalEquiv (K := K) (ι := ι)).symm
 
@@ -343,12 +347,12 @@ instance : Module.Free K (typeDDiagonalCartan K ι) :=
 instance : Module.Finite K (typeDDiagonalCartan K ι) :=
   Module.Finite.of_basis (typeDDiagonalCartanBasis (K := K) (ι := ι))
 
-/-- The type-`D` diagonal Cartan has dimension `Fintype.card ι`. -/
+/-- The type-$`D` diagonal Cartan has dimension {lean}`Fintype.card ι`. -/
 theorem finrank_typeDDiagonalCartan [StrongRankCondition K] :
     Module.finrank K (typeDDiagonalCartan K ι) = Fintype.card ι := by
   rw [Module.finrank_eq_card_basis (typeDDiagonalCartanBasis (K := K) (ι := ι))]
 
-/-- Coordinates on the type-`D` Cartan are also coordinates on its dual. -/
+/-- Coordinates on the type-$`D` Cartan are also coordinates on its dual. -/
 noncomputable def typeDWeightEquiv :
     (ι → K) ≃ₗ[K] Module.Dual K (typeDDiagonalCartan K ι) :=
   (typeDDiagonalCartanBasis (K := K) (ι := ι)).dualBasis.equivFun.symm
@@ -367,7 +371,7 @@ theorem typeDWeightEquiv_symm_apply
       f (typeDDiagonalCartanBasis (K := K) (ι := ι) i) :=
   (typeDDiagonalCartanBasis (K := K) (ι := ι)).dualBasis_equivFun f i
 
-/-- The coordinate functional `εᵢ` on the type-`D` diagonal Cartan. -/
+/-- The coordinate functional $`\varepsilon_i` on the type-$`D` diagonal Cartan. -/
 noncomputable def typeDEpsilon (i : ι) : Module.Dual K (typeDDiagonalCartan K ι) :=
   (typeDDiagonalCartanBasis (K := K) (ι := ι)).dualBasis i
 
@@ -387,7 +391,8 @@ theorem typeDWeightEquiv_single (i : ι) :
     Basis.equivFun_symm_single
       (typeDDiagonalCartanBasis (K := K) (ι := ι)).dualBasis i
 
-/-- In coordinates, the functional `εᵢ` is the standard coordinate vector at `i`. -/
+/-- In coordinates, the functional $`\varepsilon_i` is the standard coordinate vector at {lean}`i`.
+-/
 @[simp]
 theorem typeDWeightEquiv_symm_epsilon (i : ι) :
     (typeDWeightEquiv (K := K)).symm (typeDEpsilon i) = Pi.single i 1 := by

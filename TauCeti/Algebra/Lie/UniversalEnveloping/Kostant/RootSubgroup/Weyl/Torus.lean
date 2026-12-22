@@ -9,37 +9,42 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 import TauCeti.Algebra.Lie.Sl2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl element normalises the split torus
 
-Let `U_ℤ = kostantForm e h` act on a rational vector space `V` through `ρ` and preserve an additive
-subgroup `M ≤ V`, presented in a weight basis, and let `eᵢ`, `eⱼ` be distinguished root vectors
-whose images span, together with the distinguished Cartan vector `h c`, an `sl₂` triple. Two parts
-of the pinning data are the split torus `t(s)` of
-`TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/RootSubgroup/Torus/Basic.lean`, which acts on a
-weight vector of weight `μ` by the character value `μ(s)`, and the Weyl element
-`n = x_i(1) x_j(-1) x_i(1)` of
-`TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/RootSubgroup/Weyl/Basic.lean`, which interchanges
-the root subgroups of `α` and `-α`. This file proves the pinning relation between them: `n`
-normalises the torus, and conjugation by it is the reflection `s_α`.
+Let $`U_{\mathbb{Z}} = \operatorname{kostantForm}(e, h)` act on a rational vector space $`V` through
+$`\rho` and preserve an additive subgroup $`M \le V`, presented in a weight basis, and let $`e_i`,
+$`e_j` be distinguished root vectors whose images span, together with the distinguished Cartan
+vector $`h(c)`, an $`sl_2` triple. Two parts of the pinning data are the split torus $`t(s)` of
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic`, which acts on a
+weight vector of weight $`\mu` by the character value $`\mu(s)`, and the Weyl element
+$`n = x_i(1) x_j(-1) x_i(1)` of
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.Basic`, which
+interchanges the root subgroups of $`\alpha` and $`-\alpha`. This file proves the pinning relation
+between them: $`n` normalises the torus, and conjugation by it is the reflection $`s_{\alpha}`.
 
 The mechanism is the coreflection formula for the Weyl element,
-`TauCeti.inv_weylUnit_conj_of_lie_eq_smul`, which says that an operator acting on the raising and
-lowering elements by the opposite scalars `c` and `-c` is conjugated to `y - c • H`. Applied to the
-designated Cartan operators `ρ(hⱼ)`, with `α` the weight of `eᵢ`, it gives
+{name}`TauCeti.inv_weylUnit_conj_of_lie_eq_smul`, which says that an operator acting on the raising
+and lowering elements by the opposite scalars $`c` and $`-c` is conjugated to $`y - c \cdot H`.
+Applied to the designated Cartan operators $`\rho(h_j)`, with $`\alpha` the weight of $`e_i`, it
+gives
 
-```text
+```
 n⁻¹ ρ(hⱼ) n = ρ(hⱼ) - αⱼ ρ(h c),
 ```
 
-so `n` carries a weight vector of weight `μ` to one of weight `s_α μ = μ - μ(c) α`. That is the
-reflection acting on the weight lattice of the admissible lattice `M`, realised by an element of
-the Chevalley group. Since a torus point acts on a weight vector by its character, the conjugate
-`n t(s) n⁻¹` acts on a weight vector of weight `μ` by `(s_α μ)(s)`, which is the value at `μ` of the
-character of the reflected point
+so $`n` carries a weight vector of weight $`\mu` to one of weight
+$`s_{\alpha} \mu = \mu - \mu(c) \alpha`. That is the reflection acting on the weight lattice of the
+admissible lattice $`M`, realised by an element of the Chevalley group. Since a torus point acts on
+a weight vector by its character, the conjugate $`n t(s) n^{-1}` acts on a weight vector of weight
+$`\mu` by $`(s_{\alpha} \mu)(s)`, which is the value at $`\mu` of the character of the reflected
+point
 
-```text
+```
 s_α(s) = s · α(s)⁻¹ at the coordinate c, and s elsewhere.
 ```
 
@@ -47,28 +52,28 @@ Nothing about the ring of points enters: the identities hold over every commutat
 particular in characteristics two and three, because the whole content is the rational
 Lie-algebra identity above transported through the integral divided powers.
 
-The reflection of points is an involution, `α(α^∨) = 2` being forced by the `sl₂` triple, so the
-conjugation statement upgrades from an inclusion to the equality of subgroups
-`TauCeti.UniversalEnvelopingAlgebra.map_kostantTorusPoints_range_conj_kostantWeylGL`.
+The reflection of points is an involution, $`\alpha(\alpha^\vee) = 2` being forced by the $`sl_2`
+triple, so the conjugation statement upgrades from an inclusion to the equality of subgroups
+{forward}`TauCeti.UniversalEnvelopingAlgebra.map_kostantTorusPoints_range_conj_kostantWeylGL`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector.weylUnit` and
-  `TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector.inv_weylUnit`: the Weyl element
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector.weylUnit` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector.inv_weylUnit`: the Weyl element
   and its inverse reflect the weight of a weight vector.
-* `TauCeti.torusCharacter_weylReflectTorusPoint`: the reflected point computes the reflected
+* {name}`TauCeti.torusCharacter_weylReflectTorusPoint`: the reflected point computes the reflected
   character.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantWeylPoints_conj_kostantTorusPoints` and
-  `TauCeti.UniversalEnvelopingAlgebra.kostantWeylGL_conj_kostantTorusPoints`: conjugating a torus
-  point by the Weyl element gives the reflected torus point.
-* `TauCeti.UniversalEnvelopingAlgebra.map_kostantTorusPoints_range_conj_kostantWeylGL`: the Weyl
-  element normalises the split torus.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylPoints_conj_kostantTorusPoints` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylGL_conj_kostantTorusPoints`: conjugating a
+  torus point by the Weyl element gives the reflected torus point.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_kostantTorusPoints_range_conj_kostantWeylGL`: the
+  Weyl element normalises the split torus.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 
 public section
@@ -107,11 +112,12 @@ variable (hα : ∀ j', ⁅h j', e i⁆ = (α j' : ℚ) • e i)
 variable (hαneg : ∀ j', ⁅h j', e j⁆ = -((α j' : ℚ) • e j))
 
 include hT in
-/-- **A root takes the value two at its own coroot.** The Cartan index `c` of the `sl₂` triple is
-the coroot of the weight `α` of the raising element, so the weight of `eᵢ` at `h c` is two.
+/-- *A root takes the value two at its own coroot.* The Cartan index {lean}`c` of the $`sl_2` triple
+is the coroot of the weight {lean}`α` of the raising element, so the weight of $`e_i` at {lean}`h c`
+is two.
 
-This is not an extra normalisation: it is forced by the triple relation `⁅h, e⁆ = 2 e`, together
-with `e ≠ 0`, which the triple also forces since `⁅e, f⁆ = h` is nonzero. -/
+This is not an extra normalisation: it is forced by the triple relation $`[h, e] = 2 e`, together
+with $`e \ne 0`, which the triple also forces since $`[e, f] = h` is nonzero. -/
 theorem rootWeight_apply_coroot_eq_two
     (hαc : ⁅h c, e i⁆ = (α c : ℚ) • e i) : α c = 2 := by
   have hαc' : (α c : ℚ) = 2 := hT.eq_two_of_lie_h_e_eq_smul
@@ -159,12 +165,13 @@ private theorem lie_rho_h_rho_e_j
     (lie_map_ι_eq_smul ρ (a := -(α j' : ℚ)) (by simpa only [neg_smul] using hαneg j'))
 
 include hT hα hαneg in
-/-- **The Weyl element reflects weights.** A weight vector of weight `μ` is carried by the Weyl
-element of the root pair `(eᵢ, eⱼ)` to a weight vector of the reflected weight
-`s_α μ = μ - μ(c) α`, where `α` is the weight of `eᵢ` and `c` is the Cartan index of the coroot.
+/-- *The Weyl element reflects weights.* A weight vector of weight {lean}`μ` is carried by the Weyl
+element of the root pair $`(e_i, e_j)` to a weight vector of the reflected weight
+$`s_{\alpha} \mu = \mu - \mu(c) \alpha`, where {lean}`α` is the weight of $`e_i` and {lean}`c` is
+the Cartan index of the coroot.
 
-The proof is the coreflection formula `TauCeti.inv_weylUnit_conj_of_lie_eq_smul` applied to each
-designated Cartan operator; no property of `μ` beyond being a weight is used. -/
+The proof is the coreflection formula {name}`TauCeti.inv_weylUnit_conj_of_lie_eq_smul` applied to
+each designated Cartan operator; no property of {lean}`μ` beyond being a weight is used. -/
 theorem IsCartanWeightVector.weylUnit {μ : κ → ℤ} {v : V}
     (hv : IsCartanWeightVector h ρ μ v) :
     IsCartanWeightVector h ρ (μ - μ c • α)
@@ -175,9 +182,9 @@ theorem IsCartanWeightVector.weylUnit {μ : κ → ℤ} {v : V}
     (lie_map_ι_eq_smul ρ (hα j')) (lie_rho_h_rho_e_j e h ρ hαneg j')
 
 include hT hα hαneg in
-/-- **The inverse Weyl element reflects weights.** The coreflection is an involution on the
-designated Cartan operators, so conjugating by `n⁻¹` reflects a weight exactly as conjugating by
-`n` does. -/
+/-- *The inverse Weyl element reflects weights.* The coreflection is an involution on the
+designated Cartan operators, so conjugating by $`n^{-1}` reflects a weight exactly as conjugating by
+$`n` does. -/
 theorem IsCartanWeightVector.inv_weylUnit {μ : κ → ℤ} {v : V}
     (hv : IsCartanWeightVector h ρ μ v) :
     IsCartanWeightVector h ρ (μ - μ c • α)
@@ -218,17 +225,16 @@ variable [Fintype κ] [DecidableEq κ]
 variable {A : Type*} [CommRing A] [Algebra ℤ A]
 
 include hM hT hα hαneg in
-/-- **The Weyl element conjugates a torus point to the reflected torus point.** Over every
+/-- *The Weyl element conjugates a torus point to the reflected torus point.* Over every
 commutative ring of points,
 
-```text
+```
 n t(s) n⁻¹ = t(s_α s),
 ```
 
-with `s_α s` the reflected point of
-`TauCeti.weylReflectTorusPoint`. Both sides are diagonal on the weight
-basis: `n⁻¹` moves a basis vector of weight `μ` into the space of weight `s_α μ`, where `t(s)`
-scales by `(s_α μ)(s)`, and `n` moves it back. -/
+with $`s_{\alpha} s` the reflected point of {name}`TauCeti.weylReflectTorusPoint`. Both sides are
+diagonal on the weight basis: $`n^{-1}` moves a basis vector of weight $`\mu` into the space of
+weight $`s_{\alpha} \mu`, where $`t(s)` scales by $`(s_{\alpha} \mu)(s)`, and $`n` moves it back. -/
 theorem kostantWeylPoints_conj_kostantTorusPoints
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V)) (s : κ → Aˣ) :
     (kostantWeylPoints e h ρ M hM hi hj A).toLinearMap * (kostantTorusPoints M b wt A s).val *
@@ -261,7 +267,7 @@ theorem kostantWeylPoints_conj_kostantTorusPoints
     kostantTorusPoints_tmul_basis, torusCharacter_weylReflectTorusPoint]
 
 include hM hT hα hαneg in
-/-- **The Weyl element conjugates a torus point to the reflected torus point**, in the general
+/-- *The Weyl element conjugates a torus point to the reflected torus point*, in the general
 linear group of the points of the lattice. -/
 theorem kostantWeylGL_conj_kostantTorusPoints
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V)) (s : κ → Aˣ) :
@@ -274,9 +280,9 @@ theorem kostantWeylGL_conj_kostantTorusPoints
 
 omit [DecidableEq κ] in
 include hM hT hα hαneg in
-/-- **The Weyl element normalises the split torus.** Conjugation by it permutes the torus
-points by the reflection `s_α`, which is an involution, so it carries the group of torus points
-onto itself. -/
+/-- *The Weyl element normalises the split torus.* Conjugation by it permutes the torus points by
+the reflection $`s_{\alpha}`, which is an involution, so it carries the group of torus points onto
+itself. -/
 theorem map_kostantTorusPoints_range_conj_kostantWeylGL
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V)) :
     Subgroup.map (MulAut.conj (kostantWeylGL e h ρ M hM hi hj A)).toMonoidHom

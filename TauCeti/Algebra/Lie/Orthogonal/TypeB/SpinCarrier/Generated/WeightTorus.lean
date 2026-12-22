@@ -10,11 +10,14 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positiv
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.WeightTorus
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed weight torus of the generated type-B spin subgroup
 
-Restriction from the ground-ring-generated type-`Bₙ₊₁` spin subgroup to its rank-`(n + 1)`
+Restriction from the ground-ring-generated type-$`B_{n+1}` spin subgroup to its rank-$`(n + 1)`
 weight torus is surjective. Its kernel defines a closed split torus contained in the generated
 positive subgroup. The points of this torus are exactly the named spin weight-torus matrices,
 over every commutative value algebra, and its ideal commutes with free scalar extension.
@@ -26,22 +29,22 @@ such an identification.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.Generated.weightTorusDefiningIdeal`: the torus ideal in the
+* {forward}`TauCeti.TypeBSpinCarrier.Generated.weightTorusDefiningIdeal`: the torus ideal in the
   generated carrier.
-* `TauCeti.TypeBSpinCarrier.Generated.weightTorusCoordinateIso`: its quotient is the
-  rank-`(n + 1)` split-torus coordinate algebra.
-* `TauCeti.TypeBSpinCarrier.Generated.carrierDefiningIdeal_le_weightTorusDefiningIdeal`:
+* {forward}`TauCeti.TypeBSpinCarrier.Generated.weightTorusCoordinateIso`: its quotient is the
+  rank-$`(n + 1)` split-torus coordinate algebra.
+* {forward}`TauCeti.TypeBSpinCarrier.Generated.carrierDefiningIdeal_le_weightTorusDefiningIdeal`:
   the torus is contained in the generated positive subgroup.
-* `TauCeti.TypeBSpinCarrier.Generated.map_quotientPointsSubgroup_weightTorusDefiningIdeal`:
+* {forward}`TauCeti.TypeBSpinCarrier.Generated.map_quotientPointsSubgroup_weightTorusDefiningIdeal`:
   the point subgroup maps to precisely the spin weight-torus matrices.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* The construction adapts `TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus` and
-  the type-B specialized-carrier torus in
-  `TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.WeightTorus`.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* The construction adapts {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.WeightTorus`
+  and the type-B specialized-carrier torus in
+  {module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.WeightTorus`.
 -/
 
 public section
@@ -77,7 +80,7 @@ theorem mem_weightTorusDefiningIdeal (x : generatedCoordinateHopfAlgebra n R) :
     x ∈ weightTorusDefiningIdeal n R ↔ (generatedWeightTorusCoordinateMap n R).hom x = 0 := by
   rw [weightTorusDefiningIdeal, HopfIdeal.mem_kerOfSurjective]
 
-/-- The intrinsic torus quotient is the rank-`(n + 1)` split-torus coordinate algebra. -/
+/-- The intrinsic torus quotient is the rank-$`(n + 1)` split-torus coordinate algebra. -/
 def weightTorusCoordinateIso :
     FiniteTypeCommHopfAlgCat.quotient
         (FiniteTypeCommHopfAlgCat.of R (generatedCoordinateHopfAlgebra n R))

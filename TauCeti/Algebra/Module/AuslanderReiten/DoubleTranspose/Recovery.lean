@@ -11,24 +11,26 @@ import TauCeti.Algebra.Module.AuslanderReiten.Isomorphism
 import TauCeti.Algebra.Module.MinimalProjectivePresentation.Finite
 import Mathlib.RingTheory.HopkinsLevitzki
 
+set_option doc.verso true
+
 /-!
 # Recovering a module from the transpose of its transpose
 
-Let `M` be a non-projective indecomposable module over an Artin algebra. If `P`
-is a finite minimal presentation of `M` and `Q` is a finite minimal right presentation of
-`Tr P`, the left-valued right transpose of `Q` is isomorphic to `M`. Thus minimal
+Let $`M` be a non-projective indecomposable module over an Artin algebra. If $`P`
+is a finite minimal presentation of $`M` and $`Q` is a finite minimal right presentation of
+$`\operatorname{Tr} P`, the left-valued right transpose of $`Q` is isomorphic to $`M`. Thus minimal
 transposition recovers actual indecomposable modules, rather than only stable objects.
 
-The Matlis-dual form proves the recovery composite `Tr D (D Tr M) ≅ M` over an Artin algebra:
-Matlis biduality identifies `D (D Tr M)` with `Tr M`. Both presentations may be chosen
+The Matlis-dual form proves the recovery composite $`\operatorname{Tr} D(D \operatorname{Tr} M) \cong M` over an Artin algebra: Matlis
+biduality identifies $`D(D \operatorname{Tr} M)` with $`\operatorname{Tr} M`. Both presentations may be chosen
 independently. The transpose recovery holds for rings Artinian on both sides.
 
-The construction uses the right-module recovery criterion of `DoubleTranspose.Minimal`,
-reflection of isomorphism classes by `Isomorphism`, and Mathlib's finite-length module API.
+The construction uses the right-module recovery criterion of {module}`TauCeti.Algebra.Module.AuslanderReiten.DoubleTranspose.Minimal`,
+reflection of isomorphism classes by {module}`TauCeti.Algebra.Module.AuslanderReiten.Isomorphism`, and Mathlib's finite-length module API.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -40,9 +42,9 @@ universe u v w
 
 variable {A : Type v} [Ring A] {M : ModuleCat.{max v w} A}
 
-/-- Minimally transposing the transpose of a non-projective indecomposable module recovers
-that module. The right transpose has values in `A`, so the equivalence is `A`-linear even
-when `A` is noncommutative. -/
+/-- Minimally transposing the transpose of a non-projective indecomposable module recovers that
+module. The right transpose has values in {lean}`A`, so the equivalence is {lean}`A`-linear even
+when {lean}`A` is noncommutative. -/
 theorem nonempty_linearEquiv_rightTranspose_transpose
     [IsArtinianRing A] [IsArtinianRing Aᵐᵒᵖ]
     (P : FiniteProjectivePresentation M) (hP : IsMinimalProjectivePresentation P.p P.π)
@@ -79,10 +81,11 @@ variable {R : Type u} [CommRing R] [IsArtinianRing R] [Algebra R A] [Module.Fini
   {E : Type u} [AddCommGroup E] [Module R E] [Module.Injective R E]
   {M : ModuleCat.{max u v w} A} {N : ModuleCat.{max u v w} Aᵐᵒᵖ}
 
-/-- **`τ⁻ τ M ≅ M`.** The inverse translate `Tr D` recovers a non-projective indecomposable
-module over an Artin algebra from its translate `D Tr`: the right transpose of a finite minimal
-presentation of the Matlis dual `D (D Tr M)` is isomorphic to `M`. The dual is given up to an
-isomorphism `e`, and its presentation may be chosen independently of that of `M`. -/
+/-- *$`\tau^- \tau M \cong M`.* The inverse translate $`\operatorname{Tr} D` recovers a
+non-projective indecomposable module over an Artin algebra from its translate $`D \operatorname{Tr}`: the right
+transpose of a finite minimal presentation of the Matlis dual $`D(D \operatorname{Tr} M)` is isomorphic to
+{lean}`M`. The dual is given up to an isomorphism {lean}`e`, and its presentation may be chosen
+independently of that of {lean}`M`. -/
 theorem nonempty_linearEquiv_rightTranspose_matlisDual_translate
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     (P : FiniteProjectivePresentation M) (hP : IsMinimalProjectivePresentation P.p P.π)

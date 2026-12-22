@@ -10,10 +10,13 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Pinned
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.KostantForm
 import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Representation
 
+set_option doc.verso true
+
 /-!
 # The admissible spin lattice for the pinned type-D algebra
 
-Pull the native orthogonal spin action back along `TypeDStd.pinnedLieEquiv` to the independently
+Pull the native orthogonal spin action back along
+{name (full := TauCeti.TypeDStd.pinnedLieEquiv)}`TypeDStd.pinnedLieEquiv` to the independently
 constructed pinned rational Lie algebra. The existing exterior coordinate lattice remains stable
 under its Kostant form, and its basis retains the same integral weights. Both signs of every
 numbered simple root act by the original spin operators, including the two fork nodes.
@@ -22,15 +25,18 @@ This supplies the action and admissibility inputs for realizing Chevalley data o
 module, without replacing that module or its integral lattice. No faithfulness or identification
 of group schemes is asserted here.
 
-The construction uses `TypeDStd.pinnedLieEquiv`, the native orthogonal spin representation, and
-`TypeDSpinCarrier.rep` with its Kostant-stable lattice and weight basis. Stability follows from
-`UniversalEnvelopingAlgebra.kostantForm_apply_mem` and agreement of the generator operators.
+The construction uses {name (full := TauCeti.TypeDStd.pinnedLieEquiv)}`TypeDStd.pinnedLieEquiv`, the
+native orthogonal spin representation, and
+{name (full := TauCeti.TypeDSpinCarrier.rep)}`TypeDSpinCarrier.rep` with its Kostant-stable lattice
+and weight basis. Stability follows from
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantForm_apply_mem)}`UniversalEnvelopingAlgebra.kostantForm_apply_mem`
+and agreement of the generator operators.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 2.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Plate IV.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 2.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Plate IV.
 -/
 
 public section

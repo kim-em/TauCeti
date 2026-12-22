@@ -11,6 +11,9 @@ import Mathlib.Algebra.Module.Submodule.Union
 import TauCeti.Algebra.Lie.Basic
 import TauCeti.Algebra.Lie.Submodule.Finrank
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary identities for Lie algebra weights
@@ -20,64 +23,67 @@ weight-space theory. The transport and finrank identities hold over any commutat
 
 ## Main results
 
-* `LieModule.toSubmodule_weightSpace`: a weight space is the joint eigenspace of the action.
-* `LieModule.weightSpace_zero`: the zero-weight space is the submodule of invariant vectors.
-* `LieModule.map_weightSpace_le`: a Lie-module homomorphism preserves each weight space.
-* `LieModule.map_iSup_weightSpace_le`: a Lie-module homomorphism sends the sum of the weight
-  spaces into the sum of the weight spaces.
-* `LieModule.comap_weightSpace_eq_of_injective`: the preimage under an injective Lie-module
+* {forward}`LieModule.toSubmodule_weightSpace`: a weight space is the joint eigenspace of the
+  action.
+* {forward}`LieModule.weightSpace_zero`: the zero-weight space is the submodule of invariant
+  vectors.
+* {forward}`LieModule.map_weightSpace_le`: a Lie-module homomorphism preserves each weight space.
+* {forward}`LieModule.map_iSup_weightSpace_le`: a Lie-module homomorphism sends the sum of the
+  weight spaces into the sum of the weight spaces.
+* {forward}`LieModule.comap_weightSpace_eq_of_injective`: the preimage under an injective Lie-module
   homomorphism is the corresponding source weight space.
-* `LieModule.map_weightSpace_eq_of_injective`: an injective Lie-module homomorphism identifies a
-  weight space with the intersection of the target weight space and its range.
-* `LieModule.map_weightSpace_eq`: a Lie-module equivalence maps each weight space onto the
+* {forward}`LieModule.map_weightSpace_eq_of_injective`: an injective Lie-module homomorphism
+  identifies a weight space with the intersection of the target weight space and its range.
+* {forward}`LieModule.map_weightSpace_eq`: a Lie-module equivalence maps each weight space onto the
   corresponding weight space.
-* `LieModule.chainBotCoeff_eq_zero_of_genWeightSpace_sub_eq_bot`: a weight string has no lower
-  part as soon as one step down from its base is not a weight.
-* `LieModule.isTriangularizable_of_iSup_genWeightSpace_eq_top`: a module spanned by its
+* {forward}`LieModule.chainBotCoeff_eq_zero_of_genWeightSpace_sub_eq_bot`: a weight string has no
+  lower part as soon as one step down from its base is not a weight.
+* {forward}`LieModule.isTriangularizable_of_iSup_genWeightSpace_eq_top`: a module spanned by its
   generalized weight spaces is triangularizable, over any commutative ring and without finiteness.
-* `LieModuleHom.isTriangularizable_of_surjective`: triangularizability passes to the image of a
-  surjective Lie-module homomorphism.
-* `LieModule.genWeightSpaceOf_eq_iSup_genWeightSpace`: for a finite-dimensional triangularizable
-  module, a generalized eigenspace of one element is the sum of the generalized weight spaces of
-  the weights taking that eigenvalue there.
-* `LieModule.genWeightSpace_le_posFittingComp_of_ne_zero`: a generalized weight space of a nonzero
-  weight lies in the positive Fitting component.
-* `LieModuleEquiv.finrank_weightSpace_eq`: equivalent Lie modules have weight spaces of equal
-  dimension.
-* `LieSubmodule.toSubmodule_map_weightSpace_incl`: inclusion identifies a submodule's weight space
-  with its intersection with the ambient weight space.
-* `LieSubmodule.finrank_inf_weightSpace`: that intersection has the dimension of the submodule's
-  weight space.
-* `LieSubmodule.toSubmodule_map_genWeightSpace_incl`: inclusion identifies a submodule's
+* {forward}`LieModuleHom.isTriangularizable_of_surjective`: triangularizability passes to the image
+  of a surjective Lie-module homomorphism.
+* {forward}`LieModule.genWeightSpaceOf_eq_iSup_genWeightSpace`: for a finite-dimensional
+  triangularizable module, a generalized eigenspace of one element is the sum of the generalized
+  weight spaces of the weights taking that eigenvalue there.
+* {forward}`LieModule.genWeightSpace_le_posFittingComp_of_ne_zero`: a generalized weight space of a
+  nonzero weight lies in the positive Fitting component.
+* {forward}`LieModuleEquiv.finrank_weightSpace_eq`: equivalent Lie modules have weight spaces of
+  equal dimension.
+* {forward}`LieSubmodule.toSubmodule_map_weightSpace_incl`: inclusion identifies a submodule's
+  weight space with its intersection with the ambient weight space.
+* {forward}`LieSubmodule.finrank_inf_weightSpace`: that intersection has the dimension of the
+  submodule's weight space.
+* {forward}`LieSubmodule.toSubmodule_map_genWeightSpace_incl`: inclusion identifies a submodule's
   generalized weight space with its intersection with the ambient generalized weight space.
-* `LieSubmodule.finrank_inf_genWeightSpace`: that intersection has the dimension of the
+* {forward}`LieSubmodule.finrank_inf_genWeightSpace`: that intersection has the dimension of the
   submodule's generalized weight space.
-* `LieSubmodule.mem_of_sum_mem_weightSpace` and `LieSubmodule.inf_iSup_weightSpace`: over a field,
-  a Lie submodule contains the components of each sum of weight vectors that it contains, so it
-  meets the sum of the weight spaces in the sum of its own weight spaces.
-* `TauCeti.toSubmodule_rootSpace_eq_of_isZero`: the root space of a zero weight is the Cartan
-  subalgebra.
-* `LinearMap.map_lie_eq_of_forall_mem_rootSpace`, `LinearMap.involutive_of_forall_mem_rootSpace`:
-  a linear map respects the bracket, respectively is an involution, as soon as it does so on root
-  spaces.
-* `LinearMap.map_lie_eq_of_isZero_of_isNonZero`: bracket compatibility on a zero-weight vector
-  and a root vector.
-* `TauCeti.Weight.coe_neg_eq_add_of_coe_eq_add`: reading a vanishing sum of four weights as an
-  equation between opposite pair sums.
-* `LieSubalgebra.exists_forall_root_apply_ne_zero`: some element of a Cartan subalgebra is nonzero
-  under every root.
-* `LieSubalgebra.span_rootVectors_eq_top`: root vectors bracketed with a point at which no root
-  vanishes, together with a basis of the Cartan subalgebra, span the Lie algebra.
-* `LieSubalgebra.exists_nonzero_rootVectors`: a nonzero vector in each root space, with a
+* {forward}`LieSubmodule.mem_of_sum_mem_weightSpace` and
+  {forward}`LieSubmodule.inf_iSup_weightSpace`: over a field, a Lie submodule contains the
+  components of each sum of weight vectors that it contains, so it meets the sum of the weight
+  spaces in the sum of its own weight spaces.
+* {forward}`TauCeti.toSubmodule_rootSpace_eq_of_isZero`: the root space of a zero weight is the
+  Cartan subalgebra.
+* {forward}`LinearMap.map_lie_eq_of_forall_mem_rootSpace`,
+  {forward}`LinearMap.involutive_of_forall_mem_rootSpace`: a linear map respects the bracket,
+  respectively is an involution, as soon as it does so on root spaces.
+* {forward}`LinearMap.map_lie_eq_of_isZero_of_isNonZero`: bracket compatibility on a zero-weight
+  vector and a root vector.
+* {forward}`TauCeti.Weight.coe_neg_eq_add_of_coe_eq_add`: reading a vanishing sum of four weights as
+  an equation between opposite pair sums.
+* {forward}`LieSubalgebra.exists_forall_root_apply_ne_zero`: some element of a Cartan subalgebra is
+  nonzero under every root.
+* {forward}`LieSubalgebra.span_rootVectors_eq_top`: root vectors bracketed with a point at which no
+  root vanishes, together with a basis of the Cartan subalgebra, span the Lie algebra.
+* {forward}`LieSubalgebra.exists_nonzero_rootVectors`: a nonzero vector in each root space, with a
   nilpotency degree of its adjoint action.
-* `LieModuleHom.exists_mem_weight_of_injective`: if the weights of `N` lie in a set of linear
-  forms, then so do the weights of any module embedding in `N`.
+* {forward}`LieModuleHom.exists_mem_weight_of_injective`: if the weights of $`N` lie in a set of
+  linear forms, then so do the weights of any module embedding in $`N`.
 
 ## References
 
 The weight-space transport family follows the generalized-weight-space API
-`LieModule.map_genWeightSpace_le` through `LieModule.map_genWeightSpace_eq` in
-`Mathlib.Algebra.Lie.Weights.Basic`.
+{name}`LieModule.map_genWeightSpace_le` through {name}`LieModule.map_genWeightSpace_eq` in
+{module}`Mathlib.Algebra.Lie.Weights.Basic`.
 -/
 
 public section
@@ -108,7 +114,8 @@ variable {R L M M₂ : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M₂] [Module R M₂] [LieRingModule L M₂] [LieModule R L M₂]
 
 variable (M) in
-/-- The weight space of `χ` is the joint eigenspace of the action of `L` with eigenvalues `χ`. -/
+/-- The weight space of {lean}`χ` is the joint eigenspace of the action of {lean}`L` with
+eigenvalues {lean}`χ`. -/
 theorem toSubmodule_weightSpace (χ : L → R) :
     (weightSpace M χ).toSubmodule = ⨅ x : L, (toEnd R L M x).eigenspace (χ x) :=
   (rfl)
@@ -182,11 +189,11 @@ section Triangularizable
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing.IsNilpotent L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- **A module spanned by its generalized weight spaces is triangularizable.** The generalized
-weight space of `χ` lies in the generalized `χ x`-eigenspace of each `x : L`, so if the weight
-spaces span `M` then so do the generalized eigenspaces of every `x`. No finiteness is assumed; for a
-finite-dimensional module over a field this is the converse of
-`LieModule.iSup_genWeightSpace_eq_top`. -/
+/-- *A module spanned by its generalized weight spaces is triangularizable.* The generalized weight
+space of $`\chi` lies in the generalized $`\chi x`-eigenspace of each $`x : L`, so if the weight
+spaces span {lean}`M` then so do the generalized eigenspaces of every $`x`. No finiteness is
+assumed; for a finite-dimensional module over a field this is the converse of
+{name}`LieModule.iSup_genWeightSpace_eq_top`. -/
 theorem isTriangularizable_of_iSup_genWeightSpace_eq_top
     (h : ⨆ χ : L → R, genWeightSpace M χ = ⊤) : IsTriangularizable R L M := by
   have h' := congrArg LieSubmodule.toSubmodule h
@@ -196,7 +203,7 @@ theorem isTriangularizable_of_iSup_genWeightSpace_eq_top
     ((mem_genWeightSpaceOf M (χ x) x m).mp (genWeightSpace_le_genWeightSpaceOf M x χ hm))
 
 omit [LieRing.IsNilpotent L] in
-/-- **Triangularizability passes to quotients.** The image of a triangularizable Lie module under a
+/-- *Triangularizability passes to quotients.* The image of a triangularizable Lie module under a
 surjective Lie-module homomorphism is triangularizable. -/
 theorem _root_.LieModuleHom.isTriangularizable_of_surjective {M₂ : Type*} [AddCommGroup M₂]
     [Module R M₂] [LieRingModule L M₂] [LieModule R L M₂] [IsTriangularizable R L M]
@@ -221,9 +228,9 @@ variable {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L] [LieRing.IsNilpo
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M] [FiniteDimensional K M]
   [IsTriangularizable K L M]
 
-/-- **A generalized eigenspace of one element is the sum of the matching weight spaces.** The
-generalized `μ`-eigenspace of `x` is spanned by the generalized weight spaces of the weights taking
-the value `μ` at `x`. -/
+/-- *A generalized eigenspace of one element is the sum of the matching weight spaces.* The
+generalized {lean}`μ`-eigenspace of {lean}`x` is spanned by the generalized weight spaces of the
+weights taking the value {lean}`μ` at {lean}`x`. -/
 theorem genWeightSpaceOf_eq_iSup_genWeightSpace (μ : K) (x : L) :
     genWeightSpaceOf M μ x = ⨆ (χ : Weight K L M) (_ : χ x = μ), genWeightSpace M χ := by
   refine le_antisymm ?_ (iSup₂_le fun χ hχ ↦ hχ ▸ genWeightSpace_le_genWeightSpaceOf M x χ)
@@ -242,9 +249,10 @@ section Fitting
 variable {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L] [LieRing.IsNilpotent L]
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M] [FiniteDimensional K M]
 
-/-- **A nonzero generalized weight space lies in the positive Fitting component.** If a nilpotent
-Lie algebra acts on a finite-dimensional module and `χ ≠ 0`, some `z` has `χ z ≠ 0`, so `z` acts
-invertibly on the `χ`-weight space, which therefore lies in the image of every power of `z`. -/
+/-- *A nonzero generalized weight space lies in the positive Fitting component.* If a nilpotent Lie
+algebra acts on a finite-dimensional module and $`\chi \ne 0`, some $`z` has $`\chi z \ne 0`, so
+$`z` acts invertibly on the {lean}`χ`-weight space, which therefore lies in the image of every power
+of $`z`. -/
 theorem genWeightSpace_le_posFittingComp_of_ne_zero {χ : L → K} (hχ : χ ≠ 0) :
     genWeightSpace M χ ≤ posFittingComp K L M := by
   obtain ⟨z, hz⟩ := Function.ne_iff.mp hχ
@@ -264,7 +272,8 @@ end Fitting
 
 section Chain
 
-/-- If `β - α` is not a weight then the `α`-string through the weight `β` has no lower part. -/
+/-- If $`\beta - \alpha` is not a weight then the {lean}`α`-string through the weight {lean}`β` has
+no lower part. -/
 theorem chainBotCoeff_eq_zero_of_genWeightSpace_sub_eq_bot {R L M : Type*} [CommRing R]
     [LieRing L] [LieAlgebra R L] [LieRing.IsNilpotent L] [AddCommGroup M] [Module R M]
     [LieRingModule L M] [LieModule R L M] [HasUniqueDiv R] [IsDomain R] [Module.IsTorsionFree R M]
@@ -282,8 +291,8 @@ namespace LieModuleEquiv
 
 open LieModule Module
 
-/-- **Weight-space finrank is an isomorphism invariant.** An equivalence of Lie modules over a
-commutative ring carries the `χ`-weight space of one module onto that of the other. -/
+/-- *Weight-space finrank is an isomorphism invariant.* An equivalence of Lie modules over a
+commutative ring carries the {lean}`χ`-weight space of one module onto that of the other. -/
 theorem finrank_weightSpace_eq
     {K L M P : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
@@ -359,19 +368,19 @@ open LieModule
 variable {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L]
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
 
-/-- **The components of a sum of weight vectors lie in every Lie submodule containing the sum.**
-If `∑ χ ∈ s, v χ` lies in `N`, where each `v χ` is a weight vector of weight `χ`, then so does
-each `v χ`. No finiteness is assumed. This is the case of
-`Submodule.mem_of_sum_mem_iInf_eigenspace` for the action of `L`. -/
+/-- *The components of a sum of weight vectors lie in every Lie submodule containing the sum.* If
+{lean}`∑ χ ∈ s, v χ` lies in {lean}`N`, where each {lean}`v χ` is a weight vector of weight
+{lean}`χ`, then so does each {lean}`v χ`. No finiteness is assumed. This is the case of
+{name}`Submodule.mem_of_sum_mem_iInf_eigenspace` for the action of {lean}`L`. -/
 theorem mem_of_sum_mem_weightSpace (N : LieSubmodule K L M) {s : Finset (L → K)}
     {v : (L → K) → M} (hv : ∀ χ ∈ s, v χ ∈ weightSpace M χ) (hN : ∑ χ ∈ s, v χ ∈ N)
     {χ : L → K} (hχ : χ ∈ s) : v χ ∈ N :=
   N.toSubmodule.mem_of_sum_mem_iInf_eigenspace (f := toEnd K L M) (fun _ _ hm ↦ N.lie_mem hm)
     (g := id) (Set.injOn_id _) hv hN hχ
 
-/-- **A Lie submodule meets a sum of weight spaces in the sum of its own weight spaces.** This is
-the weight-space analogue of `Submodule.inf_iSup_genEigenspace`, and the case of
-`Submodule.inf_iSup_iInf_eigenspace` for the action of `L`; no finiteness is assumed. -/
+/-- *A Lie submodule meets a sum of weight spaces in the sum of its own weight spaces.* This is
+the weight-space analogue of {name}`Submodule.inf_iSup_genEigenspace`, and the case of
+{name}`Submodule.inf_iSup_iInf_eigenspace` for the action of {lean}`L`; no finiteness is assumed. -/
 theorem inf_iSup_weightSpace (N : LieSubmodule K L M) :
     N ⊓ ⨆ χ : L → K, weightSpace M χ = ⨆ χ : L → K, N ⊓ weightSpace M χ := by
   rw [← LieSubmodule.toSubmodule_inj]
@@ -405,8 +414,8 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
   [LieAlgebra.IsKilling K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [LieModule.IsTriangularizable K H L]
 
-/-- If four weights sum to zero and a weight `μ` names the sum of the first two, then `-μ` names
-the sum of the last two. -/
+/-- If four weights sum to zero and a weight {lean}`μ` names the sum of the first two, then $`-\mu`
+names the sum of the last two. -/
 theorem Weight.coe_neg_eq_add_of_coe_eq_add {μ : Weight K H L} {a b c d : H → K}
     (hsum : a + b + c + d = 0) (hμ : (μ : H → K) = a + b) :
     ((-μ : Weight K H L) : H → K) = c + d := by
@@ -425,8 +434,8 @@ theorem toSubmodule_rootSpace_eq_of_isZero {χ : Weight K H L} (hχ : χ.IsZero)
   simp
 
 omit [LieAlgebra.IsKilling K L] in
-/-- A linear map from `L` to a Lie algebra respects the bracket as soon as it does so on every
-pair of root vectors, since the root spaces span `L`. -/
+/-- A linear map from {lean}`L` to a Lie algebra respects the bracket as soon as it does so on every
+pair of root vectors, since the root spaces span {lean}`L`. -/
 theorem _root_.LinearMap.map_lie_eq_of_forall_mem_rootSpace {M : Type*} [LieRing M]
     [LieAlgebra K M] (f : L →ₗ[K] M)
     (h : ∀ (χ₁ χ₂ : Weight K H L) (v : L), v ∈ rootSpace H χ₁ → ∀ w : L, w ∈ rootSpace H χ₂ →
@@ -449,7 +458,7 @@ theorem _root_.LinearMap.map_lie_eq_of_forall_mem_rootSpace {M : Type*} [LieRing
   exact TauCeti.map_lie_swap (hle trivial)
 
 omit [LieAlgebra.IsKilling K L] in
-/-- A linear map of `L` that squares to the identity on each root space is an involution. -/
+/-- A linear map of {lean}`L` that squares to the identity on each root space is an involution. -/
 theorem _root_.LinearMap.involutive_of_forall_mem_rootSpace (f : L →ₗ[K] L)
     (h : ∀ (χ : Weight K H L) (v : L), v ∈ rootSpace H χ → f (f v) = v) :
     Function.Involutive f := by
@@ -495,7 +504,7 @@ variable [CharZero K] [FiniteDimensional K L] [LieAlgebra.IsKilling K L]
   [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
 /-- The root vectors bracketed with a point at which no root vanishes, together with a basis of the
-Cartan subalgebra, span `L`. -/
+Cartan subalgebra, span {lean}`L`. -/
 theorem span_rootVectors_eq_top {κ : Type*} [Finite κ]
     (e : H.root → L) (he : ∀ α, e α ∈ rootSpace H α.val) (he0 : ∀ α, e α ≠ 0) (h₀ : H)
     (hh₀ : ∀ α ∈ H.root, (α : H → K) h₀ ≠ 0) (bH : Module.Basis κ K H) :
@@ -541,9 +550,9 @@ theorem exists_nonzero_rootVectors :
   exact ⟨e, he, he0, n, hn⟩
 
 omit [CharZero K] [LieAlgebra.IsKilling K L] [IsTriangularizable K H L] in
-/-- **A generic element of a Cartan subalgebra avoids every root hyperplane.** Since the root set
+/-- *A generic element of a Cartan subalgebra avoids every root hyperplane.* Since the root set
 is finite and each root is a nonzero linear functional, finite hyperplane avoidance over the
-infinite field `K` supplies one `h : H` on which every root is nonzero. -/
+infinite field {lean}`K` supplies one $`h : H` on which every root is nonzero. -/
 theorem exists_forall_root_apply_ne_zero [Infinite K]
     [LieModule.LinearWeights K H L] :
     ∃ h : H, ∀ α ∈ H.root, (α : H → K) h ≠ 0 := by
@@ -566,10 +575,11 @@ variable {R L M N S : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing.
   [AddCommGroup N] [Module R N] [LieRingModule L N] [LieModule R L N]
   [SetLike S (Module.Dual R L)]
 
-/-- **A module embedding in one whose weights lie in a set has its weights in that set.** Every
-weight of `M` is a weight of `N` when `M` maps injectively and equivariantly to `N`, so if each
-weight of `N` agrees with a linear form in `s`, such as an element of a weight lattice, then so
-does each weight of `M`. In particular this applies to the Lie submodules of `N`. -/
+/-- *A module embedding in one whose weights lie in a set has its weights in that set.* Every weight
+of {lean}`M` is a weight of {lean}`N` when {lean}`M` maps injectively and equivariantly to
+{lean}`N`, so if each weight of {lean}`N` agrees with a linear form in {lean}`s`, such as an element
+of a weight lattice, then so does each weight of {lean}`M`. In particular this applies to the Lie
+submodules of {lean}`N`. -/
 theorem exists_mem_weight_of_injective {s : S} (f : M →ₗ⁅R,L⁆ N) (hf : Function.Injective f)
     (hN : ∀ χ : Weight R L N, ∃ φ ∈ s, ⇑φ = ⇑χ) (χ : Weight R L M) : ∃ φ ∈ s, ⇑φ = ⇑χ := by
   obtain ⟨m, hm, hm₀⟩ := χ.exists_ne_zero

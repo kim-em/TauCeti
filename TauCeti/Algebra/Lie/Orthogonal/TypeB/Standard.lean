@@ -11,22 +11,24 @@ import Mathlib.RingTheory.SimpleModule.Rank
 import TauCeti.Algebra.Lie.Orthogonal.Basic
 import TauCeti.Algebra.Lie.Orthogonal.Killing
 
+set_option doc.verso true
+
 /-!
 # The standard module of the split odd orthogonal Lie algebra
 
-The standard module of `LieAlgebra.Orthogonal.typeB ι K` is irreducible over a field of
-characteristic different from two, including when `ι` is empty. This supplies a faithful
+The standard module of {name}`LieAlgebra.Orthogonal.typeB` ι K is irreducible over a field of
+characteristic different from two, including when $`\iota` is empty. This supplies a faithful
 irreducible module for the reductivity criterion.
 
-For nonempty `ι`, the Gram matrix `LieAlgebra.Orthogonal.JB ι K` is nondegenerate and
+For nonempty $`\iota`, the Gram matrix {name}`LieAlgebra.Orthogonal.JB` ι K is nondegenerate and
 the standard module is covered by
-`TauCeti.isIrreducible_skewAdjointMatricesLieSubalgebra_standard`. For empty `ι`, the
+{name}`TauCeti.isIrreducible_skewAdjointMatricesLieSubalgebra_standard`. For empty $`\iota`, the
 standard module is one-dimensional.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory*, Lecture 20 (the standard orthogonal module).
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate II.
+* W. Fulton and J. Harris, _Representation Theory_, Lecture 20 (the standard orthogonal module).
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate II.
 -/
 
 public section
@@ -38,7 +40,7 @@ open LieAlgebra
 variable {K ι : Type*} [Fintype ι] [DecidableEq ι] [Field K] [NeZero (2 : K)]
 
 /-- The standard module of the split odd orthogonal Lie algebra is irreducible over any field
-in which two is nonzero, including the one-dimensional module when `ι` is empty. -/
+in which two is nonzero, including the one-dimensional module when {lean}`ι` is empty. -/
 instance isIrreducible_typeB_standard :
     LieModule.IsIrreducible K (Orthogonal.typeB ι K) (Unit ⊕ ι ⊕ ι → K) := by
   cases isEmpty_or_nonempty ι with

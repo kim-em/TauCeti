@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graph
 import TauCeti.Algebra.Lie.Prod
 
+set_option doc.verso true
+
 /-!
 # Goursat's dichotomy for two Lie algebras
 
@@ -17,7 +19,7 @@ If both factors have only trivial ideals, every proper subdirect product is the 
 Lie equivalence. The asymmetric version also applies when the first factor is itself a product.
 
 This is the two-factor Lie algebra argument used in Lawrence and Venkatesh,
-*Diophantine problems and p-adic period mappings*, §2.7, preceding Lemma 2.12.
+_Diophantine problems and p-adic period mappings_, §2.7, preceding Lemma 2.12.
 -/
 
 public section
@@ -69,7 +71,7 @@ theorem eq_top_or_exists_surjective_lieHom_graph (S : LieSubalgebra R (L₁ × L
       ((hfst x).symm.trans (congrArg Prod.fst hx)) ((hsnd x).symm.trans (congrArg Prod.snd hx))
     exact he ▸ x.property
 
-/-- **Two-factor Goursat dichotomy**. If each factor has only trivial Lie ideals, every
+/-- *Two-factor Goursat dichotomy*. If each factor has only trivial Lie ideals, every
 Lie subalgebra surjecting onto both factors is the full product or the graph of a Lie
 equivalence. In particular this applies to two nonabelian simple Lie algebras over a field. -/
 theorem eq_top_or_exists_lieEquiv_graph (S : LieSubalgebra R (L₁ × L₂))

@@ -8,28 +8,31 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.DeterminantOne
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 import Mathlib.Topology.Algebra.Group.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generation of type A full-weight carrier points
 
 This file proves that every elementary transvection over a commutative ring is a matrix point of
-the full-weight type `A_r` carrier. Consequently, whenever elementary transvections generate the
+the full-weight type $`A_r` carrier. Consequently, whenever elementary transvections generate the
 special linear group over a ring, the carrier points are exactly the image of that special linear
 group in the general linear group.
 
 ## Main results
 
-* `TauCeti.SlStd.transvectionUnit_mem_points`: every elementary transvection over a commutative
-  ring is a point of the carrier.
-* `TauCeti.SlStd.points_eq_range_toGL_of_transvection_generation`: transvection generation of
-  `SL_{r+1}(R)` identifies its image with the carrier points over `R`.
+* {forward}`TauCeti.SlStd.transvectionUnit_mem_points`: every elementary transvection over a
+  commutative ring is a point of the carrier.
+* {forward}`TauCeti.SlStd.points_eq_range_toGL_of_transvection_generation`: transvection generation
+  of $`\operatorname{SL}_{r+1}(R)` identifies its image with the carrier points over $`R`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§3--4.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§3--4.
 
-This is the ring-general generation step used to identify the explicit full-weight type `A`
+This is the ring-general generation step used to identify the explicit full-weight type $`A`
 carrier on field and integral points.
 -/
 
@@ -48,7 +51,7 @@ private theorem rootTransvection_mem_points (k : Fin r ⊕ Fin r) (c : A) :
   rw [coe_rootSubgroupPoints_eq_transvectionUnit] at h
   simpa only [toAdd_ofAdd] using h
 
-/-- Every elementary transvection over a commutative ring is a point of the type `A_r` carrier. -/
+/-- Every elementary transvection over a commutative ring is a point of the type $`A_r` carrier. -/
 theorem transvectionUnit_mem_points {i j : Fin (r + 1)} (hij : i ≠ j) (c : A) :
     TauCeti.transvectionUnit hij c ∈ points r A := by
   apply TauCeti.transvectionUnit_mem_of_adjacent (points r A)
@@ -84,8 +87,9 @@ private theorem toGL_mem_points_of_transvection_generation {R : Type u} [CommRin
   rw [hgen] at hclosure
   exact hclosure (Subgroup.mem_top g)
 
-/-- If elementary transvections generate `SL_{r+1}(R)`, then the matrix points of the full-weight
-type `A_r` carrier over `R` are exactly the range of `SL_{r+1}(R)` in `GL_{r+1}(R)`. -/
+/-- If elementary transvections generate $`\operatorname{SL}_{r+1}(R)`, then the matrix points of
+the full-weight type $`A_r` carrier over {lean}`R` are exactly the range of
+$`\operatorname{SL}_{r+1}(R)` in $`\operatorname{GL}_{r+1}(R)`. -/
 theorem points_eq_range_toGL_of_transvection_generation {R : Type u} [CommRing R]
     (hgen : Subgroup.closure (Set.range (Matrix.TransvectionStruct.toSpecialLinearGroup :
       Matrix.TransvectionStruct (Fin (r + 1)) R →

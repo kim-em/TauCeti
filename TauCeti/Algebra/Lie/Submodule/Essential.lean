@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Algebra.Lie.Submodule
 public import TauCeti.Order.Essential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential Lie submodules
 
-A Lie submodule `N` of `M` is essential (`TauCeti.IsEssential`, read in the lattice of Lie
-submodules) when it has a nonzero intersection with every nonzero Lie submodule of `M`. This file
+A Lie submodule $`N` of $`M` is essential ({name}`TauCeti.IsEssential`, read in the lattice of Lie
+submodules) when it has a nonzero intersection with every nonzero Lie submodule of $`M`. This file
 proves that the preimage of an essential Lie submodule under a homomorphism of Lie modules is
-essential. It is the counterpart for Lie modules of `TauCeti.IsEssential.comap`, which concerns
-submodules over a ring.
+essential. It is the counterpart for Lie modules of
+{name (scope := "TauCeti.Algebra.Module.Submodule.Essential")}`TauCeti.IsEssential.comap`, which
+concerns submodules over a ring.
 
 ## Main results
 
-* `TauCeti.IsEssential.comap_lieModuleHom`: the preimage of an essential Lie submodule under a
-  homomorphism of Lie modules is essential.
+* {forward}`TauCeti.IsEssential.comap_lieModuleHom`: the preimage of an essential Lie submodule
+  under a homomorphism of Lie modules is essential.
 -/
 
 public section
@@ -31,8 +35,8 @@ variable {R L M M' : Type*} [CommRing R] [LieRing L]
   [AddCommGroup M] [Module R M] [LieRingModule L M]
   [AddCommGroup M'] [Module R M'] [LieRingModule L M']
 
-/-- **The preimage of an essential Lie submodule under a homomorphism of Lie modules is
-essential.** -/
+/-- *The preimage of an essential Lie submodule under a homomorphism of Lie modules is
+essential.* -/
 theorem IsEssential.comap_lieModuleHom {N : LieSubmodule R L M'} (hN : IsEssential N)
     (f : M →ₗ⁅R,L⁆ M') : IsEssential (N.comap f) := by
   refine isEssential_iff.mpr fun P hP ↦ ?_

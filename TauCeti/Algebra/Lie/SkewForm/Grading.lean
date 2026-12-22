@@ -11,27 +11,32 @@ public import TauCeti.Algebra.Lie.Graded.Subalgebra
 public import TauCeti.Algebra.Lie.Graded.Supported
 public import TauCeti.Algebra.Lie.SkewForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Positive gradings and abelian rays of skew Lie algebras
 
 The skew Lie algebra has one homogeneous generator in each exponent degree.
 Restricting to the nonzero degrees of a positive monoid gives a positively graded
-Lie algebra via `TauCeti.supportedLieSubalgebra` and `LieSubalgebra.gradedLieAlgebra`.
-Its supported-ray subalgebras are abelian (`TauCeti.IsAbelianRays`), including when
+Lie algebra via {name}`TauCeti.supportedLieSubalgebra` and {name}`LieSubalgebra.gradedLieAlgebra`.
+Its supported-ray subalgebras are abelian ({name}`TauCeti.IsAbelianRays`), including when
 the ambient primitive vector lies outside the positive monoid.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), 497–608, §1.1, arXiv:1411.1394v2.
 * M. Kontsevich and Y. Soibelman, *Stability structures, motivic Donaldson–Thomas invariants
   and cluster transformations*, arXiv:0811.2435v2; *Wall-crossing structures in Donaldson–Thomas
   invariants, integrable systems and mirror symmetry*, arXiv:1303.3253v2.
 
-Adapted from `Mei/Algebra/Lie/Skew/Grading.lean` in
+Adapted from [Mei/Algebra/Lie/Skew/Grading.lean][Grading] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Algebra/Lie/Skew/Grading.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -43,7 +48,7 @@ namespace TauCeti.SkewLieAlgebra
 variable {R Γ : Type*} [CommRing R] [AddCommGroup Γ]
   (β : Γ →ₗ[ℤ] Γ →ₗ[ℤ] R) (hβ : β.IsAlt)
 
-/-- The exponent-`n` piece of the skew Lie algebra. -/
+/-- The exponent-{lean}`n` piece of the skew Lie algebra. -/
 def grading (n : Γ) : Submodule R (SkewLieAlgebra β hβ) :=
   LinearMap.range (single β hβ n)
 

@@ -8,11 +8,14 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Coordinate
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangularity of positive Kostant root subgroups
 
-Let `M` be a Kostant-stable integral lattice with a basis of Cartan weight vectors. If the basis
+Let $`M` be a Kostant-stable integral lattice with a basis of Cartan weight vectors. If the basis
 is ordered so that adding a positive multiple of a root moves strictly towards the beginning,
 then every divided power of the corresponding root operator is strictly upper triangular away
 from degree zero. Consequently its divided-power exponential is upper unitriangular over every
@@ -24,20 +27,20 @@ subgroup in the Chevalley--Demazure construction.
 
 ## Main declarations
 
-* `kostantRootSubgroupMatrix_apply_eq_one_apply_of_forall_weight_ne`:
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupMatrix_apply_eq_one_apply_of_forall_weight_ne)}`kostantRootSubgroupMatrix_apply_eq_one_apply_of_forall_weight_ne`:
   an entry is that of the identity if no positive root multiple connects its two weights.
-* `TauCeti.UniversalEnvelopingAlgebra.repr_integralDividedPower_eq_zero_of_not_lt`: positive
-  divided powers have no coordinate on or below their source basis vector.
-* `TauCeti.UniversalEnvelopingAlgebra.isUpperUnitriangular_kostantRootSubgroupMatrix`: a positive
-  root-subgroup point has an upper-unitriangular matrix over every commutative ring.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupUpperUnitriangular`: the root-subgroup
-  homomorphism corestricted to the upper-unitriangular group.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.repr_integralDividedPower_eq_zero_of_not_lt`:
+  positive divided powers have no coordinate on or below their source basis vector.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isUpperUnitriangular_kostantRootSubgroupMatrix`: a
+  positive root-subgroup point has an upper-unitriangular matrix over every commutative ring.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupUpperUnitriangular`: the
+  root-subgroup homomorphism corestricted to the upper-unitriangular group.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§21, 26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§21, 26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -84,9 +87,9 @@ omit [Fintype η] in
 include e hM in
 /-- A positive divided power has no coordinate at a basis vector which does not precede its
 source. The order hypothesis says precisely that a nonzero positive root shift of weights must
-move from `s` to an index `r < s`.
+move from {lean}`s` to an index $`r < s`.
 
-Through `LinearMap.toMatrix_apply`, this is strict upper triangularity of the matrix of every
+Through {name}`LinearMap.toMatrix_apply`, this is strict upper triangularity of the matrix of every
 positive-degree divided power: it covers both the entries below the diagonal and the diagonal
 entries. -/
 theorem repr_integralDividedPower_eq_zero_of_not_lt

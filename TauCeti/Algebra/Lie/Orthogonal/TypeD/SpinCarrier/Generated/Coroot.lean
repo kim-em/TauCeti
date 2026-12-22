@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Differential
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Cocharacter
 public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Tangent
 
+set_option doc.verso true
+
 /-!
 # Simple-coroot differentials of the generated type-D spin group
 
@@ -27,14 +29,14 @@ tangent vectors of the generated group.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21.1.
 
 The cocharacter and tangent-basis interface follows
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` and the integral type-D calculation in
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Root.Coroot`. The matrix formula uses the
-general represented weight-torus differential.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot` and the integral type-D
+calculation in {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Root.Coroot`. The
+matrix formula uses the general represented weight-torus differential.
 -/
 
 public section

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.Weights.FormalCharacter
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal characters from a weight basis
@@ -14,14 +17,14 @@ import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 For a nilpotent Lie algebra over a reduced commutative ring, a basis of simultaneous
 eigenvectors makes honest and generalized weight spaces agree. Over a field, such a basis makes
 the module triangularizable, and its weights are exactly the weights of the basis vectors
-(`Module.Basis.genWeightSpace_ne_bot_iff_of_weight_basis`). A finite such
+({forward}`Module.Basis.genWeightSpace_ne_bot_iff_of_weight_basis`). A finite such
 basis expresses the formal character as the sum of the corresponding group-algebra basis
 elements, counting repeated weights with their multiplicities. If these weights are pairwise
 distinct, each occurring weight space is a line and each weight has coefficient one. In every
 case the support of the character, the weight diagram, is the set of basis weights.
 
 These results connect explicit diagonal actions, such as the exterior model of spinors, to
-`TauCeti.formalCharacter` without requiring algebraic closedness or characteristic zero.
+{name}`TauCeti.formalCharacter` without requiring algebraic closedness or characteristic zero.
 -/
 
 public section
@@ -133,7 +136,7 @@ theorem linearWeights_of_weight_basis : LinearWeights K L M := by
 
 omit [LieRing.IsNilpotent L] in
 /-- A module with a basis of weight vectors is triangularizable: every basis vector is an
-eigenvector of each element of `L`. -/
+eigenvector of each element of {lean}`L`. -/
 theorem isTriangularizable_of_weight_basis : IsTriangularizable K L M where
   maxGenEigenspace_eq_top x := by
     rw [eq_top_iff, ← b.span_eq, Submodule.span_le]
@@ -141,8 +144,8 @@ theorem isTriangularizable_of_weight_basis : IsTriangularizable K L M where
     exact Submodule.mem_iSup_of_mem (μ i x) (Module.End.eigenspace_le_maxGenEigenspace
       (Module.End.mem_eigenspace_iff.mpr (by simpa using hb i x)))
 
-/-- **The weights of a module with a basis of weight vectors are the basis weights.** The
-generalized weight space at `χ` is nonzero exactly when `χ` is the weight of some basis vector. -/
+/-- *The weights of a module with a basis of weight vectors are the basis weights.* The generalized
+weight space at {lean}`χ` is nonzero exactly when {lean}`χ` is the weight of some basis vector. -/
 theorem genWeightSpace_ne_bot_iff_of_weight_basis (χ : L → K) :
     genWeightSpace M χ ≠ ⊥ ↔ ∃ i, (μ i : L → K) = χ := by
   constructor

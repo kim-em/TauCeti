@@ -11,41 +11,48 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.RingTheory.Localization.Away.Basic
 import TauCeti.Algebra.Group.OneParameterGauss
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite-root Gauss factorization for a Kostant root pair
 
-Let `U_ℤ = kostantForm e h` act on a rational vector space `V` through `ρ` and preserve an additive
-subgroup `M ≤ V` equipped with a Cartan weight basis `(b, wt)`. Suppose `(eᵢ, eⱼ)` is a root pair
-of weights `α` and `-α` whose images form an `sl₂` triple with the designated Cartan vector `h c`.
-Over any commutative `ℤ`-algebra `A`, write `xᵢ` and `xⱼ` for the two divided-power root subgroups
-on `A ⊗[ℤ] M` and `h_c` for the coordinate cocharacter at `c`. Whenever `r, s ∈ A` satisfy
-`u = 1 + r s ∈ Aˣ`, the opposite-root products factor in both multiplication orders as
+Let $`U_{\mathbb{Z}} = \operatorname{kostantForm}(e, h)` act on a rational vector space $`V` through
+$`\rho` and preserve an additive subgroup $`M \le V` equipped with a Cartan weight basis
+$`(b, \operatorname{wt})`. Suppose $`(e_i, e_j)` is a root pair of weights $`\alpha` and $`-\alpha`
+whose images form an $`sl_2` triple with the designated Cartan vector $`h(c)`. Over any commutative
+$`\mathbb{Z}`-algebra $`A`, write $`x_i` and $`x_j` for the two divided-power root subgroups on
+$`A \otimes_{\mathbb{Z}} M` and $`h_c` for the coordinate cocharacter at $`c`. Whenever
+$`r, s \in A` satisfy $`u = 1 + r s \in A^x`, the opposite-root products factor in both
+multiplication orders as
 
-```text
+```
 xᵢ(r) xⱼ(s) = xⱼ(s u⁻¹) h_c(u) xᵢ(r u⁻¹),
 xⱼ(s) xᵢ(r) = xᵢ(r u⁻¹) h_c(u⁻¹) xⱼ(s u⁻¹).
 ```
 
-Neither `r` nor `s` is assumed invertible, no factorial is inverted in `A`, and no bound is placed
-on the nilpotency class of `ρ(eᵢ)` or `ρ(eⱼ)`. In particular, the identities hold over arbitrary
-commutative rings—including characteristic `2` and `3`, rings with nilpotent or torsion elements,
-and the zero ring—and apply directly to representations such as the adjoint module where root
-strings have length three or four.
+Neither $`r` nor $`s` is assumed invertible, no factorial is inverted in $`A`, and no bound is
+placed on the nilpotency class of $`\rho(e_i)` or $`\rho(e_j)`. In particular, the identities hold
+over arbitrary commutative rings—including characteristic $`2` and $`3`, rings with nilpotent or
+torsion elements, and the zero ring—and apply directly to representations such as the adjoint module
+where root strings have length three or four.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupParam_mul_kostantRootSubgroupParam_e_f`:
-  the raising-times-lowering Gauss factorization `xᵢ(r) xⱼ(s) = xⱼ(s u⁻¹) h_c(u) xᵢ(r u⁻¹)`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupParam_mul_kostantRootSubgroupParam_f_e`:
-  the lowering-times-raising Gauss factorization `xⱼ(s) xᵢ(r) = xᵢ(r u⁻¹) h_c(u⁻¹) xⱼ(s u⁻¹)`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupParam_mul_kostantRootSubgroupParam_e_f`:
+  the raising-times-lowering Gauss factorization
+  $`x_i(r) x_j(s) = x_j(s u^{-1}) h_c(u) x_i(r u^{-1})`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupParam_mul_kostantRootSubgroupParam_f_e`:
+  the lowering-times-raising Gauss factorization
+  $`x_j(s) x_i(r) = x_i(r u^{-1}) h_c(u^{-1}) x_j(s u^{-1})`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016),
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016),
   Chapter 3, Lemmas 19--20.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 12.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 12.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
 -/
 
 public section
@@ -99,8 +106,9 @@ private theorem gaussUnivU_val :
   (IsLocalization.Away.algebraMap_isUnit
     (S := Localization.Away gaussPolyP₀.{w}) gaussPolyP₀.{w}).unit_spec
 
-/-- Embed `gaussUnivObj = ℤ[x₀, x₁][(1 + x₀ x₁)⁻¹]` injectively into the principal localization
-`ℤ[x₀, x₁][(x₀ x₁ (1 + x₀ x₁))⁻¹]` where `x₀`, `x₁`, and `1 + x₀ x₁` are all units. -/
+/-- Embed $`\operatorname{gaussUnivObj} = \mathbb{Z}[x_0, x_1][(1 + x_0 x_1)^{-1}]` injectively into
+the principal localization $`\mathbb{Z}[x_0, x_1][(x_0 x_1 (1 + x_0 x_1))^{-1}]` where $`x_0`,
+$`x_1`, and $`1 + x_0 x_1` are all units. -/
 private theorem exists_gaussUniv_embedding :
     ∃ (B₁ : CommAlgCat.{w} ℤ) (ι : gaussUnivObj.{w} ⟶ B₁) (sK tK uK : B₁ˣ),
       Function.Injective ι.hom ∧
@@ -147,8 +155,9 @@ private theorem exists_gaussUniv_embedding :
   · apply Units.ext
     simp [ι₀, fK, gaussUnivU_val]
 
-/-- Specialize `gaussUnivObj = ℤ[x₀, x₁][(1 + x₀ x₁)⁻¹]` to any `A : CommAlgCat ℤ` along
-`(x₀, x₁) ↦ (r, s)` whenever `u = 1 + r * s` is a unit of `A`. -/
+/-- Specialize $`\operatorname{gaussUnivObj} = \mathbb{Z}[x_0, x_1][(1 + x_0 x_1)^{-1}]` to any
+{lean}`A : CommAlgCat ℤ` along $`(x_0, x_1) \mapsto (r, s)` whenever $`u = 1 + r \cdot s` is a unit
+of {lean}`A`. -/
 private theorem exists_gaussUniv_specialization (A : CommAlgCat.{w} ℤ) (r s : A) (u : Aˣ)
     (hu : (u : A) = 1 + r * s) :
     ∃ ψ : gaussUnivObj.{w} ⟶ A,
@@ -180,8 +189,8 @@ variable {i j : ι}
 variable (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
 variable (hj : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e j))))
 
-/-- Solve Steinberg's Weyl definition `n_α(v) = xᵢ(v) xⱼ(-v⁻¹) xᵢ(v)` for the left factor
-`xᵢ(v)`. -/
+/-- Solve Steinberg's Weyl definition $`n_{\alpha}(v) = x_i(v) x_j(-v^{-1}) x_i(v)` for the left
+factor $`x_i(v)`. -/
 private theorem kostantRootSubgroupParam_e_eq_kostantWeylParam_mul
     (K : CommAlgCat.{w} ℤ) (v : Kˣ) :
     kostantRootSubgroupParam e h ρ M hM i hi K (Multiplicative.ofAdd (v : K)) =
@@ -239,9 +248,10 @@ variable (hαneg : ∀ j', ⁅h j', e j⁆ = -((α j' : ℚ) • e j))
 
 include hwt hT hα hαneg
 
-/-- When both root parameters `s` and `t` as well as `u = 1 + s t` are units, the opposite-root
-product `xⱼ(t) xᵢ(s)` factors through Steinberg's Weyl elements `n_α(-t⁻¹)` and `n_α(t⁻¹ u)`,
-whose product is the coroot value `h_c(u⁻¹)`. -/
+/-- When both root parameters {lean}`s` and {lean}`t` as well as
+{lean}`(u : K) = 1 + (s : K) * (t : K)` are units, the opposite-root product $`x_j(t) x_i(s)`
+factors through Steinberg's Weyl elements $`n_{\alpha}(-t^{-1})` and $`n_{\alpha}(t^{-1} u)`, whose
+product is the coroot value $`h_c(u^{-1})`. -/
 private theorem kostantRootSubgroupParam_mul_kostantRootSubgroupParam_f_e_of_units
     (K : CommAlgCat.{w} ℤ) (s t u : Kˣ) (hu : (u : K) = 1 + (s : K) * (t : K)) :
     kostantRootSubgroupParam e h ρ M hM j hj K (Multiplicative.ofAdd (t : K)) *
@@ -289,9 +299,10 @@ private theorem kostantRootSubgroupParam_mul_kostantRootSubgroupParam_f_e_of_uni
   rw [gauss_group_rearrange hxj hadd_left hxi hnn hconj, ← map_mul, ← ofAdd_add, hparam,
     hv_inv_val]
 
-/-- Transport the unit-parameter Gauss factorization from `B₁` back along an injective scalar
-extension `ι : B₀ ⟶ B₁` and forward along a specialization `ψ : B₀ ⟶ A`. Keeping `B₀` and `B₁`
-as `CommAlgCat ℤ` parameters ensures uniform `ℤ`-algebra instances throughout the rewrite. -/
+/-- Transport the unit-parameter Gauss factorization from {lean}`B₁` back along an injective scalar
+extension $`\iota : B_0 \longrightarrow B_1` and forward along a specialization
+$`\psi : B_0 \longrightarrow A`. Keeping {lean}`B₀` and {lean}`B₁` as {lean}`CommAlgCat ℤ`
+parameters ensures uniform $`\mathbb{Z}`-algebra instances throughout the rewrite. -/
 private theorem kostantRootSubgroupParam_mul_kostantRootSubgroupParam_f_e_of_universal
     {B₀ B₁ A : CommAlgCat.{w} ℤ} (ι : B₀ ⟶ B₁) (hι_inj : Function.Injective ι.hom)
     (ψ : B₀ ⟶ A) (r₀ s₀ : B₀) (u₀ : B₀ˣ)
@@ -329,9 +340,9 @@ private theorem kostantRootSubgroupParam_mul_kostantRootSubgroupParam_f_e_of_uni
     hψ_s₀, hψ_r₀,
     mapScalarExtensionAutomorphisms_gauss_rhs e h ρ M hM hi hj b wt ψ hψ_r₀ hψ_s₀ hψ_u₀] at hspec
 
-/-- **Opposite-root Gauss factorization (lowering times raising).** Whenever `u = 1 + r s` is a
-unit of the value ring `A`, the product `xⱼ(s) xᵢ(r)` factors as
-`xᵢ(r u⁻¹) h_c(u⁻¹) xⱼ(s u⁻¹)`. -/
+/-- *Opposite-root Gauss factorization (lowering times raising).* Whenever
+{lean}`(u : A) = 1 + r * s` is a unit of the value ring {lean}`A`, the product $`x_j(s) x_i(r)`
+factors as $`x_i(r u^{-1}) h_c(u^{-1}) x_j(s u^{-1})`. -/
 theorem kostantRootSubgroupParam_mul_kostantRootSubgroupParam_f_e
     (A : CommAlgCat.{w} ℤ) (r s : A) (u : Aˣ) (hu : (u : A) = 1 + r * s) :
     kostantRootSubgroupParam e h ρ M hM j hj A (Multiplicative.ofAdd s) *
@@ -346,9 +357,9 @@ theorem kostantRootSubgroupParam_mul_kostantRootSubgroupParam_f_e
     gaussUnivR gaussUnivS gaussUnivU sK tK uK huK hι_r₀ hι_s₀ hι_u₀
     r s u hψ_r₀ hψ_s₀ hψ_u₀
 
-/-- **Opposite-root Gauss factorization (raising times lowering).** Whenever `u = 1 + r s` is a
-unit of the value ring `A`, the product `xᵢ(r) xⱼ(s)` factors as
-`xⱼ(s u⁻¹) h_c(u) xᵢ(r u⁻¹)`. -/
+/-- *Opposite-root Gauss factorization (raising times lowering).* Whenever
+{lean}`(u : A) = 1 + r * s` is a unit of the value ring {lean}`A`, the product $`x_i(r) x_j(s)`
+factors as $`x_j(s u^{-1}) h_c(u) x_i(r u^{-1})`. -/
 theorem kostantRootSubgroupParam_mul_kostantRootSubgroupParam_e_f
     (A : CommAlgCat.{w} ℤ) (r s : A) (u : Aˣ) (hu : (u : A) = 1 + r * s) :
     kostantRootSubgroupParam e h ρ M hM i hi A (Multiplicative.ofAdd r) *

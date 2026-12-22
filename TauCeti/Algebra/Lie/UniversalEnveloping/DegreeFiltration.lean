@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Augmentation.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Grading
 public import TauCeti.RingTheory.GradedAlgebra.Degree.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree filtrations on graded universal enveloping algebras
@@ -17,18 +20,22 @@ algebra implies nonnegative support of its enveloping algebra, without a basis a
 Every strictly positive degree ideal lies in the augmentation ideal, so the counit vanishes on
 filtration order one. Conversely,
 the degree filtration contains the powers of the augmentation ideal when the Lie
-algebra is supported in strictly positive degrees. When the canonical map `L → U(L)` is
-injective, the Lie elements it sends into filtration order `k` are those of degree at least `k`.
+algebra is supported in strictly positive degrees. When the canonical map $`L \to U(L)` is
+injective, the Lie elements it sends into filtration order $`k` are those of degree at least $`k`.
 
 ## Attribution
 
-Adapted from `Mei/Algebra/Lie/UniversalEnveloping/DegreeFiltration.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0). The graded-embedding result
-`TauCeti.UniversalEnvelopingAlgebra.comap_degreeFiltration_ι` is adapted from
-`Mei/Algebra/Lie/UniversalEnveloping/GradedEmbedding.lean` in the same repository, commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0). Original copyright and author credit
-are retained.
+Adapted from
+[Mei/Algebra/Lie/UniversalEnveloping/DegreeFiltration.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Algebra/Lie/UniversalEnveloping/DegreeFiltration.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). The graded-embedding result
+{forward}`TauCeti.UniversalEnvelopingAlgebra.comap_degreeFiltration_ι` is adapted from
+[Mei/Algebra/Lie/UniversalEnveloping/GradedEmbedding.lean](https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Algebra/Lie/UniversalEnveloping/GradedEmbedding.lean)
+in the same repository, commit [9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
+Original copyright and author credit are retained.
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -59,8 +66,8 @@ theorem degreeFiltration_ideal (hneg : ∀ n, d n < 0 → ℒ n = ⊥) (k : ℕ)
         (fun _ hn => homogeneousSubmodule_eq_bot_of_degree_neg ℒ d hneg hn) k := by
   rw [degreeFiltration, TauCeti.GradedAlgebra.degreeFiltration_ideal]
 
-/-- An enveloping element has filtration order at least `k` exactly when its homogeneous
-components of degree below `k` vanish. -/
+/-- An enveloping element has filtration order at least {lean}`k` exactly when its homogeneous
+components of degree below {lean}`k` vanish. -/
 theorem mem_degreeFiltration_ideal_iff (hneg : ∀ n, d n < 0 → ℒ n = ⊥) {k : ℕ}
     {a : _root_.UniversalEnvelopingAlgebra R L} :
     a ∈ (degreeFiltration ℒ d hneg).ideal k ↔
@@ -69,7 +76,8 @@ theorem mem_degreeFiltration_ideal_iff (hneg : ∀ n, d n < 0 → ℒ n = ⊥) {
   rw [degreeFiltration_ideal, TauCeti.GradedAlgebra.mem_degreeIdeal_iff,
     TauCeti.DirectSum.mem_degreeTail_iff]
 
-/-- Homogeneous enveloping elements of degree at least `k` lie in filtration order `k`. -/
+/-- Homogeneous enveloping elements of degree at least {lean}`k` lie in filtration order {lean}`k`.
+-/
 theorem mem_degreeFiltration_ideal_of_mem_homogeneousSubmodule
     (hneg : ∀ n, d n < 0 → ℒ n = ⊥) {n : Γ} {a : _root_.UniversalEnvelopingAlgebra R L}
     (ha : a ∈ homogeneousSubmodule ℒ n) {k : ℕ} (hn : (k : ℤ) ≤ d n) :
@@ -77,15 +85,15 @@ theorem mem_degreeFiltration_ideal_of_mem_homogeneousSubmodule
   rw [degreeFiltration_ideal]
   exact TauCeti.GradedAlgebra.le_degreeIdeal _ d _ hn a ha
 
-/-- Homogeneous generators of degree at least `k` lie in filtration order `k`. -/
+/-- Homogeneous generators of degree at least {lean}`k` lie in filtration order {lean}`k`. -/
 theorem ι_mem_degreeFiltration (hneg : ∀ n, d n < 0 → ℒ n = ⊥)
     {n : Γ} {x : L} (hx : x ∈ ℒ n) {k : ℕ} (hn : (k : ℤ) ≤ d n) :
     ι R x ∈ (degreeFiltration ℒ d hneg).ideal k :=
   mem_degreeFiltration_ideal_of_mem_homogeneousSubmodule ℒ d hneg
     (ι_mem_homogeneousSubmodule ℒ hx) hn
 
-/-- If the canonical map `ι : L → U(L)` is injective, the Lie elements that it sends into
-filtration order `k` are exactly those with no components of degree below `k`. -/
+/-- If the canonical map $`\iota : L \to U(L)` is injective, the Lie elements that it sends into
+filtration order {lean}`k` are exactly those with no components of degree below {lean}`k`. -/
 theorem comap_degreeFiltration_ι (hneg : ∀ n, d n < 0 → ℒ n = ⊥)
     (hι : Function.Injective (ι R : L → _root_.UniversalEnvelopingAlgebra R L)) (k : ℕ) :
     (((degreeFiltration ℒ d hneg).ideal k).restrictScalars R).comap
@@ -96,7 +104,7 @@ theorem comap_degreeFiltration_ι (hneg : ∀ n, d n < 0 → ℒ n = ⊥)
     (fun _ _ hx => ι_mem_homogeneousSubmodule ℒ hx) d k
 
 /-- To contain a filtration ideal, it suffices to contain the homogeneous enveloping pieces of
-degree at least `k`. -/
+degree at least {lean}`k`. -/
 theorem degreeFiltration_ideal_le_iff (hneg : ∀ n, d n < 0 → ℒ n = ⊥) (k : ℕ)
     (K : Ideal (_root_.UniversalEnvelopingAlgebra R L)) :
     (degreeFiltration ℒ d hneg).ideal k ≤ K ↔

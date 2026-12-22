@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl squares in the full-weight type-D spin carrier
 
-For each node and every unit `u` of a commutative value ring, the pinned word
-`xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)` squares to the simple-coroot value at `-1` in the spin weight torus.
-Consequently its fourth power is the identity. These are relations in the actual carrier,
+For each node and every unit $`u` of a commutative value ring, the pinned word
+$`x_i(u) x_{-i}(-u^{-1}) x_i(u)` squares to the simple-coroot value at $`-1` in the spin weight
+torus. Consequently its fourth power is the identity. These are relations in the actual carrier,
 including in characteristic two and over nonreduced rings; no exact order is asserted.
 
 The square relation identifies the coroot normalization of the opposite-root word. The carrier
-is not identified with an independently pinned simply connected group scheme of type `Dₙ`;
+is not identified with an independently pinned simply connected group scheme of type $`D_n`;
 constructions transfer to that group only along such an identification.
 
 ## Main declarations
 
-* `rootSubgroupPoints_mul_mul_sq`: the unit-parameter Weyl word squares to its coroot at `-1`.
-* `rootSubgroupPoints_mul_mul_pow_four`: the same word has fourth power one.
+* {forward (full := TauCeti.TypeDSpinCarrier.rootSubgroupPoints_mul_mul_sq)}`rootSubgroupPoints_mul_mul_sq`:
+  the unit-parameter Weyl word squares to its coroot at $`-1`.
+* {forward (full := TauCeti.TypeDSpinCarrier.rootSubgroupPoints_mul_mul_pow_four)}`rootSubgroupPoints_mul_mul_pow_four`:
+  the same word has fourth power one.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 20.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 20.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 
-The proof transports `TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_sq` through the
-existing spin lattice basis, using the represented type-D `sl₂` triples and integral weights.
+The proof transports {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_sq` through the
+existing spin lattice basis, using the represented type-D $`sl_2` triples and integral weights.
 -/
 
 public section
@@ -50,7 +55,7 @@ attribute [local instance high] Algebra.toModule
 variable (n : ℕ) (hn : 4 ≤ n) (A : Type v) [CommRing A]
 
 /-- The pinned opposite-root word at any unit parameter squares to the numbered simple-coroot
-value at `-1` in the full-spin weight torus. -/
+value at $`-1` in the full-spin weight torus. -/
 @[simp↓]
 theorem rootSubgroupPoints_mul_mul_sq (i : Fin n) (u : Aˣ) :
     (rootSubgroupPoints n hn (.inl i) A (Multiplicative.ofAdd (u : A)) *

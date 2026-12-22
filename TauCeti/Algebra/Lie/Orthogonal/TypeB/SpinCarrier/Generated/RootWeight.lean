@@ -9,49 +9,55 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Differential
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root vectors and adjoint weights of the generated type-B spin subgroup
 
-The subgroup of `GL_(2^(n+1))` generated over a commutative ring by the numbered type-`Bₙ₊₁`
-spin root subgroups and weight torus has injective root differentials. In the spin weight basis,
-their matrices are the additive tangent parameter times the integral root matrix. The image of
-the unit tangent vector is the normalized root vector, and spans the differential's image over
-every value algebra, including nonreduced algebras. Coefficient change preserves this normalization.
+The subgroup of $`\operatorname{GL}_{2^{n+1}}` generated over a commutative ring by the numbered
+type-$`B_{n+1}` spin root subgroups and weight torus has injective root differentials. In the spin
+weight basis, their matrices are the additive tangent parameter times the integral root matrix. The
+image of the unit tangent vector is the normalized root vector, and spans the differential's image
+over every value algebra, including nonreduced algebras. Coefficient change preserves this
+normalization.
 
 When the augmentation cotangent module is projective, each normalized vector has its integral
 signed simple-root character for the generated weight torus. Over a nontrivial base these
 characters occur as nontrivial adjoint weights, including in characteristic two. The comodule
-weight criterion takes the base in `Type`; differential statements allow independently sized
+weight criterion takes the base in {lean}`Type`; differential statements allow independently sized
 base and value algebras.
 
 This does not identify a root line with a full weight space, prove maximality of the torus,
 or construct a Borel. The generated subgroup is not identified with the specialized integral
-carrier or with an independently pinned simply connected group scheme of type `Bₙ₊₁`.
+carrier or with an independently pinned simply connected group scheme of type $`B_{n+1}`.
 
 The differential and quotient-weight arguments adapt
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`. The spin matrix and integral-character
-normalizations are those of
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix` and
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Root.Weights`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`. The spin matrix and
+integral-character normalizations are those of
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix` and
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Root.Weights`.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.generatedRootVector`: the normalized numbered root differential.
-* `TauCeti.TypeBSpinCarrier.tangentMatrix_derivationComp_generatedCoordinateLift`: its matrix
-  over every value algebra.
-* `TauCeti.TypeBSpinCarrier.range_derivationCompLieHom_generatedCoordinateLift_eq_span`: the
-  differential's image is the normalized root line.
-* `TauCeti.TypeBSpinCarrier.generatedRootVector_mem_adjointWeightSpace`: the signed root character.
-* `TauCeti.TypeBSpinCarrier.rootGeneratorWeight_mem_generatedNontrivialAdjointWeights`: the signed
-  simple-root characters are actual nontrivial adjoint weights.
+* {forward}`TauCeti.TypeBSpinCarrier.generatedRootVector`: the normalized numbered root
+  differential.
+* {forward}`TauCeti.TypeBSpinCarrier.tangentMatrix_derivationComp_generatedCoordinateLift`: its
+  matrix over every value algebra.
+* {forward}`TauCeti.TypeBSpinCarrier.range_derivationCompLieHom_generatedCoordinateLift_eq_span`:
+  the differential's image is the normalized root line.
+* {forward}`TauCeti.TypeBSpinCarrier.generatedRootVector_mem_adjointWeightSpace`: the signed root
+  character.
+* {forward}`TauCeti.TypeBSpinCarrier.rootGeneratorWeight_mem_generatedNontrivialAdjointWeights`: the
+  signed simple-root characters are actual nontrivial adjoint weights.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 public section
@@ -113,7 +119,7 @@ theorem tangentMatrix_derivationComp_generatedCoordinateLift (k : Fin (n + 1) �
   exact GeneralLinear.tangentMatrix_derivationComp_eq_smul_of_map_genericMatrix _ _
     (map_genericMatrix_generatedCoordinateLift n R k) d
 
-/-- The normalized numbered root vector of the generated subgroup, with values in `B`: the
+/-- The normalized numbered root vector of the generated subgroup, with values in {lean}`B`: the
 image of the unit tangent vector of the additive group. -/
 def generatedRootVector (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     Derivation R (generatedCoordinateHopfAlgebra n R)
@@ -177,8 +183,9 @@ variable (R : Type) [CommRing R]
 variable [Module.Projective R
   (Bialgebra.CotangentSpace R (generatedCoordinateHopfAlgebra n R))]
 
-/-- A tangent vector has adjoint weight `α` exactly when its matrix is supported at spin weight
-differences equal to `α`. This does not assert that a root line is the entire weight space. -/
+/-- A tangent vector has adjoint weight {lean}`α` exactly when its matrix is supported at spin
+weight differences equal to {lean}`α`. This does not assert that a root line is the entire weight
+space. -/
 theorem mem_adjointWeightSpace_generatedWeightTorusCoordinateMap_iff
     (α : Multiplicative (Fin (n + 1) →₀ ℤ))
     (x : Module.Dual R (Bialgebra.CotangentSpace R (generatedCoordinateHopfAlgebra n R))) :

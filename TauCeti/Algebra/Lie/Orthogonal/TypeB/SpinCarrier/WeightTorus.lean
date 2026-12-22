@@ -8,41 +8,44 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 import TauCeti.Algebra.AlgebraicGroup.Hopf.KernelPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic weight-torus ideal of the type-B spin carrier
 
-The weights of the full spin module span the type-`Bₙ₊₁` character lattice, so restriction of
-carrier coordinates to the rank-`(n + 1)` weight torus is surjective, over `ℤ` and after base
-change to any commutative ring. Its kernel therefore defines a closed split torus inside the
+The weights of the full spin module span the type-$`B_{n+1}` character lattice, so restriction of
+carrier coordinates to the rank-$`(n + 1)` weight torus is surjective, over $`\mathbb{Z}` and after
+base change to any commutative ring. Its kernel therefore defines a closed split torus inside the
 carrier, with quotient coordinate algebra canonically identified with the split-torus coordinate
-algebra. This file identifies the points of that closed subgroup with the named spin
-weight-torus points over every commutative value algebra and proves that its defining ideal is
-the scalar extension of the integral torus ideal.
+algebra. This file identifies the points of that closed subgroup with the named spin weight-torus
+points over every commutative value algebra and proves that its defining ideal is the scalar
+extension of the integral torus ideal.
 
 These are the closed-subgroup data of the torus in a pinning of the carrier. Neither maximality
-of the torus nor an identification with the pinned simply connected type-`Bₙ₊₁` group is
+of the torus nor an identification with the pinned simply connected type-$`B_{n+1}` group is
 asserted.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.weightTorusToBaseChangeCoordinateMap_surjective`: the transported
-  weight-torus coordinate map is surjective over every commutative ring.
-* `TauCeti.TypeBSpinCarrier.weightTorusDefiningIdeal`: the intrinsic ideal in the specialized
-  carrier.
-* `TauCeti.TypeBSpinCarrier.weightTorusCoordinateIso`: its quotient is the rank-`(n + 1)` split
-  torus.
-* `TauCeti.TypeBSpinCarrier.map_quotientPointsSubgroup_weightTorusDefiningIdeal`: the torus
+* {forward}`TauCeti.TypeBSpinCarrier.weightTorusToBaseChangeCoordinateMap_surjective`: the
+  transported weight-torus coordinate map is surjective over every commutative ring.
+* {forward}`TauCeti.TypeBSpinCarrier.weightTorusDefiningIdeal`: the intrinsic ideal in the
+  specialized carrier.
+* {forward}`TauCeti.TypeBSpinCarrier.weightTorusCoordinateIso`: its quotient is the rank-$`(n + 1)`
+  split torus.
+* {forward}`TauCeti.TypeBSpinCarrier.map_quotientPointsSubgroup_weightTorusDefiningIdeal`: the torus
   points are exactly the named spin weight-torus points.
-* `TauCeti.TypeBSpinCarrier.map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal`:
+* {forward}`TauCeti.TypeBSpinCarrier.map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal`:
   compatibility with scalar extension from the integral carrier, without a flatness assumption.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 3 and 17.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* The construction follows the type-`E₆` one in
-  `TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus`.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 3 and 17.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* The construction follows the type-$`E_6` one in
+  {module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.WeightTorus`.
 -/
 
 public section
@@ -71,7 +74,7 @@ theorem weightTorusIntegralCoordinateMap_surjective :
   rw [← mkQuotient_comp_weightTorusIntegralCoordinateMap] at h
   simpa only [_root_.CommHopfAlgCat.hom_comp, BialgHom.coe_comp] using h
 
-/-- **The transported rank-`(n + 1)` weight-torus coordinate map is surjective.** Thus the weight
+/-- *The transported rank-$`(n + 1)` weight-torus coordinate map is surjective.* Thus the weight
 torus remains a closed split torus in every specialized carrier. -/
 theorem weightTorusToBaseChangeCoordinateMap_surjective (A : Type v) [CommRing A] :
     Function.Surjective (weightTorusToBaseChangeCoordinateMap n A).hom := by
@@ -103,7 +106,7 @@ theorem mem_weightTorusIntegralDefiningIdeal
 
 variable (R : Type v) [CommRing R]
 
-/-- The defining ideal of the weight torus inside the spin carrier specialized to `R`. -/
+/-- The defining ideal of the weight torus inside the spin carrier specialized to {lean}`R`. -/
 def weightTorusDefiningIdeal : HopfIdeal R (coordinateHopfAlgebra n R) :=
   HopfIdeal.kerOfSurjective (weightTorusToBaseChangeCoordinateMap n R).hom
     (weightTorusToBaseChangeCoordinateMap_surjective n R)
@@ -179,7 +182,7 @@ theorem map_quotientPointsSubgroup_weightTorusDefiningIdeal (B : CommAlgCat.{w} 
 /-! ## Base change from the integral carrier -/
 
 /-- The carrier's scalar-extension identification sends the scalar-extended integral torus
-ideal to the intrinsic torus ideal over `R`. No flatness or reducedness is required. -/
+ideal to the intrinsic torus ideal over {lean}`R`. No flatness or reducedness is required. -/
 @[simp↓]
 theorem map_baseChangeHopfIdeal_weightTorusIntegralDefiningIdeal :
     (CommHopfAlgCat.baseChangeHopfIdeal (K := R) (weightTorusIntegralDefiningIdeal n)).map

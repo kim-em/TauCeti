@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower-central weights
 
-Write `C k = LieModule.lowerCentralSeries R L L k`, so `C 0 = L` and `C 1 = [L,L]`.
-The bracket satisfies `[C m, C n] ≤ C (m + n + 1)`. Thus a vector in `C (w - 1)` has
-lower-central weight at least `w`, and brackets add these positive weights.
+Write $`C(k) = \operatorname{lowerCentralSeries}(R, L, L, k)`
+({name}`LieModule.lowerCentralSeries`), so $`C(0) = L` and $`C(1) = [L, L]`. The bracket satisfies
+$`[C m, C n] \le C (m + n + 1)`. Thus a vector in $`C(w - 1)` has lower-central weight at least
+$`w`, and brackets add these positive weights.
 
-For a Lie module `M`, a submodule contains the `(k + 1)`-st lower central term of `M` as soon as it
-contains every bracket `⁅x, m⁆` with `m` in the `k`-th term
-(`TauCeti.toSubmodule_lowerCentralSeries_succ_le`). If `⁅x, y⁆` commutes with `x` and `y`, then it
-commutes with the whole span of `x`, `y` and `⁅x, y⁆`, and the bracket of two elements of that span
-is a multiple of `⁅x, y⁆` (`TauCeti.lie_lie_eq_zero_of_mem_span` and
-`TauCeti.lie_mem_span_singleton_of_mem_span`). The quotient `L ⧸ C k` is nilpotent of class at most
-`k`, and a Lie homomorphism into a Lie algebra whose `k`-th lower central term vanishes kills `C k`.
-These are the facts used to evaluate universal elements of free nilpotent Lie algebras in a
-nilpotent Lie algebra. Every quotient of a nilpotent Lie algebra is nilpotent. Once a term of the
-lower central series vanishes, so do all later ones (`LieModule.lowerCentralSeries_eq_bot_of_le`);
-for a nilpotent module the series vanishes at its nilpotency length
-(`LieModule.lowerCentralSeries_nilpotencyLength_eq_bot`).
+For a Lie module $`M`, a submodule contains the $`(k + 1)`-st lower central term of $`M` as soon as
+it contains every bracket $`[x, m]` with $`m` in the $`k`-th term
+({forward}`TauCeti.toSubmodule_lowerCentralSeries_succ_le`). If $`[x, y]` commutes with $`x` and
+$`y`, then it commutes with the whole span of $`x`, $`y` and $`[x, y]`, and the bracket of two
+elements of that span is a multiple of $`[x, y]` ({forward}`TauCeti.lie_lie_eq_zero_of_mem_span` and
+{forward}`TauCeti.lie_mem_span_singleton_of_mem_span`). The quotient $`L / C k` is nilpotent of
+class at most $`k`, and a Lie homomorphism into a Lie algebra whose $`k`-th lower central term
+vanishes kills $`C(k)`. These are the facts used to evaluate universal elements of free nilpotent
+Lie algebras in a nilpotent Lie algebra. Every quotient of a nilpotent Lie algebra is nilpotent.
+Once a term of the lower central series vanishes, so do all later ones
+({forward}`LieModule.lowerCentralSeries_eq_bot_of_le`); for a nilpotent module the series vanishes
+at its nilpotency length ({forward}`LieModule.lowerCentralSeries_nilpotencyLength_eq_bot`).
 
 ## References
 
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapters II and V, for the lower central
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapters II and V, for the lower central
   series, nilpotent Lie algebras and universal enveloping algebras.
 -/
 
@@ -43,8 +47,8 @@ section Bracket
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- Brackets add lower-central weights. The zero-indexed convention `C 0 = L` accounts for
-the extra `1` in the index on the right. -/
+/-- Brackets add lower-central weights. The zero-indexed convention $`C(0) = L` accounts for
+the extra $`1` in the index on the right. -/
 theorem lie_lowerCentralSeries_le (M : Type*) [AddCommGroup M] [Module R M]
     [LieRingModule L M] (m n : ℕ) :
     ⁅lowerCentralSeries R L L m, lowerCentralSeries R L M n⁆ ≤
@@ -83,8 +87,8 @@ theorem lie_lowerCentralSeries_le (M : Type*) [AddCommGroup M] [Module R M]
     · intro s a _ ha r
       simpa [smul_smul] using ha (r * s)
 
-/-- A submodule contains the `(k + 1)`-st lower central term as soon as it contains every bracket
-`⁅x, m⁆` with `m` in the `k`-th term. -/
+/-- A submodule contains the $`(k + 1)`-st lower central term as soon as it contains every bracket
+$`[x, m]` with $`m` in the {lean}`k`-th term. -/
 theorem toSubmodule_lowerCentralSeries_succ_le {M : Type*} [AddCommGroup M] [Module R M]
     [LieRingModule L M] [LieModule R L M] {N : Submodule R M} {k : ℕ}
     (h : ∀ (x : L), ∀ m ∈ lowerCentralSeries R L M k, ⁅x, m⁆ ∈ N) :
@@ -118,8 +122,8 @@ section ClassTwo
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- If `⁅x, y⁆` commutes with `x` and `y`, it commutes with every element of the span of `x`, `y`
-and `⁅x, y⁆`. -/
+/-- If {lean}`⁅x, y⁆` commutes with {lean}`x` and {lean}`y`, it commutes with every element of the
+span of {lean}`x`, {lean}`y` and {lean}`⁅x, y⁆`. -/
 theorem lie_lie_eq_zero_of_mem_span {x y v : L} (hx : ⁅x, ⁅x, y⁆⁆ = 0)
     (hy : ⁅y, ⁅x, y⁆⁆ = 0) (hv : v ∈ Submodule.span R {x, y, ⁅x, y⁆}) : ⁅v, ⁅x, y⁆⁆ = 0 := by
   induction hv using Submodule.span_induction with
@@ -130,8 +134,8 @@ theorem lie_lie_eq_zero_of_mem_span {x y v : L} (hx : ⁅x, ⁅x, y⁆⁆ = 0)
   | add u v _ _ hu hv => rw [add_lie, hu, hv, add_zero]
   | smul a v _ hv => rw [smul_lie, hv, smul_zero]
 
-/-- If `⁅x, y⁆` commutes with `x` and `y`, the bracket of two elements of the span of `x`, `y` and
-`⁅x, y⁆` is a multiple of `⁅x, y⁆`. -/
+/-- If {lean}`⁅x, y⁆` commutes with {lean}`x` and {lean}`y`, the bracket of two elements of the span
+of {lean}`x`, {lean}`y` and {lean}`⁅x, y⁆` is a multiple of {lean}`⁅x, y⁆`. -/
 theorem lie_mem_span_singleton_of_mem_span {x y u v : L} (hx : ⁅x, ⁅x, y⁆⁆ = 0)
     (hy : ⁅y, ⁅x, y⁆⁆ = 0) (hu : u ∈ Submodule.span R {x, y, ⁅x, y⁆})
     (hv : v ∈ Submodule.span R {x, y, ⁅x, y⁆}) : ⁅u, v⁆ ∈ R ∙ ⁅x, y⁆ := by
@@ -161,8 +165,8 @@ section Quotient
 
 variable (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- The quotient of a Lie algebra by the `k`-th term of its lower central series has vanishing
-`k`-th lower central term: it is nilpotent of class at most `k`. -/
+/-- The quotient of a Lie algebra by the {lean}`k`-th term of its lower central series has vanishing
+{lean}`k`-th lower central term: it is nilpotent of class at most {lean}`k`. -/
 theorem lowerCentralSeries_quotient_lowerCentralSeries_eq_bot (k : ℕ) :
     lowerCentralSeries R (L ⧸ lowerCentralSeries R L L k) (L ⧸ lowerCentralSeries R L L k) k =
       ⊥ := by
@@ -207,8 +211,8 @@ namespace LieHom
 
 variable {R L L' : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L']
 
-/-- A Lie homomorphism into a Lie algebra whose `k`-th lower central term vanishes kills the
-`k`-th lower central term of its source. -/
+/-- A Lie homomorphism into a Lie algebra whose {lean}`k`-th lower central term vanishes kills the
+{lean}`k`-th lower central term of its source. -/
 theorem lowerCentralSeries_le_ker (f : L →ₗ⁅R⁆ L') {k : ℕ}
     (hk : LieModule.lowerCentralSeries R L' L' k = ⊥) :
     LieModule.lowerCentralSeries R L L k ≤ f.ker := by

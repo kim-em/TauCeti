@@ -8,18 +8,20 @@ module
 public import TauCeti.Algebra.Lie.NormTwoShell.ChevalleyBasis
 public import TauCeti.RingTheory.DividedPowers.NormalOrdering
 
+set_option doc.verso true
+
 /-!
 # Non-opposite root straightening for the signed shell Lie algebra
 
 The normalized root vectors of the signed norm-two shell have integral structure constants
-`N(a,b) = ±1`. This file computes the divided-power straightening coefficients for every
+$`N(a,b) = \pm1`. This file computes the divided-power straightening coefficients for every
 non-opposite pair, in any associative rational algebra receiving a Lie homomorphism from the
 integral shell algebra. Thus the formulas apply both in enveloping algebras and in their
 representations, without a nilpotence or faithfulness assumption.
 
-If `a + b` is a root, the formula is
+If $`a + b` is a root, the formula is
 
-```text
+```
 e_a⁽ᵐ⁾ e_b⁽ⁿ⁾ = ∑ k ≤ min(m,n), N(a,b)^k • (e_b⁽ⁿ⁻ᵏ⁾ e_(a+b)⁽ᵏ⁾ e_a⁽ᵐ⁻ᵏ⁾).
 ```
 
@@ -31,9 +33,9 @@ the separate rank-one formula with Cartan binomials.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.8, for the signed shell model.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.8, for the signed shell model.
 -/
 
 public section
@@ -47,9 +49,9 @@ variable {A : Type*} [Ring A] [Algebra ℚ A]
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-/-- **Integral non-opposite root straightening.** If `a + b` is a root, the coefficients for
+/-- *Integral non-opposite root straightening.* If $`a + b` is a root, the coefficients for
 reordering the divided powers of their normalized root vectors are the integer signs
-`N(a,b)^k`. The formula holds under any Lie homomorphism into an associative rational algebra. -/
+$`N(a,b)^k`. The formula holds under any Lie homomorphism into an associative rational algebra. -/
 theorem dividedPower_normalizedRoot_mul_of_add_mem (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) {a b : B.normTwoShell}
     (hab : (a : I → ℤ) + b ∈ B.normTwoShell) :
@@ -93,7 +95,7 @@ theorem dividedPower_normalizedRoot_mul_of_add_mem (hB : B.PosDef)
   rw [dividedPower_zsmul, mul_smul_comm, smul_mul_assoc]
 
 /-- Normalized root divided powers commute when the sum of the roots is neither a root nor
-zero. Together with `dividedPower_normalizedRoot_mul_of_add_mem`, this covers every
+zero. Together with {name}`dividedPower_normalizedRoot_mul_of_add_mem`, this covers every
 non-opposite root pair. -/
 theorem dividedPower_normalizedRoot_mul_comm_of_add_notMem_of_add_ne_zero (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) {a b : B.normTwoShell}

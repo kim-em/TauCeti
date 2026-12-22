@@ -9,11 +9,14 @@ public import TauCeti.Algebra.Lie.NormTwoShell.FullCartan.CoverLift
 public import TauCeti.LinearAlgebra.FixedSubmodule
 public import TauCeti.LinearAlgebra.FixedSubmodule.BaseChange
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed Cartan and root parts of the full signed shell algebra
 
-The pinned action on `Matrix.FullShellLieAlgebra D` preserves its Cartan and root parts.
+The pinned action on {name}`Matrix.FullShellLieAlgebra` of $`D` preserves its Cartan and root parts.
 Its integral fixed module is therefore the product of the fixed module of the actual Cartan
 automorphism and the fixed module of the signed root permutation. This is a decomposition of
 modules, not of Lie algebras: opposite root brackets can have nonzero Cartan components.
@@ -26,19 +29,21 @@ neither a central/coroot splitting nor a permutation basis of the full Cartan la
 
 ## Main definitions
 
-* `Matrix.FullShellLieAlgebra.fixedCartanRootEquiv`: the integral fixed-module decomposition.
-* `Matrix.FullShellLieAlgebra.fixedCartanRootBaseChangeEquiv`: the decomposition after scalar
-  extension, with its compatibility equation for the canonical fixed-module comparison.
-* `Matrix.FullShellLieAlgebra.fixedSubmoduleBaseChange_surjective_iff`: the canonical
+* {forward}`Matrix.FullShellLieAlgebra.fixedCartanRootEquiv`: the integral fixed-module
+  decomposition.
+* {forward}`Matrix.FullShellLieAlgebra.fixedCartanRootBaseChangeEquiv`: the decomposition after
+  scalar extension, with its compatibility equation for the canonical fixed-module comparison.
+* {forward}`Matrix.FullShellLieAlgebra.fixedSubmoduleBaseChange_surjective_iff`: the canonical
   comparison is surjective exactly when both component comparisons are surjective.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §§7.8–7.9.
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition, Part II, Chapter 1.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §§7.8–7.9.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition, Part II, Chapter 1.
 
-The construction uses the pinned full-Cartan action in `FullCartan.CoverLift`, Mathlib's
-`TensorProduct.prodRight`, and the canonical `LinearMap.fixedSubmoduleBaseChange`.
+The construction uses the pinned full-Cartan action in
+{module}`TauCeti.Algebra.Lie.NormTwoShell.FullCartan.CoverLift`, Mathlib's
+{name}`TensorProduct.prodRight`, and the canonical {name}`LinearMap.fixedSubmoduleBaseChange`.
 -/
 
 public section

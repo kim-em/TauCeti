@@ -9,25 +9,30 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Frobenius
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.GraphAutomorphism
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 
+set_option doc.verso true
+
 /-!
 # Character pullbacks on the full-weight type-D spin carrier
 
 The independently constructed fork-exchange automorphism acts on the spin weight torus by
 exchanging its final two fundamental-weight coordinates. Its character pullback is therefore
 precomposition by the fork exchange. Frobenius pulls characters back by multiplication by its
-power `p ^ k`. These computations use the actual spin carrier and its weight torus,
+power $`p^k`. These computations use the actual spin carrier and its weight torus,
 not an identification with another group.
 
-The proofs consume `graphAutPoints_weightTorusPoints` and `frobenius_weightTorusPoints`.
+The proofs consume
+{name (full := TauCeti.TypeDSpinCarrier.graphAutPoints_weightTorusPoints)}`graphAutPoints_weightTorusPoints`
+and
+{name (full := TauCeti.TypeDSpinCarrier.frobenius_weightTorusPoints)}`frobenius_weightTorusPoints`.
 They follow the character-pullback computation for the Geck carrier in
-`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.CharacterMap`, using
-contravariance of torus-character evaluation. Both results hold over arbitrary commutative
+{module -checked}`TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.CharacterMap`,
+using contravariance of torus-character evaluation. Both results hold over arbitrary commutative
 value rings; only Frobenius requires exponential characteristic.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -38,7 +43,7 @@ noncomputable section
 
 variable (n : ℕ) (hn : 4 ≤ n)
 
-/-- Frobenius on the full-weight spin carrier pulls characters back by `p ^ k`. -/
+/-- Frobenius on the full-weight spin carrier pulls characters back by $`p^k`. -/
 theorem isCharacterMap_frobenius (p k : ℕ) (A : Type*) [CommRing A] [ExpChar A p] :
     IsCharacterMap (weightTorusPoints n hn A) (frobenius n hn p k A)
       ((p ^ k : ℕ) • (1 : Module.End ℤ (Fin n → ℤ))) := by
@@ -48,7 +53,7 @@ theorem isCharacterMap_frobenius (p k : ℕ) (A : Type*) [CommRing A] [ExpChar A
     MonoidHom.pow_apply, MonoidHom.id_apply]
 
 /-- The spin carrier's pinned fork exchange pulls characters back by precomposition with
-`graphPermD`. This is the inverse diagram action, since the fork exchange is an involution. -/
+{name}`graphPermD`. This is the inverse diagram action, since the fork exchange is an involution. -/
 theorem isCharacterMap_graphAutPoints (A : Type*) [CommRing A] :
     IsCharacterMap (weightTorusPoints n hn A) (graphAutPoints n hn A).toMonoidHom
       (LinearEquiv.funCongrLeft ℤ ℤ (graphPermD n (by omega))).toLinearMap := by

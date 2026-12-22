@@ -8,61 +8,69 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import TauCeti.Algebra.Lie.Reductive.Basic
 public import TauCeti.Algebra.Lie.Submodule.LocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over a reductive Lie algebra with a prescribed central weight
 
-Let `L` be a finite-dimensional reductive Lie algebra over a field `K` of characteristic zero, so
-that `L = z(L) ⊕ [L, L]` (`TauCeti.centerDerivedEquiv`). A module `M` over the derived ideal
-`[L, L]` together with a linear form `ζ` on the centre `z(L)` determines an `L`-module: an element
-`z + d` with `z` central and `d ∈ [L, L]` acts by `ζ z + d`. This file builds that module on the
-type synonym `TauCeti.WithCentralWeight ζ M`.
+Let $`L` be a finite-dimensional reductive Lie algebra over a field $`K` of characteristic zero, so
+that $`L = z(L) \oplus [L, L]` ({name}`TauCeti.centerDerivedEquiv`). A module $`M` over the derived
+ideal $`[L, L]` together with a linear form $`\zeta` on the centre $`z(L)` determines an
+$`L`-module: an element $`z + d` with $`z` central and $`d \in [L, L]` acts by $`\zeta z + d`. This
+file builds that module on the type synonym {forward}`TauCeti.WithCentralWeight` $`\zeta` $`M`.
 
-The construction reverses restriction to the derived ideal. Its `L`-submodules are exactly the
-`[L, L]`-submodules of `M` (`TauCeti.WithCentralWeight.lieSubmoduleOrderIso`), since the centre acts
-by scalars; in particular it is irreducible over `L` exactly when `M` is irreducible over `[L, L]`
-(`TauCeti.WithCentralWeight.isIrreducible_iff`). A map of `[L, L]`-modules into an `L`-module on
-whose image the centre acts through `ζ` is a map of `L`-modules
-(`TauCeti.WithCentralWeight.lift`).
+The construction reverses restriction to the derived ideal. Its $`L`-submodules are exactly the
+$`[L, L]`-submodules of $`M` ({forward}`TauCeti.WithCentralWeight.lieSubmoduleOrderIso`), since the
+centre acts by scalars; in particular it is irreducible over $`L` exactly when $`M` is irreducible
+over $`[L, L]` ({forward}`TauCeti.WithCentralWeight.isIrreducible_iff`). A map of $`[L, L]`-modules
+into an $`L`-module on whose image the centre acts through $`\zeta` is a map of $`L`-modules
+({forward}`TauCeti.WithCentralWeight.lift`).
 
-This is how highest weight theory reaches a reductive Lie algebra such as `gl n`: the Verma modules
-and their irreducible quotients over the semisimple derived ideal, with the centre acting through a
-central weight, are the corresponding modules over `L`.
+This is how highest weight theory reaches a reductive Lie algebra such as $`\operatorname{gl}(n)`:
+the Verma modules and their irreducible quotients over the semisimple derived ideal, with the centre
+acting through a central weight, are the corresponding modules over $`L`.
 
-Through the projection `TauCeti.derivedSeriesProj` onto `[L, L]` along the centre, a subalgebra
-`S` of `[L, L]` determines the subalgebra `z(L) ⊕ S` of `L`. The weight vectors and the locally
-finite vectors of `WithCentralWeight ζ M` for `z(L) ⊕ S` are those of `M` for `S`, since the
-centre acts by scalars.
+Through the projection {name}`TauCeti.derivedSeriesProj` onto $`[L, L]` along the centre, a
+subalgebra $`S` of $`[L, L]` determines the subalgebra $`z(L) \oplus S` of $`L`. The weight vectors
+and the locally finite vectors of {forward}`TauCeti.WithCentralWeight` $`\zeta` $`M` for
+$`z(L) \oplus S` are those of $`M` for $`S`, since the centre acts by scalars.
 
 ## Main definitions
 
-* `TauCeti.centralWeightRepresentation ζ`: the action of `L` on an `[L, L]`-module in which the
-  centre acts through `ζ`.
-* `TauCeti.WithCentralWeight ζ M`: an `[L, L]`-module `M` regarded as an `L`-module with central
-  weight `ζ`, and `TauCeti.WithCentralWeight.of` the identification of `M` with it.
-* `TauCeti.WithCentralWeight.lieSubmoduleOrderIso`: its `L`-submodules are the `[L, L]`-submodules
-  of `M`.
-* `TauCeti.WithCentralWeight.lift`: the `L`-module map induced by an `[L, L]`-module map on whose
-  image the centre acts through `ζ`; such maps are determined on `TauCeti.WithCentralWeight.of`
-  (`TauCeti.WithCentralWeight.hom_ext`). For a cyclic `M`, it suffices that the centre acts
-  through `ζ` on the image of a generator (`TauCeti.lie_center_apply_eq_smul_of_lieSpan_eq_top`).
+* {forward}`TauCeti.centralWeightRepresentation`: the action of $`L` on an
+  $`[L, L]`-module in which the centre acts through $`\zeta`.
+* {forward}`TauCeti.WithCentralWeight` $`\zeta` $`M`: an $`[L, L]`-module $`M` regarded as an
+  $`L`-module with central weight $`\zeta`, and {forward}`TauCeti.WithCentralWeight.of` the
+  identification of $`M` with it.
+* {forward}`TauCeti.WithCentralWeight.lieSubmoduleOrderIso`: its $`L`-submodules are the
+  $`[L, L]`-submodules of $`M`.
+* {forward}`TauCeti.WithCentralWeight.lift`: the $`L`-module map induced by an $`[L, L]`-module map
+  on whose image the centre acts through $`\zeta`; such maps are determined on
+  {forward}`TauCeti.WithCentralWeight.of` ({forward}`TauCeti.WithCentralWeight.hom_ext`). For a
+  cyclic $`M`, it suffices that the centre acts through $`\zeta` on the image of a generator
+  ({name}`TauCeti.lie_center_apply_eq_smul_of_lieSpan_eq_top`).
 
 ## Main results
 
-* `TauCeti.WithCentralWeight.exists_finset_lieSpan_eq_top_iff`: `WithCentralWeight ζ M` is
-  finitely generated over `L` exactly when `M` is finitely generated over `[L, L]`.
-* `TauCeti.WithCentralWeight.of_mem_weightSpace` and
-  `TauCeti.WithCentralWeight.mem_weightSpace_of_of_mem_weightSpace`: the weight vectors of
-  `WithCentralWeight ζ M` for `z(L) ⊕ S` are the weight vectors of `M` for `S`, with the weight
-  extended by `ζ` on the centre; `TauCeti.WithCentralWeight.iSup_weightSpace_eq_top_iff`: one is
-  the sum of its weight spaces exactly when the other is.
-* `TauCeti.WithCentralWeight.locallyFiniteSubmodule_comap_derivedSeriesProj`: the vectors of
-  `WithCentralWeight ζ M` that are locally finite for `z(L) ⊕ T` are those of `M` for `T`.
+* {forward}`TauCeti.WithCentralWeight.exists_finset_lieSpan_eq_top_iff`:
+  {forward}`TauCeti.WithCentralWeight` $`\zeta` $`M` is finitely generated over $`L` exactly when
+  $`M` is finitely generated over $`[L, L]`.
+* {forward}`TauCeti.WithCentralWeight.of_mem_weightSpace` and
+  {forward}`TauCeti.WithCentralWeight.mem_weightSpace_of_of_mem_weightSpace`: the weight vectors of
+  {forward}`TauCeti.WithCentralWeight` $`\zeta` $`M` for $`z(L) \oplus S` are the weight vectors
+  of $`M` for $`S`, with the weight extended by $`\zeta` on the centre;
+  {forward}`TauCeti.WithCentralWeight.iSup_weightSpace_eq_top_iff`: one is the sum of its weight
+  spaces exactly when the other is.
+* {forward}`TauCeti.WithCentralWeight.locallyFiniteSubmodule_comap_derivedSeriesProj`: the vectors
+  of {forward}`TauCeti.WithCentralWeight` $`\zeta` $`M` that are locally finite for
+  $`z(L) \oplus T` are those of $`M` for $`T`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §19.1.
-* S. Orlik and M. Strauch, *On Jordan–Hölder series of some locally analytic representations*,
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §19.1.
+* S. Orlik and M. Strauch, _On Jordan–Hölder series of some locally analytic representations_,
   J. Amer. Math. Soc. 28 (2015), §2.5.
 -/
 
@@ -85,9 +93,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (M) (ζ : Module.Dual K (center K L))
 
-/-- The action of a reductive Lie algebra `L` on a module `M` over its derived ideal in which the
-centre acts through the central weight `ζ`: through the splitting `L ≃ z(L) × [L, L]`, the element
-`z + d` acts by `ζ z • 1 + d`. -/
+/-- The action of a reductive Lie algebra {lean}`L` on a module {lean}`M` over its derived ideal in
+which the centre acts through the central weight {lean}`ζ`: through the splitting
+$`L \simeq z(L) \times [L, L]`, the element $`z + d` acts by $`\zeta z \cdot 1 + d`. -/
 noncomputable def centralWeightRepresentation : L →ₗ⁅K⁆ Module.End K M where
   toFun x := ζ (centerDerivedEquiv K L x).1 • 1 +
     toEnd K (derivedSeries K L 1) M (centerDerivedEquiv K L x).2
@@ -109,8 +117,8 @@ noncomputable def centralWeightRepresentation : L →ₗ⁅K⁆ Module.End K M w
       smul_add, smul_smul, mul_comm (ζ (centerDerivedEquiv K L x).1)]
     abel
 
-/-- An element of `L` acts through its central component by `ζ` and through its component in the
-derived ideal by the given action. -/
+/-- An element of {lean}`L` acts through its central component by {lean}`ζ` and through its
+component in the derived ideal by the given action. -/
 @[simp]
 theorem centralWeightRepresentation_apply (x : L) (m : M) :
     centralWeightRepresentation M ζ x m =
@@ -129,9 +137,9 @@ theorem centralWeightRepresentation_derivedSeries (d : derivedSeries K L 1) (m :
 
 end Representation
 
-/-- A module `M` over the derived ideal of a reductive Lie algebra `L`, regarded as an `L`-module
-in which the centre acts through the central weight `ζ`
-(`TauCeti.centralWeightRepresentation`). -/
+/-- A module {lean}`M` over the derived ideal of a reductive Lie algebra {lean}`L`, regarded as an
+{lean}`L`-module in which the centre acts through the central weight $`\zeta`
+({name}`TauCeti.centralWeightRepresentation`). -/
 @[expose]
 def WithCentralWeight (_ζ : Module.Dual K (center K L)) (M : Type w) : Type w :=
   M
@@ -154,32 +162,34 @@ attribute [local instance 100] LieRing.ofAssociativeRing in
 instance : LieModule K L (WithCentralWeight ζ M) :=
   LieModule.compLieHom M (centralWeightRepresentation M ζ)
 
-/-- The identification of `M` with `WithCentralWeight ζ M`. -/
+/-- The identification of {lean}`M` with {lean}`WithCentralWeight ζ M`. -/
 def of : M ≃ₗ[K] WithCentralWeight ζ M :=
   LinearEquiv.refl K M
 
-/-- `L` acts on `WithCentralWeight ζ M` through `TauCeti.centralWeightRepresentation`. -/
+/-- {lean}`L` acts on {lean}`WithCentralWeight ζ M` through
+{name}`TauCeti.centralWeightRepresentation`. -/
 theorem lie_of (x : L) (m : M) :
     ⁅x, of ζ m⁆ = of ζ (centralWeightRepresentation M ζ x m) :=
   (rfl)
 
-/-- An element `x` of `L` acts on `WithCentralWeight ζ M` by `ζ` on its central component and
-through its projection `TauCeti.derivedSeriesProj K L x` onto the derived ideal. -/
+/-- An element {lean}`x` of {lean}`L` acts on {lean}`WithCentralWeight ζ M` by {lean}`ζ` on its
+central component and through its projection {lean}`TauCeti.derivedSeriesProj K L x` onto the
+derived ideal. -/
 theorem lie_of_eq_derivedSeriesProj (x : L) (m : M) :
     ⁅x, of ζ m⁆ = of ζ (ζ (centerDerivedEquiv K L x).1 • m + ⁅derivedSeriesProj K L x, m⁆) := by
   rw [lie_of, centralWeightRepresentation_apply, derivedSeriesProj_apply]
 
-/-- The centre acts on `WithCentralWeight ζ M` through the central weight `ζ`. -/
+/-- The centre acts on {lean}`WithCentralWeight ζ M` through the central weight {lean}`ζ`. -/
 theorem lie_of_center (z : center K L) (m : M) : ⁅(z : L), of ζ m⁆ = ζ z • of ζ m := by
   rw [lie_of, centralWeightRepresentation_center, map_smul]
 
-/-- The derived ideal acts on `WithCentralWeight ζ M` through its action on `M`. -/
+/-- The derived ideal acts on {lean}`WithCentralWeight ζ M` through its action on {lean}`M`. -/
 @[simp]
 theorem lie_of_derivedSeries (d : derivedSeries K L 1) (m : M) :
     ⁅(d : L), of ζ m⁆ = of ζ ⁅d, m⁆ := by
   rw [lie_of, centralWeightRepresentation_derivedSeries]
 
-/-- The centre acts on every vector of `WithCentralWeight ζ M` through the central weight. -/
+/-- The centre acts on every vector of {lean}`WithCentralWeight ζ M` through the central weight. -/
 @[simp]
 theorem lie_center (z : center K L) (m : WithCentralWeight ζ M) : ⁅(z : L), m⁆ = ζ z • m := by
   obtain ⟨m, rfl⟩ := (of ζ).surjective m
@@ -187,9 +197,9 @@ theorem lie_center (z : center K L) (m : WithCentralWeight ζ M) : ⁅(z : L), m
 
 /-! ### Submodules -/
 
-/-- **The `L`-submodules of `WithCentralWeight ζ M` are the `[L, L]`-submodules of `M`**, through
-`TauCeti.WithCentralWeight.of`: the centre acts by scalars, and the centre and the derived ideal
-span `L`. -/
+/-- *The {lean}`L`-submodules of {lean}`WithCentralWeight ζ M` are the $`[L, L]`-submodules of
+{lean}`M`*, through {name}`TauCeti.WithCentralWeight.of`: the centre acts by scalars, and the centre
+and the derived ideal span {lean}`L`. -/
 def lieSubmoduleOrderIso :
     LieSubmodule K (derivedSeries K L 1) M ≃o LieSubmodule K L (WithCentralWeight ζ M) where
   toFun N :=
@@ -230,7 +240,8 @@ theorem mem_lieSubmoduleOrderIso_symm_iff {P : LieSubmodule K L (WithCentralWeig
     m ∈ (lieSubmoduleOrderIso ζ).symm P ↔ of ζ m ∈ P :=
   Iff.rfl
 
-/-- The `L`-submodule generated by a set is the image of the `[L, L]`-submodule it generates. -/
+/-- The {lean}`L`-submodule generated by a set is the image of the $`[L, L]`-submodule it generates.
+-/
 theorem lieSubmoduleOrderIso_lieSpan (s : Set M) :
     lieSubmoduleOrderIso ζ (LieSubmodule.lieSpan K (derivedSeries K L 1) s) =
       LieSubmodule.lieSpan K L (of ζ '' s) := by
@@ -243,15 +254,15 @@ theorem lieSubmoduleOrderIso_lieSpan (s : Set M) :
     rintro _ ⟨m, hm, rfl⟩
     exact (of_mem_lieSubmoduleOrderIso_iff ζ).mpr (LieSubmodule.subset_lieSpan hm)
 
-/-- A vector generates `WithCentralWeight ζ M` over `L` exactly when it generates `M` over the
-derived ideal. -/
+/-- A vector generates {lean}`WithCentralWeight ζ M` over {lean}`L` exactly when it generates
+{lean}`M` over the derived ideal. -/
 theorem lieSpan_of_eq_top_iff {m : M} :
     LieSubmodule.lieSpan K L {of ζ m} = ⊤ ↔
       LieSubmodule.lieSpan K (derivedSeries K L 1) {m} = ⊤ := by
   rw [← Set.image_singleton, ← lieSubmoduleOrderIso_lieSpan, map_eq_top_iff]
 
-/-- **`WithCentralWeight ζ M` is finitely generated over `L` exactly when `M` is finitely generated
-over the derived ideal.** -/
+/-- *{lean}`WithCentralWeight ζ M` is finitely generated over {lean}`L` exactly when {lean}`M` is
+finitely generated over the derived ideal.* -/
 theorem exists_finset_lieSpan_eq_top_iff :
     (∃ s : Finset (WithCentralWeight ζ M),
         LieSubmodule.lieSpan K L (s : Set (WithCentralWeight ζ M)) = ⊤) ↔
@@ -264,8 +275,8 @@ theorem exists_finset_lieSpan_eq_top_iff :
   · rw [Finset.coe_map, Equiv.coe_toEmbedding, LinearEquiv.coe_toEquiv,
       ← lieSubmoduleOrderIso_lieSpan, hs, map_top]
 
-/-- **`WithCentralWeight ζ M` is irreducible over `L` exactly when `M` is irreducible over the
-derived ideal.** -/
+/-- *{lean}`WithCentralWeight ζ M` is irreducible over {lean}`L` exactly when {lean}`M` is
+irreducible over the derived ideal.* -/
 theorem isIrreducible_iff :
     LieModule.IsIrreducible K L (WithCentralWeight ζ M) ↔
       LieModule.IsIrreducible K (derivedSeries K L 1) M :=
@@ -281,9 +292,9 @@ section Subalgebra
 
 variable {S T : LieSubalgebra K (derivedSeries K L 1)}
 
-/-- **Weight vectors of `M` are weight vectors of `WithCentralWeight ζ M`.** A weight vector of
-weight `ψ` for `S` is a weight vector for `z(L) ⊕ S`, of weight `ζ` on the centre and `ψ` on
-`S`. -/
+/-- *Weight vectors of {lean}`M` are weight vectors of {lean}`WithCentralWeight ζ M`.* A weight
+vector of weight {lean}`ψ` for {lean}`S` is a weight vector for $`z(L) \oplus S`, of weight
+{lean}`ζ` on the centre and {lean}`ψ` on {lean}`S`. -/
 theorem of_mem_weightSpace {ψ : S → K} {m : M} (hm : m ∈ weightSpace M ψ) :
     of ζ m ∈ weightSpace (WithCentralWeight ζ M)
       fun x : S.comap (derivedSeriesProj K L) ↦
@@ -295,8 +306,9 @@ theorem of_mem_weightSpace {ψ : S → K} {m : M} (hm : m ∈ weightSpace M ψ) 
   rw [LieSubalgebra.coe_bracket_of_module, lie_of_eq_derivedSeriesProj, hx, add_smul, map_add,
     map_smul, map_smul]
 
-/-- **Weight vectors of `WithCentralWeight ζ M` are weight vectors of `M`.** A weight vector of
-weight `χ` for `z(L) ⊕ S` is a weight vector for `S`, of the restriction of `χ` to `S`. -/
+/-- *Weight vectors of {lean}`WithCentralWeight ζ M` are weight vectors of {lean}`M`.* A weight
+vector of weight {lean}`χ` for $`z(L) \oplus S` is a weight vector for {lean}`S`, of the restriction
+of {lean}`χ` to {lean}`S`. -/
 theorem mem_weightSpace_of_of_mem_weightSpace {χ : S.comap (derivedSeriesProj K L) → K} {m : M}
     (hm : of ζ m ∈ weightSpace (WithCentralWeight ζ M) χ) :
     m ∈ weightSpace M fun s : S ↦ χ ⟨s, coe_mem_comap_derivedSeriesProj_iff.2 s.property⟩ := by
@@ -308,8 +320,8 @@ theorem mem_weightSpace_of_of_mem_weightSpace {χ : S.comap (derivedSeriesProj K
   rw [LieSubalgebra.coe_bracket_of_module]
   exact (of ζ).injective hs
 
-/-- **`WithCentralWeight ζ M` is the sum of its weight spaces for `z(L) ⊕ S` exactly when `M` is
-the sum of its weight spaces for `S`.** -/
+/-- *{lean}`WithCentralWeight ζ M` is the sum of its weight spaces for $`z(L) \oplus S` exactly when
+{lean}`M` is the sum of its weight spaces for {lean}`S`.* -/
 theorem iSup_weightSpace_eq_top_iff :
     ⨆ χ : S.comap (derivedSeriesProj K L) → K, weightSpace (WithCentralWeight ζ M) χ = ⊤ ↔
       ⨆ ψ : S → K, weightSpace M ψ = ⊤ := by
@@ -333,9 +345,9 @@ theorem iSup_weightSpace_eq_top_iff :
 
 /-! ### Locally finite vectors -/
 
-/-- **A vector of `WithCentralWeight ζ M` is locally finite for `z(L) ⊕ T` exactly when it is
-locally finite in `M` for `T`**: the centre acts by scalars, so a subspace is stable under
-`z(L) ⊕ T` exactly when it is stable under `T`. -/
+/-- *A vector of {lean}`WithCentralWeight ζ M` is locally finite for $`z(L) \oplus T` exactly when
+it is locally finite in {lean}`M` for {lean}`T`*: the centre acts by scalars, so a subspace is
+stable under $`z(L) \oplus T` exactly when it is stable under {lean}`T`. -/
 theorem of_mem_locallyFiniteSubmodule_iff {m : M} :
     of ζ m ∈ locallyFiniteSubmodule K (WithCentralWeight ζ M)
         (T.comap (derivedSeriesProj K L) : Set L) ↔
@@ -354,8 +366,8 @@ theorem of_mem_locallyFiniteSubmodule_iff {m : M} :
     rw [LinearEquiv.coe_toLinearMap, lie_of_eq_derivedSeriesProj]
     exact ⟨_, N.add_mem (N.smul_mem _ hu) (hst _ hx u hu), rfl⟩
 
-/-- **The locally finite vectors of `WithCentralWeight ζ M` for `z(L) ⊕ T` are those of `M` for
-`T`.** -/
+/-- *The locally finite vectors of {lean}`WithCentralWeight ζ M` for $`z(L) \oplus T` are those of
+{lean}`M` for {lean}`T`.* -/
 theorem locallyFiniteSubmodule_comap_derivedSeriesProj :
     locallyFiniteSubmodule K (WithCentralWeight ζ M) (T.comap (derivedSeriesProj K L) : Set L) =
       lieSubmoduleOrderIso ζ (locallyFiniteSubmodule K M (T : Set (derivedSeries K L 1))) := by
@@ -365,13 +377,13 @@ theorem locallyFiniteSubmodule_comap_derivedSeriesProj :
 
 end Subalgebra
 
-/-! ### Maps out of `WithCentralWeight ζ M` -/
+/-! ### Maps out of {lean}`WithCentralWeight ζ M` -/
 
 variable {N : Type w'} [AddCommGroup N] [Module K N] [LieRingModule L N]
 
-/-- **Maps out of `WithCentralWeight ζ M`.** A map of `[L, L]`-modules from `M` to an `L`-module
-`N`, on whose image the centre acts through `ζ`, is a map of `L`-modules from
-`WithCentralWeight ζ M`. -/
+/-- *Maps out of {lean}`WithCentralWeight ζ M`.* A map of $`[L, L]`-modules from {lean}`M` to an
+{lean}`L`-module {lean}`N`, on whose image the centre acts through {lean}`ζ`, is a map of
+{lean}`L`-modules from {lean}`WithCentralWeight ζ M`. -/
 def lift (f : M →ₗ⁅K,derivedSeries K L 1⁆ N)
     (hf : ∀ (z : center K L) (m : M), ⁅(z : L), f m⁆ = ζ z • f m) :
     WithCentralWeight ζ M →ₗ⁅K,L⁆ N where
@@ -394,8 +406,8 @@ theorem lift_of (f : M →ₗ⁅K,derivedSeries K L 1⁆ N)
   (rfl)
 
 variable {ζ} in
-/-- Maps of `L`-modules out of `WithCentralWeight ζ M` are determined by their values on
-`TauCeti.WithCentralWeight.of`. -/
+/-- Maps of {lean}`L`-modules out of {lean}`WithCentralWeight ζ M` are determined by their values on
+{name}`TauCeti.WithCentralWeight.of`. -/
 @[ext]
 theorem hom_ext {f g : WithCentralWeight ζ M →ₗ⁅K,L⁆ N} (h : ∀ m : M, f (of ζ m) = g (of ζ m)) :
     f = g :=
@@ -406,8 +418,8 @@ theorem hom_ext {f g : WithCentralWeight ζ M →ₗ⁅K,L⁆ N} (h : ∀ m : M,
 variable {M' : Type w'} [AddCommGroup M'] [Module K M'] [LieRingModule (derivedSeries K L 1) M']
   [LieModule K (derivedSeries K L 1) M']
 
-/-- A map of `[L, L]`-modules is a map of `L`-modules between the modules with central weight
-`ζ`. -/
+/-- A map of $`[L, L]`-modules is a map of {lean}`L`-modules between the modules with central weight
+{lean}`ζ`. -/
 def map (f : M →ₗ⁅K,derivedSeries K L 1⁆ M') :
     WithCentralWeight ζ M →ₗ⁅K,L⁆ WithCentralWeight ζ M' where
   __ := (of (M := M') ζ).toLinearMap.comp ((f : M →ₗ[K] M').comp (of (M := M) ζ).symm.toLinearMap)
@@ -420,7 +432,7 @@ theorem map_of (f : M →ₗ⁅K,derivedSeries K L 1⁆ M') (m : M) :
     map ζ f (of ζ m) = of ζ (f m) :=
   (rfl)
 
-/-- The kernel of `TauCeti.WithCentralWeight.map ζ f` is the kernel of `f`. -/
+/-- The kernel of {lean}`TauCeti.WithCentralWeight.map ζ f` is the kernel of {lean}`f`. -/
 @[simp]
 theorem ker_map (f : M →ₗ⁅K,derivedSeries K L 1⁆ M') :
     (map ζ f).ker = lieSubmoduleOrderIso ζ f.ker := by
@@ -428,7 +440,7 @@ theorem ker_map (f : M →ₗ⁅K,derivedSeries K L 1⁆ M') :
   obtain ⟨m, rfl⟩ := (of ζ).surjective w
   simp
 
-/-- `TauCeti.WithCentralWeight.map ζ f` is surjective when `f` is. -/
+/-- {lean}`TauCeti.WithCentralWeight.map ζ f` is surjective when {lean}`f` is. -/
 theorem map_surjective {f : M →ₗ⁅K,derivedSeries K L 1⁆ M'} (hf : Function.Surjective f) :
     Function.Surjective (map ζ f) := by
   intro w

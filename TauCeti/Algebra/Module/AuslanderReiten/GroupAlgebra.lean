@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Algebra.Module.AuslanderReiten.Transpose
 public import TauCeti.Algebra.MonoidAlgebra.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander--Reiten transpose over a finite group algebra
 
-The symmetric Frobenius duality for a finite group algebra rewrites the transpose of a
-presentation arrow using ordinary base-ring duals. Concretely, the cokernel of
-`Hom_{R[G]}(f, R[G])` is the quotient of `Hom_R(P₁, R)` by contragredient precomposition with `f`.
-This is the algebraic bridge between a transpose over `ℤ_p[G]` and the Pontryagin-dual
-description of its `Ext¹` group.
+The symmetric Frobenius duality for a finite group algebra rewrites the transpose of a presentation
+arrow using ordinary base-ring duals. Concretely, the cokernel of
+$`\operatorname{Hom}_{R[G]}(f, R[G])` is the quotient of $`\operatorname{Hom}_R(P_1, R)` by
+contragredient precomposition with $`f`. This is the algebraic bridge between a transpose over
+$`\mathbb{Z}_p[G]` and the Pontryagin-dual description of its $`\operatorname{Ext}^1` group.
 
 ## Main definitions
 
-* `TauCeti.AuslanderReitenTranspose.groupAlgebraDualEquiv`: the transpose, expressed as a quotient
-  of an ordinary base-ring dual.
+* {forward}`TauCeti.AuslanderReitenTranspose.groupAlgebraDualEquiv`: the transpose, expressed as a
+  quotient of an ordinary base-ring dual.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Grundlehren 323,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Grundlehren 323,
   Springer (2008), (5.4.11) and (5.6.9).
 -/
 
@@ -40,7 +43,7 @@ variable {R G P₀ P₁ : Type*} [CommRing R] [Group G] [Finite G]
   [AddCommMonoid P₁] [Module (MonoidAlgebra R G) P₁] [Module R P₁]
   [IsScalarTower R (MonoidAlgebra R G) P₁]
 
-/-- Over a finite group algebra, the transpose of `f` is the cokernel of ordinary
+/-- Over a finite group algebra, the transpose of {lean}`f` is the cokernel of ordinary
 base-ring-dual precomposition with its contragredient action. -/
 noncomputable def groupAlgebraDualEquiv (f : P₁ →ₗ[MonoidAlgebra R G] P₀) :
     AuslanderReitenTranspose f ≃ₗ[(MonoidAlgebra R G)ᵐᵒᵖ]
@@ -48,7 +51,7 @@ noncomputable def groupAlgebraDualEquiv (f : P₁ →ₗ[MonoidAlgebra R G] P₀
   quotientEquiv f _ (MonoidAlgebra.dualLinearEquiv (G := G) (M := P₁))
     (LinearMap.map_range_lcomp_dualLinearEquiv f)
 
-/-- `groupAlgebraDualEquiv` sends a group-algebra functional to the class of its
+/-- {name}`groupAlgebraDualEquiv` sends a group-algebra functional to the class of its
 coefficient-at-one functional. -/
 @[simp]
 theorem groupAlgebraDualEquiv_mk (f : P₁ →ₗ[MonoidAlgebra R G] P₀)
@@ -57,8 +60,8 @@ theorem groupAlgebraDualEquiv_mk (f : P₁ →ₗ[MonoidAlgebra R G] P₀)
       Submodule.Quotient.mk (MonoidAlgebra.dualLinearEquiv φ) :=
   quotientEquiv_mk f _ _ _ φ
 
-/-- The inverse of `groupAlgebraDualEquiv` sends the class of a base-ring functional to the class
-of the corresponding group-algebra functional. -/
+/-- The inverse of {name}`groupAlgebraDualEquiv` sends the class of a base-ring functional to the
+class of the corresponding group-algebra functional. -/
 @[simp]
 theorem groupAlgebraDualEquiv_symm_mk (f : P₁ →ₗ[MonoidAlgebra R G] P₀)
     (ψ : Module.Dual R P₁) :

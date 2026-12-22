@@ -13,64 +13,70 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear recurrences with variable coefficients
 
-Two solutions of a first-order recurrence `a k * t (k + 1) = b k * t k` with `a k ≠ 0` for
-large `k` are eventually proportional. This file mainly collects elementary facts about the
+Two solutions of a first-order recurrence $`a(k) \cdot t(k + 1) = b(k) \cdot t(k)` with $`a k \ne 0`
+for large $`k` are eventually proportional. This file mainly collects elementary facts about the
 second-order linear difference equation
 
-  `w (n + 2) + f n * w (n + 1) + g n * w n = 0`
+  $`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0`
 
-with arbitrary coefficient sequences `f` and `g`, phrased through the Casoratian
-`w n * v (n + 1) - w (n + 1) * v n` of two solutions `w` and `v`. Each step multiplies the
-Casoratian by `g n`, a vanishing Casoratian makes two solutions proportional, and when `g`
-vanishes nowhere a solution for large `n` extends backwards to a solution for all `n`.
+with arbitrary coefficient sequences $`f` and $`g`, phrased through the Casoratian
+$`w(n) \cdot v(n + 1) - w(n + 1) \cdot v(n)` of two solutions $`w` and $`v`. Each step multiplies
+the Casoratian by $`g(n)`, a vanishing Casoratian makes two solutions proportional, and when $`g`
+vanishes nowhere a solution for large $`n` extends backwards to a solution for all $`n`.
 
-For the two-sided recurrence `y (n + 1) + y (n - 1) = β n * y n`, `n ∈ ℤ`, the Casoratian is
-constant, so two solutions that tend to zero at `+∞` are proportional.
+For the two-sided recurrence $`y(n + 1) + y(n - 1) = \beta(n) \cdot y(n)`, $`n \in \mathbb{Z}`, the
+Casoratian is constant, so two solutions that tend to zero at $`+\infty` are proportional.
 
-It also introduces the predicate `TauCeti.IsRecurrenceSolution a b y` for the three-term
-recurrence in continued-fraction form `y(n + 1) = bₙ y(n) + aₙ y(n - 1)` (`n ≥ 1`), with 1-indexed
-coefficients, and its elementary API.
+It also introduces the predicate {forward}`TauCeti.IsRecurrenceSolution` $`a` $`b` $`y` for the
+three-term recurrence in continued-fraction form $`y(n + 1) = b_n y(n) + a_n y(n - 1)` ($`n \ge 1`),
+with 1-indexed coefficients, and its elementary API.
 
-The majorant-step estimate is adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), `DLMF/Heun/LocalSeries.lean` (`majorant_step`). The
-proportionality of two solutions of the two-sided recurrence that tend to zero is adapted from
-`DLMF/Mathieu/SecondSolutions/Ince.lean` of the same library.
+The majorant-step estimate is adapted from B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), DLMF/Heun/LocalSeries.lean (its majorant-step
+lemma). The proportionality of two solutions of the two-sided recurrence that tend to zero is
+adapted from DLMF/Mathieu/SecondSolutions/Ince.lean of the same library.
 
 ## Main definitions
 
-* `TauCeti.IsRecurrenceSolution a b y` — `y` solves `y(n + 1) = bₙ y(n) + aₙ y(n - 1)` (`n ≥ 1`).
+* {forward}`TauCeti.IsRecurrenceSolution` $`a` $`b` $`y` — $`y` solves
+  $`y(n + 1) = b_n y(n) + a_n y(n - 1)` ($`n \ge 1`).
 
 ## Main results
 
-* `TauCeti.eventually_forall_ge_mul_eq_mul_of_mul_eq_mul` — two solutions `s`, `t` of the
-  first-order recurrence `aₖ x(k + 1) = bₖ x(k)`, with `aₖ ≠ 0` for large `k`, satisfy
-  `t(N) s(k) = s(N) t(k)` for all `k ≥ N`, for every large `N`.
-* `TauCeti.max_mul_norm_sub_le_of_eq_mul_add_mul` — a weighted maximum of the norm and first
-  difference grows by at most `r` in a recurrence step close to one with roots `1` and `μ`.
+* {forward}`TauCeti.eventually_forall_ge_mul_eq_mul_of_mul_eq_mul` — two solutions $`s`, $`t` of the
+  first-order recurrence $`a_k x(k + 1) = b_k x(k)`, with $`a_k \ne 0` for large $`k`, satisfy
+  $`t(N) s(k) = s(N) t(k)` for all $`k \ge N`, for every large $`N`.
+* {forward}`TauCeti.max_mul_norm_sub_le_of_eq_mul_add_mul` — a weighted maximum of the norm and
+  first difference grows by at most $`r` in a recurrence step close to one with roots $`1` and
+  $`\mu`.
 
-* `TauCeti.casoratian_add_one_of_difference_eq_zero` — for two solutions of
-  `w(n + 2) + fₙ w(n + 1) + gₙ w(n) = 0`, each step multiplies the Casoratian by `gₙ`.
-* `TauCeti.norm_casoratian_add_le_of_difference_eq_zero` — if moreover `‖gₙ‖ ≤ γ` for `n ≥ n₁`,
-  the Casoratian at `n₁ + k` is at most `γᵏ` times its value at `n₁`.
-* `TauCeti.exists_eventuallyEq_const_mul_of_casoratian` — if `w₁` is eventually nonzero and the
-  Casoratian of `w₁` and `w` eventually vanishes, then `w` is eventually a constant multiple
-  of `w₁`.
-* `TauCeti.exists_difference_solution_eventuallyEq` — if `g` vanishes nowhere, a solution of
-  `w(n + 2) + fₙ w(n + 1) + gₙ w(n) = 0` for large `n` agrees for large `n` with a solution for
-  all `n`.
-* `TauCeti.eq_zero_of_add_eq_mul_of_eq_zero` — a solution of `y(n + 1) + y(n - 1) = βₙ y(n)`,
-  `n ∈ ℤ`, with two consecutive zeros vanishes.
-* `TauCeti.exists_eq_smul_of_add_eq_mul_of_tendsto_zero` — two solutions of that recurrence that
-  tend to zero at `+∞` are proportional.
-* `TauCeti.IsRecurrenceSolution.add`, `TauCeti.IsRecurrenceSolution.smul`,
-  `TauCeti.IsRecurrenceSolution.neg`, `TauCeti.IsRecurrenceSolution.sub` — solutions are closed
-  under sums, scalar multiples, negation and differences.
-* `TauCeti.IsRecurrenceSolution.eq_zero_of_zero_of_one` — a solution vanishing at `0` and `1`
-  vanishes.
+* {forward}`TauCeti.casoratian_add_one_of_difference_eq_zero` — for two solutions of
+  $`w(n + 2) + f_n w(n + 1) + g_n w(n) = 0`, each step multiplies the Casoratian by $`g_n`.
+* {forward}`TauCeti.norm_casoratian_add_le_of_difference_eq_zero` — if moreover
+  $`\|g_n\| \le \gamma` for $`n \ge n_1`, the Casoratian at $`n_1 + k` is at most $`\gamma^k` times
+  its value at $`n_1`.
+* {forward}`TauCeti.exists_eventuallyEq_const_mul_of_casoratian` — if $`w_1` is eventually nonzero
+  and the Casoratian of $`w_1` and $`w` eventually vanishes, then $`w` is eventually a constant
+  multiple of $`w_1`.
+* {forward}`TauCeti.exists_difference_solution_eventuallyEq` — if $`g` vanishes nowhere, a solution
+  of $`w(n + 2) + f_n w(n + 1) + g_n w(n) = 0` for large $`n` agrees for large $`n` with a solution
+  for all $`n`.
+* {forward}`TauCeti.eq_zero_of_add_eq_mul_of_eq_zero` — a solution of
+  $`y(n + 1) + y(n - 1) = \beta_n y(n)`, $`n \in \mathbb{Z}`, with two consecutive zeros vanishes.
+* {forward}`TauCeti.exists_eq_smul_of_add_eq_mul_of_tendsto_zero` — two solutions of that recurrence
+  that tend to zero at $`+\infty` are proportional.
+* {forward}`TauCeti.IsRecurrenceSolution.add`, {forward}`TauCeti.IsRecurrenceSolution.smul`,
+  {forward}`TauCeti.IsRecurrenceSolution.neg`, {forward}`TauCeti.IsRecurrenceSolution.sub` —
+  solutions are closed under sums, scalar multiples, negation and differences.
+* {forward}`TauCeti.IsRecurrenceSolution.eq_zero_of_zero_of_one` — a solution vanishing at $`0` and
+  $`1` vanishes.
 -/
 
 public section
@@ -80,9 +86,10 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **A majorant step for a second-order recurrence.** If `c₂ = A * c₁ + B * c₀`,
-`A + B` is close to `1`, and `B` is close to `-μ`, the weighted maximum of the norm and first
-difference grows by at most `r`, provided `‖μ‖ + ε ≤ r` and `1 + η * (‖μ‖ + ε) ≤ r`. -/
+/-- *A majorant step for a second-order recurrence.* If $`c_2 = A \cdot c_1 + B \cdot c_0`, $`A + B`
+is close to $`1`, and {lean}`B` is close to $`-\mu`, the weighted maximum of the norm and first
+difference grows by at most {lean}`r`, provided $`\|\mu\| + \varepsilon \le r` and
+$`1 + \eta \cdot (\|\mu\| + \varepsilon) \le r`. -/
 theorem max_mul_norm_sub_le_of_eq_mul_add_mul {K : Type*} [SeminormedRing K]
     {A B μ c₀ c₁ c₂ : K} {η ε r : ℝ} (hη : 0 ≤ η)
     (hr₁ : ‖μ‖ + ε ≤ r) (hr₂ : 1 + η * (‖μ‖ + ε) ≤ r)
@@ -119,9 +126,10 @@ theorem max_mul_norm_sub_le_of_eq_mul_add_mul {K : Type*} [SeminormedRing K]
 
 /-! ### First-order recurrences -/
 
-/-- **Solutions of a first-order recurrence are proportional.** If `s` and `t` both satisfy
-`a k * x (k + 1) = b k * x k` for large `k`, and `a k ≠ 0` for large `k`, then for every large
-`N` the ratio `s / t` is frozen from `N` on: `t N * s k = s N * t k` for every `k ≥ N`. -/
+/-- *Solutions of a first-order recurrence are proportional.* If {lean}`s` and {lean}`t` both
+satisfy $`a(k) \cdot x(k + 1) = b(k) \cdot x(k)` for large $`k`, and $`a k \ne 0` for large $`k`,
+then for every large $`N` the ratio $`s / t` is frozen from $`N` on:
+$`t(N) \cdot s(k) = s(N) \cdot t(k)` for every $`k \ge N`. -/
 theorem eventually_forall_ge_mul_eq_mul_of_mul_eq_mul {M : Type*} [CommMonoidWithZero M]
     [IsLeftCancelMulZero M] {a b s t : ℕ → M} (ha : ∀ᶠ k in atTop, a k ≠ 0)
     (hs : ∀ᶠ k in atTop, a k * s (k + 1) = b k * s k)
@@ -141,9 +149,10 @@ theorem eventually_forall_ge_mul_eq_mul_of_mul_eq_mul {M : Type*} [CommMonoidWit
 
 /-! ### The Casoratian of two solutions -/
 
-/-- **One step of the Casoratian.** If `w` and `v` both satisfy
-`y (n + 2) + f n * y (n + 1) + g n * y n = 0` at `n`, then their Casoratian
-`w n * v (n + 1) - w (n + 1) * v n` is multiplied by `g n` from `n` to `n + 1`. -/
+/-- *One step of the Casoratian.* If {lean}`w` and {lean}`v` both satisfy
+$`y(n + 2) + f(n) \cdot y(n + 1) + g(n) \cdot y(n) = 0` at {lean}`n`, then their Casoratian
+{lean}`w n * v (n + 1) - w (n + 1) * v n` is multiplied by {lean}`g n` from {lean}`n` to $`n + 1`.
+-/
 theorem casoratian_add_one_of_difference_eq_zero {R : Type*} [CommRing R] {f g w v : ℕ → R}
     {n : ℕ} (hw : w (n + 2) + f n * w (n + 1) + g n * w n = 0)
     (hv : v (n + 2) + f n * v (n + 1) + g n * v n = 0) :
@@ -151,10 +160,10 @@ theorem casoratian_add_one_of_difference_eq_zero {R : Type*} [CommRing R] {f g w
       g n * (w n * v (n + 1) - w (n + 1) * v n) := by
   linear_combination w (n + 1) * hv - v (n + 1) * hw
 
-/-- **Geometric bound on the Casoratian.** If `w` and `v` both satisfy
-`y (n + 2) + f n * y (n + 1) + g n * y n = 0` for `n ≥ n₁`, where `‖g n‖ ≤ γ`, then their
-Casoratian `w n * v (n + 1) - w (n + 1) * v n` at `n₁ + k` is at most `γ ^ k` times its value
-at `n₁`. -/
+/-- *Geometric bound on the Casoratian.* If {lean}`w` and {lean}`v` both satisfy
+$`y(n + 2) + f(n) \cdot y(n + 1) + g(n) \cdot y(n) = 0` for $`n \ge n_1`, where
+$`\|g n\| \le \gamma`, then their Casoratian $`w(n) \cdot v(n + 1) - w(n + 1) \cdot v(n)` at
+$`n_1 + k` is at most $`\gamma^k` times its value at {lean}`n₁`. -/
 theorem norm_casoratian_add_le_of_difference_eq_zero {R : Type*} [SeminormedCommRing R]
     {f g w v : ℕ → R} {γ : ℝ} {n₁ : ℕ}
     (hw : ∀ n, n₁ ≤ n → w (n + 2) + f n * w (n + 1) + g n * w n = 0)
@@ -177,8 +186,9 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- If `w₁` is eventually nonzero and the Casoratian `w₁ n * w (n + 1) - w₁ (n + 1) * w n`
-eventually vanishes, then `w` is eventually a constant multiple of `w₁`. -/
+/-- If {lean}`w₁` is eventually nonzero and the Casoratian
+$`w_1(n) \cdot w(n + 1) - w_1(n + 1) \cdot w(n)` eventually vanishes, then {lean}`w` is eventually a
+constant multiple of {lean}`w₁`. -/
 theorem exists_eventuallyEq_const_mul_of_casoratian {w₁ w : ℕ → K}
     (hw₁0 : ∀ᶠ n in atTop, w₁ n ≠ 0)
     (hC : ∀ᶠ n in atTop, w₁ n * w (n + 1) - w₁ (n + 1) * w n = 0) :
@@ -196,9 +206,9 @@ theorem exists_eventuallyEq_const_mul_of_casoratian {w₁ w : ℕ → K}
     rw [← add_assoc]
     exact mul_left_cancel₀ h₀ (by linear_combination hC0)
 
-/-- **Extension of a solution backwards.** If `g` vanishes nowhere, a solution of
-`w (n + 2) + f n * w (n + 1) + g n * w n = 0` for large `n` agrees for large `n` with a solution
-for all `n`. -/
+/-- *Extension of a solution backwards.* If {lean}`g` vanishes nowhere, a solution of
+$`w(n + 2) + f(n) \cdot w(n + 1) + g(n) \cdot w(n) = 0` for large $`n` agrees for large $`n` with a
+solution for all $`n`. -/
 theorem exists_difference_solution_eventuallyEq {f g w : ℕ → K}
     (hg : ∀ n, g n ≠ 0) (hw : ∀ᶠ n in atTop, w (n + 2) + f n * w (n + 1) + g n * w n = 0) :
     ∃ w' : ℕ → K, (∀ n, w' (n + 2) + f n * w' (n + 1) + g n * w' n = 0) ∧ w' =ᶠ[atTop] w := by
@@ -223,10 +233,10 @@ theorem exists_difference_solution_eventuallyEq {f g w : ℕ → K}
 
 end Field
 
-/-! ### Two-sided recurrences `y(n + 1) + y(n - 1) = βₙ y(n)`, `n ∈ ℤ` -/
+/-! ### Two-sided recurrences $`y(n + 1) + y(n - 1) = \beta_n y(n)`, $`n \in \mathbb{Z}` -/
 
-/-- A solution `u : ℤ → R` of `y (n + 1) + y (n - 1) = β n * y n` with two consecutive zeros
-vanishes. -/
+/-- A solution $`u : \mathbb{Z} \to R` of $`y(n + 1) + y(n - 1) = \beta(n) \cdot y(n)` with two
+consecutive zeros vanishes. -/
 theorem eq_zero_of_add_eq_mul_of_eq_zero {R : Type*} [NonUnitalNonAssocSemiring R]
     {β u : ℤ → R} (hu : ∀ n, u (n + 1) + u (n - 1) = β n * u n) {m : ℤ} (h₀ : u m = 0)
     (h₁ : u (m + 1) = 0) : u = 0 := by
@@ -246,10 +256,10 @@ theorem eq_zero_of_add_eq_mul_of_eq_zero {R : Type*} [NonUnitalNonAssocSemiring 
   funext n
   simpa using (key (n - m)).1
 
-/-- **Solutions that tend to zero are proportional.** If `u ≠ 0` and `v` solve the two-sided
-recurrence `y (n + 1) + y (n - 1) = β n * y n`, `n ∈ ℤ`, and both tend to `0` at `+∞`, then `v` is a
-constant multiple of `u`: their Casoratian `u n * v (n + 1) - u (n + 1) * v n` does not depend
-on `n`. -/
+/-- *Solutions that tend to zero are proportional.* If $`u \ne 0` and {lean}`v` solve the two-sided
+recurrence $`y(n + 1) + y(n - 1) = \beta(n) \cdot y(n)`, $`n \in \mathbb{Z}`, and both tend to $`0`
+at $`+\infty`, then {lean}`v` is a constant multiple of {lean}`u`: their Casoratian
+$`u(n) \cdot v(n + 1) - u(n + 1) \cdot v(n)` does not depend on $`n`. -/
 theorem exists_eq_smul_of_add_eq_mul_of_tendsto_zero {K : Type*} [Field K] [TopologicalSpace K]
     [ContinuousMul K] [ContinuousSub K] [T2Space K] {β u v : ℤ → K}
     (hu : ∀ n, u (n + 1) + u (n - 1) = β n * u n) (hv : ∀ n, v (n + 1) + v (n - 1) = β n * v n)
@@ -283,22 +293,23 @@ theorem exists_eq_smul_of_add_eq_mul_of_tendsto_zero {K : Type*} [Field K] [Topo
     field_simp
     linear_combination h
 
-/-! ### The three-term recurrence `y(n + 1) = bₙ y(n) + aₙ y(n - 1)` -/
+/-! ### The three-term recurrence $`y(n + 1) = b_n y(n) + a_n y(n - 1)` -/
 
 section Recurrence
 
 variable {K : Type*}
 
-/-- `y` solves the three-term recurrence `y(n + 1) = bₙ y(n) + aₙ y(n - 1)` for `n ≥ 1`. -/
+/-- {lean}`y` solves the three-term recurrence $`y(n + 1) = b_n y(n) + a_n y(n - 1)` for $`n \ge 1`.
+-/
 def IsRecurrenceSolution [Add K] [Mul K] (a b y : ℕ → K) : Prop :=
   ∀ n, 1 ≤ n → y (n + 1) = b n * y n + a n * y (n - 1)
 
-/-- Unfolding `IsRecurrenceSolution`. -/
+/-- Unfolding {name}`IsRecurrenceSolution`. -/
 theorem isRecurrenceSolution_iff [Add K] [Mul K] {a b y : ℕ → K} :
     IsRecurrenceSolution a b y ↔ ∀ n, 1 ≤ n → y (n + 1) = b n * y n + a n * y (n - 1) :=
   Iff.rfl
 
-/-- The recurrence step `y(n + 1) = bₙ y(n) + aₙ y(n - 1)` of a solution, for `n ≥ 1`. -/
+/-- The recurrence step $`y(n + 1) = b_n y(n) + a_n y(n - 1)` of a solution, for $`n \ge 1`. -/
 theorem IsRecurrenceSolution.eq [Add K] [Mul K] {a b y : ℕ → K} (hy : IsRecurrenceSolution a b y)
     {n : ℕ} (hn : 1 ≤ n) : y (n + 1) = b n * y n + a n * y (n - 1) :=
   hy n hn
@@ -339,7 +350,7 @@ theorem IsRecurrenceSolution.sub [NonUnitalNonAssocRing K] {a b f u : ℕ → K}
   rw [sub_eq_add_neg]
   exact hf.add hu.neg
 
-/-- A solution vanishing at `0` and `1` vanishes identically. -/
+/-- A solution vanishing at $`0` and $`1` vanishes identically. -/
 theorem IsRecurrenceSolution.eq_zero_of_zero_of_one [NonUnitalNonAssocSemiring K]
     {a b y : ℕ → K} (hy : IsRecurrenceSolution a b y) (h0 : y 0 = 0) (h1 : y 1 = 0) : y = 0 := by
   funext n

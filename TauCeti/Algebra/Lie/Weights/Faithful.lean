@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Algebra.Lie.Weights.IsSimple
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfulness is detected on a Cartan subalgebra
 
-Let `L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
-characteristic zero and let `H` be a splitting Cartan subalgebra. This file proves that an
-`L`-module is faithful as soon as `H` acts faithfully on it.
+Let $`L` be a finite-dimensional Lie algebra with non-degenerate Killing form over a field of
+characteristic zero and let $`H` be a splitting Cartan subalgebra. This file proves that an
+$`L`-module is faithful as soon as $`H` acts faithfully on it.
 
-The kernel of the action is a Lie ideal, and a Lie ideal of `L` is its intersection with `H` plus
-the root spaces it contains (`LieAlgebra.IsKilling.lieIdeal_eq_inf_cartan_sup_biSup_rootSpace`).
-A root space inside an ideal drags its coroot into the ideal (`LieIdeal.corootSubmodule_le`), and
-coroots of roots are nonzero, so an ideal meeting `H` trivially is zero.
+The kernel of the action is a Lie ideal, and a Lie ideal of $`L` is its intersection with $`H` plus
+the root spaces it contains
+({name}`LieAlgebra.IsKilling.lieIdeal_eq_inf_cartan_sup_biSup_rootSpace`). A root space inside an
+ideal drags its coroot into the ideal ({name}`LieIdeal.corootSubmodule_le`), and coroots of roots
+are nonzero, so an ideal meeting $`H` trivially is zero.
 
 This is how faithfulness of a module is checked in highest-weight theory: if the weights of a
-module span the dual of `H`, no nonzero element of `H` acts by zero, and the module is faithful.
+module span the dual of $`H`, no nonzero element of $`H` acts by zero, and the module is faithful.
 
 ## Main results
 
-* `TauCeti.isFaithful_of_mem_weightSpace_of_span_range_eq_top`: nonzero weight vectors whose
-  weights span the dual detect every element of the acting Lie algebra, over any field.
-* `TauCeti.isFaithful_of_isFaithful_cartanSubalgebra`: an `L`-module on which `H` acts faithfully
-  is faithful.
+* {forward}`TauCeti.isFaithful_of_mem_weightSpace_of_span_range_eq_top`: nonzero weight vectors
+  whose weights span the dual detect every element of the acting Lie algebra, over any field.
+* {forward}`TauCeti.isFaithful_of_isFaithful_cartanSubalgebra`: an $`L`-module on which $`H` acts
+  faithfully is faithful.
 -/
 
 public section
@@ -61,8 +65,8 @@ variable {K L M : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [LieModule.IsTriangularizable K H L]
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
 
-/-- **Faithfulness is detected on a Cartan subalgebra.** Over a Killing Lie algebra, a module on
-which a splitting Cartan subalgebra `H` acts faithfully is faithful. -/
+/-- *Faithfulness is detected on a Cartan subalgebra.* Over a Killing Lie algebra, a module on
+which a splitting Cartan subalgebra {lean}`H` acts faithfully is faithful. -/
 theorem isFaithful_of_isFaithful_cartanSubalgebra [IsFaithful K H M] : IsFaithful K L M := by
   rw [isFaithful_iff_ker_eq_bot]
   set I := LieModule.ker K L M

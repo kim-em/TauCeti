@@ -7,75 +7,88 @@ module
 
 public import TauCeti.Algebra.Lie.SpecialLinear.Root.Basis
 public import TauCeti.Algebra.Lie.Weights.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weights and formal characters of `sl (Fin (r + 1))`
+# Weights and formal characters of {forward_lean}`LieAlgebra.SpecialLinear.sl (Fin (r + 1))`
 
-Let `H = TauCeti.specialLinearDiagonalCartan r A` be the trace-zero diagonal matrices in
-`sl (Fin (r + 1)) A`. Its linear forms are read through two families:
+Let $`H` = {name}`TauCeti.specialLinearDiagonalCartan` $`r` $`A` be the trace-zero diagonal matrices
+in $`\operatorname{sl}(\operatorname{Fin}(r + 1), A)`. Its linear forms are read through two
+families:
 
-* the **coordinate weights** `εₖ = TauCeti.specialLinearEpsilon r A k`, the `k`-th diagonal entry,
-  which sum to zero on `H`;
-* the **fundamental weights** `ωᵢ = TauCeti.specialLinearFundamentalWeight r A i`, the basis dual
-  to the simple coroots `hᵢ = Eᵢᵢ - Eᵢ₊₁,ᵢ₊₁` (`TauCeti.specialLinearDiagonalCartanBasis`), so that
-  `ωᵢ (hⱼ) = δᵢⱼ`. In coordinates `ωᵢ = ε₀ + ⋯ + εᵢ`
-  (`TauCeti.specialLinearFundamentalWeight_eq_sum`).
+* the *coordinate weights* $`\varepsilon_k` = {name}`TauCeti.specialLinearEpsilon` $`r` $`A` $`k`,
+  the $`k`-th diagonal entry, which sum to zero on $`H`;
+* the *fundamental weights* $`\omega_i` = {name}`TauCeti.specialLinearFundamentalWeight` $`r` $`A`
+  $`i`, the basis dual to the simple coroots $`h_i = E_{ii} - E_{i+1,i+1}`
+  ({name}`TauCeti.specialLinearDiagonalCartanBasis`), so that $`\omega_i (h_j) = \delta_{ij}`. In
+  coordinates $`\omega_i = \varepsilon_0 + \cdots + \varepsilon_i`
+  ({forward}`TauCeti.specialLinearFundamentalWeight_eq_sum`).
 
-The three basic modules have bases of `H`-weight vectors, so their formal characters
-(`TauCeti.formalCharacter`, the generating function of the weight multiplicities) can be read off:
+The three basic modules have bases of $`H`-weight vectors, so their formal characters
+({name}`TauCeti.formalCharacter`, the generating function of the weight multiplicities) can be read
+off:
 
-* the standard module `Fin (r + 1) → K` has the basis vectors `eₖ`, of weight `εₖ`;
-* its dual has the coordinate functionals, of weight `-εₖ`;
-* the adjoint module `sl (Fin (r + 1)) K` has the simple coroots, of weight `0`, and the signed
-  matrix units `Eᵢⱼ` with `i ≠ j`, of weight `εᵢ - εⱼ`, the roots.
+* the standard module {forward_lean}`Fin (r + 1) → K` has the basis vectors $`e_k`, of weight
+  $`\varepsilon_k`;
+* its dual has the coordinate functionals, of weight $`-\varepsilon_k`;
+* the adjoint module $`\operatorname{sl}(\operatorname{Fin}(r + 1), K)` has the simple coroots, of
+  weight $`0`, and the signed matrix units $`E_{ij}` with $`i \ne j`, of weight
+  $`\varepsilon_i - \varepsilon_j`, the roots.
 
-In particular the adjoint module is triangularizable over `H` over every field
-(`TauCeti.instIsTriangularizableSpecialLinearDiagonalCartan`), with weights the weights of these
-basis vectors (`TauCeti.genWeightSpace_specialLinear_ne_bot_iff`).
+In particular the adjoint module is triangularizable over $`H` over every field
+({forward}`TauCeti.instIsTriangularizableSpecialLinearDiagonalCartan`), with weights the weights of
+these basis vectors ({forward}`TauCeti.genWeightSpace_specialLinear_ne_bot_iff`).
 
 These characters sum over the basis vectors, so they hold over every field. Distinct basis
 vectors can however have equal weights in positive characteristic, and then the multiplicities add:
-for `sl₂` (`r = 1`) with `2 = 0` one has `ε₀ = ε₁`.
+for $`sl_2` ($`r = 1`) with $`2 = 0` one has $`\varepsilon_0 = \varepsilon_1`.
 
-For `sl₃` (`r = 2`) this gives the classical weight diagrams in terms of the fundamental weights,
-indexed from zero as `ω₀, ω₁`. The standard module has the triangle of weights
-`ω₀, ω₁ - ω₀, -ω₁`, and its dual has their negatives. The adjoint module has the six roots
-`±(2ω₀ - ω₁)`, `±(2ω₁ - ω₀)`, `±(ω₀ + ω₁)` together with the weight `0`, of multiplicity `2` over
-every field. The six roots are distinct, forming a hexagon, exactly when `2 ≠ 0` and `3 ≠ 0`: if
-`2 = 0` each root equals its negative, and if `3 = 0` they collapse to `±(ω₀ + ω₁)`. In
-characteristic zero these three modules are the irreducible modules classically denoted `V(ω₀)`,
-`V(ω₁)` and `V(ω₀ + ω₁)`; if `3 = 0` the adjoint module is reducible, as it contains the scalar
-matrices.
+For $`sl_3` ($`r = 2`) this gives the classical weight diagrams in terms of the fundamental weights,
+indexed from zero as $`\omega_0, \omega_1`. The standard module has the triangle of weights
+$`\omega_0, \omega_1 - \omega_0, -\omega_1`, and its dual has their negatives. The adjoint module
+has the six roots $`\pm(2\omega_0 - \omega_1)`, $`\pm(2\omega_1 - \omega_0)`,
+$`\pm(\omega_0 + \omega_1)` together with the weight $`0`, of multiplicity $`2` over every field.
+The six roots are distinct, forming a hexagon, exactly when $`2 \ne 0` and $`3 \ne 0`: if $`2 = 0`
+each root equals its negative, and if $`3 = 0` they collapse to $`\pm(\omega_0 + \omega_1)`. In
+characteristic zero these three modules are the irreducible modules classically denoted
+$`V(\omega_0)`, $`V(\omega_1)` and $`V(\omega_0 + \omega_1)`; if $`3 = 0` the adjoint module is
+reducible, as it contains the scalar matrices.
 
 ## Main definitions
 
-* `TauCeti.specialLinearEpsilon`: the coordinate weight `εₖ` on the diagonal Cartan.
-* `TauCeti.specialLinearFundamentalWeight`: the fundamental weights, dual to the simple coroots.
-* `TauCeti.specialLinearRootBasisWeight`: the weights of the vectors of
-  `TauCeti.specialLinearRootBasis`.
+* {forward}`TauCeti.specialLinearEpsilon`: the coordinate weight $`\varepsilon_k` on the diagonal
+  Cartan.
+* {forward}`TauCeti.specialLinearFundamentalWeight`: the fundamental weights, dual to the simple
+  coroots.
+* {forward}`TauCeti.specialLinearRootBasisWeight`: the weights of the vectors of
+  {name}`TauCeti.specialLinearRootBasis`.
 
 ## Main results
 
-* `TauCeti.specialLinearFundamentalWeight_eq_sum`: `ωᵢ = ε₀ + ⋯ + εᵢ`.
-* `TauCeti.formalCharacter_specialLinear_pi`, `TauCeti.formalCharacter_specialLinear_dual` and
-  `TauCeti.formalCharacter_specialLinear_adjoint`: the characters of the standard module, its dual
-  and the adjoint module of `sl (Fin (r + 1)) K`, with their supports
-  `TauCeti.coe_support_formalCharacter_specialLinear_pi`,
-  `TauCeti.coe_support_formalCharacter_specialLinear_dual` and
-  `TauCeti.coe_support_formalCharacter_specialLinear_adjoint`.
-* `TauCeti.coeff_formalCharacter_specialLinear_adjoint_zero`: the weight `0` of the adjoint module
-  has multiplicity the rank `r`, unless `r = 1` and `2 = 0`.
-* `TauCeti.formalCharacter_slThree_pi`, `TauCeti.formalCharacter_slThree_dual` and
-  `TauCeti.formalCharacter_slThree_adjoint`, with the supports
-  `TauCeti.coe_support_formalCharacter_slThree_pi`,
-  `TauCeti.coe_support_formalCharacter_slThree_dual` and
-  `TauCeti.coe_support_formalCharacter_slThree_adjoint` and the multiplicity
-  `TauCeti.coeff_formalCharacter_slThree_adjoint_zero`: the weight diagrams of `sl₃`.
+* {forward}`TauCeti.specialLinearFundamentalWeight_eq_sum`:
+  $`\omega_i = \varepsilon_0 + \cdots + \varepsilon_i`.
+* {forward}`TauCeti.formalCharacter_specialLinear_pi`,
+  {forward}`TauCeti.formalCharacter_specialLinear_dual` and
+  {forward}`TauCeti.formalCharacter_specialLinear_adjoint`: the characters of the standard module,
+  its dual and the adjoint module of $`\operatorname{sl}(\operatorname{Fin}(r + 1), K)`, with their
+  supports {forward}`TauCeti.coe_support_formalCharacter_specialLinear_pi`,
+  {forward}`TauCeti.coe_support_formalCharacter_specialLinear_dual` and
+  {forward}`TauCeti.coe_support_formalCharacter_specialLinear_adjoint`.
+* {forward}`TauCeti.coeff_formalCharacter_specialLinear_adjoint_zero`: the weight $`0` of the
+  adjoint module has multiplicity the rank $`r`, unless $`r = 1` and $`2 = 0`.
+* {forward}`TauCeti.formalCharacter_slThree_pi`, {forward}`TauCeti.formalCharacter_slThree_dual` and
+  {forward}`TauCeti.formalCharacter_slThree_adjoint`, with the supports
+  {forward}`TauCeti.coe_support_formalCharacter_slThree_pi`,
+  {forward}`TauCeti.coe_support_formalCharacter_slThree_dual` and
+  {forward}`TauCeti.coe_support_formalCharacter_slThree_adjoint` and the multiplicity
+  {forward}`TauCeti.coeff_formalCharacter_slThree_adjoint_zero`: the weight diagrams of $`sl_3`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, Lecture 12.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §13.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, Lecture 12.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §13.
 -/
 
 public section
@@ -92,8 +105,8 @@ section Weights
 
 variable (r : ℕ) (A : Type*) [CommRing A]
 
-/-- The **coordinate weight** `εₖ` on the diagonal Cartan subalgebra of `sl (Fin (r + 1)) A`: the
-`k`-th diagonal entry. -/
+/-- The *coordinate weight* $`\varepsilon_k` on the diagonal Cartan subalgebra of
+{lean}`sl (Fin (r + 1)) A`: the {lean}`k`-th diagonal entry. -/
 def specialLinearEpsilon (k : Fin (r + 1)) : Dual A (specialLinearDiagonalCartan r A) where
   toFun h := (h : Matrix (Fin (r + 1)) (Fin (r + 1)) A) k k
   map_add' _ _ := rfl
@@ -101,7 +114,7 @@ def specialLinearEpsilon (k : Fin (r + 1)) : Dual A (specialLinearDiagonalCartan
 
 variable {r A}
 
-/-- The coordinate weight `εₖ` reads off the `k`-th diagonal entry. -/
+/-- The coordinate weight $`\varepsilon_k` reads off the {lean}`k`-th diagonal entry. -/
 @[simp]
 theorem specialLinearEpsilon_apply (k : Fin (r + 1)) (h : specialLinearDiagonalCartan r A) :
     specialLinearEpsilon r A k h = (h : Matrix (Fin (r + 1)) (Fin (r + 1)) A) k k :=
@@ -117,22 +130,23 @@ theorem sum_specialLinearEpsilon : ∑ k, specialLinearEpsilon r A k = 0 := by
 
 variable (r A)
 
-/-- The **fundamental weights** `ωᵢ` of `sl (Fin (r + 1)) A`: the basis of linear forms on the
-diagonal Cartan subalgebra dual to the simple coroots, `ωᵢ (hⱼ) = δᵢⱼ`. -/
+/-- The *fundamental weights* $`\omega_i` of {lean}`sl (Fin (r + 1)) A`: the basis of linear forms
+on the diagonal Cartan subalgebra dual to the simple coroots, $`\omega_i (h_j) = \delta_{ij}`. -/
 noncomputable def specialLinearFundamentalWeight (i : Fin r) :
     Dual A (specialLinearDiagonalCartan r A) :=
   (specialLinearDiagonalCartanBasis r A).dualBasis i
 
 variable {r A}
 
-/-- The fundamental weights are dual to the simple coroots: `ωᵢ (hⱼ) = δᵢⱼ`. -/
+/-- The fundamental weights are dual to the simple coroots: $`\omega_i (h_j) = \delta_{ij}`. -/
 @[simp]
 theorem specialLinearFundamentalWeight_apply_specialLinearDiagonalCartanBasis (i j : Fin r) :
     specialLinearFundamentalWeight r A i (specialLinearDiagonalCartanBasis r A j) =
       if j = i then 1 else 0 :=
   (specialLinearDiagonalCartanBasis r A).dualBasis_apply_self i j
 
-/-- The coordinate weight `εₖ` takes the value `δₖᵢ - δₖ,ᵢ₊₁` on the simple coroot `hᵢ`. -/
+/-- The coordinate weight $`\varepsilon_k` takes the value $`\delta_{ki} - \delta_{k,i+1}` on the
+simple coroot $`h_i`. -/
 theorem specialLinearEpsilon_apply_specialLinearDiagonalCartanBasis (k : Fin (r + 1))
     (i : Fin r) :
     specialLinearEpsilon r A k (specialLinearDiagonalCartanBasis r A i) =
@@ -140,7 +154,8 @@ theorem specialLinearEpsilon_apply_specialLinearDiagonalCartanBasis (k : Fin (r 
   rw [specialLinearEpsilon_apply, specialLinearDiagonalCartanBasis_apply, val_singleSubSingle]
   simp [Matrix.single_apply, eq_comm]
 
-/-- **The fundamental weights in coordinates**: `ωᵢ = ε₀ + ⋯ + εᵢ`. -/
+/-- *The fundamental weights in coordinates*: $`\omega_i = \varepsilon_0 + \cdots + \varepsilon_i`.
+-/
 theorem specialLinearFundamentalWeight_eq_sum (i : Fin r) :
     specialLinearFundamentalWeight r A i =
       ∑ k ∈ Finset.Iic i.castSucc, specialLinearEpsilon r A k := by
@@ -198,27 +213,29 @@ theorem lie_specialLinearDiagonalCartan_proj (h : specialLinearDiagonalCartan r 
   rw [Finset.sum_eq_single k (fun j _ hjk => by simp [hd (Ne.symm hjk)]) (by simp)]
   ring
 
-/-- The weight of a vector of `specialLinearRootBasis` under the diagonal Cartan subalgebra: `0`
-on the simple coroots and the root `εᵢ - εⱼ` on the signed matrix unit `Eᵢⱼ`. -/
+/-- The weight of a vector of {name}`specialLinearRootBasis` under the diagonal Cartan subalgebra:
+$`0` on the simple coroots and the root $`\varepsilon_i - \varepsilon_j` on the signed matrix unit
+$`E_{ij}`. -/
 def specialLinearRootBasisWeight :
     Fin r ⊕ {p : Fin (r + 1) × Fin (r + 1) // p.1 ≠ p.2} →
       Dual A (specialLinearDiagonalCartan r A) :=
   Sum.elim 0 fun p => specialLinearEpsilon r A p.val.1 - specialLinearEpsilon r A p.val.2
 
-/-- The simple coroots have weight `0`. -/
+/-- The simple coroots have weight $`0`. -/
 @[simp]
 theorem specialLinearRootBasisWeight_inl (i : Fin r) :
     specialLinearRootBasisWeight (A := A) (.inl i) = 0 :=
   (rfl)
 
-/-- The signed matrix unit `Eᵢⱼ` has the root `εᵢ - εⱼ` as weight. -/
+/-- The signed matrix unit $`E_{ij}` has the root $`\varepsilon_i - \varepsilon_j` as weight. -/
 @[simp]
 theorem specialLinearRootBasisWeight_inr (p : {p : Fin (r + 1) × Fin (r + 1) // p.1 ≠ p.2}) :
     specialLinearRootBasisWeight (.inr p) =
       specialLinearEpsilon r A p.val.1 - specialLinearEpsilon r A p.val.2 :=
   (rfl)
 
-/-- The diagonal Cartan subalgebra acts on each vector of `specialLinearRootBasis` by its weight. -/
+/-- The diagonal Cartan subalgebra acts on each vector of {name}`specialLinearRootBasis` by its
+weight. -/
 theorem lie_specialLinearDiagonalCartan_specialLinearRootBasis
     (h : specialLinearDiagonalCartan r A)
     (p : Fin r ⊕ {p : Fin (r + 1) × Fin (r + 1) // p.1 ≠ p.2}) :
@@ -237,7 +254,8 @@ theorem lie_specialLinearDiagonalCartan_specialLinearRootBasis
       specialLinearSignedRoot_val, lie_single_of_mem_diagonalCartan hd]
     simp [specialLinearRootBasisWeight]
 
-/-- The diagonal Cartan subalgebra acts on the matrix unit `Eᵢⱼ` by the root `εᵢ - εⱼ`. -/
+/-- The diagonal Cartan subalgebra acts on the matrix unit $`E_{ij}` by the root
+$`\varepsilon_i - \varepsilon_j`. -/
 theorem lie_specialLinearDiagonalCartan_single (h : specialLinearDiagonalCartan r A)
     {i j : Fin (r + 1)} (hij : i ≠ j) (c : A) :
     ⁅h, single i j hij c⁆ =
@@ -255,15 +273,16 @@ section Triangularizable
 variable {r : ℕ} {K : Type*} [Field K]
 
 /-- The weights of the adjoint action of the diagonal Cartan subalgebra are the weights of the
-vectors of `TauCeti.specialLinearRootBasis`. -/
+vectors of {name}`TauCeti.specialLinearRootBasis`. -/
 theorem genWeightSpace_specialLinear_ne_bot_iff (χ : specialLinearDiagonalCartan r K → K) :
     genWeightSpace (sl (Fin (r + 1)) K) χ ≠ ⊥ ↔
       ∃ p, (specialLinearRootBasisWeight p : specialLinearDiagonalCartan r K → K) = χ :=
   (specialLinearRootBasis r K).genWeightSpace_ne_bot_iff_of_weight_basis
     (fun p h => lie_specialLinearDiagonalCartan_specialLinearRootBasis h p) χ
 
-/-- **The diagonal Cartan subalgebra of `sl (Fin (r + 1))` is split over every field**: the signed
-matrix units and the simple coroots are simultaneous eigenvectors spanning `sl (Fin (r + 1)) K`. -/
+/-- *The diagonal Cartan subalgebra of {lean}`sl (Fin (r + 1))` is split over every field*: the
+signed matrix units and the simple coroots are simultaneous eigenvectors spanning
+{lean}`sl (Fin (r + 1)) K`. -/
 instance instIsTriangularizableSpecialLinearDiagonalCartan :
     IsTriangularizable K (specialLinearDiagonalCartan r K) (sl (Fin (r + 1)) K) :=
   (specialLinearRootBasis r K).isTriangularizable_of_weight_basis
@@ -277,9 +296,10 @@ section Characters
 
 variable (r : ℕ) (K : Type*) [Field K]
 
-/-- **The formal character of the standard module** of `sl (Fin (r + 1)) K`: its weights are the
-coordinate weights `εₖ`, one for each basis vector `eₖ`. In positive characteristic distinct `εₖ`
-can coincide (for `r = 1` and `2 = 0`), and then their multiplicities add. -/
+/-- *The formal character of the standard module* of {lean}`sl (Fin (r + 1)) K`: its weights are the
+coordinate weights $`\varepsilon_k`, one for each basis vector $`e_k`. In positive characteristic
+distinct $`\varepsilon_k` can coincide (for $`r = 1` and $`2 = 0`), and then their multiplicities
+add. -/
 theorem formalCharacter_specialLinear_pi :
     formalCharacter K (specialLinearDiagonalCartan r K) (Fin (r + 1) → K) =
       ∑ k, AddMonoidAlgebra.single (specialLinearEpsilon r K k) (1 : ℤ) := by
@@ -287,7 +307,7 @@ theorem formalCharacter_specialLinear_pi :
   intro k h
   simpa using lie_specialLinearDiagonalCartan_pi_single h k
 
-/-- The dual basis of the standard basis consists of weight vectors of weights `-εₖ`. -/
+/-- The dual basis of the standard basis consists of weight vectors of weights $`-\varepsilon_k`. -/
 private theorem lie_specialLinearDiagonalCartan_dualBasis (h : specialLinearDiagonalCartan r K)
     (k : Fin (r + 1)) :
     ⁅h, (Pi.basisFun K (Fin (r + 1))).dualBasis k⁆ =
@@ -298,18 +318,19 @@ private theorem lie_specialLinearDiagonalCartan_dualBasis (h : specialLinearDiag
   rw [hk, LinearMap.neg_apply]
   exact lie_specialLinearDiagonalCartan_proj h k
 
-/-- **The formal character of the dual standard module** of `sl (Fin (r + 1)) K`: its weights are
-the negated coordinate weights `-εₖ`, one for each coordinate functional. In positive
-characteristic distinct `-εₖ` can coincide (for `r = 1` and `2 = 0`), and then their multiplicities
-add. -/
+/-- *The formal character of the dual standard module* of {lean}`sl (Fin (r + 1)) K`: its weights
+are the negated coordinate weights $`-\varepsilon_k`, one for each coordinate functional. In
+positive characteristic distinct $`-\varepsilon_k` can coincide (for $`r = 1` and $`2 = 0`), and
+then their multiplicities add. -/
 theorem formalCharacter_specialLinear_dual :
     formalCharacter K (specialLinearDiagonalCartan r K) (Dual K (Fin (r + 1) → K)) =
       ∑ k, AddMonoidAlgebra.single (-specialLinearEpsilon r K k) (1 : ℤ) := by
   apply (Pi.basisFun K (Fin (r + 1))).dualBasis.formalCharacter_eq_sum_single_of_weight_basis
   exact fun k h => lie_specialLinearDiagonalCartan_dualBasis r K h k
 
-/-- **The formal character of the adjoint module** of `sl (Fin (r + 1)) K`: the weight `0`
-contributes once for each simple coroot, and each root `εᵢ - εⱼ` with `i ≠ j` once. -/
+/-- *The formal character of the adjoint module* of {lean}`sl (Fin (r + 1)) K`: the weight $`0`
+contributes once for each simple coroot, and each root $`\varepsilon_i - \varepsilon_j` with
+$`i \ne j` once. -/
 theorem formalCharacter_specialLinear_adjoint :
     formalCharacter K (specialLinearDiagonalCartan r K) (sl (Fin (r + 1)) K) =
       r • AddMonoidAlgebra.single 0 (1 : ℤ) +
@@ -337,8 +358,8 @@ theorem coe_support_formalCharacter_specialLinear_dual :
   (Pi.basisFun K (Fin (r + 1))).dualBasis.coe_support_formalCharacter_of_weight_basis
     fun k h => lie_specialLinearDiagonalCartan_dualBasis r K h k
 
-/-- The weight diagram of the adjoint module in positive rank: the weight `0` together with the
-roots `εᵢ - εⱼ`. -/
+/-- The weight diagram of the adjoint module in positive rank: the weight $`0` together with the
+roots $`\varepsilon_i - \varepsilon_j`. -/
 theorem coe_support_formalCharacter_specialLinear_adjoint (hr : r ≠ 0) :
     ((formalCharacter K (specialLinearDiagonalCartan r K) (sl (Fin (r + 1)) K)).coeff.support :
       Set (Dual K (specialLinearDiagonalCartan r K))) =
@@ -351,11 +372,12 @@ theorem coe_support_formalCharacter_specialLinear_adjoint (hr : r ≠ 0) :
   ext χ
   simp [Sum.exists, eq_comm]
 
-/-- **The weight `0` of the adjoint module has multiplicity the rank**, unless `r = 1` and
-`2 = 0`. Then no root `εᵢ - εⱼ` vanishes, so only the `r` simple coroots have weight `0`: in rank
-at least two the root takes the value `1` on `Eᵢᵢ - Eₖₖ` for a third index `k`, and once `2 ≠ 0` it
-takes the value `2` on `Eᵢᵢ - Eⱼⱼ`. For `sl₂` with `2 = 0` the root `ε₀ - ε₁` vanishes and the
-weight `0` has multiplicity `3`. -/
+/-- *The weight $`0` of the adjoint module has multiplicity the rank*, unless $`r = 1` and $`2 = 0`.
+Then no root $`\varepsilon_i - \varepsilon_j` vanishes, so only the {lean}`r` simple coroots have
+weight $`0`: in rank at least two the root takes the value $`1` on $`E_{ii} - E_{kk}` for a third
+index $`k`, and once $`2 \ne 0` it takes the value $`2` on $`E_{ii} - E_{jj}`. For $`sl_2` with
+$`2 = 0` the root $`\varepsilon_0 - \varepsilon_1` vanishes and the weight $`0` has multiplicity
+$`3`. -/
 theorem coeff_formalCharacter_specialLinear_adjoint_zero (hr : r ≠ 1 ∨ (2 : K) ≠ 0) :
     (formalCharacter K (specialLinearDiagonalCartan r K) (sl (Fin (r + 1)) K)).coeff 0 = r := by
   classical
@@ -388,20 +410,21 @@ theorem coeff_formalCharacter_specialLinear_adjoint_zero (hr : r ≠ 1 ∨ (2 : 
 
 end Characters
 
-/-! ### The weight diagrams of `sl₃`
+/-! ### The weight diagrams of $`sl_3`
 
-For `r = 2` the two fundamental weights are written `ω₀` and `ω₁` (zero-based). In
-characteristic zero the standard module, its dual and the adjoint module are the irreducible
-modules classically denoted `V(ω₀)`, `V(ω₁)` and `V(ω₀ + ω₁)`; the statements below compute their
-characters and supports directly, over any field. In characteristic `2` or `3` some of the six
-roots coincide, as explained in the module docstring.
+For $`r = 2` the two fundamental weights are written $`\omega_0` and $`\omega_1` (zero-based). In
+characteristic zero the standard module, its dual and the adjoint module are the irreducible modules
+classically denoted $`V(\omega_0)`, $`V(\omega_1)` and $`V(\omega_0 + \omega_1)`; the statements
+below compute their characters and supports directly, over any field. In characteristic $`2` or $`3`
+some of the six roots coincide, as explained in the module docstring.
 -/
 
 section SlThreeWeights
 
 variable (A : Type*) [CommRing A]
 
-/-- The coordinate weights of `sl₃` in terms of the fundamental weights: `ε₀ = ω₀`. -/
+/-- The coordinate weights of $`sl_3` in terms of the fundamental weights:
+$`\varepsilon_0 = \omega_0`. -/
 theorem specialLinearEpsilon_two_zero :
     specialLinearEpsilon 2 A 0 = specialLinearFundamentalWeight 2 A 0 := by
   refine (specialLinearDiagonalCartanBasis _ _).ext fun j => ?_
@@ -409,7 +432,8 @@ theorem specialLinearEpsilon_two_zero :
     specialLinearFundamentalWeight_apply_specialLinearDiagonalCartanBasis]
   fin_cases j <;> simp
 
-/-- The coordinate weights of `sl₃` in terms of the fundamental weights: `ε₁ = ω₁ - ω₀`. -/
+/-- The coordinate weights of $`sl_3` in terms of the fundamental weights:
+$`\varepsilon_1 = \omega_1 - \omega_0`. -/
 theorem specialLinearEpsilon_two_one :
     specialLinearEpsilon 2 A 1 =
       specialLinearFundamentalWeight 2 A 1 - specialLinearFundamentalWeight 2 A 0 := by
@@ -419,7 +443,8 @@ theorem specialLinearEpsilon_two_one :
     specialLinearFundamentalWeight_apply_specialLinearDiagonalCartanBasis]
   fin_cases j <;> simp
 
-/-- The coordinate weights of `sl₃` in terms of the fundamental weights: `ε₂ = -ω₁`. -/
+/-- The coordinate weights of $`sl_3` in terms of the fundamental weights:
+$`\varepsilon_2 = -\omega_1`. -/
 theorem specialLinearEpsilon_two_two :
     specialLinearEpsilon 2 A 2 = -specialLinearFundamentalWeight 2 A 1 := by
   refine (specialLinearDiagonalCartanBasis _ _).ext fun j => ?_
@@ -427,39 +452,42 @@ theorem specialLinearEpsilon_two_two :
     specialLinearFundamentalWeight_apply_specialLinearDiagonalCartanBasis]
   fin_cases j <;> simp
 
-/-- A root of `sl₃` in fundamental-weight coordinates: `ε₀ - ε₁ = 2ω₀ - ω₁`. -/
+/-- A root of $`sl_3` in fundamental-weight coordinates:
+$`\varepsilon_0 - \varepsilon_1 = 2\omega_0 - \omega_1`. -/
 private theorem specialLinearEpsilon_two_zero_sub_one :
     specialLinearEpsilon 2 A 0 - specialLinearEpsilon 2 A 1 =
       2 • specialLinearFundamentalWeight 2 A 0 - specialLinearFundamentalWeight 2 A 1 := by
   rw [specialLinearEpsilon_two_zero, specialLinearEpsilon_two_one, two_nsmul]
   abel
 
-/-- A root of `sl₃` in fundamental-weight coordinates: `ε₁ - ε₂ = 2ω₁ - ω₀`. -/
+/-- A root of $`sl_3` in fundamental-weight coordinates:
+$`\varepsilon_1 - \varepsilon_2 = 2\omega_1 - \omega_0`. -/
 private theorem specialLinearEpsilon_two_one_sub_two :
     specialLinearEpsilon 2 A 1 - specialLinearEpsilon 2 A 2 =
       2 • specialLinearFundamentalWeight 2 A 1 - specialLinearFundamentalWeight 2 A 0 := by
   rw [specialLinearEpsilon_two_one, specialLinearEpsilon_two_two, two_nsmul]
   abel
 
-/-- A root of `sl₃` in fundamental-weight coordinates: `ε₀ - ε₂ = ω₀ + ω₁`. -/
+/-- A root of $`sl_3` in fundamental-weight coordinates:
+$`\varepsilon_0 - \varepsilon_2 = \omega_0 + \omega_1`. -/
 private theorem specialLinearEpsilon_two_zero_sub_two :
     specialLinearEpsilon 2 A 0 - specialLinearEpsilon 2 A 2 =
       specialLinearFundamentalWeight 2 A 0 + specialLinearFundamentalWeight 2 A 1 := by
   rw [specialLinearEpsilon_two_zero, specialLinearEpsilon_two_two, sub_neg_eq_add]
 
-/-- The negative root `ε₁ - ε₀ = -(2ω₀ - ω₁)` of `sl₃`. -/
+/-- The negative root $`\varepsilon_1 - \varepsilon_0 = -(2\omega_0 - \omega_1)` of $`sl_3`. -/
 private theorem specialLinearEpsilon_two_one_sub_zero :
     specialLinearEpsilon 2 A 1 - specialLinearEpsilon 2 A 0 =
       -(2 • specialLinearFundamentalWeight 2 A 0 - specialLinearFundamentalWeight 2 A 1) := by
   rw [← specialLinearEpsilon_two_zero_sub_one, neg_sub]
 
-/-- The negative root `ε₂ - ε₁ = -(2ω₁ - ω₀)` of `sl₃`. -/
+/-- The negative root $`\varepsilon_2 - \varepsilon_1 = -(2\omega_1 - \omega_0)` of $`sl_3`. -/
 private theorem specialLinearEpsilon_two_two_sub_one :
     specialLinearEpsilon 2 A 2 - specialLinearEpsilon 2 A 1 =
       -(2 • specialLinearFundamentalWeight 2 A 1 - specialLinearFundamentalWeight 2 A 0) := by
   rw [← specialLinearEpsilon_two_one_sub_two, neg_sub]
 
-/-- The negative root `ε₂ - ε₀ = -(ω₀ + ω₁)` of `sl₃`. -/
+/-- The negative root $`\varepsilon_2 - \varepsilon_0 = -(\omega_0 + \omega_1)` of $`sl_3`. -/
 private theorem specialLinearEpsilon_two_two_sub_zero :
     specialLinearEpsilon 2 A 2 - specialLinearEpsilon 2 A 0 =
       -(specialLinearFundamentalWeight 2 A 0 + specialLinearFundamentalWeight 2 A 1) := by
@@ -471,8 +499,8 @@ section SlThree
 
 variable (K : Type*) [Field K]
 
-/-- **The character of the standard module of `sl₃`**, classically `V(ω₀)`: the three weights
-`ω₀, ω₁ - ω₀, -ω₁`, each with multiplicity one. -/
+/-- *The character of the standard module of $`sl_3`*, classically $`V(\omega_0)`: the three weights
+$`\omega_0, \omega_1 - \omega_0, -\omega_1`, each with multiplicity one. -/
 theorem formalCharacter_slThree_pi :
     formalCharacter K (specialLinearDiagonalCartan 2 K) (Fin 3 → K) =
       AddMonoidAlgebra.single (specialLinearFundamentalWeight 2 K 0) (1 : ℤ) +
@@ -482,8 +510,8 @@ theorem formalCharacter_slThree_pi :
   rw [formalCharacter_specialLinear_pi, Fin.sum_univ_three, specialLinearEpsilon_two_zero,
     specialLinearEpsilon_two_one, specialLinearEpsilon_two_two]
 
-/-- **The character of the dual standard module of `sl₃`**, classically `V(ω₁)`: the three weights
-`-ω₀, ω₀ - ω₁, ω₁`, each with multiplicity one. -/
+/-- *The character of the dual standard module of $`sl_3`*, classically $`V(\omega_1)`: the three
+weights $`-\omega_0, \omega_0 - \omega_1, \omega_1`, each with multiplicity one. -/
 theorem formalCharacter_slThree_dual :
     formalCharacter K (specialLinearDiagonalCartan 2 K) (Dual K (Fin 3 → K)) =
       AddMonoidAlgebra.single (-specialLinearFundamentalWeight 2 K 0) (1 : ℤ) +
@@ -493,11 +521,12 @@ theorem formalCharacter_slThree_dual :
   rw [formalCharacter_specialLinear_dual, Fin.sum_univ_three, specialLinearEpsilon_two_zero,
     specialLinearEpsilon_two_one, specialLinearEpsilon_two_two, neg_sub, neg_neg]
 
-/-- **The character of the adjoint module of `sl₃`**, in characteristic zero `V(ω₀ + ω₁)`: the
-weight `0` twice, from the two simple coroots, and the six roots `±α₀, ±α₁` and `±(α₀ + α₁)` once
-each, where `α₀ = 2ω₀ - ω₁` and `α₁ = 2ω₁ - ω₀` are the simple roots and `α₀ + α₁ = ω₀ + ω₁` is the
-highest root. When `2 ≠ 0` and `3 ≠ 0` the six roots are distinct and form a hexagon; otherwise
-some coincide and their multiplicities add. -/
+/-- *The character of the adjoint module of $`sl_3`*, in characteristic zero
+$`V(\omega_0 + \omega_1)`: the weight $`0` twice, from the two simple coroots, and the six roots
+$`\pm\alpha_0, \pm\alpha_1` and $`\pm(\alpha_0 + \alpha_1)` once each, where
+$`\alpha_0 = 2\omega_0 - \omega_1` and $`\alpha_1 = 2\omega_1 - \omega_0` are the simple roots and
+$`\alpha_0 + \alpha_1 = \omega_0 + \omega_1` is the highest root. When $`2 \ne 0` and $`3 \ne 0` the
+six roots are distinct and form a hexagon; otherwise some coincide and their multiplicities add. -/
 theorem formalCharacter_slThree_adjoint :
     formalCharacter K (specialLinearDiagonalCartan 2 K) (sl (Fin 3) K) =
       2 • AddMonoidAlgebra.single 0 (1 : ℤ) +
@@ -526,8 +555,8 @@ theorem formalCharacter_slThree_adjoint :
     specialLinearEpsilon_two_zero_sub_two, specialLinearEpsilon_two_one_sub_zero,
     specialLinearEpsilon_two_two_sub_one, specialLinearEpsilon_two_two_sub_zero, add_assoc]
 
-/-- **The weight diagram of the standard module of `sl₃`**: the triangle
-`ω₀, ω₁ - ω₀, -ω₁`. -/
+/-- *The weight diagram of the standard module of $`sl_3`*: the triangle
+$`\omega_0, \omega_1 - \omega_0, -\omega_1`. -/
 theorem coe_support_formalCharacter_slThree_pi :
     ((formalCharacter K (specialLinearDiagonalCartan 2 K) (Fin 3 → K)).coeff.support :
       Set (Dual K (specialLinearDiagonalCartan 2 K))) =
@@ -541,8 +570,8 @@ theorem coe_support_formalCharacter_slThree_pi :
     specialLinearEpsilon_two_two, Set.mem_insert_iff, Set.mem_singleton_iff]
   simp only [eq_comm]
 
-/-- **The weight diagram of the dual standard module of `sl₃`**: the triangle
-`-ω₀, ω₀ - ω₁, ω₁`. -/
+/-- *The weight diagram of the dual standard module of $`sl_3`*: the triangle
+$`-\omega_0, \omega_0 - \omega_1, \omega_1`. -/
 theorem coe_support_formalCharacter_slThree_dual :
     ((formalCharacter K (specialLinearDiagonalCartan 2 K) (Dual K (Fin 3 → K))).coeff.support :
       Set (Dual K (specialLinearDiagonalCartan 2 K))) =
@@ -557,10 +586,10 @@ theorem coe_support_formalCharacter_slThree_dual :
     Set.mem_insert_iff, Set.mem_singleton_iff]
   simp only [eq_comm]
 
-/-- **The weight diagram of the adjoint module of `sl₃`**: the six roots
-`±(2ω₀ - ω₁), ±(2ω₁ - ω₀), ±(ω₀ + ω₁)` together with `0`. When `2 ≠ 0` and `3 ≠ 0` these are
-seven distinct points, the hexagon of roots and its centre; in characteristic `2` or `3` some roots
-coincide. -/
+/-- *The weight diagram of the adjoint module of $`sl_3`*: the six roots
+$`\pm(2\omega_0 - \omega_1), \pm(2\omega_1 - \omega_0), \pm(\omega_0 + \omega_1)` together with
+$`0`. When $`2 \ne 0` and $`3 \ne 0` these are seven distinct points, the hexagon of roots and its
+centre; in characteristic $`2` or $`3` some roots coincide. -/
 theorem coe_support_formalCharacter_slThree_adjoint :
     ((formalCharacter K (specialLinearDiagonalCartan 2 K) (sl (Fin 3) K)).coeff.support :
       Set (Dual K (specialLinearDiagonalCartan 2 K))) =
@@ -584,8 +613,8 @@ theorem coe_support_formalCharacter_slThree_adjoint :
     specialLinearEpsilon_two_two_sub_one, specialLinearEpsilon_two_two_sub_zero, or_assoc,
     eq_comm]
 
-/-- **The weight `0` of the adjoint module of `sl₃` has multiplicity two**, over every field: no
-root of `sl₃` vanishes, even in characteristic `2`. -/
+/-- *The weight $`0` of the adjoint module of $`sl_3` has multiplicity two*, over every field: no
+root of $`sl_3` vanishes, even in characteristic $`2`. -/
 theorem coeff_formalCharacter_slThree_adjoint_zero :
     (formalCharacter K (specialLinearDiagonalCartan 2 K) (sl (Fin 3) K)).coeff 0 = 2 :=
   coeff_formalCharacter_specialLinear_adjoint_zero 2 K (.inl (by decide))

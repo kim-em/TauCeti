@@ -11,6 +11,8 @@ import Mathlib.Algebra.Lie.CartanCriterion
 import TauCeti.Algebra.Lie.Solvable.Basic
 import TauCeti.Algebra.Lie.Basic
 
+set_option doc.verso true
+
 /-!
 # A complement modulo the solvable radical
 
@@ -20,7 +22,7 @@ supplies the representative.
 
 ## References
 
-* James E. Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+* James E. Humphreys, _Introduction to Lie Algebras and Representation Theory_,
   §5.2, p. 23, on the decomposition of a semisimple Lie algebra into ideals.
 -/
 

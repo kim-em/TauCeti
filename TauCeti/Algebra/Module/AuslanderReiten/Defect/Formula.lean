@@ -12,66 +12,78 @@ public import TauCeti.Algebra.Module.AuslanderReiten.Morphism
 public import TauCeti.Algebra.Module.LinearMap.Defs
 public import TauCeti.Algebra.Module.Injective.Hom
 public import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auslander's defect formula
 
-Let `A` be an algebra over a commutative ring `k`, let `E` be an injective `k`-module, and write
-`D = Hom_k(-, E)`. For an exact sequence `δ : 0 → M₁ → M₂ → M₃ → 0` of `A`-modules, with maps
-`φ : M₁ → M₂` and `ψ : M₂ → M₃`, the **contravariant defect** at `X` and the **covariant
-defect** at `Y` are the cokernels
+Let $`A` be an algebra over a commutative ring $`k`, let $`E` be an injective $`k`-module, and write
+$`D = \operatorname{Hom}_k(-, E)`. For an exact sequence $`\delta : 0 \to M_1 \to M_2 \to M_3 \to 0`
+of $`A`-modules, with maps $`\varphi : M_1 \to M_2` and $`\psi : M_2 \to M_3`, the *contravariant
+defect* at $`X` and the *covariant defect* at $`Y` are the cokernels
 
-* `δ^*(X) = coker (Hom_A(X, ψ) : Hom_A(X, M₂) → Hom_A(X, M₃))`,
-* `δ_*(Y) = coker (Hom_A(φ, Y) : Hom_A(M₂, Y) → Hom_A(M₁, Y))`.
+* $`\delta^*(X) = \operatorname{coker}(\operatorname{Hom}_A(X, \psi) : \operatorname{Hom}_A(X, M_2) \to \operatorname{Hom}_A(X, M_3))`,
+* $`\delta_*(Y) = \operatorname{coker}(\operatorname{Hom}_A(\varphi, Y) : \operatorname{Hom}_A(M_2, Y) \to \operatorname{Hom}_A(M_1, Y))`.
 
-**Auslander's defect formula** says that for a module `X` with a projective presentation
-`P₁ → P₀ → X → 0` by finitely generated projectives,
-`D δ^*(X) ≅ δ_*(D Tr X)`, where `Tr X` is the transpose of the presentation.
+*Auslander's defect formula* says that for a module $`X` with a projective presentation
+$`P_1 \to P_0 \to X \to 0` by finitely generated projectives,
+$`D \delta^*(X) \cong \delta_*(D \operatorname{Tr} X)`, where $`\operatorname{Tr} X` is the
+transpose of the presentation.
 
-We follow Krause's short proof. For a module `N`, let `H(N)` be the cokernel of
-`Hom_A(P₀, N) → Hom_A(P₁, N)`. The presentation gives exact rows
-`0 → Hom_A(X, N) → Hom_A(P₀, N) → Hom_A(P₁, N) → H(N) → 0`, and `δ` gives left exact columns,
-right exact at `P₀` since `P₀` is projective. The snake lemma identifies `δ^*(X)` with the kernel
-of `H(φ) : H(M₁) → H(M₂)` (`LinearMap.homCokernelMap`); only projectivity of `P₀` is used here.
-As `E` is injective, `D` turns this kernel into the cokernel of `D H(φ)`
-(`LinearMap.cokernelEquivDualKer`). Finally `D H(N) ≅ Hom_A(N, D Tr X)` naturally in `N`
-(`LinearMap.auslanderReitenHomCokernelDualEquiv`), so the cokernel of `D H(φ)` is `δ_*(D Tr X)`.
+We follow Krause's short proof. For a module $`N`, let $`H(N)` be the cokernel of
+$`\operatorname{Hom}_A(P_0, N) \to \operatorname{Hom}_A(P_1, N)`. The presentation gives exact rows
+$`0 \to \operatorname{Hom}_A(X, N) \to \operatorname{Hom}_A(P_0, N) \to \operatorname{Hom}_A(P_1, N) \to H(N) \to 0`,
+and $`\delta` gives left exact columns, right exact at $`P_0` since $`P_0` is projective. The snake
+lemma identifies $`\delta^*(X)` with the kernel of $`H(\varphi) : H(M_1) \to H(M_2)`
+({name}`LinearMap.homCokernelMap`); only projectivity of $`P_0` is used here. As $`E` is injective,
+$`D` turns this kernel into the cokernel of $`D H(\varphi)`
+({name}`LinearMap.cokernelEquivDualKer`). Finally
+$`D H(N) \cong \operatorname{Hom}_A(N, D \operatorname{Tr} X)` naturally in $`N`
+({name}`LinearMap.auslanderReitenHomCokernelDualEquiv`), so the cokernel of $`D H(\varphi)` is
+$`\delta_*(D \operatorname{Tr} X)`.
 
-No finiteness of `k` or `A`, and no minimality of the presentation, is needed. The snake lemma is
-Mathlib's `SnakeLemma.δ'`, in its module form.
+No finiteness of $`k` or $`A`, and no minimality of the presentation, is needed. The snake lemma is
+Mathlib's {name}`SnakeLemma.δ'`, in its module form.
 
-The formula is natural in the exact sequence. A morphism `(a₁, a₂, a₃)` of exact sequences induces
-`δ^*(X) → δ'^*(X)` (postcomposition with `a₃`) and `δ'_*(Y) → δ_*(Y)` (precomposition with `a₁`),
-and the defect formula carries the dual of the first to the second. Each step of the proof is
-natural: the snake map, because a lift for `δ` composed with `a₂` and `a₁` is a lift for `δ'`, and
-`D H(N) ≅ Hom_A(N, D Tr X)`, by `LinearMap.auslanderReitenHomCokernelDualEquiv_map`.
+The formula is natural in the exact sequence. A morphism $`(a_1, a_2, a_3)` of exact sequences
+induces $`\delta^*(X) \to \delta'^*(X)` (postcomposition with $`a_3`) and
+$`\delta'_*(Y) \to \delta_*(Y)` (precomposition with $`a_1`), and the defect formula carries the
+dual of the first to the second. Each step of the proof is natural: the snake map, because a lift
+for $`\delta` composed with $`a_2` and $`a_1` is a lift for $`\delta'`, and
+$`D H(N) \cong \operatorname{Hom}_A(N, D \operatorname{Tr} X)`, by
+{name}`LinearMap.auslanderReitenHomCokernelDualEquiv_map`.
 
-The formula is also natural in the presented module. A map `t : X → X'` lifted to the
-presentations by `(t₀, t₁)` induces `δ^*(X') → δ^*(X)` (precomposition with `t`) and
-`δ_*(D Tr X) → δ_*(D Tr X')` (postcomposition with `D Tr(t)`), and the defect formula carries the
-dual of the first to the second: the snake map is natural because lifts for `X'` composed with
-`(t₀, t₁)` are lifts for `X`, and `D H(N) ≅ Hom_A(N, D Tr X)` is natural in the presentation.
+The formula is also natural in the presented module. A map $`t : X \to X'` lifted to the
+presentations by $`(t_0, t_1)` induces $`\delta^*(X') \to \delta^*(X)` (precomposition with $`t`)
+and $`\delta_*(D \operatorname{Tr} X) \to \delta_*(D \operatorname{Tr} X')` (postcomposition with
+$`D \operatorname{Tr}(t)`), and the defect formula carries the dual of the first to the second: the
+snake map is natural because lifts for $`X'` composed with $`(t_0, t_1)` are lifts for $`X`, and
+$`D H(N) \cong \operatorname{Hom}_A(N, D \operatorname{Tr} X)` is natural in the presentation.
 
 The defects and the maps between them are defined in
-`TauCeti/Algebra/Module/AuslanderReiten/Defect/Basic.lean`.
+{module}`TauCeti.Algebra.Module.AuslanderReiten.Defect.Basic`.
 
 ## Main definitions
 
-* `Function.Exact.contravariantDefectEquivKer`: `δ^*(X) ≅ ker H(φ)`, from the snake lemma.
-* `Function.Exact.dualContravariantDefectEquivCovariantDefect`: **Auslander's defect formula**
-  `D δ^*(X) ≅ δ_*(D Tr X)`.
-* `Function.Exact.contravariantDefectEquivKer_mk`: the snake map on representatives.
-* `Function.Exact.dualContravariantDefectEquivCovariantDefect_naturality`: naturality of the
-  defect formula in the exact sequence.
-* `Function.Exact.dualContravariantDefectEquivCovariantDefect_comap`: naturality of the defect
-  formula in the presented module, from `Function.Exact.contravariantDefectEquivKer_comap` and
-  `LinearMap.auslanderReitenHomCokernelDualEquiv_comap`.
+* {forward}`Function.Exact.contravariantDefectEquivKer`: $`\delta^*(X) \cong \ker H(\varphi)`, from
+  the snake lemma.
+* {forward}`Function.Exact.dualContravariantDefectEquivCovariantDefect`: *Auslander's defect
+  formula* $`D \delta^*(X) \cong \delta_*(D \operatorname{Tr} X)`.
+* {forward}`Function.Exact.contravariantDefectEquivKer_mk`: the snake map on representatives.
+* {forward}`Function.Exact.dualContravariantDefectEquivCovariantDefect_naturality`: naturality of
+  the defect formula in the exact sequence.
+* {forward}`Function.Exact.dualContravariantDefectEquivCovariantDefect_comap`: naturality of the
+  defect formula in the presented module, from
+  {forward}`Function.Exact.contravariantDefectEquivKer_comap` and
+  {name}`LinearMap.auslanderReitenHomCokernelDualEquiv_comap`.
 
 ## References
 
-* H. Krause, *A short proof for Auslander's defect formula*, Linear Algebra Appl. **365** (2003),
+* H. Krause, _A short proof for Auslander's defect formula_, Linear Algebra Appl. *365* (2003),
   267–270.
-* M. Auslander, *Functors and morphisms determined by objects*, in: Representation Theory of
+* M. Auslander, _Functors and morphisms determined by objects_, in: Representation Theory of
   Algebras (Philadelphia, 1976), Marcel Dekker (1978), 1–244, Theorem III.4.1.
 -/
 
@@ -94,9 +106,9 @@ variable {k A : Type*} [CommRing k] [Ring A] [Algebra k A]
 
 variable [Module.Projective A P₀]
 
-/-- **The snake lemma for the defect.** For a cokernel presentation `P₁ → P₀ → X → 0` with `P₀`
-projective and an exact sequence `0 → M₁ → M₂ → M₃ → 0`, the contravariant defect `δ^*(X)` is
-the kernel of `H(φ) : H(M₁) → H(M₂)`. -/
+/-- *The snake lemma for the defect.* For a cokernel presentation $`P_1 \to P_0 \to X \to 0` with
+{lean}`P₀` projective and an exact sequence $`0 \to M_1 \to M_2 \to M_3 \to 0`, the contravariant
+defect $`\delta^*(X)` is the kernel of $`H(\varphi) : H(M_1) \to H(M_2)`. -/
 noncomputable def contravariantDefectEquivKer {f : P₁ →ₗ[A] P₀} {p : P₀ →ₗ[A] X}
     (hfp : Exact f p) (hp : Surjective p) {φ : M₁ →ₗ[A] M₂} {ψ : M₂ →ₗ[A] M₃}
     (hφ : Injective φ) (hψ : Surjective ψ) (hφψ : Exact φ ψ) :
@@ -120,9 +132,9 @@ noncomputable def contravariantDefectEquivKer {f : P₁ →ₗ[A] P₀} {p : P�
 
 variable {f : P₁ →ₗ[A] P₀} {p : P₀ →ₗ[A] X} {φ : M₁ →ₗ[A] M₂} {ψ : M₂ →ₗ[A] M₃}
 
-/-- **The snake map on representatives.** If `y : P₀ → M₂` lifts `g ∘ p` along `ψ` and
-`z : P₁ → M₁` lifts `y ∘ f` along `φ`, then `δ^*(X) ≅ ker H(φ)` sends the class of `g` to the
-class of `z`. -/
+/-- *The snake map on representatives.* If $`y : P_0 \to M_2` lifts $`g \circ p` along {lean}`ψ` and
+$`z : P_1 \to M_1` lifts $`y \circ f` along {lean}`φ`, then $`\delta^*(X) \cong \ker H(\varphi)`
+sends the class of {lean}`g` to the class of {lean}`z`. -/
 theorem contravariantDefectEquivKer_mk (hfp : Exact f p) (hp : Surjective p) (hφ : Injective φ)
     (hψ : Surjective ψ) (hφψ : Exact φ ψ) (g : X →ₗ[A] M₃) (y : P₀ →ₗ[A] M₂)
     (hy : ψ ∘ₗ y = g ∘ₗ p) (z : P₁ →ₗ[A] M₁) (hz : φ ∘ₗ z = y ∘ₗ f) :
@@ -141,9 +153,10 @@ variable {M₁' M₂' M₃' : Type*}
   {φ' : M₁' →ₗ[A] M₂'} {ψ' : M₂' →ₗ[A] M₃'} {a₁ : M₁ →ₗ[A] M₁'} {a₂ : M₂ →ₗ[A] M₂'}
   {a₃ : M₃ →ₗ[A] M₃'}
 
-/-- **Naturality of the snake lemma for the defect.** A morphism `(a₁, a₂, a₃)` of exact sequences
-`0 → M₁ → M₂ → M₃ → 0` carries `δ^*(X) ≅ ker H(φ)` to `δ'^*(X) ≅ ker H(φ')`: postcomposition
-with `a₃` on the left corresponds to `H(a₁)` on the right. -/
+/-- *Naturality of the snake lemma for the defect.* A morphism $`(a_1, a_2, a_3)` of exact sequences
+$`0 \to M_1 \to M_2 \to M_3 \to 0` carries $`\delta^*(X) \cong \ker H(\varphi)` to
+$`\delta'^*(X) \cong \ker H(\varphi')`: postcomposition with {lean}`a₃` on the left corresponds to
+$`H(a_1)` on the right. -/
 theorem contravariantDefectEquivKer_naturality (hfp : Exact f p) (hp : Surjective p)
     (hφ : Injective φ) (hψ : Surjective ψ) (hφψ : Exact φ ψ) (hφ' : Injective φ')
     (hψ' : Surjective ψ') (hφψ' : Exact φ' ψ') (h₁ : a₂ ∘ₗ φ = φ' ∘ₗ a₁)
@@ -166,9 +179,9 @@ variable {P₀' P₁' X' : Type*} [AddCommGroup P₀'] [Module A P₀'] [Module.
   [AddCommGroup P₁'] [Module A P₁'] [AddCommGroup X'] [Module A X'] {f' : P₁' →ₗ[A] P₀'}
   {p' : P₀' →ₗ[A] X'} {t : X →ₗ[A] X'} {t₀ : P₀ →ₗ[A] P₀'} {t₁ : P₁ →ₗ[A] P₁'}
 
-/-- **Naturality of the snake lemma for the defect in the presented module.** For a map
-`t : X → X'` lifted to presentations by `(t₀, t₁)`, precomposition with `t` on `δ^*` corresponds to
-the map of Hom cokernels induced by the lift. -/
+/-- *Naturality of the snake lemma for the defect in the presented module.* For a map
+$`t : X \to X'` lifted to presentations by $`(t_0, t_1)`, precomposition with {lean}`t` on
+$`\delta^*` corresponds to the map of Hom cokernels induced by the lift. -/
 theorem contravariantDefectEquivKer_comap (hfp : Exact f p) (hp : Surjective p)
     (hfp' : Exact f' p') (hp' : Surjective p') (hφ : Injective φ) (hψ : Surjective ψ)
     (hφψ : Exact φ ψ) (ht₀ : p' ∘ₗ t₀ = t ∘ₗ p) (ht₁ : t₀ ∘ₗ f = f' ∘ₗ t₁)
@@ -192,10 +205,12 @@ theorem contravariantDefectEquivKer_comap (hfp : Exact f p) (hp : Surjective p)
 variable [Module.Finite A P₀] [Module.Finite A P₁] [Module.Projective A P₁]
   {E : Type w} [AddCommGroup E] [Module k E] [Small.{w} k] [Module.Injective k E]
 
-/-- **Auslander's defect formula.** Let `A` be a `k`-algebra, `E` an injective `k`-module and
-`D = Hom_k(-, E)`. For an exact sequence `0 → M₁ → M₂ → M₃ → 0` of `A`-modules and a module `X`
-with a presentation `P₁ → P₀ → X → 0` by finitely generated projectives,
-`D δ^*(X) ≅ δ_*(D Tr X)`, where `Tr X` is the transpose of the presentation. -/
+/-- *Auslander's defect formula.* Let {lean}`A` be a {lean}`k`-algebra, {lean}`E` an injective
+{lean}`k`-module and $`D = \operatorname{Hom}_k(-, E)`. For an exact sequence
+$`0 \to M_1 \to M_2 \to M_3 \to 0` of {lean}`A`-modules and a module {lean}`X` with a presentation
+$`P_1 \to P_0 \to X \to 0` by finitely generated projectives,
+$`D \delta^*(X) \cong \delta_*(D \operatorname{Tr} X)`, where $`\operatorname{Tr} X` is the
+transpose of the presentation. -/
 noncomputable def dualContravariantDefectEquivCovariantDefect {f : P₁ →ₗ[A] P₀} {p : P₀ →ₗ[A] X}
     (hfp : Exact f p) (hp : Surjective p) {φ : M₁ →ₗ[A] M₂} {ψ : M₂ →ₗ[A] M₃} (hφ : Injective φ)
     (hψ : Surjective ψ) (hφψ : Exact φ ψ) :
@@ -214,10 +229,11 @@ noncomputable def dualContravariantDefectEquivCovariantDefect {f : P₁ →ₗ[A
           obtain ⟨u, rfl⟩ := (auslanderReitenHomCokernelDualEquiv f).surjective v
           exact ⟨_, ⟨u, rfl⟩, auslanderReitenHomCokernelDualEquiv_map f φ u⟩)
 
-/-- **Naturality of Auslander's defect formula** in the exact sequence. For a morphism
-`(a₁, a₂, a₃)` from `0 → M₁ → M₂ → M₃ → 0` to `0 → M₁' → M₂' → M₃' → 0`, the isomorphisms
-`D δ^*(X) ≅ δ_*(D Tr X)` and `D δ'^*(X) ≅ δ'_*(D Tr X)` commute with the dual of postcomposition
-by `a₃` and with precomposition by `a₁`. -/
+/-- *Naturality of Auslander's defect formula* in the exact sequence. For a morphism
+$`(a_1, a_2, a_3)` from $`0 \to M_1 \to M_2 \to M_3 \to 0` to $`0 \to M_1' \to M_2' \to M_3' \to 0`,
+the isomorphisms $`D \delta^*(X) \cong \delta_*(D \operatorname{Tr} X)` and
+$`D \delta'^*(X) \cong \delta'_*(D \operatorname{Tr} X)` commute with the dual of postcomposition by
+{lean}`a₃` and with precomposition by {lean}`a₁`. -/
 theorem dualContravariantDefectEquivCovariantDefect_naturality (hfp : Exact f p)
     (hp : Surjective p) (hφ : Injective φ) (hψ : Surjective ψ) (hφψ : Exact φ ψ)
     (hφ' : Injective φ') (hψ' : Surjective ψ') (hφψ' : Exact φ' ψ') (h₁ : a₂ ∘ₗ φ = φ' ∘ₗ a₁)
@@ -237,10 +253,13 @@ theorem dualContravariantDefectEquivCovariantDefect_naturality (hfp : Exact f p)
 
 variable [Module.Finite A P₀'] [Module.Finite A P₁'] [Module.Projective A P₁']
 
-/-- **Naturality of Auslander's defect formula in the presented module.** For a map `t : X → X'`
-lifted by `(t₀, t₁)` to the presentations, the isomorphisms `D δ^*(X) ≅ δ_*(D Tr X)` and
-`D δ^*(X') ≅ δ_*(D Tr X')` carry the dual of precomposition with `t` to postcomposition with the
-dual `D Tr(t) : D Tr X → D Tr X'` of the map of transposes. -/
+/-- *Naturality of Auslander's defect formula in the presented module.* For a map $`t : X \to X'`
+lifted by $`(t_0, t_1)` to the presentations, the isomorphisms
+$`D \delta^*(X) \cong \delta_*(D \operatorname{Tr} X)` and
+$`D \delta^*(X') \cong \delta_*(D \operatorname{Tr} X')` carry the dual of precomposition with
+{lean}`t` to postcomposition with the dual
+$`D \operatorname{Tr}(t) : D \operatorname{Tr} X \to D \operatorname{Tr} X'` of the map of
+transposes. -/
 theorem dualContravariantDefectEquivCovariantDefect_comap (hfp : Exact f p) (hp : Surjective p)
     (hfp' : Exact f' p') (hp' : Surjective p') (hφ : Injective φ) (hψ : Surjective ψ)
     (hφψ : Exact φ ψ) (ht₀ : p' ∘ₗ t₀ = t ∘ₗ p) (ht₁ : t₀ ∘ₗ f = f' ∘ₗ t₁)

@@ -11,19 +11,21 @@ import Mathlib.Algebra.Lie.LieTheorem
 import TauCeti.Algebra.Lie.BaseChange.Radical
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso true
+
 /-!
 # Nilpotent action of the bracket with a solvable ideal
 
-In characteristic zero every element of `⁅L, I⁆` for a solvable ideal `I` of `L` acts
+In characteristic zero every element of $`[L, I]` for a solvable ideal $`I` of $`L` acts
 nilpotently on every finite-dimensional module. Over an algebraically closed field,
 the full Lie algebra preserves a common weight space for the ideal. The bracket
 annihilates this space. Nilpotence descends along the injective scalar extension map
 on endomorphisms, as in Mathlib's
-`LieModule.isNilpotent_derivedSeries_of_traceForm_eq_zero`.
+{name}`LieModule.isNilpotent_derivedSeries_of_traceForm_eq_zero`.
 
 ## References
 
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter II, Lie's theorem and its corollaries.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter II, Lie's theorem and its corollaries.
 -/
 
 public section

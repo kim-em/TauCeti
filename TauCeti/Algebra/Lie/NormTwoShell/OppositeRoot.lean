@@ -8,29 +8,32 @@ module
 public import Mathlib.Algebra.Lie.Sl2
 public import TauCeti.Algebra.Lie.NormTwoShell.ChevalleyBasis
 public import TauCeti.Algebra.Lie.Sl2.Straightening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite-root straightening in the signed shell Lie algebra
 
 The inverse-lift normalization of the shell root vectors makes every pair of opposite roots,
-not just the simple roots, an integral `sl₂` triple. Consequently their divided powers satisfy
+not just the simple roots, an integral $`sl_2` triple. Consequently their divided powers satisfy
 the rank-one Kostant straightening formula under any Lie homomorphism into an associative
-rational algebra. The Cartan binomial uses the actual coroot vector `H_a`; no sign from the
+rational algebra. The Cartan binomial uses the actual coroot vector $`H_a`; no sign from the
 ordered cover remains in it. This supplies the opposite-root collection rule for integral
 ordered monomials.
 
 ## Main results
 
-* `Matrix.ShellLieAlgebra.isSl2Triple_normalizedRoot`: the normalized opposite-root triple.
-* `Matrix.ShellLieAlgebra.dividedPower_normalizedRoot_mul_dividedPower_normalizedRoot_neg`:
+* {forward}`Matrix.ShellLieAlgebra.isSl2Triple_normalizedRoot`: the normalized opposite-root triple.
+* {forward}`Matrix.ShellLieAlgebra.dividedPower_normalizedRoot_mul_dividedPower_normalizedRoot_neg`:
   the integral opposite-root straightening identity in any associative rational algebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* The normalization is that of `Matrix.ShellLieAlgebra.normalizedRoot`; the collection formula
-  is `TauCeti.Sl2.dividedPower_e_mul_dividedPower_f`.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* The normalization is that of {name}`Matrix.ShellLieAlgebra.normalizedRoot`; the collection formula
+  is {name}`TauCeti.Sl2.dividedPower_e_mul_dividedPower_f`.
 -/
 
 public section
@@ -47,7 +50,7 @@ variable {I : Type*} [Fintype I] [LinearOrder I] {B : Matrix I I ℤ}
 
 include hoff
 
-/-- Each normalized opposite-root pair and its coroot form an integral `sl₂` triple. -/
+/-- Each normalized opposite-root pair and its coroot form an integral $`sl_2` triple. -/
 theorem isSl2Triple_normalizedRoot (a : B.normTwoShell) :
     letI := lieRing hB hev
     IsSl2Triple (cartan B a) (normalizedRoot B a)

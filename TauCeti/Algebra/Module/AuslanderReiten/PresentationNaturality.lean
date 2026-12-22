@@ -10,31 +10,33 @@ public import TauCeti.Algebra.Module.AuslanderReiten.Morphism
 public import TauCeti.Algebra.Module.AuslanderReiten.TensorCokernel
 public import TauCeti.LinearAlgebra.Dual.ModuleMap
 
+set_option doc.verso true
+
 /-!
 # Auslander–Reiten comparisons under maps of presentations
 
 A commutative square between presenting arrows induces a covariant map between their
 Auslander–Reiten translates by dualizing the contravariant transpose map. The embedding
-`D Tr(p) → ν(P₁)` commutes with this map and the Nakayama map on the source terms.
-Likewise, the transpose tensor–Hom-cokernel equivalence commutes with the square, identifying
-the transpose map tensored with a coefficient module with precomposition on the Hom cokernel.
-These are the presentation-variable comparisons used in the naturality of AR duality.
+$`D \operatorname{Tr}(p) \to \nu(P_1)` commutes with this map and the Nakayama map on the source
+terms. Likewise, the transpose tensor–Hom-cokernel equivalence commutes with the square, identifying
+the transpose map tensored with a coefficient module with precomposition on the Hom cokernel. These
+are the presentation-variable comparisons used in the naturality of AR duality.
 
 Two lifts of the same module map can give different translate maps. Their difference extends
-across the canonical embedding into `ν(P₁)`. Over a field, when `P₁` is finite projective,
+across the canonical embedding into $`\nu(P_1)`. Over a field, when $`P_1` is finite projective,
 this is a factorization through an injective module. The same factorization holds for a lift
 of a map through a projective module, allowing the translate to act on stable morphisms.
 
-No minimality or finite-dimensionality is required. Finite projectivity is used only for
-the tensor–cokernel comparison. The lift factorizations require projectivity of `P₀`,
-and the induced translate map needs no projectivity.
-The constructions reuse `TauCeti.moduleDualMap`, `AuslanderReitenTranspose.map` and its
-lift factorizations, `LinearMap.auslanderReitenTranslateToNakayama`, and
-`LinearMap.auslanderReitenTransposeTensorEquivCokernel`.
+No minimality or finite-dimensionality is required. Finite projectivity is used only for the
+tensor–cokernel comparison. The lift factorizations require projectivity of $`P_0`, and the induced
+translate map needs no projectivity. The constructions reuse {name}`TauCeti.moduleDualMap`,
+{name (full := TauCeti.AuslanderReitenTranspose.map)}`AuslanderReitenTranspose.map` and its lift
+factorizations, {name}`LinearMap.auslanderReitenTranslateToNakayama`, and
+{name}`LinearMap.auslanderReitenTransposeTensorEquivCokernel`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections IV.1–IV.2.
 -/
 
@@ -52,7 +54,7 @@ variable {R A E P₀ P₁ Q₀ Q₁ : Type*} [CommRing R] [Ring A] [Algebra R A]
   [AddCommMonoid Q₀] [Module A Q₀] [AddCommMonoid Q₁] [Module A Q₁]
   {p : P₁ →ₗ[A] P₀} {q : Q₁ →ₗ[A] Q₀}
 
-/-- A presentation square induces a covariant map on `D Tr`, by Matlis-dualizing its
+/-- A presentation square induces a covariant map on $`D \operatorname{Tr}`, by Matlis-dualizing its
 contravariant transpose map. -/
 def auslanderReitenTranslateMap (f₀ : P₀ →ₗ[A] Q₀) (f₁ : P₁ →ₗ[A] Q₁)
     (hf : f₀.comp p = q.comp f₁) :
@@ -120,8 +122,9 @@ variable {k A P₀ P₁ Q₀ Q₁ : Type*} [CommRing k] [Ring A] [Algebra k A]
   [AddCommGroup Q₀] [Module A Q₀] [AddCommGroup Q₁] [Module A Q₁]
   {p : P₁ →ₗ[A] P₀} {q : Q₁ →ₗ[A] Q₀}
 
-/-- The canonical translate embedding is natural in the presenting arrow. Equivalently,
-the identification of `D Tr` with the kernel of the Nakayama map respects presentation squares. -/
+/-- The canonical translate embedding is natural in the presenting arrow. Equivalently, the
+identification of $`D \operatorname{Tr}` with the kernel of the Nakayama map respects presentation
+squares. -/
 theorem auslanderReitenTranslateToNakayama_comp_auslanderReitenTranslateMap
     (f₀ : P₀ →ₗ[A] Q₀) (f₁ : P₁ →ₗ[A] Q₁) (hf : f₀.comp p = q.comp f₁) :
     (auslanderReitenTranslateToNakayama (k := k) q).comp

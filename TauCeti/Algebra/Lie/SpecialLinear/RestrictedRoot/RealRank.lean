@@ -7,23 +7,28 @@ module
 
 public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.ComplexRank
 public import TauCeti.Algebra.Lie.SpecialLinear.RestrictedRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real rank of `𝔰𝔩_n(ℝ)`
+# The real rank of $`\mathfrak{sl}_n(\mathbb{R})`
 
-For the Cartan involution `θ X = -Xᵀ` of `𝔰𝔩_{r+1}(ℝ)`, the trace-zero diagonal matrices `𝔞` are a
-maximal abelian subspace of `𝔭` with `𝔪 = 0`
-(`TauCeti.restrictedRootSpace_zero_inf_fixedSubalgebra_specialLinearDiagonal`). So `𝔞` attains the
-real rank (`LieEquiv.IsMaximalAbelianInP.finrank_eq_realRank_of_eq_bot`), and the real rank of
-`𝔰𝔩_{r+1}(ℝ)` is `dim 𝔞 = r`.
+For the Cartan involution $`\theta X = -X^T` of $`\mathfrak{sl}_{r+1}(\mathbb{R})`, the trace-zero
+diagonal matrices $`\mathfrak{a}` are a maximal abelian subspace of $`\mathfrak{p}` with
+$`\mathfrak{m} = 0`
+({name}`TauCeti.restrictedRootSpace_zero_inf_fixedSubalgebra_specialLinearDiagonal`). So
+$`\mathfrak{a}` attains the real rank
+({name}`LieEquiv.IsMaximalAbelianInP.finrank_eq_realRank_of_eq_bot`), and the real rank of
+$`\mathfrak{sl}_{r+1}(\mathbb{R})` is $`\dim \mathfrak{a} = r`.
 
 ## Main results
 
-* `TauCeti.realRank_sl`: the real rank of `𝔰𝔩_{r+1}(ℝ)` is `r`.
+* {forward}`TauCeti.realRank_sl`: the real rank of $`\mathfrak{sl}_{r+1}(\mathbb{R})` is $`r`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4, and Appendix C.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4, and Appendix C.
 -/
 
 public section
@@ -32,8 +37,9 @@ open LieAlgebra LieAlgebra.SpecialLinear Module
 
 namespace TauCeti
 
-/-- **The real rank of `𝔰𝔩_{r+1}(ℝ)` is `r`**: the trace-zero diagonal matrices are a maximal
-abelian subspace of `𝔭` of dimension `r` with `𝔪 = 0`. -/
+/-- *The real rank of $`\mathfrak{sl}_{r+1}(\mathbb{R})` is {lean}`r`*: the trace-zero diagonal
+matrices are a maximal abelian subspace of $`\mathfrak{p}` of dimension {lean}`r` with
+$`\mathfrak{m} = 0`. -/
 theorem realRank_sl (r : ℕ) : realRank (sl (Fin (r + 1)) ℝ) = r := by
   rw [← isMaximalAbelianInP_specialLinearDiagonal.finrank_eq_realRank_of_eq_bot
       (isCartanInvolution_specialLinearNegTranspose r)

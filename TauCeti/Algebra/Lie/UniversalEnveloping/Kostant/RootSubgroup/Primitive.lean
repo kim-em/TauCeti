@@ -12,15 +12,19 @@ import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import TauCeti.Algebra.Lie.Sl2.Spectrum
 import TauCeti.Algebra.Lie.Sl2.WeightString
 import TauCeti.Algebra.Module.Primitive.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primitive images of Kostant root operators in `sl₂` triples
+# Primitive images of Kostant root operators in $`sl_2` triples
 
-Let `M ≤ V` be a Kostant-stable integral lattice with an integral basis `b`. Whenever two root
-generators `e i` and `e opp` act on `V` as the raising and lowering elements of an `sl₂` triple
-`(H, ρ(e i), ρ(e opp))` whose Cartan operator `H` acts diagonally on `b` with bounded integral
-eigenvalues that are not all zero, the integral root operator
-`kostantRootOperator e h ρ M hM i : M →ₗ[ℤ] M` has a primitive vector in its image.
+Let $`M \le V` be a Kostant-stable integral lattice with an integral basis $`b`. Whenever two root
+generators $`e(i)` and $`e(\operatorname{opp})` act on $`V` as the raising and lowering elements of
+an $`sl_2` triple $`(H, \rho(e(i)), \rho(e(\operatorname{opp})))` whose Cartan operator $`H` acts
+diagonally on $`b` with bounded integral eigenvalues that are not all zero, the integral root
+operator $`\operatorname{kostantRootOperator}(e, h, \rho, M, hM, i)`, a $`\mathbb{Z}`-linear map
+from $`M` to $`M`, has a primitive vector in its image.
 
 This holds for every Kostant-stable weight lattice with bounded weights without any restriction on
 rank, root-string length, or fundamental-weight summands, including weight lattices inside proper
@@ -30,14 +34,14 @@ theorems on Chevalley root subgroups across all isogeny types.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.exists_isPrimitive_kostantRootOperator_of_isSl2Triple`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.exists_isPrimitive_kostantRootOperator_of_isSl2Triple`:
   integral root-operator primitivity for any Kostant-stable weight lattice with bounded integral
-  weights carrying an `sl₂` triple that acts nontrivially on the lattice.
+  weights carrying an $`sl_2` triple that acts nontrivially on the lattice.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§7.2 and 27.1.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§7.2 and 27.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
 -/
 
 public section
@@ -50,7 +54,8 @@ section
 attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local instance high] Algebra.toModule
 
-/-- Every Kostant root operator preserves the rational span of an integral basis `b` of `M`. -/
+/-- Every Kostant root operator preserves the rational span of an integral basis {lean}`b` of
+{lean}`M`. -/
 private theorem root_apply_mem_span_basis
     {L ι κ V η : Type*} [LieRing L] [LieAlgebra ℚ L] [AddCommGroup V] [Module ℚ V]
     (e : ι → L) (h : κ → L) (ρ : _root_.UniversalEnvelopingAlgebra ℚ L →ₐ[ℚ] Module.End ℚ V)
@@ -70,9 +75,10 @@ private theorem root_apply_mem_span_basis
     exact Submodule.span_le_restrictScalars ℤ ℚ _ hmem
 
 /-- Ambient highest-weight round-trip identity for
-`exists_pow_kostantRootOperator_eq_factorial_smul`: produces a positive integer weight `N = wt j`
-such that `E ^ N (F ^ N (b j)) = (N! * N!) • b j` by restricting the `sl₂` triple to the rational
-span of `b`. -/
+{forward}`TauCeti.UniversalEnvelopingAlgebra.exists_pow_kostantRootOperator_eq_factorial_smul`:
+produces a positive integer weight $`N = \operatorname{wt}(j)` such that
+$`E^N(F^N(b(j))) = (N! \cdot N!) \cdot b(j)` by restricting the $`sl_2` triple to the rational span
+of {lean}`b`. -/
 private theorem exists_pow_e_pow_f_eq_factorial_smul
     {L ι κ V η : Type*} [LieRing L] [LieAlgebra ℚ L] [AddCommGroup V] [Module ℚ V]
     (e : ι → L) (h : κ → L) (ρ : _root_.UniversalEnvelopingAlgebra ℚ L →ₐ[ℚ] Module.End ℚ V)
@@ -131,10 +137,10 @@ private theorem exists_pow_e_pow_f_eq_factorial_smul
     AddSubmonoidClass.coe_nsmul, ← Nat.cast_smul_eq_nsmul ℚ, Nat.cast_mul] at hpow
   exact ⟨j, N, by omega, by simpa [E, F, v] using hpow⟩
 
-/-- Internal helper for `exists_isPrimitive_kostantRootOperator_of_isSl2Triple`: produces a nonzero
-power of `kostantRootOperator` hitting `N! • b j` for a positive-weight primitive basis vector
-`b j`. Kept private because its return shape is tailored to the prime-adic factorial argument
-below. -/
+/-- Internal helper for {forward}`exists_isPrimitive_kostantRootOperator_of_isSl2Triple`: produces a
+nonzero power of {name}`kostantRootOperator` hitting $`N! \cdot b j` for a positive-weight primitive
+basis vector $`b(j)`. Kept private because its return shape is tailored to the prime-adic factorial
+argument below. -/
 private theorem exists_pow_kostantRootOperator_eq_factorial_smul
     {L ι κ V η : Type*} [LieRing L] [LieAlgebra ℚ L] [AddCommGroup V] [Module ℚ V]
     (e : ι → L) (h : κ → L) (ρ : _root_.UniversalEnvelopingAlgebra ℚ L →ₐ[ℚ] Module.End ℚ V)
@@ -159,10 +165,11 @@ private theorem exists_pow_kostantRootOperator_eq_factorial_smul
   rw [map_smul, hpow, ← mul_smul, ← mul_assoc,
     inv_mul_cancel₀ (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero N)), one_mul]
 
-/-- If `e i` and `e opp` act on a Kostant-stable lattice `M` with basis `b` as the raising and
-lowering elements of an `sl₂` triple `(H, ρ(e i), ρ(e opp))` whose Cartan operator `H` acts
-diagonally on `b` with bounded integral eigenvalues that are not all zero, then
-`kostantRootOperator e h ρ M hM i` has a primitive vector in its image. -/
+/-- If {lean}`e i` and {lean}`e opp` act on a Kostant-stable lattice {lean}`M` with basis {lean}`b`
+as the raising and lowering elements of an $`sl_2` triple
+$`(H, \rho(e(i)), \rho(e(\operatorname{opp})))` whose Cartan operator {lean}`H` acts diagonally on
+{lean}`b` with bounded integral eigenvalues that are not all zero, then
+{lean}`kostantRootOperator e h ρ M hM i` has a primitive vector in its image. -/
 theorem exists_isPrimitive_kostantRootOperator_of_isSl2Triple
     {L ι κ V η : Type*} [LieRing L] [LieAlgebra ℚ L] [AddCommGroup V] [Module ℚ V]
     (e : ι → L) (h : κ → L) (ρ : _root_.UniversalEnvelopingAlgebra ℚ L →ₐ[ℚ] Module.End ℚ V)

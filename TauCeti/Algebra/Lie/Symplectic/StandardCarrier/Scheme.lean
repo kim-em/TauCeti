@@ -12,6 +12,9 @@ import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Toral
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Rigidity
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.RootInToral
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full-weight type-C carrier scheme
@@ -26,23 +29,24 @@ it is the separately constructed symplectic group scheme.
 
 ## Main definitions
 
-* `TauCeti.SpStd.groupScheme`: the carrier, cut out of the general linear group by
-  `TauCeti.SpStd.definingIdeal`, with its closed immersion `TauCeti.SpStd.carrierι`, and its
-  coordinate Hopf algebra `TauCeti.SpStd.coordinateHopfAlgebra`.
-* `TauCeti.SpStd.rootSubgroup` and `TauCeti.SpStd.weightTorus`: the numbered root subgroups and
-  the split weight torus, each a closed immersion into the carrier.
-* `TauCeti.SpStd.points`, `TauCeti.SpStd.rootSubgroupPoints` and
-  `TauCeti.SpStd.weightTorusPoints`: the corresponding groups of matrix-valued points.
+* {forward}`TauCeti.SpStd.groupScheme`: the carrier, cut out of the general linear group by
+  {forward}`TauCeti.SpStd.definingIdeal`, with its closed immersion
+  {forward}`TauCeti.SpStd.carrierι`, and its coordinate Hopf algebra
+  {forward}`TauCeti.SpStd.coordinateHopfAlgebra`.
+* {forward}`TauCeti.SpStd.rootSubgroup` and {forward}`TauCeti.SpStd.weightTorus`: the numbered root
+  subgroups and the split weight torus, each a closed immersion into the carrier.
+* {forward}`TauCeti.SpStd.points`, {forward}`TauCeti.SpStd.rootSubgroupPoints` and
+  {forward}`TauCeti.SpStd.weightTorusPoints`: the corresponding groups of matrix-valued points.
 
 ## Main results
 
-* `TauCeti.SpStd.groupScheme_hom_ext`: a morphism from the carrier to the affine group scheme of
-  a commutative Hopf algebra is determined by its restrictions to the numbered root subgroups and
-  the weight torus.
-* `TauCeti.SpStd.rootSubgroupPoints_injective`: every numbered root subgroup is injective on points
-  over any commutative ring.
-* `TauCeti.SpStd.weightTorus_conj_rootSubgroup`: the pinning equation, conjugation by the weight
-  torus rescales each numbered root subgroup by its root character.
+* {forward}`TauCeti.SpStd.groupScheme_hom_ext`: a morphism from the carrier to the affine group
+  scheme of a commutative Hopf algebra is determined by its restrictions to the numbered root
+  subgroups and the weight torus.
+* {forward}`TauCeti.SpStd.rootSubgroupPoints_injective`: every numbered root subgroup is injective
+  on points over any commutative ring.
+* {forward}`TauCeti.SpStd.weightTorus_conj_rootSubgroup`: the pinning equation, conjugation by the
+  weight torus rescales each numbered root subgroup by its root character.
 -/
 
 public section
@@ -61,7 +65,7 @@ section Carrier
 
 open AlgebraicGeometry CategoryTheory
 
-/-- The Hopf ideal cutting out the full-weight type-`C_(n+1)` carrier inside the standard
+/-- The Hopf ideal cutting out the full-weight type-$`C_{n+1}` carrier inside the standard
 general linear group. -/
 noncomputable def definingIdeal :
     HopfIdeal ℤ
@@ -80,7 +84,7 @@ theorem definingIdeal_def :
         (isNilpotent_rep_rootGenerator n) (latticeBasis n) (basisWeight n) := by
   rw [definingIdeal]
 
-/-- The full-weight Chevalley carrier of type `C_(n+1)`, obtained as the smallest closed subgroup
+/-- The full-weight Chevalley carrier of type $`C_{n+1}`, obtained as the smallest closed subgroup
 of the standard general linear group containing its numbered root subgroups and weight torus. -/
 noncomputable abbrev groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme (rootGenerator n)
@@ -88,7 +92,7 @@ noncomputable abbrev groupScheme : Grp (Over (Spec (CommRingCat.of ℤ))) :=
     (rep_kostantForm_mem_lattice n)
     (isNilpotent_rep_rootGenerator n) (latticeBasis n) (basisWeight n)
 
-/-- The quotient-spectrum presentation of the full-weight type-`C_(n+1)` carrier. -/
+/-- The quotient-spectrum presentation of the full-weight type-$`C_{n+1}` carrier. -/
 theorem groupScheme_def :
     groupScheme n =
       CommHopfAlgCat.quotientSpec
@@ -96,8 +100,8 @@ theorem groupScheme_def :
         (definingIdeal n) := by
   rw [groupScheme, definingIdeal]
 
-/-- The coordinate Hopf algebra of the full-weight type-`C_(n+1)` carrier: the quotient of
-`O(GL_(2n+2))` whose quotient spectrum is `groupScheme n`. -/
+/-- The coordinate Hopf algebra of the full-weight type-$`C_{n+1}` carrier: the quotient of
+$`O(\operatorname{GL}_{2n+2})` whose quotient spectrum is {lean}`groupScheme n`. -/
 noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{0} ℤ :=
   CommHopfAlgCat.quotient (TauCeti.GeneralLinear.coordinateHopfAlgebra ℤ ((n + 1) + (n + 1)))
     (TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal (rootGenerator n)
@@ -105,7 +109,7 @@ noncomputable abbrev coordinateHopfAlgebra : _root_.CommHopfAlgCat.{0} ℤ :=
       (rep_kostantForm_mem_lattice n)
       (isNilpotent_rep_rootGenerator n) (latticeBasis n) (basisWeight n))
 
-/-- The canonical inclusion of the type-`C_(n+1)` carrier into its ambient general linear group. -/
+/-- The canonical inclusion of the type-$`C_{n+1}` carrier into its ambient general linear group. -/
 noncomputable def carrierι :
     groupScheme n ⟶ TauCeti.GeneralLinear.groupScheme ℤ ((n + 1) + (n + 1)) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupSchemeι (rootGenerator n)
@@ -132,7 +136,7 @@ theorem carrierι_eq_eqToHom_comp_hopfIdealInclusion :
     GeneralLinear.hopfIdealInclusion_def, ← Category.assoc,
     CommHopfAlgCat.eqToHom_comp_quotientSpecι _ (definingIdeal_def n).symm]
 
-/-- The type-`C_(n+1)` carrier is a closed subgroup scheme of its ambient general linear group. -/
+/-- The type-$`C_{n+1}` carrier is a closed subgroup scheme of its ambient general linear group. -/
 instance isClosedImmersion_carrierι : IsClosedImmersion (carrierι n).hom.hom.left := by
   rw [carrierι]
   exact TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantToralGroupSchemeι
@@ -140,7 +144,7 @@ instance isClosedImmersion_carrierι : IsClosedImmersion (carrierι n).hom.hom.l
     (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
     (latticeBasis n) (basisWeight n)
 
-/-- A numbered root subgroup of the type `C_(n+1)` carrier. -/
+/-- A numbered root subgroup of the type $`C_{n+1}` carrier. -/
 noncomputable def rootSubgroup (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     AdditiveGroup.groupScheme ℤ ⟶ groupScheme n :=
   TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToToral (rootGenerator n)
@@ -157,7 +161,7 @@ theorem rootSubgroup_def (k : Fin (n + 1) ⊕ Fin (n + 1)) :
         (isNilpotent_rep_rootGenerator n) (latticeBasis n) (basisWeight n) k := by
   rw [rootSubgroup]
 
-/-- The rank-`n+1` split weight torus in the type `C_(n+1)` carrier. Maximality is not asserted
+/-- The rank-$`n+1` split weight torus in the type $`C_{n+1}` carrier. Maximality is not asserted
 here; see the scope disclaimer in the module documentation. -/
 noncomputable def weightTorus :
     SplitTorus.groupScheme ℤ (Fin (n + 1)) ⟶ groupScheme n :=
@@ -201,9 +205,9 @@ the standard-module weights. -/
     (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
     (latticeBasis n) (basisWeight n)
 
-/-- Two morphisms from the type-`C_(n+1)` carrier to the affine group scheme of a commutative Hopf
-`ℤ`-algebra `Y` agree when they agree on every numbered root subgroup and on the split weight
-torus. -/
+/-- Two morphisms from the type-$`C_{n+1}` carrier to the affine group scheme of a commutative Hopf
+$`\mathbb{Z}`-algebra {lean}`Y` agree when they agree on every numbered root subgroup and on the
+split weight torus. -/
 @[ext]
 theorem groupScheme_hom_ext {Y : _root_.CommHopfAlgCat.{0} ℤ}
     (φ ψ : groupScheme n ⟶
@@ -216,7 +220,7 @@ theorem groupScheme_hom_ext {Y : _root_.CommHopfAlgCat.{0} ℤ}
     (rep_kostantForm_mem_lattice n) (isNilpotent_rep_rootGenerator n)
     (latticeBasis n) (basisWeight n) φ ψ hroot htorus
 
-/-- The matrix-valued points of the type `C_(n+1)` carrier. -/
+/-- The matrix-valued points of the type $`C_{n+1}` carrier. -/
 noncomputable def points (A : Type v) [CommRing A] :
     Subgroup (_root_.Matrix.GeneralLinearGroup (Fin ((n + 1) + (n + 1))) A) :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup (rootGenerator n)
@@ -224,7 +228,7 @@ noncomputable def points (A : Type v) [CommRing A] :
     (rep_kostantForm_mem_lattice n)
     (isNilpotent_rep_rootGenerator n) (latticeBasis n) (basisWeight n) A
 
-/-- The points of the type-`C_(n+1)` carrier are cut out by its defining Hopf ideal. -/
+/-- The points of the type-$`C_{n+1}` carrier are cut out by its defining Hopf ideal. -/
 theorem points_def (A : Type v) [CommRing A] :
     points n A =
       TauCeti.GeneralLinear.hopfIdealPointsSubgroup ((n + 1) + (n + 1)) (definingIdeal n) A := by
@@ -232,7 +236,7 @@ theorem points_def (A : Type v) [CommRing A] :
   exact TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup_def
     _ _ _ _ _ _ _ _ A
 
-/-- The points of the type-`C_(n+1)` carrier are the points of the generic Kostant toral closure
+/-- The points of the type-$`C_{n+1}` carrier are the points of the generic Kostant toral closure
 they are cut out from. -/
 theorem points_eq_kostantToralPointsSubgroup (A : Type v) [CommRing A] :
     points n A =
@@ -241,7 +245,7 @@ theorem points_eq_kostantToralPointsSubgroup (A : Type v) [CommRing A] :
         (rep_kostantForm_mem_lattice n)
         (isNilpotent_rep_rootGenerator n) (latticeBasis n) (basisWeight n) A := (rfl)
 
-/-- A matrix is a point of the type-`C_(n+1)` carrier exactly when its associated convolution
+/-- A matrix is a point of the type-$`C_{n+1}` carrier exactly when its associated convolution
 point kills the carrier's defining Hopf ideal. -/
 -- Not `@[simp]`: rewriting membership into this raw condition defeats the membership lemmas.
 theorem mem_points_iff (A : Type v) [CommRing A]
@@ -254,8 +258,8 @@ theorem mem_points_iff (A : Type v) [CommRing A]
   exact TauCeti.UniversalEnvelopingAlgebra.mem_kostantToralPointsSubgroup_iff
     _ _ _ _ _ _ _ _ A g
 
-/-- **The parametrized numbered root subgroup inside the type-`C_(n+1)` carrier points.** The
-parameter is read through the canonical multiplicative copy of the additive group of `A`. -/
+/-- *The parametrized numbered root subgroup inside the type-$`C_{n+1}` carrier points.* The
+parameter is read through the canonical multiplicative copy of the additive group of {lean}`A`. -/
 noncomputable def rootSubgroupPoints (k : Fin (n + 1) ⊕ Fin (n + 1)) (A : Type v) [CommRing A] :
     Multiplicative A →* points n A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints
@@ -279,8 +283,8 @@ theorem coe_rootSubgroupPoints (k : Fin (n + 1) ⊕ Fin (n + 1)) (A : Type v) [C
   exact TauCeti.UniversalEnvelopingAlgebra.coe_kostantToralRootSubgroupPoints
     _ _ _ _ _ _ _ _ k A u
 
-/-- **Every numbered root subgroup of the type-`C_(n+1)` carrier is injective**, over every
-commutative ring `A`. -/
+/-- *Every numbered root subgroup of the type-$`C_{n+1}` carrier is injective*, over every
+commutative ring {lean}`A`. -/
 theorem rootSubgroupPoints_injective (k : Fin (n + 1) ⊕ Fin (n + 1)) (A : Type v) [CommRing A] :
     Function.Injective (rootSubgroupPoints n k A) := by
   intro u v huv
@@ -297,7 +301,7 @@ theorem rootSubgroupPoints_injective (k : Fin (n + 1) ⊕ Fin (n + 1)) (A : Type
       (Units.map_injective
         (LinearMap.toMatrixAlgEquiv ((latticeBasis n).baseChange A)).injective hmat))
 
-/-- **The split weight torus inside the type-`C_(n+1)` carrier points.** -/
+/-- *The split weight torus inside the type-$`C_{n+1}` carrier points.* -/
 noncomputable def weightTorusPoints (A : Type v) [CommRing A] :
     (Fin (n + 1) → Aˣ) →* points n A :=
   TauCeti.UniversalEnvelopingAlgebra.kostantToralWeightTorusPoints
@@ -333,13 +337,13 @@ instance isClosedImmersion_rootSubgroup (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     _ _ _ _ _ k _ _ _ isUnit_one (rep_rootGenerator_latticeBasis n k)
     (rep_rootGenerator_rep_rootGenerator_eq_zero n k _)
 
-/-- The full-weight torus is a closed immersion into the type `C_(n+1)` carrier. -/
+/-- The full-weight torus is a closed immersion into the type $`C_{n+1}` carrier. -/
 instance isClosedImmersion_weightTorus : IsClosedImmersion (weightTorus n).hom.hom.left :=
   TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantWeightTorusToToral _ _ _ _ _ _ _ _
     (span_range_basisWeight_eq_top n)
 
 /-- The scheme-level pinning equation: conjugation by the weight torus acts on each numbered root
-subgroup through the corresponding row of the type-`C` Cartan matrix, with negative rows on
+subgroup through the corresponding row of the type-$`C` Cartan matrix, with negative rows on
 lowering generators. -/
 -- Not `@[simp]`: `simp` does not match its left-hand side, even with the lemma alone; use `rw`.
 theorem weightTorus_conj_rootSubgroup (k : Fin (n + 1) ⊕ Fin (n + 1))

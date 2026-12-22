@@ -8,46 +8,51 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral matrices of type-D spin generators
 
 The invariant spin lattice gives an integral matrix for each numbered simple root generator of
-type `Dₙ`. Each generator squares to zero, so its root subgroup points are `1 + u X` over any
+type $`D_n`. Each generator squares to zero, so its root subgroup points are $`1 + u X` over any
 commutative ring.
 
 Each generator acts through an even Clifford element, so it preserves the exterior parity of the
-spin module: it maps the even half-spin summand `S⁺` and the odd one `S⁻` into themselves. In the
-lattice basis, indexed by sign sets, this says that the integral matrix vanishes at every entry
+spin module: it maps the even half-spin summand $`S^+` and the odd one $`S^-` into themselves. In
+the lattice basis, indexed by sign sets, this says that the integral matrix vanishes at every entry
 joining two sign sets whose cardinalities have different parities.
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.rootIntMatrix`: the integral matrix of a numbered root generator.
-* `TauCeti.TypeDSpinCarrier.rootIntMatrix_mul_self`: every numbered root matrix squares to zero.
-* `TauCeti.TypeDSpinCarrier.lie_rootIntMatrix_eq_zero`,
-  `TauCeti.TypeDSpinCarrier.lie_lie_rootIntMatrix_eq_smul` and
-  `TauCeti.TypeDSpinCarrier.lie_rootIntMatrix_lie_eq_zero`: Serre-generator bracket relations
-  hold for the integral root matrices.
-* `TauCeti.TypeDSpinCarrier.rootIntMatrix_apply_of_eq`: a signed root step determines its
+* {forward}`TauCeti.TypeDSpinCarrier.rootIntMatrix`: the integral matrix of a numbered root
+  generator.
+* {forward}`TauCeti.TypeDSpinCarrier.rootIntMatrix_mul_self`: every numbered root matrix squares to
+  zero.
+* {forward}`TauCeti.TypeDSpinCarrier.lie_rootIntMatrix_eq_zero`,
+  {forward}`TauCeti.TypeDSpinCarrier.lie_lie_rootIntMatrix_eq_smul` and
+  {forward}`TauCeti.TypeDSpinCarrier.lie_rootIntMatrix_lie_eq_zero`: Serre-generator bracket
+  relations hold for the integral root matrices.
+* {forward}`TauCeti.TypeDSpinCarrier.rootIntMatrix_apply_of_eq`: a signed root step determines its
   integral matrix column.
-* `TauCeti.TypeDSpinCarrier.coe_rootSubgroupPoints_eq_one_add_smul`: a numbered root-subgroup
-  point is `1 + u X`.
-* `TauCeti.TypeDSpinCarrier.rootIntMatrix_eq_zero_of_card_ne`: the integral matrix does not join
-  the two half-spin summands.
-* `TauCeti.TypeDSpinCarrier.rootIntMatrix_eq_zero_of_weight_ne`: the integral matrix vanishes off
-  its signed simple-root weight difference.
-* `TauCeti.TypeDSpinCarrier.lie_rootIntMatrix_inl_inr`: the opposite-root bracket is the diagonal
-  matrix of simple-coroot weights.
+* {forward}`TauCeti.TypeDSpinCarrier.coe_rootSubgroupPoints_eq_one_add_smul`: a numbered
+  root-subgroup point is $`1 + u X`.
+* {forward}`TauCeti.TypeDSpinCarrier.rootIntMatrix_eq_zero_of_card_ne`: the integral matrix does not
+  join the two half-spin summands.
+* {forward}`TauCeti.TypeDSpinCarrier.rootIntMatrix_eq_zero_of_weight_ne`: the integral matrix
+  vanishes off its signed simple-root weight difference.
+* {forward}`TauCeti.TypeDSpinCarrier.lie_rootIntMatrix_inl_inr`: the opposite-root bracket is the
+  diagonal matrix of simple-coroot weights.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, §20.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, §20.2.
 
 The matrix construction and its column formula use the generic Kostant lattice API, and the
-carrier interface follows the type-`B` one in
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix`.
+carrier interface follows the type-$`B` one in
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix`.
 -/
 
 public section
@@ -141,7 +146,7 @@ theorem rootIntMatrix_apply_of_eq (j : Fin n ⊕ Fin n)
     rootIntMatrix n hn j r a = if r = a' then (c : ℤ) else 0 :=
   kostantRootGeneratorIntMatrix_apply_of_eq _ _ _ _ _ _ _ h r
 
-/-- A numbered root subgroup point is `1 + u X` for the integral matrix of its generator. -/
+/-- A numbered root subgroup point is $`1 + u X` for the integral matrix of its generator. -/
 theorem coe_rootSubgroupPoints_eq_one_add_smul (k : Fin n ⊕ Fin n)
     (A : Type v) [CommRing A] (u : Multiplicative A) :
     ((rootSubgroupPoints n hn k A u : Matrix.GeneralLinearGroup (Fin (dimension n)) A) :
@@ -154,8 +159,8 @@ theorem coe_rootSubgroupPoints_eq_one_add_smul (k : Fin n ⊕ Fin n)
       (rep_rootGenerator_latticeBasis_eq_sum n hn k)
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm u)
 
-/-- **The integral matrix of a numbered root generator does not join the two half-spin
-summands**: its entry vanishes whenever the two sign sets have cardinalities of different
+/-- *The integral matrix of a numbered root generator does not join the two half-spin
+summands*: its entry vanishes whenever the two sign sets have cardinalities of different
 parities. -/
 theorem rootIntMatrix_eq_zero_of_card_ne (k : Fin n ⊕ Fin n) {a b : Fin (dimension n)}
     (hab : ((signSet n a).card : ZMod 2) ≠ (signSet n b).card) :
@@ -171,7 +176,7 @@ theorem rootIntMatrix_eq_zero_of_card_ne (k : Fin n ⊕ Fin n) {a b : Fin (dimen
     EmbeddingLike.apply_eq_iff_eq] at hcoord
   simpa using hcoord
 
-/-- **A numbered root matrix has no entries outside its signed simple-root weight difference.**
+/-- *A numbered root matrix has no entries outside its signed simple-root weight difference.*
 The weights are the integral spin weights, before any change of coefficient ring. -/
 theorem rootIntMatrix_eq_zero_of_weight_ne (k : Fin n ⊕ Fin n) {a b : Fin (dimension n)}
     (hab : basisWeight n a - basisWeight n b ≠ TypeDStd.rootGeneratorWeight n k) :

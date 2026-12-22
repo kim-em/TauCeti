@@ -13,6 +13,9 @@ import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Lie.Submodule.Decomposition
 import TauCeti.Algebra.Lie.Submodule.Finrank
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-space multiplicities in isotypic Lie modules
@@ -24,17 +27,18 @@ weight spaces of the summands. Consequently, the dimension of each ambient weigh
 isotypic multiplicity times its dimension in the irreducible type. In particular, a weight of
 multiplicity one reads off the isotypic multiplicity.
 
-The statements concern simultaneous eigenspaces `LieModule.weightSpace`, not generalized weight
-spaces. They therefore require neither nilpotence of the acting Lie algebra nor triangularizability
-of the module.
+The statements concern simultaneous eigenspaces {name}`LieModule.weightSpace`, not generalized
+weight spaces. They therefore require neither nilpotence of the acting Lie algebra nor
+triangularizability of the module.
 
 ## Main results
 
-* `DirectSum.IsInternal.finrank_weightSpace_eq_sum`: weight-space dimensions add over a finite
-  internal decomposition by Lie submodules.
-* `LieModule.IsIsotypicOfType.finrank_weightSpace_eq_isotypicMultiplicity_mul`: the dimension of
-  an isotypic weight space is the number of summands times its dimension in the irreducible type.
-* `LieModule.IsIsotypicOfType.isotypicMultiplicity_eq_finrank_weightSpace`: a weight of
+* {forward}`DirectSum.IsInternal.finrank_weightSpace_eq_sum`: weight-space dimensions add over a
+  finite internal decomposition by Lie submodules.
+* {forward}`LieModule.IsIsotypicOfType.finrank_weightSpace_eq_isotypicMultiplicity_mul`: the
+  dimension of an isotypic weight space is the number of summands times its dimension in the
+  irreducible type.
+* {forward}`LieModule.IsIsotypicOfType.isotypicMultiplicity_eq_finrank_weightSpace`: a weight of
   multiplicity one in the irreducible type reads off the isotypic multiplicity.
 -/
 
@@ -51,9 +55,10 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
   {M : Type*} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   {ι : Type*} {N : ι → LieSubmodule K L M}
 
-/-- **Weight-space dimensions are additive over an internal decomposition.** If a finite family of
-`L`-submodules is an internal direct sum of `M`, then the dimension of the `χ`-weight space for any
-Lie subalgebra `H` is the sum of the dimensions of the summands' `χ`-weight spaces. -/
+/-- *Weight-space dimensions are additive over an internal decomposition.* If a finite family of
+{lean}`L`-submodules is an internal direct sum of {lean}`M`, then the dimension of the
+{lean}`χ`-weight space for any Lie subalgebra {lean}`H` is the sum of the dimensions of the
+summands' {lean}`χ`-weight spaces. -/
 theorem finrank_weightSpace_eq_sum [Fintype ι] {dec_ι : DecidableEq ι}
     (h : @DirectSum.IsInternal ι M (Submodule K M) dec_ι _ _ _
       fun i ↦ (N i).toSubmodule) (χ : H → K)
@@ -95,10 +100,10 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
   {M : Type*} [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   {S : Type*} [AddCommGroup S] [Module K S] [LieRingModule L S] [LieModule K L S]
 
-/-- **Weight-space dimension in an isotypic module.** Suppose `M` is a finite-dimensional
-completely reducible module, isotypic of an irreducible type `S`. The dimension of every weight
-space of `M` is the number of copies of `S` times the dimension of the corresponding weight space
-of `S`. -/
+/-- *Weight-space dimension in an isotypic module.* Suppose {lean}`M` is a finite-dimensional
+completely reducible module, isotypic of an irreducible type {lean}`S`. The dimension of every
+weight space of {lean}`M` is the number of copies of {lean}`S` times the dimension of the
+corresponding weight space of {lean}`S`. -/
 theorem IsIsotypicOfType.finrank_weightSpace_eq_isotypicMultiplicity_mul
     [IsAlgClosed K] [FiniteDimensional K M] [FiniteDimensional K S]
     [IsIrreducible K L S] [ComplementedLattice (LieSubmodule K L M)]
@@ -126,10 +131,10 @@ theorem IsIsotypicOfType.finrank_weightSpace_eq_isotypicMultiplicity_mul
       simp
     _ = isotypicMultiplicity K L M S * finrank K (weightSpace S χ) := by rw [hmul]
 
-/-- **A multiplicity-one weight reads off the isotypic multiplicity.** Suppose `M` is a
-finite-dimensional completely reducible module, isotypic of an irreducible type `S`. If the
-`χ`-weight space of `S` is one-dimensional, then the dimension of the `χ`-weight space of `M` is
-the number of copies of `S` in `M`. -/
+/-- *A multiplicity-one weight reads off the isotypic multiplicity.* Suppose {lean}`M` is a
+finite-dimensional completely reducible module, isotypic of an irreducible type {lean}`S`. If the
+{lean}`χ`-weight space of {lean}`S` is one-dimensional, then the dimension of the {lean}`χ`-weight
+space of {lean}`M` is the number of copies of {lean}`S` in {lean}`M`. -/
 theorem IsIsotypicOfType.isotypicMultiplicity_eq_finrank_weightSpace
     [IsAlgClosed K] [FiniteDimensional K M] [FiniteDimensional K S]
     [IsIrreducible K L S] [ComplementedLattice (LieSubmodule K L M)]

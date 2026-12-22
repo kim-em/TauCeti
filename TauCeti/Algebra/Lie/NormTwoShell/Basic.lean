@@ -14,69 +14,81 @@ public import TauCeti.LinearAlgebra.Matrix.OrderedSignCover
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed Lie algebra of the norm-two shell of an even lattice
 
-Let `B : Matrix I I ℤ` be the Gram matrix of the lattice `Q = I → ℤ`, with pairing
-`⟪a, b⟫ = a ⬝ᵥ B *ᵥ b`, and let `Φ = B.normTwoShell` be its vectors of norm two. When `B` is the
-Cartan matrix of a simply laced Dynkin diagram, possibly disconnected, `Φ` is its root system and
-the construction below is the Frenkel--Kac construction of the corresponding simply laced Lie
-algebra over `ℤ`; no comparison with other constructions of that Lie algebra is made here. Its
-carrier `ShellLieAlgebra B` is `Q × (Φ →₀ ℤ)`: a Cartan vector `H_h` for each
-`h : Q` (`ShellLieAlgebra.cartan`) and a root vector `x_a` for each `a ∈ Φ`
-(`ShellLieAlgebra.root`). The Cartan vectors `H_(αᵢ)` of the coordinate vectors `αᵢ = Pi.single i 1`
-together with the root vectors `x_a` give an integral basis (`ShellLieAlgebra.basis`). The
-bracket (`ShellLieAlgebra.bracketBilin`) is the bilinear map with
-`⁅H_h, H_k⁆ = 0`, `⁅H_h, x_a⁆ = ⟪h, a⟫ x_a`, and on root vectors
-(`ShellLieAlgebra.rootBracket`)
+Let {forward_lean (ns := Matrix)}`(B : Matrix I I ℤ)` be the Gram matrix of the lattice
+$`Q = I \to \mathbb{Z}`, with pairing $`\langle a, b \rangle = a \cdot (B b)`, and let $`\Phi` =
+{name}`Matrix.normTwoShell` of $`B` be its vectors of norm two. When $`B` is the Cartan matrix of a
+simply laced Dynkin diagram, possibly disconnected, $`\Phi` is its root system and the construction
+below is the Frenkel--Kac construction of the corresponding simply laced Lie algebra over
+$`\mathbb{Z}`; no comparison with other constructions of that Lie algebra is made here. Its carrier
+{forward}`Matrix.ShellLieAlgebra` of $`B` is {forward_lean}`Q × (Φ →₀ ℤ)`: a Cartan vector $`H_h`
+for each $`h : Q` ({forward (full := Matrix.ShellLieAlgebra.cartan)}`ShellLieAlgebra.cartan`) and a
+root vector $`x_a` for each $`a \in \Phi`
+({forward (full := Matrix.ShellLieAlgebra.root)}`ShellLieAlgebra.root`). The Cartan vectors
+$`H_{\alpha_i}` of the coordinate vectors $`\alpha_i` = {forward_lean}`(Pi.single i 1 : I → ℤ)`
+together with the root vectors $`x_a` give an integral basis
+({forward (full := Matrix.ShellLieAlgebra.basis)}`ShellLieAlgebra.basis`). The bracket
+({forward (full := Matrix.ShellLieAlgebra.bracketBilin)}`ShellLieAlgebra.bracketBilin`) is the
+bilinear map with $`[H_h, H_k] = 0`, $`[H_h, x_a] = \langle h, a \rangle x_a`, and on root vectors
+({forward (full := Matrix.ShellLieAlgebra.rootBracket)}`ShellLieAlgebra.rootBracket`)
 
-* `⁅x_a, x_b⁆ = ε(a, b) x_(a + b)` if `a + b ∈ Φ`,
-* `⁅x_a, x_b⁆ = ε(a, b) H_a` if `a + b = 0`,
-* `⁅x_a, x_b⁆ = 0` otherwise,
+* $`[x_a, x_b] = \varepsilon(a, b) x_{a + b}` if $`a + b \in \Phi`,
+* $`[x_a, x_b] = \varepsilon(a, b) H_a` if $`a + b = 0`,
+* $`[x_a, x_b] = 0` otherwise,
 
-where `ε(a, b) = (-1) ^ (B.orderedSignForm a b)` is the ordered sign of `Matrix.SignCover B`.
+where $`\varepsilon(a, b) = (-1)^{\operatorname{orderedSignForm}(B)(a, b)}` is the ordered sign of
+the cover {name}`Matrix.SignCover` of $`B`.
 
-The sign `ε` uses only the strictly lower triangular part of `B`, so `ε(a, a)` is not normalized
-to `(-1) ^ (⟪a, a⟫ / 2)`. Correspondingly the opposite bracket `⁅x_a, x_(-a)⁆` is `ε(a, -a) H_a`,
-not `-H_a`: the vector `x_(-a)` indexed by `-a ∈ Φ` is a section vector, not the vector of the
-inverse lift of `a` to the cover.
+The sign $`\varepsilon` uses only the strictly lower triangular part of $`B`, so
+$`\varepsilon(a, a)` is not normalized to $`(-1)^{\langle a, a \rangle / 2}`. Correspondingly the
+opposite bracket $`[x_a, x_{-a}]` is $`\varepsilon(a, -a) H_a`, not $`-H_a`: the vector $`x_{-a}`
+indexed by $`-a \in \Phi` is a section vector, not the vector of the inverse lift of $`a` to the
+cover.
 
-The bracket is antisymmetric and alternating as soon as `B` is symmetric with even diagonal
-(`ShellLieAlgebra.lie_skew`, `ShellLieAlgebra.lie_self`): interchanging `a` and `b` changes
-`ε` by `(-1) ^ ⟪a, b⟫`. For `B` positive definite with even diagonal it satisfies the Jacobi
-identity over `ℤ` (`ShellLieAlgebra.lie_jacobi`), so it is a Lie ring
-(`ShellLieAlgebra.lieRing`) and hence a Lie algebra over `ℤ`. Positive definiteness confines the
-pairing of two roots that are neither equal nor opposite to `{-1, 0, 1}`, and the proof is a case
-analysis on these pairings for three root vectors, in which no division by `2` occurs.
+The bracket is antisymmetric and alternating as soon as $`B` is symmetric with even diagonal
+({forward (full := Matrix.ShellLieAlgebra.lie_skew)}`ShellLieAlgebra.lie_skew`,
+{forward (full := Matrix.ShellLieAlgebra.lie_self)}`ShellLieAlgebra.lie_self`): interchanging $`a`
+and $`b` changes $`\varepsilon` by $`(-1)^{\langle a, b \rangle}`. For $`B` positive definite with
+even diagonal it satisfies the Jacobi identity over $`\mathbb{Z}`
+({forward (full := Matrix.ShellLieAlgebra.lie_jacobi)}`ShellLieAlgebra.lie_jacobi`), so it is a Lie
+ring ({forward (full := Matrix.ShellLieAlgebra.lieRing)}`ShellLieAlgebra.lieRing`) and hence a Lie
+algebra over $`\mathbb{Z}`. Positive definiteness confines the pairing of two roots that are neither
+equal nor opposite to $`\{-1, 0, 1\}`, and the proof is a case analysis on these pairings for three
+root vectors, in which no division by $`2` occurs.
 
 ## Main definitions
 
-* `Matrix.ShellLieAlgebra B`: the carrier `Q × (Φ →₀ ℤ)`.
-* `Matrix.ShellLieAlgebra.basis`: its integral basis indexed by `I ⊕ Φ`.
-* `Matrix.ShellLieAlgebra.rootBracket`: the bracket of two root vectors.
-* `Matrix.ShellLieAlgebra.bracketBilin`: the bracket, as a bilinear map.
-* `Matrix.ShellLieAlgebra.lieRing`: the Lie ring structure, for positive definite `B` with even
-  diagonal.
+* {forward}`Matrix.ShellLieAlgebra` of $`B`: the carrier {forward_lean}`Q × (Φ →₀ ℤ)`.
+* {forward}`Matrix.ShellLieAlgebra.basis`: its integral basis indexed by $`I \oplus \Phi`.
+* {forward}`Matrix.ShellLieAlgebra.rootBracket`: the bracket of two root vectors.
+* {forward}`Matrix.ShellLieAlgebra.bracketBilin`: the bracket, as a bilinear map.
+* {forward}`Matrix.ShellLieAlgebra.lieRing`: the Lie ring structure, for positive definite $`B` with
+  even diagonal.
 
 ## Main results
 
-* `Matrix.ShellLieAlgebra.cartan_add_sum_root_eq`: the decomposition of an element into its
+* {forward}`Matrix.ShellLieAlgebra.cartan_add_sum_root_eq`: the decomposition of an element into its
   Cartan part and root vectors.
-* `Matrix.ShellLieAlgebra.cartan_lie_root`, `Matrix.ShellLieAlgebra.root_lie_root`: the
-  bracket on Cartan and root vectors.
-* `Matrix.ShellLieAlgebra.cartan_lie_rootBracket`: `⁅x_a, x_b⁆` has weight `a + b`.
-* `Matrix.ShellLieAlgebra.rootBracket_eq_zero_of_nonneg`: root vectors whose roots have nonnegative
-  pairing commute, for symmetric `B`.
-* `Matrix.ShellLieAlgebra.lie_skew`: antisymmetry, for symmetric `B` with even diagonal.
-* `Matrix.ShellLieAlgebra.lie_jacobi`: the Jacobi identity, for positive definite `B` with even
-  diagonal.
+* {forward}`Matrix.ShellLieAlgebra.cartan_lie_root`,
+  {forward}`Matrix.ShellLieAlgebra.root_lie_root`: the bracket on Cartan and root vectors.
+* {forward}`Matrix.ShellLieAlgebra.cartan_lie_rootBracket`: $`[x_a, x_b]` has weight $`a + b`.
+* {forward}`Matrix.ShellLieAlgebra.rootBracket_eq_zero_of_nonneg`: root vectors whose roots have
+  nonnegative pairing commute, for symmetric $`B`.
+* {forward}`Matrix.ShellLieAlgebra.lie_skew`: antisymmetry, for symmetric $`B` with even diagonal.
+* {forward}`Matrix.ShellLieAlgebra.lie_jacobi`: the Jacobi identity, for positive definite $`B` with
+  even diagonal.
 
 ## References
 
 * I. B. Frenkel and V. G. Kac, *Basic representations of affine Lie algebras and dual resonance
-  models*, Invent. Math. **62** (1980), 23--66.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+  models*, Invent. Math. *62* (1980), 23--66.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.8.
 -/
 
@@ -88,9 +100,10 @@ open Module
 
 variable {I : Type*} [Fintype I] (B : Matrix I I ℤ)
 
-/-- The carrier `Q × (Φ →₀ ℤ)` of the signed Lie algebra of the norm-two shell `Φ` of an integer
-Gram matrix `B` on `Q = I → ℤ`: a Cartan part `Q` and a free root part with basis indexed by
-`Φ`. The bracket is `Matrix.ShellLieAlgebra.bracketBilin`. -/
+/-- The carrier {forward_lean}`Q × (Φ →₀ ℤ)` of the signed Lie algebra of the norm-two shell $`\Phi`
+of an integer Gram matrix {lean}`B` on $`Q = I \to \mathbb{Z}`: a Cartan part $`Q` and a free root
+part with basis indexed by $`\Phi`. The bracket is {forward}`Matrix.ShellLieAlgebra.bracketBilin`.
+-/
 def ShellLieAlgebra : Type _ :=
   (I → ℤ) × (B.normTwoShell →₀ ℤ)
 
@@ -99,15 +112,18 @@ namespace ShellLieAlgebra
 noncomputable instance : AddCommGroup (ShellLieAlgebra B) :=
   inferInstanceAs (AddCommGroup ((I → ℤ) × (B.normTwoShell →₀ ℤ)))
 
-/-- The identification of `ShellLieAlgebra B` with the product `Q × (Φ →₀ ℤ)` defining it. -/
+/-- The identification of {lean}`ShellLieAlgebra B` with the product {forward_lean}`Q × (Φ →₀ ℤ)`
+defining it. -/
 noncomputable def equivProd : ShellLieAlgebra B ≃ₗ[ℤ] (I → ℤ) × (B.normTwoShell →₀ ℤ) :=
   LinearEquiv.refl ℤ _
 
-/-- The Cartan vector `H_h` of a lattice vector `h`, as a linear map `Q →ₗ[ℤ] ShellLieAlgebra B`. -/
+/-- The Cartan vector $`H_h` of a lattice vector $`h`, as a linear map from $`Q` to
+{lean}`ShellLieAlgebra B` over $`\mathbb{Z}`.
+-/
 noncomputable def cartan : (I → ℤ) →ₗ[ℤ] ShellLieAlgebra B :=
   (equivProd B).symm.toLinearMap ∘ₗ LinearMap.inl ℤ (I → ℤ) (B.normTwoShell →₀ ℤ)
 
-/-- The root vector `x_a` of a vector `a` of the norm-two shell. -/
+/-- The root vector $`x_a` of a vector {lean}`a` of the norm-two shell. -/
 noncomputable def root (a : B.normTwoShell) : ShellLieAlgebra B :=
   (equivProd B).symm (0, Finsupp.single a 1)
 
@@ -136,8 +152,9 @@ theorem equivProd_snd_eq_zero_iff (x : ShellLieAlgebra B) :
     conv_lhs => rw [hx]
     simp only [equivProd_cartan]
 
-/-- The integral basis of `ShellLieAlgebra B`: the Cartan vectors `H_(αᵢ)` of the coordinate
-vectors `αᵢ = Pi.single i 1`, followed by the root vectors `x_a`. -/
+/-- The integral basis of {lean}`ShellLieAlgebra B`: the Cartan vectors $`H_{\alpha_i}` of the
+coordinate vectors $`\alpha_i` = {forward_lean}`(Pi.single i 1 : I → ℤ)`, followed by the root
+vectors $`x_a`. -/
 noncomputable def basis : Basis (I ⊕ B.normTwoShell) ℤ (ShellLieAlgebra B) :=
   ((Pi.basisFun ℤ I).prod Finsupp.basisSingleOne).map (equivProd B).symm
 
@@ -149,18 +166,19 @@ theorem basis_inl [DecidableEq I] (i : I) : basis B (.inl i) = cartan B (Pi.sing
 theorem basis_inr (a : B.normTwoShell) : basis B (.inr a) = root B a := by
   simp [basis, root, Basis.prod_apply]
 
-/-- The signed shell Lie algebra is free over `ℤ`, with basis `Matrix.ShellLieAlgebra.basis`. -/
+/-- The signed shell Lie algebra is free over $`\mathbb{Z}`, with basis
+{name}`Matrix.ShellLieAlgebra.basis`. -/
 instance : Module.Free ℤ (ShellLieAlgebra B) :=
   .of_basis (basis B)
 
-/-- The signed shell Lie algebra is finite over `ℤ` when its norm-two shell is finite, as it is for
-a positive definite `B` (`Matrix.PosDef.finite_normTwoShell`). -/
+/-- The signed shell Lie algebra is finite over $`\mathbb{Z}` when its norm-two shell is finite, as
+it is for a positive definite {lean}`B` ({name}`Matrix.PosDef.finite_normTwoShell`). -/
 instance [Finite B.normTwoShell] : Module.Finite ℤ (ShellLieAlgebra B) :=
   .of_basis (basis B)
 
-/-- Every element `x` of `ShellLieAlgebra B` is the sum `H_h + ∑_(a ∈ Φ) c_a x_a` of the Cartan
-vector of its Cartan part `h` and the root vectors weighted by its finitely supported root
-coefficients `c`. -/
+/-- Every element {lean}`x` of {lean}`ShellLieAlgebra B` is the sum
+$`H_h + \sum_{a \in \Phi} c_a x_a` of the Cartan vector of its Cartan part $`h` and the root vectors
+weighted by its finitely supported root coefficients $`c`. -/
 theorem cartan_add_sum_root_eq (x : ShellLieAlgebra B) :
     cartan B (equivProd B x).1 + ((equivProd B x).2).sum (fun a n ↦ n • root B a) = x := by
   apply (equivProd B).injective
@@ -188,9 +206,9 @@ theorem basis_repr_cartan_inr (h : I → ℤ) (a : B.normTwoShell) :
 
 variable [LinearOrder I]
 
-/-- The bracket `⁅x_a, x_b⁆` of two root vectors: `ε(a, b) x_(a + b)` if `a + b` is in the norm-two
-shell, `ε(a, b) H_a` if `a + b = 0`, and `0` otherwise, where `ε(a, b)` is the ordered sign
-`(B.orderedSignForm a b).negOnePow`. -/
+/-- The bracket $`[x_a, x_b]` of two root vectors: $`\varepsilon(a, b) x_{a + b}` if $`a + b` is in
+the norm-two shell, $`\varepsilon(a, b) H_a` if $`a + b = 0`, and $`0` otherwise, where
+$`\varepsilon(a, b)` is the ordered sign {lean}`(B.orderedSignForm a b).negOnePow`. -/
 noncomputable def rootBracket (a b : B.normTwoShell) : ShellLieAlgebra B := by
   classical
   exact (B.orderedSignForm a b).negOnePow •
@@ -236,8 +254,8 @@ theorem basis_repr_rootBracket_inl (a b : B.normTwoShell) (i : I) :
     · simp [rootBracket_of_notMem_of_add_ne_zero hm hz, hz]
 
 variable {B} in
-/-- The coefficient of `x_c` in a root bracket is its ordered sign exactly when the two roots
-sum to `c`. -/
+/-- The coefficient of $`x_c` in a root bracket is its ordered sign exactly when the two roots
+sum to {lean}`c`. -/
 @[simp]
 theorem basis_repr_rootBracket_inr (a b c : B.normTwoShell) :
     (basis B).repr (rootBracket B a b) (.inr c) =
@@ -252,8 +270,8 @@ theorem basis_repr_rootBracket_inr (a b c : B.normTwoShell) :
     · simp [rootBracket_of_notMem_of_add_ne_zero hm hz, hc]
 
 variable {B} in
-/-- For a symmetric `B`, two root vectors whose roots have nonnegative pairing have bracket zero:
-the sum of the roots then has norm at least `4`. -/
+/-- For a symmetric {lean}`B`, two root vectors whose roots have nonnegative pairing have bracket
+zero: the sum of the roots then has norm at least $`4`. -/
 theorem rootBracket_eq_zero_of_nonneg (hB : B.IsSymm) {a b : B.normTwoShell}
     (h : 0 ≤ (a : I → ℤ) ⬝ᵥ B *ᵥ b) : rootBracket B a b = 0 := by
   refine rootBracket_of_notMem_of_add_ne_zero (fun hm ↦ ?_) fun hz ↦ ?_
@@ -271,15 +289,16 @@ private noncomputable def basisBracket :
   | .inr a, .inl j => -((Pi.single j 1 ⬝ᵥ B *ᵥ (a : I → ℤ)) • root B a)
   | .inr a, .inr b => rootBracket B a b
 
-/-- The bracket of `ShellLieAlgebra B`, as the bilinear map determined on the integral basis by
-`⁅H_h, H_k⁆ = 0`, `⁅H_h, x_b⁆ = ⟪h, b⟫ x_b`, `⁅x_a, H_k⁆ = -⟪k, a⟫ x_a` and
-`⁅x_a, x_b⁆ = rootBracket B a b`. -/
+/-- The bracket of {lean}`ShellLieAlgebra B`, as the bilinear map determined on the integral basis
+by $`[H_h, H_k] = 0`, $`[H_h, x_b] = \langle h, b \rangle x_b`,
+$`[x_a, H_k] = -\langle k, a \rangle x_a` and $`[x_a, x_b]` = {forward_lean}`rootBracket B a b`. -/
 noncomputable def bracketBilin :
     ShellLieAlgebra B →ₗ[ℤ] ShellLieAlgebra B →ₗ[ℤ] ShellLieAlgebra B :=
   (basis B).constr ℤ fun i ↦ (basis B).constr ℤ (basisBracket B i)
 
-/-- The bracket of `ShellLieAlgebra B` is `Matrix.ShellLieAlgebra.bracketBilin`. It is a Lie bracket
-for positive definite `B` with even diagonal, see `Matrix.ShellLieAlgebra.lieRing`. -/
+/-- The bracket of {lean}`ShellLieAlgebra B` is {name}`Matrix.ShellLieAlgebra.bracketBilin`. It is a
+Lie bracket for positive definite {lean}`B` with even diagonal, see
+{forward}`Matrix.ShellLieAlgebra.lieRing`. -/
 noncomputable instance : Bracket (ShellLieAlgebra B) (ShellLieAlgebra B) :=
   ⟨fun x y ↦ bracketBilin B x y⟩
 
@@ -317,7 +336,8 @@ theorem cartan_lie_cartan (h k : I → ℤ) : ⁅cartan B h, cartan B k⁆ = 0 :
       simpa [← basis_inl, basisBracket] using lie_basis_basis B (.inl i) (.inl j)
   simpa using congr($key h k)
 
-/-- The Cartan vector `H_h` acts on the root vector `x_b` by the pairing `⟪h, b⟫`. -/
+/-- The Cartan vector $`H_h` acts on the root vector $`x_b` by the pairing $`\langle h, b \rangle`.
+-/
 @[simp]
 theorem cartan_lie_root (h : I → ℤ) (b : B.normTwoShell) :
     ⁅cartan B h, root B b⁆ = (h ⬝ᵥ B *ᵥ (b : I → ℤ)) • root B b := by
@@ -348,7 +368,7 @@ theorem equivProd_cartan_lie_snd (h : I → ℤ) (x : ShellLieAlgebra B)
       · simp [c, basis_inr, cartan_lie_root, hab]
   simpa [c] using congr($key x)
 
-/-- The bracket `⁅x_a, H_k⁆ = -⟪k, a⟫ x_a`. -/
+/-- The bracket $`[x_a, H_k] = -\langle k, a \rangle x_a`. -/
 @[simp]
 theorem root_lie_cartan (a : B.normTwoShell) (k : I → ℤ) :
     ⁅root B a, cartan B k⁆ = -((k ⬝ᵥ B *ᵥ (a : I → ℤ)) • root B a) := by
@@ -388,7 +408,7 @@ protected theorem units_smul_lie (u : ℤˣ) (x y : ShellLieAlgebra B) : ⁅u �
 protected theorem lie_units_smul (u : ℤˣ) (x y : ShellLieAlgebra B) : ⁅x, u • y⁆ = u • ⁅x, y⁆ := by
   simp only [Units.smul_def, ShellLieAlgebra.lie_smul]
 
-/-- **The Cartan weight of a root bracket.** The bracket of two root vectors has weight the sum of
+/-- *The Cartan weight of a root bracket.* The bracket of two root vectors has weight the sum of
 their roots. -/
 @[simp]
 theorem cartan_lie_rootBracket (h : I → ℤ) (a b : B.normTwoShell) :
@@ -400,8 +420,8 @@ theorem cartan_lie_rootBracket (h : I → ℤ) (a b : B.normTwoShell) :
     simp
   · simp [rootBracket_of_notMem_of_add_ne_zero hm hz]
 
-/-- **Antisymmetry of the root bracket**, for a symmetric `B` with even diagonal: interchanging the
-two roots changes the ordered sign exactly when the roots pair to an odd integer. -/
+/-- *Antisymmetry of the root bracket*, for a symmetric {lean}`B` with even diagonal: interchanging
+the two roots changes the ordered sign exactly when the roots pair to an odd integer. -/
 theorem rootBracket_swap (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i)) (a b : B.normTwoShell) :
     rootBracket B b a = -rootBracket B a b := by
   have hpar := even_orderedSignForm_add_orderedSignForm_swap_sub B hB hdiag a b
@@ -425,7 +445,7 @@ theorem rootBracket_swap (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i)) (a b : B.
   · rw [rootBracket_of_notMem_of_add_ne_zero hm hz,
       rootBracket_of_notMem_of_add_ne_zero (by rwa [add_comm]) (by rwa [add_comm]), neg_zero]
 
-/-- **Antisymmetry of the bracket**, for a symmetric `B` with even diagonal. -/
+/-- *Antisymmetry of the bracket*, for a symmetric {lean}`B` with even diagonal. -/
 protected theorem lie_skew (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i)) (x y : ShellLieAlgebra B) :
     ⁅y, x⁆ = -⁅x, y⁆ := by
   have key : (bracketBilin B).flip = -bracketBilin B :=
@@ -439,7 +459,7 @@ protected theorem lie_skew (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i)) (x y : 
       · exact rootBracket_swap hB hdiag a b
   simpa using congr($key x y)
 
-/-- **The bracket is alternating**, for a symmetric `B` with even diagonal. -/
+/-- *The bracket is alternating*, for a symmetric {lean}`B` with even diagonal. -/
 protected theorem lie_self (hB : B.IsSymm) (hdiag : ∀ i, Even (B i i)) (x : ShellLieAlgebra B) :
     ⁅x, x⁆ = 0 := by
   have hz : (2 : ℤ) • ⁅x, x⁆ = 0 := by
@@ -478,7 +498,7 @@ private theorem rootBracket_eq_rootOf (a b : B.normTwoShell) :
       add_zero, smul_zero]
 
 open scoped Classical in
-/-- The double bracket `⁅x_a, ⁅x_b, x_c⁆⁆` when `b + c ≠ 0`. -/
+/-- The double bracket $`[x_a, [x_b, x_c]]` when $`b + c \ne 0`. -/
 private theorem root_lie_rootBracket {a b c : B.normTwoShell} (hbc : (b : I → ℤ) + c ≠ 0) :
     ⁅root B a, rootBracket B b c⁆ = if (b : I → ℤ) + c ∈ B.normTwoShell then
       ((B.orderedSignForm b c).negOnePow * (B.orderedSignForm a (b + c)).negOnePow) •
@@ -492,8 +512,8 @@ private theorem root_lie_rootBracket {a b c : B.normTwoShell} (hbc : (b : I → 
   · rw [rootOf_of_notMem hm, ite_eq_right hm, ShellLieAlgebra.lie_zero, smul_zero]
 
 open scoped Classical in
-/-- The three double brackets of root vectors `a`, `b`, `c` summing to zero cancel: the terms are
-multiples of `H_a`, `H_b` and `H_c` by the same sign. -/
+/-- The three double brackets of root vectors {lean}`a`, {lean}`b`, {lean}`c` summing to zero
+cancel: the terms are multiples of $`H_a`, $`H_b` and $`H_c` by the same sign. -/
 private theorem jacobi_terms_of_add_add_eq_zero {a b c : B.normTwoShell}
     (hd : (a : I → ℤ) + b + c = 0) :
     (((if (b : I → ℤ) + c ∈ B.normTwoShell then
@@ -716,7 +736,7 @@ private theorem jacobi_basis (hB : B.PosDef) (hdiag : ∀ i, Even (B i i))
     exact jacobi_cartan_root_root hS hdiag _ _ _
   · exact jacobi_root_root_root hB hdiag _ _ _
 
-/-- **The Jacobi identity**, for a positive definite `B` with even diagonal. -/
+/-- *The Jacobi identity*, for a positive definite {lean}`B` with even diagonal. -/
 protected theorem lie_jacobi (hB : B.PosDef) (hdiag : ∀ i, Even (B i i))
     (x y z : ShellLieAlgebra B) :
     ⁅x, ⁅y, z⁆⁆ + ⁅y, ⁅z, x⁆⁆ + ⁅z, ⁅x, y⁆⁆ = 0 := by
@@ -742,7 +762,7 @@ protected theorem lie_jacobi (hB : B.PosDef) (hdiag : ∀ i, Even (B i i))
     (basis B).ext fun i ↦ by simpa using h₂ i y z
   simpa using congr($key x)
 
-/-- **The Leibniz form of the Jacobi identity**, for a positive definite `B` with even
+/-- *The Leibniz form of the Jacobi identity*, for a positive definite {lean}`B` with even
 diagonal. -/
 protected theorem leibniz_lie (hB : B.PosDef) (hdiag : ∀ i, Even (B i i))
     (x y z : ShellLieAlgebra B) :
@@ -752,9 +772,9 @@ protected theorem leibniz_lie (hB : B.PosDef) (hdiag : ∀ i, Even (B i i))
     ShellLieAlgebra.lie_neg, ← sub_eq_zero, ← ShellLieAlgebra.lie_jacobi hB hdiag x y z]
   abel
 
-/-- **The signed Lie ring of the norm-two shell** of a positive definite integer matrix `B` with
-even diagonal. Install it locally from explicit hypotheses, or use `instLieRingOfFact` when the
-hypotheses are available as typeclass facts. -/
+/-- *The signed Lie ring of the norm-two shell* of a positive definite integer matrix {lean}`B` with
+even diagonal. Install it locally from explicit hypotheses, or use {forward}`instLieRingOfFact` when
+the hypotheses are available as typeclass facts. -/
 @[expose, instance_reducible]
 noncomputable def lieRing (hB : B.PosDef) (hdiag : ∀ i, Even (B i i)) :
     LieRing (ShellLieAlgebra B) where

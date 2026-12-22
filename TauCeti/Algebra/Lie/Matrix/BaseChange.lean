@@ -8,19 +8,23 @@ module
 public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.OfAssociative
 public import TauCeti.Algebra.Matrix.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of matrix Lie algebras
 
-The associative matrix-algebra base-change equivalence also identifies Mathlib's scalar extension
-of the matrix Lie algebra with the matrix Lie algebra over the target ring. The explicit Lie
+The associative matrix-algebra base-change equivalence also identifies Mathlib's scalar extension of
+the matrix Lie algebra with the matrix Lie algebra over the target ring. The explicit Lie
 equivalence is needed because the scalar-extension bracket and the associative commutator bracket
-are propositionally equal but come from different, non-definitionally-equal `LieRing` instances.
+are propositionally equal but come from different, non-definitionally-equal {name}`LieRing`
+instances.
 
 ## Main definitions
 
-* `TauCeti.matrixBaseChangeLieEquiv`: the Lie equivalence
-  `A ⊗[R] Matrix n n R ≃ Matrix n n A`.
+* {forward}`TauCeti.matrixBaseChangeLieEquiv`: the Lie equivalence
+  $`A \otimes_R \operatorname{Matrix}(n, n, R) \simeq \operatorname{Matrix}(n, n, A)`.
 -/
 
 public section
@@ -35,7 +39,7 @@ variable (n R A : Type*) [Fintype n] [DecidableEq n]
   [CommRing R] [CommRing A] [Algebra R A]
 
 /-- Scalar extension commutes with forming a matrix Lie algebra. The underlying linear
-equivalence is `TauCeti.Algebra.matrixBaseChangeAlgEquiv`; the Lie proof bridges Mathlib's
+equivalence is {name}`TauCeti.Algebra.matrixBaseChangeAlgEquiv`; the Lie proof bridges Mathlib's
 scalar-extension bracket with the associative commutator bracket on matrices. -/
 noncomputable def matrixBaseChangeLieEquiv :
     A ⊗[R] Matrix n n R ≃ₗ⁅A⁆ Matrix n n A where

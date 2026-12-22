@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.GraphAutomorphism.Diagonal.Fixed
 public import TauCeti.LinearAlgebra.FixedSubmodule.Permutation
 
+set_option doc.verso true
+
 /-!
 # An orbit basis of the native fixed diagonal submodule
 

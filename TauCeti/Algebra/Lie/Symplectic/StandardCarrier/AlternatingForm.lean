@@ -10,63 +10,71 @@ public import TauCeti.Algebra.Lie.Symplectic.Basic
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Scheme
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.ConstantForm
 public import TauCeti.LinearAlgebra.Matrix.SkewAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full-weight type-C carrier preserves the standard alternating form
 
-`TauCeti.SpStd.groupScheme n` is the explicit full-weight Chevalley carrier of type `C_(n+1)`: the
-smallest closed subgroup scheme of `GL_(2n+2)` containing the divided-power exponentials of the
-Bourbaki-numbered Chevalley generators of `sp_(2n+2)` together with the weight torus of the
-standard lattice. This file proves that it sits inside the symplectic group scheme
-`TauCeti.Symplectic.groupScheme`, the subgroup scheme of `GL_(2n+2)` cut out by `X J Xᵀ = J`.
+{forward_lean}`TauCeti.SpStd.groupScheme n` is the explicit full-weight Chevalley carrier of type
+$`C_{n+1}`: the smallest closed subgroup scheme of $`\operatorname{GL}_{2n+2}` containing the
+divided-power exponentials of the Bourbaki-numbered Chevalley generators of $`sp_{2n+2}` together
+with the weight torus of the standard lattice. This file proves that it sits inside the symplectic
+group scheme {name}`TauCeti.Symplectic.groupScheme`, the subgroup scheme of
+$`\operatorname{GL}_{2n+2}` cut out by $`X J X^T = J`.
 
 The proof is the two generator computations the toral-closure construction reduces to. A root
 generator squares to zero in the standard representation, so its divided-power exponential is
-`1 + t X` for `X` the integral matrix `TauCeti.SpStd.rootIntMatrix` of the generator itself; that
-matrix is skew-adjoint for `J` because the generator lies in Mathlib's `LieAlgebra.Symplectic.sp`,
-and `(1 + t X) J (1 + t X)ᵀ = J` follows from skew-adjointness together with `X ^ 2 = 0`. The weight
-torus contributes a diagonal matrix whose entries at a coordinate and at its symplectic partner are
-inverse characters, because the standard weights come in the pairs `ε_a` and `-ε_a`, and a diagonal
-matrix preserves `J` exactly when each such pair multiplies to one.
+$`1 + t X` for $`X` the integral matrix {forward}`TauCeti.SpStd.rootIntMatrix` of the generator
+itself; that matrix is skew-adjoint for $`J` because the generator lies in Mathlib's
+{name}`LieAlgebra.Symplectic.sp`, and $`(1 + t X) J (1 + t X)^T = J` follows from skew-adjointness
+together with $`X^2 = 0`. The weight torus contributes a diagonal matrix whose entries at a
+coordinate and at its symplectic partner are inverse characters, because the standard weights come
+in the pairs $`\varepsilon_a` and $`-\varepsilon_a`, and a diagonal matrix preserves $`J` exactly
+when each such pair multiplies to one.
 
 Only the group-scheme containment is proved here. The reverse inclusion on defining ideals and
-points over every commutative ring is established in `Symplectic/Basic.lean`
-(`TauCeti.SpStd.definingIdeal_eq_symplecticDefiningHopfIdeal` and
-`TauCeti.SpStd.points_eq_GLSymplecticFin`). Nothing below claims that the carrier is reductive,
-that its weight torus is maximal, or that the two group schemes agree; nor does it claim that any
-group in sight is finite or simple.
+points over every commutative ring is established in
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic`
+({name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic")}`TauCeti.SpStd.definingIdeal_eq_symplecticDefiningHopfIdeal`
+and
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic")}`TauCeti.SpStd.points_eq_GLSymplecticFin`).
+Nothing below claims that the carrier is reductive, that its weight torus is maximal, or that the
+two group schemes agree; nor does it claim that any group in sight is finite or simple.
 
 ## Main definitions
 
-* `TauCeti.SpStd.rootIntMatrix`: the integral matrix of a numbered root generator in the
+* {forward}`TauCeti.SpStd.rootIntMatrix`: the integral matrix of a numbered root generator in the
   enumerated coordinate basis of the standard lattice.
-* `TauCeti.SpStd.toSymplectic`: the canonical closed immersion from the carrier to `Sp_(2n+2)`.
+* {forward}`TauCeti.SpStd.toSymplectic`: the canonical closed immersion from the carrier to
+  $`\operatorname{Sp}_{2n+2}`.
 
 ## Main results
 
-* `TauCeti.SpStd.rep_rootGenerator_latticeBasis_eq_sum` and
-  `TauCeti.SpStd.map_rootIntMatrix`: that matrix is the matrix of the root generator, on the
-  lattice and after extending scalars to `ℚ`.
-* `TauCeti.SpStd.rootIntMatrix_map_mul_JFin_add_eq_zero` and
-  `TauCeti.SpStd.rootIntMatrix_map_mul_self_eq_zero`: it is skew-adjoint for the transported
-  alternating form, and squares to zero, over every value ring.
-* `TauCeti.SpStd.symplecticDefiningHopfIdeal_le_definingIdeal`: the symplectic relations belong to
-  the defining Hopf ideal of the carrier.
-* `TauCeti.SpStd.mem_GLSymplecticFin_of_mem_points`: every matrix point of the carrier preserves
-  the standard alternating form.
-* `TauCeti.SpStd.toSymplectic_comp_inclusion`: composing with `Sp_(2n+2) → GL_(2n+2)` recovers the
-  carrier inclusion.
+* {forward}`TauCeti.SpStd.rep_rootGenerator_latticeBasis_eq_sum` and
+  {forward}`TauCeti.SpStd.map_rootIntMatrix`: that matrix is the matrix of the root generator, on
+  the lattice and after extending scalars to $`\mathbb{Q}`.
+* {forward}`TauCeti.SpStd.rootIntMatrix_map_mul_JFin_add_eq_zero` and
+  {forward}`TauCeti.SpStd.rootIntMatrix_map_mul_self_eq_zero`: it is skew-adjoint for the
+  transported alternating form, and squares to zero, over every value ring.
+* {forward}`TauCeti.SpStd.symplecticDefiningHopfIdeal_le_definingIdeal`: the symplectic relations
+  belong to the defining Hopf ideal of the carrier.
+* {forward}`TauCeti.SpStd.mem_GLSymplecticFin_of_mem_points`: every matrix point of the carrier
+  preserves the standard alternating form.
+* {forward}`TauCeti.SpStd.toSymplectic_comp_inclusion`: composing with
+  $`\operatorname{Sp}_{2n+2} \to \operatorname{GL}_{2n+2}` recovers the carrier inclusion.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 11.3.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§26--27.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 11.3.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§26--27.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 
-The file follows the type-`A` counterpart
-`TauCeti/Algebra/Lie/SpecialLinear/StandardCarrier/DeterminantOne.lean`, which proves the same
-containment for the special linear group; the class-two exponential computation and the symplectic
-matrix identities are specific to this file.
+The file follows the type-$`A` counterpart
+{module -checked}`TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.DeterminantOne`, which proves
+the same containment for the special linear group; the class-two exponential computation and the
+symplectic matrix identities are specific to this file.
 -/
 
 public section
@@ -95,7 +103,7 @@ noncomputable def rootIntMatrix (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     (rep_kostantForm_mem_lattice n) k (latticeBasis n)
 
 /-- A numbered root generator acts on a coordinate basis vector by the corresponding column of
-`TauCeti.SpStd.rootIntMatrix`. -/
+{name}`TauCeti.SpStd.rootIntMatrix`. -/
 theorem rep_rootGenerator_latticeBasis_eq_sum (k : Fin (n + 1) ⊕ Fin (n + 1))
     (s : Fin ((n + 1) + (n + 1))) :
     rep n (_root_.UniversalEnvelopingAlgebra.ι ℚ (rootGenerator n k))
@@ -105,9 +113,9 @@ theorem rep_rootGenerator_latticeBasis_eq_sum (k : Fin (n + 1) ⊕ Fin (n + 1))
           (Fin (n + 1) ⊕ Fin (n + 1)) → ℚ) := by
   exact TauCeti.UniversalEnvelopingAlgebra.rep_rootGenerator_basis_eq_sum _ _ _ _ _ _ _ _
 
-/-- Extending an entry of `TauCeti.SpStd.rootIntMatrix` to `ℚ` recovers the corresponding entry of
-the rational matrix of the root generator, at the standard indices enumerated by the coordinate
-basis. -/
+/-- Extending an entry of {name}`TauCeti.SpStd.rootIntMatrix` to $`\mathbb{Q}` recovers the
+corresponding entry of the rational matrix of the root generator, at the standard indices enumerated
+by the coordinate basis. -/
 theorem intCast_rootIntMatrix (k : Fin (n + 1) ⊕ Fin (n + 1))
     (r s : Fin ((n + 1) + (n + 1))) :
     ((rootIntMatrix n k r s : ℤ) : ℚ) =
@@ -121,7 +129,7 @@ theorem intCast_rootIntMatrix (k : Fin (n + 1) ⊕ Fin (n + 1))
   rw [rep_ι_apply, coe_latticeBasis]
   simp [Matrix.mulVec_single]
 
-/-- `TauCeti.SpStd.rootIntMatrix` is the reindexed rational matrix of the root generator. -/
+/-- {name}`TauCeti.SpStd.rootIntMatrix` is the reindexed rational matrix of the root generator. -/
 theorem map_rootIntMatrix (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     (rootIntMatrix n k).map (Int.cast : ℤ → ℚ) =
       (rootGenerator n k :
@@ -165,8 +173,8 @@ private theorem rootIntMatrix_mul_self_eq_zero (k : Fin (n + 1) ⊕ Fin (n + 1))
 
 /-! ### The two generator matrices preserve the form -/
 
-/-- **A numbered root generator is skew-adjoint for the transported alternating form**, over every
-value ring: `X J + J Xᵀ = 0`. -/
+/-- *A numbered root generator is skew-adjoint for the transported alternating form*, over every
+value ring: $`X J + J X^T = 0`. -/
 theorem rootIntMatrix_map_mul_JFin_add_eq_zero {A : Type*} [CommRing A]
     (k : Fin (n + 1) ⊕ Fin (n + 1)) :
     (rootIntMatrix n k).map (Int.cast : ℤ → A) * TauCeti.JFin (n + 1) A +
@@ -223,7 +231,7 @@ private theorem rootCoordinateMap_symplectic (k : Fin (n + 1) ⊕ Fin (n + 1)) :
 /-! ### The weight torus preserves the form -/
 
 /-- The weight at the symplectic partner of a coordinate is the negative of the weight at the
-coordinate: the standard weights come in the pairs `ε_a` and `-ε_a`. -/
+coordinate: the standard weights come in the pairs $`\varepsilon_a` and $`-\varepsilon_a`. -/
 private theorem basisWeight_inr_eq_neg (x : Fin (n + 1)) :
     basisWeight n (finSumFinEquiv (Sum.inr x)) =
       -basisWeight n (finSumFinEquiv (Sum.inl x)) := by
@@ -283,16 +291,16 @@ private theorem torusCoordinateMap_symplectic :
 
 /-! ### The carrier lies in the symplectic group scheme -/
 
-/-- **The symplectic relations belong to the defining Hopf ideal of the full-weight type
-`C_(n+1)` carrier.** Equivalently, every represented root subgroup and the represented weight torus
-factor through `Sp_(2n+2)`. -/
+/-- *The symplectic relations belong to the defining Hopf ideal of the full-weight type
+$`C_{n+1}` carrier.* Equivalently, every represented root subgroup and the represented weight torus
+factor through $`\operatorname{Sp}_{2n+2}`. -/
 theorem symplecticDefiningHopfIdeal_le_definingIdeal :
     Symplectic.definingHopfIdeal ℤ (n + 1) ≤ definingIdeal n := by
   rw [definingIdeal_def]
   exact UniversalEnvelopingAlgebra.constantFormDefiningHopfIdeal_le_kostantToralDefiningIdeal
     _ _ _ _ _ _ _ _ _ (rootCoordinateMap_symplectic n) (torusCoordinateMap_symplectic n)
 
-/-- Every matrix-valued point of the full-weight type `C_(n+1)` carrier preserves the standard
+/-- Every matrix-valued point of the full-weight type $`C_{n+1}` carrier preserves the standard
 alternating form. -/
 theorem mem_GLSymplecticFin_of_mem_points {A : Type v} [CommRing A]
     {g : Matrix.GeneralLinearGroup (Fin ((n + 1) + (n + 1))) A} (hg : g ∈ points n A) :
@@ -304,22 +312,22 @@ theorem mem_GLSymplecticFin_of_mem_points {A : Type v} [CommRing A]
   rw [TauCeti.GLSymplecticFin.mem_iff]
   exact h
 
-/-- The canonical morphism from the full-weight type `C_(n+1)` carrier to `Sp_(2n+2)`, induced by
-the containment of defining Hopf ideals. -/
+/-- The canonical morphism from the full-weight type $`C_{n+1}` carrier to
+$`\operatorname{Sp}_{2n+2}`, induced by the containment of defining Hopf ideals. -/
 noncomputable def toSymplectic : groupScheme n ⟶ Symplectic.groupScheme ℤ (n + 1) :=
   CommHopfAlgCat.quotientSpecMapOfLe
     (GeneralLinear.coordinateHopfAlgebra ℤ ((n + 1) + (n + 1)))
     ((symplecticDefiningHopfIdeal_le_definingIdeal n).trans (le_of_eq (definingIdeal_def n)))
 
-/-- The canonical morphism from the type `C_(n+1)` carrier to `Sp_(2n+2)` is a closed
-immersion. -/
+/-- The canonical morphism from the type $`C_{n+1}` carrier to $`\operatorname{Sp}_{2n+2}` is a
+closed immersion. -/
 instance isClosedImmersion_toSymplectic :
     AlgebraicGeometry.IsClosedImmersion (toSymplectic n).hom.hom.left := by
   rw [toSymplectic]
   infer_instance
 
-/-- Including the type `C_(n+1)` carrier into `Sp_(2n+2)` and then into `GL_(2n+2)` recovers its
-original ambient closed immersion. -/
+/-- Including the type $`C_{n+1}` carrier into $`\operatorname{Sp}_{2n+2}` and then into
+$`\operatorname{GL}_{2n+2}` recovers its original ambient closed immersion. -/
 @[simp]
 theorem toSymplectic_comp_inclusion :
     toSymplectic n ≫ Symplectic.inclusion ℤ (n + 1) = carrierι n := by

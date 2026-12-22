@@ -9,34 +9,40 @@ public import TauCeti.Algebra.Module.AuslanderReiten.Defect.Basic
 public import TauCeti.Algebra.Module.AuslanderReiten.TensorCokernel
 public import TauCeti.Algebra.Module.AuslanderReiten.Morphism
 public import TauCeti.RingTheory.MatlisDuality.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual Hom cokernels and the Auslander–Reiten translate
 
-For a map `f : P₁ →ₗ[A] P₀` between finite projective modules and a `k`-module `E`, write
-`D = Hom_k(-, E)`. Then `D coker(Hom_A(P₀,N) → Hom_A(P₁,N))` is canonically
-`Hom_A(N, D Tr(f))`, where `Tr(f)` is the transpose of `f`. The equivalence evaluates on elementary
-maps `x ↦ φ(x) • n` and is contravariantly natural in the coefficient module `N`. For `E = k`,
-`D Tr(f)` is the Auslander–Reiten translate. With `E` injective this is the lemma in Krause's proof
-of Auslander's defect formula (`TauCeti/Algebra/Module/AuslanderReiten/Defect/Formula.lean`).
+For a map $`f : P_1 \to P_0`, $`A`-linear, between finite projective modules and a $`k`-module $`E`,
+write $`D = \operatorname{Hom}_k(-, E)`. Then
+$`D \operatorname{coker}(\operatorname{Hom}_A(P_0, N) \to \operatorname{Hom}_A(P_1, N))` is
+canonically $`\operatorname{Hom}_A(N, D \operatorname{Tr}(f))`, where $`\operatorname{Tr}(f)` is the
+transpose of $`f`. The equivalence evaluates on elementary maps $`x \mapsto \varphi(x) \cdot n` and
+is contravariantly natural in the coefficient module $`N`. For $`E = k`, $`D \operatorname{Tr}(f)`
+is the Auslander–Reiten translate. With $`E` injective this is the lemma in Krause's proof of
+Auslander's defect formula
+({module -checked}`TauCeti.Algebra.Module.AuslanderReiten.Defect.Formula`).
 
 The equivalence is also natural in the presentation: for a commutative square
-`t₀ ∘ f = f' ∘ t₁`, precomposition with the induced map of Hom cokernels
-(`LinearMap.covariantDefectMap`) corresponds to postcomposition with the dual of the map of
-transposes (`LinearMap.auslanderReitenHomCokernelDualEquiv_comap`).
+$`t_0 \circ f = f' \circ t_1`, precomposition with the induced map of Hom cokernels
+({name}`LinearMap.covariantDefectMap`) corresponds to postcomposition with the dual of the map of
+transposes ({forward}`LinearMap.auslanderReitenHomCokernelDualEquiv_comap`).
 
-This comparison supplies the ambient Hom space in Auslander–Reiten duality. For a
-general projective presentation, its Hom cokernel need not be `Ext¹`: one must still
-impose the cocycle condition, whose dual produces the quotient by maps through injectives.
-The result here needs neither exactness nor minimality, and works over a commutative
-ground ring without finite-dimensionality assumptions.
+This comparison supplies the ambient Hom space in Auslander–Reiten duality. For a general projective
+presentation, its Hom cokernel need not be $`\operatorname{Ext}^1`: one must still impose the
+cocycle condition, whose dual produces the quotient by maps through injectives. The result here
+needs neither exactness nor minimality, and works over a commutative ground ring without
+finite-dimensionality assumptions.
 
-The construction uses `LinearMap.auslanderReitenTransposeTensorEquivCokernel` and the
-universal property of `TauCeti.BalancedTensorProduct`.
+The construction uses {name}`LinearMap.auslanderReitenTransposeTensorEquivCokernel` and the
+universal property of {name}`TauCeti.BalancedTensorProduct`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 
@@ -116,9 +122,10 @@ private theorem translateToHomCokernelDual_apply (f : P₁ →ₗ[A] P₀)
         MatlisDual.equivLinearMap k E _ (g n) t := by
   simp [translateToHomCokernelDual]
 
-/-- The `E`-dual of the Hom cokernel of a map `f` between finite projectives is Hom into
-`D Tr(f) = Hom_k(Tr(f), E)`, which is the Auslander–Reiten translate when `E = k`. This is an
-ordinary Hom space, before the injective stable quotient occurring in AR duality. -/
+/-- The {lean}`E`-dual of the Hom cokernel of a map {lean}`f` between finite projectives is Hom into
+$`D \operatorname{Tr}(f) = \operatorname{Hom}_k(\operatorname{Tr}(f), E)`, which is the
+Auslander–Reiten translate when $`E = k`. This is an ordinary Hom space, before the injective stable
+quotient occurring in AR duality. -/
 noncomputable def auslanderReitenHomCokernelDualEquiv (f : P₁ →ₗ[A] P₀) :
     (((P₁ →ₗ[A] N) ⧸ range (f.lcomp k N)) →ₗ[k] E) ≃ₗ[k]
       (N →ₗ[A] MatlisDual k E (AuslanderReitenTranspose f)) :=
@@ -134,7 +141,7 @@ noncomputable def auslanderReitenHomCokernelDualEquiv (f : P₁ →ₗ[A] P₀) 
       simp [translateToHomCokernelDual_apply, homCokernelDualToTranslate_apply])
 
 /-- Evaluation at a transpose class and a vector is evaluation of the dual functional
-on the class of the elementary map `x ↦ φ(x) • n`. -/
+on the class of the elementary map $`x \mapsto \varphi(x) \cdot n`. -/
 @[simp]
 theorem auslanderReitenHomCokernelDualEquiv_apply_mk (f : P₁ →ₗ[A] P₀)
     (u : (((P₁ →ₗ[A] N) ⧸ range (f.lcomp k N)) →ₗ[k] E))
@@ -146,7 +153,7 @@ theorem auslanderReitenHomCokernelDualEquiv_apply_mk (f : P₁ →ₗ[A] P₀)
   simp [auslanderReitenHomCokernelDualEquiv, homCokernelDualToTranslate_apply]
 
 /-- Inverse transport evaluates the elementary Hom-cokernel class by applying the map
-into `D Tr(f)` to the vector and then to the transpose class. -/
+into $`D \operatorname{Tr}(f)` to the vector and then to the transpose class. -/
 @[simp]
 theorem auslanderReitenHomCokernelDualEquiv_symm_mk (f : P₁ →ₗ[A] P₀)
     (g : N →ₗ[A] MatlisDual k E (AuslanderReitenTranspose f)) (φ : Module.Dual A P₁) (n : N) :
@@ -161,7 +168,7 @@ variable {N' : Type*} [AddCommGroup N'] [Module A N'] [Module k N']
   [IsScalarTower k A N']
 
 /-- Dual postcomposition on the Hom cokernel corresponds to precomposition on Hom
-into `D Tr(f)`. Thus the comparison is contravariantly natural in `N`. -/
+into $`D \operatorname{Tr}(f)`. Thus the comparison is contravariantly natural in {lean}`N`. -/
 @[simp]
 theorem auslanderReitenHomCokernelDualEquiv_map (f : P₁ →ₗ[A] P₀) (g : N →ₗ[A] N')
     (u : (((P₁ →ₗ[A] N') ⧸ range (f.lcomp k N')) →ₗ[k] E)) :
@@ -177,9 +184,11 @@ theorem auslanderReitenHomCokernelDualEquiv_map (f : P₁ →ₗ[A] P₀) (g : N
   ext x
   simp
 
-/-- **Naturality of `D H(N) ≅ Hom_A(N, D Tr f)` in the presentation.** For a commutative square
-`t₀ ∘ f = f' ∘ t₁`, precomposition with the map of Hom cokernels corresponds to postcomposition
-with the dual `D Tr(t) : D Tr f → D Tr f'` of the map of transposes. -/
+/-- *Naturality of $`D H(N) \cong \operatorname{Hom}_A(N, D \operatorname{Tr} f)` in the
+presentation.* For a commutative square $`t_0 \circ f = f' \circ t_1`, precomposition with the map
+of Hom cokernels corresponds to postcomposition with the dual
+$`D \operatorname{Tr}(t) : D \operatorname{Tr} f \to D \operatorname{Tr} f'` of the map of
+transposes. -/
 theorem auslanderReitenHomCokernelDualEquiv_comap {P₀ P₁ P₀' P₁' N : Type*} [AddCommGroup P₀]
     [Module A P₀] [Module.Finite A P₀] [Module.Projective A P₀] [AddCommGroup P₁] [Module A P₁]
     [Module.Finite A P₁] [Module.Projective A P₁] [AddCommGroup P₀'] [Module A P₀']

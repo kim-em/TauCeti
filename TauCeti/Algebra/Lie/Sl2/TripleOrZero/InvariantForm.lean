@@ -10,68 +10,74 @@ public import TauCeti.Algebra.Lie.Sl2.TripleOrZero.Multiplicity
 import TauCeti.Algebra.Lie.Sl2.TripleOrZero.EigenspaceMap
 import TauCeti.Algebra.Lie.Sl2.TripleOrZero.Spectrum
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms on a module restricted along a triple
 
-Let `(h, e, f)` be a zero-inclusive `sl₂` triple in a Lie algebra `L`
-(`TauCeti.IsSl2TripleOrZero`), and let `M` be a finite-dimensional `L`-module over a field `K` of
-characteristic zero carrying a nondegenerate invariant bilinear form `B`, for instance the
-standard module of an orthogonal or symplectic Lie algebra. Write `M_j` for the eigenspace of `h`
-at `j`, and `U_n = ker e ∩ M_n` for the space of primitive vectors of weight `n`: in a
-decomposition of `M` into standard modules `V(k)`, these are the highest weight vectors of the
-summands `V(n)`. When `K` is algebraically closed, `dim U_n` is the multiplicity `m_n` of
-`V(n)` in `M` restricted to `sl₂`
-(`TauCeti.IsSl2TripleOrZero.isotypicMultiplicity_eq_finrank_ker_toEnd_e_inf_eigenspace`).
+Let $`(h, e, f)` be a zero-inclusive $`sl_2` triple in a Lie algebra $`L`
+({name}`TauCeti.IsSl2TripleOrZero`), and let $`M` be a finite-dimensional $`L`-module over a field
+$`K` of characteristic zero carrying a nondegenerate invariant bilinear form $`B`, for instance the
+standard module of an orthogonal or symplectic Lie algebra. Write $`M_j` for the eigenspace of $`h`
+at $`j`, and $`U_n = \ker e \cap M_n` for the space of primitive vectors of weight $`n`: in a
+decomposition of $`M` into standard modules $`V(k)`, these are the highest weight vectors of the
+summands $`V(n)`. When $`K` is algebraically closed, $`\dim U_n` is the multiplicity $`m_n` of
+$`V(n)` in $`M` restricted to $`sl_2`
+({name}`TauCeti.IsSl2TripleOrZero.isotypicMultiplicity_eq_finrank_ker_toEnd_e_inf_eigenspace`).
 
-This file equips `U_n` with the form `γ_n(u, v) = B(u, fⁿ v)`
-(`LinearMap.BilinForm.primitiveForm`) and proves:
+This file equips $`U_n` with the form $`\gamma_n(u, v) = B(u, f^n v)`
+({forward}`LinearMap.BilinForm.primitiveForm`) and proves:
 
-* `γ_n` is nondegenerate whenever `B` is
-  (`TauCeti.IsSl2TripleOrZero.nondegenerate_primitiveForm`);
-* `γ_n(v, u) = ±(-1)ⁿ γ_n(u, v)`, the sign `+` for symmetric `B` and `-` for alternating `B`.
-  So for symmetric `B` the form `γ_n` is symmetric when `n` is even and alternating when `n` is
-  odd, and for alternating `B` it is alternating when `n` is even and symmetric when `n` is odd.
+* $`\gamma_n` is nondegenerate whenever $`B` is
+  ({forward}`TauCeti.IsSl2TripleOrZero.nondegenerate_primitiveForm`);
+* $`\gamma_n(v, u) = \pm(-1)^n \gamma_n(u, v)`, the sign $`+` for symmetric $`B` and $`-` for
+  alternating $`B`. So for symmetric $`B` the form $`\gamma_n` is symmetric when $`n` is even and
+  alternating when $`n` is odd, and for alternating $`B` it is alternating when $`n` is even and
+  symmetric when $`n` is odd.
 
-Since a nondegenerate alternating form lives only in even dimension, this gives parity
-conditions on `dim U_n` over any field of characteristic zero
-(`TauCeti.IsSl2TripleOrZero.even_finrank_ker_toEnd_e_inf_eigenspace_of_isSymm`,
-`TauCeti.IsSl2TripleOrZero.even_finrank_ker_toEnd_e_inf_eigenspace_of_isAlt`).
-Over an algebraically closed field of characteristic zero these become parity conditions on the
-multiplicities: **if `B` is symmetric, every `V(n)` with `n` odd occurs with
-even multiplicity; if `B` is alternating, every `V(n)` with `n` even does**
-(`TauCeti.IsSl2TripleOrZero.even_isotypicMultiplicity_of_isSymm`,
-`TauCeti.IsSl2TripleOrZero.even_isotypicMultiplicity_of_isAlt`). As `e` acts on `V(n)` by a
-single Jordan block of size `n + 1`, over such an algebraically closed field the nilpotent element
-`e` of a triple in `so(V)` has every even Jordan block size occurring an even number of times,
-and in `sp(V)` every odd one does.
+Since a nondegenerate alternating form lives only in even dimension, this gives parity conditions on
+$`\dim U_n` over any field of characteristic zero
+({forward}`TauCeti.IsSl2TripleOrZero.even_finrank_ker_toEnd_e_inf_eigenspace_of_isSymm`,
+{forward}`TauCeti.IsSl2TripleOrZero.even_finrank_ker_toEnd_e_inf_eigenspace_of_isAlt`). Over an
+algebraically closed field of characteristic zero these become parity conditions on the
+multiplicities: *if $`B` is symmetric, every $`V(n)` with $`n` odd occurs with even multiplicity; if
+$`B` is alternating, every $`V(n)` with $`n` even does*
+({forward}`TauCeti.IsSl2TripleOrZero.even_isotypicMultiplicity_of_isSymm`,
+{forward}`TauCeti.IsSl2TripleOrZero.even_isotypicMultiplicity_of_isAlt`). As $`e` acts on $`V(n)` by
+a single Jordan block of size $`n + 1`, over such an algebraically closed field the nilpotent
+element $`e` of a triple in $`\operatorname{so}(V)` has every even Jordan block size occurring an
+even number of times, and in $`\operatorname{sp}(V)` every odd one does.
 
-The nondegeneracy of `γ_n` needs no decomposition of `M` into irreducible modules. The form `B`
-pairs `M_n` only with `M_(-n)` (`Module.Dual.apply_eq_zero_of_mem_eigenspace`, applied to `B u`
-for `u ∈ M_n`), `fⁿ` maps `M_n` onto `M_(-n)`
-(`TauCeti.IsSl2TripleOrZero.bijOn_toEnd_f_pow_eigenspace`), and `M_n = U_n + f M_(n+2)`
-(`TauCeti.IsSl2TripleOrZero.eigenspace_eq_ker_toEnd_e_inf_eigenspace_sup_map_toEnd_f`). A vector
-`u ∈ U_n` has `f^(n+1) u = 0`, so `B(u, fⁿ (f y)) = ±B(f^(n+1) u, y) = 0`; if moreover
-`γ_n(u, U_n) = 0`, then `u` is orthogonal to all of `M_(-n)`, hence to all of `M`, and `u = 0`.
+The nondegeneracy of $`\gamma_n` needs no decomposition of $`M` into irreducible modules. The form
+$`B` pairs $`M_n` only with $`M_{-n}` ({name}`Module.Dual.apply_eq_zero_of_mem_eigenspace`, applied
+to $`B(u)` for $`u \in M_n`), $`f^n` maps $`M_n` onto $`M_{-n}`
+({name}`TauCeti.IsSl2TripleOrZero.bijOn_toEnd_f_pow_eigenspace`), and $`M_n = U_n + f M_{n+2}`
+({name}`TauCeti.IsSl2TripleOrZero.eigenspace_eq_ker_toEnd_e_inf_eigenspace_sup_map_toEnd_f`). A
+vector $`u \in U_n` has $`f^{n+1} u = 0`, so $`B(u, f^n(f(y))) = \pm B(f^{n+1}(u), y) = 0`; if
+moreover $`\gamma_n(u, U_n) = 0`, then $`u` is orthogonal to all of $`M_{-n}`, hence to all of $`M`,
+and $`u = 0`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.primitiveForm`: the form `γ_n(u, v) = B(u, fⁿ v)` on `ker e ∩ M_n`.
+* {forward}`LinearMap.BilinForm.primitiveForm`: the form $`\gamma_n(u, v) = B(u, f^n v)` on
+  $`\ker e \cap M_n`.
 
 ## Main results
 
-* `TauCeti.IsSl2TripleOrZero.nondegenerate_primitiveForm`: `γ_n` is nondegenerate.
-* `LinearMap.BilinForm.isAlt_primitiveForm_of_isSymm` and
-  `LinearMap.BilinForm.isAlt_primitiveForm_of_isAlt`, with their symmetric counterparts: the
-  symmetry type of `γ_n`.
-* `TauCeti.IsSl2TripleOrZero.even_isotypicMultiplicity_of_isSymm` and
-  `TauCeti.IsSl2TripleOrZero.even_isotypicMultiplicity_of_isAlt`: the parity conditions.
+* {forward}`TauCeti.IsSl2TripleOrZero.nondegenerate_primitiveForm`: $`\gamma_n` is nondegenerate.
+* {forward}`LinearMap.BilinForm.isAlt_primitiveForm_of_isSymm` and
+  {forward}`LinearMap.BilinForm.isAlt_primitiveForm_of_isAlt`, with their symmetric counterparts:
+  the symmetry type of $`\gamma_n`.
+* {forward}`TauCeti.IsSl2TripleOrZero.even_isotypicMultiplicity_of_isSymm` and
+  {forward}`TauCeti.IsSl2TripleOrZero.even_isotypicMultiplicity_of_isAlt`: the parity conditions.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 7–9, Chapter VIII, §1, for primitive
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 7–9, Chapter VIII, §1, for primitive
   vectors.
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, Chapter 5, §5.1.
 * D. Ciubotaru and M. Harris, *On the generalized Ramanujan and Arthur conjectures over function
   fields*, arXiv:2311.15300, Appendix, proof of Lemma 10.9.
@@ -88,13 +94,14 @@ section CommRing
 variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M] {B : LinearMap.BilinForm R M}
 
-/-! ### The form on the primitive vectors of weight `n` -/
+/-! ### The form on the primitive vectors of weight $`n` -/
 
 variable (B) in
-/-- The **form on the primitive vectors of weight `n`**: for elements `h`, `e`, `f` of `L`, the
-bilinear form `γ_n(u, v) = B(u, fⁿ v)` on the vectors of `M` killed by `e` lying in the eigenspace
-of `h` at `n`. For a zero-inclusive triple `(h, e, f)` and a nondegenerate invariant `B` it is
-nondegenerate (`TauCeti.IsSl2TripleOrZero.nondegenerate_primitiveForm`). -/
+/-- The *form on the primitive vectors of weight {lean}`n`*: for elements {lean}`h`, {lean}`e`,
+{lean}`f` of {lean}`L`, the bilinear form $`\gamma_n(u, v) = B(u, f^n v)` on the vectors of
+{lean}`M` killed by {lean}`e` lying in the eigenspace of {lean}`h` at {lean}`n`. For a
+zero-inclusive triple $`(h, e, f)` and a nondegenerate invariant {lean}`B` it is nondegenerate
+({forward}`TauCeti.IsSl2TripleOrZero.nondegenerate_primitiveForm`). -/
 def primitiveForm (h e f : L) (n : ℕ) :
     LinearMap.BilinForm R ↥(LinearMap.ker (toEnd R L M e) ⊓ (toEnd R L M h).eigenspace (n : R)) :=
   LinearMap.BilinForm.restrict (B.compl₂ (toEnd R L M f ^ n)) _
@@ -107,38 +114,42 @@ theorem primitiveForm_apply (h e f : L) (n : ℕ)
 
 variable {h e f : L} {n : ℕ}
 
-/-- For a symmetric invariant form `B`, the form `γ_n` is `(-1)ⁿ`-symmetric. -/
+/-- For a symmetric invariant form {lean}`B`, the form $`\gamma_n` is $`(-1)^n`-symmetric. -/
 theorem primitiveForm_swap_of_isSymm (hB : B.lieInvariant L) (hs : B.IsSymm)
     (u v : ↥(LinearMap.ker (toEnd R L M e) ⊓ (toEnd R L M h).eigenspace (n : R))) :
     B.primitiveForm h e f n v u = (-1) ^ n * B.primitiveForm h e f n u v := by
   rw [primitiveForm_apply, primitiveForm_apply, hs.eq, apply_toEnd_pow_apply_of_lieInvariant hB]
 
-/-- For an alternating invariant form `B`, the form `γ_n` is `-(-1)ⁿ`-symmetric. -/
+/-- For an alternating invariant form {lean}`B`, the form $`\gamma_n` is $`-(-1)^n`-symmetric. -/
 theorem primitiveForm_swap_of_isAlt (hB : B.lieInvariant L) (ha : B.IsAlt)
     (u v : ↥(LinearMap.ker (toEnd R L M e) ⊓ (toEnd R L M h).eigenspace (n : R))) :
     B.primitiveForm h e f n v u = -((-1) ^ n * B.primitiveForm h e f n u v) := by
   rw [primitiveForm_apply, primitiveForm_apply, ← ha.neg_eq,
     apply_toEnd_pow_apply_of_lieInvariant hB]
 
-/-- For a symmetric invariant form `B` and even `n`, the form `γ_n` is symmetric. -/
+/-- For a symmetric invariant form {lean}`B` and even {lean}`n`, the form $`\gamma_n` is symmetric.
+-/
 theorem isSymm_primitiveForm_of_isSymm (hB : B.lieInvariant L) (hs : B.IsSymm) (hn : Even n) :
     (B.primitiveForm h e f n).IsSymm :=
   ⟨fun u v ↦ by rw [primitiveForm_swap_of_isSymm hB hs, hn.neg_one_pow, one_mul]⟩
 
-/-- For an alternating invariant form `B` and odd `n`, the form `γ_n` is symmetric. -/
+/-- For an alternating invariant form {lean}`B` and odd {lean}`n`, the form $`\gamma_n` is
+symmetric. -/
 theorem isSymm_primitiveForm_of_isAlt (hB : B.lieInvariant L) (ha : B.IsAlt) (hn : Odd n) :
     (B.primitiveForm h e f n).IsSymm :=
   ⟨fun u v ↦ by rw [primitiveForm_swap_of_isAlt hB ha, hn.neg_one_pow, neg_one_mul, neg_neg]⟩
 
 variable [NoZeroDivisors R] [NeZero (2 : R)] in
-/-- For a symmetric invariant form `B` and odd `n`, the form `γ_n` is alternating. -/
+/-- For a symmetric invariant form {lean}`B` and odd {lean}`n`, the form $`\gamma_n` is alternating.
+-/
 theorem isAlt_primitiveForm_of_isSymm (hB : B.lieInvariant L) (hs : B.IsSymm) (hn : Odd n) :
     (B.primitiveForm h e f n).IsAlt := fun u ↦ by
   have hu := primitiveForm_swap_of_isSymm (f := f) hB hs u u
   rw [hn.neg_one_pow, neg_one_mul, eq_neg_iff_add_eq_zero, ← two_mul] at hu
   exact (mul_eq_zero.mp hu).resolve_left two_ne_zero
 
-/-- For an alternating invariant form `B` and even `n`, the form `γ_n` is alternating. -/
+/-- For an alternating invariant form {lean}`B` and even {lean}`n`, the form $`\gamma_n` is
+alternating. -/
 theorem isAlt_primitiveForm_of_isAlt (hB : B.lieInvariant L) (ha : B.IsAlt) (hn : Even n) :
     (B.primitiveForm h e f n).IsAlt := fun u ↦ by
   obtain ⟨k, rfl⟩ := hn
@@ -167,9 +178,9 @@ variable {K L M : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
 
 variable {B : LinearMap.BilinForm K M}
 
-/-- **The form on the primitive vectors of weight `n` is left-separating** when the invariant
-form `B` is: no nonzero vector `u` of weight `n` killed by `e` has `B(u, fⁿ v) = 0` for all such
-`v`. -/
+/-- *The form on the primitive vectors of weight {lean}`n` is left-separating* when the invariant
+form {lean}`B` is: no nonzero vector $`u` of weight {lean}`n` killed by {lean}`e` has
+$`B(u, f^n v) = 0` for all such $`v`. -/
 theorem separatingLeft_primitiveForm (t : IsSl2TripleOrZero h e f) (hB : B.lieInvariant L)
     (hsep : LinearMap.SeparatingLeft B) (n : ℕ) :
     LinearMap.SeparatingLeft (B.primitiveForm h e f n) := by
@@ -204,10 +215,10 @@ theorem separatingLeft_primitiveForm (t : IsSl2TripleOrZero h e f) (hB : B.lieIn
   ext
   exact hsep u fun z ↦ htop Submodule.mem_top
 
-/-- **The form on the primitive vectors of weight `n` is nondegenerate.** For a zero-inclusive
-triple `(h, e, f)` acting on a finite-dimensional module with a nondegenerate invariant bilinear
-form `B`, the form `γ_n(u, v) = B(u, fⁿ v)` on the vectors of weight `n` killed by `e` is
-nondegenerate. No symmetry of `B` is needed. -/
+/-- *The form on the primitive vectors of weight {lean}`n` is nondegenerate.* For a zero-inclusive
+triple $`(h, e, f)` acting on a finite-dimensional module with a nondegenerate invariant bilinear
+form {lean}`B`, the form $`\gamma_n(u, v) = B(u, f^n v)` on the vectors of weight {lean}`n` killed
+by {lean}`e` is nondegenerate. No symmetry of {lean}`B` is needed. -/
 theorem nondegenerate_primitiveForm (t : IsSl2TripleOrZero h e f) (hB : B.lieInvariant L)
     (hnd : B.Nondegenerate) (n : ℕ) : (B.primitiveForm h e f n).Nondegenerate := by
   refine ⟨t.separatingLeft_primitiveForm hB hnd.1 n, fun v hv ↦ ?_⟩
@@ -219,18 +230,18 @@ theorem nondegenerate_primitiveForm (t : IsSl2TripleOrZero h e f) (hB : B.lieInv
 
 /-! ### Parity of the multiplicities -/
 
-/-- **Primitive vectors of odd weight for a symmetric form.** If `M` carries a nondegenerate
-symmetric invariant form, then for odd `n` the space of vectors of weight `n` killed by `e` has
-even dimension. -/
+/-- *Primitive vectors of odd weight for a symmetric form.* If {lean}`M` carries a nondegenerate
+symmetric invariant form, then for odd {lean}`n` the space of vectors of weight {lean}`n` killed by
+{lean}`e` has even dimension. -/
 theorem even_finrank_ker_toEnd_e_inf_eigenspace_of_isSymm (t : IsSl2TripleOrZero h e f)
     (hB : B.lieInvariant L) (hnd : B.Nondegenerate) (hs : B.IsSymm) {n : ℕ} (hn : Odd n) :
     Even (finrank K
       (LinearMap.ker (toEnd K L M e) ⊓ (toEnd K L M h).eigenspace (n : K) : Submodule K M)) :=
   (isAlt_primitiveForm_of_isSymm hB hs hn).even_finrank (t.nondegenerate_primitiveForm hB hnd n)
 
-/-- **Primitive vectors of even weight for an alternating form.** If `M` carries a nondegenerate
-alternating invariant form, then for even `n` the space of vectors of weight `n` killed by `e`
-has even dimension. -/
+/-- *Primitive vectors of even weight for an alternating form.* If {lean}`M` carries a nondegenerate
+alternating invariant form, then for even {lean}`n` the space of vectors of weight {lean}`n` killed
+by {lean}`e` has even dimension. -/
 theorem even_finrank_ker_toEnd_e_inf_eigenspace_of_isAlt (t : IsSl2TripleOrZero h e f)
     (hB : B.lieInvariant L) (hnd : B.Nondegenerate) (ha : B.IsAlt) {n : ℕ} (hn : Even n) :
     Even (finrank K
@@ -239,10 +250,10 @@ theorem even_finrank_ker_toEnd_e_inf_eigenspace_of_isAlt (t : IsSl2TripleOrZero 
 
 variable [IsAlgClosed K]
 
-/-- **The orthogonal parity condition.** Over an algebraically closed field of characteristic
-zero, if a finite-dimensional `L`-module `M` carries a nondegenerate symmetric invariant bilinear
-form, then for a zero-inclusive triple and odd `n`, the
-standard module `V(n)` occurs in `M` restricted to `sl₂` along the triple with even multiplicity.
+/-- *The orthogonal parity condition.* Over an algebraically closed field of characteristic zero, if
+a finite-dimensional {lean}`L`-module {lean}`M` carries a nondegenerate symmetric invariant bilinear
+form, then for a zero-inclusive triple and odd {lean}`n`, the standard module $`V(n)` occurs in
+{lean}`M` restricted to $`sl_2` along the triple with even multiplicity.
 -/
 theorem even_isotypicMultiplicity_of_isSymm (t : IsSl2TripleOrZero h e f)
     (hB : B.lieInvariant L) (hnd : B.Nondegenerate) (hs : B.IsSymm) {n : ℕ} (hn : Odd n) :
@@ -252,11 +263,10 @@ theorem even_isotypicMultiplicity_of_isSymm (t : IsSl2TripleOrZero h e f)
   rw [t.isotypicMultiplicity_eq_finrank_ker_toEnd_e_inf_eigenspace]
   exact t.even_finrank_ker_toEnd_e_inf_eigenspace_of_isSymm hB hnd hs hn
 
-/-- **The symplectic parity condition.** Over an algebraically closed field of characteristic
-zero, if a finite-dimensional `L`-module `M` carries a nondegenerate alternating invariant bilinear
-form, then for a zero-inclusive triple and even `n`,
-the standard module `V(n)` occurs in `M` restricted to `sl₂` along the triple with even
-multiplicity. -/
+/-- *The symplectic parity condition.* Over an algebraically closed field of characteristic zero, if
+a finite-dimensional {lean}`L`-module {lean}`M` carries a nondegenerate alternating invariant
+bilinear form, then for a zero-inclusive triple and even {lean}`n`, the standard module $`V(n)`
+occurs in {lean}`M` restricted to $`sl_2` along the triple with even multiplicity. -/
 theorem even_isotypicMultiplicity_of_isAlt (t : IsSl2TripleOrZero h e f)
     (hB : B.lieInvariant L) (hnd : B.Nondegenerate) (ha : B.IsAlt) {n : ℕ} (hn : Even n) :
     letI := LieRingModule.compLieHom M (t.toLieHom K)

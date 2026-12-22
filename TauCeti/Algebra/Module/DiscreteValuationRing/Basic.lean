@@ -8,25 +8,29 @@ module
 public import Mathlib.Algebra.Module.PID
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated modules over a discrete valuation ring
 
-Mathlib's structure theorem `Module.equiv_free_prod_directSum` writes a finitely generated
+Mathlib's structure theorem {name}`Module.equiv_free_prod_directSum` writes a finitely generated
 module over a principal ideal domain as a free module plus a direct sum of cyclic modules
-`R ⧸ R ∙ q ^ e` with `q` irreducible. Over a discrete valuation ring every irreducible element
-is associated to a fixed uniformizer `ϖ`, so all the cyclic summands are quotients by powers of
-the single ideal `(ϖ)`. This file records that specialisation, with the free part and the
-torsion part written as function types indexed by `Fin`, and with the trivial summands
-`R ⧸ (ϖ ^ 0)` discarded, so that the exponents `e i ≥ 1` are the elementary divisors of the
+$`R / R \cdot q^e` with $`q` irreducible. Over a discrete valuation ring every irreducible element
+is associated to a fixed uniformizer $`\varpi`, so all the cyclic summands are quotients by powers
+of the single ideal $`(\varpi)`. This file records that specialisation, with the free part and the
+torsion part written as function types indexed by {name}`Fin`, and with the trivial summands
+$`R / (\varpi^0)` discarded, so that the exponents $`e i \ge 1` are the elementary divisors of the
 torsion part.
 
 ## Main result
 
-* `TauCeti.Module.equiv_pi_prod_pi_quotient_span_pow`: a finitely generated module over a
-  discrete valuation ring with uniformizer `ϖ` is `R ^ n × ∏ i, R ⧸ (ϖ ^ e i)` with all `e i ≥ 1`.
-* `TauCeti.Module.isTorsionFree_iff_isSMulRegular_of_irreducible`: torsion-freeness is detected by
-  multiplication by the uniformizer.
+* {forward}`TauCeti.Module.equiv_pi_prod_pi_quotient_span_pow`: a finitely generated module over a
+  discrete valuation ring with uniformizer $`\varpi` is `R ^ n × ∏ i, R ⧸ (ϖ ^ e i)` with all
+  $`e i \ge 1`.
+* {forward}`TauCeti.Module.isTorsionFree_iff_isSMulRegular_of_irreducible`: torsion-freeness is
+  detected by multiplication by the uniformizer.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace TauCeti
 
 universe u v
 
-/-- **Structure theorem for finitely generated modules over a discrete valuation ring.** A
-finitely generated module over a discrete valuation ring `R` with uniformizer `ϖ` is isomorphic
+/-- *Structure theorem for finitely generated modules over a discrete valuation ring.* A finitely
+generated module over a discrete valuation ring {lean}`R` with uniformizer {lean}`ϖ` is isomorphic
 to `R ^ n × ∏ i : Fin m, R ⧸ (ϖ ^ e i)` with every exponent `e i` positive. -/
 theorem Module.equiv_pi_prod_pi_quotient_span_pow (R : Type u) (M : Type v) [CommRing R]
     [IsDomain R] [IsDiscreteValuationRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]

@@ -7,30 +7,35 @@ module
 
 public import Mathlib.Algebra.Lie.Classical
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas for the split odd orthogonal Lie algebra
 
-This file records the entry relations and basic block maps for Mathlib's split type-`B` Lie
-algebra, indexed by `Unit ⊕ ι ⊕ ι`. They do not depend on a choice of Cartan subalgebra or root
-system. They are the type-`B` counterparts of the type-`D` relations
-`LieAlgebra.Orthogonal.typeD.apply_inr_inr`, `LieAlgebra.Orthogonal.typeD.apply_inl_inr` and
-`LieAlgebra.Orthogonal.typeD.apply_inr_inl`.
+This file records the entry relations and basic block maps for Mathlib's split type-$`B` Lie
+algebra, indexed by {forward_lean}`Unit ⊕ ι ⊕ ι`. They do not depend on a choice of Cartan
+subalgebra or root system. They are the type-$`B` counterparts of the type-$`D` relations
+{name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeD.Basic")}`LieAlgebra.Orthogonal.typeD.apply_inr_inr`,
+{name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeD.Basic")}`LieAlgebra.Orthogonal.typeD.apply_inl_inr`
+and
+{name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeD.Basic")}`LieAlgebra.Orthogonal.typeD.apply_inr_inl`.
 
 ## Main results
 
-* `LieAlgebra.Orthogonal.typeB.ofTypeD` and `LieAlgebra.Orthogonal.typeB.toTypeD`:
+* {forward}`LieAlgebra.Orthogonal.typeB.ofTypeD` and {forward}`LieAlgebra.Orthogonal.typeB.toTypeD`:
   zero extension and projection of the even orthogonal block.
-* `LieAlgebra.Orthogonal.typeB.apply_inl_inl`: the anisotropic diagonal entry vanishes when `2`
-  is regular.
-* `LieAlgebra.Orthogonal.typeB.apply_inr_inl_inl` and
-  `LieAlgebra.Orthogonal.typeB.apply_inr_inr_inl`: the anisotropic column is determined by the
-  anisotropic row.
-* `LieAlgebra.Orthogonal.typeB.apply_inr_inl_inr_inr` and
-  `LieAlgebra.Orthogonal.typeB.apply_inr_inr_inr_inl`: the two off-diagonal isotropic blocks are
-  skew-symmetric.
-* `LieAlgebra.Orthogonal.typeB.apply_inr_inr_inr_inr`: the lower-right isotropic block is the
-  negative transpose of the upper-left one.
+* {forward}`LieAlgebra.Orthogonal.typeB.apply_inl_inl`: the anisotropic diagonal entry vanishes when
+  $`2` is regular.
+* {forward}`LieAlgebra.Orthogonal.typeB.apply_inr_inl_inl` and
+  {forward}`LieAlgebra.Orthogonal.typeB.apply_inr_inr_inl`: the anisotropic column is determined by
+  the anisotropic row.
+* {forward}`LieAlgebra.Orthogonal.typeB.apply_inr_inl_inr_inr` and
+  {forward}`LieAlgebra.Orthogonal.typeB.apply_inr_inr_inr_inl`: the two off-diagonal isotropic
+  blocks are skew-symmetric.
+* {forward}`LieAlgebra.Orthogonal.typeB.apply_inr_inr_inr_inr`: the lower-right isotropic block is
+  the negative transpose of the upper-left one.
 -/
 
 public section
@@ -43,8 +48,8 @@ section EntryRelations
 
 variable {K ι : Type*} [CommRing K] [DecidableEq ι] [Fintype ι]
 
-/-- A matrix lies in the split type-`B` Lie algebra exactly when it satisfies the skew-adjointness
-equation `Aᵀ * JB = JB * (-A)` for the split odd orthogonal form. -/
+/-- A matrix lies in the split type-$`B` Lie algebra exactly when it satisfies the skew-adjointness
+equation {lean}`Aᵀ * JB ι K = JB ι K * (-A)` for the split odd orthogonal form. -/
 theorem mem_iff (A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) :
     A ∈ LieAlgebra.Orthogonal.typeB ι K ↔
       Aᵀ * LieAlgebra.Orthogonal.JB ι K = LieAlgebra.Orthogonal.JB ι K * (-A) := by
@@ -52,14 +57,14 @@ theorem mem_iff (A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) :
     mem_skewAdjointMatricesSubmodule]
   rfl
 
-/-- The skew-adjointness equation defining the split type-`B` Lie algebra, as an equation between
+/-- The skew-adjointness equation defining the split type-$`B` Lie algebra, as an equation between
 matrices. -/
 private theorem transpose_mul_JB (A : LieAlgebra.Orthogonal.typeB ι K) :
     (A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K)ᵀ * LieAlgebra.Orthogonal.JB ι K =
       LieAlgebra.Orthogonal.JB ι K * (-(A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K)) :=
   (mem_iff _).1 A.property
 
-/-- In a type-`B` matrix, the anisotropic diagonal entry vanishes when `2` is regular. -/
+/-- In a type-$`B` matrix, the anisotropic diagonal entry vanishes when $`2` is regular. -/
 theorem apply_inl_inl (A : LieAlgebra.Orthogonal.typeB ι K) (h2 : IsRegular (2 : K))
     (u : Unit) : (A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) (.inl u) (.inl u) = 0 := by
   have h := congr_fun (congr_fun (transpose_mul_JB A) (.inl ())) (.inl ())
@@ -68,7 +73,7 @@ theorem apply_inl_inl (A : LieAlgebra.Orthogonal.typeB ι K) (h2 : IsRegular (2 
   apply h2.left
   linear_combination h
 
-/-- In a type-`B` matrix, the anisotropic column at the first isotropic half is determined by the
+/-- In a type-$`B` matrix, the anisotropic column at the first isotropic half is determined by the
 anisotropic row at the second. -/
 @[simp]
 theorem apply_inr_inl_inl (A : LieAlgebra.Orthogonal.typeB ι K) (i : ι) (u : Unit) :
@@ -77,7 +82,7 @@ theorem apply_inr_inl_inl (A : LieAlgebra.Orthogonal.typeB ι K) (i : ι) (u : U
   simpa [LieAlgebra.Orthogonal.JB, LieAlgebra.Orthogonal.JD, Matrix.mul_apply,
     Matrix.one_apply] using congr_fun (congr_fun (transpose_mul_JB A) (.inl ())) (.inr (.inr i))
 
-/-- In a type-`B` matrix, the anisotropic column at the second isotropic half is determined by the
+/-- In a type-$`B` matrix, the anisotropic column at the second isotropic half is determined by the
 anisotropic row at the first. -/
 @[simp]
 theorem apply_inr_inr_inl (A : LieAlgebra.Orthogonal.typeB ι K) (i : ι) (u : Unit) :
@@ -86,7 +91,7 @@ theorem apply_inr_inr_inl (A : LieAlgebra.Orthogonal.typeB ι K) (i : ι) (u : U
   simpa [LieAlgebra.Orthogonal.JB, LieAlgebra.Orthogonal.JD, Matrix.mul_apply,
     Matrix.one_apply] using congr_fun (congr_fun (transpose_mul_JB A) (.inl ())) (.inr (.inl i))
 
-/-- In a type-`B` matrix, the upper-right isotropic block is skew-symmetric. -/
+/-- In a type-$`B` matrix, the upper-right isotropic block is skew-symmetric. -/
 theorem apply_inr_inl_inr_inr (A : LieAlgebra.Orthogonal.typeB ι K) (i j : ι) :
     (A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) (.inr (.inl i)) (.inr (.inr j)) =
       -(A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) (.inr (.inl j)) (.inr (.inr i)) := by
@@ -94,7 +99,7 @@ theorem apply_inr_inl_inr_inr (A : LieAlgebra.Orthogonal.typeB ι K) (i j : ι) 
     Matrix.one_apply] using
     congr_fun (congr_fun (transpose_mul_JB A) (.inr (.inr j))) (.inr (.inr i))
 
-/-- In a type-`B` matrix, the lower-left isotropic block is skew-symmetric. -/
+/-- In a type-$`B` matrix, the lower-left isotropic block is skew-symmetric. -/
 theorem apply_inr_inr_inr_inl (A : LieAlgebra.Orthogonal.typeB ι K) (i j : ι) :
     (A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) (.inr (.inr i)) (.inr (.inl j)) =
       -(A : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) (.inr (.inr j)) (.inr (.inl i)) := by
@@ -102,7 +107,7 @@ theorem apply_inr_inr_inr_inl (A : LieAlgebra.Orthogonal.typeB ι K) (i j : ι) 
     Matrix.one_apply] using
     congr_fun (congr_fun (transpose_mul_JB A) (.inr (.inl j))) (.inr (.inl i))
 
-/-- In a type-`B` matrix, the lower-right isotropic block is the negative transpose of the
+/-- In a type-$`B` matrix, the lower-right isotropic block is the negative transpose of the
 upper-left one. -/
 @[simp]
 theorem apply_inr_inr_inr_inr (A : LieAlgebra.Orthogonal.typeB ι K) (i j : ι) :
@@ -119,7 +124,7 @@ section TypeDBlock
 
 variable {R ι : Type*} [CommRing R] [DecidableEq ι] [Fintype ι]
 
-/-- Extend a type-`D` matrix by zero on the anisotropic row and column. -/
+/-- Extend a type-$`D` matrix by zero on the anisotropic row and column. -/
 def ofTypeD : typeD ι R →ₗ[R] typeB ι R where
   toFun X := ⟨fromBlocks 0 0 0 (X : Matrix (ι ⊕ ι) (ι ⊕ ι) R), by
     have hX := X.property
@@ -136,7 +141,7 @@ def ofTypeD : typeD ι R →ₗ[R] typeB ι R where
     apply Subtype.ext
     simp only [SetLike.val_smul, fromBlocks_smul, smul_zero, RingHom.id_apply]
 
-/-- The isotropic block of a native type-`B` matrix. -/
+/-- The isotropic block of a native type-$`B` matrix. -/
 def toTypeD : typeB ι R →ₗ[R] typeD ι R where
   toFun X := ⟨(X : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) R).toBlocks₂₂, by
     have hX := transpose_mul_JB X
@@ -150,7 +155,7 @@ def toTypeD : typeB ι R →ₗ[R] typeD ι R where
   map_add' X Y := rfl
   map_smul' c X := rfl
 
-/-- Projection recovers a zero-extended type-`D` matrix. -/
+/-- Projection recovers a zero-extended type-$`D` matrix. -/
 @[simp]
 theorem toTypeD_ofTypeD (X : typeD ι R) : toTypeD (ofTypeD X) = X := by
   rfl

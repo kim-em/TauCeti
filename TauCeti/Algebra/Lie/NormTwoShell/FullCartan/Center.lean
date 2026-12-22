@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Basic
 public import Mathlib.Algebra.Lie.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center of the signed Lie algebra over a full Cartan lattice
 
-For a full Cartan datum `D`, the center of `Matrix.FullShellLieAlgebra D` consists of the
+For a full Cartan datum $`D`, the center of {name}`Matrix.FullShellLieAlgebra` $`D` consists of the
 Cartan vectors annihilated by every root weight. In particular no root coordinate is central:
 bracketing with the coroot of that root multiplies its coordinate by two. This calculation is
 integral and allows torsion in the Cartan group itself; it does not split that group into
 central and coroot summands.
 
-`Matrix.FullShellLieAlgebra.forall_cartan_lie_eq_zero_iff` identifies the centralizer of the
-Cartan group. `Matrix.FullShellLieAlgebra.mem_center_iff` then describes the center in product
-coordinates, and `Matrix.FullShellLieAlgebra.center_eq_map_iInf_ker` identifies its underlying
-module with the image of the common kernel of the root weights. These give the central part
-needed when comparing a reductive Lie algebra with its semisimple part.
+{forward}`Matrix.FullShellLieAlgebra.forall_cartan_lie_eq_zero_iff` identifies the centralizer of
+the Cartan group. {forward}`Matrix.FullShellLieAlgebra.mem_center_iff` then describes the center in
+product coordinates, and {forward}`Matrix.FullShellLieAlgebra.center_eq_map_iInf_ker` identifies its
+underlying module with the image of the common kernel of the root weights. These give the central
+part needed when comparing a reductive Lie algebra with its semisimple part.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part II, Chapter 1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8 and 19.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part II, Chapter 1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8 and 19.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism
 public import TauCeti.Algebra.Lie.Sl2.WeightString
 
+set_option doc.verso true
+
 /-!
 # Weyl normalization on a four-element root string
 
@@ -18,13 +20,13 @@ both root signs at a triple bond, rather than merely identifying the reflected w
 The corresponding conjugation identities apply to nilpotent operators in any rational
 associative algebra.
 
-The construction uses `TauCeti.weylAut` and its alternative lowering–raising–lowering
+The construction uses {name}`TauCeti.weylAut` and its alternative lowering–raising–lowering
 factorization. The four string vectors need not be independent or nonzero.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§7 and 25.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§7 and 25.2.
 -/
 
 public section

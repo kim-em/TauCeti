@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.SimpleModule.Isotypic
 public import TauCeti.Algebra.Lie.Isotypic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotypic Lie modules through the universal enveloping algebra
@@ -17,27 +20,29 @@ dictionary. For an irreducible target type, semisimplicity enters only in the ch
 an isotypic module by its unique component.
 
 The generic equivalence and submodule interfaces live with the rest of the enveloping-algebra
-dictionary in `TauCeti.Algebra.Lie.UniversalEnveloping.Module`. The UEA-independent Lie-level
-predicates and component live in `TauCeti.Algebra.Lie.Isotypic`; this file identifies them with
-Mathlib's `IsIsotypicOfType`, `IsIsotypic`, and `isotypicComponent` through those interfaces.
+dictionary in {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Module`. The UEA-independent
+Lie-level predicates and component live in {module}`TauCeti.Algebra.Lie.Isotypic`; this file
+identifies them with Mathlib's {name}`IsIsotypicOfType`, {name}`IsIsotypic`, and
+{name}`isotypicComponent` through those interfaces.
 
 ## Main results
 
-* `LieModule.isIsotypicOfType_iff_isIsotypicOfType_of_ι_smul`: fixed-type isotypy transport
+* {forward}`LieModule.isIsotypicOfType_iff_isIsotypicOfType_of_ι_smul`: fixed-type isotypy transport
   for compatible actions.
-* `LieModule.isIsotypic_iff_isIsotypic_of_ι_smul`: pairwise isotypy transport for compatible
+* {forward}`LieModule.isIsotypic_iff_isIsotypic_of_ι_smul`: pairwise isotypy transport for
+  compatible actions.
+* {forward}`LieModule.lieSubmoduleOrderIso_isotypicComponent`: component transport for compatible
   actions.
-* `LieModule.lieSubmoduleOrderIso_isotypicComponent`: component transport for compatible actions.
-* `LieModule.isIsotypicOfType_isotypicComponent`: **the isotypic component of an irreducible type
-  is isotypic of that type**, so it really is the largest Lie submodule built from copies of it.
-* `LieModule.mem_isotypicComponent_iff_mem_isotypicComponent_asModule`: canonical component
+* {forward}`LieModule.isIsotypicOfType_isotypicComponent`: *the isotypic component of an irreducible
+  type is isotypic of that type*, so it really is the largest Lie submodule built from copies of it.
+* {forward}`LieModule.mem_isotypicComponent_iff_mem_isotypicComponent_asModule`: canonical component
   membership normalization.
-* `LieModule.isotypicComponent_eq_top_iff`: the top-component criterion for an
+* {forward}`LieModule.isotypicComponent_eq_top_iff`: the top-component criterion for an
   irreducible type.
 
 ## References
 
-* `Mathlib/RingTheory/SimpleModule/Isotypic.lean` (Junyan Xu): the module-theoretic isotypic
+* {module}`Mathlib.RingTheory.SimpleModule.Isotypic` (Junyan Xu): the module-theoretic isotypic
   interface and top-component criterion transported through the enveloping-algebra dictionary.
 -/
 
@@ -64,7 +69,7 @@ variable [IsScalarTower R (_root_.UniversalEnvelopingAlgebra R L) M]
 variable {R L M}
 
 /-- Lie-module isotypy of a fixed type is exactly Mathlib's module isotypy for compatible
-`U(L)`-actions. -/
+$`U(L)`-actions. -/
 theorem isIsotypicOfType_iff_isIsotypicOfType_of_ι_smul
     (hM : ∀ (x : L) (m : M), ι R x • m = ⁅x, m⁆)
     (S : Type*) [AddCommGroup S] [Module R S] [LieRingModule L S] [LieModule R L S]
@@ -85,7 +90,7 @@ theorem isIsotypicOfType_iff_isIsotypicOfType_of_ι_smul
       (h (lieSubmoduleOrderIso hM P))
 
 omit [LieModule R L M] in
-/-- Lie-module isotypy is exactly Mathlib's module isotypy for a compatible `U(L)`-action. -/
+/-- Lie-module isotypy is exactly Mathlib's module isotypy for a compatible $`U(L)`-action. -/
 theorem isIsotypic_iff_isIsotypic_of_ι_smul
     (hM : ∀ (x : L) (m : M), ι R x • m = ⁅x, m⁆) :
     IsIsotypic R L M ↔ _root_.IsIsotypic U M := by
@@ -113,7 +118,7 @@ theorem isIsotypic_iff_isIsotypic_of_ι_smul
         (lieSubmoduleLinearEquiv hM P).symm)
 
 /-- A compatible submodule dictionary maps the Lie isotypic component to Mathlib's
-`U(L)`-isotypic component. -/
+$`U(L)`-isotypic component. -/
 theorem lieSubmoduleOrderIso_isotypicComponent
     (hM : ∀ (x : L) (m : M), ι R x • m = ⁅x, m⁆)
     (S : Type*) [AddCommGroup S] [Module R S] [LieRingModule L S] [LieModule R L S]
@@ -131,9 +136,9 @@ theorem lieSubmoduleOrderIso_isotypicComponent
   rw [(lieSubmoduleOrderIso hM).symm_apply_apply]
   exact nonempty_lieModuleEquiv_iff_nonempty_linearEquiv hM S hS P
 
-/-- The compatible-action form of `LieModule.isIsotypicOfType_isotypicComponent`, from which the
-canonical statement below is read off. Its conclusion mentions no `U(L)`-action, so it is not part
-of the interface: only the canonical form is exposed. -/
+/-- The compatible-action form of {forward}`LieModule.isIsotypicOfType_isotypicComponent`, from
+which the canonical statement below is read off. Its conclusion mentions no $`U(L)`-action, so it is
+not part of the interface: only the canonical form is exposed. -/
 private theorem isIsotypicOfType_isotypicComponent_of_ι_smul
     (hM : ∀ (x : L) (m : M), ι R x • m = ⁅x, m⁆)
     (S : Type*) [AddCommGroup S] [Module R S] [LieRingModule L S] [LieModule R L S]
@@ -150,7 +155,7 @@ private theorem isIsotypicOfType_isotypicComponent_of_ι_smul
   exact IsIsotypicOfType.isotypicComponent U M S
 
 /-- Membership in the Lie isotypic component is membership in the corresponding isotypic component
-for compatible `U(L)`-actions. -/
+for compatible $`U(L)`-actions. -/
 theorem mem_isotypicComponent_iff_mem_isotypicComponent_of_ι_smul
     (hM : ∀ (x : L) (m : M), ι R x • m = ⁅x, m⁆)
     {S : Type*} [AddCommGroup S] [Module R S] [LieRingModule L S] [LieModule R L S]
@@ -170,7 +175,7 @@ attribute [local instance] asModule isScalarTower_asModule
 variable {R L M}
 
 /-- Membership in the Lie isotypic component is membership in the corresponding canonical
-`U(L)`-isotypic component. -/
+$`U(L)`-isotypic component. -/
 @[simp]
 theorem mem_isotypicComponent_iff_mem_isotypicComponent_asModule
     {S : Type*} [AddCommGroup S] [Module R S] [LieRingModule L S] [LieModule R L S]
@@ -179,8 +184,8 @@ theorem mem_isotypicComponent_iff_mem_isotypicComponent_asModule
   mem_isotypicComponent_iff_mem_isotypicComponent_of_ι_smul
     (asModule_ι_smul R L M) (asModule_ι_smul R L S)
 
-/-- For an irreducible type `S` and a completely reducible Lie module, the isotypic component of
-type `S` is the whole module exactly when the Lie module is isotypic of type `S`. -/
+/-- For an irreducible type {lean}`S` and a completely reducible Lie module, the isotypic component
+of type {lean}`S` is the whole module exactly when the Lie module is isotypic of type {lean}`S`. -/
 theorem isotypicComponent_eq_top_iff
     (S : Type*) [AddCommGroup S] [Module R S] [LieRingModule L S] [LieModule R L S]
     [IsIrreducible R L S] [ComplementedLattice (LieSubmodule R L M)] :
@@ -196,10 +201,10 @@ theorem isotypicComponent_eq_top_iff
     isIsotypicOfType_iff_isIsotypicOfType_of_ι_smul (asModule_ι_smul R L M) S
       (asModule_ι_smul R L S)]
 
-/-- **The Lie isotypic component of an irreducible type is isotypic of that type**: every
-irreducible Lie submodule of the `S`-isotypic component of `M` is equivalent to `S`. This is
-Mathlib's `IsIsotypicOfType.isotypicComponent` read through the dictionary, and it is what makes
-the component the largest Lie submodule built from copies of `S`. -/
+/-- *The Lie isotypic component of an irreducible type is isotypic of that type*: every irreducible
+Lie submodule of the {lean}`S`-isotypic component of {lean}`M` is equivalent to {lean}`S`. This is
+Mathlib's {name}`IsIsotypicOfType.isotypicComponent` read through the dictionary, and it is what
+makes the component the largest Lie submodule built from copies of {lean}`S`. -/
 theorem isIsotypicOfType_isotypicComponent
     (S : Type*) [AddCommGroup S] [Module R S] [LieRingModule L S] [LieModule R L S]
     [IsIrreducible R L S] :

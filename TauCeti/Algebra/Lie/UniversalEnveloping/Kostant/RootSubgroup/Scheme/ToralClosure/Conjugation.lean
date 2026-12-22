@@ -8,25 +8,29 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Conjugation.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating the toral Kostant closure by a constant matrix
 
-The toral Kostant closure is the smallest closed subgroup scheme of `GLₙ` over `ℤ` containing the
-represented Kostant root subgroups and the represented weight torus. Its points therefore satisfy
-a universal property with respect to every closed subgroup scheme `Z ≤ GLₙ` and every
-automorphism of `GLₙ`: if an automorphism carries each generator into `Z`, it carries the whole
-closure into `Z`. This file records that property for conjugation by a constant invertible integral
-matrix `P`, in its algebra-valued form: if
+The toral Kostant closure is the smallest closed subgroup scheme of $`\operatorname{GL}_n` over
+$`\mathbb{Z}` containing the represented Kostant root subgroups and the represented weight torus.
+Its points therefore satisfy a universal property with respect to every closed subgroup scheme
+$`Z \le \operatorname{GL}_n` and every automorphism of $`\operatorname{GL}_n`: if an automorphism
+carries each generator into $`Z`, it carries the whole closure into $`Z`. This file records that
+property for conjugation by a constant invertible integral matrix $`P`, in its algebra-valued form:
+if
 
-```text
+```
 P xᵢ(t) P⁻¹ ∈ Z(A)    and    P d(s) P⁻¹ ∈ Z(A)
 ```
 
-for every root subgroup `xᵢ`, every torus point `d(s)`, and every ring `A`, then `P g P⁻¹ ∈ Z(A)`
-for every point `g` of the toral closure over every ring `A`.
+for every root subgroup $`x_i`, every torus point $`d(s)`, and every ring $`A`, then
+$`P g P^{-1} \in Z(A)` for every point $`g` of the toral closure over every ring $`A`.
 
-Taking `Z` to be a second toral Kostant closure compares two explicit carriers built from
+Taking $`Z` to be a second toral Kostant closure compares two explicit carriers built from
 different representations: a change of basis carrying the generators of one into the other
 carries all points, and a change of basis matching the generators in both directions identifies
 the two point groups over every ring. This recognises one explicit carrier as another carrier of
@@ -34,26 +38,31 @@ the same diagram without passing through any statement about the underlying abst
 
 ## Main results
 
-* `comapOfSurjective_conjCoordinateIso_inv_le_kostantToralDefiningIdeal`,
-  `kostantToralConjToQuotient`, and
-  `conj_mem_hopfIdealPointsSubgroup_of_mem_kostantToralPointsSubgroup`: the universal property
-  above, for an arbitrary closed subgroup scheme of `GLₙ`, on defining ideals, schemes, and
-  points. The scheme morphism is a closed immersion and its composite with the target inclusion
-  is the source inclusion followed by conjugation.
-* `map_conj_kostantToralPointsSubgroup_le`: conjugation by `P` maps the points of one toral closure
-  into those of a second when it maps its generators there.
-* `map_reindex_conj_kostantToralPointsSubgroup_eq` and `kostantToralPointsReindexConjMulEquiv`:
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.comapOfSurjective_conjCoordinateIso_inv_le_kostantToralDefiningIdeal)}`comapOfSurjective_conjCoordinateIso_inv_le_kostantToralDefiningIdeal`,
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralConjToQuotient)}`kostantToralConjToQuotient`,
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.conj_mem_hopfIdealPointsSubgroup_of_mem_kostantToralPointsSubgroup)}`conj_mem_hopfIdealPointsSubgroup_of_mem_kostantToralPointsSubgroup`:
+  the universal property above, for an arbitrary closed subgroup scheme of $`\operatorname{GL}_n`,
+  on defining ideals, schemes, and points. The scheme morphism is a closed immersion and its
+  composite with the target inclusion is the source inclusion followed by conjugation.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.map_conj_kostantToralPointsSubgroup_le)}`map_conj_kostantToralPointsSubgroup_le`:
+  conjugation by $`P` maps the points of one toral closure into those of a second when it maps its
+  generators there.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.map_reindex_conj_kostantToralPointsSubgroup_eq)}`map_reindex_conj_kostantToralPointsSubgroup_eq`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsReindexConjMulEquiv)}`kostantToralPointsReindexConjMulEquiv`:
   when in addition the inverse operation maps the generators of the second closure into the first,
-  reindexing along `finCongr` followed by conjugation identifies the two point groups over every
-  ring. The reindexing lets the two carriers have matrix sizes that agree only propositionally.
+  reindexing along {name}`finCongr` followed by conjugation identifies the two point groups over
+  every ring. The reindexing lets the two carriers have matrix sizes that agree only
+  propositionally.
 
-All of these live in the `TauCeti.UniversalEnvelopingAlgebra` namespace.
+All of these live in the TauCeti.UniversalEnvelopingAlgebra namespace.
 
 ## References
 
 The toral closure is the carrier of the Chevalley--Demazure construction assembled from the root
-subgroups and a split torus; see J. E. Humphreys, *Linear Algebraic Groups*, §§7.5 and 26, and
-R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 7.1.
+subgroups and a split torus; see J. E. Humphreys, _Linear Algebraic Groups_, §§7.5 and 26, and
+R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 7.1.
 -/
 
 public section
@@ -84,8 +93,9 @@ section UniversalProperty
 variable (J : HopfIdeal ℤ (GeneralLinear.coordinateHopfAlgebra ℤ n))
 variable (P : Matrix.GeneralLinearGroup (Fin n) ℤ)
 
-/-- If a point of `GLₙ` over `A` is conjugated by `P` into the subgroup cut out by `J`, then
-precomposing it with the coordinate automorphism of conjugation by `P` kills `J`. -/
+/-- If a point of $`\operatorname{GL}_n` over {lean}`A` is conjugated by {lean}`P` into the subgroup
+cut out by {lean}`J`, then precomposing it with the coordinate automorphism of conjugation by
+{lean}`P` kills {lean}`J`. -/
 private theorem ofConv_conjCoordinateIso_hom_eq_zero (A : Type) [CommRing A]
     (f : WithConv (GeneralLinear.coordinateHopfAlgebra ℤ n →ₐ[ℤ] A))
     (hf : Matrix.GeneralLinearGroup.map (algebraMap ℤ A) P * GeneralLinear.pointsMulEquiv n f *
@@ -97,10 +107,11 @@ private theorem ofConv_conjCoordinateIso_hom_eq_zero (A : Type) [CommRing A]
     GeneralLinear.mem_hopfIdealPointsSubgroup_iff, MulEquiv.symm_apply_apply] at hf
   exact hf x hx
 
-/-- **Conjugating the generators into a Hopf ideal quotient pulls that ideal into the toral defining
-ideal.** If conjugation by `P` carries every represented root subgroup point and every represented
-weight-torus point into the closed subgroup scheme cut out by `J`, then the image of `J` under the
-coordinate automorphism of conjugation by `P` lies in the defining ideal of the toral closure. -/
+/-- *Conjugating the generators into a Hopf ideal quotient pulls that ideal into the toral defining
+ideal.* If conjugation by {lean}`P` carries every represented root subgroup point and every
+represented weight-torus point into the closed subgroup scheme cut out by {lean}`J`, then the image
+of {lean}`J` under the coordinate automorphism of conjugation by {lean}`P` lies in the defining
+ideal of the toral closure. -/
 theorem comapOfSurjective_conjCoordinateIso_inv_le_kostantToralDefiningIdeal
     (hroot : ∀ (A : Type) [CommRing A] (i : I)
       (q : WithConv (AdditiveGroup.coordinateHopfAlgebra ℤ →ₐ[ℤ] A)),
@@ -156,10 +167,10 @@ theorem comapOfSurjective_conjCoordinateIso_inv_le_kostantToralDefiningIdeal
     simpa only [p, ofConv_toConv, AlgHom.id_apply, RingHom.mem_ker,
       AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, BialgHom.coe_toAlgHom] using hzero
 
-/-- The coordinate morphism from the quotient cut out by `J` to the toral-closure quotient,
-obtained by first transporting along conjugation by `P` and then applying the quotient map induced
-by the universal-property containment. Contravariantly, this presents the conjugated toral closure
-as a closed subgroup of the quotient by `J`. -/
+/-- The coordinate morphism from the quotient cut out by {lean}`J` to the toral-closure quotient,
+obtained by first transporting along conjugation by {lean}`P` and then applying the quotient map
+induced by the universal-property containment. Contravariantly, this presents the conjugated toral
+closure as a closed subgroup of the quotient by {lean}`J`. -/
 noncomputable def kostantToralConjCoordinateMap
     (hroot : ∀ (A : Type) [CommRing A] (i : I)
       (q : WithConv (AdditiveGroup.coordinateHopfAlgebra ℤ →ₐ[ℤ] A)),
@@ -203,8 +214,8 @@ theorem mkQuotient_comp_kostantToralConjCoordinateMap
     CommHopfAlgCat.mkQuotient_comp_quotientMapOfLe]
   rfl
 
-/-- **The closed immersion of the toral Kostant closure into the quotient cut out by `J`, after
-conjugation by `P`.** It exists whenever conjugation carries every root-subgroup generator and
+/-- *The closed immersion of the toral Kostant closure into the quotient cut out by {lean}`J`, after
+conjugation by {lean}`P`.* It exists whenever conjugation carries every root-subgroup generator and
 every weight-torus generator into that quotient. -/
 noncomputable def kostantToralConjToQuotient
     (hroot : ∀ (A : Type) [CommRing A] (i : I)
@@ -222,7 +233,8 @@ noncomputable def kostantToralConjToQuotient
   (AlgebraicGeometry.hopfSpec (CommRingCat.of ℤ)).map
     (kostantToralConjCoordinateMap e h ρ M hM hnil b wt J P hroot htorus).op
 
-/-- The conjugated toral closure is a closed subgroup scheme of the quotient cut out by `J`. -/
+/-- The conjugated toral closure is a closed subgroup scheme of the quotient cut out by {lean}`J`.
+-/
 instance isClosedImmersion_kostantToralConjToQuotient
     (hroot : ∀ (A : Type) [CommRing A] (i : I)
       (q : WithConv (AdditiveGroup.coordinateHopfAlgebra ℤ →ₐ[ℤ] A)),
@@ -268,8 +280,8 @@ theorem kostantToralConjToQuotient_comp_quotientSpecι
     ← (AlgebraicGeometry.hopfSpec (CommRingCat.of ℤ)).map_comp,
     ← op_comp, ← op_comp, mkQuotient_comp_kostantToralConjCoordinateMap]
 
-/-- **The toral closure is carried into every closed subgroup scheme into which conjugation by `P`
-carries its generators.** -/
+/-- *The toral closure is carried into every closed subgroup scheme into which conjugation by
+{lean}`P` carries its generators.* -/
 theorem conj_mem_hopfIdealPointsSubgroup_of_mem_kostantToralPointsSubgroup
     (hroot : ∀ (A : Type) [CommRing A] (i : I)
       (q : WithConv (AdditiveGroup.coordinateHopfAlgebra ℤ →ₐ[ℤ] A)),
@@ -320,8 +332,8 @@ variable (wt' : Fin n → κ' → ℤ)
 
 variable (P : Matrix.GeneralLinearGroup (Fin n) ℤ)
 
-/-- **Conjugation by `P` maps the points of one toral closure into those of a second** as soon as
-it maps the generating root subgroup and weight-torus points of the first into the second. -/
+/-- *Conjugation by {lean}`P` maps the points of one toral closure into those of a second* as soon
+as it maps the generating root subgroup and weight-torus points of the first into the second. -/
 theorem map_conj_kostantToralPointsSubgroup_le [Finite κ']
     (hroot : ∀ (A : Type) [CommRing A] (i : I)
       (q : WithConv (AdditiveGroup.coordinateHopfAlgebra ℤ →ₐ[ℤ] A)),
@@ -347,12 +359,13 @@ theorem map_conj_kostantToralPointsSubgroup_le [Finite κ']
 The matrix size of a toral closure is the rank of its lattice, which for a concrete carrier is often
 a closed-form expression, such as the cardinality of an index set, that equals the size of a second
 carrier only after computation. The comparison below therefore allows the second carrier to live in
-`GLₙ'` for some `n'` with `n = n'`, and reindexes along `finCongr` before conjugating. -/
+$`\operatorname{GL}_n'` for some $`n'` with $`n = n'`, and reindexes along {name}`finCongr` before
+conjugating. -/
 
 variable {n' : ℕ} (hn : n = n') (b'' : Module.Basis (Fin n') ℤ M') (wt'' : Fin n' → κ' → ℤ)
 variable (Q : Matrix.GeneralLinearGroup (Fin n') ℤ)
 
-/-- **Conjugation by `Q` after reindexing identifies the points of two toral closures** when it
+/-- *Conjugation by {lean}`Q` after reindexing identifies the points of two toral closures* when it
 maps the generators of the first into the second and the inverse operation maps the generators of
 the second into the first. -/
 theorem map_reindex_conj_kostantToralPointsSubgroup_eq [Fintype κ']
@@ -398,8 +411,8 @@ theorem map_reindex_conj_kostantToralPointsSubgroup_eq [Fintype κ']
       MulAut.conj_apply, map_inv (Matrix.GeneralLinearGroup.map (algebraMap ℤ A)) Q, inv_inv]
     group
 
-/-- **The identification of the points of two toral closures by reindexing and conjugating by
-`Q`.** -/
+/-- *The identification of the points of two toral closures by reindexing and conjugating by
+{lean}`Q`.* -/
 noncomputable def kostantToralPointsReindexConjMulEquiv [Fintype κ']
     (hroot : ∀ (A : Type) [CommRing A] (i : I)
       (q : WithConv (AdditiveGroup.coordinateHopfAlgebra ℤ →ₐ[ℤ] A)),
@@ -431,7 +444,7 @@ noncomputable def kostantToralPointsReindexConjMulEquiv [Fintype κ']
     (MulEquiv.subgroupCongr (map_reindex_conj_kostantToralPointsSubgroup_eq e h ρ M hM hnil b wt
       e' h' ρ' M' hM' hnil' hn b'' wt'' Q hroot htorus hroot' htorus' A))
 
-/-- The identification of two toral closures reindexes and then conjugates by `Q`. -/
+/-- The identification of two toral closures reindexes and then conjugates by {lean}`Q`. -/
 @[simp]
 theorem coe_kostantToralPointsReindexConjMulEquiv_apply [Fintype κ']
     (hroot : ∀ (A : Type) [CommRing A] (i : I)

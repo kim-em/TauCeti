@@ -11,14 +11,17 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Root.Basis
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Parabolic.StandardComodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant subspaces of the positive type-Dₙ spin subgroup
 
-For `4 ≤ n`, the subcomodules of the positive subgroup's `2^n`-dimensional spin representation
-over a field are precisely the coordinate spans closed under the `n` raising operators. The weight
+For $`4 \le n`, the subcomodules of the positive subgroup's $`2^n`-dimensional spin representation
+over a field are precisely the coordinate spans closed under the $`n` raising operators. The weight
 torus separates the coordinate lines, since the spin weights are pairwise distinct, while a raising
-operator sends an exterior basis vector whose weight pairs to `-1` with its simple coroot to the
+operator sends an exterior basis vector whose weight pairs to $`-1` with its simple coroot to the
 basis vector of the reflected weight, up to sign. This classification is the flag input for
 testing maximality of the positive subgroup among connected solvable subgroups.
 
@@ -28,25 +31,26 @@ restriction on the characteristic is needed.
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.standardComodule`: the spin representation of
-  the positive subgroup.
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.single_basisReflection_mem`: a subcomodule
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.standardComodule`: the spin representation
+  of the positive subgroup.
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.single_basisReflection_mem`: a subcomodule
   containing a weight vector contains its image under each raising step.
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.coordinateSpanIsStable_iff`: a coordinate span is
-  invariant exactly when its indices are closed under raising steps.
-* `TauCeti.TypeDSpinCarrier.Generated.Positive.exists_subcomodule_iff`: the classification of
-  invariant subspaces over a field.
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.coordinateSpanIsStable_iff`: a coordinate
+  span is invariant exactly when its indices are closed under raising steps.
+* {forward}`TauCeti.TypeDSpinCarrier.Generated.Positive.exists_subcomodule_iff`: the classification
+  of invariant subspaces over a field.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 27.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 27.
 
 The argument is that of
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.StandardComodule` for the
-positive type-`B` spin subgroup, with the type-`D` spin weights and root matrices. Weight
-extraction uses `Subcomodule.toSubmodule_eq_span_of_corestrict_eq_ofWeights`.
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.StandardComodule`
+for the positive type-$`B` spin subgroup, with the type-$`D` spin weights and root matrices. Weight
+extraction uses
+{name (full := TauCeti.Subcomodule.toSubmodule_eq_span_of_corestrict_eq_ofWeights)}`Subcomodule.toSubmodule_eq_span_of_corestrict_eq_ofWeights`.
 -/
 
 public section
@@ -62,7 +66,7 @@ noncomputable section
 
 variable (n : ℕ) (hn : 4 ≤ n) (R : Type u) [CommRing R]
 
-/-- The spin representation of the positive subgroup generated over `R`. -/
+/-- The spin representation of the positive subgroup generated over {lean}`R`. -/
 @[instance_reducible]
 def standardComodule : Comodule R (coordinateHopfAlgebra n hn R) (Fin (dimension n) → R) :=
   GeneralLinear.corestrictStandardComodule R (dimension n)
@@ -137,7 +141,7 @@ theorem rootSubgroupPoints_mulVec_mem
   exact h
 
 /-- A subcomodule containing a weight vector contains every vector obtained by one raising step:
-the basis vector of the simple reflection of a spin weight pairing to `-1` with the coroot. -/
+the basis vector of the simple reflection of a spin weight pairing to $`-1` with the coroot. -/
 theorem single_basisReflection_mem
     (N : Subcomodule R (coordinateHopfAlgebra n hn R) (Fin (dimension n) → R))
     (i : Fin n) (a : Fin (dimension n)) (ha : basisWeight n a i = -1)
@@ -219,8 +223,8 @@ theorem toSubmodule_eq_span
     (CommHopfAlgCat.commonKernelLift (generator n hn k) (.inr ())).hom.toCoalgHom
     (basisCharacter n) (basisCharacter_injective n) (torusCorestrict_eq_ofWeights n hn k) N
 
-/-- **Invariant-subspace classification for the positive type-`Dₙ` spin subgroup.** A subspace
-is a subcomodule precisely when it is a coordinate span closed under all `n` raising
+/-- *Invariant-subspace classification for the positive type-$`D_n` spin subgroup.* A subspace
+is a subcomodule precisely when it is a coordinate span closed under all {lean}`n` raising
 operators. -/
 theorem exists_subcomodule_iff (W : Submodule k (Fin (dimension n) → k)) :
     (∃ N : Subcomodule k (coordinateHopfAlgebra n hn k) (Fin (dimension n) → k),

@@ -8,30 +8,34 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Form
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Prod
 import Mathlib.RingTheory.Flat.Domain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kostant forms of products of Lie algebras
 
-The Kostant form on the disjoint unions of two specified root and Cartan families in
-`L × M` is the tensor product over `ℤ` of the two individual Kostant forms. The equivalence
-`TauCeti.UniversalEnvelopingAlgebra.kostantFormProdEquivTensor` restricts the rational
-product-to-tensor equivalence, and its inverse sends `a ⊗ b` to the product of the two
-canonical inclusions. Thus integral constructions can be assembled componentwise, without
-assuming an integral PBW basis first.
+The Kostant form on the disjoint unions of two specified root and Cartan families in $`L \times M`
+is the tensor product over $`\mathbb{Z}` of the two individual Kostant forms. The equivalence
+{forward}`TauCeti.UniversalEnvelopingAlgebra.kostantFormProdEquivTensor` restricts the rational
+product-to-tensor equivalence, and its inverse sends $`a \otimes b` to the product of the two
+canonical inclusions. Thus integral constructions can be assembled componentwise, without assuming
+an integral PBW basis first.
 
 No independence, finiteness, commutativity of the Cartan families, or Lie-generation
 hypothesis is needed. In particular the construction retains empty families and central
 toral directions. Injectivity uses torsion-freeness of subrings of rational algebras, hence
-flatness over `ℤ`; surjectivity uses the specified divided-power and binomial generators.
+flatness over $`\mathbb{Z}`; surjectivity uses the specified divided-power and binomial generators.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2, no. 2, Proposition 2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2, no. 2, Proposition 2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
-The rational comparison is `TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor`.
-The integral tensor-embedding argument follows `Subring.tensorSquareMap_injective`.
+The rational comparison is {name}`TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor`. The integral
+tensor-embedding argument follows
+{name (scope := "TauCeti.Algebra.TensorProduct.Subring")}`Subring.tensorSquareMap_injective`.
 -/
 
 public section

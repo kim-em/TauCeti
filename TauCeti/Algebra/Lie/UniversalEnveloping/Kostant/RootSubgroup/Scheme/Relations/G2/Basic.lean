@@ -7,43 +7,49 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.G2.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-G₂ relation for Kostant root-subgroup scheme morphisms
 
-This file transports the integral type-`G₂` root-string identity to the scheme-valued points of
-the represented Kostant root-subgroup morphisms `xᵢ : 𝔾ₐ ⟶ GLₙ`. Suppose six distinguished
-root vectors follow the positive root string
+This file transports the integral type-$`G_2` root-string identity to the scheme-valued points of
+the represented Kostant root-subgroup morphisms
+$`x_i : \mathbb{G}_a \longrightarrow \operatorname{GL}_n`. Suppose six distinguished root vectors
+follow the positive root string
 
-```text
+```
 α, β, α + β, 2α + β, 3α + β, 3α + 2β.
 ```
 
-If their scaled brackets have the integral coefficients `c`, `d`, `a`, and `b` specified in the
-statements below, then on points over every commutative ring `A` one has
+If their scaled brackets have the integral coefficients $`c`, $`d`, $`a`, and $`b` specified in the
+statements below, then on points over every commutative ring $`A` one has
 
-```text
+```
 xα(t) xβ(u) = xβ(u) x_{α+β}(c t u) x_{2α+β}(d t² u)
   x_{3α+β}(a t³ u) x_{3α+2β}(b t³ u²) xα(t).
 ```
 
 The represented scheme morphisms are compared with their divided-power actions through
-`schemePointsMulEquiv_kostantRootSubgroup`. Applying the matrix-coordinate homomorphism to
-`kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul` then proves the relation in `GLₙ(A)`.
-No factorial is inverted, so the result remains valid in characteristics two and three.
+{name (full := TauCeti.UniversalEnvelopingAlgebra.schemePointsMulEquiv_kostantRootSubgroup)}`schemePointsMulEquiv_kostantRootSubgroup`.
+Applying the matrix-coordinate homomorphism to
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul)}`kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul`
+then proves the relation in $`\operatorname{GL}_n(A)`. No factorial is inverted, so the result
+remains valid in characteristics two and three.
 
 ## Main results
 
-* `schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul` gives the product
-  relation for four supplied output points.
-* `schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul'` writes those output
-  points explicitly.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul)}`schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul`
+  gives the product relation for four supplied output points.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul')}`schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul'`
+  writes those output points explicitly.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25–26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25–26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -70,10 +76,10 @@ attribute [local instance high] Algebra.toModule
 variable {n : ℕ} (basis : Module.Basis (Fin n) ℤ M)
 variable (A : Type) [CommRing A]
 
-/-- **The type-`G₂` product relation on scheme-valued points of represented Kostant root
-subgroups.** The indices `i, j, k, l, m, o` correspond to
-`α, β, α + β, 2α + β, 3α + β, 3α + 2β`. The four supplied output points have
-parameters `c t u`, `d t² u`, `a t³ u`, and `b t³ u²`. -/
+/-- *The type-$`G_2` product relation on scheme-valued points of represented Kostant root
+subgroups.* The indices $`i, j, k, l, m, o` correspond to
+$`\alpha, \beta, \alpha + \beta, 2\alpha + \beta, 3\alpha + \beta, 3\alpha + 2\beta`. The four
+supplied output points have parameters $`c t u`, $`d t^2 u`, $`a t^3 u`, and $`b t^3 u^2`. -/
 theorem schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul
     {i j k l m o : I} {c d a b : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k)
@@ -134,8 +140,8 @@ theorem schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul
     (Units.map (LinearMap.toMatrixAlgEquiv (basis.baseChange A)).toMonoidHom) hpoints
   simpa only [kostantRootSubgroupMatrix_def, MonoidHom.comp_apply, map_mul] using hmatrix
 
-/-- The type-`G₂` product relation on scheme-valued points with the four output points written
-explicitly at parameters `c t u`, `d t² u`, `a t³ u`, and `b t³ u²`. -/
+/-- The type-$`G_2` product relation on scheme-valued points with the four output points written
+explicitly at parameters $`c t u`, $`d t^2 u`, $`a t^3 u`, and $`b t^3 u^2`. -/
 theorem schemePointsMulEquiv_kostantRootSubgroup_mul_of_lie_eq_three_nsmul'
     {i j k l m o : I} {c d a b : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k)

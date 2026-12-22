@@ -6,49 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PCenter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central augmentation ideal of a universal enveloping algebra
 
-For a Lie algebra `L` over a commutative ring `R`, let `U(L)` be its universal enveloping
+For a Lie algebra $`L` over a commutative ring $`R`, let $`U(L)` be its universal enveloping
 algebra.  The general Hopf-algebra construction of the intersection
 
-`C(H) = Z(H) ∩ H⁺`
+$`C(H) = Z(H) \cap H^+`
 
-of the centre with the augmentation ideal, and of the ideal `H C(H)` it generates, lives in
-`TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation`.  This file specialises that construction to
-`H = U(L)` by exhibiting explicit elements of it in exponential characteristic `p`: central
-`p`-polynomials and, for adjoint-nilpotent `x`, Frobenius powers of `ι x`.
+of the centre with the augmentation ideal, and of the ideal $`H\,C(H)` it generates, lives in
+{module}`TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation`. This file specialises that
+construction to $`H = U(L)` by exhibiting explicit elements of it in exponential characteristic
+$`p`: central $`p`-polynomials and, for adjoint-nilpotent $`x`, Frobenius powers of $`\iota x`.
 
-As soon as `Module.End R L` is Noetherian, the central `p`-polynomial attached to each element of
-`L` belongs to `C(U(L))`; over a field, finite-dimensionality of `L` supplies this hypothesis.  In
-exponential characteristic `p ≠ 1`, if `x` is nilpotent in the adjoint representation, a Frobenius
-power of `ι x` itself belongs to `C(U(L))`.  Taking powers then puts explicit powers of `ι x` in
-every power of the generated ideal.  This is the input that later makes `x` act nilpotently on a
-quotient by such a power.
+As soon as {name}`Module.End` $`R` $`L` (the algebra of $`R`-linear endomorphisms of $`L`) is
+Noetherian, the central $`p`-polynomial attached to each element of $`L` belongs to $`C(U(L))`; over
+a field, finite-dimensionality of $`L` supplies this hypothesis. In exponential characteristic
+$`p \ne 1`, if $`x` is nilpotent in the adjoint representation, a Frobenius power of $`\iota x`
+itself belongs to $`C(U(L))`. Taking powers then puts explicit powers of $`\iota x` in every power
+of the generated ideal. This is the input that later makes $`x` act nilpotently on a quotient by
+such a power.
 
 ## Main results
 
-* `pPolynomial_ι_mem_centralAugmentation`: a central `p`-polynomial with zero constant term
-  belongs to the intersection.
-* `exists_pCentralPolynomial_mem_centralAugmentation_of_isNoetherian`:
-  under the Noetherian hypothesis, every element of `L` has such a `p`-polynomial.
-* `exists_pow_ι_mem_centralAugmentation_of_isNilpotent_ad`: in exponential characteristic
-  `p ≠ 1`, a Frobenius power of `ι x` lies in the intersection when `ad x` is nilpotent.
-* `exists_pow_mul_ι_mem_centralAugmentationIdeal_pow_of_isNilpotent_ad`:
-  in exponential characteristic `p ≠ 1`, one Frobenius exponent works in every power of the
-  generated ideal when `ad x` is nilpotent.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.pPolynomial_ι_mem_centralAugmentation)}`pPolynomial_ι_mem_centralAugmentation`:
+  a central $`p`-polynomial with zero constant term belongs to the intersection.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.exists_pCentralPolynomial_mem_centralAugmentation_of_isNoetherian)}`exists_pCentralPolynomial_mem_centralAugmentation_of_isNoetherian`:
+  under the Noetherian hypothesis, every element of $`L` has such a $`p`-polynomial.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.exists_pow_ι_mem_centralAugmentation_of_isNilpotent_ad)}`exists_pow_ι_mem_centralAugmentation_of_isNilpotent_ad`:
+  in exponential characteristic $`p \ne 1`, a Frobenius power of $`\iota x` lies in the intersection
+  when $`\operatorname{ad}(x)` is nilpotent.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.exists_pow_mul_ι_mem_centralAugmentationIdeal_pow_of_isNilpotent_ad)}`exists_pow_mul_ι_mem_centralAugmentationIdeal_pow_of_isNilpotent_ad`:
+  in exponential characteristic $`p \ne 1`, one Frobenius exponent works in every power of the
+  generated ideal when $`\operatorname{ad}(x)` is nilpotent.
 
 ## See also
 
-`TauCeti.HopfIdeal.centralAugmentation` and `TauCeti.HopfIdeal.centralAugmentationIdeal`, together
-with their two-sidedness and their finite central generating set over a left-Noetherian Hopf
-algebra, are in `TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation`.
+{name}`TauCeti.HopfIdeal.centralAugmentation` and
+{name}`TauCeti.HopfIdeal.centralAugmentationIdeal`, together with their two-sidedness and their
+finite central generating set over a left-Noetherian Hopf algebra, are in
+{module}`TauCeti.Algebra.HopfAlgebra.HopfIdeal.Augmentation`.
 
 ## References
 
-* G. Hochschild, *An Addition to Ado's Theorem*, Proceedings of the American Mathematical
-  Society **17** (1966), 531--533.
+* G. Hochschild, _An Addition to Ado's Theorem_, Proceedings of the American Mathematical
+  Society *17* (1966), 531--533.
 -/
 
 public section
@@ -67,7 +73,7 @@ section ExpChar
 
 variable {R L}
 
-/-- A central `p`-polynomial with zero constant term belongs to the central augmentation
+/-- A central {lean}`p`-polynomial with zero constant term belongs to the central augmentation
 submodule. -/
 theorem pPolynomial_ι_mem_centralAugmentation {p : ℕ} (hp : p ≠ 0) (e : ℕ)
     (a : Fin e → R) (x : L)
@@ -81,8 +87,8 @@ theorem pPolynomial_ι_mem_centralAugmentation {p : ℕ} (hp : p ≠ 0) (e : ℕ
   exact ⟨hcentral, pPolynomial_ι_mem_augmentation_toIdeal R L hp e a x⟩
 
 variable (R L) in
-/-- Every element has a central `p`-polynomial in the central augmentation submodule as soon as
-`Module.End R L` is Noetherian. -/
+/-- Every element has a central {lean}`p`-polynomial in the central augmentation submodule as soon
+as {lean}`Module.End R L` is Noetherian. -/
 theorem exists_pCentralPolynomial_mem_centralAugmentation_of_isNoetherian
     (p : ℕ) [ExpChar R p] [IsNoetherian R (Module.End R L)] (x : L) :
     ∃ (e : ℕ) (a : Fin e → R),
@@ -92,8 +98,8 @@ theorem exists_pCentralPolynomial_mem_centralAugmentation_of_isNoetherian
   obtain ⟨e, a, hcentral⟩ := exists_pCentralPolynomial_of_isNoetherian R L p x
   exact ⟨e, a, pPolynomial_ι_mem_centralAugmentation (expChar_ne_zero R p) e a x hcentral⟩
 
-/-- If `ad x` is nilpotent in exponential characteristic `p ≠ 1`, then a Frobenius power of
-`ι x` belongs to the central augmentation submodule. -/
+/-- If $`\operatorname{ad}(x)` is nilpotent in exponential characteristic $`p \ne 1`, then a
+Frobenius power of $`\iota x` belongs to the central augmentation submodule. -/
 theorem exists_pow_ι_mem_centralAugmentation_of_isNilpotent_ad (p : ℕ) [ExpChar R p]
     (hp : p ≠ 1) {x : L} (h : IsNilpotent (LieAlgebra.ad R L x)) :
     ∃ e : ℕ, _root_.UniversalEnvelopingAlgebra.ι R x ^ p ^ e ∈ centralAugmentation R U := by
@@ -101,8 +107,9 @@ theorem exists_pow_ι_mem_centralAugmentation_of_isNilpotent_ad (p : ℕ) [ExpCh
   refine ⟨e, (mem_centralAugmentation R U).mpr ⟨hcentral, ?_⟩⟩
   exact pow_ι_mem_augmentation_toIdeal R L x (pow_ne_zero e (expChar_ne_zero R p))
 
-/-- If `ad x` is nilpotent in exponential characteristic `p ≠ 1`, every power of the central
-augmentation ideal contains the corresponding power of a Frobenius power of `ι x`. -/
+/-- If $`\operatorname{ad}(x)` is nilpotent in exponential characteristic $`p \ne 1`, every power of
+the central augmentation ideal contains the corresponding power of a Frobenius power of $`\iota x`.
+-/
 theorem exists_pow_mul_ι_mem_centralAugmentationIdeal_pow_of_isNilpotent_ad
     (p : ℕ) [ExpChar R p] (hp : p ≠ 1) {x : L}
     (h : IsNilpotent (LieAlgebra.ad R L x)) :

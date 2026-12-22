@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.Symplectic.Automorphism.Uniqueness
 public import TauCeti.LinearAlgebra.Eigenspace.Unipotent
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugation actions of unipotent automorphisms
 
@@ -28,9 +30,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
   [AddCommGroup W] [Module K W] {B : LinearMap.BilinForm K V}
 
-/-- Let `a` and `b` be unipotent linear automorphisms. If a linear equivalence `A` intertwines
-their conjugation actions on all skew-adjoint endomorphisms of an alternating form on the
-source, then `A` intertwines the automorphisms themselves. The form may be degenerate. -/
+/-- Let {lean}`a` and {lean}`b` be unipotent linear automorphisms. If a linear equivalence {lean}`A`
+intertwines their conjugation actions on all skew-adjoint endomorphisms of an alternating form on
+the source, then {lean}`A` intertwines the automorphisms themselves. The form may be degenerate. -/
 theorem IsAlt.comp_eq_comp_of_lieConj_comp_eq_on_skewAdjoint_of_isUnipotent (hB : B.IsAlt)
     (A : V ≃ₗ[K] W) {a : V ≃ₗ[K] V} {b : W ≃ₗ[K] W}
     (ha : (GeneralLinearGroup.ofLinearEquiv a).IsUnipotent)

@@ -7,11 +7,15 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.DividedCommutator.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the PBW Rees divided commutator
 
-Naturality of `reesDividedCommutator` along Lie algebra homomorphisms `f : L →ₗ⁅R⁆ M`.
+Naturality of {forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`reesDividedCommutator` along
+Lie algebra homomorphisms $`f` from $`L` to $`M` over $`R`.
 -/
 
 public section
@@ -25,7 +29,7 @@ section Functoriality
 variable (R : Type u) [CommRing R]
 variable {L : Type v} {M : Type w} [LieRing L] [LieAlgebra R L] [LieRing M] [LieAlgebra R M]
 
-/-- Naturality of `reesDividedCommutator` along a Lie algebra homomorphism. -/
+/-- Naturality of {name}`reesDividedCommutator` along a Lie algebra homomorphism. -/
 @[simp]
 theorem reesMap_reesDividedCommutator (f : L →ₗ⁅R⁆ M) (a b : reesAlgebra R L) :
     reesMap R f (reesDividedCommutator R L a b) =

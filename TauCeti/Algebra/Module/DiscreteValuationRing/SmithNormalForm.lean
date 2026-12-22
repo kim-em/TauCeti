@@ -8,15 +8,18 @@ module
 public import TauCeti.LinearAlgebra.FreeModule.SmithSubquotient
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Smith normal form over a discrete valuation ring
 
-The diagonal coefficients of a Smith normal form for an inclusion of finite free modules
-over a discrete valuation ring can be normalized to powers of the uniformizer by absorbing
-their unit factors into the basis of the submodule. The resulting Smith normal form retains
-the entire API of `Module.Basis.SmithNormalForm`, including its quotient and torsion
-equivalences. The construction uses `Submodule.smithNormalForm`, `Basis.unitsSMul` and
-`IsDiscreteValuationRing.eq_unit_mul_pow_irreducible`.
+The diagonal coefficients of a Smith normal form for an inclusion of finite free modules over a
+discrete valuation ring can be normalized to powers of the uniformizer by absorbing their unit
+factors into the basis of the submodule. The resulting Smith normal form retains the entire API of
+{name}`Module.Basis.SmithNormalForm`, including its quotient and torsion equivalences. The
+construction uses {name}`Submodule.smithNormalForm`,
+{name (full := Module.Basis.unitsSMul)}`Basis.unitsSMul` and
+{name}`IsDiscreteValuationRing.eq_unit_mul_pow_irreducible`.
 -/
 
 public section

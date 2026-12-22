@@ -8,16 +8,20 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Elementary.Coordinate
 
+set_option doc.verso true
+
 /-!
 # Steinberg's rank-one quotient in matrix coordinates
 
-Transport `kostantWeylParam_mul_inv_kostantWeylParam` through an arbitrary finite lattice basis.
-The resulting identity uses only root-subgroup matrices and the weight-torus matrix, so it can
-be used in different represented point groups without repeating the basis transport.
+Transport
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_mul_inv_kostantWeylParam)}`kostantWeylParam_mul_inv_kostantWeylParam`
+through an arbitrary finite lattice basis. The resulting identity uses only root-subgroup matrices
+and the weight-torus matrix, so it can be used in different represented point groups without
+repeating the basis transport.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19–20.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19–20.
 -/
 
 public section
@@ -47,8 +51,8 @@ variable [Fintype κ] [DecidableEq κ]
 
 include hwt hT hα hαneg
 
-/-- In any finite lattice basis, the quotient `nᵢ(u) nᵢ(v)⁻¹` of Steinberg's root-matrix
-products is the coordinate-coroot value at `u v⁻¹`. No group-scheme hypothesis is needed. -/
+/-- In any finite lattice basis, the quotient $`n_i(u) n_i(v)^{-1}` of Steinberg's root-matrix
+products is the coordinate-coroot value at $`u v^{-1}`. No group-scheme hypothesis is needed. -/
 theorem kostantRootSubgroupMatrix_mul_mul_mul_inv (A : Type*) [CommRing A] (u v : Aˣ) :
     let x := fun k (a : Multiplicative A) =>
       kostantRootSubgroupMatrix e h ρ M hM k (hnil k) b

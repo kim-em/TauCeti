@@ -9,42 +9,47 @@ public import TauCeti.Algebra.Group.NormalizerQuotient.Basic
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.PointsFunctor
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Weyl
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simple Weyl representatives in the type-`A` carrier
+# Simple Weyl representatives in the type-$`A` carrier
 
-At the Bourbaki node `i` of the type `A_r` carrier `TauCeti.SlStd.groupScheme r`, the numbered
-root subgroups `x_{α_i}` and `x_{-α_i}` give the Weyl representative
+At the Bourbaki node $`i` of the type $`A_r` carrier {forward_lean}`TauCeti.SlStd.groupScheme r`,
+the numbered root subgroups $`x_{\alpha_i}` and $`x_{-\alpha_i}` give the Weyl representative
 
-```text
+```
 n_i = x_{α_i}(1) x_{-α_i}(-1) x_{α_i}(1),
 ```
 
-a point of the carrier over every commutative ring (`TauCeti.SlStd.simpleWeylPoint`). Conjugation
-by `n_i` interchanges the two root subgroups at `i`, negating the parameter, reflects the weight
-torus by the root `α_i`, and so normalizes the torus.
+a point of the carrier over every commutative ring ({forward}`TauCeti.SlStd.simpleWeylPoint`).
+Conjugation by $`n_i` interchanges the two root subgroups at $`i`, negating the parameter, reflects
+the weight torus by the root $`\alpha_i`, and so normalizes the torus.
 
-In coordinates `n_i` is the signed permutation matrix of the transposition of `i` and `i + 1`,
-sending `e_i` to `-e_{i+1}` and `e_{i+1}` to `e_i`. It satisfies the Chevalley relation
-`n_i² = h_i(-1)`, where `h_i(-1)` is the torus point with value `-1` at `i` and `1` elsewhere, and
-over a nontrivial ring its class in the pointwise normalizer quotient of the torus has order
+In coordinates $`n_i` is the signed permutation matrix of the transposition of $`i` and $`i + 1`,
+sending $`e_i` to $`-e_{i+1}` and $`e_{i+1}` to $`e_i`. It satisfies the Chevalley relation
+$`n_i^2 = h_i(-1)`, where $`h_i(-1)` is the torus point with value $`-1` at $`i` and $`1` elsewhere,
+and over a nontrivial ring its class in the pointwise normalizer quotient of the torus has order
 exactly two.
 
 ## Main declarations
 
-* `TauCeti.SlStd.simpleWeylPoint`: the Weyl representative at a node, as a carrier point.
-* `TauCeti.SlStd.simpleWeylPoint_conj_rootSubgroupPoints`: `n_i x_{α_i}(u) n_i⁻¹ = x_{-α_i}(-u)`.
-* `TauCeti.SlStd.simpleWeylPoint_conj_weightTorusPoints` and
-  `TauCeti.SlStd.simpleWeylPoint_mem_normalizer`: `n_i` reflects and normalizes the weight torus.
-* `TauCeti.SlStd.coe_simpleWeylPoint_apply`: the matrix entries of `n_i`.
-* `TauCeti.SlStd.simpleWeylPoint_sq`: the Chevalley relation `n_i² = h_i(-1)`.
-* `TauCeti.SlStd.orderOf_simpleWeylClass`: the class of `n_i` in the torus normalizer quotient has
-  order two over a nontrivial ring.
+* {forward}`TauCeti.SlStd.simpleWeylPoint`: the Weyl representative at a node, as a carrier point.
+* {forward}`TauCeti.SlStd.simpleWeylPoint_conj_rootSubgroupPoints`:
+  $`n_i x_{\alpha_i}(u) n_i^{-1} = x_{-\alpha_i}(-u)`.
+* {forward}`TauCeti.SlStd.simpleWeylPoint_conj_weightTorusPoints` and
+  {forward}`TauCeti.SlStd.simpleWeylPoint_mem_normalizer`: $`n_i` reflects and normalizes the weight
+  torus.
+* {forward}`TauCeti.SlStd.coe_simpleWeylPoint_apply`: the matrix entries of $`n_i`.
+* {forward}`TauCeti.SlStd.simpleWeylPoint_sq`: the Chevalley relation $`n_i^2 = h_i(-1)`.
+* {forward}`TauCeti.SlStd.orderOf_simpleWeylClass`: the class of $`n_i` in the torus normalizer
+  quotient has order two over a nontrivial ring.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 7.1.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 7.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 
 public section
@@ -60,7 +65,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (r : ℕ)
 
-/-- The points of the type `A_r` carrier are the points of the generic Kostant toral closure it is
+/-- The points of the type $`A_r` carrier are the points of the generic Kostant toral closure it is
 cut out from. -/
 theorem points_eq_kostantToralPointsSubgroup (A : Type v) [CommRing A] :
     points r A =
@@ -69,8 +74,8 @@ theorem points_eq_kostantToralPointsSubgroup (A : Type v) [CommRing A] :
         (isNilpotent_rep_rootGenerator r) (latticeBasis r) (weight r) A := by
   rw [points_def, kostantToralPointsSubgroup_def, definingIdeal_def]
 
-/-- **The Weyl representative at the node `i`**: `x_{α_i}(1) x_{-α_i}(-1) x_{α_i}(1)`, as a point of
-the type `A_r` carrier. -/
+/-- *The Weyl representative at the node {lean}`i`*:
+$`x_{\alpha_i}(1) x_{-\alpha_i}(-1) x_{\alpha_i}(1)`, as a point of the type $`A_r` carrier. -/
 noncomputable def simpleWeylPoint (i : Fin r) (A : Type v) [CommRing A] : points r A :=
   (MulEquiv.subgroupCongr (points_eq_kostantToralPointsSubgroup r A)).symm
     (kostantToralWeylPoint (rootGenerator r) (cartanGenerator r) (rep r)
@@ -104,8 +109,8 @@ theorem map_simpleWeylPoint (i : Fin r) {A : Type u} {B : Type v} [CommRing A] [
   simpa only [GeneralLinear.coe_mapHopfIdealPointsSubgroup, MulEquiv.subgroupCongr_apply,
     RingHom.toIntAlgHom_toRingHom] using hmap
 
-/-- **Conjugation by the Weyl representative at `i` interchanges the root subgroups at `i`**:
-`n_i x_{α_i}(u) n_i⁻¹ = x_{-α_i}(-u)`. -/
+/-- *Conjugation by the Weyl representative at {lean}`i` interchanges the root subgroups at
+{lean}`i`*: $`n_i x_{\alpha_i}(u) n_i^{-1} = x_{-\alpha_i}(-u)`. -/
 theorem simpleWeylPoint_conj_rootSubgroupPoints (i : Fin r) (A : Type v) [CommRing A] (u : A) :
     simpleWeylPoint r i A * rootSubgroupPoints r (.inl i) A (Multiplicative.ofAdd u) *
         (simpleWeylPoint r i A)⁻¹ =
@@ -125,8 +130,8 @@ private theorem lie_cartanGenerator_rootGenerator_inr (i q : Fin r) :
   rw [lie_cartanGenerator_rootGenerator, rootGeneratorWeight_inr, rootGeneratorWeight_inl,
     Int.cast_neg, neg_smul]
 
-/-- **Conjugation by the Weyl representative at `i` reflects the weight torus** by the root
-`α_i`. -/
+/-- *Conjugation by the Weyl representative at {lean}`i` reflects the weight torus* by the root
+$`\alpha_i`. -/
 theorem simpleWeylPoint_conj_weightTorusPoints (i : Fin r) (A : Type v) [CommRing A]
     (s : Fin r → Aˣ) :
     simpleWeylPoint r i A * weightTorusPoints r A s * (simpleWeylPoint r i A)⁻¹ =
@@ -143,7 +148,7 @@ theorem simpleWeylPoint_conj_weightTorusPoints (i : Fin r) (A : Type v) [CommRin
     coe_kostantToralWeylPoint, coe_kostantToralWeightTorusPoints,
     kostantTorusMatrix_apply] using hconj
 
-/-- The Weyl representative at `i` normalizes the weight torus. -/
+/-- The Weyl representative at {lean}`i` normalizes the weight torus. -/
 theorem simpleWeylPoint_mem_normalizer (i : Fin r) (A : Type v) [CommRing A] :
     simpleWeylPoint r i A ∈ Subgroup.normalizer
       (((weightTorusPoints r A).range : Subgroup (points r A)) : Set (points r A)) := by
@@ -176,8 +181,8 @@ private theorem exp_neg_rep_rootGenerator (k : Fin r ⊕ Fin r) :
   rw [IsNilpotent.exp_eq_sum hsq]
   simp [Finset.sum_range_succ, sub_eq_add_neg]
 
-/-- The Weyl element at `i` sends `e_i` to `-e_{i+1}`, sends `e_{i+1}` to `e_i`, and fixes the
-other coordinate vectors. -/
+/-- The Weyl element at {lean}`i` sends $`e_i` to $`-e_{i+1}`, sends $`e_{i+1}` to $`e_i`, and fixes
+the other coordinate vectors. -/
 private theorem weylUnit_apply_single (i : Fin r) (j : Fin (r + 1)) :
     ((weylUnit (isNilpotent_rep_rootGenerator r (.inl i))
         (isNilpotent_rep_rootGenerator r (.inr i)) : (Module.End ℚ (Fin (r + 1) → ℚ))ˣ) :
@@ -210,9 +215,9 @@ private theorem kostantWeylRestrict_latticeBasis (i : Fin r) (j : Fin (r + 1)) :
   push_cast
   exact weylUnit_apply_single r i j
 
-/-- **The matrix of the Weyl representative at `i`** is the signed permutation matrix of the
-transposition of `i` and `i + 1`: its column `j` is `-e_{i+1}` for `j = i`, `e_i` for `j = i + 1`,
-and `e_j` otherwise. -/
+/-- *The matrix of the Weyl representative at {lean}`i`* is the signed permutation matrix of the
+transposition of {lean}`i` and $`i + 1`: its column $`j` is $`-e_{i+1}` for $`j = i`, $`e_i` for
+$`j = i + 1`, and $`e_j` otherwise. -/
 theorem coe_simpleWeylPoint_apply (i : Fin r) (A : Type v) [CommRing A] (a b : Fin (r + 1)) :
     ((simpleWeylPoint r i A : Matrix.GeneralLinearGroup (Fin (r + 1)) A) :
         Matrix (Fin (r + 1)) (Fin (r + 1)) A) a b =
@@ -231,8 +236,8 @@ theorem coe_simpleWeylPoint_apply (i : Fin r) (A : Type v) [CommRing A] (a b : F
     by_cases ha : a = i.succ <;> simp [ha]
   · simp [hb, Finsupp.single_apply]
 
-/-- **The Chevalley relation `n_i² = h_i(-1)`**: the square of the Weyl representative at `i` is
-the torus point with value `-1` at `i` and `1` elsewhere. -/
+/-- *The Chevalley relation $`n_i^2 = h_i(-1)`*: the square of the Weyl representative at {lean}`i`
+is the torus point with value $`-1` at {lean}`i` and $`1` elsewhere. -/
 @[simp]
 theorem simpleWeylPoint_sq (i : Fin r) (A : Type v) [CommRing A] :
     simpleWeylPoint r i A ^ 2 = weightTorusPoints r A (Pi.mulSingle i (-1)) := by
@@ -258,8 +263,9 @@ theorem simpleWeylPoint_sq (i : Fin r) (A : Type v) [CommRing A] :
     simp [coe_simpleWeylPoint_apply r i A c b, hc]
   · simp
 
-/-- Conjugation by the Weyl representative at `i` sends the negative root subgroup at `i` to the
-positive one, negating the parameter: `n_i x_{-α_i}(u) n_i⁻¹ = x_{α_i}(-u)`. -/
+/-- Conjugation by the Weyl representative at {lean}`i` sends the negative root subgroup at
+{lean}`i` to the positive one, negating the parameter:
+$`n_i x_{-\alpha_i}(u) n_i^{-1} = x_{\alpha_i}(-u)`. -/
 theorem simpleWeylPoint_conj_rootSubgroupPoints_inr (i : Fin r) (A : Type v) [CommRing A]
     (u : A) :
     simpleWeylPoint r i A * rootSubgroupPoints r (.inr i) A (Multiplicative.ofAdd u) *
@@ -293,7 +299,7 @@ theorem simpleWeylPoint_conj_rootSubgroupPoints_inr (i : Fin r) (A : Type v) [Co
 
 /-! ## The normalizer class -/
 
-/-- The Weyl representative at `i`, as a point of the normalizer of the weight torus. -/
+/-- The Weyl representative at {lean}`i`, as a point of the normalizer of the weight torus. -/
 noncomputable def simpleWeylNormalizerPoint (i : Fin r) (A : Type v) [CommRing A] :
     Subgroup.normalizer
       (((weightTorusPoints r A).range : Subgroup (points r A)) : Set (points r A)) :=
@@ -304,12 +310,13 @@ theorem coe_simpleWeylNormalizerPoint (i : Fin r) (A : Type v) [CommRing A] :
     (simpleWeylNormalizerPoint r i A : points r A) = simpleWeylPoint r i A :=
   (rfl)
 
-/-- The class of the Weyl representative at `i` in the normalizer quotient of the weight torus. -/
+/-- The class of the Weyl representative at {lean}`i` in the normalizer quotient of the weight
+torus. -/
 noncomputable def simpleWeylClass (i : Fin r) (A : Type v) [CommRing A] :
     Subgroup.normalizerQuotient (weightTorusPoints r A).range :=
   Subgroup.normalizerQuotientMk _ (simpleWeylNormalizerPoint r i A)
 
-/-- The Weyl class at `i` has square one. -/
+/-- The Weyl class at {lean}`i` has square one. -/
 @[simp]
 theorem simpleWeylClass_sq (i : Fin r) (A : Type v) [CommRing A] :
     simpleWeylClass r i A ^ 2 = 1 := by
@@ -320,8 +327,8 @@ theorem simpleWeylClass_sq (i : Fin r) (A : Type v) [CommRing A] :
     exact ⟨Pi.mulSingle i (-1), rfl⟩
   simpa only [Subgroup.coe_pow, coe_simpleWeylNormalizerPoint] using hsquare
 
-/-- Over a nontrivial ring, the Weyl representative at `i` is not a torus point: its `(i, i + 1)`
-entry is `1`, while torus points are diagonal. -/
+/-- Over a nontrivial ring, the Weyl representative at {lean}`i` is not a torus point: its
+$`(i, i + 1)` entry is $`1`, while torus points are diagonal. -/
 theorem simpleWeylPoint_notMem_range (i : Fin r) (A : Type v) [CommRing A] [Nontrivial A] :
     simpleWeylPoint r i A ∉ (weightTorusPoints r A).range := by
   have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
@@ -333,7 +340,7 @@ theorem simpleWeylPoint_notMem_range (i : Fin r) (A : Type v) [CommRing A] [Nont
     coe_simpleWeylPoint_apply] at hentry
   simp [hne, hne.symm] at hentry
 
-/-- Over a nontrivial ring, the Weyl class at `i` is not the identity. -/
+/-- Over a nontrivial ring, the Weyl class at {lean}`i` is not the identity. -/
 theorem simpleWeylClass_ne_one (i : Fin r) (A : Type v) [CommRing A] [Nontrivial A] :
     simpleWeylClass r i A ≠ 1 := by
   intro hclass
@@ -342,7 +349,7 @@ theorem simpleWeylClass_ne_one (i : Fin r) (A : Type v) [CommRing A] [Nontrivial
   exact simpleWeylPoint_notMem_range r i A
     (by simpa only [coe_simpleWeylNormalizerPoint] using hm)
 
-/-- **Over a nontrivial ring, the Weyl class at `i` has order exactly two** in the normalizer
+/-- *Over a nontrivial ring, the Weyl class at {lean}`i` has order exactly two* in the normalizer
 quotient of the weight torus. -/
 @[simp]
 theorem orderOf_simpleWeylClass (i : Fin r) (A : Type v) [CommRing A] [Nontrivial A] :

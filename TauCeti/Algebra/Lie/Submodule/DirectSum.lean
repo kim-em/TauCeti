@@ -10,67 +10,77 @@ public import TauCeti.Algebra.Lie.DirectSum
 public import TauCeti.LinearAlgebra.Projection
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An internal direct sum of Lie submodules is an external one
 
-A family `N : ι → LieSubmodule R L M` whose underlying submodules decompose `M`
-(`DirectSum.IsInternal`) presents `M` as the external direct sum `⨁ i, N i`, which carries
-Mathlib's Lie module structure on a direct sum. This file records the comparison: the sum map
-`⨁ i, N i → M` is a morphism of Lie modules (`DirectSum.coeLieModuleHom`), and it is an equivalence
-exactly when the decomposition is internal (`DirectSum.lieModuleEquivOfIsInternal`).
+A family $`N : \iota \to \operatorname{LieSubmodule}(R, L, M)` whose underlying submodules decompose
+$`M` ({name}`DirectSum.IsInternal`) presents $`M` as the external direct sum $`\bigoplus i, N i`,
+which carries Mathlib's Lie module structure on a direct sum. This file records the comparison: the
+sum map $`\bigoplus i, N i \to M` is a morphism of Lie modules
+({forward}`DirectSum.coeLieModuleHom`), and it is an equivalence exactly when the decomposition is
+internal ({forward}`DirectSum.lieModuleEquivOfIsInternal`).
 
-`DirectSum.IsInternal` is a statement about the underlying `Submodule`s, so it carries no
-equivariance on its own; that is what is added here. With the equivalence in hand, a construction
-applied to `M` can be computed summand by summand, which is how the multiplicity of an irreducible
-in `M` is read off a decomposition of `M` into irreducibles in
-`TauCeti/Algebra/Lie/Multiplicity.lean`. For a Lie algebra decomposed into Lie ideals, it also
-assembles automorphisms of the summands into an automorphism of the whole algebra
-(`LieEquiv.ofIsInternal`), which applies to the simple ideals of a semisimple Lie algebra
-(`LieAlgebra.IsSemisimple.isInternal_atoms` in `TauCeti/Algebra/Lie/Submodule/Decomposition.lean`).
+{name}`DirectSum.IsInternal` is a statement about the underlying {name}`Submodule`s, so it carries
+no equivariance on its own; that is what is added here. With the equivalence in hand, a construction
+applied to $`M` can be computed summand by summand, which is how the multiplicity of an irreducible
+in $`M` is read off a decomposition of $`M` into irreducibles in
+{module -checked}`TauCeti.Algebra.Lie.Multiplicity`. For a Lie algebra decomposed into Lie ideals,
+it also assembles automorphisms of the summands into an automorphism of the whole algebra
+({forward}`LieEquiv.ofIsInternal`), which applies to the simple ideals of a semisimple Lie algebra
+({name (scope := "TauCeti.Algebra.Lie.Submodule.Decomposition")}`LieAlgebra.IsSemisimple.isInternal_atoms`
+in {module -checked}`TauCeti.Algebra.Lie.Submodule.Decomposition`).
 
-The file also proves the **regrouping theorem**
-`DirectSum.nonempty_lieModuleEquiv_sigma_of_isInternal`: a decomposition of `M` whose summands are
-labelled by a map `c : ι → σ`, the summand `N i` being equivalent to a fixed module `S (c i)`,
-rewrites as `M ≃ ⨁_{s} S s ^ m s` with `m s` the number of indices carrying the label `s`. It is
-the shape in which a decomposition into irreducibles is packaged once the summands are named: `σ`
-is a set of names for the irreducibles, `c` sends a summand to the name of its isomorphism class,
-and `m` is the multiplicity.
+The file also proves the *regrouping theorem*
+{forward}`DirectSum.nonempty_lieModuleEquiv_sigma_of_isInternal`: a decomposition of $`M` whose
+summands are labelled by a map $`c : \iota \to \sigma`, the summand $`N(i)` being equivalent to a
+fixed module $`S(c(i))`, rewrites as $`M \simeq \bigoplus_{s} S(s)^{m(s)}` with $`m(s)` the number
+of indices carrying the label $`s`. It is the shape in which a decomposition into irreducibles is
+packaged once the summands are named: $`\sigma` is a set of names for the irreducibles, $`c` sends a
+summand to the name of its isomorphism class, and $`m` is the multiplicity.
 
 ## Main definitions
 
-* `DirectSum.coeLieModuleHom`: the sum map `⨁ i, N i →ₗ⁅R,L⁆ M`, refining Mathlib's
-  `DirectSum.coeLinearMap`.
-* `DirectSum.lieModuleEquivOfIsInternal`: the resulting equivalence of Lie modules
-  `⨁ i, N i ≃ₗ⁅R,L⁆ M`, for an internal decomposition.
-* `LieEquiv.ofIsInternal`: the automorphism of a Lie algebra `L` acting by `θ i` on the summand
-  `I i` of an internal direct sum of Lie ideals.
+* {forward}`DirectSum.coeLieModuleHom`: the sum map $`\bigoplus_i N(i) \to M`, a morphism of Lie
+  modules over $`R` and $`L`, refining Mathlib's {name}`DirectSum.coeLinearMap`.
+* {forward}`DirectSum.lieModuleEquivOfIsInternal`: the resulting equivalence of Lie modules
+  $`\bigoplus_i N(i) \simeq M` over $`R` and $`L`, for an internal decomposition.
+* {forward}`LieEquiv.ofIsInternal`: the automorphism of a Lie algebra $`L` acting by $`\theta i` on
+  the summand $`I(i)` of an internal direct sum of Lie ideals.
 
 ## Main results
 
-* `DirectSum.coeLieModuleHom_toLinearMap` and `DirectSum.coeLieModuleHom_bijective_iff`: the sum
-  map refines `DirectSum.coeLinearMap`, so its bijectivity is `DirectSum.IsInternal`.
-* `DirectSum.IsInternal.lieModuleProjection`: the canonical equivariant projection onto one
+* {forward}`DirectSum.coeLieModuleHom_toLinearMap` and
+  {forward}`DirectSum.coeLieModuleHom_bijective_iff`: the sum map refines
+  {name}`DirectSum.coeLinearMap`, so its bijectivity is {name}`DirectSum.IsInternal`.
+* {forward}`DirectSum.IsInternal.lieModuleProjection`: the canonical equivariant projection onto one
   summand, included back into the ambient module.
-* `DirectSum.IsInternal.sum_lieModuleProjection_apply`: over a finite index type these projections
-  sum to the identity.
-* `DirectSum.nonempty_lieModuleEquiv_sigma_of_isInternal`: **an internal decomposition regrouped by
-  the labels of its summands.**
-* `TauCeti.LieModule.finrank_lieModuleHom_eq_sum_of_isInternal`: the finrank of a morphism space
-  is additive over an internal decomposition of its target.
-* `DirectSum.IsInternal.lieSubmodule_disjoint`: distinct summands meet trivially.
-* `DirectSum.sum_support_lieModuleEquivOfIsInternal_symm`: an element is the sum of its components
-  in the summands.
-* `LieEquiv.eq_ofIsInternal_iff`: `LieEquiv.ofIsInternal` is the unique linear map acting by
-  `θ i` on each summand; `LieEquiv.ofIsInternal_refl`, `LieEquiv.ofIsInternal_trans` and
-  `LieEquiv.ofIsInternal_symm` make the assembly compatible with identity, composition and inverse.
+* {forward}`DirectSum.IsInternal.sum_lieModuleProjection_apply`: over a finite index type these
+  projections sum to the identity.
+* {forward}`DirectSum.nonempty_lieModuleEquiv_sigma_of_isInternal`: *an internal decomposition
+  regrouped by the labels of its summands.*
+* {forward}`TauCeti.LieModule.finrank_lieModuleHom_eq_sum_of_isInternal`: the finrank of a morphism
+  space is additive over an internal decomposition of its target.
+* {forward}`DirectSum.IsInternal.lieSubmodule_disjoint`: distinct summands meet trivially.
+* {forward}`DirectSum.sum_support_lieModuleEquivOfIsInternal_symm`: an element is the sum of its
+  components in the summands.
+* {forward}`LieEquiv.eq_ofIsInternal_iff`: {forward}`LieEquiv.ofIsInternal` is the unique linear map
+  acting by $`\theta i` on each summand; {forward}`LieEquiv.ofIsInternal_refl`,
+  {forward}`LieEquiv.ofIsInternal_trans` and {forward}`LieEquiv.ofIsInternal_symm` make the assembly
+  compatible with identity, composition and inverse.
 
 ## Applications
 
-The multiplicity `LieModule.isotypicMultiplicity` counts the summands of a decomposition of `M` into
-irreducibles; the decompositions it counts are produced by `TauCeti.exists_isInternal_isIrreducible`
-of `TauCeti/Algebra/Lie/Submodule/Decomposition.lean`, in exactly the `DirectSum.IsInternal` form
-consumed here.
+The multiplicity
+{name (scope := "TauCeti.Algebra.Lie.Multiplicity")}`TauCeti.LieModule.isotypicMultiplicity` counts
+the summands of a decomposition of $`M` into irreducibles; the decompositions it counts are produced
+by
+{name (scope := "TauCeti.Algebra.Lie.Submodule.Decomposition")}`TauCeti.exists_isInternal_isIrreducible`
+of {module -checked}`TauCeti.Algebra.Lie.Submodule.Decomposition`, in exactly the
+{name}`DirectSum.IsInternal` form consumed here.
 -/
 
 public section
@@ -88,10 +98,10 @@ section Coercion
 
 variable (N : ι → LieSubmodule R L M)
 
-/-- **The sum map of a family of Lie submodules**, `⨁ i, N i → M`, as a morphism of Lie modules.
-Its underlying linear map is `DirectSum.coeLinearMap`
-(`DirectSum.coeLieModuleHom_toLinearMap`), so `DirectSum.IsInternal` is exactly the statement that
-it is bijective. -/
+/-- *The sum map of a family of Lie submodules*, {lean}`⨁ i, N i → M`, as a morphism of Lie modules.
+Its underlying linear map is {name}`DirectSum.coeLinearMap`
+({forward}`DirectSum.coeLieModuleHom_toLinearMap`), so {name}`DirectSum.IsInternal` is exactly the
+statement that it is bijective. -/
 noncomputable def coeLieModuleHom : (⨁ i, N i) →ₗ⁅R,L⁆ M :=
   { coeLinearMap (fun i ↦ (N i).toSubmodule) with
     map_lie' := by
@@ -115,7 +125,7 @@ noncomputable def coeLieModuleHom : (⨁ i, N i) →ₗ⁅R,L⁆ M :=
       | add a b ha hb => simp [ha, hb] }
 
 /-- The underlying linear map of the sum map of a family of Lie submodules is Mathlib's
-`DirectSum.coeLinearMap` of the underlying submodules. -/
+{name}`DirectSum.coeLinearMap` of the underlying submodules. -/
 @[simp]
 theorem coeLieModuleHom_toLinearMap :
     (coeLieModuleHom N : (⨁ i, N i) →ₗ[R] M) = coeLinearMap fun i ↦ (N i).toSubmodule :=
@@ -126,9 +136,9 @@ theorem coeLieModuleHom_of (i : ι) (y : N i) :
     coeLieModuleHom N (of (fun i ↦ (N i : Type w)) i y) = (y : M) :=
   coeLinearMap_of (fun i ↦ (N i).toSubmodule) i y
 
-/-- The sum map of a family of Lie submodules is bijective exactly when the family decomposes `M`
-internally: by `DirectSum.coeLieModuleHom_toLinearMap` the two statements are about the same
-underlying map. -/
+/-- The sum map of a family of Lie submodules is bijective exactly when the family decomposes
+{lean}`M` internally: by {name}`DirectSum.coeLieModuleHom_toLinearMap` the two statements are about
+the same underlying map. -/
 theorem coeLieModuleHom_bijective_iff :
     Function.Bijective (coeLieModuleHom N) ↔ IsInternal fun i ↦ (N i).toSubmodule := by
   -- The preceding lemma equates bundled linear maps, whereas `Function.Bijective` exposes their
@@ -137,8 +147,8 @@ theorem coeLieModuleHom_bijective_iff :
     congrArg DFunLike.coe (coeLieModuleHom_toLinearMap N)]
   exact Iff.rfl
 
-/-- **An internal direct sum of Lie submodules, as an external one.** A family of Lie submodules
-whose underlying submodules decompose `M` presents `M` as the direct sum of the family, as Lie
+/-- *An internal direct sum of Lie submodules, as an external one.* A family of Lie submodules whose
+underlying submodules decompose {lean}`M` presents {lean}`M` as the direct sum of the family, as Lie
 modules. -/
 noncomputable def lieModuleEquivOfIsInternal (h : IsInternal fun i ↦ (N i).toSubmodule) :
     (⨁ i, N i) ≃ₗ⁅R,L⁆ M :=
@@ -151,7 +161,7 @@ theorem lieModuleEquivOfIsInternal_apply (h : IsInternal fun i ↦ (N i).toSubmo
   LieModuleEquiv.ofBijective_apply _ _ _
 
 /-- The underlying linear equivalence of the internal Lie-module decomposition is the canonical
-equivalence supplied by `DirectSum.IsInternal`. -/
+equivalence supplied by {name}`DirectSum.IsInternal`. -/
 theorem lieModuleEquivOfIsInternal_toLinearEquiv
     (h : IsInternal fun i ↦ (N i).toSubmodule) :
     (lieModuleEquivOfIsInternal N h : (⨁ i, N i) ≃ₗ[R] M) =
@@ -165,7 +175,7 @@ section Projection
 
 variable {N : ι → LieSubmodule R L M}
 
-/-- **The canonical projection onto an internal Lie-module summand.** It extracts one component
+/-- *The canonical projection onto an internal Lie-module summand.* It extracts one component
 through the internal direct-sum equivalence and includes that component back into the ambient
 module. -/
 noncomputable def IsInternal.lieModuleProjection
@@ -260,13 +270,14 @@ theorem IsInternal.sum_lieModuleProjection_apply [Fintype ι]
     _ = m := TauCeti.sum_coe_internalProjection
       h.submodule_iSupIndep h.submodule_iSup_eq_top m
 
-/-- **An internal decomposition regrouped by the labels of its summands.** Suppose the Lie
-submodules `N i` decompose `M` internally, that each `N i` is equivalent to a member `S (c i)` of a
-family of Lie modules indexed by `σ`, and that `m s` counts the indices labelled `s`. Then `M` is
-the direct sum, over the pairs of a label `s` and a counter in `Fin (m s)`, of `S s`.
+/-- *An internal decomposition regrouped by the labels of its summands.* Suppose the Lie submodules
+$`N(i)` decompose {lean}`M` internally, that each $`N(i)` is equivalent to a member $`S(c(i))` of a
+family of Lie modules indexed by {lean}`σ`, and that $`m(s)` counts the indices labelled $`s`. Then
+{lean}`M` is the direct sum, over the pairs of a label $`s` and a counter in
+$`\operatorname{Fin}(m(s))`, of $`S(s)`.
 
-Only `Nonempty` is asserted: the equivalence depends on the labelling and on the choice of an
-equivalence `N i ≃ S (c i)` for each `i`, so there is no canonical one to name. -/
+Only {name}`Nonempty` is asserted: the equivalence depends on the labelling and on the choice of an
+equivalence $`N(i) \simeq S(c(i))` for each $`i`, so there is no canonical one to name. -/
 theorem nonempty_lieModuleEquiv_sigma_of_isInternal (N : ι → LieSubmodule R L M)
     [Finite ι] {σ : Type w₃} {S : σ → Type w₄}
     [∀ s, AddCommGroup (S s)] [∀ s, Module R (S s)] [∀ s, LieRingModule L (S s)] {m : σ → ℕ}
@@ -323,11 +334,12 @@ variable {R L ι : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [DecidableEq
   (θ : ∀ i, I i ≃ₗ⁅R⁆ I i)
 
 /-- The identification of the external direct sum of the summands of an internal direct sum with
-`L`. -/
+{lean}`L`. -/
 private noncomputable abbrev sumEquiv : (⨁ i, I i) ≃ₗ[R] L :=
   (lieModuleEquivOfIsInternal I h).toLinearEquiv
 
-/-- The linear automorphism of `L` acting by `θ i` on each summand of an internal direct sum. -/
+/-- The linear automorphism of {lean}`L` acting by $`\theta i` on each summand of an internal direct
+sum. -/
 private noncomputable def linearOfIsInternal : L ≃ₗ[R] L :=
   (sumEquiv h).symm ≪≫ₗ congrLinearEquiv (fun i ↦ (θ i).toLinearEquiv) ≪≫ₗ sumEquiv h
 
@@ -362,23 +374,24 @@ private theorem linearOfIsInternal_map_lie (x y : L) :
           LieIdeal.lie_eq_zero_of_disjoint (h.lieSubmodule_disjoint hij)
             (linearOfIsInternal_mem h θ hx) (linearOfIsInternal_mem h θ hy), map_zero]
 
-/-- The Lie algebra automorphism of `L` acting by `θ i` on the summand `I i` of an internal direct
-sum of Lie ideals. -/
+/-- The Lie algebra automorphism of {lean}`L` acting by $`\theta i` on the summand $`I(i)` of an
+internal direct sum of Lie ideals. -/
 noncomputable def ofIsInternal : L ≃ₗ⁅R⁆ L :=
   { linearOfIsInternal h θ with
     map_lie' := fun {x y} ↦ linearOfIsInternal_map_lie h θ x y }
 
-/-- `LieEquiv.ofIsInternal` acts by `θ i` on the summand `I i`. -/
+/-- {name}`LieEquiv.ofIsInternal` acts by {lean}`θ i` on the summand {lean}`I i`. -/
 theorem ofIsInternal_apply_of_mem {i : ι} {x : L} (hx : x ∈ I i) :
     ofIsInternal h θ x = θ i ⟨x, hx⟩ :=
   linearOfIsInternal_apply_of_mem h θ hx
 
-/-- `LieEquiv.ofIsInternal` acts by `θ i` on the summand `I i`. -/
+/-- {name}`LieEquiv.ofIsInternal` acts by {lean}`θ i` on the summand {lean}`I i`. -/
 @[simp]
 theorem ofIsInternal_apply_coe {i : ι} (x : I i) : ofIsInternal h θ x = θ i x :=
   ofIsInternal_apply_of_mem h θ x.property
 
-/-- `LieEquiv.ofIsInternal` is the unique linear map acting by `θ i` on each summand `I i`. -/
+/-- {name}`LieEquiv.ofIsInternal` is the unique linear map acting by $`\theta i` on each summand
+$`I(i)`. -/
 theorem eq_ofIsInternal_iff (f : L →ₗ[R] L) :
     f = (ofIsInternal h θ : L →ₗ[R] L) ↔ ∀ i (x : I i), f x = θ i x := by
   refine ⟨fun hf i x ↦ by rw [hf]; exact ofIsInternal_apply_coe h θ x, fun hf ↦ ?_⟩
@@ -422,9 +435,9 @@ variable [Field K] [LieRing L] [LieAlgebra K L]
 variable [AddCommGroup M] [Module K M] [LieRingModule L M] [_root_.LieModule K L M]
 variable (S : Type w₂) [AddCommGroup S] [Module K S] [LieRingModule L S]
 
-/-- **Additivity of the morphism space over a decomposition of the target.** If the Lie submodules
-`N i` decompose `M` and every component morphism space is finite-dimensional, the finrank of
-`S →ₗ⁅K,L⁆ M` is the sum of the finranks of the `S →ₗ⁅K,L⁆ N i`. -/
+/-- *Additivity of the morphism space over a decomposition of the target.* If the Lie submodules
+$`N(i)` decompose {lean}`M` and every component morphism space is finite-dimensional, the finrank of
+{lean}`S →ₗ⁅K,L⁆ M` is the sum of the finranks of the {lean}`fun i ↦ (S →ₗ⁅K,L⁆ N i)`. -/
 theorem finrank_lieModuleHom_eq_sum_of_isInternal (N : ι → LieSubmodule K L M)
     (h : DirectSum.IsInternal fun i ↦ (N i).toSubmodule)
     (hfin : ∀ i, FiniteDimensional K (S →ₗ⁅K,L⁆ N i)) :

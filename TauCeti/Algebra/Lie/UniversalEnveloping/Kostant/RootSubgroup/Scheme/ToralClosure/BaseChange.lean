@@ -7,37 +7,43 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the toral Kostant closure
 
-The toral Kostant closure over `ℤ` is the closed subgroup scheme of `GLₙ` generated jointly by
-the represented root subgroups and a represented split torus. Its coordinate ring is the
-general-linear coordinate Hopf algebra modulo `kostantToralDefiningIdeal`.
+The toral Kostant closure over $`\mathbb{Z}` is the closed subgroup scheme of $`\operatorname{GL}_n`
+generated jointly by the represented root subgroups and a represented split torus. Its coordinate
+ring is the general-linear coordinate Hopf algebra modulo
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal`.
 
-This file transports that presentation along `ℤ → A`. The base-changed defining ideal cuts out
-the specialized carrier, its quotient is canonically the base change of the original coordinate
-ring, and the factored root-subgroup and torus maps base-change without being chosen again.
+This file transports that presentation along $`\mathbb{Z} \to A`. The base-changed defining ideal
+cuts out the specialized carrier, its quotient is canonically the base change of the original
+coordinate ring, and the factored root-subgroup and torus maps base-change without being chosen
+again.
 
 The construction deliberately stays in the base-changed coordinate algebras. Identifying the base
-change of `O(GLₙ/ℤ)`, `O(𝔾ₐ/ℤ)`, and `O(T/ℤ)` with the corresponding coordinate Hopf algebras
-constructed directly over `A` is not treated here.
+change of $`O(\operatorname{GL}_n/\mathbb{Z})`, $`O(\mathbb{G}_a/\mathbb{Z})`, and
+$`O(T/\mathbb{Z})` with the corresponding coordinate Hopf algebras constructed directly over $`A` is
+not treated here.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeIdeal`: the base change of the ideal
-  defining the toral closure.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeIso`: the quotient by that ideal is
-  the base change of the toral closure's coordinate ring.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralBaseChangeCoordinateMap`: the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeIdeal`: the base change of the
+  ideal defining the toral closure.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantToralBaseChangeIso`: the quotient by that
+  ideal is the base change of the toral closure's coordinate ring.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupToralBaseChangeCoordinateMap`: the
   base-changed factored root-subgroup map.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToralBaseChangeCoordinateMap`: the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantWeightTorusToralBaseChangeCoordinateMap`: the
   base-changed factored torus map.
 
 ## References
 
 This is the base-change compatibility in the pinned Chevalley--Demazure construction; see
-R. W. Carter, *Simple Groups of Lie Type*, §4.4, and B. Conrad, *Reductive Group Schemes*, §1.
+R. W. Carter, _Simple Groups of Lie Type_, §4.4, and B. Conrad, _Reductive Group Schemes_, §1.
 -/
 
 public section
@@ -64,14 +70,15 @@ variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 variable (wt : Fin n → κ → ℤ)
 variable (A : Type*) [CommRing A]
 
-/-- The base change along `ℤ → A` of the Hopf ideal defining the toral Kostant closure. -/
+/-- The base change along $`\mathbb{Z} \to A` of the Hopf ideal defining the toral Kostant closure.
+-/
 noncomputable def kostantToralBaseChangeIdeal :
     HopfIdeal A
       (CommHopfAlgCat.baseChange (K := A) (GeneralLinear.coordinateHopfAlgebra ℤ n)) :=
   CommHopfAlgCat.baseChangeHopfIdeal (kostantToralDefiningIdeal e h ρ M hM hnil b wt)
 
 /-- The specialized defining ideal is the generic base change of the ideal of the toral closure
-over `ℤ`. -/
+over $`\mathbb{Z}`. -/
 @[simp]
 theorem kostantToralBaseChangeIdeal_def :
     kostantToralBaseChangeIdeal e h ρ M hM hnil b wt A =
@@ -92,7 +99,7 @@ noncomputable def kostantToralBaseChangeIso :
   CommHopfAlgCat.quotientBaseChangeIso (kostantToralDefiningIdeal e h ρ M hM hnil b wt)
 
 /-- The base-change identification is compatible with the quotient morphism presenting the toral
-closure over `ℤ`. -/
+closure over $`\mathbb{Z}`. -/
 @[simp]
 theorem mkQuotient_comp_kostantToralBaseChangeIso_hom :
     CommHopfAlgCat.mkQuotient
@@ -106,8 +113,8 @@ theorem mkQuotient_comp_kostantToralBaseChangeIso_hom :
   exact CommHopfAlgCat.mkQuotient_comp_quotientBaseChangeIso_hom (K := A)
     (kostantToralDefiningIdeal e h ρ M hM hnil b wt)
 
-/-- The `i`th factored root-subgroup coordinate map after base change: the base change of the map
-into the toral closure, read through its specialized quotient presentation. -/
+/-- The {lean}`i`th factored root-subgroup coordinate map after base change: the base change of the
+map into the toral closure, read through its specialized quotient presentation. -/
 noncomputable def kostantRootSubgroupToralBaseChangeCoordinateMap (i : I) :
     CommHopfAlgCat.quotient
         (CommHopfAlgCat.baseChange (K := A) (GeneralLinear.coordinateHopfAlgebra ℤ n))

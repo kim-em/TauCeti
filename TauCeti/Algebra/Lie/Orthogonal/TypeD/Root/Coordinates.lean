@@ -8,19 +8,22 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.AllGenerators
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Native matrix coordinates for the split even orthogonal Lie algebra
 
-A matrix in the split even orthogonal Lie algebra has blocks `[[A, B], [C, -Aᵀ]]`,
-where `B` and `C` are skew-symmetric. When doubling has trivial kernel, their diagonals vanish.
-The entries of `A` and the strict upper triangles of `B` and `-C` give coordinates, without
+A matrix in the split even orthogonal Lie algebra has blocks $`[[A, B], [C, -A^T]]`,
+where $`B` and $`C` are skew-symmetric. When doubling has trivial kernel, their diagonals vanish.
+The entries of $`A` and the strict upper triangles of $`B` and $`-C` give coordinates, without
 dividing by two. The corresponding basis consists of the existing difference-root generators,
 positive sum-root generators, and reversed negative sum-root generators.
 
-The diagonal basis members are the individual hyperbolic diagonal matrices. For `ι = Fin n`
-with `4 ≤ n`, the simple coroots instead span the even-sum sublattice over `ℤ`, of index two
-in the full diagonal lattice.
+The diagonal basis members are the individual hyperbolic diagonal matrices. For
+{forward_lean}`ι = Fin n` with $`4 \le n`, the simple coroots instead span the even-sum sublattice
+over $`\mathbb{Z}`, of index two in the full diagonal lattice.
 -/
 
 public section
@@ -38,8 +41,8 @@ variable [Fintype ι]
 /-- Entry coordinates on the split even orthogonal Lie algebra when doubling has trivial kernel.
 
 The negative-root coordinates are the negatives of the lower-left upper entries. For
-`ι = Fin n` with `4 ≤ n`, this makes the basis member at `(n - 2, n - 1)` agree with
-the numbered lowering generator at the fork. -/
+{forward_lean}`ι = Fin n` with $`4 \le n`, this makes the basis member at $`(n - 2, n - 1)` agree
+with the numbered lowering generator at the fork. -/
 def rootEntryEquiv (h2 : ∀ x : R, x + x = 0 → x = 0) :
     LieAlgebra.Orthogonal.typeD ι R ≃ₗ[R] (RootEntryIndex ι → R) where
   toFun X
@@ -129,7 +132,7 @@ noncomputable def rootEntryBasis (h2 : ∀ x : R, x + x = 0 → x = 0) :
     Module.Basis (RootEntryIndex ι) R (LieAlgebra.Orthogonal.typeD ι R) :=
   Module.Basis.ofEquivFun (rootEntryEquiv h2)
 
-/-- The matrix basis has the coordinates of `rootEntryEquiv`. -/
+/-- The matrix basis has the coordinates of {name}`rootEntryEquiv`. -/
 @[simp]
 theorem rootEntryBasis_repr (h2 : ∀ x : R, x + x = 0 → x = 0)
     (X : LieAlgebra.Orthogonal.typeD ι R) (p : RootEntryIndex ι) :

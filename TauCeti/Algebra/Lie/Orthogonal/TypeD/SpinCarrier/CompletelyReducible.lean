@@ -9,31 +9,35 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.TorusWeights
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Root.Basis
 import TauCeti.Data.List.Involutive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete reducibility of the type-D spin carrier representation
 
-Over every field, the standard representation of the full-weight type-`Dₙ` spin carrier
+Over every field, the standard representation of the full-weight type-$`D_n` spin carrier
 is completely reducible. The distinct torus characters extract its coordinate lines, and
 positive and negative simple-root points propagate each line through its entire half-spin
 parity class. The coordinate lines absent from a subcomodule therefore form a union of
 half-spin summands and give an invariant complement.
 
 The torus coaction, rather than rational torus points, separates weights. Root moves have
-integral-unit coefficients. Thus the result includes finite fields and characteristic two.
-Together with faithfulness it allows elimination of normal smooth unipotent subgroups.
-The criterion `TauCeti.TypeDSpinCarrier.isCompletelyReducible_of_spinWeights_of_rootSubgroupPoints`
-uses only the torus weights, numbered root actions, and parity of matrix coefficients, so it also
-applies to the subgroup generated directly over the coefficient field.
+integral-unit coefficients. Thus the result includes finite fields and characteristic two. Together
+with faithfulness it allows elimination of normal smooth unipotent subgroups. The criterion
+{forward}`TauCeti.TypeDSpinCarrier.isCompletelyReducible_of_spinWeights_of_rootSubgroupPoints` uses
+only the torus weights, numbered root actions, and parity of matrix coefficients, so it also applies
+to the subgroup generated directly over the coefficient field.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
 The coordinate-complement argument follows
-`TauCeti.Algebra.Lie.E6.DoubledMinuscule.CompletelyReducible`; signed root propagation follows
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.StandardComodule`.
+{module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.CompletelyReducible`; signed root
+propagation follows
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.StandardComodule`.
 -/
 
 public section
@@ -149,7 +153,7 @@ theorem isCompletelyReducible_of_spinWeights_of_rootSubgroupPoints
   exact (Pi.basisFun k (Fin (dimension n))).linearIndependent.isCompl_span_image
     (Pi.basisFun k (Fin (dimension n))).span_eq isCompl_compl
 
-/-- The standard representation of the full-weight type-`Dₙ` spin carrier is completely
+/-- The standard representation of the full-weight type-$`D_n` spin carrier is completely
 reducible over every field, including characteristic two. -/
 theorem isCompletelyReducible_standardComodule :
     Comodule.IsCompletelyReducible k (coordinateHopfAlgebra n hn k) (Fin (dimension n) → k) :=

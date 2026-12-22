@@ -12,22 +12,26 @@ import TauCeti.Algebra.Lie.SkewAdjoint
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity of the symplectic Lie algebra
 
 For a nondegenerate alternating form on a nonzero finite-dimensional space over a field of
-characteristic different from two, the Lie algebra of skew-adjoint endomorphisms is simple.
-The matrix form gives simplicity of `LieAlgebra.Symplectic.sp` on a nonempty finite index type.
+characteristic different from two, the Lie algebra of skew-adjoint endomorphisms is simple. The
+matrix form gives simplicity of {name}`LieAlgebra.Symplectic.sp` on a nonempty finite index type.
 
-For a chosen form, `hB.isSimple_skewAdjointLieSubalgebra hnd` turns alternation and
+For a chosen form, {forward}`LinearMap.BilinForm.IsAlt.isSimple_skewAdjointLieSubalgebra`, applied
+to the alternation hypothesis $`hB` and the nondegeneracy hypothesis $`hnd`, turns alternation and
 nondegeneracy into simplicity. For the standard matrix algebra, the instance
-`LieAlgebra.Symplectic.isSimple_sp` supplies this result by typeclass inference.
+{forward}`LieAlgebra.Symplectic.isSimple_sp` supplies this result by typeclass inference.
 
 ## References
 
-* J. S. Milne, *Lie Algebras, Algebraic Groups, and Lie Groups*, Example (Cₙ), pp. 94–95.
-* P. Deligne, *La conjecture de Weil. I*, Lemme 5.11, for the rank-one spanning argument.
+* J. S. Milne, _Lie Algebras, Algebraic Groups, and Lie Groups_, Example (Cₙ), pp. 94–95.
+* P. Deligne, _La conjecture de Weil. I_, Lemme 5.11, for the rank-one spanning argument.
 -/
 
 public section

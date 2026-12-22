@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Weight.Basis
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.InvariantRestrict
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan symmetries and integral weight components
 
-A linear equivalence intertwining the designated Cartan operators through a permutation `σ`
-carries the weight component of `μ` onto that of `μ ∘ σ.symm`. If it preserves an integral
-lattice, the same assertion holds for the weight sublattices. No choice of weight basis is needed
-for this transport.
+A linear equivalence intertwining the designated Cartan operators through a permutation $`\sigma`
+carries the weight component of $`\mu` onto that of $`\mu \circ \sigma^{-1}`. If it preserves an
+integral lattice, the same assertion holds for the weight sublattices. No choice of weight basis is
+needed for this transport.
 
 In a weight basis, a lattice symmetry can consequently have a nonzero matrix entry only between
 these corresponding weight components. This is the coordinate-support condition used to descend
@@ -24,18 +27,19 @@ basis inside each weight component, rather than requiring a monomial action on t
 
 ## Main results
 
-* `isCartanWeightVector_equiv_iff`: transport of integral weights along a Cartan intertwiner.
-* `map_weightSublattice_invariantRestrict`: the induced lattice automorphism maps each weight
-  sublattice onto its permuted weight sublattice.
-* `weight_eq_of_repr_invariantRestrict_ne_zero`: the coordinate-support condition for a weight
-  basis, deduced from Cartan intertwining.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.isCartanWeightVector_equiv_iff)}`isCartanWeightVector_equiv_iff`:
+  transport of integral weights along a Cartan intertwiner.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.map_weightSublattice_invariantRestrict)}`map_weightSublattice_invariantRestrict`:
+  the induced lattice automorphism maps each weight sublattice onto its permuted weight sublattice.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.weight_eq_of_repr_invariantRestrict_ne_zero)}`weight_eq_of_repr_invariantRestrict_ne_zero`:
+  the coordinate-support condition for a weight basis, deduced from Cartan intertwining.
 
-All declarations are in `TauCeti.UniversalEnvelopingAlgebra`.
+All declarations are in the namespace TauCeti.UniversalEnvelopingAlgebra.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.1.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 2 (admissible lattices and weights).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 2 (admissible lattices and weights).
 -/
 
 public section
@@ -97,8 +101,8 @@ theorem map_weightSublattice_invariantRestrict (μ : κ → ℤ) :
 
 /-- A nonzero coordinate of a lattice symmetry in a weight basis joins the corresponding weight
 components. This supplies the weight-compatibility hypothesis of
-`TauCeti.UniversalEnvelopingAlgebra.kostantToralNumberedSymmetryIso` without assuming that the
-symmetry acts monomially on the basis. -/
+{name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.NumberedSymmetry")}`TauCeti.UniversalEnvelopingAlgebra.kostantToralNumberedSymmetryIso`
+without assuming that the symmetry acts monomially on the basis. -/
 theorem weight_eq_of_repr_invariantRestrict_ne_zero
     {η : Type*} (b : Module.Basis η ℤ M) (wt : η → κ → ℤ)
     (hwt : ∀ j, IsCartanWeightVector h ρ (wt j) (b j : V)) {i j : η}

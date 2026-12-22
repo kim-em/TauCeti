@@ -11,31 +11,38 @@ public import Mathlib.Algebra.Lie.TraceForm
 import TauCeti.Algebra.Lie.GeneralLinear.Finrank
 import TauCeti.Algebra.Lie.GeneralLinear.Killing
 import TauCeti.LinearAlgebra.Trace.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Killing form of the special linear Lie algebra
 
-The Killing form of `sl n R` is
+The Killing form of $`\operatorname{sl}(n, R)` is
 
-`κ(X, Y) = 2 n trace (X * Y)`,
+$`\kappa(X, Y) = 2 n \operatorname{trace}(X Y)`,
 
-where `n` is the cardinality of the index type, over every commutative ring `R`.
+where $`n` is the cardinality of the index type, over every commutative ring $`R`.
 
-When `n` is empty, `sl n R` is trivial and both sides vanish. When `n` is nonempty,
-`0 → sl n R → gl n R --trace--> R → 0` is a short exact sequence of finite free `R`-modules
-whose outer maps commute with `ad X ∘ ad Y` on `sl n R`, `ad X ∘ ad Y` on `gl n R`, and `0` on
-`R` (since commutators are trace-free). Additivity of the trace along this short exact sequence
-(`LinearMap.trace_eq_add_of_exact`) reduces `killingForm R (sl n R)` to `Matrix.killingForm_apply`,
-where the trace-squared term vanishes on trace-free matrices.
+When $`n` is empty, $`\operatorname{sl}(n, R)` is trivial and both sides vanish. When $`n` is
+nonempty,
+$`0 \to \operatorname{sl}(n, R) \to \operatorname{gl}(n, R) \xrightarrow{\operatorname{trace}} R \to 0`
+is a short exact sequence of finite free $`R`-modules whose outer maps commute with
+$`ad X \circ ad Y` on $`\operatorname{sl}(n, R)`, $`ad X \circ ad Y` on $`\operatorname{gl}(n, R)`,
+and $`0` on $`R` (since commutators are trace-free). Additivity of the trace along this short exact
+sequence ({name}`LinearMap.trace_eq_add_of_exact`) reduces
+$`\operatorname{killingForm}(R, \operatorname{sl}(n, R))` to {name}`Matrix.killingForm_apply`, where
+the trace-squared term vanishes on trace-free matrices.
 
 ## Main results
 
-* `LieAlgebra.SpecialLinear.killingForm_apply`: `κ(X, Y) = 2 n trace (X * Y)` on `sl n R`.
+* {forward}`LieAlgebra.SpecialLinear.killingForm_apply`:
+  $`\kappa(X, Y) = 2 n \operatorname{trace}(X Y)` on $`\operatorname{sl}(n, R)`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§1.2 and 5.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§1.2 and 5.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
   140, Birkhäuser, 2002, Chapter I (the Killing forms of the classical Lie algebras).
 -/
 
@@ -49,8 +56,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- **The Killing form of `sl n R`**: `κ(X, Y) = 2 n trace (X * Y)`, over any commutative
-ring `R`. -/
+/-- *The Killing form of {lean}`sl n R`*: $`\kappa(X, Y) = 2 n \operatorname{trace}(X Y)`, over any
+commutative ring {lean}`R`. -/
 theorem killingForm_apply (X Y : sl n R) :
     killingForm R (sl n R) X Y =
       2 * Fintype.card n * ((X : Matrix n n R) * (Y : Matrix n n R)).trace := by

@@ -7,38 +7,48 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Equiv
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Powers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint equivariance and filtration of PBW symmetrization
 
-Let `L` be a Lie algebra over a commutative `ℚ`-algebra `R`. A linear map
-`e : Sym_R(L) → U_R(L)` is a *PBW symmetrization* (`IsPBWSymmetrization`) when it sends a product
-of `d` generators to `1/d!` times the sum of their products in all `d!` orders. The formula
-determines `e` (`IsPBWSymmetrization.unique`), since pure powers span the symmetric algebra, and the
-canonical global symmetrization `pbwSymmetrizationMap` satisfies this formula.
+Let $`L` be a Lie algebra over a commutative $`\mathbb{Q}`-algebra $`R`. A linear map
+$`e : \operatorname{Sym}_R(L) \to U_R(L)` is a _PBW symmetrization_
+({forward (full := TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization)}`IsPBWSymmetrization`)
+when it sends a product of $`d` generators to $`1/d!` times the sum of their products in all $`d!`
+orders. The formula determines $`e`
+({forward (full := TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.unique)}`IsPBWSymmetrization.unique`),
+since pure powers span the symmetric algebra, and the canonical global symmetrization
+{forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization)}`pbwSymmetrizationMap`
+satisfies this formula.
 
 The canonical map intertwines the adjoint actions and identifies the word filtration on
-`Sym(L)` with the PBW filtration on `U(L)`. Since the formula determines the map, these
-properties hold for every PBW symmetrization. An element of `Sym(L)` is a Lie invariant
-exactly when its symmetrization is central in `U(L)`.
+$`\operatorname{Sym}(L)` with the PBW filtration on $`U(L)`. Since the formula determines the map,
+these properties hold for every PBW symmetrization. An element of $`\operatorname{Sym}(L)` is a Lie
+invariant exactly when its symmetrization is central in $`U(L)`.
 
 ## Main definitions and results
 
-* `TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization`: the permutation-average formula.
-* `TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.map_lie`: adjoint equivariance.
-* `TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.mem_pbwFiltration_iff`: the two-sided
-  filtration statement.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization_lie_and_mem_pbwFiltration_iff`: both
-  properties together.
-* `TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.injective`: injectivity.
-* `TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.mem_center_iff`: the centre criterion.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_lie` and
-  `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_mem_center_iff`: the canonical map.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization`: the permutation-average
+  formula.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.map_lie`: adjoint equivariance.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.mem_pbwFiltration_iff`: the
+  two-sided filtration statement.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization_lie_and_mem_pbwFiltration_iff`:
+  both properties together.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.injective`: injectivity.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.IsPBWSymmetrization.mem_center_iff`: the centre
+  criterion.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_lie` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_mem_center_iff`: the canonical
+  map.
 
 ## References
 
-* J. Dixmier, *Enveloping Algebras*, §2.4.
-* P. Etingof, *Representations of Lie groups*, proof of Theorem 13.5.
+* J. Dixmier, _Enveloping Algebras_, §2.4.
+* P. Etingof, _Representations of Lie groups_, proof of Theorem 13.5.
 -/
 
 public section
@@ -58,9 +68,9 @@ local notation "ι" => _root_.UniversalEnvelopingAlgebra.ι R (L := L)
 local notation "𝒮" => homogeneousSubmodule R L
 local notation "F" => TauCeti.Algebra.wordFiltration (SymmetricAlgebra.ι R L)
 
-/-- A linear map `Sym_R(L) → U_R(L)` is a **PBW symmetrization** when it sends a product of `d`
-generators to `1/d!` times the sum of their products in all `d!` orders. The empty product is
-sent to `1`. -/
+/-- A linear map $`\operatorname{Sym}_R(L) \to U_R(L)` is a *PBW symmetrization* when it sends a
+product of $`d` generators to $`1/d!` times the sum of their products in all $`d!` orders. The empty
+product is sent to $`1`. -/
 structure IsPBWSymmetrization (e : SymmetricAlgebra R L →ₗ[R] U) : Prop where
   /-- The permutation-average formula on a product of generators. -/
   apply_prod_ι (d : ℕ) (x : Fin d → L) :
@@ -88,8 +98,8 @@ theorem pbwSymmetrizationMap_lie (x : L) (p : SymmetricAlgebra R L) :
   simpa only [s, D, LinearMap.comp_apply, Derivation.coeFn_coe, LieAlgebra.ad_apply,
     LieRing.of_associative_ring_bracket, lie_eq_lieModuleDerivation] using LinearMap.congr_fun h p
 
-/-- The symmetrization of an element of `Sym(L)` is central exactly when the element is a Lie
-invariant. -/
+/-- The symmetrization of an element of $`\operatorname{Sym}(L)` is central exactly when the element
+is a Lie invariant. -/
 @[simp]
 theorem pbwSymmetrizationMap_mem_center_iff {p : SymmetricAlgebra R L} :
     pbwSymmetrizationMap R L p ∈ Subalgebra.center R U ↔ p ∈ lieInvariants R L L := by
@@ -107,7 +117,7 @@ theorem IsPBWSymmetrization.unique {e e' : SymmetricAlgebra R L →ₗ[R] U}
   have h : SymmetricAlgebra.ι R L x ^ n = ∏ _ : Fin n, SymmetricAlgebra.ι R L x := by simp
   rw [h, he.apply_prod_ι, he'.apply_prod_ι]
 
-/-- The canonical global map `pbwSymmetrizationMap` is a PBW symmetrization. -/
+/-- The canonical global map {name}`pbwSymmetrizationMap` is a PBW symmetrization. -/
 theorem isPBWSymmetrization_pbwSymmetrizationMap :
     IsPBWSymmetrization R L (pbwSymmetrizationMap R L) :=
   ⟨pbwSymmetrizationMap_prod_ι R L⟩
@@ -128,7 +138,7 @@ variable {e : SymmetricAlgebra R L →ₗ[R] _root_.UniversalEnvelopingAlgebra R
   (he : IsPBWSymmetrization R L e)
 include he
 
-/-- A PBW symmetrization fixes pure powers: `e (x ^ n) = ι x ^ n`. -/
+/-- A PBW symmetrization fixes pure powers: $`e (x^n) = \iota x^n`. -/
 @[simp high] -- Normalize pure powers before expanding the permutation sum.
 theorem apply_ι_pow (x : L) (n : ℕ) : e (SymmetricAlgebra.ι R L x ^ n) = ι x ^ n := by
   rw [isPBWSymmetrization_iff_eq_pbwSymmetrizationMap.mp he]
@@ -139,14 +149,15 @@ theorem map_lie (x : L) (p : SymmetricAlgebra R L) : e ⁅x, p⁆ = ι x * e p -
   rw [isPBWSymmetrization_iff_eq_pbwSymmetrizationMap.mp he]
   exact pbwSymmetrizationMap_lie R L x p
 
-/-- PBW symmetrization sends the `k`-th degree step into the `k`-th PBW filtration step. -/
+/-- PBW symmetrization sends the {lean}`k`-th degree step into the {lean}`k`-th PBW filtration step.
+-/
 theorem mem_pbwFiltration {k : ℕ} {p : SymmetricAlgebra R L} (hp : p ∈ F k) :
     e p ∈ pbwFiltration R L k := by
   rw [isPBWSymmetrization_iff_eq_pbwSymmetrizationMap.mp he]
   exact pbwSymmetrizationMap_mem_pbwFiltration R L hp
 
-/-- A symmetric tensor has degree at most `k` exactly when its symmetrization belongs to the
-`k`-th PBW filtration step. -/
+/-- A symmetric tensor has degree at most {lean}`k` exactly when its symmetrization belongs to the
+{lean}`k`-th PBW filtration step. -/
 @[simp]
 theorem mem_pbwFiltration_iff {k : ℕ} {p : SymmetricAlgebra R L} :
     e p ∈ pbwFiltration R L k ↔ p ∈ F k := by

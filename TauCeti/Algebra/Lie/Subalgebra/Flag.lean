@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Algebra.Lie.NilpotentExtension
 public import TauCeti.Algebra.Lie.Subalgebra.Normalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flags of Lie subalgebras by codimension-one steps
 
-A Lie subalgebra `T` strictly inside a finite-dimensional Lie subalgebra `U` grows towards `U` one
-dimension at a time whenever it is normalized by an element of `U` outside it: adjoining that
-element gives a Lie subalgebra containing `T` as an ideal of codimension one
-(`LieSubalgebra.finrank_lieSpan_insert`, `LieSubalgebra.lieSpan_insert_le_normalizer`). This file
-iterates that step, keeping track of a property preserved by it, to join `T` to `U` by a flag.
-Inside a nilpotent ideal `I` such an element always exists
-(`LieIdeal.exists_mem_notMem_lie_mem_of_lt`), so every Lie subalgebra of `I` is joined to `I` by a
-flag, in any characteristic.
+A Lie subalgebra $`T` strictly inside a finite-dimensional Lie subalgebra $`U` grows towards $`U`
+one dimension at a time whenever it is normalized by an element of $`U` outside it: adjoining that
+element gives a Lie subalgebra containing $`T` as an ideal of codimension one
+({name}`LieSubalgebra.finrank_lieSpan_insert`, {name}`LieSubalgebra.lieSpan_insert_le_normalizer`).
+This file iterates that step, keeping track of a property preserved by it, to join $`T` to $`U` by a
+flag. Inside a nilpotent ideal $`I` such an element always exists
+({name}`LieIdeal.exists_mem_notMem_lie_mem_of_lt`), so every Lie subalgebra of $`I` is joined to
+$`I` by a flag, in any characteristic.
 
 ## Main results
 
-* `TauCeti.LieAlgebra.exists_flag_of_forall_lt`: if every `T` with a property `P` strictly below
-  `U` is normalized by an element of `U` outside `T` whose adjunction preserves `P`, then every
-  `T ≤ U` with `P T` is joined to `U` by a flag of Lie subalgebras satisfying `P`, each an ideal of
-  codimension one in the next.
-* `LieIdeal.exists_flag_of_le`: a Lie subalgebra of a finite-dimensional nilpotent ideal `I` is
-  joined to `I` by a flag of Lie subalgebras, each an ideal of codimension one in the next.
+* {forward}`TauCeti.LieAlgebra.exists_flag_of_forall_lt`: if every $`T` with a property $`P`
+  strictly below $`U` is normalized by an element of $`U` outside $`T` whose adjunction preserves
+  $`P`, then every $`T \le U` with $`P(T)` is joined to $`U` by a flag of Lie subalgebras satisfying
+  $`P`, each an ideal of codimension one in the next.
+* {forward}`LieIdeal.exists_flag_of_le`: a Lie subalgebra of a finite-dimensional nilpotent ideal
+  $`I` is joined to $`I` by a flag of Lie subalgebras, each an ideal of codimension one in the next.
 -/
 
 public section
@@ -40,11 +43,11 @@ namespace LieAlgebra
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 
-/-- **Climbing by codimension-one steps.** Let `P` be a property of Lie subalgebras such that every
-`T` with `P T` strictly below a finite-dimensional Lie subalgebra `U` is normalized by some `x ∈ U`
-outside `T` for which the Lie span of `T` and `x` again satisfies `P`. Then every `T ≤ U` with
-`P T` is joined to `U` by a flag of Lie subalgebras satisfying `P`, each an ideal of codimension
-one in the next. -/
+/-- *Climbing by codimension-one steps.* Let {lean}`P` be a property of Lie subalgebras such that
+every {lean}`T` with {lean}`P T` strictly below a finite-dimensional Lie subalgebra {lean}`U` is
+normalized by some $`x \in U` outside {lean}`T` for which the Lie span of {lean}`T` and $`x` again
+satisfies {lean}`P`. Then every $`T \le U` with {lean}`P T` is joined to {lean}`U` by a flag of Lie
+subalgebras satisfying {lean}`P`, each an ideal of codimension one in the next. -/
 theorem exists_flag_of_forall_lt (P : LieSubalgebra K L → Prop) {U : LieSubalgebra K L}
     [FiniteDimensional K U]
     (hstep : ∀ T, P T → T < U →
@@ -92,10 +95,10 @@ open TauCeti.LieAlgebra
 
 variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 
-/-- **A flag inside a nilpotent ideal.** A Lie subalgebra `T` of a finite-dimensional nilpotent
-ideal `I` of a Lie algebra is joined to `I` by a flag of Lie subalgebras
-`T = S 0 ≤ S 1 ≤ ⋯ ≤ S n = I` inside `I`, each an ideal of codimension one in the next. No
-assumption on the characteristic is needed. -/
+/-- *A flag inside a nilpotent ideal.* A Lie subalgebra {lean}`T` of a finite-dimensional nilpotent
+ideal {lean}`I` of a Lie algebra is joined to {lean}`I` by a flag of Lie subalgebras
+$`T = S 0 \le S 1 \le \cdots \le S n = I` inside {lean}`I`, each an ideal of codimension one in the
+next. No assumption on the characteristic is needed. -/
 theorem exists_flag_of_le (I : LieIdeal K L) [LieRing.IsNilpotent I] [FiniteDimensional K I]
     {T : LieSubalgebra K L} (hTI : T ≤ I) :
     ∃ (S : ℕ → LieSubalgebra K L) (n : ℕ), S 0 = T ∧ S n = I ∧

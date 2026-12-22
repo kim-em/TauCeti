@@ -7,31 +7,43 @@ module
 
 public import TauCeti.Algebra.Lie.NormTwoShell.Folding.Basic
 public import TauCeti.Algebra.Lie.NormTwoShell.TrialityD4.FixedBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folding the D₄ Chevalley frame along triality to the Serre system of G₂
 
-Building on the matrix-level folding of `CartanMatrix.D 4` along `TauCeti.trialityPermD4` to
-`CartanMatrix.G₂` in `TauCeti.LinearAlgebra.Matrix.Cartan.Folding.TrialityD4`, this file evaluates
-the folded Chevalley frame
-`(Matrix.ShellLieAlgebra.foldedH, Matrix.ShellLieAlgebra.foldedE, Matrix.ShellLieAlgebra.foldedF)`
-in `Matrix.ShellLieAlgebra (CartanMatrix.D 4)` and constructs the folded `G₂` Serre comparison
-homomorphism into the triality-fixed Lie subalgebra over any commutative ring.
+Building on the matrix-level folding of {lean}`CartanMatrix.D 4` along
+{name}`TauCeti.trialityPermD4` to {name}`CartanMatrix.G₂` in
+{module}`TauCeti.LinearAlgebra.Matrix.Cartan.Folding.TrialityD4`, this file evaluates the folded
+Chevalley frame ({name}`Matrix.ShellLieAlgebra.foldedH`, {name}`Matrix.ShellLieAlgebra.foldedE`,
+{name}`Matrix.ShellLieAlgebra.foldedF`) in {lean}`Matrix.ShellLieAlgebra (CartanMatrix.D 4)` and
+constructs the folded $`G_2` Serre comparison homomorphism into the triality-fixed Lie subalgebra
+over any commutative ring.
 
 Specifically:
-* Along `TauCeti.D4Triality.vertexOrbitEquiv`, `foldedH`, `foldedE`, and `foldedF` evaluate to
-  `TauCeti.D4Triality.invariantCartan` and the simple-orbit root sums
-  `invariantRoot false (simpleOrbit k)` and `invariantRoot true (simpleOrbit k)`
-  (`foldedH_vertexOrbitEquiv`, `foldedE_vertexOrbitEquiv`, `foldedF_vertexOrbitEquiv`).
-* Transporting `Matrix.ShellLieAlgebra.isSerreSystem_folded` to the integral fixed subalgebra
-  (`isSerreSystem_g2Fixed`) and across `toFixedSubalgebraBaseChange`
-  (`isSerreSystem_g2FixedBaseChange`) yields the `G₂` Serre comparison homomorphism
-  `TauCeti.D4Triality.g2SerreLift A` over every commutative ring `A`.
+* Along {name}`TauCeti.D4Triality.vertexOrbitEquiv`,
+  {name (full := Matrix.ShellLieAlgebra.foldedH)}`foldedH`,
+  {name (full := Matrix.ShellLieAlgebra.foldedE)}`foldedE`, and
+  {name (full := Matrix.ShellLieAlgebra.foldedF)}`foldedF` evaluate to
+  {name}`TauCeti.D4Triality.invariantCartan` and the simple-orbit root sums
+  {forward_lean (ns := TauCeti.D4Triality)}`invariantRoot false (simpleOrbit k)` and
+  {forward_lean (ns := TauCeti.D4Triality)}`invariantRoot true (simpleOrbit k)`
+  ({forward (full := TauCeti.D4Triality.foldedH_vertexOrbitEquiv)}`foldedH_vertexOrbitEquiv`,
+  {forward (full := TauCeti.D4Triality.foldedE_vertexOrbitEquiv)}`foldedE_vertexOrbitEquiv`,
+  {forward (full := TauCeti.D4Triality.foldedF_vertexOrbitEquiv)}`foldedF_vertexOrbitEquiv`).
+* Transporting {name}`Matrix.ShellLieAlgebra.isSerreSystem_folded` to the integral fixed subalgebra
+  ({forward (full := TauCeti.D4Triality.isSerreSystem_g2Fixed)}`isSerreSystem_g2Fixed`) and across
+  {forward_lean (ns := TauCeti.D4Triality)}`toFixedSubalgebraBaseChange`
+  ({forward (full := TauCeti.D4Triality.isSerreSystem_g2FixedBaseChange)}`isSerreSystem_g2FixedBaseChange`)
+  yields the $`G_2` Serre comparison homomorphism {forward}`TauCeti.D4Triality.g2SerreLift` applied
+  to $`A` over every commutative ring $`A`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates IV and IX.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates IV and IX.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.9.
 -/
 
 public section
@@ -44,8 +56,8 @@ open _root_.Matrix
 
 /-! ### Explicit evaluation of the folded Chevalley frame -/
 
-/-- The folded Cartan generators of `D₄` triality are `invariantCartan 0` and
-`invariantCartan 1`. -/
+/-- The folded Cartan generators of $`D_4` triality are {lean}`invariantCartan 0` and
+{lean}`invariantCartan 1`. -/
 @[simp]
 theorem foldedH_vertexOrbitEquiv (k : Fin 2) :
     ShellLieAlgebra.foldedH (CartanMatrix.D 4) trialityPermD4 (vertexOrbitEquiv k) =
@@ -75,8 +87,8 @@ private theorem sum_chevalley_eq_invariantRoot (negative : Bool) (k : Fin 2) :
         Sum.inr.injEq, Subtype.ext_iff, coe_root] <;>
       cases neg' <;> fin_cases k <;> fin_cases j <;> decide
 
-/-- The folded raising generators of `D₄` triality are `invariantRoot false (simpleOrbit 0)` and
-`invariantRoot false (simpleOrbit 1)`. -/
+/-- The folded raising generators of $`D_4` triality are {lean}`invariantRoot false (simpleOrbit 0)`
+and {lean}`invariantRoot false (simpleOrbit 1)`. -/
 @[simp]
 theorem foldedE_vertexOrbitEquiv (k : Fin 2) :
     ShellLieAlgebra.foldedE (CartanMatrix.D_diag (n := 4)) trialityPermD4 (vertexOrbitEquiv k) =
@@ -84,8 +96,8 @@ theorem foldedE_vertexOrbitEquiv (k : Fin 2) :
   rw [ShellLieAlgebra.foldedE_def]
   exact sum_chevalley_eq_invariantRoot false k
 
-/-- The folded lowering generators of `D₄` triality are `invariantRoot true (simpleOrbit 0)` and
-`invariantRoot true (simpleOrbit 1)`. -/
+/-- The folded lowering generators of $`D_4` triality are {lean}`invariantRoot true (simpleOrbit 0)`
+and {lean}`invariantRoot true (simpleOrbit 1)`. -/
 @[simp]
 theorem foldedF_vertexOrbitEquiv (k : Fin 2) :
     ShellLieAlgebra.foldedF (CartanMatrix.D_diag (n := 4)) trialityPermD4 (vertexOrbitEquiv k) =
@@ -93,11 +105,12 @@ theorem foldedF_vertexOrbitEquiv (k : Fin 2) :
   rw [ShellLieAlgebra.foldedF_def, foldingScale_eq_one, one_smul]
   exact sum_chevalley_eq_invariantRoot true k
 
-/-! ### The folded `G₂` Serre system and homomorphism over any commutative ring -/
+/-! ### The folded $`G_2` Serre system and homomorphism over any commutative ring -/
 
-/-- `invariantCartan` and the simple-orbit vectors `invariantRoot false (simpleOrbit k)`,
-`invariantRoot true (simpleOrbit k)` form an integral Serre system for `CartanMatrix.G₂` in
-`Matrix.ShellLieAlgebra (CartanMatrix.D 4)`. -/
+/-- {name}`invariantCartan` and the simple-orbit vectors
+{forward_lean}`invariantRoot false (simpleOrbit k)`,
+{forward_lean}`invariantRoot true (simpleOrbit k)` form an integral Serre system for
+{name}`CartanMatrix.G₂` in {lean}`Matrix.ShellLieAlgebra (CartanMatrix.D 4)`. -/
 theorem isSerreSystem_g2 :
     IsSerreSystem ℤ CartanMatrix.G₂ invariantCartan
       (fun k : Fin 2 ↦ invariantRoot false (simpleOrbit k))
@@ -108,8 +121,8 @@ theorem isSerreSystem_g2 :
   simpa only [submatrix_foldedCartanMatrix_vertexOrbitEquiv, Function.comp_def,
     foldedH_vertexOrbitEquiv, foldedE_vertexOrbitEquiv, foldedF_vertexOrbitEquiv] using h
 
-/-- The folded `G₂` generators inside the integral triality-fixed Lie subring form a Serre system
-for `CartanMatrix.G₂`. -/
+/-- The folded $`G_2` generators inside the integral triality-fixed Lie subring form a Serre system
+for {name}`CartanMatrix.G₂`. -/
 theorem isSerreSystem_g2Fixed :
     IsSerreSystem ℤ CartanMatrix.G₂
       (fun k : Fin 2 ↦ fixedBasis (.inl k))
@@ -119,8 +132,8 @@ theorem isSerreSystem_g2Fixed :
     (by simpa only [Function.comp_def, LieSubalgebra.coe_incl, coe_fixedBasis_inl,
       coe_fixedBasis_inr] using isSerreSystem_g2)
 
-/-- Over any commutative ring `A`, the scalar-extended folded `G₂` generators in the triality-fixed
-Lie subalgebra form an `A`-Serre system for `CartanMatrix.G₂`. -/
+/-- Over any commutative ring {lean}`A`, the scalar-extended folded $`G_2` generators in the
+triality-fixed Lie subalgebra form an {lean}`A`-Serre system for {name}`CartanMatrix.G₂`. -/
 theorem isSerreSystem_g2FixedBaseChange (A : Type*) [CommRing A] :
     IsSerreSystem A CartanMatrix.G₂
       (fun k : Fin 2 ↦ fixedSubalgebraBaseChangeBasis A (.inl k))
@@ -129,9 +142,9 @@ theorem isSerreSystem_g2FixedBaseChange (A : Type*) [CommRing A] :
   have h := (isSerreSystem_g2Fixed.map (toFixedSubalgebraBaseChange A)).changeScalars (S := A)
   simpa only [Function.comp_def, toFixedSubalgebraBaseChange_fixedBasis] using h
 
-/-- **The folded `G₂` Serre comparison homomorphism over any commutative ring `A`**, mapping the
-Serre presentation `Matrix.ToLieAlgebra A CartanMatrix.G₂` into the triality-fixed Lie subalgebra
-of `A ⊗[ℤ] Matrix.ShellLieAlgebra (CartanMatrix.D 4)`. -/
+/-- *The folded $`G_2` Serre comparison homomorphism over any commutative ring {lean}`A`*, mapping
+the Serre presentation {lean}`Matrix.ToLieAlgebra A CartanMatrix.G₂` into the triality-fixed Lie
+subalgebra of {lean}`A ⊗[ℤ] Matrix.ShellLieAlgebra (CartanMatrix.D 4)`. -/
 noncomputable def g2SerreLift (A : Type*) [CommRing A] :
     Matrix.ToLieAlgebra A CartanMatrix.G₂ →ₗ⁅A⁆
       (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra :=

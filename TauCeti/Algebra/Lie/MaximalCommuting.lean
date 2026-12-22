@@ -21,7 +21,7 @@ with each other and every element of $`L` commuting with all of $`t` lies in $`t
 algebra of a compact Lie group these are the Lie algebras of the maximal tori. More generally, a
 submodule $`\mathfrak{t}` of a submodule $`S` is a _maximal abelian subspace_ of $`S` when it is
 maximal among the submodules of $`S` on which the bracket vanishes; the maximal commutative
-subspaces are the maximal abelian subspaces of `⊤`.
+subspaces are the maximal abelian subspaces of $`\top`.
 
 ## Main definitions
 
@@ -103,7 +103,7 @@ theorem mem_of_forall_lie_eq_zero (h𝔱 : 𝔱.IsMaximalAbelianIn S) (hx : x �
     (mem_sup_right (mem_span_singleton_self x))
 
 /-- *{lean}`𝔱` is its own centralizer in {lean}`S`*, expressed as an intersection of kernels of
-`ad`. -/
+{name (full := LieAlgebra.ad)}`ad`. -/
 theorem iInf_ker_ad_inf_eq (h𝔱 : 𝔱.IsMaximalAbelianIn S) :
     (⨅ H : 𝔱, LinearMap.ker (LieAlgebra.ad R L H)) ⊓ S = 𝔱 :=
   le_antisymm

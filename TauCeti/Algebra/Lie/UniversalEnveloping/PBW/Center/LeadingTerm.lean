@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Center.Algebra
 import TauCeti.LinearAlgebra.SymmetricAlgebra.DegreeFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from the enveloping centre whose leading term is the symbol
 
-Let `Φ : Z(U(L)) → S(L)^L` be a linear map that sends central elements of PBW degree below `n` to
-invariants of degree below `n`, and that sends the symmetrization of every homogeneous invariant
-`p` of degree `n` to `p` up to degree below `n`. Then `Φ` induces on associated graded pieces the
-canonical symbol identification `Z_n / Z_{n-1} ≃ S^n(L)^L`
-(`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso`): for a central element `z` of
-PBW degree at most `n`, the degree-`n` homogeneous component of `Φ z` is the invariant attached to
-the class of `z`. Read in the associated graded algebra of the centre, this is the canonical algebra
-isomorphism `gr Z(U(L)) ≃ₐ S(L)^L`
-(`TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGradedInvariantIso`) evaluated on the
-symbol of `z`.
+Let $`\Phi : Z(U(L)) \to S(L)^L` be a linear map that sends central elements of PBW degree below
+$`n` to invariants of degree below $`n`, and that sends the symmetrization of every homogeneous
+invariant $`p` of degree $`n` to $`p` up to degree below $`n`. Then $`\Phi` induces on associated
+graded pieces the canonical symbol identification $`Z_n / Z_{n-1} \simeq S^n(L)^L`
+({name}`TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso`): for a central element $`z`
+of PBW degree at most $`n`, the degree-$`n` homogeneous component of $`\Phi z` is the invariant
+attached to the class of $`z`. Read in the associated graded algebra of the centre, this is the
+canonical algebra isomorphism $`\operatorname{gr} Z(U(L)) \simeq_{\mathrm{alg}} S(L)^L`
+({name}`TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGradedInvariantIso`) evaluated on the
+symbol of $`z`.
 
-The Harish-Chandra–Chevalley isomorphisms `Z(U(L)) ≃ₐ S(L)^L`, semisimple and reductive, satisfy
-both hypotheses; their instances are in the files defining them.
+The Harish-Chandra–Chevalley isomorphisms $`Z(U(L)) \simeq_{\mathrm{alg}} S(L)^L`, semisimple and
+reductive, satisfy both hypotheses; their instances are in the files defining them.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.sub_centerPBWGradedInvariantIso_mem_wordFiltrationPrevious`:
-  `Φ z` agrees with the invariant attached to the class of `z` up to degree below `n`.
-* `TauCeti.UniversalEnvelopingAlgebra.coe_decompose_eq_centerPBWGradedInvariantIso`: the degree-`n`
-  homogeneous component of `Φ z` is the invariant attached to the class of `z`.
-* `TauCeti.UniversalEnvelopingAlgebra.coe_decompose_eq_centerPBWAssociatedGradedInvariantIso`: the
-  same component is the canonical isomorphism `gr Z(U(L)) ≃ₐ S(L)^L` at the symbol of `z`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.sub_centerPBWGradedInvariantIso_mem_wordFiltrationPrevious`:
+  $`\Phi z` agrees with the invariant attached to the class of $`z` up to degree below $`n`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.coe_decompose_eq_centerPBWGradedInvariantIso`: the
+  degree-$`n` homogeneous component of $`\Phi z` is the invariant attached to the class of $`z`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.coe_decompose_eq_centerPBWAssociatedGradedInvariantIso`:
+  the same component is the canonical isomorphism
+  $`\operatorname{gr} Z(U(L)) \simeq_{\mathrm{alg}} S(L)^L` at the symbol of $`z`.
 -/
 
 public section
@@ -57,9 +61,10 @@ variable (Φ : Subalgebra.center R (_root_.UniversalEnvelopingAlgebra R L) →�
       wordFiltrationPrevious (_root_.SymmetricAlgebra.ι R L) n)
 include hΦ hlead
 
-/-- **A map whose leading term is the symbol induces the symbol identification**: for a central
-element `z` of PBW degree at most `n`, `Φ z` agrees with the homogeneous invariant attached to the
-class of `z` by `Z_n / Z_{n-1} ≃ S^n(L)^L` up to degree below `n`. -/
+/-- *A map whose leading term is the symbol induces the symbol identification*: for a central
+element {lean}`z` of PBW degree at most {lean}`n`, {lean}`Φ z` agrees with the homogeneous invariant
+attached to the class of {lean}`z` by $`Z_n / Z_{n-1} \simeq S^n(L)^L` up to degree below {lean}`n`.
+-/
 theorem sub_centerPBWGradedInvariantIso_mem_wordFiltrationPrevious {n : ℕ}
     (hn : IsUnit (n.factorial : R)) (z : centerPBWFiltration R L n) :
     (Φ z : S) - centerPBWGradedInvariantIso R L n hn (Submodule.Quotient.mk z) ∈
@@ -82,9 +87,10 @@ theorem sub_centerPBWGradedInvariantIso_mem_wordFiltrationPrevious {n : ℕ}
   convert add_mem h₁ h₂ using 1
   abel
 
-/-- **The degree-`n` component of `Φ z` is the symbol of `z`**: for a central element `z` of PBW
-degree at most `n`, the degree-`n` homogeneous component of `Φ z` is the invariant attached to the
-class of `z` by `Z_n / Z_{n-1} ≃ S^n(L)^L`. -/
+/-- *The degree-{lean}`n` component of {lean}`Φ z` is the symbol of {lean}`z`*: for a central
+element {lean}`z` of PBW degree at most {lean}`n`, the degree-{lean}`n` homogeneous component of
+{lean}`Φ z` is the invariant attached to the class of {lean}`z` by $`Z_n / Z_{n-1} \simeq S^n(L)^L`.
+-/
 theorem coe_decompose_eq_centerPBWGradedInvariantIso {n : ℕ} (hn : IsUnit (n.factorial : R))
     (z : centerPBWFiltration R L n) :
     (DirectSum.decompose (homogeneousSubmodule R L) (Φ z : S) n : S) =
@@ -93,9 +99,11 @@ theorem coe_decompose_eq_centerPBWGradedInvariantIso {n : ℕ} (hn : IsUnit (n.f
     (mem_homogeneousLieInvariant.mp (SetLike.coe_mem _)).2
     (sub_centerPBWGradedInvariantIso_mem_wordFiltrationPrevious Φ hΦ hlead hn z)
 
-/-- **`Φ` induces the canonical isomorphism `gr Z(U(L)) ≃ₐ S(L)^L`**: for a central element `z` of
-PBW degree at most `n`, the degree-`n` homogeneous component of `Φ z` is the image of the symbol of
-`z` under `TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGradedInvariantIso`. -/
+/-- *{lean}`Φ` induces the canonical isomorphism
+$`\operatorname{gr} Z(U(L)) \simeq_{\mathrm{alg}} S(L)^L`*: for a central element {lean}`z` of PBW
+degree at most {lean}`n`, the degree-{lean}`n` homogeneous component of {lean}`Φ z` is the image of
+the symbol of {lean}`z` under
+{name}`TauCeti.UniversalEnvelopingAlgebra.centerPBWAssociatedGradedInvariantIso`. -/
 theorem coe_decompose_eq_centerPBWAssociatedGradedInvariantIso
     (hR : ∀ n : ℕ, IsUnit (n.factorial : R)) {n : ℕ} (z : centerPBWFiltration R L n) :
     (DirectSum.decompose (homogeneousSubmodule R L) (Φ z : S) n : S) =

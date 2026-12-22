@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Retract
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Projective summands of the Auslander–Reiten transpose
 
@@ -20,14 +22,14 @@ retract. This removes the projective ambiguity in the stable transpose construct
 when passing back to actual modules, a minimal transpose contributes no projective summands.
 In particular, such a transpose is projective exactly when it is zero.
 
-The results hold over an arbitrary ring. Only the source presenting projective `P₁` need be
-finitely generated; no finiteness is required of `P₀` or of the projective retract. More generally,
-the statements apply to any map from a finite projective to a projective whose kernel is
+The results hold over an arbitrary ring. Only the source presenting projective $`P_1` need be
+finitely generated; no finiteness is required of $`P_0` or of the projective retract. More
+generally, the statements apply to any map from a finite projective to a projective whose kernel is
 superfluous, without specifying an augmentation to a presented module.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 

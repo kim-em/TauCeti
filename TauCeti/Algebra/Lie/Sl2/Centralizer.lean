@@ -8,63 +8,72 @@ module
 public import TauCeti.Algebra.Lie.Sl2.EigenspaceMap
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The centralizer of the raising element of an `sl₂` triple
+# The centralizer of the raising element of an $`sl_2` triple
 
-Let `t : IsSl2Triple h e f` be an `sl₂` triple in a Lie algebra `L` over a field `K` of
-characteristic zero, and let `M` be a finite-dimensional `L`-module. Write `M(μ)` for the
-`μ`-eigenspace of `h`. This file describes the kernel of the raising operator `e` through the
-grading of `M` by `h`.
+Let $`t` of type {forward_lean}`IsSl2Triple h e f` be an $`sl_2` triple in a Lie algebra $`L` over a
+field $`K` of characteristic zero, and let $`M` be a finite-dimensional $`L`-module. Write $`M(\mu)`
+for the $`\mu`-eigenspace of $`h`. This file describes the kernel of the raising operator $`e`
+through the grading of $`M` by $`h`.
 
-* The kernel of `e` is spanned by the vectors it contains of weight `n`, `n : ℕ`
-  (`IsSl2Triple.ker_toEnd_e_eq_iSup_inf_eigenspace`, in
-  `TauCeti.Algebra.Lie.Sl2.EigenspaceMap`).
-* Its weight-`n` part has dimension `dim M(n) - dim M(n + 2)`, because `e` maps `M(n)` onto
-  `M(n + 2)` (`IsSl2Triple.finrank_ker_toEnd_e_inf_eigenspace_add_finrank_eigenspace_add_two`).
-  Summing over `n` telescopes, so `dim ker e = dim M(0) + dim M(1)`
-  (`IsSl2Triple.finrank_ker_toEnd_e_eq_finrank_eigenspace_zero_add_finrank_eigenspace_one`).
-* A vector killed by `h` and by `e` is killed by `f`
-  (`IsSl2Triple.ker_toEnd_h_inf_ker_toEnd_e_le_ker_toEnd_f`): its image under `f` would be
-  a vector of weight `-2` killed by `e`. So the weight-zero part of the kernel of `e` consists of
-  the invariants of the triple, and the kernel of `e` is the sum of these invariants and of its
-  part of positive weight (`IsSl2Triple.ker_toEnd_e_eq_sup`).
+* The kernel of $`e` is spanned by the vectors it contains of weight $`n`, $`n : \mathbb{N}`
+  ({name}`IsSl2Triple.ker_toEnd_e_eq_iSup_inf_eigenspace`, in
+  {module}`TauCeti.Algebra.Lie.Sl2.EigenspaceMap`).
+* Its weight-$`n` part has dimension $`\dim M(n) - \dim M(n + 2)`, because $`e` maps $`M(n)` onto
+  $`M(n + 2)`
+  ({forward}`IsSl2Triple.finrank_ker_toEnd_e_inf_eigenspace_add_finrank_eigenspace_add_two`).
+  Summing over $`n` telescopes, so $`\dim \ker e = \dim M(0) + \dim M(1)`
+  ({forward}`IsSl2Triple.finrank_ker_toEnd_e_eq_finrank_eigenspace_zero_add_finrank_eigenspace_one`).
+* A vector killed by $`h` and by $`e` is killed by $`f`
+  ({forward}`IsSl2Triple.ker_toEnd_h_inf_ker_toEnd_e_le_ker_toEnd_f`): its image under $`f` would be
+  a vector of weight $`-2` killed by $`e`. So the weight-zero part of the kernel of $`e` consists of
+  the invariants of the triple, and the kernel of $`e` is the sum of these invariants and of its
+  part of positive weight ({forward}`IsSl2Triple.ker_toEnd_e_eq_sup`).
 
-In a decomposition of `M` into irreducible modules `V(n)`, the kernel of `e` is spanned by the
-highest weight vectors, one for each summand, and a summand has a weight `0` or a weight `1`
-according to the parity of `n`. The proofs here use no such decomposition.
+In a decomposition of $`M` into irreducible modules $`V(n)`, the kernel of $`e` is spanned by the
+highest weight vectors, one for each summand, and a summand has a weight $`0` or a weight $`1`
+according to the parity of $`n`. The proofs here use no such decomposition.
 
-For the adjoint module `M = 𝔤`, write `𝔤(j)` for the eigenspaces of `ad h`. The specializations
-with `M := 𝔤` say that the centralizer `𝔤ᵉ = ker (ad e)` lies in the sum of the `𝔤(n)` with
-`n : ℕ`, that `dim 𝔤ᵉ = dim 𝔤(0) + dim 𝔤(1)`, and that `𝔤ᵉ` is the sum of the centralizer
-`𝔤ʰ ∩ 𝔤ᵉ ∩ 𝔤ᶠ` of the whole triple, which is its grade-zero part, and of its part of positive
-grade. Consequently `dim [𝔤, e] = dim 𝔤 - dim 𝔤(0) - dim 𝔤(1)`
-(`IsSl2Triple.finrank_range_ad_e_add_finrank_eigenspace_zero_add_finrank_eigenspace_one`).
+For the adjoint module $`M = \mathfrak{g}`, write $`\mathfrak{g}(j)` for the eigenspaces of
+$`\operatorname{ad}(h)`. The specializations with $`M := \mathfrak{g}` say that the centralizer
+$`\mathfrak{g}^e = \ker(ad(e))` lies in the sum of the $`\mathfrak{g}(n)` with $`n : \mathbb{N}`,
+that $`\dim \mathfrak{g}^e = \dim \mathfrak{g}(0) + \dim \mathfrak{g}(1)`, and that
+$`\mathfrak{g}^e` is the sum of the centralizer
+$`\mathfrak{g}^h \cap \mathfrak{g}^e \cap \mathfrak{g}^f` of the whole triple, which is its
+grade-zero part, and of its part of positive grade. Consequently
+$`\dim [\mathfrak{g}, e] = \dim \mathfrak{g} - \dim \mathfrak{g}(0) - \dim \mathfrak{g}(1)`
+({forward}`IsSl2Triple.finrank_range_ad_e_add_finrank_eigenspace_zero_add_finrank_eigenspace_one`).
 
-These are subspace and rank identities in `𝔤`. If moreover `𝔤` is the Lie algebra of a connected
-reductive algebraic group `G` over an algebraically closed field of characteristic zero, the sum of
-the `𝔤(n)` with `n : ℕ` is the Lie algebra of the parabolic subgroup of `G` attached to the triple,
-`[𝔤, e]` is the tangent space at `e` to the orbit `G • e`, and the decomposition of `𝔤ᵉ` is the Lie
-algebra counterpart of writing the centralizer of `e` in `G` as the centralizer of the triple times
-a unipotent normal subgroup. None of these group-level statements is formalized here.
+These are subspace and rank identities in $`\mathfrak{g}`. If moreover $`\mathfrak{g}` is the Lie
+algebra of a connected reductive algebraic group $`G` over an algebraically closed field of
+characteristic zero, the sum of the $`\mathfrak{g}(n)` with $`n : \mathbb{N}` is the Lie algebra of
+the parabolic subgroup of $`G` attached to the triple, $`[\mathfrak{g}, e]` is the tangent space at
+$`e` to the orbit $`G \cdot e`, and the decomposition of $`\mathfrak{g}^e` is the Lie algebra
+counterpart of writing the centralizer of $`e` in $`G` as the centralizer of the triple times a
+unipotent normal subgroup. None of these group-level statements is formalized here.
 
-The statement that a vector killed by `h` and `e` is killed by `f` needs no field: it holds in a
+The statement that a vector killed by $`h` and $`e` is killed by $`f` needs no field: it holds in a
 Noetherian torsion-free module over a domain of characteristic zero.
 
 ## Main results
 
-* `IsSl2Triple.finrank_ker_toEnd_e_eq_finrank_eigenspace_zero_add_finrank_eigenspace_one`:
-  `dim ker e = dim M(0) + dim M(1)`.
-* `IsSl2Triple.ker_toEnd_h_inf_ker_toEnd_e_le_ker_toEnd_f`: a vector killed by `h` and `e` is
-  killed by `f`.
-* `IsSl2Triple.ker_toEnd_e_eq_sup` and `IsSl2Triple.finrank_ker_toEnd_e_eq_add`: the kernel of
-  `e` is the direct sum of the invariants of the triple and of its part of positive weight.
-* `IsSl2Triple.finrank_range_ad_e_add_finrank_eigenspace_zero_add_finrank_eigenspace_one`:
-  `dim [𝔤, e] + dim 𝔤(0) + dim 𝔤(1) = dim 𝔤`.
+* {forward}`IsSl2Triple.finrank_ker_toEnd_e_eq_finrank_eigenspace_zero_add_finrank_eigenspace_one`:
+  $`\dim \ker e = \dim M(0) + \dim M(1)`.
+* {forward}`IsSl2Triple.ker_toEnd_h_inf_ker_toEnd_e_le_ker_toEnd_f`: a vector killed by $`h` and
+  $`e` is killed by $`f`.
+* {forward}`IsSl2Triple.ker_toEnd_e_eq_sup` and {forward}`IsSl2Triple.finrank_ker_toEnd_e_eq_add`:
+  the kernel of $`e` is the direct sum of the invariants of the triple and of its part of positive
+  weight.
+* {forward}`IsSl2Triple.finrank_range_ad_e_add_finrank_eigenspace_zero_add_finrank_eigenspace_one`:
+  $`\dim [\mathfrak{g}, e] + \dim \mathfrak{g}(0) + \dim \mathfrak{g}(1) = \dim \mathfrak{g}`.
 
 ## References
 
-* D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van
+* D. H. Collingwood and W. M. McGovern, _Nilpotent Orbits in Semisimple Lie Algebras_, Van
   Nostrand Reinhold, 1993, §3.4 and §3.7.
 -/
 
@@ -82,9 +91,9 @@ variable {K L M : Type*} [CommRing K] [IsDomain K] [CharZero K] [LieRing L] [Lie
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
   [IsNoetherian K M] [IsTorsionFree K M] {h e f : L}
 
-/-- **A vector killed by `h` and `e` is killed by `f`.** This holds in a Noetherian torsion-free
-module over a domain of characteristic zero. So the vectors of weight zero killed by `e` are
-exactly the invariants of the triple. -/
+/-- *A vector killed by {lean}`h` and {lean}`e` is killed by {lean}`f`.* This holds in a Noetherian
+torsion-free module over a domain of characteristic zero. So the vectors of weight zero killed by
+{lean}`e` are exactly the invariants of the triple. -/
 theorem ker_toEnd_h_inf_ker_toEnd_e_le_ker_toEnd_f (t : IsSl2Triple h e f) :
     LinearMap.ker (toEnd K L M h) ⊓ LinearMap.ker (toEnd K L M e) ≤
       LinearMap.ker (toEnd K L M f) := by
@@ -103,7 +112,7 @@ theorem ker_toEnd_h_inf_ker_toEnd_e_le_ker_toEnd_f (t : IsSl2Triple h e f) :
 
 end Domain
 
-/-! ### The weights of `h` on the kernel of the raising operator -/
+/-! ### The weights of $`h` on the kernel of the raising operator -/
 
 section Field
 
@@ -111,9 +120,10 @@ variable {K L M : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M] [FiniteDimensional K M]
   {h e f : L}
 
-/-- **The weight-`μ` part of the kernel of `e`.** When `e` maps `M(μ)` onto `M(μ + 2)`, which is
-the case unless `μ + 2` is of the form `-n` with `n : ℕ`, the vectors of weight `μ` killed by `e`
-form a subspace of dimension `dim M(μ) - dim M(μ + 2)`. -/
+/-- *The weight-{lean}`μ` part of the kernel of {lean}`e`.* When {lean}`e` maps $`M(\mu)` onto
+$`M(\mu + 2)`, which is the case unless $`\mu + 2` is of the form $`-n` with $`n : \mathbb{N}`, the
+vectors of weight {lean}`μ` killed by {lean}`e` form a subspace of dimension
+$`\dim M(\mu) - \dim M(\mu + 2)`. -/
 theorem finrank_ker_toEnd_e_inf_eigenspace_add_finrank_eigenspace_add_two
     (t : IsSl2Triple h e f) {μ : K} (hμ : ∀ n : ℕ, μ + 2 ≠ -n) :
     finrank K (LinearMap.ker (toEnd K L M e) ⊓ (toEnd K L M h).eigenspace μ : Submodule K M) +
@@ -130,10 +140,10 @@ theorem finrank_ker_toEnd_e_inf_eigenspace_add_finrank_eigenspace_add_two
   rw [← hker, ← hrange, add_comm]
   exact LinearMap.finrank_range_add_finrank_ker _
 
-/-- **The dimension of the kernel of the raising operator.** For an `sl₂` triple `(h, e, f)` acting
-on a finite-dimensional module `M` over a field of characteristic zero,
-`dim ker e = dim M(0) + dim M(1)`. In a decomposition of `M` into irreducible modules both sides
-count the summands. -/
+/-- *The dimension of the kernel of the raising operator.* For an $`sl_2` triple $`(h, e, f)` acting
+on a finite-dimensional module {lean}`M` over a field of characteristic zero,
+$`\dim \ker e = \dim M(0) + \dim M(1)`. In a decomposition of {lean}`M` into irreducible modules
+both sides count the summands. -/
 theorem finrank_ker_toEnd_e_eq_finrank_eigenspace_zero_add_finrank_eigenspace_one
     (t : IsSl2Triple h e f) :
     finrank K (LinearMap.ker (toEnd K L M e)) =
@@ -190,9 +200,9 @@ theorem finrank_ker_toEnd_e_eq_finrank_eigenspace_zero_add_finrank_eigenspace_on
     rw [Nat.cast_one]
   omega
 
-/-- **The kernel of `e` is spanned by invariants and positive weights.** The kernel of the raising
-operator is the sum of the vectors killed by the whole triple, which form its weight-zero part, and
-of its part of positive weight. -/
+/-- *The kernel of {lean}`e` is spanned by invariants and positive weights.* The kernel of the
+raising operator is the sum of the vectors killed by the whole triple, which form its weight-zero
+part, and of its part of positive weight. -/
 theorem ker_toEnd_e_eq_sup (t : IsSl2Triple h e f) :
     LinearMap.ker (toEnd K L M e) =
       (LinearMap.ker (toEnd K L M h) ⊓ LinearMap.ker (toEnd K L M e) ⊓
@@ -207,9 +217,9 @@ theorem ker_toEnd_e_eq_sup (t : IsSl2Triple h e f) :
     exact ⟨⟨hmh', hme⟩, t.ker_toEnd_h_inf_ker_toEnd_e_le_ker_toEnd_f ⟨hmh', hme⟩⟩
   · exact inf_le_inf_left _ (le_iSup (fun n : ℕ ↦ (toEnd K L M h).eigenspace ((n + 1 : ℕ) : K)) n)
 
-/-- **The dimension of the kernel of `e`, split by weight.** The invariants of the triple and the
-part of positive weight of the kernel of the raising operator meet trivially, so their dimensions
-add up to `dim ker e`. -/
+/-- *The dimension of the kernel of {lean}`e`, split by weight.* The invariants of the triple and
+the part of positive weight of the kernel of the raising operator meet trivially, so their
+dimensions add up to $`\dim \ker e`. -/
 theorem finrank_ker_toEnd_e_eq_add (t : IsSl2Triple h e f) :
     finrank K (LinearMap.ker (toEnd K L M e)) =
       finrank K ↥(LinearMap.ker (toEnd K L M h) ⊓ LinearMap.ker (toEnd K L M e) ⊓
@@ -231,11 +241,13 @@ theorem finrank_ker_toEnd_e_eq_add (t : IsSl2Triple h e f) :
 
 variable [FiniteDimensional K L]
 
-/-- **The rank of `ad e`.** For an `sl₂` triple `(h, e, f)` in a finite-dimensional Lie algebra
-`𝔤` over a field of characteristic zero, the range `[𝔤, e]` of `ad e` has dimension
-`dim 𝔤 - dim 𝔤(0) - dim 𝔤(1)`, where `𝔤(j)` is the `j`-eigenspace of `ad h`. When `𝔤` is the Lie
-algebra of a connected reductive algebraic group `G`, this range is the tangent space at `e` to the
-orbit `G • e`, so the formula computes the dimension of that orbit; that interpretation is not
+/-- *The rank of {forward_lean}`ad e`.* For an $`sl_2` triple $`(h, e, f)` in a finite-dimensional
+Lie algebra $`\mathfrak{g}` over a field of characteristic zero, the range $`[\mathfrak{g}, e]` of
+{forward_lean}`ad e` has dimension
+$`\dim \mathfrak{g} - \dim \mathfrak{g}(0) - \dim \mathfrak{g}(1)`, where $`\mathfrak{g}(j)` is the
+$`j`-eigenspace of {forward_lean}`ad h`. When $`\mathfrak{g}` is the Lie algebra of a connected
+reductive algebraic group $`G`, this range is the tangent space at {lean}`e` to the orbit
+$`G \cdot e`, so the formula computes the dimension of that orbit; that interpretation is not
 formalized here. -/
 theorem finrank_range_ad_e_add_finrank_eigenspace_zero_add_finrank_eigenspace_one
     (t : IsSl2Triple h e f) :

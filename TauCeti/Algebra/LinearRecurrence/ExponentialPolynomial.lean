@@ -9,22 +9,24 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of exponential polynomial sequences
 
-Over a characteristic-zero domain, the sequences `n ↦ p.eval n * θ ^ n`, with distinct
-nonzero bases `θ`, admit no nontrivial finite relation. Consequently a sequence has at most
+Over a characteristic-zero domain, the sequences $`n \mapsto p(n) \cdot \theta^n`, with distinct
+nonzero bases $`\theta`, admit no nontrivial finite relation. Consequently a sequence has at most
 one expression as a sum of polynomial multiples of powers of a fixed finite set of nonzero
 bases. No degree bound on the coefficient polynomials is needed for uniqueness.
 
-The connection with linear recurrences is the shift operator: the summand with base `θ`
-belongs to its generalized eigenspace for `θ`, of any exponent exceeding the degree of its
+The connection with linear recurrences is the shift operator: the summand with base $`\theta`
+belongs to its generalized eigenspace for $`\theta`, of any exponent exceeding the degree of its
 coefficient polynomial: translation of a polynomial preserves its leading coefficient, so
-taking a difference lowers its degree. Mathlib's `Module.End.independent_maxGenEigenspace`
+taking a difference lowers its degree. Mathlib's {name}`Module.End.independent_maxGenEigenspace`
 then separates the summands; the finite-sum criterion used here is
-`iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero`.
+{name}`iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero`.
 
-See R. P. Stanley, *Enumerative Combinatorics*, vol. 1, second edition, Theorem 4.1.1
+See R. P. Stanley, _Enumerative Combinatorics_, vol. 1, second edition, Theorem 4.1.1
 and its proof, pp. 535–536, for the closed-form interpretation and uniqueness.
 -/
 
@@ -36,10 +38,10 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- A polynomial multiple of `θ ^ n` lies in the generalized eigenspace of the forward shift
-for `θ` of any exponent exceeding the degree of the polynomial: `(shift - θ) ^ k` annihilates
-`n ↦ p.eval n * θ ^ n` once `p.degree < k`. This holds in arbitrary characteristic, and even
-when `θ = 0`. -/
+/-- A polynomial multiple of $`\theta^n` lies in the generalized eigenspace of the forward shift for
+{lean}`θ` of any exponent exceeding the degree of the polynomial:
+$`(\operatorname{shift} - \theta)^k` annihilates $`n \mapsto p(n) \cdot \theta^n` once
+{lean}`p.degree < k`. This holds in arbitrary characteristic, and even when $`\theta = 0`. -/
 theorem eval_mul_pow_mem_genEigenspace {p : R[X]} (θ : R) {k : ℕ} (hk : p.degree < k) :
     (fun n : ℕ ↦ p.eval (n : R) * θ ^ n) ∈
       Module.End.genEigenspace (LinearMap.funLeft R R Nat.succ) θ k := by
@@ -73,8 +75,8 @@ theorem eval_mul_pow_mem_genEigenspace {p : R[X]} (θ : R) {k : ℕ} (hk : p.deg
     rw [Module.End.mem_genEigenspace_nat, LinearMap.mem_ker, pow_succ, mul_apply_eq_comp,
       hdiff, hk']
 
-/-- A polynomial multiple of `θ ^ n` lies in the maximal generalized eigenspace of the
-forward shift for `θ`. This holds in arbitrary characteristic, and even when `θ = 0`. -/
+/-- A polynomial multiple of $`\theta^n` lies in the maximal generalized eigenspace of the
+forward shift for {lean}`θ`. This holds in arbitrary characteristic, and even when $`\theta = 0`. -/
 theorem eval_mul_pow_mem_maxGenEigenspace (p : R[X]) (θ : R) :
     (fun n : ℕ ↦ p.eval (n : R) * θ ^ n) ∈
       Module.End.maxGenEigenspace (LinearMap.funLeft R R Nat.succ) θ :=

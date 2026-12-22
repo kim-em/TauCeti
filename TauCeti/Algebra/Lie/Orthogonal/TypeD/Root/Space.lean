@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.DiagonalCartan
 public import TauCeti.LinearAlgebra.Eigenspace.Diagonal
 import TauCeti.Algebra.Lie.GeneralLinear.RootSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root spaces of the split even orthogonal Lie algebra
 
-This file computes the root spaces of `LieAlgebra.Orthogonal.typeD ι K` relative to its diagonal
-Cartan subalgebra. The two copies of `ι` in the hyperbolic basis have coordinate weights `εᵢ` and
-`-εᵢ`. Hence a matrix entry in position `(a, b)` has weight equal to the difference of those two
-signed coordinate weights.
+This file computes the root spaces of {forward_lean}`LieAlgebra.Orthogonal.typeD ι K` relative to
+its diagonal Cartan subalgebra. The two copies of $`\iota` in the hyperbolic basis have coordinate
+weights $`\varepsilon_i` and $`-\varepsilon_i`. Hence a matrix entry in position $`(a, b)` has
+weight equal to the difference of those two signed coordinate weights.
 
 Over a reduced ring, generalized root spaces are honest simultaneous eigenspaces because each Cartan
 element acts diagonally on the ambient matrix units. This identifies the root space with the
@@ -25,10 +28,10 @@ membership to entrywise support, uses the stronger hypothesis that the coefficie
 
 ## Main results
 
-* `TauCeti.rootSpace_typeDDiagonalCartan_eq_weightSpace`: generalized root spaces are honest
-  simultaneous eigenspaces.
-* `TauCeti.mem_rootSpace_typeDDiagonalCartan_iff`: over a domain, membership is equivalent to
-  entrywise support on positions of the requested weight.
+* {forward}`TauCeti.rootSpace_typeDDiagonalCartan_eq_weightSpace`: generalized root spaces are
+  honest simultaneous eigenspaces.
+* {forward}`TauCeti.mem_rootSpace_typeDDiagonalCartan_iff`: over a domain, membership is equivalent
+  to entrywise support on positions of the requested weight.
 
 The diagonal action on ambient matrix units reduces generalized root-space membership to ordinary
 eigenvector equations over a reduced ring, after which those equations become entrywise support
@@ -36,8 +39,8 @@ conditions for the signed matrix weights.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8, 12.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8, 12.
 -/
 
 public section
@@ -52,24 +55,25 @@ variable {K ι : Type*} [CommRing K] [DecidableEq ι] [Fintype ι]
 
 /-! ## Signed coordinate weights -/
 
-/-- The weight of a hyperbolic coordinate: `εᵢ` on the first summand and `-εᵢ` on the second. -/
+/-- The weight of a hyperbolic coordinate: $`\varepsilon_i` on the first summand and
+$`-\varepsilon_i` on the second. -/
 noncomputable def typeDCoordinateWeight (a : ι ⊕ ι) :
     Module.Dual K (typeDDiagonalCartan K ι) :=
   match a with
   | .inl i => typeDEpsilon i
   | .inr i => -typeDEpsilon i
 
-/-- The signed coordinate weight on the first summand is `εᵢ`. -/
+/-- The signed coordinate weight on the first summand is $`\varepsilon_i`. -/
 @[simp] theorem typeDCoordinateWeight_inl (i : ι) :
     typeDCoordinateWeight (K := K) (.inl i) = typeDEpsilon i := by
   simp [typeDCoordinateWeight]
 
-/-- The signed coordinate weight on the second summand is `-εᵢ`. -/
+/-- The signed coordinate weight on the second summand is $`-\varepsilon_i`. -/
 @[simp] theorem typeDCoordinateWeight_inr (i : ι) :
     typeDCoordinateWeight (K := K) (.inr i) = -typeDEpsilon i := by
   simp [typeDCoordinateWeight]
 
-/-- The weight of the matrix entry `(a, b)`, namely the difference of its signed coordinate
+/-- The weight of the matrix entry $`(a, b)`, namely the difference of its signed coordinate
 weights. -/
 noncomputable def typeDMatrixWeight (a b : ι ⊕ ι) :
     Module.Dual K (typeDDiagonalCartan K ι) :=
@@ -96,20 +100,21 @@ theorem typeDMatrixWeight_apply (a b : ι ⊕ ι) (A : typeDDiagonalCartan K ι)
         (A : Matrix (ι ⊕ ι) (ι ⊕ ι) K) b b := by
   simp [typeDMatrixWeight]
 
-/-- The coordinate-difference weight `εᵢ - εⱼ` on the split diagonal Cartan. -/
+/-- The coordinate-difference weight $`\varepsilon_i - \varepsilon_j` on the split diagonal Cartan.
+-/
 noncomputable def typeDWeightSub (i j : ι) : Module.Dual K (typeDDiagonalCartan K ι) :=
   typeDEpsilon i - typeDEpsilon j
 
-/-- The coordinate-difference weight unfolds to `εᵢ - εⱼ`. -/
+/-- The coordinate-difference weight unfolds to $`\varepsilon_i - \varepsilon_j`. -/
 theorem typeDWeightSub_def (i j : ι) :
     typeDWeightSub (K := K) i j = typeDEpsilon i - typeDEpsilon j := by
   simp [typeDWeightSub]
 
-/-- The coordinate-sum weight `εᵢ + εⱼ` on the split diagonal Cartan. -/
+/-- The coordinate-sum weight $`\varepsilon_i + \varepsilon_j` on the split diagonal Cartan. -/
 noncomputable def typeDWeightAdd (i j : ι) : Module.Dual K (typeDDiagonalCartan K ι) :=
   typeDEpsilon i + typeDEpsilon j
 
-/-- The coordinate-sum weight unfolds to `εᵢ + εⱼ`. -/
+/-- The coordinate-sum weight unfolds to $`\varepsilon_i + \varepsilon_j`. -/
 theorem typeDWeightAdd_def (i j : ι) :
     typeDWeightAdd (K := K) i j = typeDEpsilon i + typeDEpsilon j := by
   simp [typeDWeightAdd]
@@ -148,26 +153,31 @@ theorem typeDMatrixWeight_self (a : ι ⊕ ι) :
     typeDMatrixWeight (K := K) a a = 0 := by
   simp [typeDMatrixWeight]
 
-/-- The `(inl i, inl j)` matrix-entry weight is the coordinate difference `εᵢ - εⱼ`. -/
+/-- The {lean}`((.inl i, .inl j) : (ι ⊕ ι) × (ι ⊕ ι))` matrix-entry weight is the coordinate
+difference $`\varepsilon_i - \varepsilon_j`. -/
 @[simp]
 theorem typeDMatrixWeight_inl_inl (i j : ι) :
     typeDMatrixWeight (K := K) (.inl i) (.inl j) = typeDWeightSub i j := by
   simp [typeDMatrixWeight, typeDCoordinateWeight, typeDWeightSub]
 
-/-- The `(inl i, inr j)` matrix-entry weight is the coordinate sum `εᵢ + εⱼ`. -/
+/-- The {lean}`((.inl i, .inr j) : (ι ⊕ ι) × (ι ⊕ ι))` matrix-entry weight is the coordinate sum
+$`\varepsilon_i + \varepsilon_j`.
+-/
 @[simp]
 theorem typeDMatrixWeight_inl_inr (i j : ι) :
     typeDMatrixWeight (K := K) (.inl i) (.inr j) = typeDWeightAdd i j := by
   simp [typeDMatrixWeight, typeDCoordinateWeight, typeDWeightAdd]
 
-/-- The `(inr i, inl j)` matrix-entry weight is the negative coordinate-sum weight. -/
+/-- The {lean}`((.inr i, .inl j) : (ι ⊕ ι) × (ι ⊕ ι))` matrix-entry weight is the negative
+coordinate-sum weight. -/
 @[simp]
 theorem typeDMatrixWeight_inr_inl (i j : ι) :
     typeDMatrixWeight (K := K) (.inr i) (.inl j) = -typeDWeightAdd i j := by
   simp [typeDMatrixWeight, typeDCoordinateWeight, typeDWeightAdd]
   abel
 
-/-- The `(inr i, inr j)` matrix-entry weight is the reversed coordinate-difference weight. -/
+/-- The {lean}`((.inr i, .inr j) : (ι ⊕ ι) × (ι ⊕ ι))` matrix-entry weight is the reversed
+coordinate-difference weight. -/
 @[simp]
 theorem typeDMatrixWeight_inr_inr (i j : ι) :
     typeDMatrixWeight (K := K) (.inr i) (.inr j) = typeDWeightSub j i := by
@@ -303,7 +313,8 @@ theorem neg_typeDWeightAdd_ne_typeDWeightSub (h2 : (2 : K) ≠ 0) (a b i j : ι)
 
 /-! ## Matrix positions carrying each root -/
 
-/-- The two matrix positions of weight `εᵢ - εⱼ` in the split type-`D` model. -/
+/-- The two matrix positions of weight $`\varepsilon_i - \varepsilon_j` in the split type-$`D`
+model. -/
 @[simp]
 theorem typeDMatrixWeight_eq_typeDWeightSub_iff (h2 : (2 : K) ≠ 0)
     {i j : ι} (hij : i ≠ j) (a b : ι ⊕ ι) :
@@ -323,7 +334,8 @@ theorem typeDMatrixWeight_eq_typeDWeightSub_iff (h2 : (2 : K) ≠ 0)
       false_or]
     simpa [and_comm] using typeDWeightSub_eq_typeDWeightSub_iff h2 hij b a
 
-/-- The two matrix positions of weight `εᵢ + εⱼ` in the split type-`D` model. -/
+/-- The two matrix positions of weight $`\varepsilon_i + \varepsilon_j` in the split type-$`D`
+model. -/
 @[simp]
 theorem typeDMatrixWeight_eq_typeDWeightAdd_iff (h2 : (2 : K) ≠ 0)
     {i j : ι} (hij : i ≠ j) (a b : ι ⊕ ι) :
@@ -341,7 +353,8 @@ theorem typeDMatrixWeight_eq_typeDWeightAdd_iff (h2 : (2 : K) ≠ 0)
   · simp only [typeDMatrixWeight_inr_inr, Sum.inr_ne_inl, false_and, false_or]
     exact iff_false_intro (typeDWeightSub_ne_typeDWeightAdd h2 b a i j)
 
-/-- The two matrix positions of weight `-εᵢ - εⱼ` in the split type-`D` model. -/
+/-- The two matrix positions of weight $`-\varepsilon_i - \varepsilon_j` in the split type-$`D`
+model. -/
 @[simp]
 theorem typeDMatrixWeight_eq_neg_typeDWeightAdd_iff (h2 : (2 : K) ≠ 0)
     {i j : ι} (hij : i ≠ j) (a b : ι ⊕ ι) :
@@ -410,7 +423,7 @@ theorem rootSpace_typeDDiagonalCartan_eq_weightSpace
   exact Subtype.ext hA
 
 /-- The diagonal Cartan acts on each ambient matrix entry through its signed coordinate-difference
-weight. The matrix need not itself lie in the type-`D` subalgebra. -/
+weight. The matrix need not itself lie in the type-$`D` subalgebra. -/
 @[simp]
 theorem typeDDiagonalCartan_lie_apply (A : typeDDiagonalCartan K ι)
     (X : Matrix (ι ⊕ ι) (ι ⊕ ι) K) (a b : ι ⊕ ι) :
@@ -460,7 +473,8 @@ theorem rootSpace_typeDDiagonalCartan_apply_eq_zero_of_isRegular
     simpa [Matrix.mulVec_diagonal, Matrix.stdBasis] using hk (a, b)
   exact (isRegular_iff_eq_zero_of_mul.mp (hreg.pow k)).1 _ hab
 
-/-- A type-`D` matrix supported on entries of weight `χ` belongs to the `χ` root space. -/
+/-- A type-$`D` matrix supported on entries of weight {lean}`χ` belongs to the {lean}`χ` root space.
+-/
 theorem mem_rootSpace_typeDDiagonalCartan_of_forall
     {χ : Module.Dual K (typeDDiagonalCartan K ι)}
     {X : LieAlgebra.Orthogonal.typeD ι K}
@@ -479,8 +493,8 @@ theorem mem_rootSpace_typeDDiagonalCartan_of_forall
   · rw [congrArg (fun f : Module.Dual K (typeDDiagonalCartan K ι) => f A) hab]
   · rw [h a b hab, mul_zero, mul_zero]
 
-/-- Over a domain, a matrix in the split type-`D` Lie algebra belongs to the root space of `χ`
-exactly when all entries whose signed coordinate difference is not `χ` vanish. -/
+/-- Over a domain, a matrix in the split type-$`D` Lie algebra belongs to the root space of
+{lean}`χ` exactly when all entries whose signed coordinate difference is not {lean}`χ` vanish. -/
 @[simp]
 theorem mem_rootSpace_typeDDiagonalCartan_iff
     [IsDomain K]

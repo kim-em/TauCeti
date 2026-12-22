@@ -9,35 +9,41 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Data.Matrix.Basic
 
 import TauCeti.Algebra.Lie.Subalgebra.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative transpose on the matrix Lie algebra
 
-Negative transpose `X ↦ -Xᵀ` preserves the commutator bracket over any commutative ring `R` and is
-its own inverse, giving an `S`-Lie algebra automorphism `TauCeti.negTransposeLieEquiv n S R` of
-`Matrix n n R` for every commutative `S`-algebra `R`. It restricts to every `S`-Lie subalgebra
-closed under transpose (`LieSubalgebra.restrictNegTranspose`).
+Negative transpose $`X \mapsto -X^T` preserves the commutator bracket over any commutative ring $`R`
+and is its own inverse, giving an $`S`-Lie algebra automorphism
+{forward}`TauCeti.negTransposeLieEquiv` applied to $`n`, $`S` and $`R` of
+{forward_lean}`Matrix n n R` for every commutative $`S`-algebra $`R`. It restricts to every $`S`-Lie
+subalgebra closed under transpose ({forward}`LieSubalgebra.restrictNegTranspose`).
 
 ## Main definitions
 
-* `TauCeti.negTransposeLieEquiv`: negative transpose `X ↦ -Xᵀ` as an `S`-Lie algebra automorphism
-  of `Matrix n n R`.
-* `LieSubalgebra.restrictNegTranspose`: its restriction to an `S`-Lie subalgebra of `Matrix n n R`
-  closed under transpose.
+* {forward}`TauCeti.negTransposeLieEquiv`: negative transpose $`X \mapsto -X^T` as an $`S`-Lie
+  algebra automorphism of {forward_lean}`Matrix n n R`.
+* {forward}`LieSubalgebra.restrictNegTranspose`: its restriction to an $`S`-Lie subalgebra of
+  {forward_lean}`Matrix n n R` closed under transpose.
 
 ## Main results
 
-* `TauCeti.negTransposeLieEquiv_involutive` and `TauCeti.negTransposeLieEquiv_symm`: negative
-  transpose is an involution, equal to its own inverse.
-* `LieSubalgebra.restrictNegTranspose_involutive`, `LieSubalgebra.restrictNegTranspose_symm`,
-  `LieSubalgebra.restrictNegTranspose_eq_self_iff`, and
-  `LieSubalgebra.restrictNegTranspose_eq_neg_iff`: the restriction is an involution whose fixed and
-  negated vectors are the skew-symmetric and symmetric matrices in `L`.
+* {forward}`TauCeti.negTransposeLieEquiv_involutive` and
+  {forward}`TauCeti.negTransposeLieEquiv_symm`: negative transpose is an involution, equal to its
+  own inverse.
+* {forward}`LieSubalgebra.restrictNegTranspose_involutive`,
+  {forward}`LieSubalgebra.restrictNegTranspose_symm`,
+  {forward}`LieSubalgebra.restrictNegTranspose_eq_self_iff`, and
+  {forward}`LieSubalgebra.restrictNegTranspose_eq_neg_iff`: the restriction is an involution whose
+  fixed and negated vectors are the skew-symmetric and symmetric matrices in $`L`.
 
 ## Formalization source
 
-The packaging by `Matrix.transposeLinearEquiv` and `LinearEquiv.neg` follows the construction in
-the closed, unmerged Tau Ceti PR #4951 by mccorvie-agent.
+The packaging by {name}`Matrix.transposeLinearEquiv` and {name}`LinearEquiv.neg` follows the
+construction in the closed, unmerged Tau Ceti PR #4951 by mccorvie-agent.
 -/
 
 public section
@@ -50,7 +56,8 @@ namespace TauCeti
 
 variable (n S R : Type*) [Fintype n] [DecidableEq n] [CommRing S] [CommRing R] [Algebra S R]
 
-/-- Negative transpose `X ↦ -Xᵀ` as an `S`-Lie algebra automorphism of `Matrix n n R`. -/
+/-- Negative transpose $`X \mapsto -X^T` as an {lean}`S`-Lie algebra automorphism of
+{lean}`Matrix n n R`. -/
 def negTransposeLieEquiv : Matrix n n R ≃ₗ⁅S⁆ Matrix n n R where
   __ := (transposeLinearEquiv n n S R).trans (LinearEquiv.neg S)
   map_lie' {X Y} := by
@@ -83,44 +90,44 @@ open TauCeti
 variable {n S R : Type*} [Fintype n] [DecidableEq n] [CommRing S] [CommRing R] [Algebra S R]
   (L : LieSubalgebra S (Matrix n n R)) (hL : ∀ X ∈ L, Xᵀ ∈ L)
 
-/-- Negative transpose `X ↦ -Xᵀ` restricted to an `S`-Lie subalgebra `L` of `𝔤𝔩_n(R)` closed under
-transpose. -/
+/-- Negative transpose $`X \mapsto -X^T` restricted to an {lean}`S`-Lie subalgebra {lean}`L` of
+$`\mathfrak{gl}_n(R)` closed under transpose. -/
 def restrictNegTranspose : L ≃ₗ⁅S⁆ L :=
   (negTransposeLieEquiv n S R).ofSubalgebras L L
     (map_eq_self_of_involutive _ (negTransposeLieEquiv_involutive n S R) fun X hX ↦ by
       simpa using L.neg_mem (hL X hX))
 
-/-- The matrix value of `restrictNegTranspose` is negative transpose. -/
+/-- The matrix value of {name}`restrictNegTranspose` is negative transpose. -/
 @[simp]
 theorem coe_restrictNegTranspose_apply (X : L) :
     (L.restrictNegTranspose hL X : Matrix n n R) = -(X : Matrix n n R)ᵀ := by
   simp [restrictNegTranspose]
 
-/-- `X ↦ -Xᵀ` is an involution. -/
+/-- $`X \mapsto -X^T` is an involution. -/
 theorem restrictNegTranspose_involutive :
     Function.Involutive (L.restrictNegTranspose hL) :=
   fun X ↦ Subtype.ext (by simp)
 
-/-- Applying `X ↦ -Xᵀ` twice gives back `X`. -/
+/-- Applying $`X \mapsto -X^T` twice gives back {lean}`X`. -/
 @[simp]
 theorem restrictNegTranspose_restrictNegTranspose (X : L) :
     L.restrictNegTranspose hL (L.restrictNegTranspose hL X) = X :=
   L.restrictNegTranspose_involutive hL X
 
-/-- The inverse of `X ↦ -Xᵀ` is itself. -/
+/-- The inverse of $`X \mapsto -X^T` is itself. -/
 @[simp]
 theorem restrictNegTranspose_symm :
     (L.restrictNegTranspose hL).symm = L.restrictNegTranspose hL :=
   LieEquiv.ext fun X ↦ (L.restrictNegTranspose hL).symm_apply_eq.mpr
     (L.restrictNegTranspose_involutive hL X).symm
 
-/-- Fixed vectors of `restrictNegTranspose` are the skew-symmetric matrices in `L`. -/
+/-- Fixed vectors of {name}`restrictNegTranspose` are the skew-symmetric matrices in {lean}`L`. -/
 @[simp]
 theorem restrictNegTranspose_eq_self_iff (X : L) :
     L.restrictNegTranspose hL X = X ↔ (X : Matrix n n R)ᵀ = -(X : Matrix n n R) := by
   rw [← Subtype.coe_inj, coe_restrictNegTranspose_apply, neg_eq_iff_eq_neg]
 
-/-- Negated vectors of `restrictNegTranspose` are the symmetric matrices in `L`. -/
+/-- Negated vectors of {name}`restrictNegTranspose` are the symmetric matrices in {lean}`L`. -/
 @[simp]
 theorem restrictNegTranspose_eq_neg_iff (X : L) :
     L.restrictNegTranspose hL X = -X ↔ (X : Matrix n n R)ᵀ = (X : Matrix n n R) := by

@@ -12,36 +12,45 @@ import TauCeti.Algebra.Ring.Opposite
 import TauCeti.LinearAlgebra.RootSystem.Finite.G2.RootString
 import TauCeti.LinearAlgebra.RootSystem.Finite.G2.StructureConstants
 
+set_option doc.verso true
+
 /-!
 # Collection of Chevalley root divided powers in G₂ configurations
 
 In the rational enveloping algebra of the integral Chevalley Lie algebra on the full cocharacter
-lattice, this file collects divided powers of two root vectors in the two configurations where
-the root string is too long for `Kostant.RootCollection.Basic`:
+lattice, this file collects divided powers of two root vectors in the two configurations where the
+root string is too long for
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootCollection.Basic`:
 
-* the triple string: `α` short, `β` long, with correction roots `α + β`, `2α + β`, `3α + β` and
-  `3α + 2β`, in both orientations;
-* the short pair: `α + β`, `2α + β` and `α + 2β` are all roots, and they are the correction roots.
-  Here `α` and `β` are short roots of a G₂. The configuration is symmetric in `α` and `β`, so the
-  reverse orientation is the same theorem.
+* the triple string: $`\alpha` short, $`\beta` long, with correction roots $`\alpha + \beta`,
+  $`2\alpha + \beta`, $`3\alpha + \beta` and $`3\alpha + 2\beta`, in both orientations;
+* the short pair: $`\alpha + \beta`, $`2\alpha + \beta` and $`\alpha + 2\beta` are all roots, and
+  they are the correction roots. Here $`\alpha` and $`\beta` are short roots of a G₂. The
+  configuration is symmetric in $`\alpha` and $`\beta`, so the reverse orientation is the same
+  theorem.
 
-The hypotheses are the displayed root sums only. The root pairing may have other components and
-the coroots need not span. All coefficients are integers and keep the signs of the supplied
-Chevalley table. In particular the sign of the highest root in the triple string comes from the
-bracket of `2α + β` with `α + β`. The versions with `eq_swap_add` in their names isolate the
-leading swapped product; `TauCeti.Associative.chainG2Index_degree_lt` and
-`TauCeti.Associative.g2ShortPairIndex_degree_lt` bound the total degree of every other term
+The hypotheses are the displayed root sums only. The root pairing may have other components and the
+coroots need not span. All coefficients are integers and keep the signs of the supplied Chevalley
+table. In particular the sign of the highest root in the triple string comes from the bracket of
+$`2\alpha + \beta` with $`\alpha + \beta`. The versions
+{forward}`RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_eq_swap_add_of_triple_chain`,
+{forward}`RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_eq_swap_add_of_reverse_triple_chain`
+and
+{forward}`RootPairing.ChevalleyLieAlgebra.dividedPower_root_mul_dividedPower_root_eq_swap_add_of_g2_short_pair`
+isolate the leading swapped product; {name}`TauCeti.Associative.chainG2Index_degree_lt` and
+{name}`TauCeti.Associative.g2ShortPairIndex_degree_lt` bound the total degree of every other term
 strictly below the input degree.
 
-The associative identities are `TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_zsmul` and
-`TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_short_pair`. The bracket relations, and
-the passage to the opposite algebra for the reversed triple string, follow the double-chain
-formulas in `Kostant.RootCollection.Basic`.
+The associative identities are {name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_zsmul`
+and {name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_g2_short_pair`. The bracket
+relations, and the passage to the opposite algebra for the reversed triple string, follow the
+double-chain formulas in
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootCollection.Basic`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
 * Tau Ceti pull request [#47453](https://github.com/TauCetiProject/TauCeti/pull/47453), from which
   the statements of the triple-string and short-pair collection formulas are adapted.
 -/
@@ -81,9 +90,10 @@ private theorem ι_root_relations_of_triple_chain (hγ : P.root γ = P.root α +
     ι_root_mul_ι_root_of_natAbs_eq c hζ h₄, commute_ι_root_ι_root c hαε.1 hαε.2,
     commute_ι_root_ι_root c hβγ.1 hβγ.2⟩
 
-/-- Collection along the triple string `β, α + β, 2α + β, 3α + β`. The correction factors are at
-`α + β`, `2α + β`, `3α + β` and `3α + 2β`, and the coefficient at `3α + 2β` uses the sign of the
-bracket of `2α + β` with `α + β`. -/
+/-- Collection along the triple string $`\beta, \alpha + \beta, 2\alpha + \beta, 3\alpha + \beta`.
+The correction factors are at $`\alpha + \beta`, $`2\alpha + \beta`, $`3\alpha + \beta` and
+$`3\alpha + 2\beta`, and the coefficient at $`3\alpha + 2\beta` uses the sign of the bracket of
+$`2\alpha + \beta` with $`\alpha + \beta`. -/
 theorem dividedPower_root_mul_dividedPower_root_of_triple_chain
     (hγ : P.root γ = P.root α + P.root β) (hδ : P.root δ = P.root α + P.root γ)
     (hε : P.root ε = P.root α + P.root δ) (hζ : P.root ζ = P.root δ + P.root γ) (m n : ℕ) :
@@ -104,7 +114,7 @@ theorem dividedPower_root_mul_dividedPower_root_of_triple_chain
     (ι_root_mul_ι_root_of_root_eq_add c hγ) h₂ h₃ h₄ hαε hβγ m n
 
 /-- Isolate the swapped leading product in triple-string collection.
-The corrections' degree decrease is given by `TauCeti.Associative.chainG2Index_degree_lt`. -/
+The corrections' degree decrease is given by {name}`TauCeti.Associative.chainG2Index_degree_lt`. -/
 theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_triple_chain
     (hγ : P.root γ = P.root α + P.root β) (hδ : P.root δ = P.root α + P.root γ)
     (hε : P.root ε = P.root α + P.root δ) (hζ : P.root ζ = P.root δ + P.root γ) (m n : ℕ) :
@@ -126,10 +136,10 @@ theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_triple_chain
   simp only [Prod.fst_zero, Prod.snd_zero, pow_zero, mul_one, mul_zero, tsub_zero,
     dividedPower_zero, one_smul]
 
-/-- Collection of the triple string in the reversed orientation, with the long root `β` first.
-The coefficient bases at `α + β` and `3α + β` are negated, so the scalar coefficient of a summand is
-multiplied by `-1` to the sum of those two exponents. Separately, the product of divided powers in
-each summand is taken in the reversed order. -/
+/-- Collection of the triple string in the reversed orientation, with the long root {lean}`β` first.
+The coefficient bases at $`\alpha + \beta` and $`3\alpha + \beta` are negated, so the scalar
+coefficient of a summand is multiplied by $`-1` to the sum of those two exponents. Separately, the
+product of divided powers in each summand is taken in the reversed order. -/
 theorem dividedPower_root_mul_dividedPower_root_of_reverse_triple_chain
     (hγ : P.root γ = P.root α + P.root β) (hδ : P.root δ = P.root α + P.root γ)
     (hε : P.root ε = P.root α + P.root δ) (hζ : P.root ζ = P.root δ + P.root γ) (m n : ℕ) :
@@ -178,7 +188,7 @@ theorem dividedPower_root_mul_dividedPower_root_of_reverse_triple_chain
     neg_mul, neg_sq, neg_neg] using congrArg MulOpposite.unop h
 
 /-- Isolate the swapped leading product in reversed triple-string collection. The total degrees
-are those of `TauCeti.Associative.chainG2Index_degree_lt`, with the summands reordered. -/
+are those of {name}`TauCeti.Associative.chainG2Index_degree_lt`, with the summands reordered. -/
 theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_reverse_triple_chain
     (hγ : P.root γ = P.root α + P.root β) (hδ : P.root δ = P.root α + P.root γ)
     (hε : P.root ε = P.root α + P.root δ) (hζ : P.root ζ = P.root δ + P.root γ) (m n : ℕ) :
@@ -200,11 +210,12 @@ theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_reverse_triple_ch
   simp only [Prod.fst_zero, Prod.snd_zero, pow_zero, mul_one, mul_zero, tsub_zero,
     dividedPower_zero, one_smul]
 
-/-- Collection for roots `α` and `β` such that `α + β`, `2α + β` and `α + 2β` are all roots; this
-makes `α` and `β` short roots of a G₂. The correction factors are at these three roots. The
-structure constants of `(α, β)`, `(α, α + β)` and `(α + β, β)` have absolute values `2`, `3` and
-`3`, whose powers contribute to the coefficient of each summand. Exchanging `α` with `β` and
-`2α + β` with `α + 2β` gives the reversed orientation. -/
+/-- Collection for roots {lean}`α` and {lean}`β` such that $`\alpha + \beta`, $`2\alpha + \beta` and
+$`\alpha + 2\beta` are all roots; this makes {lean}`α` and {lean}`β` short roots of a G₂. The
+correction factors are at these three roots. The structure constants of $`(\alpha, \beta)`,
+$`(\alpha, \alpha + \beta)` and $`(\alpha + \beta, \beta)` have absolute values $`2`, $`3` and $`3`,
+whose powers contribute to the coefficient of each summand. Exchanging {lean}`α` with {lean}`β` and
+$`2\alpha + \beta` with $`\alpha + 2\beta` gives the reversed orientation. -/
 theorem dividedPower_root_mul_dividedPower_root_of_g2_short_pair
     (hγ : P.root γ = P.root α + P.root β) (hδ : P.root δ = P.root α + P.root γ)
     (hε : P.root ε = P.root γ + P.root β) (m n : ℕ) :
@@ -242,8 +253,8 @@ theorem dividedPower_root_mul_dividedPower_root_of_g2_short_pair
   congr 1
   ring
 
-/-- Isolate the swapped leading product in short-pair collection.
-The corrections' degree decrease is given by `TauCeti.Associative.g2ShortPairIndex_degree_lt`. -/
+/-- Isolate the swapped leading product in short-pair collection. The corrections' degree decrease
+is given by {name}`TauCeti.Associative.g2ShortPairIndex_degree_lt`. -/
 theorem dividedPower_root_mul_dividedPower_root_eq_swap_add_of_g2_short_pair
     (hγ : P.root γ = P.root α + P.root β) (hδ : P.root δ = P.root α + P.root γ)
     (hε : P.root ε = P.root γ + P.root β) (m n : ℕ) :

@@ -14,25 +14,30 @@ import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Elementary.C
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Triangular
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral recovery of ordered Kostant root parameters
 
-Let a Kostant form act on an integral lattice `M` with a finite weight basis, and let `l` be a list
-of root vectors whose roots `α i` are distinct and positive for a degree functional
-`degree : (κ → ℤ) →+ ℤ`. Over a commutative ring `A`, the ordered product
-`x_{i₁}(u_{i₁}) ⋯ x_{iₖ}(u_{iₖ})` of root-subgroup elements, taken in the order of `l`, determines
-every parameter `u_i`, provided that each root operator `X_i` stays faithful after base change to
-`A`: `c • X_i = 0` on `A ⊗[ℤ] M` forces `c = 0`.
+Let a Kostant form act on an integral lattice $`M` with a finite weight basis, and let $`l` be a
+list of root vectors whose roots $`\alpha i` are distinct and positive for a degree functional
+$`\operatorname{degree}`, an additive group homomorphism from $`\kappa \to \mathbb{Z}` to
+$`\mathbb{Z}`. Over a commutative ring $`A`, the ordered product
+$`x_{i_1}(u_{i_1}) \cdots x_{i_k}(u_{i_k})` of root-subgroup elements, taken in the order of $`l`,
+determines every parameter $`u_i`, provided that each root operator $`X_i` stays faithful after base
+change to $`A`: $`c \cdot X_i = 0` on $`A \otimes_{\mathbb{Z}} M` forces $`c = 0`.
 
 For the positive roots of a Chevalley datum, listed in any fixed order, this is the uniqueness half
-of the normal form `∏_{α > 0} x_α(u_α)` of the unipotent radical. Over a field the faithfulness
-hypothesis says that every root operator survives reduction to the field; it is what lets the
-linear term `u_i X_i` of a product detect the parameter `u_i`.
+of the normal form $`\prod_{\alpha > 0} x_{\alpha}(u_{\alpha})` of the unipotent radical. Over a
+field the faithfulness hypothesis says that every root operator survives reduction to the field; it
+is what lets the linear term $`u_i X_i` of a product detect the parameter $`u_i`.
 
-The proof writes each root-subgroup element in the weight basis as `1 + t X_i` plus divided powers
-of `X_i` shifting weights by multiples `n α_i` with `n ≥ 2`, and applies the matrix uniqueness
-theorem `TauCeti.Matrix.list_prod_map_inj_of_raisesDegree`. It uses no commutator relations.
+The proof writes each root-subgroup element in the weight basis as $`1 + t X_i` plus divided powers
+of $`X_i` shifting weights by multiples $`n \alpha_i` with $`n \ge 2`, and applies the matrix
+uniqueness theorem {name}`TauCeti.Matrix.list_prod_map_inj_of_raisesDegree`. It uses no commutator
+relations.
 
 If every root operator has a primitive vector in its image, the stronger recovery theorem
 puts every parameter in any integral subalgebra containing the entries of the product. This
@@ -40,16 +45,16 @@ recovers polynomial coordinates without inverting any integer.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.parameters_mem_of_list_prod_kostantRootSubgroupMatrix_mem`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.parameters_mem_of_list_prod_kostantRootSubgroupMatrix_mem`:
   integral subalgebra recovery of ordered root parameters.
 
-* `TauCeti.UniversalEnvelopingAlgebra.list_prod_map_kostantRootSubgroupParam_inj`: an ordered
-  product of positive root-subgroup elements determines its parameters.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.list_prod_map_kostantRootSubgroupParam_inj`: an
+  ordered product of positive root-subgroup elements determines its parameters.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 17.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.3.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 17.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.3.3.
 -/
 
 public section
@@ -75,8 +80,8 @@ variable {b : Module.Basis η ℤ M} {wt : η → κ → ℤ} {α : ι → κ �
 -- Match tensor products to the `ℤ`-algebra instance stored by `CommAlgCat` objects.
 attribute [local instance high] Algebra.toModule
 
-/-- In a weight basis, the `n`-th divided power of a root operator of weight `α` has nonzero
-entries only where it raises the weight by `n α`. -/
+/-- In a weight basis, the {lean}`n`-th divided power of a root operator of weight $`\alpha` has
+nonzero entries only where it raises the weight by $`n \alpha`. -/
 private theorem eq_add_nsmul_of_toMatrix_integralDividedPower_ne_zero [Fintype η] [DecidableEq η]
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V)) {i : ι} {a : κ → ℤ}
     (hα : ∀ j, ⁅h j, e i⁆ = (a j : ℚ) • e i) (n : ℕ) {r s : η}
@@ -89,7 +94,7 @@ private theorem eq_add_nsmul_of_toMatrix_integralDividedPower_ne_zero [Fintype �
   rw [LinearMap.toMatrix_apply]
   exact repr_integralDividedPower_eq_zero_of_weight_ne e h ρ M hM b wt hwt hα hne
 
-/-- A positive root-subgroup matrix is `1 + t X` up to a matrix raising the degree by more than the
+/-- A positive root-subgroup matrix is $`1 + t X` up to a matrix raising the degree by more than the
 degree of its root. -/
 private theorem raisesDegree_kostantRootSubgroupMatrix_sub [Fintype η] [DecidableEq η]
     {A : Type*} [CommRing A]
@@ -171,12 +176,12 @@ theorem parameters_mem_of_list_prod_kostantRootSubgroupMatrix_mem
     simp only [MulEquiv.apply_symm_apply, toAdd_ofAdd]
     exact S.sum_mem fun k _ ↦ S.zsmul_mem (S.pow_mem ha k) _
 
-/-- **An ordered product of positive Kostant root-subgroup elements determines its parameters.**
+/-- *An ordered product of positive Kostant root-subgroup elements determines its parameters.*
 
-Let `M` carry a finite weight basis, and let `l` list root vectors whose roots `α i` are distinct
-and of positive degree. If each root operator stays faithful after base change to `A`, then two
-ordered products `∏_{i ∈ l} x_i(u_i)` and `∏_{i ∈ l} x_i(v_i)` agree exactly when `u_i = v_i` for
-every `i ∈ l`. -/
+Let {lean}`M` carry a finite weight basis, and let {lean}`l` list root vectors whose roots
+$`\alpha i` are distinct and of positive degree. If each root operator stays faithful after base
+change to {lean}`A`, then two ordered products $`\prod_{i \in l} x_i(u_i)` and
+$`\prod_{i \in l} x_i(v_i)` agree exactly when $`u_i = v_i` for every $`i \in l`. -/
 theorem list_prod_map_kostantRootSubgroupParam_inj [Finite η] (A : Type v) [CommRing A]
     (hwt : ∀ x, IsCartanWeightVector h ρ (wt x) ((b x : M) : V)) {l : List ι}
     (hl : (l.map α).Nodup) (hα : ∀ i ∈ l, ∀ j, ⁅h j, e i⁆ = (α i j : ℚ) • e i)

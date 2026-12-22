@@ -8,22 +8,26 @@ module
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.Algebra.Module.Rat
 public import Mathlib.Algebra.Module.LinearMap.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational scalars in a Lie ring and its modules
 
 The action of a Lie ring on a Lie ring module (in particular, the bracket of a Lie ring) is
 biadditive, so it commutes with multiplication by rational scalars whenever the additive groups
-involved are `ℚ`-modules, with no `LieAlgebra ℚ` or `LieModule ℚ L M` structure assumed. This lets
-divided powers such as `Dⁿ x / n!` be moved through brackets in a Lie algebra over an arbitrary
-commutative ring whose additive group happens to be a `ℚ`-module.
+involved are $`\mathbb{Q}`-modules, with no {lean}`LieAlgebra ℚ` or
+$`\operatorname{LieModule}(\mathbb{Q}, L, M)` structure assumed. This lets divided powers such as
+$`D^n x / n!` be moved through brackets in a Lie algebra over an arbitrary commutative ring whose
+additive group happens to be a $`\mathbb{Q}`-module.
 
 ## Main results
 
-* `TauCeti.rat_smul_lie`: `⁅q • x, m⁆ = q • ⁅x, m⁆`.
-* `TauCeti.lie_rat_smul`: `⁅x, q • m⁆ = q • ⁅x, m⁆`.
-* `LieHom.toRatLieHom`: rational linearity of Lie homomorphisms via
-  `AddMonoidHom.toRatLinearMap`.
+* {forward}`TauCeti.rat_smul_lie`: $`[q \cdot x, m] = q \cdot [x, m]`.
+* {forward}`TauCeti.lie_rat_smul`: $`[x, q \cdot m] = q \cdot [x, m]`.
+* {forward}`LieHom.toRatLieHom`: rational linearity of Lie homomorphisms via
+  {name}`AddMonoidHom.toRatLinearMap`.
 -/
 
 public section
@@ -32,14 +36,14 @@ namespace TauCeti
 
 variable {L M : Type*} [LieRing L] [AddCommGroup M] [LieRingModule L M]
 
-/-- `⁅q • x, m⁆ = q • ⁅x, m⁆` for a rational scalar `q`, since the Lie action is additive in the
-acting argument. -/
+/-- {lean}`⁅q • x, m⁆ = q • ⁅x, m⁆` for a rational scalar {lean}`q`, since the Lie action is
+additive in the acting argument. -/
 theorem rat_smul_lie [Module ℚ L] [Module ℚ M] (q : ℚ) (x : L) (m : M) :
     ⁅q • x, m⁆ = q • ⁅x, m⁆ :=
   map_rat_smul (AddMonoidHom.mk' (fun z : L => ⁅z, m⁆) fun a b => add_lie a b m) q x
 
-/-- `⁅x, q • m⁆ = q • ⁅x, m⁆` for a rational scalar `q`, since the Lie action is additive in the
-module argument. -/
+/-- {lean}`⁅x, q • m⁆ = q • ⁅x, m⁆` for a rational scalar {lean}`q`, since the Lie action is
+additive in the module argument. -/
 theorem lie_rat_smul [Module ℚ M] (q : ℚ) (x : L) (m : M) : ⁅x, q • m⁆ = q • ⁅x, m⁆ :=
   map_rat_smul (AddMonoidHom.mk' (fun z : M => ⁅x, z⁆) fun a b => lie_add x a b) q m
 
@@ -50,8 +54,8 @@ namespace LieHom
 variable {S L M : Type*} [CommRing S] [LieRing L] [LieRing M]
   [LieAlgebra S L] [LieAlgebra S M] [LieAlgebra ℚ L] [LieAlgebra ℚ M]
 
-/-- A Lie homomorphism is linear over `ℚ` whenever its source and target are
-rational Lie algebras, since every additive map between rational modules is `ℚ`-linear. -/
+/-- A Lie homomorphism is linear over $`\mathbb{Q}` whenever its source and target are
+rational Lie algebras, since every additive map between rational modules is $`\mathbb{Q}`-linear. -/
 def toRatLieHom (f : L →ₗ⁅S⁆ M) : L →ₗ⁅ℚ⁆ M where
   toLinearMap := f.toLinearMap.toAddMonoidHom.toRatLinearMap
   map_lie' := f.map_lie _ _

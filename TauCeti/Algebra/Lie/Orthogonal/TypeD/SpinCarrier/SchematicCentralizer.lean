@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Centralizer.Functorial
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Centralizer
 
+set_option doc.verso true
+
 /-!
 # The schematic weight-torus centralizer of the type-D spin carrier
 
@@ -25,13 +27,13 @@ identify the diagonal intersection with the weight torus: that further calculati
 for self-centralization and maximality of the torus.
 
 The proof follows the schematic centralizer calculation in
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`, using the closed matrix
-embedding and the distinct integral spin weights.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.TorusCentralizer`, using the closed
+matrix embedding and the distinct integral spin weights.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§16 and 26.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§16 and 26.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 -/
 
 public section

@@ -7,23 +7,25 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.ChevalleyRelations
 
+set_option doc.verso true
+
 /-!
 # Orthogonal rank-one Weyl words in the type-B spin carrier
 
 For orthogonal numbered simple roots, the rank-one word
-`xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)` centralizes both signed root subgroups at the other node.
+$`x_i(u) x_{-i}(-u^{-1}) x_i(u)` centralizes both signed root subgroups at the other node.
 Consequently two such words commute, with independent unit parameters over every commutative
 value ring. This is the length-two braid move used when transporting root subgroups along Weyl
 words. The statements concern the actual root-subgroup products, not just their images in an
 abstract Weyl group, and retain nonreduced rings and characteristic two.
 
 The construction uses the zero-commutator relations of
-`TauCeti.TypeBSpinCarrier` and Mathlib's multiplicative closure rules for `Commute`.
+{forward}`TauCeti.TypeBSpinCarrier` and Mathlib's multiplicative closure rules for {name}`Commute`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §6 (rank-one representatives and relations).
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2 (Chevalley commutator relations).
+* R. Steinberg, _Lectures on Chevalley Groups_, §6 (rank-one representatives and relations).
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2 (Chevalley commutator relations).
 -/
 
 public section

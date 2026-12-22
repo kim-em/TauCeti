@@ -8,27 +8,29 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.RankOne
 
+set_option doc.verso true
+
 /-!
 # Weyl squares in the type-B spin carrier
 
-For each numbered simple root of the full-weight type-`Bₙ₊₁` spin carrier, the pinned word
-`xᵢ(u) x₋ᵢ(-u⁻¹) xᵢ(u)` squares to the simple-coroot value at `-1`. This fixes the torus
+For each numbered simple root of the full-weight type-$`B_{n+1}` spin carrier, the pinned word
+$`x_i(u) x_{-i}(-u^{-1}) x_i(u)` squares to the simple-coroot value at $`-1`. This fixes the torus
 factor lost on passing from normalizer representatives to Weyl-group elements. In particular,
 the word's fourth power is one. No assertion of exact order is made: the square can become
 one in characteristic two.
 
 The identities hold over arbitrary commutative value rings, including nonreduced rings, and
-also at `n = 0`, where the carrier is the rank-one spin construction. They do not identify
+also at $`n = 0`, where the carrier is the rank-one spin construction. They do not identify
 the carrier with an independently constructed pinned simply connected group scheme.
 
-The proof specializes `TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_sq` using the
+The proof specializes {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylParam_sq` using the
 represented simple-root triples and the integral exterior weight basis, then transports the
 identity to the carrier's matrix coordinates.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 19 and 20.
-* R. W. Carter, *Simple Groups of Lie Type*, §§6.4 and 12.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 19 and 20.
+* R. W. Carter, _Simple Groups of Lie Type_, §§6.4 and 12.1.
 -/
 
 public section
@@ -44,7 +46,7 @@ attribute [local instance high] Algebra.toModule
 
 variable (n : ℕ) (A : Type v) [CommRing A]
 
-/-- The pinned simple Weyl word squares to the corresponding simple-coroot value at `-1`,
+/-- The pinned simple Weyl word squares to the corresponding simple-coroot value at $`-1`,
 independently of its unit parameter. -/
 @[simp↓]
 theorem rootSubgroupPoints_weylWord_sq (i : Fin (n + 1)) (u : Aˣ) :

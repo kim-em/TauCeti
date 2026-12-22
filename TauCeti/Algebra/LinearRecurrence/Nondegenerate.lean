@@ -11,6 +11,8 @@ public import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Nondegenerate linear recurrences
 
@@ -27,7 +29,7 @@ divisors, as needed when replacing an annihilating recurrence by a minimal one.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), Chapter 8,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), Chapter 8,
   §8.4, pp. 172–175.
 -/
 

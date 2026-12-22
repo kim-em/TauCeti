@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.TropicalVertex.Pairing.Map
 public import TauCeti.Algebra.Lie.TropicalVertex.Action
 public import TauCeti.Algebra.MonoidAlgebra.MapDomain
 
+set_option doc.verso true
+
 /-!
 # Tropical pairings and monomial coefficient algebras
 
@@ -18,9 +20,12 @@ can occur in Laurent coefficients. The coefficient map sends a monomial to the m
 image degree, with the original scalar coefficient.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Algebra/Lie/Logarithmic/Pairing/Coefficient.lean` at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[Mei/Algebra/Lie/Logarithmic/Pairing/Coefficient.lean][Coefficient] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Coefficient]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Algebra/Lie/Logarithmic/Pairing/Coefficient.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

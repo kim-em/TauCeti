@@ -8,25 +8,29 @@ module
 public import TauCeti.Algebra.Lie.Presentation.Serre
 public import TauCeti.Algebra.Lie.Sl2.Weyl.Automorphism
 import Mathlib.Algebra.Ring.Action.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A braid criterion for the Weyl units of a Serre system
 
-In an associative rational algebra, `TauCeti.IsSerreSystem.weylUnit_braid_of_conj_E_eq` reduces
-a braid relation between the pinned Weyl units at two nodes of a nilpotent Serre system to a
-raising-operator calculation. If conjugation by the alternating word `(a * b) ^ n * a` fixes the
-raising generator at `j` in every Serre system for `CM` with nonzero Cartan generators at `i`
-and `j`, then `(a * b) ^ (n + 1) = (b * a) ^ (n + 1)` as units.
+In an associative rational algebra, {forward}`TauCeti.IsSerreSystem.weylUnit_braid_of_conj_E_eq`
+reduces a braid relation between the pinned Weyl units at two nodes of a nilpotent Serre system to a
+raising-operator calculation. If conjugation by the alternating word $`(a \cdot b)^n \cdot a` fixes
+the raising generator at $`j` in every Serre system for $`CM` with nonzero Cartan generators at $`i`
+and $`j`, then $`(a \cdot b)^{n + 1} = (b \cdot a)^{n + 1}` as units.
 
-The hypothesis is applied to the signed exchange `hs.neg_swap`, whose Weyl units act by the same
-conjugation (`TauCeti.IsSerreSystem.toConjAct_weylUnit_neg_swap_smul`), so the same word fixes
-the lowering generator. Exponentiating then gives commutation with the Weyl unit itself. The
-double- and triple-bond braid relations are derived from this criterion.
+The hypothesis is applied to the signed exchange {name}`TauCeti.IsSerreSystem.neg_swap` of $`hs`,
+whose Weyl units act by the same conjugation
+({forward}`TauCeti.IsSerreSystem.toConjAct_weylUnit_neg_swap_smul`), so the same word fixes the
+lowering generator. Exponentiating then gives commutation with the Weyl unit itself. The double- and
+triple-bond braid relations are derived from this criterion.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 19 and Chapter 6.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 19 and Chapter 6.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -39,10 +43,10 @@ attribute [local instance] HasUniqueDiv.of_module_rat
 variable {B A : Type*} [Ring A] [Algebra ℚ A]
   {CM : Matrix B B ℤ} {H E F : B → A}
 
-/-- At a node with `CM k k = 2`, the Weyl unit of the signed exchange `hs.neg_swap` acts by the
-same conjugation as the Weyl unit of `hs`. No nonvanishing of `H k` is needed: if `H k = 0` then
-`E k` and `F k` vanish. The statement uses the conjugation action so that it rewrites inside
-conjugation by a word in Weyl units. -/
+/-- At a node with {lean}`CM k k = 2`, the Weyl unit of the signed exchange {lean}`hs.neg_swap` acts
+by the same conjugation as the Weyl unit of {lean}`hs`. No nonvanishing of {lean}`H k` is needed: if
+{lean}`H k = 0` then {lean}`E k` and {lean}`F k` vanish. The statement uses the conjugation action
+so that it rewrites inside conjugation by a word in Weyl units. -/
 theorem toConjAct_weylUnit_neg_swap_smul (hs : IsSerreSystem ℚ CM H E F) {k : B}
     (hkk : CM k k = 2) (hEk : IsNilpotent (E k)) (hFk : IsNilpotent (F k)) (y : A) :
     ConjAct.toConjAct (weylUnit hFk.neg hEk.neg) • y =
@@ -53,12 +57,12 @@ theorem toConjAct_weylUnit_neg_swap_smul (hs : IsSerreSystem ℚ CM H E F) {k : 
       hs.F_eq_zero_of_H_eq_zero hk (by omega : CM k k ≠ 0)]
   exact weylUnit_neg_symm_conj (hs.isSl2Triple hkk hk) hEk hFk y
 
-/-- **The braid relation from a fixed raising generator.** Let `a` and `b` be the Weyl units at
-two nodes `i` and `j` with nonzero Cartan entries between them. Suppose that, in every Serre
-system for `CM` that is nonzero at both nodes, conjugation by `(a * b) ^ n * a` fixes the raising
-generator at `j`. Then `(a * b) ^ (n + 1) = (b * a) ^ (n + 1)`, as units.
-The hypothesis is applied to the signed exchange `hs.neg_swap` to fix the lowering generator too.
-Exponentiating then makes `(a * b) ^ n * a` commute with `b`. -/
+/-- *The braid relation from a fixed raising generator.* Let $`a` and $`b` be the Weyl units at two
+nodes {lean}`i` and {lean}`j` with nonzero Cartan entries between them. Suppose that, in every Serre
+system for {lean}`CM` that is nonzero at both nodes, conjugation by $`(a \cdot b)^n \cdot a` fixes
+the raising generator at {lean}`j`. Then $`(a \cdot b)^{n + 1} = (b \cdot a)^{n + 1}`, as units. The
+hypothesis is applied to the signed exchange {lean}`hs.neg_swap` to fix the lowering generator too.
+Exponentiating then makes $`(a \cdot b)^n \cdot a` commute with $`b`. -/
 theorem weylUnit_braid_of_conj_E_eq (hs : IsSerreSystem ℚ CM H E F) {i j : B}
     (hii : CM i i = 2) (hjj : CM j j = 2) (hij : CM i j ≠ 0) (hji : CM j i ≠ 0)
     (hEi : IsNilpotent (E i)) (hFi : IsNilpotent (F i))

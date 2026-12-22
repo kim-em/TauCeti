@@ -8,6 +8,8 @@ module
 import TauCeti.Algebra.Lie.Solvable.NilpotentAction
 public import TauCeti.Algebra.Lie.Nilradical
 
+set_option doc.verso true
+
 /-!
 # The derived algebra of a solvable Lie algebra
 
@@ -16,11 +18,11 @@ any finite-dimensional module. In particular the derived algebra of a finite-dim
 solvable Lie algebra is nilpotent and lies in its nilradical. This is the structural input
 for controlling images of derivations by adjoining a derivation as a new Lie algebra element.
 
-This is the case of the top ideal in `LieIdeal.isNilpotent_toEnd_of_mem_lie_solvable`.
+This is the case of the top ideal in {name}`LieIdeal.isNilpotent_toEnd_of_mem_lie_solvable`.
 
 ## References
 
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter II, Lie's theorem and its corollaries.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter II, Lie's theorem and its corollaries.
 -/
 
 public section

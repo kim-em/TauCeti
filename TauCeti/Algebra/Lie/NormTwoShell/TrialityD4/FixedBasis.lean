@@ -12,36 +12,43 @@ public import TauCeti.Algebra.Lie.NormTwoShell.BaseChange
 public import TauCeti.Algebra.Lie.NormTwoShell.TrialityD4.Basic
 public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Folding.TrialityD4
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral fixed basis and scalar extension for D₄ triality
 
-For the pinned triality action `Matrix.ShellLieAlgebra.reindex trialityPermD4 reindex_cartanMatrix`
-on `Matrix.ShellLieAlgebra (CartanMatrix.D 4)`, this file proves that all twelve root cycles have
-positive monodromy, constructs the concrete fourteen-element integral basis of the fixed Lie
+For the pinned triality action
+{forward_lean (ns := TauCeti.D4Triality)}`Matrix.ShellLieAlgebra.reindex trialityPermD4 reindex_cartanMatrix`
+on {lean}`Matrix.ShellLieAlgebra (CartanMatrix.D 4)`, this file proves that all twelve root cycles
+have positive monodromy, constructs the concrete fourteen-element integral basis of the fixed Lie
 subring, and proves that scalar extension commutes unconditionally with taking triality fixed points
 over every commutative ring.
 
 Specifically:
-* `TauCeti.D4Triality.monodromy_eq_one` shows that `Matrix.ShellLieAlgebra.monodromy` equals `1`
-  on every root cycle of `D₄` triality, both on the three-element outer orbits and on the fixed
-  roots.
-* `TauCeti.D4Triality.invariantCartan` embeds the primitive invariant Cartan coordinate vectors
-  `TauCeti.D4Triality.invariantCartanVec` (from
-  `TauCeti.LinearAlgebra.Matrix.Cartan.Folding.TrialityD4`) into the shell Lie algebra, and
-  `TauCeti.D4Triality.fixedBasis` assembles `invariantCartan` and `TauCeti.D4Triality.invariantRoot`
-  into a `ℤ`-basis of `trialityLieEquiv.toLieHom.fixedSubalgebra` indexed by
-  `Fin 2 ⊕ (Bool × Fin 6)`.
-* `TauCeti.D4Triality.fixedSubalgebraBaseChangeLieEquiv` specializes
-  `Matrix.ShellLieAlgebra.fixedSubalgebraBaseChangeLieEquiv` to an isomorphism of `A`-Lie algebras
-  `A ⊗[ℤ] trialityLieEquiv.toLieHom.fixedSubalgebra ≃ₗ⁅A⁆
-  (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra` over any commutative ring `A`,
-  with no flatness or `2`-torsion hypothesis because no negative-monodromy root cycles occur.
+* {forward}`TauCeti.D4Triality.monodromy_eq_one` shows that {name}`Matrix.ShellLieAlgebra.monodromy`
+  equals $`1` on every root cycle of $`D_4` triality, both on the three-element outer orbits and on
+  the fixed roots.
+* {forward}`TauCeti.D4Triality.invariantCartan` embeds the primitive invariant Cartan coordinate
+  vectors {name}`TauCeti.D4Triality.invariantCartanVec` (from
+  {module}`TauCeti.LinearAlgebra.Matrix.Cartan.Folding.TrialityD4`) into the shell Lie algebra, and
+  {forward}`TauCeti.D4Triality.fixedBasis` assembles
+  {forward (full := TauCeti.D4Triality.invariantCartan)}`invariantCartan` and
+  {name}`TauCeti.D4Triality.invariantRoot` into a $`\mathbb{Z}`-basis of
+  {forward_lean (ns := TauCeti.D4Triality)}`trialityLieEquiv.toLieHom.fixedSubalgebra` indexed by
+  {lean}`Fin 2 ⊕ (Bool × Fin 6)`.
+* {forward}`TauCeti.D4Triality.fixedSubalgebraBaseChangeLieEquiv` specializes
+  {name}`Matrix.ShellLieAlgebra.fixedSubalgebraBaseChangeLieEquiv` to an isomorphism of $`A`-Lie
+  algebras
+  {forward_lean (ns := TauCeti.D4Triality)}`∀ (A : Type) [CommRing A], TensorProduct ℤ A trialityLieEquiv.toLieHom.fixedSubalgebra ≃ₗ⁅A⁆ (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra`
+  over any commutative ring $`A`, with no flatness or $`2`-torsion hypothesis because no
+  negative-monodromy root cycles occur.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §§7.8--7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §§7.8--7.9.
 -/
 
 public section
@@ -54,22 +61,23 @@ open _root_.Matrix
 
 /-! ### Positivity and scoped shell instances -/
 
-/-- Positivity of `CartanMatrix.D 4` as a scoped typeclass fact for `Matrix.ShellLieAlgebra`. -/
+/-- Positivity of {lean}`CartanMatrix.D 4` as a scoped typeclass fact for
+{name}`Matrix.ShellLieAlgebra`. -/
 scoped instance instFactPosDefCartanMatrix : Fact (CartanMatrix.D 4).PosDef :=
   ⟨posDef_cartanMatrix_D 4⟩
 
-/-- Evenness of the diagonal of `CartanMatrix.D 4` as a scoped typeclass fact for
-`Matrix.ShellLieAlgebra`. -/
+/-- Evenness of the diagonal of {lean}`CartanMatrix.D 4` as a scoped typeclass fact for
+{name}`Matrix.ShellLieAlgebra`. -/
 scoped instance instFactEvenDiagCartanMatrix : Fact (∀ i, Even (CartanMatrix.D 4 i i)) :=
   ⟨fun i ↦ by rw [CartanMatrix.D_diag]; exact even_two⟩
 
-/-- Finiteness of the `D₄` norm-two shell as a scoped instance. -/
+/-- Finiteness of the $`D_4` norm-two shell as a scoped instance. -/
 scoped instance instFiniteNormTwoShell : Finite (CartanMatrix.D 4).normTwoShell :=
   (posDef_cartanMatrix_D 4).finite_normTwoShell
 
 /-! ### Root cycles and positive monodromy -/
 
-/-- Iterates of the triality permutation on the twenty-four roots follow `next` on indices. -/
+/-- Iterates of the triality permutation on the twenty-four roots follow {name}`next` on indices. -/
 @[simp]
 theorem normTwoShellCongr_pow_root (negative : Bool) (i : Fin 12) (r : ℕ) :
     (normTwoShellCongr reindex_cartanMatrix ^ r) (root negative i) =
@@ -137,7 +145,7 @@ private theorem monodromy_root_eq_one (negative : Bool) (i : Fin 12) :
       Equiv.Perm.mul_apply, normTwoShellCongr_root, inversionSign_root]
     exact rootSign_cycle i
 
-/-- Every root cycle of the pinned `D₄` triality action has monodromy `1`. -/
+/-- Every root cycle of the pinned $`D_4` triality action has monodromy $`1`. -/
 @[simp]
 theorem monodromy_eq_one
     (C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr reindex_cartanMatrix))) :
@@ -147,7 +155,7 @@ theorem monodromy_eq_one
   simpa only [Equiv.Perm.monodromy_def, Equiv.Perm.cycleCoeff_def] using
     monodromy_root_eq_one negative i
 
-/-- No root cycle of `D₄` triality has negative monodromy. -/
+/-- No root cycle of $`D_4` triality has negative monodromy. -/
 scoped instance instIsEmptyNegativeRootCycle :
     IsEmpty {C : Quotient (Equiv.Perm.SameCycle.setoid (normTwoShellCongr reindex_cartanMatrix)) //
       ShellLieAlgebra.monodromy trialityPermD4 reindex_cartanMatrix C = -1} :=
@@ -155,7 +163,7 @@ scoped instance instIsEmptyNegativeRootCycle :
 
 /-! ### Triality Lie automorphism and invariant Cartan vectors -/
 
-/-- The pinned `D₄` triality action as an automorphism of the integral shell Lie algebra. -/
+/-- The pinned $`D_4` triality action as an automorphism of the integral shell Lie algebra. -/
 noncomputable def trialityLieEquiv :
     ShellLieAlgebra (CartanMatrix.D 4) ≃ₗ⁅ℤ⁆ ShellLieAlgebra (CartanMatrix.D 4) :=
   ShellLieAlgebra.reindexLieEquiv trialityPermD4 reindex_cartanMatrix Fact.out Fact.out
@@ -176,8 +184,8 @@ private theorem toSubmodule_fixedSubalgebra :
       (ShellLieAlgebra.reindex trialityPermD4 reindex_cartanMatrix).toLinearMap.fixedSubmodule :=
   ShellLieAlgebra.toSubmodule_fixedSubalgebra_reindexLieEquiv trialityPermD4 reindex_cartanMatrix
 
-/-- The two `trialityPermD4`-invariant Cartan basis vectors in
-`Matrix.ShellLieAlgebra (CartanMatrix.D 4)`. -/
+/-- The two {name}`trialityPermD4`-invariant Cartan basis vectors in
+{lean}`Matrix.ShellLieAlgebra (CartanMatrix.D 4)`. -/
 noncomputable def invariantCartan (k : Fin 2) : ShellLieAlgebra (CartanMatrix.D 4) :=
   ShellLieAlgebra.cartan (CartanMatrix.D 4) (invariantCartanVec k)
 
@@ -185,7 +193,8 @@ theorem invariantCartan_def (k : Fin 2) :
     invariantCartan k = ShellLieAlgebra.cartan (CartanMatrix.D 4) (invariantCartanVec k) :=
   (rfl)
 
-/-- Each `invariantCartan k` is the sum of the simple Cartan vectors over vertex orbit `k`. -/
+/-- Each {lean}`invariantCartan k` is the sum of the simple Cartan vectors over vertex orbit
+{lean}`k`. -/
 theorem invariantCartan_eq_sum (k : Fin 2) :
     invariantCartan k =
       ∑ i : Fin 4 with vertexOrbit i = k,
@@ -245,16 +254,17 @@ private theorem monodromy_fixedBasisRep (j : Fin 2 ⊕ (Bool × Fin 6)) :
     rw [Equiv.Perm.monodromy_sumCongr_inr]
     exact monodromy_root_eq_one negative (representative o)
 
-/-- `TauCeti.D4Triality.orbitSign` as a unit. -/
+/-- {name}`TauCeti.D4Triality.orbitSign` as a unit. -/
 private def orbitSignUnit (o : Fin 6) : ℤˣ :=
   ⟨orbitSign o, orbitSign o, orbitSign_mul_self o, orbitSign_mul_self o⟩
 
 private theorem coe_orbitSignUnit (o : Fin 6) : (orbitSignUnit o : ℤ) = orbitSign o := rfl
 
-/-- **The concrete fourteen-element integral basis of the `D₄` triality fixed Lie subring**,
-sending `.inl k` to the Cartan orbit sum `invariantCartan k` (`k : Fin 2`) and
-`.inr (negative, o)` to the signed root orbit sum `invariantRoot negative o`
-(`negative : Bool`, `o : Fin 6`). -/
+/-- *The concrete fourteen-element integral basis of the $`D_4` triality fixed Lie subring*, sending
+{name}`Sum.inl` $`k` to the Cartan orbit sum {forward_lean}`invariantCartan k` ($`k` in
+{lean}`Fin 2`) and {name}`Sum.inr` $`(\mathrm{negative}, o)` to the signed root orbit sum
+{lean}`fun (negative : Bool) (o : Fin 6) => invariantRoot negative o` ($`\mathrm{negative}` in
+{lean}`Bool`, $`o` in {lean}`Fin 6`). -/
 noncomputable def fixedBasis :
     Module.Basis (Fin 2 ⊕ (Bool × Fin 6)) ℤ trialityLieEquiv.toLieHom.fixedSubalgebra :=
   (((ShellLieAlgebra.basis (CartanMatrix.D 4)).fixedBasisSignedPerm
@@ -274,8 +284,8 @@ private theorem coe_ofEq_toSubmodule_fixedSubalgebra_symm
         ShellLieAlgebra (CartanMatrix.D 4)) = v := by
   rw [LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply]
 
-/-- Coordinate of a fixed vector at Cartan orbit `k` is its ambient Cartan coordinate at
-`vertexRepresentative k`. -/
+/-- Coordinate of a fixed vector at Cartan orbit {lean}`k` is its ambient Cartan coordinate at
+{lean}`vertexRepresentative k`. -/
 @[simp]
 theorem fixedBasis_repr_inl (v : trialityLieEquiv.toLieHom.fixedSubalgebra) (k : Fin 2) :
     fixedBasis.repr v (.inl k) =
@@ -283,8 +293,8 @@ theorem fixedBasis_repr_inl (v : trialityLieEquiv.toLieHom.fixedSubalgebra) (k :
   simp [fixedBasis, fixedBasisRep, coe_ofEq_toSubmodule_fixedSubalgebra_symm v,
     Module.Basis.repr_unitsSMul]
 
-/-- Coordinate of a fixed vector at signed root orbit `(negative, o)` is `orbitSign o` times its
-ambient root coordinate at `root negative (representative o)`. -/
+/-- Coordinate of a fixed vector at signed root orbit {lean}`(negative, o)` is {lean}`orbitSign o`
+times its ambient root coordinate at {lean}`root negative (representative o)`. -/
 @[simp]
 theorem fixedBasis_repr_inr (v : trialityLieEquiv.toLieHom.fixedSubalgebra)
     (negative : Bool) (o : Fin 6) :
@@ -324,7 +334,7 @@ theorem coe_fixedBasis_inr (negative : Bool) (o : Fin 6) :
       orbitCoeff_representative, eq_comm (a := o')]
     split_ifs <;> simp_all
 
-/-- The integral fixed Lie subring of `D₄` triality has rank `14`. -/
+/-- The integral fixed Lie subring of $`D_4` triality has rank $`14`. -/
 theorem finrank_fixedSubalgebra :
     Module.finrank ℤ trialityLieEquiv.toLieHom.fixedSubalgebra = 14 := by
   rw [Module.finrank_eq_card_basis fixedBasis]
@@ -332,8 +342,9 @@ theorem finrank_fixedSubalgebra :
 
 /-! ### Unconditional scalar extension of the fixed Lie subalgebra -/
 
-/-- Canonical scalar-extension `ℤ`-Lie homomorphism from the integral `D₄` triality-fixed Lie
-subring to the fixed Lie subalgebra after scalar extension to `A`, sending `v` to `1 ⊗ₜ[ℤ] v`. -/
+/-- Canonical scalar-extension $`\mathbb{Z}`-Lie homomorphism from the integral $`D_4`
+triality-fixed Lie subring to the fixed Lie subalgebra after scalar extension to {lean}`A`, sending
+$`v` to {lean}`fun v : trialityLieEquiv.toLieHom.fixedSubalgebra => (1 : A) ⊗ₜ[ℤ] v`. -/
 noncomputable def toFixedSubalgebraBaseChange (A : Type*) [CommRing A] :
     trialityLieEquiv.toLieHom.fixedSubalgebra →ₗ⁅ℤ⁆
       (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra :=
@@ -348,16 +359,17 @@ theorem coe_toFixedSubalgebraBaseChange (A : Type*) [CommRing A]
       1 ⊗ₜ[ℤ] (v : ShellLieAlgebra (CartanMatrix.D 4)) :=
   ShellLieAlgebra.coe_toFixedSubalgebraBaseChange trialityPermD4 reindex_cartanMatrix A v
 
-/-- Over every commutative ring `A`, `toFixedSubalgebraBaseChange A` exhibits the triality-fixed
-Lie subalgebra after scalar extension as the base change of the integral fixed Lie subring. -/
+/-- Over every commutative ring {lean}`A`, {lean}`toFixedSubalgebraBaseChange A` exhibits the
+triality-fixed Lie subalgebra after scalar extension as the base change of the integral fixed Lie
+subring. -/
 theorem isBaseChange_toFixedSubalgebraBaseChange (A : Type*) [CommRing A] :
     IsBaseChange A (toFixedSubalgebraBaseChange A).toLinearMap :=
   ShellLieAlgebra.isBaseChange_toFixedSubalgebraBaseChange
     trialityPermD4 reindex_cartanMatrix A (Or.inl inferInstance)
 
-/-- Over every commutative ring `A`, the scalar extension of the integral triality-fixed Lie
-subring maps isomorphically as an `A`-Lie algebra onto the fixed Lie subalgebra of the
-scalar-extended triality automorphism, with no flatness or `2`-torsion hypothesis. -/
+/-- Over every commutative ring {lean}`A`, the scalar extension of the integral triality-fixed Lie
+subring maps isomorphically as an {lean}`A`-Lie algebra onto the fixed Lie subalgebra of the
+scalar-extended triality automorphism, with no flatness or $`2`-torsion hypothesis. -/
 noncomputable def fixedSubalgebraBaseChangeLieEquiv (A : Type*) [CommRing A] :
     A ⊗[ℤ] trialityLieEquiv.toLieHom.fixedSubalgebra ≃ₗ⁅A⁆
       (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra :=
@@ -381,8 +393,8 @@ theorem coe_fixedSubalgebraBaseChangeLieEquiv_tmul (A : Type*) [CommRing A] (a :
   ShellLieAlgebra.coe_fixedSubalgebraBaseChangeLieEquiv_tmul
     trialityPermD4 reindex_cartanMatrix A (Or.inl inferInstance) a v
 
-/-- Explicit fourteen-element `A`-basis of the triality-fixed Lie subalgebra after extension of
-scalars to any commutative ring `A`. -/
+/-- Explicit fourteen-element {lean}`A`-basis of the triality-fixed Lie subalgebra after extension
+of scalars to any commutative ring {lean}`A`. -/
 noncomputable def fixedSubalgebraBaseChangeBasis (A : Type*) [CommRing A] :
     Module.Basis (Fin 2 ⊕ (Bool × Fin 6)) A
       (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra :=
@@ -431,8 +443,9 @@ theorem coe_fixedSubalgebraBaseChangeBasis_inr (A : Type*) [CommRing A]
       1 ⊗ₜ[ℤ] invariantRoot negative o := by
   simp [fixedSubalgebraBaseChangeBasis]
 
-/-- Over any commutative ring `A`, the structure constants of `fixedSubalgebraBaseChangeBasis A`
-are the integer casts of the integral structure constants of `fixedBasis`. -/
+/-- Over any commutative ring {lean}`A`, the structure constants of
+{lean}`fixedSubalgebraBaseChangeBasis A` are the integer casts of the integral structure constants
+of {name}`fixedBasis`. -/
 @[simp]
 theorem fixedSubalgebraBaseChangeBasis_repr_lie (A : Type*) [CommRing A]
     (i j l : Fin 2 ⊕ (Bool × Fin 6)) :
@@ -442,7 +455,7 @@ theorem fixedSubalgebraBaseChangeBasis_repr_lie (A : Type*) [CommRing A]
   simp [fixedSubalgebraBaseChangeBasis_apply, ← LieEquiv.map_lie]
 
 /-- A scalar-multiple bracket relation between two integral fixed-basis elements transfers to
-`fixedSubalgebraBaseChangeBasis A` over any commutative ring `A`. -/
+{lean}`fixedSubalgebraBaseChangeBasis A` over any commutative ring {lean}`A`. -/
 theorem lie_fixedSubalgebraBaseChangeBasis_of_lie_fixedBasis (A : Type*) [CommRing A]
     {i j m : Fin 2 ⊕ (Bool × Fin 6)} {c : ℤ}
     (h : ⁅fixedBasis i, fixedBasis j⁆ = c • fixedBasis m) :
@@ -451,8 +464,8 @@ theorem lie_fixedSubalgebraBaseChangeBasis_of_lie_fixedBasis (A : Type*) [CommRi
   refine (fixedSubalgebraBaseChangeBasis A).repr.injective (Finsupp.ext fun l ↦ ?_)
   simp [h, Finsupp.single_apply]
 
-/-- Over any commutative ring satisfying `StrongRankCondition`, the triality-fixed Lie subalgebra
-has rank `14`. -/
+/-- Over any commutative ring satisfying {name}`StrongRankCondition`, the triality-fixed Lie
+subalgebra has rank $`14`. -/
 theorem finrank_fixedSubalgebraBaseChange (A : Type*) [CommRing A] [StrongRankCondition A] :
     Module.finrank A (LieEquiv.baseChange A trialityLieEquiv).toLieHom.fixedSubalgebra = 14 := by
   rw [Module.finrank_eq_card_basis (fixedSubalgebraBaseChangeBasis A)]

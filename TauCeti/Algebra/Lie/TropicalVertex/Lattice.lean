@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.Lie.TropicalVertex.Basic
 public import TauCeti.LinearAlgebra.Dual.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Integral tangent characters of the tropical vertex Lie algebra
 
-For a finite projective lattice and coefficients flat over `ℤ`, such as a `ℚ`-algebra, extending
-the integral annihilator of a tangent vector recovers its coefficient-valued tangent characters.
-This identifies the character module of a positive homogeneous piece with the tensor product
-of its integral tangent characters and the coefficient algebra. It includes the zero vector,
-whose annihilator is the entire dual lattice.
+For a finite projective lattice and coefficients flat over $`\mathbb{Z}`, such as a
+$`\mathbb{Q}`-algebra, extending the integral annihilator of a tangent vector recovers its
+coefficient-valued tangent characters. This identifies the character module of a positive
+homogeneous piece with the tensor product of its integral tangent characters and the coefficient
+algebra. It includes the zero vector, whose annihilator is the entire dual lattice.
 -/
 
 public section

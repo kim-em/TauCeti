@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import TauCeti.Algebra.Lie.LowerCentralSeries
 public import TauCeti.LinearAlgebra.Submodule.OppositeFiltration
 
+set_option doc.verso true
+
 /-!
 # A normalizer and the opposite filtration
 
@@ -17,7 +19,7 @@ theorem gives a depth at which the lower central series vanishes. The argument
 applies at any such depth. Each element of the Lie
 algebra takes a layer into the next layer. A map that normalizes the Lie algebra
 preserves every layer. If the difference of that map from the identity maps each complement
-`C (k + 1)` of the next term into the complement `C k` of the current term,
+$`C(k + 1)` of the next term into the complement $`C(k)` of the current term,
 the map is the identity.
 
 For a split action with distinct weights on the successive quotients, this is the
@@ -40,7 +42,7 @@ namespace LieModule
 
 variable (L : Type*) [LieRing L]
 
-/-- If the lower central series vanishes at depth `d`, an intertwining map is
+/-- If the lower central series vanishes at depth {lean}`d`, an intertwining map is
 the identity when its difference from the identity lowers the complements. -/
 theorem eq_id_of_lowerCentralSeries_eq_bot_of_intertwines [LieAlgebra K L] [LieRingModule L V]
     [LieModule K L V] {d : ℕ} (hd : lowerCentralSeries K L V d = ⊥)
@@ -58,9 +60,10 @@ namespace LieSubalgebra
 
 variable (L : LieSubalgebra K (Module.End K V))
 
-/-- Suppose the lower central series vanishes at depth `d`. If `g ∘ x = y ∘ g` for
-each `x ∈ L` and some `y ∈ L`, and `g - 1` lowers the complements, then `g` is the identity.
-For Noetherian `V` with each operator in `L` nilpotent, Engel's theorem gives such a depth. -/
+/-- Suppose the lower central series vanishes at depth {lean}`d`. If $`g \circ x = y \circ g` for
+each $`x \in L` and some $`y \in L`, and $`g - 1` lowers the complements, then {lean}`g` is the
+identity. For Noetherian {lean}`V` with each operator in {lean}`L` nilpotent, Engel's theorem gives
+such a depth. -/
 theorem eq_id_of_lowerCentralSeries_eq_bot_of_intertwines {d : ℕ}
     (hd : LieModule.lowerCentralSeries K L V d = ⊥) {C : ℕ → Submodule K V}
     (hc : ∀ k ≤ d, IsCompl (LieModule.lowerCentralSeries K L V k).toSubmodule (C k))

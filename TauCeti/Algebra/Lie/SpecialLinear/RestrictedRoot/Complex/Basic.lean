@@ -10,47 +10,57 @@ public import TauCeti.Algebra.Lie.CartanInvolution.RestrictedRoot.Basic
 public import TauCeti.Algebra.Lie.GeneralLinear.DiagonalCartan
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricted roots of `𝔰𝔩_n(ℂ)` viewed as a real Lie algebra
+# Restricted roots of $`\mathfrak{sl}_n(\mathbb{C})` viewed as a real Lie algebra
 
-On `𝔰𝔩_n(ℂ)` viewed as a real Lie algebra (`TauCeti.slComplexReal`), with the Cartan involution
-`θ X = -Xᴴ` (`TauCeti.isCartanInvolution_slComplexNegConjTranspose`), the real trace-zero
-diagonal matrices `𝔞` (`TauCeti.slComplexRealDiagonal`) form a maximal abelian subspace of the
-`-1`-eigenspace `𝔭` (the Hermitian matrices). For `H ∈ 𝔞` the bracket `[H, X]` has `(k, l)` entry
-`(H k k - H l l) X k l`, so:
+On $`\mathfrak{sl}_n(\mathbb{C})` viewed as a real Lie algebra ({name}`TauCeti.slComplexReal`), with
+the Cartan involution $`\theta(X) = -X^{H}`
+({name}`TauCeti.isCartanInvolution_slComplexNegConjTranspose`), the real trace-zero diagonal
+matrices $`\mathfrak{a}` ({forward}`TauCeti.slComplexRealDiagonal`) form a maximal abelian subspace
+of the $`-1`-eigenspace $`\mathfrak{p}` (the Hermitian matrices). For $`H \in \mathfrak{a}` the
+bracket $`[H, X]` has $`(k, l)` entry $`(H(k, k) - H(l, l)) X(k, l)`, so:
 
-* the centralizer `𝔤_0` of `𝔞` is the complex trace-zero diagonal matrices, and
-  `𝔪 = 𝔤_0 ∩ 𝔨` is `i𝔞`, the imaginary trace-zero diagonal matrices;
-* the restricted roots are the functionals `e_i - e_j : H ↦ H i i - H j j` for `i ≠ j`;
-* the restricted root space of `e_i - e_j` is the complex line `ℂ E_ij`, of real dimension `2`.
+* the centralizer $`\mathfrak{g}_0` of $`\mathfrak{a}` is the complex trace-zero diagonal matrices,
+  and $`\mathfrak{m} = \mathfrak{g}_0 \cap \mathfrak{k}` is $`i\mathfrak{a}`, the imaginary
+  trace-zero diagonal matrices;
+* the restricted roots are the functionals $`e_i - e_j : H \mapsto H i i - H j j` for $`i \ne j`;
+* the restricted root space of $`e_i - e_j` is the complex line $`\mathbb{C} E_{ij}`, of real
+  dimension $`2`.
 
-So the restricted root system of `𝔰𝔩_n(ℂ)` as a real Lie algebra has the same roots as that of
-`𝔰𝔩_n(ℝ)` (`TauCeti.mem_restrictedRoots_specialLinearDiagonal_iff`), with all multiplicities `2`
-and `𝔪 = i𝔞`.
+So the restricted root system of $`\mathfrak{sl}_n(\mathbb{C})` as a real Lie algebra has the same
+roots as that of $`\mathfrak{sl}_n(\mathbb{R})`
+({name (scope := "TauCeti.Algebra.Lie.SpecialLinear.RestrictedRoot.Basic")}`TauCeti.mem_restrictedRoots_specialLinearDiagonal_iff`),
+with all multiplicities $`2` and $`\mathfrak{m} = i\mathfrak{a}`.
 
 ## Main definitions
 
-* `TauCeti.slComplexRealDiagonal`: the real trace-zero diagonal matrices in `𝔰𝔩_n(ℂ)`.
-* `TauCeti.slComplexRealDiagonalSubalgebra`: the same, as a Lie subalgebra.
-* `TauCeti.slComplexRestrictedRoot`: the functional `e_i - e_j` on them.
+* {forward}`TauCeti.slComplexRealDiagonal`: the real trace-zero diagonal matrices in
+  $`\mathfrak{sl}_n(\mathbb{C})`.
+* {forward}`TauCeti.slComplexRealDiagonalSubalgebra`: the same, as a Lie subalgebra.
+* {forward}`TauCeti.slComplexRestrictedRoot`: the functional $`e_i - e_j` on them.
 
 ## Main results
 
-* `TauCeti.isMaximalAbelianInP_slComplexRealDiagonal`: `𝔞` is maximal abelian in `𝔭`.
-* `TauCeti.mem_restrictedRootSpace_zero_slComplexRealDiagonal_iff`: `𝔤_0` is the diagonal
-  matrices.
-* `TauCeti.mem_restrictedRootSpace_zero_inf_fixedSubalgebra_slComplexRealDiagonal_iff`:
-  `𝔪 = i𝔞`.
-* `TauCeti.mem_restrictedRoots_slComplexRealDiagonal_iff`: the restricted roots are the
-  `e_i - e_j` with `i ≠ j`.
-* `TauCeti.mem_restrictedRootSpace_slComplexRestrictedRoot_iff`: the root space of `e_i - e_j`
-  consists of the matrices supported at `(i, j)`.
-* `TauCeti.finrank_restrictedRootSpace_slComplexRestrictedRoot`: its real dimension is `2`.
+* {forward}`TauCeti.isMaximalAbelianInP_slComplexRealDiagonal`: $`\mathfrak{a}` is maximal abelian
+  in $`\mathfrak{p}`.
+* {forward}`TauCeti.mem_restrictedRootSpace_zero_slComplexRealDiagonal_iff`: $`\mathfrak{g}_0` is
+  the diagonal matrices.
+* {forward}`TauCeti.mem_restrictedRootSpace_zero_inf_fixedSubalgebra_slComplexRealDiagonal_iff`:
+  $`\mathfrak{m} = i\mathfrak{a}`.
+* {forward}`TauCeti.mem_restrictedRoots_slComplexRealDiagonal_iff`: the restricted roots are the
+  $`e_i - e_j` with $`i \ne j`.
+* {forward}`TauCeti.mem_restrictedRootSpace_slComplexRestrictedRoot_iff`: the root space of
+  $`e_i - e_j` consists of the matrices supported at $`(i, j)`.
+* {forward}`TauCeti.finrank_restrictedRootSpace_slComplexRestrictedRoot`: its real dimension is
+  $`2`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Chapter VI, §4.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Chapter VI, §4.
 -/
 
 public section
@@ -64,9 +74,9 @@ namespace TauCeti
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 variable (n) in
-/-- The real trace-zero diagonal matrices, as a real subspace of `𝔰𝔩_n(ℂ)` viewed as a real Lie
-algebra: a maximal abelian subspace of the Hermitian matrices
-(`TauCeti.isMaximalAbelianInP_slComplexRealDiagonal`). -/
+/-- The real trace-zero diagonal matrices, as a real subspace of $`\mathfrak{sl}_n(\mathbb{C})`
+viewed as a real Lie algebra: a maximal abelian subspace of the Hermitian matrices
+({forward}`TauCeti.isMaximalAbelianInP_slComplexRealDiagonal`). -/
 def slComplexRealDiagonal :
     Submodule ℝ (slComplexReal n) where
   carrier := {X | (X : Matrix n n ℂ).IsDiag ∧ ∀ k, ((X : Matrix n n ℂ) k k).im = 0}
@@ -80,13 +90,14 @@ theorem mem_slComplexRealDiagonal {X : slComplexReal n} :
       (X : Matrix n n ℂ).IsDiag ∧ ∀ k, ((X : Matrix n n ℂ) k k).im = 0 :=
   Iff.rfl
 
-/-- The diagonal entries of an element of `𝔞` are real. -/
+/-- The diagonal entries of an element of $`\mathfrak{a}` are real. -/
 theorem ofReal_re_apply_self_of_mem_slComplexRealDiagonal
     {X : slComplexReal n} (hX : X ∈ slComplexRealDiagonal n)
     (k : n) : (((X : Matrix n n ℂ) k k).re : ℂ) = (X : Matrix n n ℂ) k k :=
   Complex.ext rfl (by simp [hX.2 k])
 
-/-- For `H ∈ 𝔞`, the bracket `[H, X]` has `(k, l)` entry `(H k k - H l l) X k l`. -/
+/-- For $`H \in \mathfrak{a}`, the bracket $`[H, X]` has $`(k, l)` entry
+$`(H(k, k) - H(l, l)) X(k, l)`. -/
 theorem coe_lie_apply_of_mem_slComplexRealDiagonal
     {H : slComplexReal n} (hH : H ∈ slComplexRealDiagonal n)
     (X : slComplexReal n) (k l : n) :
@@ -99,9 +110,9 @@ theorem coe_lie_apply_of_mem_slComplexRealDiagonal
     ofReal_re_apply_self_of_mem_slComplexRealDiagonal hH]
 
 variable (n) in
-/-- The functional `e_i - e_j : H ↦ H i i - H j j` on the real trace-zero diagonal matrices. Over
-`𝔰𝔩_n(ℂ)` viewed as real it is a restricted root exactly when `i ≠ j`
-(`TauCeti.mem_restrictedRoots_slComplexRealDiagonal_iff`). -/
+/-- The functional $`e_i - e_j : H \mapsto H i i - H j j` on the real trace-zero diagonal matrices.
+Over $`\mathfrak{sl}_n(\mathbb{C})` viewed as real it is a restricted root exactly when $`i \ne j`
+({forward}`TauCeti.mem_restrictedRoots_slComplexRealDiagonal_iff`). -/
 noncomputable def slComplexRestrictedRoot (i j : n) : Dual ℝ (slComplexRealDiagonal n) :=
   Complex.reLm ∘ₗ (entryLinearMap ℝ ℂ i i - entryLinearMap ℝ ℂ j j) ∘ₗ
     (slComplexReal n).incl.toLinearMap ∘ₗ (slComplexRealDiagonal n).subtype
@@ -113,24 +124,25 @@ theorem slComplexRestrictedRoot_apply (i j : n) (H : slComplexRealDiagonal n) :
         (((H : slComplexReal n) : Matrix n n ℂ) j j).re :=
   (rfl)
 
-/-- `e_k - e_k = 0`. -/
+/-- $`e_k - e_k = 0`. -/
 @[simp]
 theorem slComplexRestrictedRoot_self (k : n) : slComplexRestrictedRoot n k k = 0 :=
   LinearMap.ext fun H ↦ by simp
 
-/-- `-(e_i - e_j) = e_j - e_i`. -/
+/-- $`-(e_i - e_j) = e_j - e_i`. -/
 @[simp]
 theorem neg_slComplexRestrictedRoot (i j : n) :
     -slComplexRestrictedRoot n i j = slComplexRestrictedRoot n j i :=
   LinearMap.ext fun H ↦ by simp
 
-/-- `(e_i - e_k) - (e_j - e_k) = e_i - e_j`. -/
+/-- $`(e_i - e_k) - (e_j - e_k) = e_i - e_j`. -/
 theorem slComplexRestrictedRoot_sub_slComplexRestrictedRoot (i j k : n) :
     slComplexRestrictedRoot n i k - slComplexRestrictedRoot n j k = slComplexRestrictedRoot n i j :=
   LinearMap.ext fun H ↦ by simp
 
 variable (n) in
-/-- The element `E_kk - E_ll` of `𝔞`, used to separate the functionals `e_i - e_j`. -/
+/-- The element $`E_{kk} - E_{ll}` of $`\mathfrak{a}`, used to separate the functionals
+$`e_i - e_j`. -/
 noncomputable def slComplexRealDiagonalSingleSubSingle (k l : n) : slComplexRealDiagonal n :=
   ⟨⟨single k k 1 - single l l 1, mem_slComplexReal_iff.mpr (by simp)⟩,
     ⟨fun i j hij ↦ by
@@ -151,7 +163,7 @@ theorem slComplexRestrictedRoot_slComplexRealDiagonalSingleSubSingle (i j k l : 
     Matrix.sub_apply, Matrix.single_apply]
   split_ifs <;> simp_all
 
-/-- `e_i - e_j ≠ 0` for `i ≠ j`: it takes the value `2` at `E_ii - E_jj`. -/
+/-- $`e_i - e_j \ne 0` for $`i \ne j`: it takes the value $`2` at $`E_{ii} - E_{jj}`. -/
 theorem slComplexRestrictedRoot_ne_zero {i j : n} (hij : i ≠ j) :
     slComplexRestrictedRoot n i j ≠ 0 := by
   intro h
@@ -159,7 +171,8 @@ theorem slComplexRestrictedRoot_ne_zero {i j : n} (hij : i ≠ j) :
   rw [slComplexRestrictedRoot_slComplexRealDiagonalSingleSubSingle, LinearMap.zero_apply] at this
   simp [hij, hij.symm] at this
 
-/-- `X ∈ 𝔤_μ` exactly when `(H k k - H l l - μ H) X k l = 0` for every `H ∈ 𝔞` and every entry. -/
+/-- $`X \in \mathfrak{g}_{\mu}` exactly when $`(H k k - H l l - \mu H) X k l = 0` for every
+$`H \in \mathfrak{a}` and every entry. -/
 theorem mem_restrictedRootSpace_slComplexRealDiagonal_iff {μ : Dual ℝ (slComplexRealDiagonal n)}
     {X : slComplexReal n} :
     X ∈ (slComplexRealDiagonal n).restrictedRootSpace μ ↔
@@ -179,7 +192,7 @@ theorem mem_restrictedRootSpace_slComplexRealDiagonal_iff {μ : Dual ℝ (slComp
       Matrix.smul_apply, Complex.real_smul] at this ⊢
     linear_combination this
 
-/-- **The centralizer `𝔤_0` of `𝔞` is the diagonal matrices.** -/
+/-- *The centralizer $`\mathfrak{g}_0` of $`\mathfrak{a}` is the diagonal matrices.* -/
 theorem mem_restrictedRootSpace_zero_slComplexRealDiagonal_iff
     {X : slComplexReal n} :
     X ∈ (slComplexRealDiagonal n).restrictedRootSpace 0 ↔ (X : Matrix n n ℂ).IsDiag := by
@@ -193,7 +206,8 @@ theorem mem_restrictedRootSpace_zero_slComplexRealDiagonal_iff
     · simp [hkl]
     · rw [h hkl, mul_zero]
 
-/-- `𝔞` lies in the `-1`-eigenspace `𝔭` of `X ↦ -Xᴴ`: real diagonal matrices are Hermitian. -/
+/-- $`\mathfrak{a}` lies in the $`-1`-eigenspace $`\mathfrak{p}` of $`X \mapsto -X^{H}`: real
+diagonal matrices are Hermitian. -/
 theorem slComplexRealDiagonal_le_cartanP :
     slComplexRealDiagonal n ≤
       (slComplexNegConjTranspose n).cartanP := fun X hX ↦ by
@@ -204,7 +218,7 @@ theorem slComplexRealDiagonal_le_cartanP :
     simp [Complex.conj_eq_iff_im, hX.2 k]
   · simp [hX.1 hkl, hX.1 (Ne.symm hkl)]
 
-/-- **The real trace-zero diagonal matrices are a maximal abelian subspace of `𝔭`.** -/
+/-- *The real trace-zero diagonal matrices are a maximal abelian subspace of $`\mathfrak{p}`.* -/
 theorem isMaximalAbelianInP_slComplexRealDiagonal :
     (slComplexNegConjTranspose n).IsMaximalAbelianInP
       (slComplexRealDiagonal n) := by
@@ -219,9 +233,9 @@ theorem isMaximalAbelianInP_slComplexRealDiagonal :
     ((LieSubalgebra.mem_cartanP_restrictNegConjTranspose_iff _ _).mp (h𝔟 hY)) k) k
 
 variable (n) in
-/-- The real trace-zero diagonal matrices in `𝔰𝔩_n(ℂ)` viewed as real, as a Lie subalgebra (it
-is abelian). Its underlying subspace is `TauCeti.slComplexRealDiagonal`
-(`TauCeti.slComplexRealDiagonalSubalgebra_toSubmodule`). -/
+/-- The real trace-zero diagonal matrices in $`\mathfrak{sl}_n(\mathbb{C})` viewed as real, as a Lie
+subalgebra (it is abelian). Its underlying subspace is {name}`TauCeti.slComplexRealDiagonal`
+({forward}`TauCeti.slComplexRealDiagonalSubalgebra_toSubmodule`). -/
 def slComplexRealDiagonalSubalgebra : LieSubalgebra ℝ (slComplexReal n) :=
   { slComplexRealDiagonal n with
     lie_mem' := fun hX hY ↦ by
@@ -229,22 +243,23 @@ def slComplexRealDiagonalSubalgebra : LieSubalgebra ℝ (slComplexReal n) :=
       exact (slComplexRealDiagonal n).zero_mem }
 
 variable (n) in
-/-- The Lie subalgebra `TauCeti.slComplexRealDiagonalSubalgebra` has underlying subspace
-`TauCeti.slComplexRealDiagonal`. -/
+/-- The Lie subalgebra {name}`TauCeti.slComplexRealDiagonalSubalgebra` has underlying subspace
+{name}`TauCeti.slComplexRealDiagonal`. -/
 @[simp]
 theorem slComplexRealDiagonalSubalgebra_toSubmodule :
     (slComplexRealDiagonalSubalgebra n).toSubmodule = slComplexRealDiagonal n :=
   (rfl)
 
-/-- Membership in `TauCeti.slComplexRealDiagonalSubalgebra` is membership in its underlying
-subspace `TauCeti.slComplexRealDiagonal`. -/
+/-- Membership in {name}`TauCeti.slComplexRealDiagonalSubalgebra` is membership in its underlying
+subspace {name}`TauCeti.slComplexRealDiagonal`. -/
 @[simp]
 theorem mem_slComplexRealDiagonalSubalgebra {X : slComplexReal n} :
     X ∈ slComplexRealDiagonalSubalgebra n ↔ X ∈ slComplexRealDiagonal n :=
   Iff.rfl
 
-/-- **`𝔪 = i𝔞`**: an element of the fixed subalgebra `𝔨` (the skew-Hermitian matrices) centralizes
-`𝔞` exactly when it is `i` times an element of `𝔞`. -/
+/-- *$`\mathfrak{m} = i\mathfrak{a}`*: an element of the fixed subalgebra $`\mathfrak{k}` (the
+skew-Hermitian matrices) centralizes $`\mathfrak{a}` exactly when it is $`i` times an element of
+$`\mathfrak{a}`. -/
 theorem mem_restrictedRootSpace_zero_inf_fixedSubalgebra_slComplexRealDiagonal_iff
     {X : slComplexReal n} :
     X ∈ (slComplexRealDiagonal n).restrictedRootSpace 0 ⊓
@@ -270,13 +285,13 @@ theorem mem_restrictedRootSpace_zero_inf_fixedSubalgebra_slComplexRealDiagonal_i
         (slComplexRealDiagonal_le_cartanP hH)]
     simp
 
-/-- The matrix unit `E_ij` (`i ≠ j`) lies in `𝔰𝔩_n(ℂ)` viewed as real. -/
+/-- The matrix unit $`E_{ij}` ($`i \ne j`) lies in $`\mathfrak{sl}_n(\mathbb{C})` viewed as real. -/
 theorem single_mem_slComplexReal {i j : n} (hij : i ≠ j) (c : ℂ) :
     single i j c ∈ slComplexReal n :=
   mem_slComplexReal_iff.mpr (by simp [hij])
 
-/-- The functionals `e_k - e_l` and `e_i - e_j` with `i ≠ j` coincide exactly when
-`(k, l) = (i, j)`. -/
+/-- The functionals $`e_k - e_l` and $`e_i - e_j` with $`i \ne j` coincide exactly when
+$`(k, l) = (i, j)`. -/
 @[simp]
 theorem slComplexRestrictedRoot_inj {i j k l : n} (hij : i ≠ j) :
     slComplexRestrictedRoot n k l = slComplexRestrictedRoot n i j ↔ k = i ∧ l = j := by
@@ -287,7 +302,7 @@ theorem slComplexRestrictedRoot_inj {i j k l : n} (hij : i ≠ j) :
   simp only [hij, Ne.symm hij, ↓reduceIte] at this
   grind
 
-/-- A nonzero `(k, l)` entry of `X ∈ 𝔤_μ` forces `μ = e_k - e_l`. -/
+/-- A nonzero $`(k, l)` entry of $`X \in \mathfrak{g}_{\mu}` forces $`\mu = e_k - e_l`. -/
 theorem eq_slComplexRestrictedRoot_of_mem_restrictedRootSpace
     {μ : Dual ℝ (slComplexRealDiagonal n)} {X : slComplexReal n}
     (hX : X ∈ (slComplexRealDiagonal n).restrictedRootSpace μ) {k l : n}
@@ -298,7 +313,7 @@ theorem eq_slComplexRestrictedRoot_of_mem_restrictedRootSpace
     rw [Complex.ofReal_eq_zero, sub_eq_zero] at this
     exact this.symm
 
-/-- **The restricted root space of `e_i - e_j` consists of the matrices supported at `(i, j)`.** -/
+/-- *The restricted root space of $`e_i - e_j` consists of the matrices supported at $`(i, j)`.* -/
 theorem mem_restrictedRootSpace_slComplexRestrictedRoot_iff {i j : n} (hij : i ≠ j)
     {X : slComplexReal n} :
     X ∈ (slComplexRealDiagonal n).restrictedRootSpace (slComplexRestrictedRoot n i j) ↔
@@ -320,7 +335,8 @@ theorem mem_restrictedRootSpace_slComplexRestrictedRoot_iff {i j : n} (hij : i �
     · simp [hkl.1, hkl.2]
     · rw [mul_zero]
 
-/-- **The restricted roots of `𝔰𝔩_n(ℂ)` viewed as real are the `e_i - e_j` with `i ≠ j`.** -/
+/-- *The restricted roots of $`\mathfrak{sl}_n(\mathbb{C})` viewed as real are the $`e_i - e_j` with
+$`i \ne j`.* -/
 theorem mem_restrictedRoots_slComplexRealDiagonal_iff {μ : Dual ℝ (slComplexRealDiagonal n)} :
     μ ∈ (slComplexRealDiagonal n).restrictedRoots ↔
       ∃ i j, i ≠ j ∧ μ = slComplexRestrictedRoot n i j := by
@@ -342,8 +358,8 @@ theorem mem_restrictedRoots_slComplexRealDiagonal_iff {μ : Dual ℝ (slComplexR
     · have := congrFun (congrFun (congrArg Subtype.val h) i) j
       simp at this
 
-/-- The restricted root space of `e_i - e_j` is linearly equivalent to `ℂ`, through the `(i, j)`
-entry. -/
+/-- The restricted root space of $`e_i - e_j` is linearly equivalent to $`\mathbb{C}`, through the
+$`(i, j)` entry. -/
 noncomputable def restrictedRootSpaceSlComplexEquiv {i j : n} (hij : i ≠ j) :
     (slComplexRealDiagonal n).restrictedRootSpace (slComplexRestrictedRoot n i j) ≃ₗ[ℝ] ℂ where
   toFun X := ((X : slComplexReal n) : Matrix n n ℂ) i j
@@ -367,7 +383,7 @@ theorem coe_restrictedRootSpaceSlComplexEquiv_symm_apply {i j : n} (hij : i ≠ 
       single i j c :=
   (rfl)
 
-/-- **Multiplicity two**: the restricted root space of `e_i - e_j` has real dimension `2`. -/
+/-- *Multiplicity two*: the restricted root space of $`e_i - e_j` has real dimension $`2`. -/
 theorem finrank_restrictedRootSpace_slComplexRestrictedRoot {i j : n} (hij : i ≠ j) :
     finrank ℝ ((slComplexRealDiagonal n).restrictedRootSpace (slComplexRestrictedRoot n i j)) = 2 :=
   (restrictedRootSpaceSlComplexEquiv hij).finrank_eq.trans Complex.finrank_real_complex

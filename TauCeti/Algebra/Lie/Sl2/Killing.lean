@@ -13,29 +13,35 @@ public import TauCeti.Algebra.Lie.Sl2.DiagonalCartan
 public import TauCeti.Algebra.Lie.Weights.InvariantForm
 
 import TauCeti.Algebra.Lie.SpecialLinear.Killing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Killing form of `sl₂`
+# The Killing form of $`sl_2`
 
-The Killing form of `sl (Fin 2) R` is four times the trace form of the standard representation, so
-on the standard basis `e = E₀₁`, `f = E₁₀`, `h = E₀₀ - E₁₁` its nonzero values are `κ(e, f) = 4` and
-`κ(h, h) = 8`. Over a field of characteristic zero the basis dual to `(e, f, h)` is therefore
-`(f / 4, e / 4, h / 8)`; this fixes the normalization of the Casimir element of `sl₂`. On the
-diagonal Cartan, the Killing form identifies `h` with the weight `8`, so in the coordinate
-`t = λ(h)` the invariant form on weights is `⟨s, t⟩ = s t / 8`.
+The Killing form of $`\operatorname{sl}(\operatorname{Fin}(2), R)` is four times the trace form of
+the standard representation, so on the standard basis $`e = E_{01}`, $`f = E_{10}`,
+$`h = E_{00} - E_{11}` its nonzero values are $`\kappa(e, f) = 4` and $`\kappa(h, h) = 8`. Over a
+field of characteristic zero the basis dual to $`(e, f, h)` is therefore $`(f / 4, e / 4, h / 8)`;
+this fixes the normalization of the Casimir element of $`sl_2`. On the diagonal Cartan, the Killing
+form identifies $`h` with the weight $`8`, so in the coordinate $`t = \lambda(h)` the invariant form
+on weights is $`\langle s, t\rangle = s t / 8`.
 
 ## Main results
 
-* `TauCeti.killingForm_slFinTwo_apply`: `κ(x, y) = 4 tr(x y)`.
-* `TauCeti.killingForm_slFinTwoBasis`: the values of the Killing form on the standard basis.
-* `TauCeti.killingDualBasis_slFinTwoBasis`: the Killing-dual of the standard basis.
-* `TauCeti.cartanEquivDual_slTwoCartanGenerator`: the Killing form identifies `h` with the
-  weight `8`.
-* `TauCeti.invForm_slTwoWeight`: the invariant form on weights is `⟨s, t⟩ = s t / 8`.
+* {forward}`TauCeti.killingForm_slFinTwo_apply`: $`\kappa(x, y) = 4 tr(x y)`.
+* {forward}`TauCeti.killingForm_slFinTwoBasis`: the values of the Killing form on the standard
+  basis.
+* {forward}`TauCeti.killingDualBasis_slFinTwoBasis`: the Killing-dual of the standard basis.
+* {forward}`TauCeti.cartanEquivDual_slTwoCartanGenerator`: the Killing form identifies $`h` with the
+  weight $`8`.
+* {forward}`TauCeti.invForm_slTwoWeight`: the invariant form on weights is
+  $`\langle s, t\rangle = s t / 8`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §5.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §5.1.
 -/
 
 public section
@@ -50,14 +56,14 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **The Killing form of `sl₂`** is four times the trace form of the standard representation. -/
+/-- *The Killing form of $`sl_2`* is four times the trace form of the standard representation. -/
 theorem killingForm_slFinTwo_apply (x y : SpecialLinear.sl (Fin 2) R) :
     killingForm R (SpecialLinear.sl (Fin 2) R) x y = 4 * (x.val * y.val).trace := by
   rw [LieAlgebra.SpecialLinear.killingForm_apply, Fintype.card_fin]
   norm_num
 
-/-- The Killing form on the standard basis `(e, f, h)` of `sl₂`: `κ(e, f) = κ(f, e) = 4`,
-`κ(h, h) = 8`, and all other pairings vanish. -/
+/-- The Killing form on the standard basis $`(e, f, h)` of $`sl_2`:
+$`\kappa(e, f) = \kappa(f, e) = 4`, $`\kappa(h, h) = 8`, and all other pairings vanish. -/
 theorem killingForm_slFinTwoBasis (i j : Fin 3) :
     killingForm R (SpecialLinear.sl (Fin 2) R) (slFinTwoBasis R i) (slFinTwoBasis R j) =
       ![![0, 4, 0], ![4, 0, 0], ![0, 0, 8]] i j := by
@@ -71,7 +77,7 @@ section Field
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- The Killing-dual of the standard basis `(e, f, h)` of `sl₂` is `(f / 4, e / 4, h / 8)`. -/
+/-- The Killing-dual of the standard basis $`(e, f, h)` of $`sl_2` is $`(f / 4, e / 4, h / 8)`. -/
 theorem killingDualBasis_slFinTwoBasis :
     ⇑(killingDualBasis (slFinTwoBasis K)) = ![(4 : K)⁻¹ • slFinTwoBasis K 1,
       (4 : K)⁻¹ • slFinTwoBasis K 0, (8 : K)⁻¹ • slFinTwoBasis K 2] := by
@@ -91,8 +97,8 @@ theorem killingDualBasis_slFinTwoBasis :
 
 /-! ### The invariant form on the weights of the diagonal Cartan -/
 
-/-- **The Killing form identifies `h` with the weight `8`**: `κ(h, x) = 8 · x₀₀` on the diagonal
-Cartan, since `κ(h, h) = 8`. -/
+/-- *The Killing form identifies $`h` with the weight $`8`*: $`\kappa(h, x) = 8 \cdot x_{00}` on the
+diagonal Cartan, since $`\kappa(h, h) = 8`. -/
 theorem cartanEquivDual_slTwoCartanGenerator :
     IsKilling.cartanEquivDual (slTwoDiagonalCartan K) (slTwoCartanGenerator K) =
       slTwoWeight 8 := by
@@ -101,8 +107,9 @@ theorem cartanEquivDual_slTwoCartanGenerator :
     killingForm_slFinTwoBasis, slTwoWeight_slTwoCartanGenerator]
   simp
 
-/-- **The invariant form on the weights of `sl₂`** is `⟨s, t⟩ = s t / 8` in the coordinate
-`t = λ(h)`. In particular the simple root, the weight `2`, has `⟨α, α⟩ = 1/2`. -/
+/-- *The invariant form on the weights of $`sl_2`* is $`\langle s, t\rangle = s t / 8` in the
+coordinate $`t = \lambda(h)`. In particular the simple root, the weight $`2`, has
+$`\langle\alpha, \alpha\rangle = 1/2`. -/
 @[simp]
 theorem invForm_slTwoWeight (s t : K) :
     invForm (slTwoWeight s) (slTwoWeight t) = s * t / 8 := by

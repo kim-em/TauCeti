@@ -9,42 +9,49 @@ public import TauCeti.Algebra.Lie.Sl2.Multiplicity
 public import TauCeti.Algebra.Lie.Sl2.TripleOrZero.Basic
 import TauCeti.Algebra.Lie.Sl2.TripleOrZero.EigenspaceMap
 import TauCeti.LinearAlgebra.Eigenspace.ZeroEndomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded multiplicities of a module restricted along a triple
 
-Let `(h, e, f)` be a zero-inclusive `sl₂` triple in a Lie algebra `L`
-(`TauCeti.IsSl2TripleOrZero`) and `M` a finite-dimensional `L`-module over an algebraically closed
-field of characteristic zero. Pulling `M` back along the homomorphism
-`TauCeti.IsSl2TripleOrZero.toLieHom` of the triple makes it an `sl₂`-module `M|_t`. Write `d_j`
-for the dimension of the eigenspace of `h` on `M` at `j`, the jump of the weight filtration
-`TauCeti.weightFiltration K h M` at `j`, and `m_n` for the multiplicity of the standard module
-`V(n) = TauCeti.Sl2Std K n` in `M|_t`. This file proves
+Let $`(h, e, f)` be a zero-inclusive $`sl_2` triple in a Lie algebra $`L`
+({name}`TauCeti.IsSl2TripleOrZero`) and $`M` a finite-dimensional $`L`-module over an algebraically
+closed field of characteristic zero. Pulling $`M` back along the homomorphism
+{name}`TauCeti.IsSl2TripleOrZero.toLieHom` of the triple makes it an $`sl_2`-module $`M|_t`. Write
+$`d_j` for the dimension of the eigenspace of $`h` on $`M` at $`j`, the jump of the weight
+filtration
+{name (scope := "TauCeti.Algebra.Lie.Sl2.TripleOrZero.WeightFiltration")}`TauCeti.weightFiltration`
+of $`h` on $`M` at $`j`, and $`m_n` for the multiplicity of the standard module $`V(n)` $`=`
+{name}`TauCeti.Sl2Std` over $`K` with highest weight $`n` in $`M|_t`. This file proves
 
-* `m_n + d_(n+2) = d_n`, so that `m_n = d_n - d_(n+2) ≥ 0`, and conversely
-  `d_i = ∑_k m_(|i| + 2k)`;
-* `m_n` is the dimension of the space of primitive vectors of weight `n`, the vectors of `M_n`
-  killed by `e`;
-* for the zero triple, `M|_t` is `dim M` copies of the trivial module `V(0)`: `m_0 = dim M` and
-  `m_n = 0` for `n ≠ 0`.
+* $`m_n + d_{n+2} = d_n`, so that $`m_n = d_n - d_{n+2} \ge 0`, and conversely
+  $`d_i = \sum_k m_{|i| + 2k}`;
+* $`m_n` is the dimension of the space of primitive vectors of weight $`n`, the vectors of $`M_n`
+  killed by $`e`;
+* for the zero triple, $`M|_t` is $`\dim M` copies of the trivial module $`V(0)`: $`m_0 = \dim M`
+  and $`m_n = 0` for $`n \ne 0`.
 
-The two formulas of the first item are the `sl₂` formulas of
-`TauCeti/Algebra/Lie/Sl2/Multiplicity.lean`, read through the action of the Cartan element
-`E₀₀ - E₁₁` on `M|_t` by `h` (`TauCeti.IsSl2TripleOrZero.toEnd_compLieHom_singleSubSingle`). They
-make explicit which `sl₂`-module the dimensions of the weight filtration determine
-(`TauCeti.IsSl2TripleOrZero.finrank_weightFiltration_eq_iff_exists_intertwiner`). The second item
-compares `m_n + d_(n+2) = d_n` with `dim (ker e ∩ M_n) + d_(n+2) = d_n`, which holds because `e`
-maps `M_n` onto `M_(n+2)`.
+The two formulas of the first item are the $`sl_2` formulas of
+{module}`TauCeti.Algebra.Lie.Sl2.Multiplicity`, read through the action of the Cartan element
+$`E_{00} - E_{11}` on $`M|_t` by $`h`
+({name}`TauCeti.IsSl2TripleOrZero.toEnd_compLieHom_singleSubSingle`). They make explicit which
+$`sl_2`-module the dimensions of the weight filtration determine
+({name (scope := "TauCeti.Algebra.Lie.Sl2.TripleOrZero.Intertwiner")}`TauCeti.IsSl2TripleOrZero.finrank_weightFiltration_eq_iff_exists_intertwiner`).
+The second item compares $`m_n + d_{n+2} = d_n` with $`\dim(\ker e \cap M_n) + d_{n+2} = d_n`, which
+holds because $`e` maps $`M_n` onto $`M_{n+2}`.
 
 ## Main results
 
-* `TauCeti.IsSl2TripleOrZero.isotypicMultiplicity_add_finrank_eigenspace`: `m_n + d_(n+2) = d_n`.
-* `TauCeti.IsSl2TripleOrZero.finrank_eigenspace_eq_finsum_isotypicMultiplicity`:
-  `d_i = ∑_k m_(|i| + 2k)`.
-* `TauCeti.IsSl2TripleOrZero.isotypicMultiplicity_eq_finrank_ker_toEnd_e_inf_eigenspace`:
-  `m_n = dim (ker e ∩ M_n)`.
-* `TauCeti.IsSl2TripleOrZero.isotypicMultiplicity_of_h_eq_zero`: the restriction along the zero
-  triple is `dim M` copies of `V(0)`.
+* {forward}`TauCeti.IsSl2TripleOrZero.isotypicMultiplicity_add_finrank_eigenspace`:
+  $`m_n + d_{n+2} = d_n`.
+* {forward}`TauCeti.IsSl2TripleOrZero.finrank_eigenspace_eq_finsum_isotypicMultiplicity`:
+  $`d_i = \sum_k m_{|i| + 2k}`.
+* {forward}`TauCeti.IsSl2TripleOrZero.isotypicMultiplicity_eq_finrank_ker_toEnd_e_inf_eigenspace`:
+  $`m_n = \dim(\ker e \cap M_n)`.
+* {forward}`TauCeti.IsSl2TripleOrZero.isotypicMultiplicity_of_h_eq_zero`: the restriction along the
+  zero triple is $`\dim M` copies of $`V(0)`.
 
 ## References
 
@@ -65,10 +72,11 @@ variable {K : Type*} [Field K] [CharZero K] [IsAlgClosed K]
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M] [FiniteDimensional K M]
   {h e f : L}
 
-/-- **The multiplicity of `V(n)` in the restriction along a triple is `d_n - d_(n+2)`.** For a
-zero-inclusive triple `(h, e, f)` and a finite-dimensional `L`-module `M`, the multiplicity of
-`V(n)` in `M` restricted to `sl₂` along the triple, plus the dimension of the eigenspace of `h` at
-`n + 2`, is the dimension of the eigenspace of `h` at `n`. -/
+/-- *The multiplicity of $`V(n)` in the restriction along a triple is $`d_n - d_{n+2}`.* For a
+zero-inclusive triple $`(h, e, f)` and a finite-dimensional {lean}`L`-module {lean}`M`, the
+multiplicity of $`V(n)` in {lean}`M` restricted to $`sl_2` along the triple, plus the dimension of
+the eigenspace of {lean}`h` at $`n + 2`, is the dimension of the eigenspace of {lean}`h` at
+{lean}`n`. -/
 theorem isotypicMultiplicity_add_finrank_eigenspace (t : IsSl2TripleOrZero h e f) (n : ℕ) :
     letI := LieRingModule.compLieHom M (t.toLieHom K)
     haveI := LieModule.compLieHom (R := K) M (t.toLieHom K)
@@ -80,10 +88,11 @@ theorem isotypicMultiplicity_add_finrank_eigenspace (t : IsSl2TripleOrZero h e f
   rw [← t.toEnd_compLieHom_singleSubSingle K M]
   exact Sl2Std.isotypicMultiplicity_add_finrank_eigenspace n
 
-/-- **The eigenspace dimensions from the multiplicities in the restriction along a triple.** For
-a zero-inclusive triple `(h, e, f)` and a finite-dimensional `L`-module `M`, the dimension of the
-eigenspace of `h` at an integer `i` is the sum of the multiplicities of the standard modules
-`V(|i| + 2k)`, `k : ℕ`, in `M` restricted to `sl₂` along the triple. -/
+/-- *The eigenspace dimensions from the multiplicities in the restriction along a triple.* For a
+zero-inclusive triple $`(h, e, f)` and a finite-dimensional {lean}`L`-module {lean}`M`, the
+dimension of the eigenspace of {lean}`h` at an integer {lean}`i` is the sum of the multiplicities of
+the standard modules $`V(|i| + 2k)`, $`k : \mathbb{N}`, in {lean}`M` restricted to $`sl_2` along the
+triple. -/
 theorem finrank_eigenspace_eq_finsum_isotypicMultiplicity (t : IsSl2TripleOrZero h e f) (i : ℤ) :
     letI := LieRingModule.compLieHom M (t.toLieHom K)
     haveI := LieModule.compLieHom (R := K) M (t.toLieHom K)
@@ -95,10 +104,10 @@ theorem finrank_eigenspace_eq_finsum_isotypicMultiplicity (t : IsSl2TripleOrZero
   rw [← t.toEnd_compLieHom_singleSubSingle K M]
   exact Sl2Std.finrank_eigenspace_eq_finsum_isotypicMultiplicity i
 
-/-- **The multiplicity of `V(n)` counts the primitive vectors of weight `n`.** For a zero-inclusive
-triple `(h, e, f)` and a finite-dimensional `L`-module `M`, the multiplicity of `V(n)` in `M`
-restricted to `sl₂` along the triple is the dimension of the space of vectors of weight `n` killed
-by `e`. -/
+/-- *The multiplicity of $`V(n)` counts the primitive vectors of weight {lean}`n`.* For a
+zero-inclusive triple $`(h, e, f)` and a finite-dimensional {lean}`L`-module {lean}`M`, the
+multiplicity of $`V(n)` in {lean}`M` restricted to $`sl_2` along the triple is the dimension of the
+space of vectors of weight {lean}`n` killed by {lean}`e`. -/
 theorem isotypicMultiplicity_eq_finrank_ker_toEnd_e_inf_eigenspace (t : IsSl2TripleOrZero h e f)
     (n : ℕ) :
     letI := LieRingModule.compLieHom M (t.toLieHom K)
@@ -111,10 +120,10 @@ theorem isotypicMultiplicity_eq_finrank_ker_toEnd_e_inf_eigenspace (t : IsSl2Tri
     (K := K) (M := M) n
   omega
 
-/-- **The restriction along the zero triple is `dim M` copies of `V(0)`.** For a zero-inclusive
-triple with `h = 0` (so that `e = f = 0` as well) and a finite-dimensional `L`-module `M`, the
-trivial module `V(0)` occurs in the restriction of `M` to `sl₂` with multiplicity `dim M`, and no
-other `V(n)` occurs. -/
+/-- *The restriction along the zero triple is $`\dim M` copies of $`V(0)`.* For a zero-inclusive
+triple with $`h = 0` (so that $`e = f = 0` as well) and a finite-dimensional {lean}`L`-module
+{lean}`M`, the trivial module $`V(0)` occurs in the restriction of {lean}`M` to $`sl_2` with
+multiplicity $`\dim M`, and no other $`V(n)` occurs. -/
 theorem isotypicMultiplicity_of_h_eq_zero (t : IsSl2TripleOrZero h e f) (hh : h = 0) (n : ℕ) :
     letI := LieRingModule.compLieHom M (t.toLieHom K)
     haveI := LieModule.compLieHom (R := K) M (t.toLieHom K)

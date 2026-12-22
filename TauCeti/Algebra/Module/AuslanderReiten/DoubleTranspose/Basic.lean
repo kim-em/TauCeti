@@ -8,33 +8,38 @@ module
 public import TauCeti.LinearAlgebra.Dual.Opposite.Basic
 public import TauCeti.Algebra.Module.AuslanderReiten.Transpose
 public import Mathlib.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double dualization of a projective presentation
 
-For a map `f : P₁ → P₀` between finitely generated projective left modules over a ring `A`,
-dualization gives a right-linear map `f* : Hom_A(P₀, A) → Hom_A(P₁, A)`. Dualizing again,
-with values in the right regular module `A`, gives `f**`. Evaluation identifies its cokernel
-with the cokernel of `f`. Thus, for a projective presentation `P₁ → P₀ → M → 0`, the
-cokernel after two dualizations is canonically `M`.
+For a map $`f : P_1 \to P_0` between finitely generated projective left modules over a ring $`A`,
+dualization gives a right-linear map
+$`f^* : \operatorname{Hom}_A(P_0, A) \to \operatorname{Hom}_A(P_1, A)`. Dualizing again, with values
+in the right regular module $`A`, gives $`f\cdot\cdot`. Evaluation identifies its cokernel with the
+cokernel of $`f`. Thus, for a projective presentation $`P_1 \to P_0 \to M \to 0`, the cokernel after
+two dualizations is canonically $`M`.
 
-This is the involutivity calculation behind the Auslander--Bridger transpose: using the
-dual presentation to transpose `Tr M` returns `M`. Comparison with another projective
+This is the involutivity calculation behind the Auslander--Bridger transpose: using the dual
+presentation to transpose $`\operatorname{Tr} M` returns $`M`. Comparison with another projective
 presentation then gives involutivity up to projective summands. Here we expose the canonical
 calculation on the presenting maps; no minimality or finite-length hypothesis is needed.
 
-The double-dual equivalences use codomain `A` with its right action and are left `A`-linear.
-The double-transpose equivalences use the transpose's actual codomain `Aᵐᵒᵖ` and are
-semilinear along the canonical ring equivalence `Aᵐᵒᵖᵐᵒᵖ ≃+* A`. Thus they apply to
-noncommutative rings without changing the transpose's module instances.
+The double-dual equivalences use codomain $`A` with its right action and are left $`A`-linear. The
+double-transpose equivalences use the transpose's actual codomain $`A^{mop}` and are semilinear
+along the canonical ring equivalence {lean}`(A : Type) → [Ring A] → Aᵐᵒᵖᵐᵒᵖ ≃+* A`. Thus they apply
+to noncommutative rings without changing the transpose's module instances.
 
-For a right presentation, `rightDoubleTransposePresentationEquiv` instead dualizes into
-`A` itself. Its recovery is `Aᵐᵒᵖ`-linear, which lets left presentations realize prescribed
-right modules as their transposes.
+For a right presentation,
+{forward (full := TauCeti.rightDoubleTransposePresentationEquiv)}`rightDoubleTransposePresentationEquiv`
+instead dualizes into $`A` itself. Its recovery is $`A^{mop}`-linear, which lets left presentations
+realize prescribed right modules as their transposes.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Section 2.1.
 -/
 
 public section
@@ -69,9 +74,9 @@ theorem doubleDualCokernelEquiv_symm_mk (f : P₁ →ₗ[A] P₀) (x : P₀) :
       Submodule.Quotient.mk (opDualEval A P₀ x) := by
   simp [doubleDualCokernelEquiv, ← opDualEvalEquiv_toLinearMap]
 
-/-- **Double dualization returns the presented module.** For an exact projective presentation
-`P₁ → P₀ → M → 0` with finitely generated projectives, the cokernel of the twice-dualized
-first map is canonically isomorphic to `M`. -/
+/-- *Double dualization returns the presented module.* For an exact projective presentation
+$`P_1 \to P_0 \to M \to 0` with finitely generated projectives, the cokernel of the twice-dualized
+first map is canonically isomorphic to {lean}`M`. -/
 noncomputable def doubleDualPresentationEquiv (f : P₁ →ₗ[A] P₀) (g : P₀ →ₗ[A] M)
     (hexact : Function.Exact f g) (hsurj : Function.Surjective g) :
     ((Module.Dual A P₀ →ₗ[Aᵐᵒᵖ] A) ⧸
@@ -130,7 +135,7 @@ theorem doubleTransposeCokernelEquiv_symm_mk (f : P₁ →ₗ[A] P₀) (x : P₀
         (opDualCodomainEquiv A (Module.Dual A P₀) (opDualEval A P₀ x)) := by
   simp [doubleTransposeCokernelEquiv]
 
-/-- **Transposing the dual presentation returns the presented module.** No minimality or
+/-- *Transposing the dual presentation returns the presented module.* No minimality or
 finite-length assumption is required; the two presenting modules must be finite projective. -/
 noncomputable def doubleTransposePresentationEquiv (f : P₁ →ₗ[A] P₀) (g : P₀ →ₗ[A] M)
     (hexact : Function.Exact f g) (hsurj : Function.Surjective g) :
@@ -172,7 +177,7 @@ variable {Q₀ Q₁ N : Type*} [AddCommGroup Q₀] [Module Aᵐᵒᵖ Q₀]
   [Module.Finite Aᵐᵒᵖ Q₀] [Module.Projective Aᵐᵒᵖ Q₀]
   [Module.Finite Aᵐᵒᵖ Q₁] [Module.Projective Aᵐᵒᵖ Q₁]
 
-/-- Transposing the `A`-valued dual of a finite projective right presentation returns its
+/-- Transposing the {lean}`A`-valued dual of a finite projective right presentation returns its
 presented module, with no scalar transport through the double opposite. -/
 noncomputable def rightDoubleTransposePresentationEquiv
     (f : Q₁ →ₗ[Aᵐᵒᵖ] Q₀) (g : Q₀ →ₗ[Aᵐᵒᵖ] N)

@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Algebra.Lie.NormTwoShell.ChevalleyBasis
 public import TauCeti.Algebra.Lie.NormTwoShell.FullCartan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A normalized root basis over the full Cartan lattice
 
-The signed shell algebra `Matrix.FullShellLieAlgebra D` retains the full cocharacter group
-`Y`, rather than just the coroot lattice. We transport the inverse-lift normalization of
-`Matrix.ShellLieAlgebra.normalizedRoot` to this algebra. Its opposite-root bracket is then
-exactly the coroot in `Y`, not a signed coroot. The positive simple pinning is unchanged.
+The signed shell algebra {name}`Matrix.FullShellLieAlgebra` of $`D` retains the full cocharacter
+group $`Y`, rather than just the coroot lattice. We transport the inverse-lift normalization of
+{name}`Matrix.ShellLieAlgebra.normalizedRoot` to this algebra. Its opposite-root bracket is then
+exactly the coroot in $`Y`, not a signed coroot. The positive simple pinning is unchanged.
 
-Given any integral basis of `Y`, `Matrix.FullShellLieAlgebra.normalizedBasis` joins its Cartan
-vectors to the normalized root vectors. Its coordinate equations give an integral inverse;
-no integral splitting of the coroot lattice from the central directions is required. The
-root-vector and bracket constructions allow arbitrary abelian `Y`; only the basis construction
-requires a supplied basis. The same basis remains a basis after arbitrary-ring scalar extension
-by `Module.Basis.baseChange`.
+Given any integral basis of $`Y`, {forward}`Matrix.FullShellLieAlgebra.normalizedBasis` joins its
+Cartan vectors to the normalized root vectors. Its coordinate equations give an integral inverse; no
+integral splitting of the coroot lattice from the central directions is required. The root-vector
+and bracket constructions allow arbitrary abelian $`Y`; only the basis construction requires a
+supplied basis. The same basis remains a basis after arbitrary-ring scalar extension by
+{name}`Module.Basis.baseChange`.
 
 The signs and root-string constants are those already constructed in
-`TauCeti.Algebra.Lie.NormTwoShell.ChevalleyBasis`, not a second normalization convention.
+{module}`TauCeti.Algebra.Lie.NormTwoShell.ChevalleyBasis`, not a second normalization convention.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture Series 66 (2016), §1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, second edition (2003), Part II,
+* R. Steinberg, _Lectures on Chevalley Groups_, AMS University Lecture Series 66 (2016), §1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, second edition (2003), Part II,
   Chapter 1, for the full cocharacter lattice and the integral Chevalley form.
 -/
 

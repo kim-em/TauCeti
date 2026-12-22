@@ -12,6 +12,8 @@ import TauCeti.Algebra.Lie.GeneralLinear.Basic
 import Mathlib.Algebra.GroupWithZero.Regular
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # The trace pairing of the special linear Lie algebra
 
@@ -33,7 +35,7 @@ section
 variable (K : Type*) [CommRing K] (ι : Type*) [Fintype ι] [DecidableEq ι]
 
 /-- The trace pairing on the special linear Lie algebra, the restriction of
-`TauCeti.traceBilinForm`. -/
+{name}`TauCeti.traceBilinForm`. -/
 def traceForm : LinearMap.BilinForm K (sl ι K) :=
   (traceBilinForm K ι).restrict (sl ι K).toSubmodule
 

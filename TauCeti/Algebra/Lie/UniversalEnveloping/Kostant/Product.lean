@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.End.IntegralExp
 public import TauCeti.LinearAlgebra.End.Prod
 public import Mathlib.LinearAlgebra.Basis.Prod
 
+set_option doc.verso true
+
 /-!
 # Direct sums of Kostant-stable lattices
 

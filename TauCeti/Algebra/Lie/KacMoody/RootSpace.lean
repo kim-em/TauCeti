@@ -70,7 +70,7 @@ of $`R` and {name}`LinearIndependent.finite_setOf_sum_map_eq` refine this gradin
   ({forward}`TauCeti.KacMoody.center_toSubmodule_eq_map_cartanCenter` and
   {forward}`TauCeti.KacMoody.cartanCenterEquiv`): in characteristic zero, whenever
   $`\operatorname{cartanElement}(R)` is injective (in particular for a generalized Cartan matrix),
-  `LieAlgebra.center K 𝔤` is the isomorphic image of
+  the center {name}`LieAlgebra.center` of $`\mathfrak{g}` over $`K` is the isomorphic image of
   $`\operatorname{cartanCenter}(R) = \{x \in H \mid \forall i,\ \alpha_i(x) = 0\}` under
   $`\operatorname{cartanElement}(R)` (Kac, Proposition 1.6).
 
@@ -83,8 +83,9 @@ The root-space grading and bracket-word spanning arguments adapt those for Serre
 
 * {forward}`TauCeti.KacMoody.rootSpace`: the joint eigenspace $`\mathfrak{g}_{\alpha}` for
   $`\alpha` in {name}`Module.Dual` of $`K` and $`H`.
-* {forward}`TauCeti.KacMoody.cartanCenterEquiv`: the linear equivalence
-  `R.cartanCenter ≃ₗ[K] LieAlgebra.center K (PresentedLieAlgebra R)` whenever
+* {forward}`TauCeti.KacMoody.cartanCenterEquiv`: the $`K`-linear equivalence
+  ({name}`LinearEquiv`) between $`\operatorname{cartanCenter}(R)` and the center
+  {name}`LieAlgebra.center` of {name}`TauCeti.KacMoody.PresentedLieAlgebra` of $`R` whenever
   $`\operatorname{cartanElement}(R)` is injective over a field of characteristic zero (in particular
   for a generalized Cartan matrix).
 

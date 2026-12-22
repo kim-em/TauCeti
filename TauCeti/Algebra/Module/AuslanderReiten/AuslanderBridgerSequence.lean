@@ -13,60 +13,75 @@ public import TauCeti.Algebra.Module.AuslanderReiten.Transpose
 public import TauCeti.LinearAlgebra.Dual.FiniteProjective
 public import TauCeti.LinearAlgebra.Dual.Opposite.Basic
 public import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander–Bridger sequence
 
-Let `A` be a ring and `M` a left `A`-module with a presentation `P₁ ⟶ P₀ ⟶ M ⟶ 0` by finitely
-generated projective modules. Write `M* = Hom_A(M, A)` for the dual right module, `M**` for the
-opposite double dual and `Tr M = coker(P₀* ⟶ P₁*)` for the transpose of the presentation
-(`TauCeti.AuslanderReitenTranspose`). This file constructs the **Auslander–Bridger sequence**
+Let $`A` be a ring and $`M` a left $`A`-module with a presentation
+$`P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` by finitely generated projective
+modules. Write $`M^* = \operatorname{Hom}_A(M, A)` for the dual right module, $`M\cdot\cdot` for the
+opposite double dual and $`\operatorname{Tr} M = \operatorname{coker}(P_0^* \longrightarrow P_1^*)`
+for the transpose of the presentation ({name}`TauCeti.AuslanderReitenTranspose`). This file
+constructs the *Auslander–Bridger sequence*
 
-`0 ⟶ Ext¹(Tr M, A) ⟶ M ⟶ M** ⟶ Ext²(Tr M, A) ⟶ 0`,
+$`0 \longrightarrow \operatorname{Ext}^1(\operatorname{Tr} M, A) \longrightarrow M \longrightarrow M\cdot\cdot \longrightarrow \operatorname{Ext}^2(\operatorname{Tr} M, A) \longrightarrow 0`,
 
-whose middle map is evaluation (`TauCeti.opDualEval`), with `Ext` computed among right modules
-(`ModuleCat Aᵐᵒᵖ`). Mathlib's `Ext` groups are abelian groups, so the outer maps are additive maps;
-the left `A`-module structure of `Ext^i(Tr M, A)`, coming from the left action of `A` on itself, is
+whose middle map is evaluation ({name}`TauCeti.opDualEval`), with $`\operatorname{Ext}` computed
+among right modules ($`\operatorname{ModuleCat}(A^{\mathrm{op}})`). Mathlib's $`\operatorname{Ext}`
+groups are abelian groups, so the outer maps are additive maps; the left $`A`-module structure of
+$`\operatorname{Ext}^i(\operatorname{Tr} M, A)`, coming from the left action of $`A` on itself, is
 not used here.
 
-Let `K` be the image of `P₀* ⟶ P₁*`, so that `0 ⟶ K ⟶ P₁* ⟶ Tr M ⟶ 0` and
-`0 ⟶ M* ⟶ P₀* ⟶ K ⟶ 0` are short exact with projective middle terms. Every class in
-`Ext¹(Tr M, A)` is the connecting image of a functional `g : K ⟶ A`, and the first map sends it
-to the image in `M` of the element of `P₀ ≅ P₀**` representing `ψ ↦ g (ψ ∘ p)`. The last map is the
-composite of the two connecting maps `Hom(M*, A) ⟶ Ext¹(K, A) ⟶ Ext²(Tr M, A)`. Exactness reduces
-to the reflexivity of finitely generated projective modules (`TauCeti.opDualEvalEquiv`).
+Let $`K` be the image of $`P_0^* \longrightarrow P_1^*`, so that
+$`0 \longrightarrow K \longrightarrow P_1^* \longrightarrow \operatorname{Tr} M \longrightarrow 0`
+and $`0 \longrightarrow M^* \longrightarrow P_0^* \longrightarrow K \longrightarrow 0` are short
+exact with projective middle terms. Every class in $`\operatorname{Ext}^1(\operatorname{Tr} M, A)`
+is the connecting image of a functional $`g : K \longrightarrow A`, and the first map sends it to
+the image in $`M` of the element of $`P_0 \cong P_0\cdot\cdot` representing
+$`\psi \mapsto g (\psi \circ p)`. The last map is the composite of the two connecting maps
+$`\operatorname{Hom}(M^*, A) \longrightarrow \operatorname{Ext}^1(K, A) \longrightarrow \operatorname{Ext}^2(\operatorname{Tr} M, A)`.
+Exactness reduces to the reflexivity of finitely generated projective modules
+({name}`TauCeti.opDualEvalEquiv`).
 
-As consequences, `M` is torsionless (evaluation is injective) exactly when `Ext¹(Tr M, A) = 0`,
-evaluation is surjective exactly when `Ext²(Tr M, A) = 0`, and `M` is reflexive exactly when both
-vanish.
+As consequences, $`M` is torsionless (evaluation is injective) exactly when
+$`\operatorname{Ext}^1(\operatorname{Tr} M, A) = 0`, evaluation is surjective exactly when
+$`\operatorname{Ext}^2(\operatorname{Tr} M, A) = 0`, and $`M` is reflexive exactly when both vanish.
 
 ## Main definitions
 
-* `TauCeti.AuslanderReitenTranspose.extOneToModule`: the map `Ext¹(Tr M, A) ⟶ M`.
-* `TauCeti.AuslanderReitenTranspose.doubleDualToExtTwo`: the map `M** ⟶ Ext²(Tr M, A)`.
-* `TauCeti.AuslanderReitenTranspose.shortComplex` and
-  `TauCeti.AuslanderReitenTranspose.dualShortComplex`: the short exact sequences
-  `0 ⟶ K ⟶ P₁* ⟶ Tr M ⟶ 0` and `0 ⟶ M* ⟶ P₀* ⟶ K ⟶ 0`.
+* {forward}`TauCeti.AuslanderReitenTranspose.extOneToModule`: the map
+  $`\operatorname{Ext}^1(\operatorname{Tr} M, A) \longrightarrow M`.
+* {forward}`TauCeti.AuslanderReitenTranspose.doubleDualToExtTwo`: the map
+  $`M\cdot\cdot \longrightarrow \operatorname{Ext}^2(\operatorname{Tr} M, A)`.
+* {forward}`TauCeti.AuslanderReitenTranspose.shortComplex` and
+  {forward}`TauCeti.AuslanderReitenTranspose.dualShortComplex`: the short exact sequences
+  $`0 \longrightarrow K \longrightarrow P_1^* \longrightarrow \operatorname{Tr} M \longrightarrow 0`
+  and $`0 \longrightarrow M^* \longrightarrow P_0^* \longrightarrow K \longrightarrow 0`.
 
 ## Main results
 
-* `TauCeti.AuslanderReitenTranspose.extOneToModule_homBoundary` and
-  `TauCeti.AuslanderReitenTranspose.doubleDualToExtTwo_apply`: formulas for the two outer maps.
-* `TauCeti.AuslanderReitenTranspose.extOneToModule_injective`,
-  `TauCeti.AuslanderReitenTranspose.exact_extOneToModule_opDualEval`,
-  `TauCeti.AuslanderReitenTranspose.exact_opDualEval_doubleDualToExtTwo` and
-  `TauCeti.AuslanderReitenTranspose.doubleDualToExtTwo_surjective`: exactness of the
+* {forward}`TauCeti.AuslanderReitenTranspose.extOneToModule_homBoundary` and
+  {forward}`TauCeti.AuslanderReitenTranspose.doubleDualToExtTwo_apply`: formulas for the two outer
+  maps.
+* {forward}`TauCeti.AuslanderReitenTranspose.extOneToModule_injective`,
+  {forward}`TauCeti.AuslanderReitenTranspose.exact_extOneToModule_opDualEval`,
+  {forward}`TauCeti.AuslanderReitenTranspose.exact_opDualEval_doubleDualToExtTwo` and
+  {forward}`TauCeti.AuslanderReitenTranspose.doubleDualToExtTwo_surjective`: exactness of the
   Auslander–Bridger sequence.
-* `TauCeti.opDualEval_injective_iff_ext_one_eq_zero`: `M` is torsionless if and only if
-  `Ext¹(Tr M, A) = 0`.
-* `TauCeti.opDualEval_surjective_iff_ext_two_eq_zero`: evaluation is surjective if and only if
-  `Ext²(Tr M, A) = 0`.
-* `TauCeti.opDualEval_bijective_iff_ext_eq_zero`: `M` is reflexive if and only if
-  `Ext¹(Tr M, A) = 0` and `Ext²(Tr M, A) = 0`.
+* {forward}`TauCeti.opDualEval_injective_iff_ext_one_eq_zero`: $`M` is torsionless if and only if
+  $`\operatorname{Ext}^1(\operatorname{Tr} M, A) = 0`.
+* {forward}`TauCeti.opDualEval_surjective_iff_ext_two_eq_zero`: evaluation is surjective if and only
+  if $`\operatorname{Ext}^2(\operatorname{Tr} M, A) = 0`.
+* {forward}`TauCeti.opDualEval_bijective_iff_ext_eq_zero`: $`M` is reflexive if and only if
+  $`\operatorname{Ext}^1(\operatorname{Tr} M, A) = 0` and
+  $`\operatorname{Ext}^2(\operatorname{Tr} M, A) = 0`.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969),
+* M. Auslander, M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969),
   Proposition 2.6.
 -/
 
@@ -83,26 +98,29 @@ variable {A : Type*} [Ring A] {P₀ P₁ M : Type*} [AddCommGroup P₀] [Module 
 variable [Module.Finite A P₀] [Module.Projective A P₀]
 
 omit [Module.Finite A P₀] [Module.Projective A P₀] in
-/-- The image of a functional under `p* : P₀* ⟶ P₁*`, viewed in the image `K` of `p*`. -/
+/-- The image of a functional under $`p^* : P_0^* \longrightarrow P_1^*`, viewed in the image $`K`
+of $`p^*`. -/
 private lemma coe_rangeRestrict_lcomp (ψ : Module.Dual A P₀) :
     ((p.lcomp Aᵐᵒᵖ A).rangeRestrict ψ : Module.Dual A P₁) = ψ ∘ₗ p := by
   rw [← Submodule.subtype_apply, ← LinearMap.comp_apply, LinearMap.subtype_comp_rangeRestrict,
     LinearMap.lcomp_apply']
 
 variable (p) in
-/-- The element of `P₀ ≅ P₀**` representing the functional `ψ ↦ g (ψ ∘ p)` on `P₀*`, for a
-functional `g` on the image `K` of `p* : P₀* ⟶ P₁*`. -/
+/-- The element of $`P_0 \cong P_0\cdot\cdot` representing the functional
+$`\psi \mapsto g (\psi \circ p)` on $`P_0^*`, for a functional {lean}`g` on the image $`K` of
+$`p^* : P_0^* \longrightarrow P_1^*`. -/
 private noncomputable def rangeDualPreimage (g : LinearMap.range (p.lcomp Aᵐᵒᵖ A) →ₗ[Aᵐᵒᵖ] A) :
     P₀ :=
   (opDualEvalEquiv A P₀).symm (g ∘ₗ (p.lcomp Aᵐᵒᵖ A).rangeRestrict)
 
-/-- Evaluating a functional at `rangeDualPreimage p g` computes `g (ψ ∘ p)`. -/
+/-- Evaluating a functional at {lean}`rangeDualPreimage p g` computes $`g (\psi \circ p)`. -/
 private lemma apply_rangeDualPreimage (g : LinearMap.range (p.lcomp Aᵐᵒᵖ A) →ₗ[Aᵐᵒᵖ] A)
     (ψ : Module.Dual A P₀) :
     ψ (rangeDualPreimage p g) = g ((p.lcomp Aᵐᵒᵖ A).rangeRestrict ψ) := by
   rw [rangeDualPreimage, apply_opDualEvalEquiv_symm, LinearMap.comp_apply]
 
-/-- `rangeDualPreimage p g` is the only element on which every `ψ` evaluates to `g (ψ ∘ p)`. -/
+/-- {lean}`rangeDualPreimage p g` is the only element on which every $`\psi` evaluates to
+$`g (\psi \circ p)`. -/
 private lemma eq_rangeDualPreimage {g : LinearMap.range (p.lcomp Aᵐᵒᵖ A) →ₗ[Aᵐᵒᵖ] A} {x : P₀}
     (hx : ∀ ψ : Module.Dual A P₀, ψ x = g ((p.lcomp Aᵐᵒᵖ A).rangeRestrict ψ)) :
     x = rangeDualPreimage p g :=
@@ -110,22 +128,23 @@ private lemma eq_rangeDualPreimage {g : LinearMap.range (p.lcomp Aᵐᵒᵖ A) �
     simp [hx, apply_rangeDualPreimage])
 
 variable (p π) in
-/-- The additive map `Hom(K, A) ⟶ M`, where `K` is the image of the dual `p* : P₀* ⟶ P₁*`, sending
-`g` to the image in `M` of the element of `P₀ ≅ P₀**` representing `ψ ↦ g (ψ ∘ p)`. -/
+/-- The additive map $`\operatorname{Hom}(K, A) \longrightarrow M`, where $`K` is the image of the
+dual $`p^* : P_0^* \longrightarrow P_1^*`, sending $`g` to the image in {lean}`M` of the element of
+$`P_0 \cong P_0\cdot\cdot` representing $`\psi \mapsto g (\psi \circ p)`. -/
 private noncomputable def rangeDualToModule :
     (LinearMap.range (p.lcomp Aᵐᵒᵖ A) →ₗ[Aᵐᵒᵖ] A) →+ M where
   toFun g := π (rangeDualPreimage p g)
   map_zero' := by simp [rangeDualPreimage]
   map_add' g g' := by simp [rangeDualPreimage, LinearMap.add_comp]
 
-/-- The defining formula of `rangeDualToModule`, as an equation for rewriting. -/
+/-- The defining formula of {name}`rangeDualToModule`, as an equation for rewriting. -/
 private lemma rangeDualToModule_apply (g : LinearMap.range (p.lcomp Aᵐᵒᵖ A) →ₗ[Aᵐᵒᵖ] A) :
     rangeDualToModule p π g = π (rangeDualPreimage p g) :=
   rfl
 
 variable [Module.Finite A P₁] [Module.Projective A P₁]
 
-/-- `rangeDualToModule` kills exactly the functionals on `K` that extend to `P₁*`. -/
+/-- {name}`rangeDualToModule` kills exactly the functionals on $`K` that extend to $`P_1^*`. -/
 private lemma rangeDualToModule_eq_zero_iff (hexact : Function.Exact p π)
     (g : LinearMap.range (p.lcomp Aᵐᵒᵖ A) →ₗ[Aᵐᵒᵖ] A) :
     rangeDualToModule p π g = 0 ↔
@@ -145,7 +164,8 @@ private lemma rangeDualToModule_eq_zero_iff (hexact : Function.Exact p π)
       ← LinearMap.comp_apply ψ p, apply_opDualEvalEquiv_symm]
 
 omit [Module.Finite A P₁] [Module.Projective A P₁] in
-/-- The image of `rangeDualToModule` is the kernel of evaluation `M ⟶ M**`. -/
+/-- The image of {name}`rangeDualToModule` is the kernel of evaluation
+$`M \longrightarrow M\cdot\cdot`. -/
 private lemma opDualEval_eq_zero_iff (hexact : Function.Exact p π) (hπ : Function.Surjective π)
     (m : M) : opDualEval A M m = 0 ↔ ∃ g, rangeDualToModule p π g = m := by
   refine ⟨fun hm ↦ ?_, ?_⟩
@@ -186,8 +206,9 @@ variable {A : Type u} [Ring A] {P₀ P₁ M : Type u} [AddCommGroup P₀] [Modul
   {p : P₁ →ₗ[A] P₀} {π : P₀ →ₗ[A] M}
 
 variable (p) in
-/-- The short exact sequence `0 ⟶ K ⟶ P₁* ⟶ Tr M ⟶ 0` of right modules, where `K` is the image of
-the dual `p* : P₀* ⟶ P₁*`. -/
+/-- The short exact sequence
+$`0 \longrightarrow K \longrightarrow P_1^* \longrightarrow \operatorname{Tr} M \longrightarrow 0`
+of right modules, where $`K` is the image of the dual $`p^* : P_0^* \longrightarrow P_1^*`. -/
 noncomputable abbrev AuslanderReitenTranspose.shortComplex : ShortComplex (ModuleCat.{u} Aᵐᵒᵖ) :=
   ModuleCat.shortComplexOfCompEqZero (R := Aᵐᵒᵖ) (M := LinearMap.range (p.lcomp Aᵐᵒᵖ A))
     (N := Module.Dual A P₁) (L := AuslanderReitenTranspose p)
@@ -195,7 +216,9 @@ noncomputable abbrev AuslanderReitenTranspose.shortComplex : ShortComplex (Modul
     (LinearMap.ext fun ⟨_, hx⟩ ↦ (AuslanderReitenTranspose.mk_eq_zero_iff p _).2 hx)
 
 variable (p) in
-/-- The sequence `0 ⟶ K ⟶ P₁* ⟶ Tr M ⟶ 0` is short exact. -/
+/-- The sequence
+$`0 \longrightarrow K \longrightarrow P_1^* \longrightarrow \operatorname{Tr} M \longrightarrow 0`
+is short exact. -/
 theorem AuslanderReitenTranspose.shortComplex_shortExact : (shortComplex p).ShortExact :=
   ModuleCat.shortComplex_shortExact (shortComplex p)
     ((LinearMap.exact_iff (f := (LinearMap.range (p.lcomp Aᵐᵒᵖ A)).subtype) (g := mk p)).2
@@ -203,8 +226,9 @@ theorem AuslanderReitenTranspose.shortComplex_shortExact : (shortComplex p).Shor
     (mk_surjective p)
 
 variable (p π) in
-/-- The short exact sequence `0 ⟶ M* ⟶ P₀* ⟶ K ⟶ 0` of right modules dual to a presentation,
-where `K` is the image of the dual `p* : P₀* ⟶ P₁*`. -/
+/-- The short exact sequence
+$`0 \longrightarrow M^* \longrightarrow P_0^* \longrightarrow K \longrightarrow 0` of right modules
+dual to a presentation, where $`K` is the image of the dual $`p^* : P_0^* \longrightarrow P_1^*`. -/
 noncomputable abbrev AuslanderReitenTranspose.dualShortComplex (h : π ∘ₗ p = 0) :
     ShortComplex (ModuleCat.{u} Aᵐᵒᵖ) :=
   ModuleCat.shortComplexOfCompEqZero (R := Aᵐᵒᵖ) (M := Module.Dual A M) (N := Module.Dual A P₀)
@@ -212,7 +236,8 @@ noncomputable abbrev AuslanderReitenTranspose.dualShortComplex (h : π ∘ₗ p 
     (LinearMap.ext fun φ ↦ Subtype.ext (LinearMap.ext fun x ↦ by
       simp [← LinearMap.comp_apply π p, h]))
 
-/-- The sequence `0 ⟶ M* ⟶ P₀* ⟶ K ⟶ 0` is short exact. -/
+/-- The sequence $`0 \longrightarrow M^* \longrightarrow P_0^* \longrightarrow K \longrightarrow 0`
+is short exact. -/
 theorem AuslanderReitenTranspose.dualShortComplex_shortExact (hexact : Function.Exact p π)
     (hπ : Function.Surjective π) :
     (dualShortComplex p π hexact.linearMap_comp_eq_zero).ShortExact :=
@@ -230,11 +255,13 @@ variable [Module.Finite A P₀] [Module.Projective A P₀] [Module.Finite A P₁
 attribute [local instance high] CategoryTheory.Abelian.Ext.instModule
 
 variable (p π) in
-/-- The first map `Ext¹(Tr M, A) ⟶ M` of the **Auslander–Bridger sequence**
-`0 ⟶ Ext¹(Tr M, A) ⟶ M ⟶ M** ⟶ Ext²(Tr M, A) ⟶ 0`. A class in `Ext¹(Tr M, A)` is represented,
-through `TauCeti.homCokernelEquivExt`, by a functional `g : K ⟶ A` on the image `K` of
-`p* : P₀* ⟶ P₁*`, and goes to the image in `M` of the element of `P₀ ≅ P₀**` representing
-`ψ ↦ g (ψ ∘ p)`. -/
+/-- The first map $`\operatorname{Ext}^1(\operatorname{Tr} M, A) \longrightarrow M` of the
+*Auslander–Bridger sequence*
+$`0 \longrightarrow \operatorname{Ext}^1(\operatorname{Tr} M, A) \longrightarrow M \longrightarrow M\cdot\cdot \longrightarrow \operatorname{Ext}^2(\operatorname{Tr} M, A) \longrightarrow 0`.
+A class in $`\operatorname{Ext}^1(\operatorname{Tr} M, A)` is represented, through
+{name}`TauCeti.homCokernelEquivExt`, by a functional $`g : K \longrightarrow A` on the image $`K` of
+$`p^* : P_0^* \longrightarrow P_1^*`, and goes to the image in {lean}`M` of the element of
+$`P_0 \cong P_0\cdot\cdot` representing $`\psi \mapsto g (\psi \circ p)`. -/
 noncomputable def AuslanderReitenTranspose.extOneToModule (hexact : Function.Exact p π) :
     Ext.{w} (ModuleCat.of Aᵐᵒᵖ (AuslanderReitenTranspose p)) (ModuleCat.of Aᵐᵒᵖ A) 1 →+ M :=
   ((Submodule.liftQ _ ((rangeDualToModule p π).comp (ModuleCat.homAddEquiv
@@ -258,10 +285,11 @@ private lemma extOneToModule_homBoundary' (hexact : Function.Exact p π)
   rw [homCokernelEquivExt_symm_comp_mk₀, Submodule.liftQ_apply, AddMonoidHom.coe_toIntLinearMap,
     AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom, ModuleCat.homAddEquiv_apply]
 
-/-- **Computing the first map of the Auslander–Bridger sequence**: the connecting image in
-`Ext¹(Tr M, A)` of a functional `g : K ⟶ A` goes to `π x`, for the element `x : P₀` with
-`ψ x = g (ψ ∘ p)` for every `ψ : P₀*`. Every class in `Ext¹(Tr M, A)` is such a connecting image
-(`TauCeti.homBoundary_surjective`). -/
+/-- *Computing the first map of the Auslander–Bridger sequence*: the connecting image in
+$`\operatorname{Ext}^1(\operatorname{Tr} M, A)` of a functional $`g : K \longrightarrow A` goes to
+{lean}`π x`, for the element $`x : P_0` with $`\psi x = g (\psi \circ p)` for every $`\psi : P_0^*`.
+Every class in $`\operatorname{Ext}^1(\operatorname{Tr} M, A)` is such a connecting image
+({name}`TauCeti.homBoundary_surjective`). -/
 theorem AuslanderReitenTranspose.extOneToModule_homBoundary (hexact : Function.Exact p π)
     (g : ModuleCat.of Aᵐᵒᵖ (LinearMap.range (p.lcomp Aᵐᵒᵖ A)) ⟶ ModuleCat.of Aᵐᵒᵖ A) (x : P₀)
     (hx : ∀ ψ : Module.Dual A P₀, ψ x = g.hom ((p.lcomp Aᵐᵒᵖ A).rangeRestrict ψ)) :
@@ -279,8 +307,8 @@ theorem AuslanderReitenTranspose.extOneToModule_injective (hexact : Function.Exa
   rw [← LinearMap.mem_ker, ker_homBoundary]
   exact ⟨ModuleCat.ofHom h, ModuleCat.hom_ext hh⟩
 
-/-- **Exactness of the Auslander–Bridger sequence at `M`**: the kernel of evaluation `M ⟶ M**` is
-the image of `Ext¹(Tr M, A)`. -/
+/-- *Exactness of the Auslander–Bridger sequence at {lean}`M`*: the kernel of evaluation
+$`M \longrightarrow M\cdot\cdot` is the image of $`\operatorname{Ext}^1(\operatorname{Tr} M, A)`. -/
 theorem AuslanderReitenTranspose.exact_extOneToModule_opDualEval (hexact : Function.Exact p π)
     (hπ : Function.Surjective π) :
     Function.Exact (extOneToModule.{w} p π hexact) (opDualEval A M) := fun m ↦ by
@@ -292,9 +320,13 @@ theorem AuslanderReitenTranspose.exact_extOneToModule_opDualEval (hexact : Funct
   exact ⟨g.hom, by rw [← he, extOneToModule_homBoundary']⟩
 
 variable (p π) in
-/-- The last map `M** ⟶ Ext²(Tr M, A)` of the **Auslander–Bridger sequence**
-`0 ⟶ Ext¹(Tr M, A) ⟶ M ⟶ M** ⟶ Ext²(Tr M, A) ⟶ 0`: the composite of the connecting maps of
-`0 ⟶ M* ⟶ P₀* ⟶ K ⟶ 0` and `0 ⟶ K ⟶ P₁* ⟶ Tr M ⟶ 0`. -/
+/-- The last map $`M\cdot\cdot \longrightarrow \operatorname{Ext}^2(\operatorname{Tr} M, A)` of the
+*Auslander–Bridger sequence*
+$`0 \longrightarrow \operatorname{Ext}^1(\operatorname{Tr} M, A) \longrightarrow M \longrightarrow M\cdot\cdot \longrightarrow \operatorname{Ext}^2(\operatorname{Tr} M, A) \longrightarrow 0`:
+the composite of the connecting maps of
+$`0 \longrightarrow M^* \longrightarrow P_0^* \longrightarrow K \longrightarrow 0` and
+$`0 \longrightarrow K \longrightarrow P_1^* \longrightarrow \operatorname{Tr} M \longrightarrow 0`.
+-/
 noncomputable def AuslanderReitenTranspose.doubleDualToExtTwo (hexact : Function.Exact p π)
     (hπ : Function.Surjective π) :
     (Module.Dual A M →ₗ[Aᵐᵒᵖ] A) →+
@@ -307,9 +339,11 @@ noncomputable def AuslanderReitenTranspose.doubleDualToExtTwo (hexact : Function
       (N := ModuleCat.of Aᵐᵒᵖ A)).symm.toAddMonoidHom
 
 omit [Module.Finite A P₀] [Module.Projective A P₀] [Module.Finite A P₁] [Module.Projective A P₁] in
-/-- **Computing the last map of the Auslander–Bridger sequence**: it sends `g : M**` to the
-composite of the extension class of `0 ⟶ K ⟶ P₁* ⟶ Tr M ⟶ 0` with the connecting image of `g`
-for `0 ⟶ M* ⟶ P₀* ⟶ K ⟶ 0`. -/
+/-- *Computing the last map of the Auslander–Bridger sequence*: it sends $`g : M\cdot\cdot` to the
+composite of the extension class of
+$`0 \longrightarrow K \longrightarrow P_1^* \longrightarrow \operatorname{Tr} M \longrightarrow 0`
+with the connecting image of {lean}`g` for
+$`0 \longrightarrow M^* \longrightarrow P_0^* \longrightarrow K \longrightarrow 0`. -/
 theorem AuslanderReitenTranspose.doubleDualToExtTwo_apply (hexact : Function.Exact p π)
     (hπ : Function.Surjective π) (g : Module.Dual A M →ₗ[Aᵐᵒᵖ] A) :
     doubleDualToExtTwo.{w} p π hexact hπ g =
@@ -328,8 +362,9 @@ theorem AuslanderReitenTranspose.doubleDualToExtTwo_surjective (hexact : Functio
     homBoundary_surjective ℤ (AuslanderReitenTranspose.dualShortComplex_shortExact hexact hπ) _ x
   exact ⟨g.hom, AuslanderReitenTranspose.doubleDualToExtTwo_apply hexact hπ _⟩
 
-/-- **Exactness of the Auslander–Bridger sequence at `M**`**: the image of evaluation `M ⟶ M**` is
-the kernel of the map to `Ext²(Tr M, A)`. -/
+/-- *Exactness of the Auslander–Bridger sequence at $`M\cdot\cdot`*: the image of evaluation
+$`M \longrightarrow M\cdot\cdot` is the kernel of the map to
+$`\operatorname{Ext}^2(\operatorname{Tr} M, A)`. -/
 theorem AuslanderReitenTranspose.exact_opDualEval_doubleDualToExtTwo
     (hexact : Function.Exact p π) (hπ : Function.Surjective π) :
     Function.Exact (opDualEval A M) (doubleDualToExtTwo.{w} p π hexact hπ) := fun g ↦ by
@@ -342,9 +377,11 @@ theorem AuslanderReitenTranspose.exact_opDualEval_doubleDualToExtTwo
   exact ⟨fun ⟨h, hh⟩ ↦ ⟨h.hom, congrArg ModuleCat.Hom.hom hh⟩,
     fun ⟨h, hh⟩ ↦ ⟨ModuleCat.ofHom h, ModuleCat.hom_ext hh⟩⟩
 
-/-- **Torsionless modules** (Auslander–Bridger): for a presentation `P₁ ⟶ P₀ ⟶ M ⟶ 0` by finitely
-generated projective modules, evaluation `M ⟶ M**` is injective if and only if
-`Ext¹(Tr M, A) = 0`, where `Tr M` is the transpose of the presentation. -/
+/-- *Torsionless modules* (Auslander–Bridger): for a presentation
+$`P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` by finitely generated projective
+modules, evaluation $`M \longrightarrow M\cdot\cdot` is injective if and only if
+$`\operatorname{Ext}^1(\operatorname{Tr} M, A) = 0`, where $`\operatorname{Tr} M` is the transpose
+of the presentation. -/
 theorem opDualEval_injective_iff_ext_one_eq_zero (hexact : Function.Exact p π)
     (hπ : Function.Surjective π) :
     Function.Injective (opDualEval A M) ↔
@@ -358,9 +395,10 @@ theorem opDualEval_injective_iff_ext_one_eq_zero (hexact : Function.Exact p π)
   · obtain ⟨e, rfl⟩ := (hex m).1 hm
     rw [h e, map_zero]
 
-/-- **Surjectivity of evaluation** (Auslander–Bridger): for a presentation `P₁ ⟶ P₀ ⟶ M ⟶ 0` by
-finitely generated projective modules, evaluation `M ⟶ M**` is surjective if and only if
-`Ext²(Tr M, A) = 0`. -/
+/-- *Surjectivity of evaluation* (Auslander–Bridger): for a presentation
+$`P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` by finitely generated projective
+modules, evaluation $`M \longrightarrow M\cdot\cdot` is surjective if and only if
+$`\operatorname{Ext}^2(\operatorname{Tr} M, A) = 0`. -/
 theorem opDualEval_surjective_iff_ext_two_eq_zero (hexact : Function.Exact p π)
     (hπ : Function.Surjective π) :
     Function.Surjective (opDualEval A M) ↔
@@ -373,9 +411,11 @@ theorem opDualEval_surjective_iff_ext_two_eq_zero (hexact : Function.Exact p π)
   obtain ⟨m, rfl⟩ := hev g
   exact (hex _).2 ⟨m, rfl⟩
 
-/-- **Reflexive modules** (Auslander–Bridger): for a presentation `P₁ ⟶ P₀ ⟶ M ⟶ 0` by finitely
-generated projective modules, evaluation `M ⟶ M**` is bijective if and only if
-`Ext¹(Tr M, A) = 0` and `Ext²(Tr M, A) = 0`. -/
+/-- *Reflexive modules* (Auslander–Bridger): for a presentation
+$`P_1 \longrightarrow P_0 \longrightarrow M \longrightarrow 0` by finitely generated projective
+modules, evaluation $`M \longrightarrow M\cdot\cdot` is bijective if and only if
+$`\operatorname{Ext}^1(\operatorname{Tr} M, A) = 0` and
+$`\operatorname{Ext}^2(\operatorname{Tr} M, A) = 0`. -/
 theorem opDualEval_bijective_iff_ext_eq_zero (hexact : Function.Exact p π)
     (hπ : Function.Surjective π) :
     Function.Bijective (opDualEval A M) ↔

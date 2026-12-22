@@ -9,22 +9,25 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Coordinate
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.PointRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme morphisms from Kostant root subgroups
 
 Let a Kostant integral form act on a rational representation, preserving an integral lattice
-`M`. A finite basis of `M` turns the divided-power exponential attached to a nilpotent root vector
+$`M`. A finite basis of $`M` turns the divided-power exponential attached to a nilpotent root vector
 into a natural family of homomorphisms
 
-```text
+```
 𝔾ₐ(A) → GLₙ(A).
 ```
 
 The associated polynomial comodule determines a coordinate Hopf-algebra morphism
-`O(GLₙ) → O(𝔾ₐ)`. Relative spectrum then gives a genuine affine group-scheme morphism
-`𝔾ₐ → GLₙ` over `ℤ`. This file proves that its action on points is exactly the original Kostant
-exponential matrix.
+$`O(\operatorname{GL}_n) \to O(\mathbb{G}_a)`. Relative spectrum then gives a genuine affine
+group-scheme morphism $`\mathbb{G}_a \to \operatorname{GL}_n` over $`\mathbb{Z}`. This file proves
+that its action on points is exactly the original Kostant exponential matrix.
 
 Integral PBW must still produce the finite free admissible lattices used by the
 Chevalley--Demazure construction. The results here apply once such a lattice and basis are given.
@@ -33,20 +36,20 @@ requires the base, coordinate Hopf algebra, and comodule to inhabit the same uni
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap`: the coordinate
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap`: the coordinate
   Hopf-algebra morphism represented by the Kostant polynomial coaction.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroup`: the affine group-scheme morphism
-  `𝔾ₐ → GLₙ`.
-* `TauCeti.UniversalEnvelopingAlgebra.pointsMulEquiv_kostantRootSubgroupCoordinateMap`: the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroup`: the affine group-scheme
+  morphism $`\mathbb{G}_a \to \operatorname{GL}_n`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pointsMulEquiv_kostantRootSubgroupCoordinateMap`: the
   induced matrix is the original Kostant exponential matrix.
-* `TauCeti.UniversalEnvelopingAlgebra.schemePointsMulEquiv_kostantRootSubgroup`: the same
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.schemePointsMulEquiv_kostantRootSubgroup`: the same
   compatibility for scheme-valued points.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -73,10 +76,10 @@ variable (i : I)
 variable (hnil : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
 variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 
-/-- The coordinate Hopf-algebra morphism of the Kostant root subgroup in the basis `b`.
+/-- The coordinate Hopf-algebra morphism of the Kostant root subgroup in the basis {lean}`b`.
 
 It sends the generic matrix to the coefficient matrix of the finite polynomial comodule
-`kostantRootSubgroupComodule`. -/
+{name}`kostantRootSubgroupComodule`. -/
 noncomputable def kostantRootSubgroupCoordinateMap :
     GeneralLinear.coordinateHopfAlgebra ℤ n ⟶ AdditiveGroup.coordinateHopfAlgebra ℤ := by
   let : Comodule ℤ (AdditiveGroup.coordinateHopfAlgebra ℤ) M :=
@@ -97,8 +100,8 @@ theorem kostantRootSubgroupCoordinateMap_X (r s : Fin n) :
     kostantRootSubgroupComodule e h ρ M hM i hnil
   exact Comodule.coordinateBialgHom_X b r s
 
-/-- The affine group-scheme morphism `𝔾ₐ → GLₙ` represented by the Kostant divided-power
-exponential in the basis `b`. -/
+/-- The affine group-scheme morphism $`\mathbb{G}_a \to \operatorname{GL}_n` represented by the
+Kostant divided-power exponential in the basis {lean}`b`. -/
 noncomputable def kostantRootSubgroup :
     AdditiveGroup.groupScheme ℤ ⟶ GeneralLinear.groupScheme ℤ n := by
   let : Comodule ℤ (AdditiveGroup.coordinateHopfAlgebra ℤ) M :=
@@ -107,7 +110,7 @@ noncomputable def kostantRootSubgroup :
     Comodule.coordinateGroupSchemeHom b
 
 /-- The Kostant root subgroup is relative spectrum applied contravariantly to its coordinate
-Hopf-algebra morphism, transported across the named presentation of `𝔾ₐ`. -/
+Hopf-algebra morphism, transported across the named presentation of $`\mathbb{G}_a`. -/
 theorem kostantRootSubgroup_def :
     kostantRootSubgroup e h ρ M hM i hnil b =
       eqToHom (AdditiveGroup.groupScheme_def ℤ) ≫
@@ -236,11 +239,11 @@ theorem pointsMulEquiv_kostantRootSubgroupCoordinateMap
 
 end Points
 
-/-- **The generic matrix of a root subgroup is its matrix at the universal point of `𝔾ₐ`.** The
-identity of the additive coordinate algebra is a point of `𝔾ₐ` over that algebra, and the
-root-subgroup matrix there is the image of the generic matrix of `GL n` under the root-subgroup
-coordinate morphism. A matrix formula proved at every algebra-valued point is read on the
-coordinate morphism through this equation, which is the only place the universal point is
+/-- *The generic matrix of a root subgroup is its matrix at the universal point of $`\mathbb{G}_a`.*
+The identity of the additive coordinate algebra is a point of $`\mathbb{G}_a` over that algebra, and
+the root-subgroup matrix there is the image of the generic matrix of $`\operatorname{GL} n` under
+the root-subgroup coordinate morphism. A matrix formula proved at every algebra-valued point is read
+on the coordinate morphism through this equation, which is the only place the universal point is
 handled. The matrix on the right uses the canonical integral algebra structure on the symmetric
 algebra, rather than the one supplied by the bundled coordinate Hopf algebra. -/
 theorem map_genericMatrix_eq_kostantRootSubgroupMatrix :
@@ -301,7 +304,7 @@ private theorem groupSchemePointMulEquiv_comp_kostantRootSubgroup
       (kostantRootSubgroupCoordinateMap e h ρ M hM i hnil b) q
 
 /-- On scheme-valued points, the represented Kostant root subgroup is exactly the
-divided-power exponential matrix in the basis `b`. -/
+divided-power exponential matrix in the basis {lean}`b`. -/
 theorem schemePointsMulEquiv_kostantRootSubgroup_apply
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶
       (AdditiveGroup.groupScheme ℤ).X) (r s : Fin n) :
@@ -319,7 +322,7 @@ theorem schemePointsMulEquiv_kostantRootSubgroup_apply
     MulEquiv.symm_apply_apply]
 
 /-- On scheme-valued points, the represented Kostant root subgroup is the original
-divided-power exponential matrix in the basis `b`. -/
+divided-power exponential matrix in the basis {lean}`b`. -/
 @[simp]
 theorem schemePointsMulEquiv_kostantRootSubgroup
     (p : (Spec (CommRingCat.of A)).asOver (Spec (CommRingCat.of ℤ)) ⟶

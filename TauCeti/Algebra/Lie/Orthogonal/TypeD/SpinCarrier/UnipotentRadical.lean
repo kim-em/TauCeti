@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.CompletelyReducible
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical obstruction for the type-D spin carrier
 
-Let `H` be the coordinate Hopf algebra of the specialized full-weight type-`Dₙ` spin carrier.
-Over an algebraically closed field, if `H` is reduced, then every normal smooth unipotent closed
+Let $`H` be the coordinate Hopf algebra of the specialized full-weight type-$`D_n` spin carrier.
+Over an algebraically closed field, if $`H` is reduced, then every normal smooth unipotent closed
 subgroup of the carrier is trivial. Consequently its unipotent radical is trivial.
 
 The mathematical input is the carrier's spin representation, its standard comodule of dimension
-`2^n`. It is completely reducible and faithful. The generic normal-unipotent
+$`2^n`. It is completely reducible and faithful. The generic normal-unipotent
 elimination theorem
-`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_isFaithful` then applies:
+{name}`TauCeti.HopfIdeal.eq_augmentation_of_isNormal_of_smoothUnipotent_of_isFaithful` then applies:
 normality makes the fixed vectors of a smooth unipotent closed subgroup an ambient subcomodule,
 Kolchin's fixed-vector theorem forces the subgroup to act trivially, and faithfulness identifies
 its defining ideal with the augmentation ideal.
@@ -29,19 +32,19 @@ the carrier is reductive.
 
 ## Main declarations
 
-* `TauCeti.TypeDSpinCarrier.eq_augmentation_of_isNormal_of_smoothUnipotent`: every normal smooth
-  unipotent closed subgroup of a reduced specialized carrier is trivial.
-* `TauCeti.TypeDSpinCarrier.unipotentRadicalDefiningIdeal_eq_augmentation`: the unipotent radical
-  of a reduced specialized carrier is trivial.
+* {forward}`TauCeti.TypeDSpinCarrier.eq_augmentation_of_isNormal_of_smoothUnipotent`: every normal
+  smooth unipotent closed subgroup of a reduced specialized carrier is trivial.
+* {forward}`TauCeti.TypeDSpinCarrier.unipotentRadicalDefiningIdeal_eq_augmentation`: the unipotent
+  radical of a reduced specialized carrier is trivial.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§19 and 26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§19 and 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
 
-The argument follows the type-`B` spin carrier in
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.UnipotentRadical` and the doubled minuscule
-carrier in `TauCeti.Algebra.Lie.E6.DoubledMinuscule.UnipotentRadical`.
+The argument follows the type-$`B` spin carrier in
+{module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.UnipotentRadical` and the doubled
+minuscule carrier in {module -checked}`TauCeti.Algebra.Lie.E6.DoubledMinuscule.UnipotentRadical`.
 -/
 
 public section
@@ -58,8 +61,8 @@ variable (n : ℕ) (hn : 4 ≤ n) (k : Type u) [Field k] [IsAlgClosed k]
 
 attribute [local instance] standardComodule
 
-/-- **Every normal smooth unipotent closed subgroup of a reduced specialized type-`Dₙ` spin
-carrier is trivial.**
+/-- *Every normal smooth unipotent closed subgroup of a reduced specialized type-$`D_n` spin
+carrier is trivial.*
 
 The conclusion is stated contravariantly: the subgroup's defining Hopf ideal is the augmentation
 ideal of the carrier's coordinate algebra. -/
@@ -73,8 +76,8 @@ theorem eq_augmentation_of_isNormal_of_smoothUnipotent
     (finiteTypeCoordinateHopfAlgebra n hn k) (Fin (dimension n) → k)
     (isCompletelyReducible_standardComodule n hn k) (isFaithful_standardComodule n hn k) I hI hU
 
-/-- **The unipotent radical of a reduced specialized type-`Dₙ` spin carrier over an
-algebraically closed field is trivial.** -/
+/-- *The unipotent radical of a reduced specialized type-$`D_n` spin carrier over an
+algebraically closed field is trivial.* -/
 theorem unipotentRadicalDefiningIdeal_eq_augmentation
     [IsReduced (coordinateHopfAlgebra n hn k)] :
     FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal

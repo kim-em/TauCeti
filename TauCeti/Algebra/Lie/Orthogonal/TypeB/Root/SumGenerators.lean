@@ -6,89 +6,96 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sum-root generators for the split orthogonal Lie algebra of type B
 
-Relative to the split diagonal Cartan of `LieAlgebra.Orthogonal.typeB ι K`, the roots are the
-short roots `±εᵢ` and the long roots `±εᵢ ± εⱼ` for `i ≠ j`. The companion file
-`TauCeti/Algebra/Lie/Orthogonal/TypeB/Root/Generators.lean` builds the short roots and the
-difference long roots `εᵢ - εⱼ`. This file supplies the remaining two families, the *sum* long
-roots
+Relative to the split diagonal Cartan of {name}`LieAlgebra.Orthogonal.typeB` ι K, the roots are the
+short roots $`\pm\varepsilon_i` and the long roots $`\pm\varepsilon_i \pm \varepsilon_j` for
+$`i \ne j`. The companion file {module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators` builds
+the short roots and the difference long roots $`\varepsilon_i - \varepsilon_j`. This file supplies
+the remaining two families, the _sum_ long roots
 
-```text
+```
 εᵢ + εⱼ    and    -εᵢ - εⱼ,
 ```
 
 whose matrices are the skew pairs
 
-```text
+```
 e_{εᵢ+εⱼ} = Eᵢ,₋ⱼ - Eⱼ,₋ᵢ,       e_{-εᵢ-εⱼ} = E₋ᵢ,ⱼ - E₋ⱼ,ᵢ.
 ```
 
 Each pair is antisymmetric, and that is what makes it skew-adjoint for Mathlib's form matrix
-`diag(2, J)`. A sum-root matrix has no entry in the anisotropic coordinate, so unlike a
-short-root matrix it carries no coefficient `2`.
+$`\operatorname{diag}(2, J)`. A sum-root matrix has no entry in the anisotropic coordinate, so
+unlike a short-root matrix it carries no coefficient $`2`.
 
-Two features of these vectors are what a Chevalley construction over `ℤ` asks of them. They are
-square-zero -- indeed any product of two positive, or of two negative, sum-root matrices
-vanishes -- so their exponentials are `1 + t X` and no divided power is involved. And a
-sum-root vector is not the bracket of two short-root vectors: the Chevalley structure constant
-of a pair of short roots whose sum is long has absolute value `2`, and in the normalization
-below `⁅e_{εᵢ}, e_{εⱼ}⁆ = -2 e_{εᵢ+εⱼ}`, so the integral vector itself has to be written down.
-Once it is, bracketing it with a difference-root vector moves one of its coordinates,
-bracketing it with an opposite sum-root vector sharing one coordinate returns a difference-root
-vector, and bracketing it with an opposite short-root vector returns a short-root vector, so the
-four families interact by the expected relations.
+Two features of these vectors are what a Chevalley construction over $`\mathbb{Z}` asks of them.
+They are square-zero -- indeed any product of two positive, or of two negative, sum-root matrices
+vanishes -- so their exponentials are $`1 + tX` and no divided power is involved. And a sum-root
+vector is not the bracket of two short-root vectors: the Chevalley structure constant of a pair of
+short roots whose sum is long has absolute value $`2`, and in the normalization below
+$`[e_{\varepsilon_i}, e_{\varepsilon_j}] = -2 e_{\varepsilon_i+\varepsilon_j}`, so the integral
+vector itself has to be written down. Once it is, bracketing it with a difference-root vector moves
+one of its coordinates, bracketing it with an opposite sum-root vector sharing one coordinate
+returns a difference-root vector, and bracketing it with an opposite short-root vector returns a
+short-root vector, so the four families interact by the expected relations.
 
-Both displayed matrices are antisymmetric in `i` and `j`, so swapping the coordinates negates
-them. In particular the two families are not Chevalley partners at matching indices: the vector
-`f` with `⁅e_{εᵢ+εⱼ}, f⁆ = h_{εᵢ+εⱼ}` is `e_{-εⱼ-εᵢ} = -e_{-εᵢ-εⱼ}`, so the sl₂-triple of the
-root `εᵢ + εⱼ` pairs `typeBSumRootGenerator i j` with `typeBSumNegativeRootGenerator j i`.
+Both displayed matrices are antisymmetric in $`i` and $`j`, so swapping the coordinates negates
+them. In particular the two families are not Chevalley partners at matching indices: the vector $`f`
+with $`[e_{\varepsilon_i+\varepsilon_j}, f] = h_{\varepsilon_i+\varepsilon_j}` is
+$`e_{-\varepsilon_j-\varepsilon_i} = -e_{-\varepsilon_i-\varepsilon_j}`, so the sl₂-triple of the
+root $`\varepsilon_i + \varepsilon_j` pairs {forward}`TauCeti.typeBSumRootGenerator` applied to $`i`
+and $`j` with {forward}`TauCeti.typeBSumNegativeRootGenerator` applied to $`j` and $`i`.
 
 ## Main definitions
 
-* `TauCeti.typeBSumRootGenerator`: the root vector `e_{εᵢ+εⱼ}`.
-* `TauCeti.typeBSumNegativeRootGenerator`: the opposite root vector `e_{-εᵢ-εⱼ}`; the Chevalley
-  partner `f_{εᵢ+εⱼ}` of `e_{εᵢ+εⱼ}` is its index-swapped instance
-  `typeBSumNegativeRootGenerator j i`.
-* `TauCeti.typeBSumCorootGenerator`: the paired coroot `h_{εᵢ+εⱼ}`, of coordinate vector
-  `εᵢ + εⱼ`.
+* {forward}`TauCeti.typeBSumRootGenerator`: the root vector $`e_{\varepsilon_i+\varepsilon_j}`.
+* {forward}`TauCeti.typeBSumNegativeRootGenerator`: the opposite root vector
+  $`e_{-\varepsilon_i-\varepsilon_j}`; the Chevalley partner $`f_{\varepsilon_i+\varepsilon_j}` of
+  $`e_{\varepsilon_i+\varepsilon_j}` is its index-swapped instance
+  {forward}`TauCeti.typeBSumNegativeRootGenerator` applied to $`j` and $`i`.
+* {forward}`TauCeti.typeBSumCorootGenerator`: the paired coroot $`h_{\varepsilon_i+\varepsilon_j}`,
+  of coordinate vector $`\varepsilon_i + \varepsilon_j`.
 
 ## Main results
 
-* `TauCeti.typeBSumRootMatrix_mem_typeB` and
-  `TauCeti.typeBSumNegativeRootMatrix_mem_typeB`: both matrices are skew-adjoint for the split
-  odd orthogonal form.
-* `TauCeti.typeBSumRootMatrix_mul_sumRootMatrix` and its negative counterpart: products within
-  one family vanish, so each sum-root vector is square-zero and any two of them commute.
-* `TauCeti.typeBDiagonalMatrix_lie_sumRootGenerator` and
-  `TauCeti.typeBDiagonalMatrix_lie_sumNegativeRootGenerator`: the split diagonal Cartan acts by
-  the weights `εᵢ + εⱼ` and `-εᵢ - εⱼ`.
-* `TauCeti.typeBSumRootGenerator_lie_negative`: `e_{εᵢ+εⱼ}` brackets with the index-swapped
-  opposite vector `e_{-εⱼ-εᵢ}` to the coroot `h_{εᵢ+εⱼ}`.
-* `TauCeti.typeBShortRootMatrix_lie_shortRootMatrix` (with structure constant `-2`),
-  `TauCeti.typeBDifferenceRootMatrix_lie_sumRootMatrix`,
-  `TauCeti.typeBSumRootMatrix_lie_sumNegativeRootMatrix`,
-  `TauCeti.typeBSumRootMatrix_lie_shortNegativeRootMatrix` and their lowering-side
+* {forward}`TauCeti.typeBSumRootMatrix_mem_typeB` and
+  {forward}`TauCeti.typeBSumNegativeRootMatrix_mem_typeB`: both matrices are skew-adjoint for the
+  split odd orthogonal form.
+* {forward}`TauCeti.typeBSumRootMatrix_mul_sumRootMatrix` and its negative counterpart: products
+  within one family vanish, so each sum-root vector is square-zero and any two of them commute.
+* {forward}`TauCeti.typeBDiagonalMatrix_lie_sumRootGenerator` and
+  {forward}`TauCeti.typeBDiagonalMatrix_lie_sumNegativeRootGenerator`: the split diagonal Cartan
+  acts by the weights $`\varepsilon_i + \varepsilon_j` and $`-\varepsilon_i - \varepsilon_j`.
+* {forward}`TauCeti.typeBSumRootGenerator_lie_negative`: $`e_{\varepsilon_i+\varepsilon_j}` brackets
+  with the index-swapped opposite vector $`e_{-\varepsilon_j-\varepsilon_i}` to the coroot
+  $`h_{\varepsilon_i+\varepsilon_j}`.
+* {forward}`TauCeti.typeBShortRootMatrix_lie_shortRootMatrix` (with structure constant $`-2`),
+  {forward}`TauCeti.typeBDifferenceRootMatrix_lie_sumRootMatrix`,
+  {forward}`TauCeti.typeBSumRootMatrix_lie_sumNegativeRootMatrix`,
+  {forward}`TauCeti.typeBSumRootMatrix_lie_shortNegativeRootMatrix` and their lowering-side
   counterparts: the Chevalley relations linking the sum-root family to the short and
   difference-root families.
-* `TauCeti.typeBShortRootMatrix_lie_sumRootMatrix`,
-  `TauCeti.typeBDifferenceRootMatrix_lie_sumRootMatrix_of_ne`,
-  `TauCeti.typeBSumRootMatrix_lie_sumNegativeRootMatrix_of_ne`,
-  `TauCeti.typeBSumRootMatrix_lie_shortNegativeRootMatrix_of_ne` and their counterparts: the
-  configurations in which the sum of the two roots is not a root, so the bracket vanishes.
+* {forward}`TauCeti.typeBShortRootMatrix_lie_sumRootMatrix`,
+  {forward}`TauCeti.typeBDifferenceRootMatrix_lie_sumRootMatrix_of_ne`,
+  {forward}`TauCeti.typeBSumRootMatrix_lie_sumNegativeRootMatrix_of_ne`,
+  {forward}`TauCeti.typeBSumRootMatrix_lie_shortNegativeRootMatrix_of_ne` and their counterparts:
+  the configurations in which the sum of the two roots is not a root, so the bracket vanishes.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Planche II, for the root system and
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Planche II, for the root system and
   its Bourbaki numbering.
-* R. W. Carter, *Simple Groups of Lie Type*, Section 4.2, for the integral normalization of the
+* R. W. Carter, _Simple Groups of Lie Type_, Section 4.2, for the integral normalization of the
   root vectors and the structure constants of a non-simply-laced system.
 
 The declaration order and proof layout follow the difference-root and short-root sections of
-`TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators`, and the corresponding type-`D` family in
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.AllGenerators`.
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators`, and the corresponding type-$`D`
+family in {module -checked}`TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.AllGenerators`.
 -/
 
 public section
@@ -104,26 +111,26 @@ universe u
 variable {K : Type u} [CommRing K]
 variable {ι : Type*} [DecidableEq ι] [Fintype ι]
 
-/-- The ambient root matrix for the long type-`B` root `εᵢ + εⱼ`. -/
+/-- The ambient root matrix for the long type-$`B` root $`\varepsilon_i + \varepsilon_j`. -/
 def typeBSumRootMatrix (i j : ι) : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   single (.inr (.inl i)) (.inr (.inr j)) 1 -
     single (.inr (.inl j)) (.inr (.inr i)) 1
 
 omit [Fintype ι] in
-/-- The positive sum-root matrix as `Eᵢ,₋ⱼ - Eⱼ,₋ᵢ`. -/
+/-- The positive sum-root matrix as $`E_{i,-j} - E_{j,-i}`. -/
 theorem typeBSumRootMatrix_def (i j : ι) :
     typeBSumRootMatrix (K := K) i j =
       single (.inr (.inl i)) (.inr (.inr j)) 1 -
         single (.inr (.inl j)) (.inr (.inr i)) 1 :=
   (rfl)
 
-/-- The ambient root matrix for the long type-`B` root `-εᵢ - εⱼ`. -/
+/-- The ambient root matrix for the long type-$`B` root $`-\varepsilon_i - \varepsilon_j`. -/
 def typeBSumNegativeRootMatrix (i j : ι) : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   single (.inr (.inr i)) (.inr (.inl j)) 1 -
     single (.inr (.inr j)) (.inr (.inl i)) 1
 
 omit [Fintype ι] in
-/-- The negative sum-root matrix as `E₋ᵢ,ⱼ - E₋ⱼ,ᵢ`. -/
+/-- The negative sum-root matrix as $`E_{-i,j} - E_{-j,i}`. -/
 theorem typeBSumNegativeRootMatrix_def (i j : ι) :
     typeBSumNegativeRootMatrix (K := K) i j =
       single (.inr (.inr i)) (.inr (.inl j)) 1 -
@@ -159,7 +166,8 @@ theorem typeBSumNegativeRootMatrix_swap (i j : ι) :
   rw [typeBSumNegativeRootMatrix_def, typeBSumNegativeRootMatrix_def, neg_sub]
 
 omit [Fintype ι] in
-/-- The positive sum-root matrix vanishes on the diagonal, where `εᵢ + εⱼ` is not a root. -/
+/-- The positive sum-root matrix vanishes on the diagonal, where $`\varepsilon_i + \varepsilon_j` is
+not a root. -/
 @[simp]
 theorem typeBSumRootMatrix_self (i : ι) : typeBSumRootMatrix (K := K) i i = 0 := by
   rw [typeBSumRootMatrix_def, sub_self]
@@ -204,15 +212,18 @@ theorem typeBSumNegativeRootMatrix_lie_sumNegativeRootMatrix (i j k l : ι) :
 
 /-! ### Bundled generators -/
 
-/-- The sum-root vector `e_{εᵢ+εⱼ}` in the split type-`B` Lie algebra. -/
+/-- The sum-root vector $`e_{\varepsilon_i+\varepsilon_j}` in the split type-$`B` Lie algebra. -/
 def typeBSumRootGenerator (i j : ι) : LieAlgebra.Orthogonal.typeB ι K :=
   ⟨typeBSumRootMatrix i j, typeBSumRootMatrix_mem_typeB i j⟩
 
-/-- The opposite sum-root vector `e_{-εᵢ-εⱼ}`, of weight `-εᵢ - εⱼ`.
+/-- The opposite sum-root vector $`e_{-\varepsilon_i-\varepsilon_j}`, of weight
+$`-\varepsilon_i - \varepsilon_j`.
 
-It is antisymmetric in `i` and `j`, so it is the Chevalley `f_{εᵢ+εⱼ}` only up to sign: the
-partner of `typeBSumRootGenerator i j` in the sl₂-triple is the index-swapped instance
-`typeBSumNegativeRootGenerator j i`, as `typeBSumRootGenerator_lie_negative` records. -/
+It is antisymmetric in {lean}`i` and {lean}`j`, so it is the Chevalley
+$`f_{\varepsilon_i+\varepsilon_j}` only up to sign: the partner of
+{forward}`TauCeti.typeBSumRootGenerator` applied to $`i` and $`j` in the sl₂-triple is the
+index-swapped instance {forward}`TauCeti.typeBSumNegativeRootGenerator` applied to $`j` and $`i`, as
+{forward}`typeBSumRootGenerator_lie_negative` records. -/
 def typeBSumNegativeRootGenerator (i j : ι) : LieAlgebra.Orthogonal.typeB ι K :=
   ⟨typeBSumNegativeRootMatrix i j, typeBSumNegativeRootMatrix_mem_typeB i j⟩
 
@@ -240,7 +251,8 @@ theorem typeBSumNegativeRootGenerator_swap (i j : ι) :
   apply Subtype.ext
   simpa using typeBSumNegativeRootMatrix_swap (K := K) i j
 
-/-- The positive sum-root vector vanishes on the diagonal, where `εᵢ + εⱼ` is not a root. -/
+/-- The positive sum-root vector vanishes on the diagonal, where $`\varepsilon_i + \varepsilon_j` is
+not a root. -/
 @[simp]
 theorem typeBSumRootGenerator_self (i : ι) : typeBSumRootGenerator (K := K) i i = 0 := by
   apply Subtype.ext
@@ -271,18 +283,19 @@ theorem typeBSumNegativeRootGenerator_ne_zero [Nontrivial K] (i j : ι) (hij : i
 
 /-! ### The paired coroot -/
 
-/-- The diagonal coroot matrix paired with the long root `εᵢ + εⱼ`. -/
+/-- The diagonal coroot matrix paired with the long root $`\varepsilon_i + \varepsilon_j`. -/
 def typeBSumCorootMatrix (i j : ι) : Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K :=
   typeBDiagonalMatrix (Pi.single i 1 + Pi.single j 1)
 
 omit [Fintype ι] in
-/-- The sum coroot matrix as the split diagonal matrix of coordinate vector `εᵢ + εⱼ`. -/
+/-- The sum coroot matrix as the split diagonal matrix of coordinate vector
+$`\varepsilon_i + \varepsilon_j`. -/
 theorem typeBSumCorootMatrix_def (i j : ι) :
     typeBSumCorootMatrix (K := K) i j =
       typeBDiagonalMatrix (Pi.single i 1 + Pi.single j 1) :=
   (rfl)
 
-/-- The coroot `h_{εᵢ+εⱼ}` in the split type-`B` Lie algebra. -/
+/-- The coroot $`h_{\varepsilon_i+\varepsilon_j}` in the split type-$`B` Lie algebra. -/
 def typeBSumCorootGenerator (i j : ι) : LieAlgebra.Orthogonal.typeB ι K :=
   ⟨typeBSumCorootMatrix i j, typeBDiagonalMatrix_mem_typeB _⟩
 
@@ -292,7 +305,8 @@ theorem coe_typeBSumCorootGenerator (i j : ι) :
       Matrix (Unit ⊕ ι ⊕ ι) (Unit ⊕ ι ⊕ ι) K) = typeBSumCorootMatrix i j :=
   (rfl)
 
-/-- The sum coroot has coordinate vector `εᵢ + εⱼ` in the split diagonal Cartan. -/
+/-- The sum coroot has coordinate vector $`\varepsilon_i + \varepsilon_j` in the split diagonal
+Cartan. -/
 theorem typeBSumCorootGenerator_eq_diagonal (i j : ι) :
     typeBSumCorootGenerator (K := K) i j =
       ((typeBDiagonalEquiv (K := K) (ι := ι) (Pi.single i 1 + Pi.single j 1) :
@@ -303,7 +317,8 @@ theorem typeBSumCorootGenerator_eq_diagonal (i j : ι) :
 
 /-! ### Diagonal action on the sum-root generators -/
 
-/-- A split diagonal element acts on the sum-root vector of weight `εᵢ + εⱼ` by that weight. -/
+/-- A split diagonal element acts on the sum-root vector of weight $`\varepsilon_i + \varepsilon_j`
+by that weight. -/
 @[simp]
 theorem typeBDiagonalMatrix_lie_sumRootGenerator (d : ι → K) (i j : ι) :
     ⁅(⟨typeBDiagonalMatrix d, typeBDiagonalMatrix_mem_typeB d⟩ :
@@ -316,7 +331,8 @@ theorem typeBDiagonalMatrix_lie_sumRootGenerator (d : ι → K) (i j : ι) :
     lie_single_of_mem_diagonalCartan hd, smul_sub]
   simp [add_comm]
 
-/-- A split diagonal element acts on the sum-root vector of weight `-εᵢ - εⱼ`. -/
+/-- A split diagonal element acts on the sum-root vector of weight
+$`-\varepsilon_i - \varepsilon_j`. -/
 @[simp]
 theorem typeBDiagonalMatrix_lie_sumNegativeRootGenerator (d : ι → K) (i j : ι) :
     ⁅(⟨typeBDiagonalMatrix d, typeBDiagonalMatrix_mem_typeB d⟩ :
@@ -332,8 +348,9 @@ theorem typeBDiagonalMatrix_lie_sumNegativeRootGenerator (d : ι → K) (i j : �
 /-! ### Chevalley relations with the long and short families -/
 
 /-- Two positive short-root vectors bracket to minus twice a sum-root vector:
-`⁅e_{εᵢ}, e_{εⱼ}⁆ = -2 e_{εᵢ+εⱼ}`. A structure constant of absolute value `2` is the Chevalley
-one for a pair of short type-`B` roots whose sum is long. -/
+$`[e_{\varepsilon_i}, e_{\varepsilon_j}] = -2 e_{\varepsilon_i+\varepsilon_j}`. A structure constant
+of absolute value $`2` is the Chevalley one for a pair of short type-$`B` roots whose sum is long.
+-/
 theorem typeBShortRootMatrix_lie_shortRootMatrix (i j : ι) :
     ⁅typeBShortRootMatrix (K := K) i, typeBShortRootMatrix (K := K) j⁆ =
       -(2 • typeBSumRootMatrix (K := K) i j) := by
@@ -344,7 +361,7 @@ theorem typeBShortRootMatrix_lie_shortRootMatrix (i j : ι) :
   abel
 
 /-- Two negative short-root vectors bracket to minus twice a negative sum-root vector:
-`⁅f_{εᵢ}, f_{εⱼ}⁆ = -2 e_{-εᵢ-εⱼ}`. -/
+$`[f_{\varepsilon_i}, f_{\varepsilon_j}] = -2 e_{-\varepsilon_i-\varepsilon_j}`. -/
 theorem typeBShortNegativeRootMatrix_lie_shortNegativeRootMatrix (i j : ι) :
     ⁅typeBShortNegativeRootMatrix (K := K) i, typeBShortNegativeRootMatrix (K := K) j⁆ =
       -(2 • typeBSumNegativeRootMatrix (K := K) i j) := by
@@ -380,8 +397,9 @@ theorem typeBShortNegativeRootGenerator_lie_shortNegativeRootGenerator
   simpa only [two_smul K, two_nsmul] using
     typeBShortNegativeRootMatrix_lie_shortNegativeRootMatrix (K := K) i j
 
-/-- A short-root vector commutes with a positive sum-root vector: `εᵢ + ε_k + ε_l` is never a
-root, so this bracket vanishes for all index choices. -/
+/-- A short-root vector commutes with a positive sum-root vector:
+$`\varepsilon_i + \varepsilon_k + \varepsilon_l` is never a root, so this bracket vanishes for all
+index choices. -/
 @[simp]
 theorem typeBShortRootMatrix_lie_sumRootMatrix (i k l : ι) :
     ⁅typeBShortRootMatrix (K := K) i, typeBSumRootMatrix (K := K) k l⁆ = 0 := by
@@ -397,8 +415,10 @@ theorem typeBShortNegativeRootMatrix_lie_sumNegativeRootMatrix (i k l : ι) :
   simp [typeBShortNegativeRootMatrix_def, typeBSumNegativeRootMatrix_def, mul_sub, sub_mul,
     Matrix.single_mul_single_of_ne]
 
-/-- Bracketing a long difference-root vector with a sum-root vector moves the sum-root
-vector's first coordinate: `⁅e_{εᵢ-εⱼ}, e_{εⱼ+ε_k}⁆ = e_{εᵢ+ε_k}`. -/
+/-- Bracketing a long difference-root vector with a sum-root vector moves the sum-root vector's
+first coordinate:
+$`[e_{\varepsilon_i-\varepsilon_j}, e_{\varepsilon_j+\varepsilon_k}] = e_{\varepsilon_i+\varepsilon_k}`.
+-/
 theorem typeBDifferenceRootMatrix_lie_sumRootMatrix (i j k : ι) (hij : i ≠ j) (hjk : j ≠ k) :
     ⁅typeBDifferenceRootMatrix (K := K) i j hij, typeBSumRootMatrix (K := K) j k⁆ =
       typeBSumRootMatrix (K := K) i k := by
@@ -407,7 +427,7 @@ theorem typeBDifferenceRootMatrix_lie_sumRootMatrix (i j k : ι) (hij : i ≠ j)
     Matrix.single_mul_single_same, Matrix.single_mul_single_of_ne, hjk, hjk.symm]
 
 /-- A difference-root vector commutes with a positive sum-root vector whose coordinates avoid the
-lowered one: `εᵢ - εⱼ + ε_k + ε_l` is then not a root. -/
+lowered one: $`\varepsilon_i - \varepsilon_j + \varepsilon_k + \varepsilon_l` is then not a root. -/
 @[simp]
 theorem typeBDifferenceRootMatrix_lie_sumRootMatrix_of_ne (i j k l : ι) (hij : i ≠ j) (hjk : j ≠ k)
     (hjl : j ≠ l) :
@@ -417,7 +437,9 @@ theorem typeBDifferenceRootMatrix_lie_sumRootMatrix_of_ne (i j k l : ι) (hij : 
     Matrix.single_mul_single_of_ne, hjk, hjk.symm, hjl, hjl.symm]
 
 /-- Bracketing a long difference-root vector with a negative sum-root vector moves the latter's
-first coordinate, with a sign: `⁅e_{εᵢ-εⱼ}, e_{-εᵢ-ε_l}⁆ = -e_{-εⱼ-ε_l}`. -/
+first coordinate, with a sign:
+$`[e_{\varepsilon_i-\varepsilon_j}, e_{-\varepsilon_i-\varepsilon_l}] = -e_{-\varepsilon_j-\varepsilon_l}`.
+-/
 theorem typeBDifferenceRootMatrix_lie_sumNegativeRootMatrix (i j l : ι) (hij : i ≠ j)
     (hil : i ≠ l) :
     ⁅typeBDifferenceRootMatrix (K := K) i j hij, typeBSumNegativeRootMatrix (K := K) i l⁆ =
@@ -447,8 +469,9 @@ theorem typeBSumRootMatrix_lie_sumNegativeRootMatrix_of_ne (i j k l : ι) (hik :
   simp [typeBSumRootMatrix_def, typeBSumNegativeRootMatrix_def, mul_sub, sub_mul,
     Matrix.single_mul_single_of_ne, hik, hik.symm, hil, hil.symm, hjk, hjk.symm, hjl, hjl.symm]
 
-/-- Bracketing a sum-root vector with an opposite sum-root vector that shares one coordinate
-gives the difference-root vector of the remaining pair: `⁅e_{εᵢ+εⱼ}, e_{-εⱼ-ε_k}⁆ = e_{εᵢ-ε_k}`.
+/-- Bracketing a sum-root vector with an opposite sum-root vector that shares one coordinate gives
+the difference-root vector of the remaining pair:
+$`[e_{\varepsilon_i+\varepsilon_j}, e_{-\varepsilon_j-\varepsilon_k}] = e_{\varepsilon_i-\varepsilon_k}`.
 This is the bracket that returns from the sum-root family to the difference-root family. -/
 theorem typeBSumRootMatrix_lie_sumNegativeRootMatrix (i j k : ι) (hij : i ≠ j) (hjk : j ≠ k)
     (hik : i ≠ k) :
@@ -460,7 +483,7 @@ theorem typeBSumRootMatrix_lie_sumNegativeRootMatrix (i j k : ι) (hij : i ≠ j
     hij, hij.symm, hjk, hjk.symm, hik, hik.symm]
 
 /-- Lowering a sum-root vector by a negative short-root vector gives minus a positive short-root
-vector: `⁅e_{εᵢ+εⱼ}, f_{εⱼ}⁆ = -e_{εᵢ}`. -/
+vector: $`[e_{\varepsilon_i+\varepsilon_j}, f_{\varepsilon_j}] = -e_{\varepsilon_i}`. -/
 theorem typeBSumRootMatrix_lie_shortNegativeRootMatrix (i j : ι) (hij : i ≠ j) :
     ⁅typeBSumRootMatrix (K := K) i j, typeBShortNegativeRootMatrix (K := K) j⁆ =
       -typeBShortRootMatrix (K := K) i := by
@@ -471,7 +494,7 @@ theorem typeBSumRootMatrix_lie_shortNegativeRootMatrix (i j : ι) (hij : i ≠ j
   abel
 
 /-- A positive sum-root vector commutes with a negative short-root vector at a third coordinate:
-`εᵢ + εⱼ - ε_k` is then not a root. -/
+$`\varepsilon_i + \varepsilon_j - \varepsilon_k` is then not a root. -/
 @[simp]
 theorem typeBSumRootMatrix_lie_shortNegativeRootMatrix_of_ne (i j k : ι) (hik : i ≠ k)
     (hjk : j ≠ k) :
@@ -481,7 +504,7 @@ theorem typeBSumRootMatrix_lie_shortNegativeRootMatrix_of_ne (i j k : ι) (hik :
     Matrix.single_mul_single_of_ne, hik, hik.symm, hjk, hjk.symm]
 
 /-- Raising a negative sum-root vector by a positive short-root vector gives minus a negative
-short-root vector: `⁅e_{-εᵢ-εⱼ}, e_{εⱼ}⁆ = -f_{εᵢ}`. -/
+short-root vector: $`[e_{-\varepsilon_i-\varepsilon_j}, e_{\varepsilon_j}] = -f_{\varepsilon_i}`. -/
 theorem typeBSumNegativeRootMatrix_lie_shortRootMatrix (i j : ι) (hij : i ≠ j) :
     ⁅typeBSumNegativeRootMatrix (K := K) i j, typeBShortRootMatrix (K := K) j⁆ =
       -typeBShortNegativeRootMatrix (K := K) i := by
@@ -490,9 +513,10 @@ theorem typeBSumNegativeRootMatrix_lie_shortRootMatrix (i j : ι) (hij : i ≠ j
     typeBShortNegativeRootMatrix_def, mul_sub, sub_mul, Matrix.single_mul_single_same,
     Matrix.single_mul_single_of_ne, hij, hij.symm]
 
-/-- A sum-root vector and the index-swapped opposite sum-root vector bracket to the diagonal
-coroot: `⁅e_{εᵢ+εⱼ}, e_{-εⱼ-εᵢ}⁆ = h_{εᵢ+εⱼ}`. Since swapping the coordinates negates the
-opposite vector, the matching-index bracket is `-h_{εᵢ+εⱼ}`. -/
+/-- A sum-root vector and the index-swapped opposite sum-root vector bracket to the diagonal coroot:
+$`[e_{\varepsilon_i+\varepsilon_j}, e_{-\varepsilon_j-\varepsilon_i}] = h_{\varepsilon_i+\varepsilon_j}`.
+Since swapping the coordinates negates the opposite vector, the matching-index bracket is
+$`-h_{\varepsilon_i+\varepsilon_j}`. -/
 @[simp]
 theorem typeBSumRootGenerator_lie_negative (i j : ι) (hij : i ≠ j) :
     ⁅typeBSumRootGenerator (K := K) i j, typeBSumNegativeRootGenerator (K := K) j i⁆ =

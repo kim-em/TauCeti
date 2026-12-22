@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The roots of the split even orthogonal Lie algebra as a type-D root datum
 
 The roots of the split even orthogonal Lie algebra relative to its diagonal Cartan are already
-classified in coordinate form as `εᵢ - εⱼ`, `εᵢ + εⱼ`, and `-εᵢ - εⱼ`. This file indexes those
-functionals by the full root enumeration of the pinned simply connected type-`D` root datum.
+classified in coordinate form as $`\varepsilon_i - \varepsilon_j`, $`\varepsilon_i + \varepsilon_j`,
+and $`-\varepsilon_i - \varepsilon_j`. This file indexes those functionals by the full root
+enumeration of the pinned simply connected type-$`D` root datum.
 
-For a classical root vector `x`, the corresponding Cartan functional has diagonal coordinates
-`x`. Evaluating it on the numbered Cartan generator associated to a simple root `αⱼ` therefore
-gives the dot product `x · αⱼ`. These are exactly the fundamental-weight coordinates used by the
-pinned root datum. Over a nontrivial coefficient ring, every enumerated functional has a nonzero
-root space. The enumeration is injective when `2 ≠ 0`, and over an integral domain with `2 ≠ 0`
-it exhausts every nonzero concrete root.
+For a classical root vector $`x`, the corresponding Cartan functional has diagonal coordinates $`x`.
+Evaluating it on the numbered Cartan generator associated to a simple root $`\alpha_j` therefore
+gives the dot product $`x \cdot \alpha_j`. These are exactly the fundamental-weight coordinates used
+by the pinned root datum. Over a nontrivial coefficient ring, every enumerated functional has a
+nonzero root space. The enumeration is injective when $`2 \ne 0`, and over an integral domain with
+$`2 \ne 0` it exhausts every nonzero concrete root.
 
 ## Main declarations
 
-* `TauCeti.TypeDStd.typeDRootWeight`: the Cartan functional indexed by a root of the pinned type-`D`
-  datum.
-* `TauCeti.TypeDStd.typeDWeightEquiv_symm_typeDRootWeight`: its diagonal-basis coordinates are
-  the corresponding classical root vector.
-* `TauCeti.TypeDStd.typeDRootWeight_apply_cartanGenerator`: its coordinates on the numbered
+* {forward}`TauCeti.TypeDStd.typeDRootWeight`: the Cartan functional indexed by a root of the pinned
+  type-$`D` datum.
+* {forward}`TauCeti.TypeDStd.typeDWeightEquiv_symm_typeDRootWeight`: its diagonal-basis coordinates
+  are the corresponding classical root vector.
+* {forward}`TauCeti.TypeDStd.typeDRootWeight_apply_cartanGenerator`: its coordinates on the numbered
   Cartan generators are the coordinates of the corresponding abstract root.
-* `TauCeti.TypeDStd.rootSpace_typeDDiagonalCartan_ne_bot_iff_exists_eq_typeDRootWeight`: every
-  nonzero root of the concrete diagonal Cartan occurs exactly in this enumeration.
+* {forward}`TauCeti.TypeDStd.rootSpace_typeDDiagonalCartan_ne_bot_iff_exists_eq_typeDRootWeight`:
+  every nonzero root of the concrete diagonal Cartan occurs exactly in this enumeration.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §12.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §12.1.
 -/
 
 public section
@@ -46,15 +50,15 @@ open scoped BigOperators
 
 variable {K : Type*} [CommRing K]
 
-/-- The concrete diagonal-Cartan functional indexed by the `k`-th root of the pinned type-`D`
+/-- The concrete diagonal-Cartan functional indexed by the {lean}`k`-th root of the pinned type-$`D`
 root datum. Its diagonal coordinates are the corresponding classical root vector. -/
 noncomputable def typeDRootWeight (n : ℕ) (hn : 4 ≤ n)
     (k : Fin (2 * n * (n - 1))) :
     Module.Dual K (typeDDiagonalCartan K (Fin n)) :=
   typeDWeightEquiv (fun i => (DynkinType.typeDRootEquiv n hn k).val i)
 
-/-- The diagonal-basis coordinates of the Cartan functional indexed by `k` are the corresponding
-classical type-`D` root vector. -/
+/-- The diagonal-basis coordinates of the Cartan functional indexed by {lean}`k` are the
+corresponding classical type-$`D` root vector. -/
 @[simp]
 theorem typeDWeightEquiv_symm_typeDRootWeight (n : ℕ) (hn : 4 ≤ n)
     (k : Fin (2 * n * (n - 1))) :
@@ -62,8 +66,9 @@ theorem typeDWeightEquiv_symm_typeDRootWeight (n : ℕ) (hn : 4 ≤ n)
       fun i => ((DynkinType.typeDRootEquiv n hn k).val i : K) := by
   rw [typeDRootWeight, LinearEquiv.symm_apply_apply]
 
-/-- The Cartan functional indexed by `k`, evaluated on the `j`-th numbered Cartan generator, is
-the `j`-th fundamental-weight coordinate of the `k`-th root of the pinned type-`D` datum. -/
+/-- The Cartan functional indexed by {lean}`k`, evaluated on the {lean}`j`-th numbered Cartan
+generator, is the {lean}`j`-th fundamental-weight coordinate of the {lean}`k`-th root of the pinned
+type-$`D` datum. -/
 @[simp]
 theorem typeDRootWeight_apply_cartanGenerator (n : ℕ) (hn : 4 ≤ n)
     (k : Fin (2 * n * (n - 1))) (j : Fin n) :
@@ -88,7 +93,7 @@ private theorem typeDRoot_value_mem (x : DynkinType.TypeDRoot n) (a : Fin n) :
       · simp [hx, hai]
       · simp [hx, hai, haj]
 
-/-- Away from characteristic two, distinct roots of the pinned type-`D` datum give distinct
+/-- Away from characteristic two, distinct roots of the pinned type-$`D` datum give distinct
 concrete Cartan functionals. -/
 theorem typeDRootWeight_injective (n : ℕ) (hn : 4 ≤ n) (h2 : (2 : K) ≠ 0) :
     Function.Injective (typeDRootWeight (K := K) n hn) := by
@@ -110,7 +115,7 @@ theorem typeDRootWeight_injective (n : ℕ) (hn : 4 ≤ n) (h2 : (2 : K) ≠ 0) 
     (typeDRoot_value_mem (DynkinType.typeDRootEquiv n hn k) i)
     (typeDRoot_value_mem (DynkinType.typeDRootEquiv n hn l) i) (congrFun hcast i)
 
-/-- Every functional in the concrete type-`D` root enumeration is nonzero. -/
+/-- Every functional in the concrete type-$`D` root enumeration is nonzero. -/
 theorem typeDRootWeight_ne_zero (n : ℕ) (hn : 4 ≤ n)
     [Nontrivial K] (k : Fin (2 * n * (n - 1))) :
     typeDRootWeight (K := K) n hn k ≠ 0 := by
@@ -158,7 +163,7 @@ private theorem typeDRootWeight_eq_neg_typeDWeightAdd_of_val_eq
   funext a
   simp [hk, Pi.single_apply]
 
-/-- Every root in the pinned type-`D` enumeration has a nontrivial root space in the concrete
+/-- Every root in the pinned type-$`D` enumeration has a nontrivial root space in the concrete
 split orthogonal Lie algebra. -/
 theorem rootSpace_typeDRootWeight_ne_bot (n : ℕ) (hn : 4 ≤ n)
     [Nontrivial K] (k : Fin (2 * n * (n - 1))) :
@@ -210,9 +215,9 @@ private theorem exists_typeDRootWeight_eq_neg_typeDWeightAdd
   refine ⟨k, typeDRootWeight_eq_neg_typeDWeightAdd_of_val_eq n hn k ?_⟩
   exact congrArg Subtype.val hk
 
-/-- **The nonzero roots of the concrete split diagonal Cartan are exactly the roots of the pinned
-type-`D` root datum.** The index on the right is the datum's full root index, and
-`typeDRootWeight_apply_cartanGenerator` identifies its fundamental-weight coordinates. -/
+/-- *The nonzero roots of the concrete split diagonal Cartan are exactly the roots of the pinned
+type-$`D` root datum.* The index on the right is the datum's full root index, and
+{name}`typeDRootWeight_apply_cartanGenerator` identifies its fundamental-weight coordinates. -/
 theorem rootSpace_typeDDiagonalCartan_ne_bot_iff_exists_eq_typeDRootWeight
     (n : ℕ) (hn : 4 ≤ n) (chi : Module.Dual K (typeDDiagonalCartan K (Fin n)))
     [IsDomain K] (hchi : chi ≠ 0) :

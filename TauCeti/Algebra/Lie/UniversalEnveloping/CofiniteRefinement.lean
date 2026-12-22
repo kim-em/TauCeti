@@ -11,27 +11,29 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Cofinite
 public import TauCeti.RingTheory.Ideal.Quotient.Nilpotent
 public import TauCeti.RingTheory.Ideal.Operations
 public import TauCeti.Algebra.Lie.Derivation.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cofinite refinements stable under lifted derivations
 
-Let `L` be a module-finite Lie algebra, `I` a two-sided ideal of `U(L)` with Noetherian
-quotient over the coefficient ring, and `N` a Lie ideal whose canonical images are
-nilpotent modulo `I`. A power of `B = I ⊔ N.envelopingIdeal` lies
-inside `I`, has module-finite quotient, and is stable under every lifted derivation whose values
-on `L` lie in `N`. Moreover, every element nilpotent modulo `I` remains nilpotent modulo the
+Let $`L` be a module-finite Lie algebra, $`I` a two-sided ideal of $`U(L)` with Noetherian
+quotient over the coefficient ring, and $`N` a Lie ideal whose canonical images are
+nilpotent modulo $`I`. A power of $`B = I \sqcup \operatorname{envelopingIdeal}(N)` lies
+inside $`I`, has module-finite quotient, and is stable under every lifted derivation whose values
+on $`L` lie in $`N`. Moreover, every element nilpotent modulo $`I` remains nilpotent modulo the
 refinement, and conversely.
 
-For a finite-dimensional solvable Lie algebra in characteristic zero, every derivation takes
-values in its nilradical. `Ideal.exists_cofinite_refinement_stableDerivations_of_isSolvable`
+For a finite-dimensional solvable Lie algebra in characteristic zero, every derivation takes values
+in its nilradical. {forward}`Ideal.exists_cofinite_refinement_stableDerivations_of_isSolvable`
 therefore supplies a refinement stable under all lifted derivations, when the nilradical acts
 nilpotently modulo the original ideal. The general refinement also works over commutative
-coefficient rings when the original quotient is Noetherian, and does not require a free Lie
-algebra.
+coefficient rings when the original quotient is Noetherian, and does not require a free Lie algebra.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Appendix E, §E.2,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Appendix E, §E.2,
   the cofinite-ideal refinement in the proof of Proposition E.5.
 -/
 
@@ -46,11 +48,11 @@ variable {R : Type u} {L : Type v} [CommRing R]
 
 local notation "U" => UniversalEnvelopingAlgebra R L
 
-/-- A two-sided ideal whose quotient is Noetherian over the coefficient ring
-admits a cofinite refinement stable under every lifted derivation taking values in a Lie ideal `N`
-that acts nilpotently modulo the original ideal. The refinement
-is a power of `I ⊔ N.envelopingIdeal`, and it has exactly the same nilpotent elements in its
-quotient as the original ideal. No stability of `I` is assumed. -/
+/-- A two-sided ideal whose quotient is Noetherian over the coefficient ring admits a cofinite
+refinement stable under every lifted derivation taking values in a Lie ideal {lean}`N` that acts
+nilpotently modulo the original ideal. The refinement is a power of {lean}`I ⊔ N.envelopingIdeal`,
+and it has exactly the same nilpotent elements in its quotient as the original ideal. No stability
+of {lean}`I` is assumed. -/
 theorem _root_.LieIdeal.exists_cofinite_refinement_stableDerivations (N : LieIdeal R L)
     (I : Ideal U) [I.IsTwoSided] [IsNoetherian R (U ⧸ I)]
     (hnil : ∀ x : L, x ∈ N → IsNilpotent (Ideal.Quotient.mk I
@@ -93,11 +95,11 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
 
 local notation "U" => UniversalEnvelopingAlgebra K L
 
-/-- A cofinite two-sided enveloping ideal `I` of a finite-dimensional solvable Lie algebra in
-characteristic zero, on whose quotient the nilradical acts nilpotently, admits a cofinite
-refinement stable under every lifted derivation. The refinement is a power of
-`I ⊔ (nilradical K L).envelopingIdeal` lying inside `I`, and it has exactly the same nilpotent
-elements modulo it as `I`. -/
+/-- A cofinite two-sided enveloping ideal {lean}`I` of a finite-dimensional solvable Lie algebra in
+characteristic zero, on whose quotient the nilradical acts nilpotently, admits a cofinite refinement
+stable under every lifted derivation. The refinement is a power of
+{lean}`I ⊔ (LieAlgebra.nilradical K L).envelopingIdeal` lying inside {lean}`I`, and it has exactly
+the same nilpotent elements modulo it as {lean}`I`. -/
 theorem _root_.Ideal.exists_cofinite_refinement_stableDerivations_of_isSolvable
     (I : Ideal U) [I.IsTwoSided] [Module.Finite K (U ⧸ I)]
     (hnil : ∀ x : L, x ∈ LieAlgebra.nilradical K L →

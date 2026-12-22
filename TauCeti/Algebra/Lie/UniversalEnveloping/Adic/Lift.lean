@@ -8,33 +8,37 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Adic.Completion
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
 public import TauCeti.RingTheory.AdicCompletion.Filtered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the integral adic completed enveloping algebra
 
-Let `I` be an ideal of a commutative ring `R` and `L` an `R`-Lie algebra, with integral completed
-enveloping algebra `Û(L) = I.envelopingAdicCompletion L`, the inverse limit of the rings
-`U(L) / Iⁿ U(L)`. For `I = (π)` in a complete discrete valuation ring this is the `π`-adically
-completed enveloping algebra of a Lie lattice.
+Let $`I` be an ideal of a commutative ring $`R` and $`L` an $`R`-Lie algebra, with integral
+completed enveloping algebra $`\hat{U}(L)`, which is {name}`Ideal.envelopingAdicCompletion` applied
+to $`I` and $`L`, the inverse limit of the rings $`U(L) / I^n U(L)`. For $`I = (\pi)` in a complete
+discrete valuation ring this is the $`\pi`-adically completed enveloping algebra of a Lie lattice.
 
-A Lie algebra map `φ : L → B` into an `I`-adically complete `R`-algebra `B`, which need not be
-commutative, extends to an algebra map `Û(L) → B` (`Ideal.envelopingAdicLift`): lift `φ` to
-`U(L)`, complete, and identify `B` with its own completion. The extension is continuous, being
-computed at each finite order by the lift of `φ` to `U(L)`. When `I` is finitely generated, every
-algebra map out of `Û(L)` into an `I`-adically separated algebra is determined by its values on
-`L` (`Ideal.envelopingAdicCompletion_algHom_ext`), and `Ideal.envelopingAdicLiftEquiv` identifies
-Lie algebra maps `L → B` with algebra maps `Û(L) → B`.
+A Lie algebra map $`\varphi : L \to B` into an $`I`-adically complete $`R`-algebra $`B`, which need
+not be commutative, extends to an algebra map $`\hat{U}(L) \to B`
+({forward}`Ideal.envelopingAdicLift`): lift $`\varphi` to $`U(L)`, complete, and identify $`B` with
+its own completion. The extension is continuous, being computed at each finite order by the lift of
+$`\varphi` to $`U(L)`. When $`I` is finitely generated, every algebra map out of $`\hat{U}(L)` into
+an $`I`-adically separated algebra is determined by its values on $`L`
+({forward}`Ideal.envelopingAdicCompletion_algHom_ext`), and {forward}`Ideal.envelopingAdicLiftEquiv`
+identifies Lie algebra maps $`L \to B` with algebra maps $`\hat{U}(L) \to B`.
 
-These are the maps out of `Û(L)` that the theory of completed enveloping algebras uses: maps to
-other complete algebras such as `Û(L')` for a Lie algebra map `L → L'`
-(`Ideal.envelopingAdicMap`), or to matrix algebras over a complete ring, giving the
-representations of `Û(L)` on lattices in `L`-modules.
+These are the maps out of $`\hat{U}(L)` that the theory of completed enveloping algebras uses: maps
+to other complete algebras such as $`\hat{U}(L')` for a Lie algebra map $`L \to L'`
+({forward}`Ideal.envelopingAdicMap`), or to matrix algebras over a complete ring, giving the
+representations of $`\hat{U}(L)` on lattices in $`L`-modules.
 
 ## References
 
 * K. Ardakov and S. J. Wadsley, *On irreducible representations of compact p-adic analytic
   groups*, Annals of Mathematics 178 (2013), §3.7 and §10.4.
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Annals of Mathematics
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Annals of Mathematics
   200 (2024), §4.
 -/
 
@@ -57,34 +61,35 @@ section Lift
 
 variable [IsAdicComplete I B]
 
-/-- The extension of a Lie algebra map `φ : L → B` into an `I`-adically complete `R`-algebra to
-the integral completed enveloping algebra: the extension of `UniversalEnvelopingAlgebra.lift R φ`
-to the completion. -/
+/-- The extension of a Lie algebra map $`\varphi : L \to B` into an {lean}`I`-adically complete
+{lean}`R`-algebra to the integral completed enveloping algebra: the extension of
+{lean}`UniversalEnvelopingAlgebra.lift R φ` to the completion. -/
 def envelopingAdicLift (φ : L →ₗ⁅R⁆ B) : I.envelopingAdicCompletion L →ₐ[R] B :=
   I.extendedIdealCompletionExtension (_root_.UniversalEnvelopingAlgebra.lift R φ)
 
-/-- On the image of `U(L)`, the extension of `φ` is the lift of `φ` to `U(L)`. -/
+/-- On the image of $`U(L)`, the extension of {lean}`φ` is the lift of {lean}`φ` to $`U(L)`. -/
 @[simp]
 theorem envelopingAdicLift_toCompletion (φ : L →ₗ⁅R⁆ B) (u : U) :
     I.envelopingAdicLift φ ((I.map (algebraMap R U)).algFiltration.toCompletion u) =
       _root_.UniversalEnvelopingAlgebra.lift R φ u :=
   I.extendedIdealCompletionExtension_toCompletion _ u
 
-/-- The extension of `φ` restricts to the lift of `φ` along `U(L) → Û(L)`. -/
+/-- The extension of {lean}`φ` restricts to the lift of {lean}`φ` along $`U(L) \to \hat{U}(L)`. -/
 @[simp]
 theorem envelopingAdicLift_comp_toCompletionₐ (φ : L →ₗ⁅R⁆ B) :
     (I.envelopingAdicLift φ).comp (I.envelopingAdicToCompletionₐ L) =
       _root_.UniversalEnvelopingAlgebra.lift R φ :=
   I.extendedIdealCompletionExtension_comp_toCompletionₐ _
 
-/-- The extension of `φ` sends the image of `x : L` to `φ x`. -/
+/-- The extension of {lean}`φ` sends the image of $`x : L` to {lean}`φ x`. -/
 theorem envelopingAdicLift_toCompletion_ι (φ : L →ₗ⁅R⁆ B) (x : L) :
     I.envelopingAdicLift φ ((I.map (algebraMap R U)).algFiltration.toCompletion
       (_root_.UniversalEnvelopingAlgebra.ι R x)) = φ x := by
   rw [envelopingAdicLift_toCompletion, _root_.UniversalEnvelopingAlgebra.lift_ι_apply]
 
-/-- Modulo each power of the extended ideal of `B`, the extension of `φ` is the lift of `φ` to
-`U(L)` applied to the corresponding finite-order projection: the extension is continuous. -/
+/-- Modulo each power of the extended ideal of {lean}`B`, the extension of {lean}`φ` is the lift of
+{lean}`φ` to $`U(L)` applied to the corresponding finite-order projection: the extension is
+continuous. -/
 @[simp]
 theorem mk_envelopingAdicLift (φ : L →ₗ⁅R⁆ B) (k : ℕ) (x : I.envelopingAdicCompletion L) :
     Ideal.Quotient.mk _ (I.envelopingAdicLift φ x) =
@@ -97,7 +102,7 @@ end Lift
 /-! ### Uniqueness -/
 
 /-- Over a finitely generated ideal, algebra maps from the integral completed enveloping algebra
-into an `I`-adically separated algebra agree once they agree on the image of `L`. -/
+into an {lean}`I`-adically separated algebra agree once they agree on the image of {lean}`L`. -/
 theorem envelopingAdicCompletion_algHom_ext (hI : I.FG) [IsHausdorff I B]
     {g₁ g₂ : I.envelopingAdicCompletion L →ₐ[R] B}
     (h : ∀ x : L,
@@ -109,9 +114,9 @@ theorem envelopingAdicCompletion_algHom_ext (hI : I.FG) [IsHausdorff I B]
   I.extendedIdealCompletion_algHom_ext hI
     (_root_.UniversalEnvelopingAlgebra.hom_ext R (LieHom.ext fun x => by simpa using h x))
 
-/-- **The universal property of the integral completed enveloping algebra.** Over a finitely
-generated ideal, an algebra map from `Û(L)` into an `I`-adically complete algebra sends the image
-of each `x : L` to `φ x` exactly when it is the extension of `φ`. -/
+/-- *The universal property of the integral completed enveloping algebra.* Over a finitely generated
+ideal, an algebra map from $`\hat{U}(L)` into an {lean}`I`-adically complete algebra sends the image
+of each $`x : L` to $`\varphi x` exactly when it is the extension of {lean}`φ`. -/
 theorem envelopingAdicLift_unique (hI : I.FG) [IsAdicComplete I B] (φ : L →ₗ⁅R⁆ B)
     (g : I.envelopingAdicCompletion L →ₐ[R] B) :
     (∀ x : L, g ((I.map (algebraMap R U)).algFiltration.toCompletion
@@ -119,8 +124,9 @@ theorem envelopingAdicLift_unique (hI : I.FG) [IsAdicComplete I B] (φ : L →�
   refine ⟨fun hg => I.envelopingAdicCompletion_algHom_ext hI fun x => ?_, fun hg x => ?_⟩ <;>
     rw [hg, envelopingAdicLift_toCompletion_ι]
 
-/-- Over a finitely generated ideal, Lie algebra maps from `L` into an `I`-adically complete
-algebra `B` correspond to algebra maps from the integral completed enveloping algebra to `B`. -/
+/-- Over a finitely generated ideal, Lie algebra maps from {lean}`L` into an {lean}`I`-adically
+complete algebra {lean}`B` correspond to algebra maps from the integral completed enveloping algebra
+to {lean}`B`. -/
 def envelopingAdicLiftEquiv (hI : I.FG) [IsAdicComplete I B] :
     (L →ₗ⁅R⁆ B) ≃ (I.envelopingAdicCompletion L →ₐ[R] B) where
   toFun := I.envelopingAdicLift
@@ -130,12 +136,13 @@ def envelopingAdicLiftEquiv (hI : I.FG) [IsAdicComplete I B] :
     simp only [envelopingAdicLift_comp_toCompletionₐ, Equiv.symm_apply_apply]
   right_inv g := ((I.envelopingAdicLift_unique hI _ g).mp fun x => by simp).symm
 
-/-- The equivalence `envelopingAdicLiftEquiv` is the extension `envelopingAdicLift`. -/
+/-- The equivalence {name}`envelopingAdicLiftEquiv` is the extension {name}`envelopingAdicLift`. -/
 @[simp]
 theorem envelopingAdicLiftEquiv_apply (hI : I.FG) [IsAdicComplete I B] (φ : L →ₗ⁅R⁆ B) :
     I.envelopingAdicLiftEquiv hI φ = I.envelopingAdicLift φ := (rfl)
 
-/-- The inverse of `envelopingAdicLiftEquiv` evaluates an algebra map on the image of `L`. -/
+/-- The inverse of {name}`envelopingAdicLiftEquiv` evaluates an algebra map on the image of
+{lean}`L`. -/
 @[simp]
 theorem envelopingAdicLiftEquiv_symm_apply (hI : I.FG) [IsAdicComplete I B]
     (g : I.envelopingAdicCompletion L →ₐ[R] B) (x : L) :
@@ -156,7 +163,7 @@ def envelopingAdicMap (f : L →ₗ⁅R⁆ L') :
     I.envelopingAdicCompletion L →ₐ[R] I.envelopingAdicCompletion L' :=
   I.extendedIdealCompletionMap (TauCeti.UniversalEnvelopingAlgebra.map R f)
 
-/-- On the image of `U(L)`, the induced map is the induced map of enveloping algebras. -/
+/-- On the image of $`U(L)`, the induced map is the induced map of enveloping algebras. -/
 @[simp]
 theorem envelopingAdicMap_toCompletion (f : L →ₗ⁅R⁆ L') (u : U) :
     I.envelopingAdicMap f ((I.map (algebraMap R U)).algFiltration.toCompletion u) =
@@ -164,7 +171,7 @@ theorem envelopingAdicMap_toCompletion (f : L →ₗ⁅R⁆ L') (u : U) :
         (TauCeti.UniversalEnvelopingAlgebra.map R f u) :=
   I.extendedIdealCompletionMap_toCompletion _ u
 
-/-- The induced map sends the image of `x : L` to the image of `f x`. -/
+/-- The induced map sends the image of $`x : L` to the image of {lean}`f x`. -/
 theorem envelopingAdicMap_toCompletion_ι (f : L →ₗ⁅R⁆ L') (x : L) :
     I.envelopingAdicMap f ((I.map (algebraMap R U)).algFiltration.toCompletion
         (_root_.UniversalEnvelopingAlgebra.ι R x)) =
@@ -194,7 +201,8 @@ theorem envelopingAdicMap_comp (g : L' →ₗ⁅R⁆ L'') (f : L →ₗ⁅R⁆ L
   rw [envelopingAdicMap, TauCeti.UniversalEnvelopingAlgebra.map_comp,
     extendedIdealCompletionMap_comp, envelopingAdicMap, envelopingAdicMap]
 
-/-- Extending `φ` after the map induced by `f` is the extension of `φ ∘ f`. -/
+/-- Extending {lean}`φ` after the map induced by {lean}`f` is the extension of $`\varphi \circ f`.
+-/
 @[simp]
 theorem envelopingAdicLift_comp_envelopingAdicMap [IsAdicComplete I B] (φ : L' →ₗ⁅R⁆ B)
     (f : L →ₗ⁅R⁆ L') :

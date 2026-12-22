@@ -9,18 +9,20 @@ public import TauCeti.Algebra.Lie.Sl2.SquareZero
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Gauss factorization for square-zero root pairs
 
 For opposite square-zero root operators, the rank-one open cell has a Gauss factorization
-whenever `1 + a * b` is a unit. The middle factor scales the two root-string endpoints by that
-unit and its inverse. The calculation uses only the integral identities `EFE = E`, `FEF = F`,
+whenever $`1 + a \cdot b` is a unit. The middle factor scales the two root-string endpoints by that
+unit and its inverse. The calculation uses only the integral identities $`EFE = E`, $`FEF = F`,
 so remains valid after specialization to rings with torsion or nilpotents.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
 -/
 
 public section
@@ -28,7 +30,7 @@ public section
 namespace TauCeti.Sl2
 
 /-- Opposite square-zero exponentials admit Gauss factorization on the open set where
-`1 + a * b` is a unit. The middle factor is the coroot's action on the two root-string
+$`1 + a \cdot b` is a unit. The middle factor is the coroot's action on the two root-string
 endpoints. No root parameter itself is required to be a unit. -/
 theorem gauss_of_mul_self_eq_zero {R A : Type*} [CommRing R] [Ring A] [Module R A]
     [IsScalarTower R A A] [SMulCommClass R A A] {E F : A}

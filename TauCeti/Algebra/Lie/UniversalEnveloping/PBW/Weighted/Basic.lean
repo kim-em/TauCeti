@@ -10,11 +10,13 @@ public import TauCeti.Data.Finsupp.Weight
 public import TauCeti.Algebra.Lie.Filtration.AdaptedBasis
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Weighted PBW truncation
 
 Given an ordered Lie basis with natural weights, the span of its PBW monomials of weight at
-least `N` is characterized by the vanishing of all coordinates below `N`. If brackets do not
+least $`N` is characterized by the vanishing of all coordinates below $`N`. If brackets do not
 lower the sum of the input weights, straightening preserves this lower bound. Consequently
 these spans form a multiplicative descending filtration and are two-sided ideals.
 
@@ -22,13 +24,13 @@ Positive weights on a finite basis give finite-dimensional truncations. Lower-ce
 on a nilpotent Lie algebra supply the bracket condition in every characteristic. These
 quotients provide finite associative targets for faithful nilpotent representations.
 
-The construction uses `Module.Basis.pbwBasis` and
-`TauCeti.exists_basis_weight_lowerCentralSeries`. Finiteness follows from
-`Finsupp.finite_of_nat_weight_lt`, without assuming a field in the basis-level results.
+The construction uses {name}`Module.Basis.pbwBasis` and
+{name}`TauCeti.exists_basis_weight_lowerCentralSeries`. Finiteness follows from
+{name}`Finsupp.finite_of_nat_weight_lt`, without assuming a field in the basis-level results.
 
 ## References
 
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter V.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter V.
 -/
 
 public section
@@ -45,7 +47,7 @@ local notation "ιL" => _root_.UniversalEnvelopingAlgebra.ι R (L := L)
 
 open TauCeti.UniversalEnvelopingAlgebra
 
-/-- The descending weighted PBW filtration: the span of monomials of weight at least `N`. -/
+/-- The descending weighted PBW filtration: the span of monomials of weight at least {lean}`N`. -/
 noncomputable def weightedPBWFiltration (N : ℕ) : Submodule R U :=
   Submodule.span R (b.pbwBasis '' {n | N ≤ Finsupp.weight w n})
 
@@ -302,7 +304,7 @@ theorem quotient_weightedPBWIdeal_ι_injective (N : ℕ) (hN : ∀ i, w i < N) :
     LinearEquiv.map_zero, zero_apply] using (LinearMap.congr_fun hcoord x).symm.trans hz
 
 omit hbracket in
-/-- A canonical Lie generator has weight at least `m` when all of its nonzero basis
+/-- A canonical Lie generator has weight at least {lean}`m` when all of its nonzero basis
 coordinates do. -/
 theorem ι_mem_weightedPBWFiltration (x : L) {m : ℕ}
     (hx : ∀ i ∈ (b.repr x).support, m ≤ w i) : ιL x ∈ b.weightedPBWFiltration w m := by
@@ -326,8 +328,8 @@ theorem pow_mem_weightedPBWFiltration {a : U} {m : ℕ}
     simpa only [pow_succ, Nat.succ_mul] using
       b.mul_mem_weightedPBWFiltration w hbracket ih ha
 
-/-- With positive weights, every Lie generator has its `N`-th power zero in the weighted
-quotient at cutoff `N`. -/
+/-- With positive weights, every Lie generator has its {lean}`N`-th power zero in the weighted
+quotient at cutoff {lean}`N`. -/
 theorem quotient_weightedPBWIdeal_ι_pow_eq_zero (hpos : ∀ i, 0 < w i) (N : ℕ) (x : L) :
     Ideal.Quotient.mk (b.weightedPBWIdeal w hbracket N) (ιL x) ^ N = 0 := by
   rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem, mem_weightedPBWIdeal_iff]

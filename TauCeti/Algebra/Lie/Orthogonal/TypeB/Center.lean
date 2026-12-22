@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators
 
+set_option doc.verso true
+
 /-!
 # The center of the split odd orthogonal Lie algebra
 
@@ -15,7 +17,7 @@ regular element. This center-free property supports the semisimplicity and Killi
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate II.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate II.
 -/
 
 public section

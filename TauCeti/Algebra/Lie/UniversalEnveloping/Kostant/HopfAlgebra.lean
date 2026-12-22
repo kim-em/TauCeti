@@ -8,35 +8,38 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.HopfAlgebra
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Antipode
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Comultiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kostant form as a Hopf algebra over the integers
 
-The comultiplication, counit, and antipode of a rational universal enveloping algebra preserve
-its Kostant integral form. This file assembles those three restrictions into a genuine
-`HopfAlgebra ℤ` instance on the form. In particular, all coalgebra and antipode identities hold
-integrally; they are not merely identities after extending scalars to `ℚ`.
+The comultiplication, counit, and antipode of a rational universal enveloping algebra preserve its
+Kostant integral form. This file assembles those three restrictions into a genuine
+{lean}`HopfAlgebra ℤ` instance on the form. In particular, all coalgebra and antipode identities
+hold integrally; they are not merely identities after extending scalars to $`\mathbb{Q}`.
 
-The proof reflects each identity into the rational universal enveloping algebra, where it is one
-of the standard Hopf algebra laws. For coassociativity this requires an injective map from the
-integral triple tensor product into the rational triple tensor product. Its injectivity follows
-from flatness over `ℤ`: the Kostant form is torsion-free because it is a subring of a rational
-algebra, and tensor products of flat modules are flat.
+The proof reflects each identity into the rational universal enveloping algebra, where it is one of
+the standard Hopf algebra laws. For coassociativity this requires an injective map from the integral
+triple tensor product into the rational triple tensor product. Its injectivity follows from flatness
+over $`\mathbb{Z}`: the Kostant form is torsion-free because it is a subring of a rational algebra,
+and tensor products of flat modules are flat.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebraKostantForm`: the Kostant form is a Hopf
-  algebra over `ℤ`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantForm_comul` and
-  `TauCeti.UniversalEnvelopingAlgebra.kostantForm_counit`: the bundled coalgebra maps are the
-  integral restrictions of the rational coalgebra maps.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantForm_antipode`: the bundled antipode is the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebraKostantForm`: the Kostant form is a
+  Hopf algebra over $`\mathbb{Z}`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantForm_comul` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantForm_counit`: the bundled coalgebra maps are
+  the integral restrictions of the rational coalgebra maps.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantForm_antipode`: the bundled antipode is the
   restriction of the rational universal-enveloping antipode.
 
 ## References
 
 The Hopf order on the Kostant form is standard; see J. E. Humphreys, *Introduction to Lie Algebras
-and Representation Theory*, §26, and J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+and Representation Theory*, §26, and J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -163,8 +166,8 @@ private theorem coe_rid_counit_lTensor (e : I → L) (h : J → L)
 
 /-! ## The bialgebra structure -/
 
-/-- The Kostant integral form is a bialgebra over `ℤ`. Its comultiplication and counit are the
-canonical restrictions of those on the rational universal enveloping algebra. -/
+/-- The Kostant integral form is a bialgebra over $`\mathbb{Z}`. Its comultiplication and counit are
+the canonical restrictions of those on the rational universal enveloping algebra. -/
 noncomputable instance instBialgebraKostantForm (e : I → L) (h : J → L) :
     Bialgebra ℤ (K e h) :=
   Bialgebra.ofAlgHom (kostantFormComul e h) (kostantFormCounit e h)
@@ -246,8 +249,8 @@ instance instIsCocommKostantForm (e : I → L) (h : J → L) :
 
 /-! ## The antipode and Hopf algebra structure -/
 
-/-- The restricted Kostant-form antipode, regarded as a `ℤ`-linear endomorphism rather than an
-equivalence with the opposite ring. -/
+/-- The restricted Kostant-form antipode, regarded as a $`\mathbb{Z}`-linear endomorphism rather
+than an equivalence with the opposite ring. -/
 noncomputable def kostantFormAntipodeLinearMap (e : I → L) (h : J → L) :
     K e h →ₗ[ℤ] K e h :=
   ((kostantFormAntipode e h).toIntAlgEquiv.toLinearEquiv.trans

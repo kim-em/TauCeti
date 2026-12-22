@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.PositiveSubsystem
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Subsystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Kostant subsystem schemes are upper triangular
@@ -26,18 +29,17 @@ the Borel construction. Smoothness, connectedness, and maximality are separate g
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.
-    generalLinearUpperTriangularDefiningHopfIdeal_le_kostantTorusSubsystemDefiningIdeal`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.generalLinearUpperTriangularDefiningHopfIdeal_le_kostantTorusSubsystemDefiningIdeal`:
   the positive subsystem carrier is scheme-theoretically contained in the upper-triangular group.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantTorusSubsystemToUpperTriangular`: the resulting
-  closed immersion of group schemes.
-* `TauCeti.UniversalEnvelopingAlgebra.isSolvable_points_kostantTorusSubsystem`: every
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusSubsystemToUpperTriangular`: the
+  resulting closed immersion of group schemes.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isSolvable_points_kostantTorusSubsystem`: every
   algebra-valued point group of the positive subsystem carrier is solvable.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, Sections 26--28.
-* R. W. Carter, *Simple Groups of Lie Type*, Sections 4.4 and 8.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, Sections 26--28.
+* R. W. Carter, _Simple Groups of Lie Type_, Sections 4.4 and 8.2.
 -/
 
 public section
@@ -69,8 +71,8 @@ variable (hpos : ∀ i ∈ S, ∀ {r s : Fin n} {m : ℕ},
   0 < m → wt r = wt s + m • α i → r < s)
 
 include α hwt hα hpos in
-/-- **A torus-plus-positive-root Kostant subsystem is contained in the standard
-upper-triangular group scheme.** In Hopf coordinates, the upper-triangular defining ideal is
+/-- *A torus-plus-positive-root Kostant subsystem is contained in the standard
+upper-triangular group scheme.* In Hopf coordinates, the upper-triangular defining ideal is
 contained in the common-kernel ideal of the selected root subgroups and the weight torus. -/
 theorem generalLinearUpperTriangularDefiningHopfIdeal_le_kostantTorusSubsystemDefiningIdeal :
     GeneralLinear.UpperTriangular.definingHopfIdeal ℤ n ≤
@@ -130,8 +132,9 @@ noncomputable def kostantTorusSubsystemToUpperTriangular :
     eqToHom (GeneralLinear.UpperTriangular.groupScheme_def ℤ n).symm
 
 include α hwt hα hpos in
-/-- `kostantTorusSubsystemToUpperTriangular` is the quotient-spectrum map induced by containment
-of the upper-triangular defining Hopf ideal, followed by the canonical presentation isomorphism. -/
+/-- {name}`kostantTorusSubsystemToUpperTriangular` is the quotient-spectrum map induced by
+containment of the upper-triangular defining Hopf ideal, followed by the canonical presentation
+isomorphism. -/
 theorem kostantTorusSubsystemToUpperTriangular_def :
     kostantTorusSubsystemToUpperTriangular
         e h ρ M hM b wt α S hnilS hwt hα hpos =
@@ -159,8 +162,8 @@ instance isClosedImmersion_kostantTorusSubsystemToUpperTriangular :
   infer_instance
 
 include α hwt hα hpos in
-/-- The positive subsystem inclusion into `GLₙ` factors through the standard upper-triangular
-inclusion. -/
+/-- The positive subsystem inclusion into $`\operatorname{GL}_n` factors through the standard
+upper-triangular inclusion. -/
 @[simp]
 theorem kostantTorusSubsystemToUpperTriangular_comp_inclusion :
     kostantTorusSubsystemToUpperTriangular
@@ -176,8 +179,8 @@ theorem kostantTorusSubsystemToUpperTriangular_comp_inclusion :
     CommHopfAlgCat.quotientSpecMapOfLe_comp_quotientSpecι]
 
 include α hwt hα hpos in
-/-- **Every algebra-valued point group of a torus-plus-positive-root Kostant subsystem is
-solvable.** The coordinate quotient from the upper-triangular group is surjective, so the
+/-- *Every algebra-valued point group of a torus-plus-positive-root Kostant subsystem is
+solvable.* The coordinate quotient from the upper-triangular group is surjective, so the
 contravariant map embeds subsystem points into upper-triangular points. -/
 theorem isSolvable_points_kostantTorusSubsystem (A : Type v) [CommRing A] :
     Group.IsSolvable

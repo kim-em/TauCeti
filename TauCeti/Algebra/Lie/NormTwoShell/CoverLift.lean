@@ -8,61 +8,72 @@ module
 public import TauCeti.Algebra.Lie.NormTwoShell.Basic
 public import TauCeti.LinearAlgebra.Matrix.OrderedSignCover.SectionSign
 public import Mathlib.LinearAlgebra.Basis.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of compatible sign-cover lifts on the signed shell Lie algebra
 
-Let `B : Matrix I I ℤ` and `B' : Matrix J J ℤ` be Gram matrices on linearly ordered finite sets,
-and let `g : (I → ℤ) ≃ₗ[ℤ] (J → ℤ)` be an isometry of their Gram lattices,
-`⟪g a, g b⟫' = ⟪a, b⟫`. It restricts to a bijection `a ↦ g a` of norm-two shells
-(`Matrix.normTwoShellEquivOfIsometry`). The bracket of `Matrix.ShellLieAlgebra B` on root vectors
-involves the ordered sign `ε` of `B`, and `g` need not carry `ε` to the ordered sign `ε'` of `B'`,
-so `x_a ↦ x_(g a)` is not a Lie map in general. A homomorphism `φ` of ordered sign covers that
-fixes the kernel `ℤˣ` and lies over `g` supplies the correcting signs: its section signs
-`s_φ(a)`, defined by `φ (1, a) = s_φ(a) (1, g a)` (`Matrix.SignCover.sectionSign`), satisfy
-`ε(a, b) s_φ(a + b) = ε'(g a, g b) s_φ(a) s_φ(b)`.
+Let {forward_lean (ns := Matrix)}`(B : Matrix I I ℤ)` and
+{forward_lean (ns := Matrix)}`(B' : Matrix J J ℤ)` be Gram matrices on linearly ordered finite sets,
+and let {forward_lean (ns := Matrix)}`(g : (I → ℤ) ≃ₗ[ℤ] (J → ℤ))` be an isometry of their Gram
+lattices, $`\langle g(a), g(b) \rangle' = \langle a, b \rangle`. It restricts to a bijection
+$`a \mapsto g a` of norm-two shells ({name}`Matrix.normTwoShellEquivOfIsometry`). The bracket of
+{name}`Matrix.ShellLieAlgebra` of $`B` on root vectors involves the ordered sign $`\varepsilon` of
+$`B`, and $`g` need not carry $`\varepsilon` to the ordered sign $`\varepsilon'` of $`B'`, so
+$`x_a \mapsto x_{g a}` is not a Lie map in general. A homomorphism $`\varphi` of ordered sign covers
+that fixes the kernel $`\mathbb{Z}^x` and lies over $`g` supplies the correcting signs: its section
+signs $`s_{\varphi}(a)`, defined by $`\varphi (1, a) = s_{\varphi}(a) (1, g a)`
+({name}`Matrix.SignCover.sectionSign`), satisfy
+$`\varepsilon(a, b) s_{\varphi}(a + b) = \varepsilon'(g a, g b) s_{\varphi}(a) s_{\varphi}(b)`.
 
-This file constructs the linear equivalence `Matrix.ShellLieAlgebra.coverEquiv φ g`,
+This file constructs the linear equivalence
+{forward}`Matrix.ShellLieAlgebra.coverEquiv` of $`(\varphi, g)`,
 
-`H_h ↦ H_(g h)`,  `x_a ↦ s_φ(a) x_(g a)`,
+$`H_h \mapsto H_{g h}`,  $`x_a \mapsto s_{\varphi}(a) x_{g a}`,
 
-from `ShellLieAlgebra B` to `ShellLieAlgebra B'`, and shows that for such a compatible pair
-`(φ, g)` it preserves the bracket (`Matrix.ShellLieAlgebra.coverEquiv_lie`). When `B` and `B'`
-are positive definite with even diagonal, so that the signed Lie rings are defined, it is therefore
-an isomorphism of them (`Matrix.ShellLieAlgebra.coverLieEquiv`). No symmetry or definiteness of `B`
-is needed for the bracket identity, since the sign identity is supplied by `φ`.
-The action is functorial: the identity pair acts by the identity, and a composite pair acts by the
-composite (`Matrix.ShellLieAlgebra.coverEquiv_id`, `Matrix.ShellLieAlgebra.coverEquiv_trans`). It
-is faithful when the norm-two shell spans the lattice: the Cartan vectors detect `g`, the root
-vectors detect the section signs of `φ` on the shell, and over the identity these signs form a
-character of the lattice that determines `φ` (`Matrix.ShellLieAlgebra.coverEquiv_eq_refl_iff`).
+from {name (full := Matrix.ShellLieAlgebra)}`ShellLieAlgebra` of $`B` to
+{name (full := Matrix.ShellLieAlgebra)}`ShellLieAlgebra` of $`B'`, and shows that for such a
+compatible pair $`(\varphi, g)` it preserves the bracket
+({forward}`Matrix.ShellLieAlgebra.coverEquiv_lie`). When $`B` and $`B'` are positive definite with
+even diagonal, so that the signed Lie rings are defined, it is therefore an isomorphism of them
+({forward}`Matrix.ShellLieAlgebra.coverLieEquiv`). No symmetry or definiteness of $`B` is needed for
+the bracket identity, since the sign identity is supplied by $`\varphi`. The action is functorial:
+the identity pair acts by the identity, and a composite pair acts by the composite
+({forward}`Matrix.ShellLieAlgebra.coverEquiv_id`,
+{forward}`Matrix.ShellLieAlgebra.coverEquiv_trans`). It is faithful when the norm-two shell spans
+the lattice: the Cartan vectors detect $`g`, the root vectors detect the section signs of $`\varphi`
+on the shell, and over the identity these signs form a character of the lattice that determines
+$`\varphi` ({forward}`Matrix.ShellLieAlgebra.coverEquiv_eq_refl_iff`).
 
 ## Main definitions
 
-* `Matrix.ShellLieAlgebra.coverEquiv φ g hg`: the linear equivalence `H_h ↦ H_(g h)`,
-  `x_a ↦ s_φ(a) x_(g a)`.
-* `Matrix.ShellLieAlgebra.coverLieEquiv`: the same map as an isomorphism of Lie algebras over `ℤ`,
-  for positive definite Gram matrices with even diagonal.
+* {forward}`Matrix.ShellLieAlgebra.coverEquiv`, for $`\varphi` over an isometry $`g`: the linear
+  equivalence $`H_h \mapsto H_{g h}`, $`x_a \mapsto s_{\varphi}(a) x_{g a}`.
+* {forward}`Matrix.ShellLieAlgebra.coverLieEquiv`: the same map as an isomorphism of Lie algebras
+  over $`\mathbb{Z}`, for positive definite Gram matrices with even diagonal.
 
 ## Main results
 
-* `Matrix.ShellLieAlgebra.coverEquiv_cartan`, `Matrix.ShellLieAlgebra.coverEquiv_root`: the values
-  on Cartan and root vectors.
-* `Matrix.ShellLieAlgebra.coverEquiv_symm_cartan`, `Matrix.ShellLieAlgebra.coverEquiv_symm_root`:
-  the values of the inverse on Cartan and root vectors.
-* `Matrix.ShellLieAlgebra.coverEquiv_rootBracket`: the image of a root bracket.
-* `Matrix.ShellLieAlgebra.coverEquiv_lie`: a compatible pair preserves the bracket.
-* `Matrix.ShellLieAlgebra.coverEquiv_id`, `Matrix.ShellLieAlgebra.coverEquiv_trans`:
-  functoriality.
-* `Matrix.ShellLieAlgebra.coverEquiv_eq_refl_iff`: the action is faithful when the norm-two shell
-  spans the lattice.
+* {forward}`Matrix.ShellLieAlgebra.coverEquiv_cartan`,
+  {forward}`Matrix.ShellLieAlgebra.coverEquiv_root`: the values on Cartan and root vectors.
+* {forward}`Matrix.ShellLieAlgebra.coverEquiv_symm_cartan`,
+  {forward}`Matrix.ShellLieAlgebra.coverEquiv_symm_root`: the values of the inverse on Cartan and
+  root vectors.
+* {forward}`Matrix.ShellLieAlgebra.coverEquiv_rootBracket`: the image of a root bracket.
+* {forward}`Matrix.ShellLieAlgebra.coverEquiv_lie`: a compatible pair preserves the bracket.
+* {forward}`Matrix.ShellLieAlgebra.coverEquiv_id`,
+  {forward}`Matrix.ShellLieAlgebra.coverEquiv_trans`: functoriality.
+* {forward}`Matrix.ShellLieAlgebra.coverEquiv_eq_refl_iff`: the action is faithful when the norm-two
+  shell spans the lattice.
 
 ## References
 
-* I. B. Frenkel, J. Lepowsky and A. Meurman, *Vertex operator algebras and the Monster*, Academic
+* I. B. Frenkel, J. Lepowsky and A. Meurman, _Vertex operator algebras and the Monster_, Academic
   Press (1988), §§5.4 and 6.4, for automorphisms of the central extension of a lattice lying over
   lattice isometries and their action on the associated Lie algebra.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.8.
 -/
 
@@ -79,13 +90,13 @@ variable {I J K : Type*} [Fintype I] [LinearOrder I] [Fintype J] [LinearOrder J]
   (φ : SignCover B →* SignCover B') (g : (I → ℤ) ≃ₗ[ℤ] (J → ℤ))
   (hg : ∀ a b, g a ⬝ᵥ B' *ᵥ g b = a ⬝ᵥ B *ᵥ b)
 
-/-- **The action of a sign-cover lift on the signed shell Lie algebra.** For an isometry
-`g : (I → ℤ) ≃ₗ[ℤ] (J → ℤ)` of the Gram lattices of `B` and `B'` and a homomorphism
-`φ : SignCover B →* SignCover B'` of ordered sign covers, the linear equivalence
-`ShellLieAlgebra B ≃ₗ[ℤ] ShellLieAlgebra B'` sending the Cartan vector `H_h` to `H_(g h)` and the
-root vector `x_a` to `s_φ(a) x_(g a)`, where `s_φ` is the section sign
-`Matrix.SignCover.sectionSign φ`. It preserves the bracket when `φ` fixes the kernel `ℤˣ` and lies
-over `g` (`Matrix.ShellLieAlgebra.coverEquiv_lie`). -/
+/-- *The action of a sign-cover lift on the signed shell Lie algebra.* For an isometry
+{lean}`g : (I → ℤ) ≃ₗ[ℤ] (J → ℤ)` of the Gram lattices of {lean}`B` and {lean}`B'` and a
+homomorphism {lean}`φ : SignCover B →* SignCover B'` of ordered sign covers, the linear equivalence
+{lean}`ShellLieAlgebra B ≃ₗ[ℤ] ShellLieAlgebra B'` sending the Cartan vector $`H_h` to $`H_{g h}`
+and the root vector $`x_a` to $`s_{\varphi}(a) x_{g a}`, where $`s_{\varphi}` is the section sign
+{lean}`Matrix.SignCover.sectionSign φ`. It preserves the bracket when {lean}`φ` fixes the kernel
+$`\mathbb{Z}^x` and lies over {lean}`g` ({forward}`Matrix.ShellLieAlgebra.coverEquiv_lie`). -/
 noncomputable def coverEquiv : ShellLieAlgebra B ≃ₗ[ℤ] ShellLieAlgebra B' :=
   equivProd B ≪≫ₗ
     g.prodCongr (Finsupp.basisSingleOne.equiv (Finsupp.basisSingleOne.unitsSMul fun b =>
@@ -93,13 +104,13 @@ noncomputable def coverEquiv : ShellLieAlgebra B ≃ₗ[ℤ] ShellLieAlgebra B' 
       (normTwoShellEquivOfIsometry g hg)) ≪≫ₗ
     (equivProd B').symm
 
-/-- The action of a sign-cover lift sends the Cartan vector `H_h` to `H_(g h)`. -/
+/-- The action of a sign-cover lift sends the Cartan vector $`H_h` to $`H_{g h}`. -/
 @[simp]
 theorem coverEquiv_cartan (h : I → ℤ) : coverEquiv φ g hg (cartan B h) = cartan B' (g h) := by
   apply (equivProd B').injective
   simp [coverEquiv]
 
-/-- The action of a sign-cover lift sends the root vector `x_a` to `s_φ(a) x_(g a)`. -/
+/-- The action of a sign-cover lift sends the root vector $`x_a` to $`s_{\varphi}(a) x_{g a}`. -/
 @[simp]
 theorem coverEquiv_root (a : B.normTwoShell) :
     coverEquiv φ g hg (root B a) =
@@ -110,15 +121,15 @@ theorem coverEquiv_root (a : B.normTwoShell) :
   rw [← congrFun Finsupp.coe_basisSingleOne a, Basis.equiv_apply, Basis.unitsSMul_apply,
     Equiv.symm_apply_apply, Finsupp.coe_basisSingleOne]
 
-/-- The inverse of the action of a sign-cover lift sends the Cartan vector `H_h` to
-`H_(g⁻¹ h)`. -/
+/-- The inverse of the action of a sign-cover lift sends the Cartan vector $`H_h` to
+$`H_{g^{-1} h}`. -/
 @[simp]
 theorem coverEquiv_symm_cartan (h : J → ℤ) :
     (coverEquiv φ g hg).symm (cartan B' h) = cartan B (g.symm h) := by
   rw [LinearEquiv.symm_apply_eq, coverEquiv_cartan, LinearEquiv.apply_symm_apply]
 
-/-- The inverse of the action of a sign-cover lift sends the root vector `x_b` to
-`s_φ(g⁻¹ b) x_(g⁻¹ b)`. -/
+/-- The inverse of the action of a sign-cover lift sends the root vector $`x_b` to
+$`s_{\varphi}(g^{-1} b) x_{g^{-1} b}`. -/
 @[simp]
 theorem coverEquiv_symm_root (b : B'.normTwoShell) :
     (coverEquiv φ g hg).symm (root B' b) =
@@ -129,8 +140,8 @@ theorem coverEquiv_symm_root (b : B'.normTwoShell) :
 
 variable {φ}
 
-/-- **The image of a root bracket** under the action of a compatible sign-cover lift `(φ, g)`:
-`⁅x_a, x_b⁆ ↦ s_φ(a) s_φ(b) ⁅x_(g a), x_(g b)⁆`. -/
+/-- *The image of a root bracket* under the action of a compatible sign-cover lift $`(\varphi, g)`:
+$`[x_a, x_b] \mapsto s_{\varphi}(a) s_{\varphi}(b) [x_{g(a)}, x_{g(b)}]`. -/
 theorem coverEquiv_rootBracket
     (hinl : ∀ u, φ (FactorSet.inl (signFactorSet B) u) = FactorSet.inl (signFactorSet B') u)
     (hright : ∀ x, (φ x).right = .ofAdd (g x.right.toAdd)) (a b : B.normTwoShell) :
@@ -173,8 +184,9 @@ theorem coverEquiv_rootBracket
     rw [rootBracket_of_notMem_of_add_ne_zero hm hz, rootBracket_of_notMem_of_add_ne_zero hm' hz',
       map_zero, smul_zero]
 
-/-- **A compatible sign-cover lift preserves the bracket.** If `φ` fixes the kernel `ℤˣ` and lies
-over the isometry `g`, then `Matrix.ShellLieAlgebra.coverEquiv φ g` preserves the bracket. -/
+/-- *A compatible sign-cover lift preserves the bracket.* If {lean}`φ` fixes the kernel
+$`\mathbb{Z}^x` and lies over the isometry {lean}`g`, then
+{lean}`Matrix.ShellLieAlgebra.coverEquiv φ g` preserves the bracket. -/
 theorem coverEquiv_lie
     (hinl : ∀ u, φ (FactorSet.inl (signFactorSet B) u) = FactorSet.inl (signFactorSet B') u)
     (hright : ∀ x, (φ x).right = .ofAdd (g x.right.toAdd)) (x y : ShellLieAlgebra B) :
@@ -202,7 +214,7 @@ theorem coverEquiv_lie
           mul_comm]
   simpa using congr($key x y)
 
-/-- **The identity pair acts by the identity.** -/
+/-- *The identity pair acts by the identity.* -/
 @[simp]
 theorem coverEquiv_id :
     coverEquiv (MonoidHom.id (SignCover B)) (LinearEquiv.refl ℤ (I → ℤ)) (by simp) =
@@ -216,8 +228,9 @@ theorem coverEquiv_id :
     ext
     simp
 
-/-- **Composite pairs act by composites.** If `φ` lies over `g` and `ψ` fixes the kernel `ℤˣ`,
-then the action of `(ψ ∘ φ, g' ∘ g)` is the action of `(φ, g)` followed by that of `(ψ, g')`. -/
+/-- *Composite pairs act by composites.* If {lean}`φ` lies over {lean}`g` and {lean}`ψ` fixes the
+kernel $`\mathbb{Z}^x`, then the action of $`(\psi \circ \varphi, g' \circ g)` is the action of
+$`(\varphi, g)` followed by that of $`(\psi, g')`. -/
 theorem coverEquiv_trans (ψ : SignCover B' →* SignCover B'') (g' : (J → ℤ) ≃ₗ[ℤ] (K → ℤ))
     (hg' : ∀ a b, g' a ⬝ᵥ B'' *ᵥ g' b = a ⬝ᵥ B' *ᵥ b)
     (hinl : ∀ u, ψ (FactorSet.inl (signFactorSet B') u) = FactorSet.inl (signFactorSet B'') u)
@@ -236,10 +249,11 @@ theorem coverEquiv_trans (ψ : SignCover B' →* SignCover B'') (g' : (J → ℤ
     ext
     simp
 
-/-- **The action of compatible sign-cover lifts is faithful.** If the norm-two shell of `B` spans
-its Gram lattice, as it does when the diagonal entries of `B` are `2`, a compatible pair `(φ, g)`
-of an endomorphism `φ` of the ordered sign cover and an isometry `g` of the Gram lattice acts on
-`ShellLieAlgebra B` by the identity exactly when `φ` and `g` are identities. -/
+/-- *The action of compatible sign-cover lifts is faithful.* If the norm-two shell of {lean}`B`
+spans its Gram lattice, as it does when the diagonal entries of {lean}`B` are $`2`, a compatible
+pair $`(\varphi, g)` of an endomorphism {lean}`φ` of the ordered sign cover and an isometry
+{lean}`g` of the Gram lattice acts on {lean}`ShellLieAlgebra B` by the identity exactly when
+{lean}`φ` and {lean}`g` are identities. -/
 theorem coverEquiv_eq_refl_iff (hspan : Submodule.span ℤ B.normTwoShell = ⊤)
     {φ : SignCover B →* SignCover B} {g : (I → ℤ) ≃ₗ[ℤ] (I → ℤ)}
     (hg : ∀ a b, g a ⬝ᵥ B *ᵥ g b = a ⬝ᵥ B *ᵥ b)
@@ -261,11 +275,11 @@ theorem coverEquiv_eq_refl_iff (hspan : Submodule.span ℤ B.normTwoShell = ⊤)
   rw [coverEquiv_root, hroot] at key
   simpa [Units.smul_def, Units.val_eq_one] using key
 
-/-- **The action of a compatible sign-cover lift as an isomorphism of Lie algebras.** For positive
-definite `B` and `B'` with even diagonals, the linear equivalence
-`Matrix.ShellLieAlgebra.coverEquiv φ g` of a homomorphism `φ` of ordered sign covers fixing the
-kernel `ℤˣ` and lying over the isometry `g` is an isomorphism of the signed Lie rings of `B` and
-`B'`. -/
+/-- *The action of a compatible sign-cover lift as an isomorphism of Lie algebras.* For positive
+definite {lean}`B` and {lean}`B'` with even diagonals, the linear equivalence
+{lean}`Matrix.ShellLieAlgebra.coverEquiv φ g` of a homomorphism {lean}`φ` of ordered sign covers
+fixing the kernel $`\mathbb{Z}^x` and lying over the isometry {lean}`g` is an isomorphism of the
+signed Lie rings of {lean}`B` and {lean}`B'`. -/
 noncomputable def coverLieEquiv (hB : B.PosDef) (hdiag : ∀ i, Even (B i i)) (hB' : B'.PosDef)
     (hdiag' : ∀ j, Even (B' j j))
     (hinl : ∀ u, φ (FactorSet.inl (signFactorSet B) u) = FactorSet.inl (signFactorSet B') u)

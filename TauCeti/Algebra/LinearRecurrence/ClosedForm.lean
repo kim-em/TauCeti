@@ -12,56 +12,61 @@ public import TauCeti.Algebra.LinearRecurrence.Basic
 public import TauCeti.Algebra.LinearRecurrence.ExponentialPolynomial
 import Mathlib.Data.Finsupp.Indicator
 import TauCeti.LinearAlgebra.LinearIndependent.MonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed form of a linear recurrence
 
-Let `E` be a linear recurrence over a field `K` of characteristic zero whose characteristic
-polynomial splits and has nonzero constant term. Every solution `u` of `E` is an exponential
-polynomial in the characteristic roots: there are polynomials `P θ`, one for each distinct root
-`θ`, with `deg (P θ)` smaller than the multiplicity of `θ`, such that
-`u n = ∑ θ, (P θ).eval n * θ ^ n` for every `n`. Over `ℂ`, or any algebraically closed field of
-characteristic zero, the splitting hypothesis is automatic.
+Let $`E` be a linear recurrence over a field $`K` of characteristic zero whose characteristic
+polynomial splits and has nonzero constant term. Every solution $`u` of $`E` is an exponential
+polynomial in the characteristic roots: there are polynomials $`P \theta`, one for each distinct
+root $`\theta`, with $`\deg(P(\theta))` smaller than the multiplicity of $`\theta`, such that
+$`u(n) = \sum_{\theta} (P(\theta))(n)\, \theta^n` for every $`n`. Over $`\mathbb{C}`, or any
+algebraically closed field of characteristic zero, the splitting hypothesis is automatic.
 
-Repeated roots genuinely need polynomial coefficients: `n ↦ n` solves the recurrence with
-characteristic polynomial `(X - 1) ^ 2`. The constant-term hypothesis cannot be dropped either:
-for the characteristic polynomial `X ^ 2`, the sequence that is `1` at `n = 1` and `0` elsewhere
-is a solution, but every `(P 0).eval n * 0 ^ n` vanishes at `n = 1`.
+Repeated roots genuinely need polynomial coefficients: $`n \mapsto n` solves the recurrence with
+characteristic polynomial $`(X - 1)^2`. The constant-term hypothesis cannot be dropped either:
+for the characteristic polynomial $`X^2`, the sequence that is $`1` at $`n = 1` and $`0` elsewhere
+is a solution, but every $`(P(0))(n) \cdot 0^n` vanishes at $`n = 1`.
 
-When the characteristic polynomial splits with distinct roots, the coefficients are constants:
-the solutions are the simple exponential sums `∑ θ, g θ * θ ^ n`. This case needs neither
-characteristic zero nor a nonzero constant term, since the geometric sequences `n ↦ θ ^ n` of the
-distinct roots are linearly independent (`TauCeti.linearIndependent_geometric`), and there are
-`E.order` of them. This is the form used to study the zeros of a solution through unit equations.
+When the characteristic polynomial splits with distinct roots, the coefficients are constants: the
+solutions are the simple exponential sums $`\sum_{\theta} g(\theta)\, \theta^n`. This case needs
+neither characteristic zero nor a nonzero constant term, since the geometric sequences
+$`n \mapsto \theta^n` of the distinct roots are linearly independent
+({name}`TauCeti.linearIndependent_geometric`), and there are $`\operatorname{order}(E)` of them.
+This is the form used to study the zeros of a solution through unit equations.
 
 For the polynomial-coefficient closed form, the proof is a dimension count. The characteristic
 polynomial evaluated at the forward shift annihilates exactly the solutions
-(`LinearRecurrence.isSolution_iff_aeval_charPoly_apply`), so each `n ↦ p.eval n * θ ^ n` with
-`deg p` below the multiplicity of `θ` is a solution
-(`LinearRecurrence.isSolution_eval_mul_pow`). These sequences form a space of dimension
-`∑ θ, mult θ = E.order`, mapped injectively into the solution space by the uniqueness theorem
-`TauCeti.eq_zero_of_sum_eval_mul_pow_eq_zero`. Since the solution space also has dimension
-`E.order`, the map is onto.
+({forward}`LinearRecurrence.isSolution_iff_aeval_charPoly_apply`), so each
+$`n \mapsto p(n)\, \theta^n` with $`\deg p` below the multiplicity of $`\theta` is a solution
+({forward}`LinearRecurrence.isSolution_eval_mul_pow`). These sequences form a space of dimension
+$`\sum_{\theta} \operatorname{mult}(\theta) = \operatorname{order}(E)`, mapped injectively into the
+solution space by the uniqueness theorem {name}`TauCeti.eq_zero_of_sum_eval_mul_pow_eq_zero`. Since
+the solution space also has dimension {name}`LinearRecurrence.order` of $`E`, the map is onto.
 
 ## Main results
 
-* `LinearRecurrence.isSolution_iff_aeval_charPoly_apply`: `u` solves `E` iff
-  `E.charPoly` evaluated at the forward shift sends `u` to zero.
-* `LinearRecurrence.isSolution_eval_mul_pow`: `n ↦ p.eval n * θ ^ n` solves `E` whenever
-  `p.degree` is less than the multiplicity of `θ` as a root of `E.charPoly`.
-* `LinearRecurrence.exists_eq_sum_eval_mul_pow`: the closed form of a solution.
-* `LinearRecurrence.isSolution_iff_exists_eq_sum_eval_mul_pow`: the solutions of `E` are
+* {forward}`LinearRecurrence.isSolution_iff_aeval_charPoly_apply`: $`u` solves $`E` iff
+  {name}`LinearRecurrence.charPoly` of $`E` evaluated at the forward shift sends $`u` to zero.
+* {forward}`LinearRecurrence.isSolution_eval_mul_pow`: $`n \mapsto p(n)\, \theta^n` solves $`E`
+  whenever {name}`Polynomial.degree` of $`p` is less than the multiplicity of $`\theta` as a root of
+  {name}`LinearRecurrence.charPoly` of $`E`.
+* {forward}`LinearRecurrence.exists_eq_sum_eval_mul_pow`: the closed form of a solution.
+* {forward}`LinearRecurrence.isSolution_iff_exists_eq_sum_eval_mul_pow`: the solutions of $`E` are
   exactly these exponential polynomials.
-* `LinearRecurrence.exists_eq_sum_mul_pow`, `LinearRecurrence.isSolution_iff_exists_eq_sum_mul_pow`:
-  the closed form with constant coefficients when the characteristic polynomial splits with
-  distinct roots, over any field.
-* `LinearRecurrence.IsSolution.exists_eq_sum_mul_zpow`: the simple closed form in a splitting
-  extension, with the nonzero characteristic roots viewed as units.
+* {forward}`LinearRecurrence.exists_eq_sum_mul_pow`,
+  {forward}`LinearRecurrence.isSolution_iff_exists_eq_sum_mul_pow`: the closed form with constant
+  coefficients when the characteristic polynomial splits with distinct roots, over any field.
+* {forward}`LinearRecurrence.IsSolution.exists_eq_sum_mul_zpow`: the simple closed form in a
+  splitting extension, with the nonzero characteristic roots viewed as units.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), §8.4, Theorem 8.17.
-* R. P. Stanley, *Enumerative Combinatorics*, vol. 1, second edition, Theorem 4.1.1,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), §8.4, Theorem 8.17.
+* R. P. Stanley, _Enumerative Combinatorics_, vol. 1, second edition, Theorem 4.1.1,
   pp. 535–536.
 -/
 
@@ -75,8 +80,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (E : LinearRecurrence R)
 
-/-- A sequence solves `E` exactly when the characteristic polynomial of `E`, evaluated at the
-forward shift `u ↦ (n ↦ u (n + 1))`, annihilates it. -/
+/-- A sequence solves {lean}`E` exactly when the characteristic polynomial of {lean}`E`, evaluated
+at the forward shift $`u \mapsto (n \mapsto u (n + 1))`, annihilates it. -/
 theorem isSolution_iff_aeval_charPoly_apply {u : ℕ → R} :
     E.IsSolution u ↔ aeval (LinearMap.funLeft R R Nat.succ) E.charPoly u = 0 := by
   have hpow (k n : ℕ) : ((LinearMap.funLeft R R Nat.succ) ^ k) u n = u (n + k) := by
@@ -92,9 +97,9 @@ theorem isSolution_iff_aeval_charPoly_apply {u : ℕ → R} :
       Module.algebraMap_end_apply, hpow]
   simp only [IsSolution, funext_iff, Pi.zero_apply, h, sub_eq_zero]
 
-/-- If `p.degree` is less than the multiplicity of `θ` as a root of the characteristic
-polynomial, then `n ↦ p.eval n * θ ^ n` solves `E`. This holds over every commutative ring,
-including at `θ = 0`. -/
+/-- If {lean}`p.degree` is less than the multiplicity of {lean}`θ` as a root of the characteristic
+polynomial, then $`n \mapsto p(n)\, \theta^n` solves {lean}`E`. This holds over every commutative
+ring, including at $`\theta = 0`. -/
 theorem isSolution_eval_mul_pow {p : R[X]} {θ : R}
     (hp : p.degree < E.charPoly.rootMultiplicity θ) :
     E.IsSolution fun n ↦ p.eval (n : R) * θ ^ n := by
@@ -112,10 +117,10 @@ variable {K : Type*} [Field K] (E : LinearRecurrence K)
 
 /-! ### Simple recurrences -/
 
-/-- **Closed form of a simple recurrence.** If the characteristic polynomial of `E` splits with
-distinct roots, every solution of `E` is `∑ θ, g θ * θ ^ n` over the characteristic roots `θ`,
-with constant coefficients `g θ` that vanish off the root set. A root `θ = 0` contributes the
-sequence `0 ^ n`. -/
+/-- *Closed form of a simple recurrence.* If the characteristic polynomial of {lean}`E` splits with
+distinct roots, every solution of {lean}`E` is $`\sum_{\theta} g(\theta)\, \theta^n` over the
+characteristic roots $`\theta`, with constant coefficients $`g \theta` that vanish off the root set.
+A root $`\theta = 0` contributes the sequence $`0^n`. -/
 theorem exists_eq_sum_mul_pow [DecidableEq K] (hsplit : E.charPoly.Splits)
     (hnodup : E.charPoly.roots.Nodup) {u : ℕ → K} (hu : E.IsSolution u) :
     ∃ g : K → K, (∀ θ ∉ E.charPoly.roots, g θ = 0) ∧
@@ -147,9 +152,9 @@ theorem exists_eq_sum_mul_pow [DecidableEq K] (hsplit : E.charPoly.Splits)
     rw [← hn, ← Finset.sum_coe_sort s]
     exact Finset.sum_congr rfl fun θ _ ↦ by rw [Finsupp.indicator_of_mem θ.property]
 
-/-- The solutions of a linear recurrence whose characteristic polynomial splits with distinct
-roots are exactly the sums `∑ θ, g θ * θ ^ n` over the characteristic roots `θ`, with
-coefficients extended by zero off the root set. -/
+/-- The solutions of a linear recurrence whose characteristic polynomial splits with distinct roots
+are exactly the sums $`\sum_{\theta} g(\theta)\, \theta^n` over the characteristic roots $`\theta`,
+with coefficients extended by zero off the root set. -/
 theorem isSolution_iff_exists_eq_sum_mul_pow [DecidableEq K] (hsplit : E.charPoly.Splits)
     (hnodup : E.charPoly.roots.Nodup) {u : ℕ → K} :
     E.IsSolution u ↔ ∃ g : K → K, (∀ θ ∉ E.charPoly.roots, g θ = 0) ∧
@@ -189,7 +194,7 @@ theorem IsSolution.exists_eq_sum_mul_zpow {L : Type*} [Field L] [Algebra K L]
 /-! ### Repeated roots -/
 
 /-- The exponential polynomials of the closed form, with the coefficient polynomial at each
-root `θ ∈ s` taken of degree less than `m θ`, as a linear map into sequences. -/
+root $`\theta \in s` taken of degree less than $`m \theta`, as a linear map into sequences. -/
 private noncomputable def expPolyMap (s : Finset K) (m : K → ℕ) :
     (Π θ : s, degreeLT K (m θ)) →ₗ[K] ℕ → K :=
   ∑ θ : s, LinearMap.pi (fun n : ℕ ↦ (θ : K) ^ n • leval (n : K)) ∘ₗ
@@ -200,7 +205,7 @@ private theorem expPolyMap_apply (s : Finset K) (m : K → ℕ) (g : Π θ : s, 
     expPolyMap s m g n = ∑ θ : s, (g θ : K[X]).eval (n : K) * (θ : K) ^ n := by
   simp [expPolyMap, LinearMap.sum_apply, Finset.sum_apply, mul_comm]
 
-/-- `expPolyMap` with its coefficient family extended by zero outside `s`. -/
+/-- {name}`expPolyMap` with its coefficient family extended by zero outside {lean}`s`. -/
 private theorem sum_indicator_eval_mul_pow (s : Finset K) (m : K → ℕ)
     (g : Π θ : s, degreeLT K (m θ)) (n : ℕ) :
     ∑ θ ∈ s, (Finsupp.indicator s (fun θ hθ ↦ (g ⟨θ, hθ⟩ : K[X])) θ).eval (n : K) * θ ^ n =
@@ -210,7 +215,7 @@ private theorem sum_indicator_eval_mul_pow (s : Finset K) (m : K → ℕ)
 
 variable [CharZero K]
 
-/-- Over nonzero bases, `expPolyMap` is injective: an exponential polynomial determines its
+/-- Over nonzero bases, {name}`expPolyMap` is injective: an exponential polynomial determines its
 coefficient polynomials. -/
 private theorem expPolyMap_injective {s : Finset K} (m : K → ℕ) (hs : ∀ θ ∈ s, θ ≠ 0) :
     Function.Injective (expPolyMap s m) := by
@@ -228,10 +233,11 @@ private theorem expPolyMap_injective {s : Finset K} (m : K → ℕ) (hs : ∀ θ
 
 variable [DecidableEq K]
 
-/-- **Closed form of a linear recurrence.** If the characteristic polynomial of `E` splits and
-has nonzero constant term, every solution of `E` is `∑ θ, (P θ).eval n * θ ^ n` over the
-distinct characteristic roots `θ`, with `deg (P θ)` less than the multiplicity of `θ`.
-Over an algebraically closed field the splitting hypothesis is `IsAlgClosed.splits`. -/
+/-- *Closed form of a linear recurrence.* If the characteristic polynomial of {lean}`E` splits and
+has nonzero constant term, every solution of {lean}`E` is $`\sum_{\theta} (P(\theta))(n)\, \theta^n`
+over the distinct characteristic roots $`\theta`, with $`\deg(P(\theta))` less than the multiplicity
+of $`\theta`. Over an algebraically closed field the splitting hypothesis is
+{name (scope := "Mathlib.FieldTheory.IsAlgClosed.Basic")}`IsAlgClosed.splits`. -/
 theorem exists_eq_sum_eval_mul_pow (hsplit : E.charPoly.Splits) (h0 : E.charPoly.coeff 0 ≠ 0)
     {u : ℕ → K} (hu : E.IsSolution u) :
     ∃ P : K → K[X],
@@ -271,8 +277,9 @@ theorem exists_eq_sum_eval_mul_pow (hsplit : E.charPoly.Splits) (h0 : E.charPoly
     simpa only [sum_indicator_eval_mul_pow] using this.symm
 
 /-- The solutions of a linear recurrence whose characteristic polynomial splits and has nonzero
-constant term are exactly the exponential polynomials `∑ θ, (P θ).eval n * θ ^ n` over the
-distinct characteristic roots `θ` with `deg (P θ)` less than the multiplicity of `θ`. -/
+constant term are exactly the exponential polynomials $`\sum_{\theta} (P(\theta))(n)\, \theta^n`
+over the distinct characteristic roots $`\theta` with $`\deg(P(\theta))` less than the multiplicity
+of $`\theta`. -/
 theorem isSolution_iff_exists_eq_sum_eval_mul_pow (hsplit : E.charPoly.Splits)
     (h0 : E.charPoly.coeff 0 ≠ 0) {u : ℕ → K} :
     E.IsSolution u ↔ ∃ P : K → K[X],

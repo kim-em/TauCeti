@@ -11,39 +11,48 @@ public import TauCeti.Algebra.Module.Primitive.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Triangular
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Basic
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed root subgroups detected by primitive images
 
-Let a nilpotent root operator `op` preserve an integral lattice through all its divided powers. This
-module provides two integral closed-immersion criteria for the induced root morphism `𝔾ₐ ⟶ GLₙ`
-over `ℤ`:
+Let a nilpotent root operator $`\operatorname{op}` preserve an integral lattice through all its
+divided powers. This module provides two integral closed-immersion criteria for the induced root
+morphism $`\mathbb{G}_a \longrightarrow \operatorname{GL}_n` over $`\mathbb{Z}`:
 
-* **Two-step string criterion** (for any integral lattice basis): if a lattice vector `m` satisfies
-  `op (op m) = 0` and `op m` is primitive in the lattice, then the root coordinate map is
-  surjective and the root morphism is a closed immersion. This subsumes the basis-step criterion in
-  `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion`.
-* **Cartan weight-basis criterion** (without `op (op m) = 0`): in a Cartan weight basis for a
-  nonzero integral root `α`, the existence of any lattice vector `m` with `op m` primitive already
-  makes the root coordinate map surjective and the root morphism a closed immersion. This covers
-  higher-length root strings such as the adjoint representation of `PSL₂`, where no primitive image
-  vector lies in `op(ker op²)`.
+* *Two-step string criterion* (for any integral lattice basis): if a lattice vector $`m` satisfies
+  $`\operatorname{op}(\operatorname{op} m) = 0` and $`\operatorname{op} m` is primitive in the
+  lattice, then the root coordinate map is surjective and the root morphism is a closed immersion.
+  This subsumes the basis-step criterion in
+  {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ClosedImmersion`.
+* *Cartan weight-basis criterion* (without $`\operatorname{op}(\operatorname{op} m) = 0`): in a
+  Cartan weight basis for a nonzero integral root $`\alpha`, the existence of any lattice vector
+  $`m` with $`\operatorname{op} m` primitive already makes the root coordinate map surjective and
+  the root morphism a closed immersion. This covers higher-length root strings such as the adjoint
+  representation of $`\operatorname{PSL}_2`, where no primitive image vector lies in
+  $`op(\ker op^2)`.
 
 ## Main results
 
-* `kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive` and
-  `isClosedImmersion_kostantRootSubgroup_of_isPrimitive`: coordinate surjectivity and closed
-  immersion from a primitive two-step string in any lattice basis.
-* `kostantRootSubgroupCoordinateMap_genericMatrix_of_weight_eq`: pullback of single-root-shift
-  generic matrix entries in a Cartan weight basis.
-* `kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive_of_isCartanWeightVector` and
-  `isClosedImmersion_kostantRootSubgroup_of_isPrimitive_of_isCartanWeightVector`: coordinate
-  surjectivity and closed immersion from a primitive image vector in a Cartan weight basis.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive)}`kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantRootSubgroup_of_isPrimitive)}`isClosedImmersion_kostantRootSubgroup_of_isPrimitive`:
+  coordinate surjectivity and closed immersion from a primitive two-step string in any lattice
+  basis.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap_genericMatrix_of_weight_eq)}`kostantRootSubgroupCoordinateMap_genericMatrix_of_weight_eq`:
+  pullback of single-root-shift generic matrix entries in a Cartan weight basis.
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive_of_isCartanWeightVector)}`kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive_of_isCartanWeightVector`
+  and
+  {forward (full := TauCeti.UniversalEnvelopingAlgebra.isClosedImmersion_kostantRootSubgroup_of_isPrimitive_of_isCartanWeightVector)}`isClosedImmersion_kostantRootSubgroup_of_isPrimitive_of_isCartanWeightVector`:
+  coordinate surjectivity and closed immersion from a primitive image vector in a Cartan weight
+  basis.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 2–3.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 2–3.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -62,7 +71,7 @@ variable {n : ℕ} (b : Module.Basis (Fin n) ℤ M)
 
 local notation "op" => kostantRootOperator e h ρ M hM i
 
-/-- On a two-step string, the universal root matrix sends `m` to `m + X • e m`,
+/-- On a two-step string, the universal root matrix sends {lean}`m` to $`m + X \cdot e m`,
 read in the chosen lattice basis. The vector need not be a basis vector. -/
 theorem map_genericMatrix_kostantRootSubgroupCoordinateMap_mulVec_repr_of_sq_eq_zero (m : M)
     (hsq : op (op m) = 0) :
@@ -105,7 +114,7 @@ theorem map_genericMatrix_kostantRootSubgroupCoordinateMap_mulVec_repr_of_sq_eq_
     zsmul_eq_mul, mul_comm, one_mul]
 
 /-- A primitive two-step string makes the root-subgroup coordinate map surjective.
-An integral functional taking value one on `e m` detects the polynomial generator. -/
+An integral functional taking value one on $`e(m)` detects the polynomial generator. -/
 theorem kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive (m : M)
     (hsq : op (op m) = 0) (hprim : IsPrimitive (op m)) :
     Function.Surjective (kostantRootSubgroupCoordinateMap e h ρ M hM i hnil b).hom := by
@@ -157,9 +166,9 @@ theorem isClosedImmersion_kostantRootSubgroup_of_isPrimitive (m : M)
     (AdditiveGroup.groupScheme_def ℤ) (GeneralLinear.groupScheme_def ℤ n) _).2
     (kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive e h ρ M hM i hnil b m hsq hprim)
 
-/-- In a Cartan weight basis for a nonzero integral root `α`, every generic matrix entry
-connecting weight `μ` to weight `μ + α` pulls back along the root coordinate map to a linear
-multiple of the additive generator, with no constant or higher-degree divided-power terms. -/
+/-- In a Cartan weight basis for a nonzero integral root {lean}`α`, every generic matrix entry
+connecting weight $`\mu` to weight $`\mu + \alpha` pulls back along the root coordinate map to a
+linear multiple of the additive generator, with no constant or higher-degree divided-power terms. -/
 theorem kostantRootSubgroupCoordinateMap_genericMatrix_of_weight_eq
     {wt : Fin n → κ → ℤ} (hwt : ∀ j, IsCartanWeightVector h ρ (wt j) ((b j : M) : V))
     {α : κ → ℤ} (hα : ∀ c, ⁅h c, e i⁆ = (α c : ℚ) • e i) (hα0 : α ≠ 0)
@@ -195,9 +204,9 @@ theorem kostantRootSubgroupCoordinateMap_genericMatrix_of_weight_eq
   · intro hmem
     exact False.elim (hmem (Finset.mem_range.mpr (by omega)))
 
-/-- In a Cartan weight basis for a nonzero integral root `α`, any lattice vector `m` whose image
-`op m` is primitive makes the root-subgroup coordinate map surjective, without requiring
-`op (op m) = 0`. -/
+/-- In a Cartan weight basis for a nonzero integral root {lean}`α`, any lattice vector {lean}`m`
+whose image $`\operatorname{op} m` is primitive makes the root-subgroup coordinate map surjective,
+without requiring $`\operatorname{op}(\operatorname{op} m) = 0`. -/
 theorem kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive_of_isCartanWeightVector
     {wt : Fin n → κ → ℤ} (hwt : ∀ j, IsCartanWeightVector h ρ (wt j) ((b j : M) : V))
     {α : κ → ℤ} (hα : ∀ c, ⁅h c, e i⁆ = (α c : ℚ) • e i) (hα0 : α ≠ 0)
@@ -250,8 +259,8 @@ theorem kostantRootSubgroupCoordinateMap_surjective_of_isPrimitive_of_isCartanWe
       simp_rw [← Finset.sum_smul]
     _ = SymmetricAlgebra.ι ℤ ℤ 1 := by rw [hsum_one, one_smul]
 
-/-- In a Cartan weight basis for a nonzero integral root `α`, the root morphism is a closed
-immersion whenever `op` has a primitive vector in its image. -/
+/-- In a Cartan weight basis for a nonzero integral root {lean}`α`, the root morphism is a closed
+immersion whenever $`\operatorname{op}` has a primitive vector in its image. -/
 theorem isClosedImmersion_kostantRootSubgroup_of_isPrimitive_of_isCartanWeightVector
     {wt : Fin n → κ → ℤ} (hwt : ∀ j, IsCartanWeightVector h ρ (wt j) ((b j : M) : V))
     {α : κ → ℤ} (hα : ∀ c, ⁅h c, e i⁆ = (α c : ℚ) • e i) (hα0 : α ≠ 0)

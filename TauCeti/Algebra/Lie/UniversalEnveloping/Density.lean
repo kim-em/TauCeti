@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 
+set_option doc.verso true
+
 /-!
 # Density for Lie modules with scalar commutant
 
@@ -15,13 +17,13 @@ the enveloping algebra realizes every linear operator. In particular, this appli
 finite-dimensional irreducible modules over a field without requiring algebraic closure,
 once the scalar-commutant condition is known.
 
-The proof uses Mathlib's `Module.Finite.toModuleEnd_moduleEnd_surjective` and the Lie-module /
-enveloping-module dictionary of `TauCeti.Algebra.Lie.UniversalEnveloping.Module`.
+The proof uses Mathlib's {name}`Module.Finite.toModuleEnd_moduleEnd_surjective` and the Lie-module /
+enveloping-module dictionary of {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Module`.
 
 ## References
 
-* N. Jacobson, *Basic Algebra II*, Chapter 4 (the density theorem).
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §20.
+* N. Jacobson, _Basic Algebra II_, Chapter 4 (the density theorem).
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §20.
 -/
 
 public section

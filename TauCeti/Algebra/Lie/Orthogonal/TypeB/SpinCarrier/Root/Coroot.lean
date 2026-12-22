@@ -12,6 +12,8 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Root.Coordinates
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Root.Differential
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.WeightTorus
 
+set_option doc.verso true
+
 /-!
 # Simple-coroot differentials of the integral type-B spin carrier
 
@@ -26,13 +28,14 @@ It does not assert maximality of the torus, exhaustion of the root spaces, or an
 of the carrier with an independently pinned simply connected group scheme.
 
 The character–cocharacter calculation follows
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, applied here to the integral spin carrier.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Coroot`, applied here to the integral
+spin carrier.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
-* J. S. Milne, *Algebraic Groups* (2017), §10.a and §21.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a and §21.1.
 -/
 
 public section

@@ -7,43 +7,48 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley relations for represented Kostant root subgroups
 
-A Kostant-stable integral lattice and a finite basis represent each divided-power root action by
-an affine group-scheme morphism `xᵢ : 𝔾ₐ → GLₙ`. This file connects those represented morphisms
-to the Chevalley relations already proved for the underlying divided-power actions.
+A Kostant-stable integral lattice and a finite basis represent each divided-power root action by an
+affine group-scheme morphism $`x_i : \mathbb{G}_a \to \operatorname{GL}_n`. This file connects those
+represented morphisms to the Chevalley relations already proved for the underlying divided-power
+actions.
 
 If two distinguished root vectors commute, their represented root-subgroup values commute. If
 
-```text
+```
 ⁅eᵢ, eⱼ⁆ = c eₖ,   ⁅eᵢ, eₖ⁆ = 0,   ⁅eⱼ, eₖ⁆ = 0,
 ```
 
 then the canonical commutator relation is
 
-```text
+```
 ⁅xᵢ(t), xⱼ(u)⁆ = xₖ(c t u).
 ```
 
-This file provides the relations in any finite integral basis. Their scheme-valued counterparts
-are in `TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Relations.Basic`.
+This file provides the relations in any finite integral basis. Their scheme-valued counterparts are
+in
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.Relations.Basic`.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupMatrix`: the commuting relation
-  in an integral basis.
-* `TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupMatrix_of_lie_eq`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupMatrix`: the commuting
+  relation in an integral basis.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupMatrix_of_lie_eq`:
   the class-two relation in an integral basis.
-* `TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupMatrix_of_lie_eq'`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupMatrix_of_lie_eq'`:
   the class-two relation with the third point written out.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Sections 26--27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Sections 26--27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -85,8 +90,8 @@ theorem commute_kostantRootSubgroupMatrix {i j : I} (hij : ⁅e i, e j⁆ = 0)
   exact (commute_kostantRootSubgroupPoints e h ρ M hM hij hi hj f g).map
     (Units.map (LinearMap.toMatrixAlgEquiv (b.baseChange A)).toMonoidHom)
 
-/-- **The class-two Chevalley commutator relation in an integral basis.** The matrix commutator
-of the first two represented root subgroups is the third at parameter `c t u`. -/
+/-- *The class-two Chevalley commutator relation in an integral basis.* The matrix commutator
+of the first two represented root subgroups is the third at parameter $`c t u`. -/
 theorem commutatorElement_kostantRootSubgroupMatrix_of_lie_eq {i j k : I} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
     (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
@@ -106,8 +111,9 @@ theorem commutatorElement_kostantRootSubgroupMatrix_of_lie_eq {i j k : I} {c : �
       (commutatorElement_kostantRootSubgroupPoints_of_lie_eq
         e h ρ M hM hij hik hjk hi hj hk f g z hz)
 
-/-- The class-two Chevalley commutator relation in an integral basis with the third `𝔾ₐ`-point
-written out at parameter `c` times the product of the parameters of `f` and `g`. -/
+/-- The class-two Chevalley commutator relation in an integral basis with the third
+$`\mathbb{G}_a`-point written out at parameter {lean}`c` times the product of the parameters of
+{lean}`f` and {lean}`g`. -/
 theorem commutatorElement_kostantRootSubgroupMatrix_of_lie_eq' {i j k : I} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
     (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))

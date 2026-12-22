@@ -14,83 +14,102 @@ import TauCeti.Algebra.Star.Basic
 import TauCeti.Data.Matrix.Block
 import TauCeti.Algebra.Lie.Unitary.Killing
 import TauCeti.Analysis.Matrix.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special unitary Lie algebra, its Killing form and its block inclusions
 
-The Lie algebra of the special unitary group `SU(n)` is the real Lie algebra `𝔰𝔲(n)` of
-trace-free skew-Hermitian `n × n` matrices (`TauCeti.specialUnitaryLieAlgebra ι`, with
-`n = card ι`), a real Lie subalgebra of `𝔲(n) = TauCeti.unitaryLieAlgebra ι`. In the algebra
-coordinates of the general linear group these are the matrices of the Lie algebra of the special
-unitary subgroup
-(`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_GLSpecialUnitary_lieSubalgebra_iff`), and inside
-`𝔲(n)` they form its derived algebra (`TauCeti.coe_mem_specialUnitaryLieAlgebra_iff`), the
-complement of the centre `iℝ · 1`. Its real dimension is `n² - 1`
-(`TauCeti.finrank_specialUnitaryLieAlgebra`): the imaginary part of the trace is a surjection
-`𝔲(n) → ℝ` with kernel `𝔰𝔲(n)` (for `n ≥ 1`), and `𝔲(n)` has dimension `n²`.
-Reindexed along `ι ≃ ι ⊕ ∅`, the same algebra is the indefinite special unitary algebra `𝔰𝔲(n, 0)`
-(`TauCeti.specialIndefiniteUnitaryLieAlgebra`); as for `𝔲(n)`, the compact algebra is given its own
-carrier on `Matrix ι ι ℂ`, so that its block inclusions and conjugations are stated on matrices
-indexed by `ι`.
+The Lie algebra of the special unitary group $`\operatorname{SU}(n)` is the real Lie algebra
+$`\mathfrak{su}(n)` of trace-free skew-Hermitian $`n \times n` matrices
+({forward}`TauCeti.specialUnitaryLieAlgebra` of $`\iota`, with $`n = \operatorname{card} \iota`),
+a real Lie subalgebra of $`\mathfrak{u}(n)`. In the algebra coordinates of the general linear
+group these are the matrices of the Lie algebra of the special unitary subgroup
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.SpecialUnitary")}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_GLSpecialUnitary_lieSubalgebra_iff`),
+and inside $`\mathfrak{u}(n)` they form its derived algebra
+({forward}`TauCeti.coe_mem_specialUnitaryLieAlgebra_iff`), the complement of the centre
+$`i\mathbb{R} \cdot 1`. Its real dimension is $`n^2 - 1`
+({forward}`TauCeti.finrank_specialUnitaryLieAlgebra`): the imaginary part of the trace is a
+surjection $`\mathfrak{u}(n) \to \mathbb{R}` with kernel $`\mathfrak{su}(n)` (for $`n \ge 1`), and
+$`\mathfrak{u}(n)` has dimension $`n^2`. Reindexed along $`\iota \simeq \iota \oplus \emptyset`, the
+same algebra is the indefinite special unitary algebra $`\mathfrak{su}(n, 0)`
+({name (scope := "TauCeti.Algebra.Lie.IndefiniteUnitary")}`TauCeti.specialIndefiniteUnitaryLieAlgebra`);
+as for $`\mathfrak{u}(n)`, the compact algebra is given its own carrier on
+{forward_lean}`Matrix ι ι ℂ`, so that its block inclusions and conjugations are stated on matrices
+indexed by $`\iota`.
 
-The Killing form of `𝔰𝔲(n)` is `κ(X, Y) = 2 n Re tr(X Y)`
-(`TauCeti.killingForm_specialUnitaryLieAlgebra_apply`), the restriction of the Killing form of
-`𝔲(n)`, whose trace correction `-2 tr X tr Y` vanishes on trace-free matrices. It is negative
-definite (`TauCeti.killingForm_specialUnitaryLieAlgebra_self_neg`): `κ(X, X) = -2 n Re tr(X Xᴴ)` is
-`-2 n` times the sum of the squared absolute values of the entries of `X`. In particular it is
-nondegenerate (`TauCeti.nondegenerate_killingForm_specialUnitaryLieAlgebra`).
+The Killing form of $`\mathfrak{su}(n)` is $`\kappa(X, Y) = 2 n \operatorname{Re} tr(X Y)`
+({forward}`TauCeti.killingForm_specialUnitaryLieAlgebra_apply`), the restriction of the Killing form
+of $`\mathfrak{u}(n)`, whose trace correction $`-2 \operatorname{tr} X \operatorname{tr} Y` vanishes
+on trace-free matrices. It is negative definite
+({forward}`TauCeti.killingForm_specialUnitaryLieAlgebra_self_neg`):
+$`\kappa(X, X) = -2 n \operatorname{Re} \operatorname{tr}(X X^H)` is $`-2 n` times the sum of the
+squared absolute values of the entries of $`X`. In particular it is nondegenerate
+({forward}`TauCeti.nondegenerate_killingForm_specialUnitaryLieAlgebra`).
 
-Placing a matrix in the top-left block, `X ↦ diag(X, 0)`, is an injective homomorphism
-`𝔰𝔲(m) → 𝔰𝔲(m + k)` (`TauCeti.specialUnitaryBlockInclusion`). Since the trace of a product of
-block matrices is the trace of the product of the blocks, the Killing form of `𝔰𝔲(m + k)` pulls
-back along it to `(m + k) / m` times the Killing form of `𝔰𝔲(m)`
-(`TauCeti.card_smul_killingForm_compl₁₂_specialUnitaryBlockInclusion`), and the same holds for the
-Cartan three-forms `ω(X, Y, Z) = κ(X, ⁅Y, Z⁆)`
-(`TauCeti.card_smul_cartanThreeForm_compLinearMap_specialUnitaryBlockInclusion`). So the values of
-the Cartan three-form of a compact group on a subalgebra `𝔰𝔲(2) ⊆ 𝔰𝔲(n)` depend on `n`, but their
-signs do not. These Cartan three-forms are how a homomorphism `SU(2) → G` attached to a root of a
-compact group is shown to be essential on `π₃`.
+Placing a matrix in the top-left block, $`X \mapsto \operatorname{diag}(X, 0)`, is an injective
+homomorphism $`\mathfrak{su}(m) \to \mathfrak{su}(m + k)`
+({forward}`TauCeti.specialUnitaryBlockInclusion`). Since the trace of a product of block matrices is
+the trace of the product of the blocks, the Killing form of $`\mathfrak{su}(m + k)` pulls back along
+it to $`(m + k) / m` times the Killing form of $`\mathfrak{su}(m)`
+({forward}`TauCeti.card_smul_killingForm_compl₁₂_specialUnitaryBlockInclusion`), and the same holds
+for the Cartan three-forms $`\omega(X, Y, Z) = \kappa(X, [Y, Z])`
+({forward}`TauCeti.card_smul_cartanThreeForm_compLinearMap_specialUnitaryBlockInclusion`). So the
+values of the Cartan three-form of a compact group on a subalgebra
+$`\mathfrak{su}(2) \subseteq \mathfrak{su}(n)` depend on $`n`, but their signs do not. These Cartan
+three-forms are how a homomorphism $`\operatorname{SU}(2) \to G` attached to a root of a compact
+group is shown to be essential on $`\pi_3`.
 
-The unitary group acts on `𝔰𝔲(n)` by conjugation, `X ↦ U X Uᴴ`, through Lie algebra endomorphisms
-(`TauCeti.specialUnitaryAdjoint`) that compose as the group multiplies
-(`TauCeti.specialUnitaryAdjoint_one`, `TauCeti.specialUnitaryAdjoint_mul`), hence are automorphisms;
-for `SU(2)` and `U` a Weyl element this exchanges the two coroots `±diag(i, -i)` of the diagonal
-torus. Packaged as a representation (`TauCeti.specialUnitaryAdjointRepresentation`) this is the
-adjoint representation of `SU(n)` extended to `U(n)`; its invariant metric, orientation and kernel
-are computed in `TauCeti.Algebra.Lie.Unitary.Adjoint`.
+The unitary group acts on $`\mathfrak{su}(n)` by conjugation, $`X \mapsto U X U^H`, through Lie
+algebra endomorphisms ({forward}`TauCeti.specialUnitaryAdjoint`) that compose as the group
+multiplies ({forward}`TauCeti.specialUnitaryAdjoint_one`,
+{forward}`TauCeti.specialUnitaryAdjoint_mul`), hence are automorphisms; for $`\operatorname{SU}(2)`
+and $`U` a Weyl element this exchanges the two coroots $`\pm\operatorname{diag}(i, -i)` of the
+diagonal torus. Packaged as a representation
+({forward}`TauCeti.specialUnitaryAdjointRepresentation`) this is the adjoint representation of
+$`\operatorname{SU}(n)` extended to $`U(n)`; its invariant metric, orientation and kernel are
+computed in {module -checked}`TauCeti.Algebra.Lie.Unitary.Adjoint`.
 
 ## Main definitions
 
-* `TauCeti.specialUnitaryLieAlgebra`: the real Lie algebra `𝔰𝔲(n)`.
-* `TauCeti.specialUnitaryPart`: the real-linear projection of `Matrix ι ι ℂ` onto `𝔰𝔲(n)`.
-* `TauCeti.specialUnitaryBlockInclusion`: the block inclusion `𝔰𝔲(m) → 𝔰𝔲(m + k)`.
-* `TauCeti.specialUnitaryAdjoint`: conjugation by a unitary matrix on `𝔰𝔲(n)`.
-* `TauCeti.specialUnitaryAdjointRepresentation ι`: the action of `U(n)` on `𝔰𝔲(n)` by
-  conjugation, as a representation.
-* `TauCeti.specialUnitaryGroupAdjointRepresentation ι`: its restriction to `SU(n)`.
+* {forward}`TauCeti.specialUnitaryLieAlgebra`: the real Lie algebra $`\mathfrak{su}(n)`.
+* {forward}`TauCeti.specialUnitaryPart`: the real-linear projection of {forward_lean}`Matrix ι ι ℂ`
+  onto $`\mathfrak{su}(n)`.
+* {forward}`TauCeti.specialUnitaryBlockInclusion`: the block inclusion
+  $`\mathfrak{su}(m) \to \mathfrak{su}(m + k)`.
+* {forward}`TauCeti.specialUnitaryAdjoint`: conjugation by a unitary matrix on $`\mathfrak{su}(n)`.
+* {forward}`TauCeti.specialUnitaryAdjointRepresentation`: the action of $`U(n)` on
+  $`\mathfrak{su}(n)` by conjugation, as a representation.
+* {forward}`TauCeti.specialUnitaryGroupAdjointRepresentation`: its restriction to
+  $`\operatorname{SU}(n)`.
 
 ## Main results
 
-* `TauCeti.coe_mem_specialUnitaryLieAlgebra_iff`: `𝔰𝔲(n)` is the derived algebra of `𝔲(n)`.
-* `TauCeti.mem_range_scalar_of_forall_mem_specialUnitaryLieAlgebra_commute`: a matrix commuting
-  with every element of `𝔰𝔲(n)` is scalar.
-* `TauCeti.finrank_specialUnitaryLieAlgebra`: `𝔰𝔲(n)` has real dimension `n² - 1`.
-* `TauCeti.killingForm_specialUnitaryLieAlgebra_apply`: `κ(X, Y) = 2 n Re tr(X Y)`.
-* `TauCeti.killingForm_specialUnitaryLieAlgebra_self_neg`,
-  `TauCeti.nondegenerate_killingForm_specialUnitaryLieAlgebra`: the Killing form is negative
-  definite, hence nondegenerate.
-* `TauCeti.card_smul_killingForm_compl₁₂_specialUnitaryBlockInclusion`,
-  `TauCeti.card_smul_cartanThreeForm_compLinearMap_specialUnitaryBlockInclusion`: the Killing form
-  and the Cartan three-form of `𝔰𝔲(m + k)` restrict to `(m + k) / m` times those of `𝔰𝔲(m)`.
+* {forward}`TauCeti.coe_mem_specialUnitaryLieAlgebra_iff`: $`\mathfrak{su}(n)` is the derived
+  algebra of $`\mathfrak{u}(n)`.
+* {forward}`TauCeti.mem_range_scalar_of_forall_mem_specialUnitaryLieAlgebra_commute`: a matrix
+  commuting with every element of $`\mathfrak{su}(n)` is scalar.
+* {forward}`TauCeti.finrank_specialUnitaryLieAlgebra`: $`\mathfrak{su}(n)` has real dimension
+  $`n^2 - 1`.
+* {forward}`TauCeti.killingForm_specialUnitaryLieAlgebra_apply`:
+  $`\kappa(X, Y) = 2 n \operatorname{Re} tr(X Y)`.
+* {forward}`TauCeti.killingForm_specialUnitaryLieAlgebra_self_neg`,
+  {forward}`TauCeti.nondegenerate_killingForm_specialUnitaryLieAlgebra`: the Killing form is
+  negative definite, hence nondegenerate.
+* {forward}`TauCeti.card_smul_killingForm_compl₁₂_specialUnitaryBlockInclusion`,
+  {forward}`TauCeti.card_smul_cartanThreeForm_compLinearMap_specialUnitaryBlockInclusion`: the
+  Killing form and the Cartan three-form of $`\mathfrak{su}(m + k)` restrict to $`(m + k) / m` times
+  those of $`\mathfrak{su}(m)`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics 140,
-  Birkhäuser, 2002, Chapter I, §§1 and 8 (`𝔰𝔲(n)` and its Killing form).
-* E. Meinrenken, *Lie groups and Lie algebras*, lecture notes, §§8 and 12.
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics 140,
+  Birkhäuser, 2002, Chapter I, §§1 and 8 ($`\mathfrak{su}(n)` and its Killing form).
+* E. Meinrenken, _Lie groups and Lie algebras_, lecture notes, §§8 and 12.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281, §1.
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition,
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition,
   Springer GTM 222, 2015, Chapter 3 (the Lie algebras of the classical groups).
 -/
 
@@ -109,9 +128,9 @@ variable (ι κ : Type*) [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq
 
 /-! ### The special unitary Lie algebra -/
 
-/-- The **special unitary Lie algebra** `𝔰𝔲(n)`: the real Lie subalgebra of `Matrix ι ι ℂ`
-consisting of the trace-free skew-Hermitian matrices, `Xᴴ = -X` and `tr X = 0`. It is the Lie
-algebra of the special unitary group. -/
+/-- The *special unitary Lie algebra* $`\mathfrak{su}(n)`: the real Lie subalgebra of
+{lean}`Matrix ι ι ℂ` consisting of the trace-free skew-Hermitian matrices, $`X^H = -X` and
+$`\operatorname{tr} X = 0`. It is the Lie algebra of the special unitary group. -/
 def specialUnitaryLieAlgebra : LieSubalgebra ℝ (Matrix ι ι ℂ) where
   carrier := {X | Xᴴ = -X ∧ X.trace = 0}
   add_mem' hX hY := ⟨by rw [conjTranspose_add, hX.1, hY.1, neg_add], by
@@ -135,8 +154,8 @@ theorem conjTranspose_coe_specialUnitaryLieAlgebra (X : specialUnitaryLieAlgebra
     (X : Matrix ι ι ℂ)ᴴ = -X :=
   X.property.1
 
-/-- An element of `𝔰𝔲(n)` is skew-adjoint, in the `star` form of
-`TauCeti.conjTranspose_coe_specialUnitaryLieAlgebra`. -/
+/-- An element of $`\mathfrak{su}(n)` is skew-adjoint, in the {name}`star` form of
+{name}`TauCeti.conjTranspose_coe_specialUnitaryLieAlgebra`. -/
 @[simp]
 theorem star_coe_specialUnitaryLieAlgebra (X : specialUnitaryLieAlgebra ι) :
     star (X : Matrix ι ι ℂ) = -X :=
@@ -148,13 +167,13 @@ theorem trace_coe_specialUnitaryLieAlgebra (X : specialUnitaryLieAlgebra ι) :
   X.property.2
 
 variable (ι) in
-/-- `𝔰𝔲(n)` is contained in `𝔲(n)`. -/
+/-- $`\mathfrak{su}(n)` is contained in $`\mathfrak{u}(n)`. -/
 theorem specialUnitaryLieAlgebra_le_unitaryLieAlgebra :
     specialUnitaryLieAlgebra ι ≤ unitaryLieAlgebra ι :=
   fun _ hX ↦ mem_unitaryLieAlgebra_iff.mpr hX.1
 
-/-- **`𝔰𝔲(n)` is an ideal of `𝔲(n)`**, and indeed contains every bracket of `𝔲(n)`: the
-bracket of two skew-Hermitian matrices is trace-free. -/
+/-- *$`\mathfrak{su}(n)` is an ideal of $`\mathfrak{u}(n)`*, and indeed contains every bracket of
+$`\mathfrak{u}(n)`: the bracket of two skew-Hermitian matrices is trace-free. -/
 theorem lie_mem_specialUnitaryLieAlgebra_of_mem_unitaryLieAlgebra {X Y : Matrix ι ι ℂ}
     (hX : X ∈ unitaryLieAlgebra ι) (hY : Y ∈ unitaryLieAlgebra ι) :
     ⁅X, Y⁆ ∈ specialUnitaryLieAlgebra ι :=
@@ -166,15 +185,16 @@ instance : FiniteDimensional ℝ (specialUnitaryLieAlgebra ι) :=
     (specialUnitaryLieAlgebra_le_unitaryLieAlgebra ι)).toLinearMap
     (LieSubalgebra.inclusion_injective _)
 
-/-- **`𝔰𝔲(n)` is the derived algebra of `𝔲(n)`**: an element of `𝔲(n)` lies in `𝔰𝔲(n)` exactly
-when it lies in `[𝔲(n), 𝔲(n)]`. -/
+/-- *$`\mathfrak{su}(n)` is the derived algebra of $`\mathfrak{u}(n)`*: an element of
+$`\mathfrak{u}(n)` lies in $`\mathfrak{su}(n)` exactly when it lies in
+$`[\mathfrak{u}(n), \mathfrak{u}(n)]`. -/
 theorem coe_mem_specialUnitaryLieAlgebra_iff {X : unitaryLieAlgebra ι} :
     (X : Matrix ι ι ℂ) ∈ specialUnitaryLieAlgebra ι ↔
       X ∈ derivedSeries ℝ (unitaryLieAlgebra ι) 1 := by
   rw [mem_derivedSeries_one_unitaryLieAlgebra_iff, mem_specialUnitaryLieAlgebra_iff]
   exact and_iff_right (conjTranspose_coe_unitaryLieAlgebra X)
 
-/-- **A matrix commuting with every element of `𝔰𝔲(n)` is scalar.** -/
+/-- *A matrix commuting with every element of $`\mathfrak{su}(n)` is scalar.* -/
 theorem mem_range_scalar_of_forall_mem_specialUnitaryLieAlgebra_commute {M : Matrix ι ι ℂ}
     (h : ∀ X ∈ specialUnitaryLieAlgebra ι, Commute X M) : M ∈ Set.range (scalar ι) := by
   -- For `i ≠ j`, `E_ij = (A - I • B) / 2` with `A = E_ij - E_ji` and `B = I • (E_ij + E_ji)`.
@@ -192,7 +212,7 @@ theorem mem_range_scalar_of_forall_mem_specialUnitaryLieAlgebra_commute {M : Mat
   rw [hE]
   exact ((h _ hA).sub_left ((h _ hB).smul_left I)).smul_left _
 
-/-- The imaginary part of the trace on `𝔲(n)`; its kernel is `𝔰𝔲(n)`. -/
+/-- The imaginary part of the trace on $`\mathfrak{u}(n)`; its kernel is $`\mathfrak{su}(n)`. -/
 private def imTrace : unitaryLieAlgebra ι →ₗ[ℝ] ℝ where
   toFun X := (X : Matrix ι ι ℂ).trace.im
   map_add' X Y := by simp
@@ -202,7 +222,7 @@ private theorem imTrace_apply (X : unitaryLieAlgebra ι) :
     imTrace X = (X : Matrix ι ι ℂ).trace.im :=
   (rfl)
 
-/-- `𝔰𝔲(n)` is the kernel of the imaginary part of the trace on `𝔲(n)`. -/
+/-- $`\mathfrak{su}(n)` is the kernel of the imaginary part of the trace on $`\mathfrak{u}(n)`. -/
 private def specialUnitaryLieAlgebraEquivKer :
     specialUnitaryLieAlgebra ι ≃ₗ[ℝ] LinearMap.ker (imTrace (ι := ι)) where
   toFun X := ⟨⟨X, specialUnitaryLieAlgebra_le_unitaryLieAlgebra ι X.property⟩,
@@ -214,7 +234,7 @@ private def specialUnitaryLieAlgebraEquivKer :
   map_smul' _ _ := rfl
 
 variable (ι) in
-/-- **`𝔰𝔲(n)` has real dimension `n² - 1`.** For `n = 0` both sides vanish. -/
+/-- *$`\mathfrak{su}(n)` has real dimension $`n^2 - 1`.* For $`n = 0` both sides vanish. -/
 theorem finrank_specialUnitaryLieAlgebra :
     finrank ℝ (specialUnitaryLieAlgebra ι) = Fintype.card ι * Fintype.card ι - 1 := by
   rcases isEmpty_or_nonempty ι with hι | ⟨⟨i⟩⟩
@@ -229,10 +249,10 @@ theorem finrank_specialUnitaryLieAlgebra :
     ← specialUnitaryLieAlgebraEquivKer.finrank_eq] at h
   omega
 
-/-! ### The projection onto `𝔰𝔲(n)` -/
+/-! ### The projection onto $`\mathfrak{su}(n)` -/
 
-/-- The trace-free part `S - (tr S / n) 1` of a matrix `S`, `n = card ι`, is skew-Hermitian when
-`S` is. -/
+/-- The trace-free part $`S - (\operatorname{tr} S / n) 1` of a matrix {lean}`S`,
+$`n = \operatorname{card} \iota`, is skew-Hermitian when {lean}`S` is. -/
 private theorem sub_trace_div_smul_one_mem {S : Matrix ι ι ℂ} (hS : Sᴴ = -S) :
     S - (S.trace / Fintype.card ι) • 1 ∈ specialUnitaryLieAlgebra ι := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -245,10 +265,11 @@ private theorem sub_trace_div_smul_one_mem {S : Matrix ι ι ℂ} (hS : Sᴴ = -
   · simp [trace_sub, trace_smul, hn]
 
 variable (ι) in
-/-- The **trace-free skew-Hermitian part** of a complex matrix, the real-linear projection
-`M ↦ S - (tr S / n) 1` of `Matrix ι ι ℂ` onto `𝔰𝔲(n)`, where `S = ½ (M - Mᴴ)` is the
-skew-Hermitian part of `M` and `n = card ι`. It fixes `𝔰𝔲(n)`
-(`TauCeti.specialUnitaryPart_coe_specialUnitaryLieAlgebra`). -/
+/-- The *trace-free skew-Hermitian part* of a complex matrix, the real-linear projection
+$`M \mapsto S - (tr S / n) 1` of {lean}`Matrix ι ι ℂ` onto $`\mathfrak{su}(n)`, where
+$`S = \frac{1}{2} (M - M^H)` is the skew-Hermitian part of $`M` and
+$`n = \operatorname{card} \iota`. It fixes $`\mathfrak{su}(n)`
+({forward}`TauCeti.specialUnitaryPart_coe_specialUnitaryLieAlgebra`). -/
 def specialUnitaryPart : Matrix ι ι ℂ →ₗ[ℝ] specialUnitaryLieAlgebra ι where
   toFun M := ⟨(skewAdjointPart ℝ M : Matrix ι ι ℂ) -
       ((skewAdjointPart ℝ M : Matrix ι ι ℂ).trace / Fintype.card ι) • 1,
@@ -266,7 +287,7 @@ theorem specialUnitaryPart_apply_coe (M : Matrix ι ι ℂ) :
       ((skewAdjointPart ℝ M : Matrix ι ι ℂ).trace / Fintype.card ι) • 1 :=
   (rfl)
 
-/-- The projection `TauCeti.specialUnitaryPart` fixes `𝔰𝔲(n)`. -/
+/-- The projection {name}`TauCeti.specialUnitaryPart` fixes $`\mathfrak{su}(n)`. -/
 @[simp]
 theorem specialUnitaryPart_coe_specialUnitaryLieAlgebra (X : specialUnitaryLieAlgebra ι) :
     specialUnitaryPart ι X = X := by
@@ -277,7 +298,8 @@ theorem specialUnitaryPart_coe_specialUnitaryLieAlgebra (X : specialUnitaryLieAl
 
 /-! ### The Killing form -/
 
-/-- **The Killing form of `𝔰𝔲(n)`** is `κ(X, Y) = 2 n Re tr(X Y)` for `n = card ι`. -/
+/-- *The Killing form of $`\mathfrak{su}(n)`* is $`\kappa(X, Y) = 2 n \operatorname{Re} tr(X Y)` for
+$`n = \operatorname{card} \iota`. -/
 theorem killingForm_specialUnitaryLieAlgebra_apply (X Y : specialUnitaryLieAlgebra ι) :
     killingForm ℝ (specialUnitaryLieAlgebra ι) X Y =
       2 * Fintype.card ι * ((X : Matrix ι ι ℂ) * Y).trace.re := by
@@ -290,8 +312,8 @@ theorem killingForm_specialUnitaryLieAlgebra_apply (X Y : specialUnitaryLieAlgeb
   norm_cast
   simp [Complex.mul_re]
 
-/-- **The Killing form of `𝔰𝔲(n)` is negative definite**: `κ(X, X) = -2 n Re tr(X Xᴴ) < 0` for
-`X ≠ 0`. -/
+/-- *The Killing form of $`\mathfrak{su}(n)` is negative definite*:
+$`\kappa(X, X) = -2 n \operatorname{Re} \operatorname{tr}(X X^H) < 0` for $`X \ne 0`. -/
 theorem killingForm_specialUnitaryLieAlgebra_self_neg {X : specialUnitaryLieAlgebra ι}
     (hX : X ≠ 0) : killingForm ℝ (specialUnitaryLieAlgebra ι) X X < 0 := by
   have hne : (X : Matrix ι ι ℂ) ≠ 0 := fun h ↦ hX (Subtype.ext h)
@@ -307,7 +329,7 @@ theorem killingForm_specialUnitaryLieAlgebra_self_neg {X : specialUnitaryLieAlge
   exact mul_pos (by positivity) hpos
 
 variable (ι) in
-/-- **The Killing form of `𝔰𝔲(n)` is nondegenerate**, since it is negative definite. -/
+/-- *The Killing form of $`\mathfrak{su}(n)` is nondegenerate*, since it is negative definite. -/
 theorem nondegenerate_killingForm_specialUnitaryLieAlgebra :
     (killingForm ℝ (specialUnitaryLieAlgebra ι)).Nondegenerate :=
   (LieModule.traceForm_isSymm ℝ _ _).isRefl.nondegenerate_iff_separatingLeft.mpr fun X hX ↦
@@ -316,13 +338,15 @@ theorem nondegenerate_killingForm_specialUnitaryLieAlgebra :
 /-! ### Block inclusions -/
 
 variable (ι κ) in
-/-- The **block inclusion** `𝔰𝔲(m) → 𝔰𝔲(m + k)`, `X ↦ diag(X, 0)`: the matrix `X` placed in the
-top-left block of a matrix indexed by `ι ⊕ κ`. As mathematical background, this is the
-differential of the group block inclusion `SU(m) → SU(m + k)`, `g ↦ diag(g, 1)`. That group map is
-`TauCeti.GLSpecialUnitary.fromBlocksInlSmoothHom`, and its differential is computed as
-`X ↦ diag(X, 0)` in matrix coordinates in
-`TauCeti.GLSpecialUnitary.unitsLieAlgebraEquiv_lieMapSubtypeVal_lieMap_fromBlocksInlSmoothHom`
-(in `TauCeti.Geometry.Lie.Subgroup.SpecialUnitary.Block`). -/
+/-- The *block inclusion* $`\mathfrak{su}(m) \to \mathfrak{su}(m + k)`,
+$`X \mapsto \operatorname{diag}(X, 0)`: the matrix $`X` placed in the top-left block of a matrix
+indexed by $`\iota \oplus \kappa`. As mathematical background, this is the differential of the group
+block inclusion $`\operatorname{SU}(m) \to \operatorname{SU}(m + k)`,
+$`g \mapsto \operatorname{diag}(g, 1)`. That group map is
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.SpecialUnitary.Block")}`TauCeti.GLSpecialUnitary.fromBlocksInlSmoothHom`,
+and its differential is computed as $`X \mapsto \operatorname{diag}(X, 0)` in matrix coordinates in
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.SpecialUnitary.Block")}`TauCeti.GLSpecialUnitary.unitsLieAlgebraEquiv_lieMapSubtypeVal_lieMap_fromBlocksInlSmoothHom`
+(in {Lean.Doc.module -checked}`TauCeti.Geometry.Lie.Subgroup.SpecialUnitary.Block`). -/
 def specialUnitaryBlockInclusion :
     specialUnitaryLieAlgebra ι →ₗ⁅ℝ⁆ specialUnitaryLieAlgebra (ι ⊕ κ) where
   toFun X := ⟨fromBlocks₁₁NonUnitalStarAlgHom ℝ ℂ ι κ X, by
@@ -343,7 +367,8 @@ theorem specialUnitaryBlockInclusion_injective :
     (fun Z : specialUnitaryLieAlgebra (ι ⊕ κ) ↦ (Z : Matrix (ι ⊕ κ) (ι ⊕ κ) ℂ).toBlocks₁₁) h
   exact Subtype.ext (by simpa using h')
 
-/-- **The Killing form of `𝔰𝔲(m + k)` on the block `𝔰𝔲(m)`** is `2 (m + k) Re tr(X Y)`. -/
+/-- *The Killing form of $`\mathfrak{su}(m + k)` on the block $`\mathfrak{su}(m)`* is
+$`2 (m + k) \operatorname{Re} \operatorname{tr}(X Y)`. -/
 theorem killingForm_specialUnitaryBlockInclusion_apply (X Y : specialUnitaryLieAlgebra ι) :
     killingForm ℝ (specialUnitaryLieAlgebra (ι ⊕ κ)) (specialUnitaryBlockInclusion ι κ X)
         (specialUnitaryBlockInclusion ι κ Y) =
@@ -351,8 +376,9 @@ theorem killingForm_specialUnitaryBlockInclusion_apply (X Y : specialUnitaryLieA
   rw [killingForm_specialUnitaryLieAlgebra_apply]
   simp [fromBlocks_multiply, trace_fromBlocks, Fintype.card_sum]
 
-/-- **The Killing form of `𝔰𝔲(m + k)` restricts to `(m + k) / m` times that of `𝔰𝔲(m)`**: in
-the form `m κ_{m+k}(diag(X, 0), diag(Y, 0)) = (m + k) κ_m(X, Y)`. -/
+/-- *The Killing form of $`\mathfrak{su}(m + k)` restricts to $`(m + k) / m` times that of
+$`\mathfrak{su}(m)`*: in the form
+$`m \kappa_{m+k}(\operatorname{diag}(X, 0), \operatorname{diag}(Y, 0)) = (m + k) \kappa_m(X, Y)`. -/
 theorem card_smul_killingForm_compl₁₂_specialUnitaryBlockInclusion :
     (Fintype.card ι : ℝ) • (killingForm ℝ (specialUnitaryLieAlgebra (ι ⊕ κ))).compl₁₂
         (specialUnitaryBlockInclusion ι κ).toLinearMap
@@ -364,10 +390,10 @@ theorem card_smul_killingForm_compl₁₂_specialUnitaryBlockInclusion :
   push_cast
   ring
 
-/-- **The Cartan three-form of `𝔰𝔲(m + k)` restricts to `(m + k) / m` times that of `𝔰𝔲(m)`**:
-for `ω(X, Y, Z) = κ(X, ⁅Y, Z⁆)` built from the Killing forms,
-`m ω_{m+k}(diag(X, 0), diag(Y, 0), diag(Z, 0)) = (m + k) ω_m(X, Y, Z)`. In particular the two
-forms have the same sign on every triple. -/
+/-- *The Cartan three-form of $`\mathfrak{su}(m + k)` restricts to $`(m + k) / m` times that of
+$`\mathfrak{su}(m)`*: for $`\omega(X, Y, Z) = \kappa(X, [Y, Z])` built from the Killing forms,
+$`m \omega_{m+k}(\operatorname{diag}(X, 0), \operatorname{diag}(Y, 0), \operatorname{diag}(Z, 0)) = (m + k) \omega_m(X, Y, Z)`.
+In particular the two forms have the same sign on every triple. -/
 theorem card_smul_cartanThreeForm_compLinearMap_specialUnitaryBlockInclusion :
     (Fintype.card ι : ℝ) •
         ((killingForm ℝ (specialUnitaryLieAlgebra (ι ⊕ κ))).cartanThreeForm fun x y z ↦
@@ -383,9 +409,9 @@ theorem card_smul_cartanThreeForm_compLinearMap_specialUnitaryBlockInclusion :
 
 /-! ### Conjugation by unitary matrices -/
 
-/-- **Conjugation by a unitary matrix**, `X ↦ U X Uᴴ`, as a Lie algebra endomorphism of `𝔰𝔲(n)`.
-It is the adjoint action of `U` on `𝔲(n)` (`TauCeti.unitaryAdjointRepresentation`) restricted to
-the trace-free matrices. -/
+/-- *Conjugation by a unitary matrix*, $`X \mapsto U X U^H`, as a Lie algebra endomorphism of
+$`\mathfrak{su}(n)`. It is the adjoint action of {lean}`U` on $`\mathfrak{u}(n)`
+({name}`TauCeti.unitaryAdjointRepresentation`) restricted to the trace-free matrices. -/
 def specialUnitaryAdjoint (U : unitaryGroup ι ℂ) :
     specialUnitaryLieAlgebra ι →ₗ⁅ℝ⁆ specialUnitaryLieAlgebra ι where
   toFun X := ⟨U * X * star (U : Matrix ι ι ℂ), mem_unitaryLieAlgebra_iff.mp <| by
@@ -412,16 +438,17 @@ theorem specialUnitaryAdjoint_one :
   ext X : 2
   simp
 
-/-- Conjugation by `U V` is conjugation by `V` followed by conjugation by `U`. -/
+/-- Conjugation by {lean}`U * V` is conjugation by {lean}`V` followed by conjugation by {lean}`U`.
+-/
 theorem specialUnitaryAdjoint_mul (U V : unitaryGroup ι ℂ) :
     specialUnitaryAdjoint (U * V) = (specialUnitaryAdjoint U).comp (specialUnitaryAdjoint V) := by
   ext X : 2
   simp [Matrix.mul_assoc]
 
 variable (ι) in
-/-- The **adjoint representation** of `U(n)` on `𝔰𝔲(n)`, by conjugation `Ad_U X = U X Uᴴ`
-(`TauCeti.specialUnitaryAdjoint`). Restricted to `SU(n)` it is the adjoint representation of
-`SU(n)`. -/
+/-- The *adjoint representation* of $`U(n)` on $`\mathfrak{su}(n)`, by conjugation
+$`\operatorname{Ad}_U X = U X U^H` ({name}`TauCeti.specialUnitaryAdjoint`). Restricted to
+$`\operatorname{SU}(n)` it is the adjoint representation of $`\operatorname{SU}(n)`. -/
 def specialUnitaryAdjointRepresentation :
     Representation ℝ (unitaryGroup ι ℂ) (specialUnitaryLieAlgebra ι) where
   toFun U := (specialUnitaryAdjoint U).toLinearMap
@@ -434,15 +461,15 @@ theorem coe_specialUnitaryAdjointRepresentation_apply (U : unitaryGroup ι ℂ)
     (specialUnitaryAdjointRepresentation ι U X : Matrix ι ι ℂ) = U * X * star (U : Matrix ι ι ℂ) :=
   (rfl)
 
-/-- **The adjoint action on `𝔰𝔲(n)` is by Lie algebra automorphisms.** -/
+/-- *The adjoint action on $`\mathfrak{su}(n)` is by Lie algebra automorphisms.* -/
 theorem specialUnitaryAdjointRepresentation_lie (U : unitaryGroup ι ℂ)
     (X Y : specialUnitaryLieAlgebra ι) :
     specialUnitaryAdjointRepresentation ι U ⁅X, Y⁆ =
       ⁅specialUnitaryAdjointRepresentation ι U X, specialUnitaryAdjointRepresentation ι U Y⁆ :=
   (specialUnitaryAdjoint U).map_lie X Y
 
-/-- **A scalar unitary matrix acts trivially on `𝔰𝔲(n)`**: conjugation by `c • 1` is the
-identity. -/
+/-- *A scalar unitary matrix acts trivially on $`\mathfrak{su}(n)`*: conjugation by $`c \cdot 1` is
+the identity. -/
 theorem specialUnitaryAdjointRepresentation_eq_one_of_coe_eq_smul_one {U : unitaryGroup ι ℂ}
     {c : ℂ} (hU : (U : Matrix ι ι ℂ) = c • 1) : specialUnitaryAdjointRepresentation ι U = 1 := by
   refine LinearMap.ext fun X ↦ Subtype.ext ?_
@@ -451,14 +478,15 @@ theorem specialUnitaryAdjointRepresentation_eq_one_of_coe_eq_smul_one {U : unita
     Unitary.mul_star_self_of_mem U.property, Matrix.mul_one]
 
 variable (ι) in
-/-- The **adjoint representation of `SU(n)`** on `𝔰𝔲(n)`, `Ad_U X = U X Uᴴ`: the restriction of
-`TauCeti.specialUnitaryAdjointRepresentation` to `SU(n)`. -/
+/-- The *adjoint representation of $`\operatorname{SU}(n)`* on $`\mathfrak{su}(n)`,
+$`\operatorname{Ad}_U X = U X U^H`: the restriction of
+{name}`TauCeti.specialUnitaryAdjointRepresentation` to $`\operatorname{SU}(n)`. -/
 def specialUnitaryGroupAdjointRepresentation :
     Representation ℝ (specialUnitaryGroup ι ℂ) (specialUnitaryLieAlgebra ι) :=
   (specialUnitaryAdjointRepresentation ι).comp
     (Submonoid.inclusion specialUnitaryGroup_le_unitaryGroup)
 
-/-- The adjoint action of `U ∈ SU(n)` is that of `U` viewed in `U(n)`. -/
+/-- The adjoint action of $`U \in \operatorname{SU}(n)` is that of {lean}`U` viewed in $`U(n)`. -/
 theorem specialUnitaryGroupAdjointRepresentation_apply (U : specialUnitaryGroup ι ℂ) :
     specialUnitaryGroupAdjointRepresentation ι U =
       specialUnitaryAdjointRepresentation ι
@@ -472,7 +500,7 @@ theorem coe_specialUnitaryGroupAdjointRepresentation_apply (U : specialUnitaryGr
       U * X * star (U : Matrix ι ι ℂ) :=
   (rfl)
 
-/-- A scalar matrix in `SU(n)` acts trivially on `𝔰𝔲(n)`. -/
+/-- A scalar matrix in $`\operatorname{SU}(n)` acts trivially on $`\mathfrak{su}(n)`. -/
 theorem specialUnitaryGroupAdjointRepresentation_eq_one_of_coe_eq_smul_one
     {U : specialUnitaryGroup ι ℂ} {c : ℂ} (hU : (U : Matrix ι ι ℂ) = c • 1) :
     specialUnitaryGroupAdjointRepresentation ι U = 1 :=

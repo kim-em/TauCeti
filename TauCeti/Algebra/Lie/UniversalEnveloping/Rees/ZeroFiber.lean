@@ -8,20 +8,26 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.Functoriality
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Injective
 public import TauCeti.Algebra.WordFiltration.Rees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric-algebra fibre of the PBW Rees algebra
 
 For a Lie algebra free over a commutative ring, quotienting its PBW Rees algebra by the
-central parameter gives the symmetric algebra. The quotient map sends `j(x) = ι(x)t`
-to the symmetric generator `x`. In particular, it is not ambient evaluation at zero,
-which kills `j(x)`.
+central parameter gives the symmetric algebra. The quotient map sends $`j(x) = \iota(x)t`
+to the symmetric generator $`x`. In particular, it is not ambient evaluation at zero,
+which kills $`j(x)`.
 
-The comparison composes the generic word-filtration symbol map with the inverse of the
-native PBW equivalence `pbwAssociatedGradedEquiv`. Its coefficientwise kernel description
-records precisely the loss of one filtration step needed to divide a commutator by the
-parameter and then take its symbol. We also record naturality of `reesSpecializationZero`
-and `reesZeroFiberEquiv` along Lie algebra homomorphisms via `reesMap`.
+The comparison composes the generic word-filtration symbol map with the inverse of the native PBW
+equivalence {forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`pbwAssociatedGradedEquiv`. Its
+coefficientwise kernel description records precisely the loss of one filtration step needed to
+divide a commutator by the parameter and then take its symbol. We also record naturality of
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.reesSpecializationZero)}`reesSpecializationZero`
+and {forward (full := TauCeti.UniversalEnvelopingAlgebra.reesZeroFiberEquiv)}`reesZeroFiberEquiv`
+along Lie algebra homomorphisms via
+{forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`reesMap`.
 -/
 
 public section
@@ -120,8 +126,8 @@ theorem ker_reesSpecializationZero :
     rw [← (commute_reesParameter R L q).eq]
     simp [wordReesEquiv_reesParameter]
 
-/-- An element of `reesAlgebra R L` specializes to `0` in `SymmetricAlgebra R L` if and only if it
-is divisible by `reesParameter R L`. -/
+/-- An element of {lean}`reesAlgebra R L` specializes to $`0` in {lean}`SymmetricAlgebra R L` if and
+only if it is divisible by {lean}`reesParameter R L`. -/
 theorem reesSpecializationZero_eq_zero_iff_exists_reesParameter_mul (p : reesAlgebra R L) :
     reesSpecializationZero R L p = 0 ↔ ∃ q : reesAlgebra R L, reesParameter R L * q = p := by
   rw [← AlgHom.coe_toRingHom, ← RingHom.mem_ker, ker_reesSpecializationZero,
@@ -155,8 +161,8 @@ section Functoriality
 
 variable {L} {M : Type w} [LieRing M] [LieAlgebra R M] [Module.Free R M]
 
-/-- **Naturality of `reesSpecializationZero`.** For Lie algebras free as `R`-modules, zero
-specialization intertwines `reesMap R f` with `SymmetricAlgebra.map R f.toLinearMap`. -/
+/-- *Naturality of {name}`reesSpecializationZero`.* For Lie algebras free as {lean}`R`-modules, zero
+specialization intertwines {lean}`reesMap R f` with {lean}`SymmetricAlgebra.map R f.toLinearMap`. -/
 theorem reesSpecializationZero_comp_reesMap (f : L →ₗ⁅R⁆ M) :
     (reesSpecializationZero R M).comp ((reesMap R f).restrictScalars R) =
       (SymmetricAlgebra.map R f.toLinearMap).comp (reesSpecializationZero R L) :=
@@ -168,7 +174,7 @@ theorem reesSpecializationZero_reesMap (f : L →ₗ⁅R⁆ M) (p : reesAlgebra 
       SymmetricAlgebra.map R f.toLinearMap (reesSpecializationZero R L p) :=
   AlgHom.congr_fun (reesSpecializationZero_comp_reesMap R f) p
 
-/-- **Naturality of `reesZeroFiberEquiv` on quotient classes under `reesMap`.** -/
+/-- *Naturality of {name}`reesZeroFiberEquiv` on quotient classes under {name}`reesMap`.* -/
 theorem reesZeroFiberEquiv_mk_reesMap (f : L →ₗ⁅R⁆ M) (p : reesAlgebra R L) :
     reesZeroFiberEquiv R M (Ideal.Quotient.mk _ (reesMap R f p)) =
       SymmetricAlgebra.map R f.toLinearMap (reesZeroFiberEquiv R L (Ideal.Quotient.mk _ p)) := by

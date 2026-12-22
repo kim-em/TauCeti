@@ -7,63 +7,72 @@ module
 
 public import TauCeti.Algebra.Lie.NormTwoShell.Basic
 public import TauCeti.Algebra.Lie.Presentation.Serre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre presentation of the signed Lie algebra of a simply laced Cartan matrix
 
-Let `B : Matrix I I ℤ` be positive definite with diagonal entries `2` and nonpositive off-diagonal
-entries, that is, the Cartan matrix of a simply laced Dynkin diagram, possibly disconnected, with
-its vertices linearly ordered. The norm-two shell `Φ` of `B` is then the root system of the diagram,
-with simple roots `αᵢ = Pi.single i 1`, and `Matrix.ShellLieAlgebra B` is the Frenkel--Kac Lie
-algebra over `ℤ` built on it.
+Let $`B`, a {name}`Matrix` indexed by $`I \times I` with entries in $`\mathbb{Z}`, be positive
+definite with diagonal entries $`2` and nonpositive off-diagonal entries, that is, the Cartan matrix
+of a simply laced Dynkin diagram, possibly disconnected, with its vertices linearly ordered. The
+norm-two shell $`\Phi` of $`B` is then the root system of the diagram, with simple roots
+$`\alpha_i`, given by {name}`Pi.single` at $`i` with value $`1`, and {name}`Matrix.ShellLieAlgebra`
+$`B` is the Frenkel--Kac Lie algebra over $`\mathbb{Z}` built on it.
 
 This file shows that its Chevalley generators
 
-```text
+```
 Hᵢ = H_(αᵢ),    Eᵢ = x_(αᵢ),    Fᵢ = x_(-αᵢ)
 ```
 
-satisfy Serre's relations for `B` (`Matrix.ShellLieAlgebra.isSerreSystem`), so that the universal
-property `TauCeti.serreLift` of the Serre presentation `Matrix.ToLieAlgebra ℤ B` gives a
-homomorphism to `Matrix.ShellLieAlgebra B` sending the presented generators to `Hᵢ`, `Eᵢ`, `Fᵢ`.
-This homomorphism is surjective (`Matrix.ShellLieAlgebra.serreLift_surjective`): over `ℤ`, the
-`Eᵢ` and `Fᵢ` generate `Matrix.ShellLieAlgebra B` as a Lie ring
-(`Matrix.ShellLieAlgebra.lieSpan_chevalleyE_chevalleyF_eq_top`).
+satisfy Serre's relations for $`B` ({forward}`Matrix.ShellLieAlgebra.isSerreSystem`), so that the
+universal property {name}`TauCeti.serreLift` of the Serre presentation {name}`Matrix.ToLieAlgebra`
+$`\mathbb{Z}` $`B` gives a homomorphism to {name}`Matrix.ShellLieAlgebra` $`B`
+sending the presented generators to $`H_i`, $`E_i`, $`F_i`. This homomorphism is surjective
+({forward}`Matrix.ShellLieAlgebra.serreLift_surjective`): over $`\mathbb{Z}`, the $`E_i` and $`F_i`
+generate {name}`Matrix.ShellLieAlgebra` $`B` as a Lie ring
+({forward}`Matrix.ShellLieAlgebra.lieSpan_chevalleyE_chevalleyF_eq_top`).
 
-The negative generator `Fᵢ` is the section vector of `-αᵢ`, and no sign normalization is needed:
-the ordered sign `ε(αᵢ, -αᵢ)` is `1`, since the ordered form only sees strictly lower triangular
-entries of `B`, so `⁅Eᵢ, Fᵢ⁆ = Hᵢ` holds on the nose.
+The negative generator $`F_i` is the section vector of $`-\alpha_i`, and no sign normalization is
+needed: the ordered sign $`\varepsilon(\alpha_i, -\alpha_i)` is $`1`, since the ordered form only
+sees strictly lower triangular entries of $`B`, so $`[E_i, F_i] = H_i` holds on the nose.
 
 The Serre relations themselves are instances of a statement about arbitrary roots
-(`Matrix.ShellLieAlgebra.ad_root_pow_lie_root`): for roots `a ≠ -b` with pairing `p = ⟪a, b⟫`, the
-iterated bracket `(ad x_a) ^ (-p).toNat ⁅x_a, x_b⁆` vanishes, because positive definiteness confines
-`p` to `{-1, 0, 1, 2}` and the root strings through `b` have length at most two. Generation is the
-height induction `Matrix.PosDef.normTwoShell_nonneg_induction`: every positive root is reached from
-a simple root by adding simple roots without leaving `Φ`, and each such step is a bracket with some
-`Eᵢ` up to a sign; the negative roots are reached in the same way with the `Fᵢ`, and the Cartan
-lattice is spanned by the `Hᵢ = ⁅Eᵢ, Fᵢ⁆`.
+({forward}`Matrix.ShellLieAlgebra.ad_root_pow_lie_root`): for roots $`a \ne -b` with pairing
+$`p = \langle a, b \rangle`, the iterated bracket
+$`(\operatorname{ad} x_a)^{\max(-p, 0)} [x_a, x_b]` vanishes, because positive definiteness confines
+$`p` to $`\{-1, 0, 1, 2\}` and the root strings through $`b` have length at most two. Generation is
+the height induction {name}`Matrix.PosDef.normTwoShell_nonneg_induction`: every positive root is
+reached from a simple root by adding simple roots without leaving $`\Phi`, and each such step is a
+bracket with some $`E_i` up to a sign; the negative roots are reached in the same way with the
+$`F_i`, and the Cartan lattice is spanned by the $`H_i = [E_i, F_i]`.
 
-Injectivity of the homomorphism, which would identify `Matrix.ShellLieAlgebra B` with the Serre
-presentation, is not addressed here.
+Injectivity of the homomorphism, which would identify {name}`Matrix.ShellLieAlgebra` $`B` with the
+Serre presentation, is not addressed here.
 
 ## Main definitions
 
-* `Matrix.ShellLieAlgebra.chevalleyE`, `Matrix.ShellLieAlgebra.chevalleyF`: the root vectors of the
-  simple roots and of their negatives.
+* {forward}`Matrix.ShellLieAlgebra.chevalleyE`, {forward}`Matrix.ShellLieAlgebra.chevalleyF`: the
+  root vectors of the simple roots and of their negatives.
 
 ## Main results
 
-* `Matrix.ShellLieAlgebra.ad_root_pow_lie_root`: the Serre relation for two arbitrary roots.
-* `Matrix.ShellLieAlgebra.isSerreSystem`: the Chevalley generators are a Serre system for `B`.
-* `Matrix.ShellLieAlgebra.lieSpan_chevalleyE_chevalleyF_eq_top`: the `Eᵢ` and `Fᵢ` generate.
-* `Matrix.ShellLieAlgebra.serreLift_surjective`: the Serre presentation maps onto
-  `Matrix.ShellLieAlgebra B`.
+* {forward}`Matrix.ShellLieAlgebra.ad_root_pow_lie_root`: the Serre relation for two arbitrary
+  roots.
+* {forward}`Matrix.ShellLieAlgebra.isSerreSystem`: the Chevalley generators are a Serre system for
+  $`B`.
+* {forward}`Matrix.ShellLieAlgebra.lieSpan_chevalleyE_chevalleyF_eq_top`: the $`E_i` and $`F_i`
+  generate.
+* {forward}`Matrix.ShellLieAlgebra.serreLift_surjective`: the Serre presentation maps onto
+  {name}`Matrix.ShellLieAlgebra` $`B`.
 
 ## References
 
 * I. B. Frenkel and V. G. Kac, *Basic representations of affine Lie algebras and dual resonance
-  models*, Invent. Math. **62** (1980), 23--66.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+  models*, Invent. Math. *62* (1980), 23--66.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.8.
 -/
 
@@ -78,10 +87,10 @@ variable {I : Type*} [Fintype I] [LinearOrder I] (B : Matrix I I ℤ)
 /-! ### Root strings of length at most two -/
 
 variable {B} in
-/-- **The Serre relation for two roots**, for a positive definite `B` with even diagonal: if `a` and
-`b` are roots with `a + b ≠ 0` and pairing `p = ⟪a, b⟫`, then
-`(ad x_a) ^ (-p).toNat ⁅x_a, x_b⁆ = 0`. The pairing is `2` when `a = b`, and otherwise lies in
-`{-1, 0, 1}`. -/
+/-- *The Serre relation for two roots*, for a positive definite {lean}`B` with even diagonal: if
+{lean}`a` and {lean}`b` are roots with $`a + b \ne 0` and pairing $`p = \langle a, b \rangle`, then
+$`(\operatorname{ad} x_a)^{\max(-p, 0)} [x_a, x_b] = 0`. The pairing is $`2` when $`a = b`, and
+otherwise lies in $`\{-1, 0, 1\}`. -/
 theorem ad_root_pow_lie_root (hB : B.PosDef) (hev : ∀ i, Even (B i i)) {a b : B.normTwoShell}
     (hab : (a : I → ℤ) + b ≠ 0) :
     letI := lieRing hB hev
@@ -107,22 +116,24 @@ theorem ad_root_pow_lie_root (hB : B.PosDef) (hev : ∀ i, Even (B i i)) {a b : 
 
 /-! ### The Chevalley generators -/
 
-/-- The raising Chevalley generator `Eᵢ = x_(αᵢ)`: the root vector of the simple root
-`αᵢ = Pi.single i 1`, for `B` with diagonal entries `2`. -/
+/-- The raising Chevalley generator $`E_i = x_{\alpha_i}`: the root vector of the simple root
+$`\alpha_i`, given by {name}`Pi.single` at $`i` with value $`1`, for {lean}`B` with diagonal entries
+$`2`. -/
 noncomputable def chevalleyE (hdiag : ∀ i, B i i = 2) (i : I) : ShellLieAlgebra B :=
   root B ⟨Pi.single i 1, single_mem_normTwoShell (hdiag i)⟩
 
-/-- The lowering Chevalley generator `Fᵢ = x_(-αᵢ)`: the root vector of the negative of the simple
-root `αᵢ = Pi.single i 1`, for `B` with diagonal entries `2`. -/
+/-- The lowering Chevalley generator $`F_i = x_{-\alpha_i}`: the root vector of the negative of the
+simple root $`\alpha_i`, given by {name}`Pi.single` at $`i` with value $`1`, for {lean}`B` with
+diagonal entries $`2`. -/
 noncomputable def chevalleyF (hdiag : ∀ i, B i i = 2) (i : I) : ShellLieAlgebra B :=
   root B ⟨-Pi.single i 1, neg_mem_normTwoShell.mpr (single_mem_normTwoShell (hdiag i))⟩
 
-/-- `Eᵢ` is the root vector of the simple root `αᵢ`. -/
+/-- $`E_i` is the root vector of the simple root $`\alpha_i`. -/
 theorem chevalleyE_def (hdiag : ∀ i, B i i = 2) (i : I) :
     chevalleyE B hdiag i = root B ⟨Pi.single i 1, single_mem_normTwoShell (hdiag i)⟩ :=
   (rfl)
 
-/-- `Fᵢ` is the root vector of the negative simple root `-αᵢ`. -/
+/-- $`F_i` is the root vector of the negative simple root $`-\alpha_i`. -/
 theorem chevalleyF_def (hdiag : ∀ i, B i i = 2) (i : I) :
     chevalleyF B hdiag i =
       root B ⟨-Pi.single i 1, neg_mem_normTwoShell.mpr (single_mem_normTwoShell (hdiag i))⟩ :=
@@ -130,9 +141,10 @@ theorem chevalleyF_def (hdiag : ∀ i, B i i = 2) (i : I) :
 
 variable {B}
 
-/-- **The Chevalley generators of `Matrix.ShellLieAlgebra B` are a Serre system for `B`**, for a
-positive definite `B` with diagonal entries `2` and nonpositive off-diagonal entries: the
-generators `Hᵢ = H_(αᵢ)`, `Eᵢ = x_(αᵢ)` and `Fᵢ = x_(-αᵢ)` satisfy Serre's relations for `B`. -/
+/-- *The Chevalley generators of {lean}`Matrix.ShellLieAlgebra B` are a Serre system for {lean}`B`*,
+for a positive definite {lean}`B` with diagonal entries $`2` and nonpositive off-diagonal entries:
+the generators $`H_i = H_{\alpha_i}`, $`E_i = x_{\alpha_i}` and $`F_i = x_{-\alpha_i}` satisfy
+Serre's relations for {lean}`B`. -/
 theorem isSerreSystem (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) :
     letI := lieRing hB fun i ↦ hdiag i ▸ even_two
@@ -179,11 +191,11 @@ theorem isSerreSystem (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
 
 /-! ### Generation -/
 
-/-- **The Chevalley generators generate `Matrix.ShellLieAlgebra B` over `ℤ`**, for a positive
-definite `B` with diagonal entries `2` and nonpositive off-diagonal entries: the Lie subring
-generated by the `Eᵢ = x_(αᵢ)` and the `Fᵢ = x_(-αᵢ)` is everything. Every root vector is, up to
-sign, an iterated bracket of the `Eᵢ` or of the `Fᵢ`, and the Cartan lattice is spanned by the
-`⁅Eᵢ, Fᵢ⁆ = H_(αᵢ)`. -/
+/-- *The Chevalley generators generate {lean}`Matrix.ShellLieAlgebra B` over $`\mathbb{Z}`*, for a
+positive definite {lean}`B` with diagonal entries $`2` and nonpositive off-diagonal entries: the Lie
+subring generated by the $`E_i = x_{\alpha_i}` and the $`F_i = x_{-\alpha_i}` is everything. Every
+root vector is, up to sign, an iterated bracket of the $`E_i` or of the $`F_i`, and the Cartan
+lattice is spanned by the $`[E_i, F_i] = H_{\alpha_i}`. -/
 theorem lieSpan_chevalleyE_chevalleyF_eq_top (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) :
     letI := lieRing hB fun i ↦ hdiag i ▸ even_two
@@ -245,10 +257,11 @@ theorem lieSpan_chevalleyE_chevalleyF_eq_top (hB : B.PosDef) (hdiag : ∀ i, B i
   rw [(basis B).span_eq] at hspan
   exact eq_top_iff.mpr fun x _ ↦ hspan Submodule.mem_top
 
-/-- **The Serre presentation maps onto `Matrix.ShellLieAlgebra B`**, for a positive definite `B`
-with diagonal entries `2` and nonpositive off-diagonal entries: the homomorphism
-`Matrix.ToLieAlgebra ℤ B →ₗ⁅ℤ⁆ Matrix.ShellLieAlgebra B` sending the presented generators to the
-Chevalley generators `H_(αᵢ)`, `x_(αᵢ)`, `x_(-αᵢ)` is surjective. -/
+/-- *The Serre presentation maps onto {lean}`Matrix.ShellLieAlgebra B`*, for a positive definite
+{lean}`B` with diagonal entries $`2` and nonpositive off-diagonal entries: the homomorphism of Lie
+algebras over $`\mathbb{Z}` from {lean}`Matrix.ToLieAlgebra ℤ B` to {lean}`Matrix.ShellLieAlgebra B`
+sending the presented generators to the Chevalley generators $`H_{\alpha_i}`, $`x_{\alpha_i}`,
+$`x_{-\alpha_i}` is surjective. -/
 protected theorem serreLift_surjective (hB : B.PosDef) (hdiag : ∀ i, B i i = 2)
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) :
     letI := lieRing hB fun i ↦ hdiag i ▸ even_two

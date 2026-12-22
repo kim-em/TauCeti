@@ -10,11 +10,14 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Differential
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Adjoint.WeightSpace
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.StandardComodule
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.IntegralMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root differentials and adjoint weights of the generated type-D spin group
 
-For `4 ≤ n`, the numbered root subgroups of the subgroup generated over the base ring by the
+For $`4 \le n`, the numbered root subgroups of the subgroup generated over the base ring by the
 full spin root matrices and weight torus are closed immersions. Their differentials are
 injective over every coefficient algebra and send the additive unit tangent vector to the
 integral root matrix. The normalized vectors span the differential images and are preserved
@@ -22,7 +25,7 @@ by coefficient change.
 
 When the augmentation cotangent module is projective, these vectors have their integral
 signed simple-root characters under the generated weight torus. Over a nontrivial ring the
-characters are nontrivial adjoint weights. The weight-space results use base rings in `Type`,
+characters are nontrivial adjoint weights. The weight-space results use base rings in {lean}`Type`,
 as does the closed-subgroup adjoint-weight criterion; the differential results allow
 independent universes for the base ring and coefficient algebra.
 
@@ -33,22 +36,26 @@ independently pinned simply connected group scheme.
 
 ## Main declarations
 
-* `generatedRootVector`: the normalized numbered root differential.
-* `tangentMatrix_derivationComp_generatedCoordinateLift`: its matrix over any value algebra.
-* `range_derivationCompLieHom_generatedCoordinateLift_eq_span`: its image is the root line.
-* `generatedRootVector_mem_adjointWeightSpace`: its signed simple-root character.
-* `weightCharacter_rootGeneratorWeight_mem_nontrivialAdjointWeights`: the signed simple
-  roots occur as actual nontrivial adjoint weights.
+* {forward (full := TauCeti.TypeDSpinCarrier.generatedRootVector)}`generatedRootVector`: the
+  normalized numbered root differential.
+* {forward (full := TauCeti.TypeDSpinCarrier.tangentMatrix_derivationComp_generatedCoordinateLift)}`tangentMatrix_derivationComp_generatedCoordinateLift`:
+  its matrix over any value algebra.
+* {forward (full := TauCeti.TypeDSpinCarrier.range_derivationCompLieHom_generatedCoordinateLift_eq_span)}`range_derivationCompLieHom_generatedCoordinateLift_eq_span`:
+  its image is the root line.
+* {forward (full := TauCeti.TypeDSpinCarrier.generatedRootVector_mem_adjointWeightSpace)}`generatedRootVector_mem_adjointWeightSpace`:
+  its signed simple-root character.
+* {forward (full := TauCeti.TypeDSpinCarrier.weightCharacter_rootGeneratorWeight_mem_nontrivialAdjointWeights)}`weightCharacter_rootGeneratorWeight_mem_nontrivialAdjointWeights`:
+  the signed simple roots occur as actual nontrivial adjoint weights.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. S. Milne, *Algebraic Groups* (2017), §§10.a and 21.1.
-* B. Conrad, *Reductive Group Schemes* (2014), §5.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. S. Milne, _Algebraic Groups_ (2017), §§10.a and 21.1.
+* B. Conrad, _Reductive Group Schemes_ (2014), §5.1.
 
 The generated-subgroup differential and weight-space arguments follow
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`; the matrix normalization uses
-`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.IntegralMatrix`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.RootWeight`; the matrix normalization
+uses {module}`TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.IntegralMatrix`.
 -/
 
 public section
@@ -104,7 +111,7 @@ theorem tangentMatrix_derivationComp_generatedCoordinateLift (k : Fin n ⊕ Fin 
   exact GeneralLinear.tangentMatrix_derivationComp_eq_smul_of_map_genericMatrix _ _
     (map_genericMatrix_generatedCoordinateLift n hn R k) d
 
-/-- The normalized numbered root vector of the generated full spin group, with values in `B`:
+/-- The normalized numbered root vector of the generated full spin group, with values in {lean}`B`:
 the differential of its root subgroup at the additive unit tangent vector. -/
 def generatedRootVector (k : Fin n ⊕ Fin n) :
     Derivation R (generatedCoordinateHopfAlgebra n hn R)
@@ -169,7 +176,7 @@ variable (R : Type) [CommRing R]
 variable [Module.Projective R
   (Bialgebra.CotangentSpace R (generatedCoordinateHopfAlgebra n hn R))]
 
-/-- A tangent vector of the generated spin group has weight `α` precisely when its matrix has
+/-- A tangent vector of the generated spin group has weight {lean}`α` precisely when its matrix has
 no entries at other integral spin-weight differences. -/
 theorem mem_adjointWeightSpace_generatedWeightTorusCoordinateMap_iff
     (α : Multiplicative (Fin n →₀ ℤ))

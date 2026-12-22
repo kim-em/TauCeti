@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Lie.NormTwoShell.Reindex
 public import TauCeti.LinearAlgebra.FixedSubmodule.Permutation
 
+set_option doc.verso true
+
 /-!
 # The integral fixed Cartan lattice and its centralizer
 
 The Cartan lattice fixed by a vertex permutation is the image of the fixed coordinate
-module under `Matrix.ShellLieAlgebra.cartan`. Transporting
-`Equiv.Perm.permutationFixedBasis` gives its integral orbit-sum basis, with coordinates
+module under {name}`Matrix.ShellLieAlgebra.cartan`. Transporting
+{name}`Equiv.Perm.permutationFixedBasis` gives its integral orbit-sum basis, with coordinates
 read at orbit representatives. These constructions require no finiteness of the root shell
 or positivity hypothesis on the Gram matrix.
 
@@ -29,11 +31,11 @@ These statements concern ordinary commuting vectors over the integers, not gener
 weight spaces or arbitrary scalar extensions.
 
 The construction uses the signed shell algebra and its relabelling action from the imported
-modules, and Mathlib's `Matrix.cramer` and `Matrix.mulVec_cramer`.
+modules, and Mathlib's {name}`Matrix.cramer` and {name}`Matrix.mulVec_cramer`.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §§7.8–7.9.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §§7.8–7.9.
 -/
 
 public section

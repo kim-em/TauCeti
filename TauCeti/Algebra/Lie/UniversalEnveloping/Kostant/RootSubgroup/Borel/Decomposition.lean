@@ -9,29 +9,35 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus
 public import Mathlib.GroupTheory.Complement
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.OppositeBorel
 
+set_option doc.verso true
+
 /-!
 # Unipotent and torus factors of a Kostant Borel subgroup
 
 For a Kostant-stable lattice with a weight basis, the torus normalizes each root-generated
-subsystem subgroup `U`. Thus adjoining the torus gives the product `B = U T`. If the roots move
+subsystem subgroup $`U`. Thus adjoining the torus gives the product $`B = U T`. If the roots move
 strictly towards the beginning of a finite ordered weight basis, the existing triangularity
-argument gives `U ∩ T = 1`. Consequently the two factors are complementary inside `B`, and
-`B / U` is canonically isomorphic to `T`.
+argument gives $`U \cap T = 1`. Consequently the two factors are complementary inside $`B`, and
+$`B / U` is canonically isomorphic to $`T`.
 
-Here `T` is the image of `kostantTorusPoints`, not its parameter group. No injectivity of that
-parametrization is assumed. In particular, using weights in the full weight lattice for an
-adjoint representation does not assert that its torus image is the full group of points of the
-adjoint torus. To describe that full torus, use coordinates in the actual character lattice.
+Here $`T` is the image of
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantTorusPoints)}`kostantTorusPoints`, not its
+parameter group. No injectivity of that parametrization is assumed. In particular, using weights in
+the full weight lattice for an adjoint representation does not assert that its torus image is the
+full group of points of the adjoint torus. To describe that full torus, use coordinates in the
+actual character lattice.
 
-This file combines the factorization theorem in `RootSubgroup.Torus.Elementary` and the
-trivial-intersection theorem in `RootSubgroup.OppositeBorel` with Mathlib's subgroup-complement
-quotient equivalence.
-The results hold over every commutative value ring, including nonreduced rings.
+This file combines the factorization theorem in
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Elementary` and the
+trivial-intersection theorem in
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.OppositeBorel` with Mathlib's
+subgroup-complement quotient equivalence. The results hold over every commutative value ring,
+including nonreduced rings.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemmas 17 and 18.
-* R. W. Carter, *Simple Groups of Lie Type*, §5.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemmas 17 and 18.
+* R. W. Carter, _Simple Groups of Lie Type_, §5.3.
 -/
 
 public section
@@ -143,7 +149,7 @@ theorem kostantTorusSubsystemQuotientEquiv_apply_mk
   rw [← kostantTorusSubsystemQuotientEquiv_symm_apply e h ρ M hM hnil b wt hwt α S hα hpos A,
     MulEquiv.apply_symm_apply]
 
-/-- The quotient comparison extracts the torus factor of a product `u * t`. -/
+/-- The quotient comparison extracts the torus factor of a product $`u \cdot t`. -/
 @[simp]
 theorem kostantTorusSubsystemQuotientEquiv_mk_mul
     (u : LinearMap.GeneralLinearGroup A (A ⊗[ℤ] M))

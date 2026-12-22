@@ -12,6 +12,8 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.SolvableOvergroup
 import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.StandardComodule
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule.Quotient
 
+set_option doc.verso true
+
 /-!
 # Negative simple weights in solvable overgroups of the positive spin subgroup
 
@@ -28,13 +30,13 @@ independently pinned simply connected group scheme.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 26–28.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 26–28.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 
 The coordinate-flag argument is adapted from
-`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.SolvableOvergroup`. The spin raising
-coefficients are the units supplied by
-`TypeBSpinCarrier.exists_rep_rootGenerator_inl_exteriorBasis`.
+{module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.SolvableOvergroup`. The spin
+raising coefficients are the units supplied by
+{name (full := TauCeti.TypeBSpinCarrier.exists_rep_rootGenerator_inl_exteriorBasis)}`TypeBSpinCarrier.exists_rep_rootGenerator_inl_exteriorBasis`.
 -/
 
 public section

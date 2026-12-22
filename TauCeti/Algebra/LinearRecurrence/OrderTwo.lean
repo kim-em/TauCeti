@@ -7,37 +7,41 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products in a second-order linear recurrence
 
-Fix a ring `R`, not necessarily commutative, two elements `D S : R`, and a sequence
-`d : ℕ → R` obeying the
+Fix a ring $`R`, not necessarily commutative, two elements $`D, S \in R`, and a sequence
+$`d : \mathbb{N} \to R` obeying the
 second-order recurrence
 
-`d (r + 2) = D * d (r + 1) - S * d r`.
+$`d(r + 2) = D \cdot d(r + 1) - S \cdot d(r)`.
 
-Two identities hold for such a sequence: the first for every one of them, the second once `d` is
-normalised by `d 0 = 1` and `d 1 = D` and `D` commutes with `S`. Neither asks `d` to be a
-polynomial, neither asks `R` to be commutative, and neither asks it for an order, a
-characteristic, or an invertible `2`.
+Two identities hold for such a sequence: the first for every one of them, the second once $`d` is
+normalised by $`d(0) = 1` and $`d(1) = D` and $`D` commutes with $`S`. Neither asks $`d` to be a
+polynomial, neither asks $`R` to be commutative, and neither asks it for an order, a
+characteristic, or an invertible $`2`.
 
 ## Main results
 
-* `TauCeti.linearRec₂_mul_eq_succ_add_mul_pred`: for `0 < m`, multiplying a term by `D` moves it
-  one step up and leaves `S` times the term one step down,
-  `D * d m = d (m + 1) + S * d (m - 1)`. It needs no hypothesis on `D` and `S`, and of `R` only
-  an additive group structure and a multiplication, with no ring axioms.
-  This is the recurrence itself, re-indexed so that the multiplication rather than the top term
-  is the subject; in that form it is what an induction on a product can apply term by term.
-* `TauCeti.linearRec₂_mul_eq_sum_pow_mul`: once `d` is normalised by `d 0 = 1` and `d 1 = D`,
-  and `D` commutes with `S`, a product of two terms is a *sum* of single terms,
-  `d r * d s = ∑ i ∈ Finset.range (r + 1), S ^ i * d (r + s - 2 * i)` for `r ≤ s`.
-* `TauCeti.linearRec₂_sub_succ`: when `S = 1`, consecutive differences satisfy
-  `f (m + 2) - f (m + 1) = (k - 2) * f (m + 1) + (f (m + 1) - f m)` in any ring.
+* {forward}`TauCeti.linearRec₂_mul_eq_succ_add_mul_pred`: for $`0 < m`, multiplying a term by $`D`
+  moves it one step up and leaves $`S` times the term one step down,
+  $`D \cdot d(m) = d(m + 1) + S \cdot d(m - 1)`. It needs no hypothesis on $`D` and $`S`, and of
+  $`R` only an additive group structure and a multiplication, with no ring axioms. This is the
+  recurrence itself, re-indexed so that the multiplication rather than the top term is the subject;
+  in that form it is what an induction on a product can apply term by term.
+* {forward}`TauCeti.linearRec₂_mul_eq_sum_pow_mul`: once $`d` is normalised by $`d(0) = 1` and
+  $`d(1) = D`, and $`D` commutes with $`S`, a product of two terms is a _sum_ of single terms,
+  $`d(r) \cdot d(s) = \sum_{i \in \operatorname{range}(r + 1)} S^i \cdot d(r + s - 2 i)` for
+  $`r \le s`.
+* {forward}`TauCeti.linearRec₂_sub_succ`: when $`S = 1`, consecutive differences satisfy
+  $`f(m + 2) - f(m + 1) = (k - 2) \cdot f(m + 1) + (f(m + 1) - f(m))` in any ring.
 
 The second identity is the point. It is the Clebsch–Gordan shape: the product of two terms
-collapses to a linear combination of single terms, with no product of `d`-values surviving on
+collapses to a linear combination of single terms, with no product of $`d`-values surviving on
 the right. A recursion that multiplies two terms together can therefore be pushed through it and
 re-read as a statement about single terms, which is what makes an induction over the two indices
 terminate.
@@ -47,22 +51,34 @@ terminate.
 Mathlib has three developments in this neighbourhood. None of them carries these identities, and
 each fails to for a different reason.
 
-* `Mathlib/Algebra/LinearRecurrence.lean` is about the *solution space* of a linear recurrence —
-  `LinearRecurrence.IsSolution`, `mkSol`, `solSpace`, its `Module.Basis`, and the characteristic
+* {module -checked}`Mathlib.Algebra.LinearRecurrence` is about the _solution space_ of a linear
+  recurrence — {name (scope := "Mathlib.Algebra.LinearRecurrence")}`LinearRecurrence.IsSolution`,
+  {name (scope := "Mathlib.Algebra.LinearRecurrence")}`LinearRecurrence.mkSol`,
+  {name (scope := "Mathlib.Algebra.LinearRecurrence")}`LinearRecurrence.solSpace`, its
+  {name (scope := "Mathlib.LinearAlgebra.Basis.Defs")}`Module.Basis`, and the characteristic
   polynomial. It describes which sequences solve a recurrence; it proves no identity between the
-  terms of one. The hypothesis used here is exactly `E.IsSolution d` for
-  `E : LinearRecurrence R := ⟨2, ![-S, D]⟩`, but stating it that way would oblige every caller to
-  build `E` and unfold a `Fin 2` sum to recover the recurrence it already has, so it is taken
+  terms of one. The hypothesis used here is exactly
+  {name (scope := "Mathlib.Algebra.LinearRecurrence")}`LinearRecurrence.IsSolution` of $`E` and $`d`
+  for $`E` the {name (scope := "Mathlib.Algebra.LinearRecurrence")}`LinearRecurrence` over $`R` of
+  order $`2` with coefficients $`(-S, D)`, but stating it that way would oblige every caller to
+  build $`E` and unfold a {lean}`Fin 2` sum to recover the recurrence it already has, so it is taken
   here in the unbundled form the callers actually hold.
-* `Mathlib/RingTheory/Polynomial/Chebyshev.lean` fixes the coefficients. `Chebyshev.T` obeys
-  `T (n + 2) = 2 * X * T (n + 1) - T n`, i.e. `D = 2 * X` and `S = 1`; its product identities
-  (`T_mul_T`, `C_mul_C`) are two-term, and are identities of those specific families. An
-  arbitrary `(D, S)` is not a specialisation of them.
-* `Mathlib/RingTheory/Polynomial/Dickson.lean` comes closest, since `dickson k a` obeys
-  `dickson k a (n + 2) = X * dickson k a (n + 1) - C a * dickson k a n`, a genuine two-parameter
-  recurrence. But `D` there is pinned to the indeterminate `X`, so reaching an arbitrary `D : R`
-  means passing to `R[X]` and specialising; and Mathlib proves no product formula for it in any
-  case — `dickson_one_one_mul` composes at a product of *indices*, which is a different identity.
+* {module -checked}`Mathlib.RingTheory.Polynomial.Chebyshev` fixes the coefficients.
+  {name (scope := "Mathlib.RingTheory.Polynomial.Chebyshev")}`Polynomial.Chebyshev.T` obeys
+  $`T(n + 2) = 2 \cdot X \cdot T(n + 1) - T(n)`, i.e. $`D = 2 \cdot X` and $`S = 1`; its product
+  identities
+  ({name (scope := "Mathlib.RingTheory.Polynomial.Chebyshev")}`Polynomial.Chebyshev.T_mul_T`,
+  {name (scope := "Mathlib.RingTheory.Polynomial.Chebyshev")}`Polynomial.Chebyshev.C_mul_C`) are
+  two-term, and are identities of those specific families. An arbitrary $`(D, S)` is not a
+  specialisation of them.
+* {module -checked}`Mathlib.RingTheory.Polynomial.Dickson` comes closest, since
+  $`\operatorname{dickson}(k, a)` obeys
+  $`\operatorname{dickson}(k, a, n + 2) = X \cdot \operatorname{dickson}(k, a, n + 1) - C(a) \cdot \operatorname{dickson}(k, a, n)`,
+  a genuine two-parameter recurrence. But $`D` there is pinned to the indeterminate $`X`, so
+  reaching an arbitrary $`D : R` means passing to $`R[X]` and specialising; and Mathlib proves no
+  product formula for it in any case —
+  {name (scope := "Mathlib.RingTheory.Polynomial.Dickson")}`Polynomial.dickson_one_one_mul` composes
+  at a product of _indices_, which is a different identity.
 
 So the results below are proved directly for an arbitrary sequence, which is also the form in
 which they are consumed.
@@ -70,19 +86,24 @@ which they are consumed.
 ## Applications
 
 The prime-power Hecke recurrence
-`T_(p^(r+2)) = T_p * T_(p^(r+1)) - p^(k-1) * ⟨p⟩ * T_(p^r)` is an instance: taking
-`d r = T_(p^r)`, `D = T_p` and `S = p^(k-1) * ⟨p⟩` turns `linearRec₂_mul_eq_sum_pow_mul` into the
-product formula for `T_(p^r) * T_(p^s)`. That instantiation lives with the Hecke operators, and
+$`T_{p^{r+2}} = T_p \cdot T_{p^{r+1}} - p^{k-1} \cdot \langle p\rangle \cdot T_{p^r}` is an
+instance: taking $`d r = T_{p^r}`, $`D = T_p` and $`S = p^{k-1} \cdot \langle p\rangle` turns
+{forward (full := TauCeti.linearRec₂_mul_eq_sum_pow_mul)}`linearRec₂_mul_eq_sum_pow_mul` into the
+product formula for $`T_{p^r} \cdot T_{p^s}`. That instantiation lives with the Hecke operators, and
 nothing in this file mentions one.
 
 ## Provenance
 
-Ported from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`,
-`projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/Gamma0RingDn.lean`, section
-`FormalChebyshev` (lines 63-109), where the two results are the `private` lemmas `formal_D_mul_d`
-and `formal_ppow_mul`. The hypotheses are AINTLIB's, except that the first result drops the ring
-axioms it does not use.
+Ported from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f],
+[projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/Gamma0RingDn.lean][Gamma0RingDn],
+section FormalChebyshev (lines 63-109), where the two results are the private lemmas
+formal\_D\_mul\_d and formal\_ppow\_mul. The hypotheses are AINTLIB's, except that the first result
+drops the ring axioms it does not use.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[Gamma0RingDn]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/Gamma0RingDn.lean
 -/
 
 public section
@@ -95,10 +116,10 @@ section AddGroup
 
 variable {R : Type*} [AddGroup R] [Mul R] {D S : R} {d : ℕ → R}
 
-/-- **Multiplying by `D` shifts a term up.** For a sequence obeying
-`d (r + 2) = D * d (r + 1) - S * d r`, multiplication by `D` sends `d m`, for `0 < m`, to the next
-term plus `S` times the previous one. This is the recurrence re-indexed, with the product as the
-subject. No hypothesis relating `D` and `S` is needed. -/
+/-- *Multiplying by {lean}`D` shifts a term up.* For a sequence obeying
+$`d(r + 2) = D \cdot d(r + 1) - S \cdot d(r)`, multiplication by {lean}`D` sends {lean}`d m`, for
+$`0 < m`, to the next term plus {lean}`S` times the previous one. This is the recurrence re-indexed,
+with the product as the subject. No hypothesis relating {lean}`D` and {lean}`S` is needed. -/
 theorem linearRec₂_mul_eq_succ_add_mul_pred
     (hd : ∀ r, d (r + 2) = D * d (r + 1) - S * d r) {m : ℕ} (hm : 0 < m) :
     D * d m = d (m + 1) + S * d (m - 1) := by
@@ -109,11 +130,11 @@ end AddGroup
 
 variable {R : Type*} [Ring R] {D S : R} {d : ℕ → R}
 
-/-- **A product of two terms is a sum of single terms.** For a sequence obeying
-`d (r + 2) = D * d (r + 1) - S * d r`, normalised by `d 0 = 1` and `d 1 = D`, and with `D`
-commuting with `S`, the product `d r * d s` with `r ≤ s` equals
-`∑ i ∈ range (r + 1), S ^ i * d (r + s - 2 * i)`: no product of `d`-values survives on the
-right. -/
+/-- *A product of two terms is a sum of single terms.* For a sequence obeying
+{lean}`d (r + 2) = D * d (r + 1) - S * d r`, normalised by {lean}`d 0 = 1` and {lean}`d 1 = D`, and
+with {lean}`D` commuting with {lean}`S`, the product {lean}`d r * d s` with $`r \le s` equals
+{lean}`∑ i ∈ range (r + 1), S ^ i * d (r + s - 2 * i)`: no product of {lean}`d`-values survives on
+the right. -/
 theorem linearRec₂_mul_eq_sum_pow_mul (h0 : d 0 = 1) (h1 : d 1 = D) (hDS : Commute D S)
     (hd : ∀ r, d (r + 2) = D * d (r + 1) - S * d r) {r s : ℕ} (hrs : r ≤ s) :
     d r * d s = ∑ i ∈ range (r + 1), S ^ i * d (r + s - 2 * i) := by
@@ -145,8 +166,8 @@ theorem linearRec₂_mul_eq_sum_pow_mul (h0 : d 0 = 1) (h1 : d 1 = D) (hDS : Com
     simp only [← mul_assoc, ← pow_succ']
     abel
 
-/-- **Consecutive differences.** For a sequence obeying `f (m + 2) = k * f (m + 1) - f m`, the
-difference of two consecutive terms is `k - 2` times the middle term plus the previous
+/-- *Consecutive differences.* For a sequence obeying {lean}`f (m + 2) = k * f (m + 1) - f m`, the
+difference of two consecutive terms is $`k - 2` times the middle term plus the previous
 difference. -/
 theorem linearRec₂_sub_succ {f : ℕ → R} {k : R} (hrec : ∀ m, f (m + 2) = k * f (m + 1) - f m)
     (m : ℕ) : f (m + 2) - f (m + 1) = (k - 2) * f (m + 1) + (f (m + 1) - f m) := by

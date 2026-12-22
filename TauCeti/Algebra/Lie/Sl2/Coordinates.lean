@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Lie.Sl2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Brackets in the coordinates of an `sl₂` triple and a central element
+# Brackets in the coordinates of an $`sl_2` triple and a central element
 
-For an `sl₂` triple `(h, e, f)` and a central element `z` of a Lie algebra, the bracket of two
-combinations `a h + b e + c f + d z` and `a' h + b' e + c' f + d' z` is
+For an $`sl_2` triple $`(h, e, f)` and a central element $`z` of a Lie algebra, the bracket of two
+combinations $`a h + b e + c f + d z` and $`a' h + b' e + c' f + d' z` is
 
-`(b c' - c b') h + 2 (a b' - b a') e - 2 (a c' - c a') f`.
+$`(b c' - c b') h + 2 (a b' - b a') e - 2 (a c' - c a') f`.
 
-This is the bracket of `𝔤𝔩₂ = 𝔰𝔩₂ ⊕ 𝔷` in the coordinates of a triple and the centre, so a linear
-map out of `𝔤𝔩₂` sending such a basis to elements obeying the same relations is a Lie algebra
-homomorphism.
+This is the bracket of $`\mathfrak{gl}_2 = \mathfrak{sl}_2 \oplus \mathfrak{z}` in the coordinates
+of a triple and the centre, so a linear map out of $`\mathfrak{gl}_2` sending such a basis to
+elements obeying the same relations is a Lie algebra homomorphism.
 
 ## Main results
 
-* `IsSl2Triple.lie_smul_add_smul_add_smul_add_smul`: the bracket formula above.
+* {forward}`IsSl2Triple.lie_smul_add_smul_add_smul_add_smul`: the bracket formula above.
 -/
 
 public section
@@ -30,8 +33,8 @@ variable {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L] {h e f : L}
 
 namespace IsSl2Triple
 
-/-- The bracket of two combinations `a h + b e + c f + d z` of an `sl₂` triple and a central element
-`z`, in the coordinates of the triple. -/
+/-- The bracket of two combinations $`a h + b e + c f + d z` of an $`sl_2` triple and a central
+element {lean}`z`, in the coordinates of the triple. -/
 theorem lie_smul_add_smul_add_smul_add_smul (t : IsSl2Triple h e f) {z : L}
     (hz : ∀ x : L, ⁅z, x⁆ = 0) (a b c d a' b' c' d' : K) :
     ⁅a • h + b • e + c • f + d • z, a' • h + b' • e + c' • f + d' • z⁆ =

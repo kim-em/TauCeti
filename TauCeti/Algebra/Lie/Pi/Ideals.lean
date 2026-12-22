@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Pi.Basic
 public import Mathlib.Algebra.Lie.Semisimple.Basic
 
+set_option doc.verso true
+
 /-!
 # Ideals in a finite product of simple Lie algebras
 

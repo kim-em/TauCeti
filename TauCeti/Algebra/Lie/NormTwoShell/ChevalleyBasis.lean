@@ -7,64 +7,72 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.SMul
 public import TauCeti.Algebra.Lie.NormTwoShell.Serre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley basis of the signed Lie algebra of a simply laced Cartan matrix
 
-Let `B : Matrix I I ℤ` be positive definite with even diagonal and nonpositive off-diagonal
-entries, for instance the Cartan matrix of a simply laced Dynkin diagram with its vertices linearly
-ordered, and let `Φ = B.normTwoShell` be its roots. In `Matrix.ShellLieAlgebra B` the root vector
-`x_a` is indexed by the section `a ↦ ⟨1, a⟩` of the ordered sign cover `Matrix.SignCover B`, and
-the opposite bracket is `⁅x_a, x_(-a)⁆ = ε(a, -a) H_a`, where `ε` is the ordered sign; the sign
-`ε(a, -a) = ε(a, a)` need not be `1`.
+Let $`B` a {name}`Matrix` $`I \times I` over $`\mathbb{Z}` be positive definite with even diagonal
+and nonpositive off-diagonal entries, for instance the Cartan matrix of a simply laced Dynkin
+diagram with its vertices linearly ordered, and let $`\Phi`, the {name}`Matrix.normTwoShell` of $`B`
+be its roots. In {name}`Matrix.ShellLieAlgebra` of $`B` the root vector $`x_a` is indexed by the
+section $`a \mapsto \langle1, a\rangle` of the ordered sign cover {name}`Matrix.SignCover` of $`B`,
+and the opposite bracket is $`[x_a, x_{-a}] = \varepsilon(a, -a) H_a`, where $`\varepsilon` is the
+ordered sign; the sign $`\varepsilon(a, -a) = \varepsilon(a, a)` need not be $`1`.
 
 This file rescales the root vectors of the negative roots by the signs of inverse lifts. In the
-cover, `⟨1, a⟩⁻¹ = ε(a, a) ⟨1, -a⟩` (`Matrix.SignCover.inv_canonicalSection`), so for a positive
-root `a` the normalized root vector of `-a` is `e_(-a) = ε(a, a) x_(-a)`, the sign being that of
-the inverse lift of `⟨1, a⟩`
-(`Matrix.ShellLieAlgebra.inv_canonicalSection_eq_inl_normalizationSign_mul`), while the positive
-root vectors are kept: `e_a = s(a) x_a` with `s(a) = 1` for `a ≥ 0` and `s(a) = ε(a, a)` otherwise
-(`Matrix.ShellLieAlgebra.normalizationSign`). Every root is positive or negative, and in the
-normalized basis (`Matrix.ShellLieAlgebra.normalizedBasis`) the bracket takes the form of a
-Chevalley basis:
+cover, $`\langle1, a\rangle^{-1} = \varepsilon(a, a) \langle1, -a\rangle`
+({name}`Matrix.SignCover.inv_canonicalSection`), so for a positive root $`a` the normalized root
+vector of $`-a` is $`e_{-a} = \varepsilon(a, a) x_{-a}`, the sign being that of the inverse lift of
+$`\langle1, a\rangle`
+({forward}`Matrix.ShellLieAlgebra.inv_canonicalSection_eq_inl_normalizationSign_mul`), while the
+positive root vectors are kept: $`e_a = s(a) x_a` with $`s(a) = 1` for $`a \ge 0` and
+$`s(a) = \varepsilon(a, a)` otherwise ({forward}`Matrix.ShellLieAlgebra.normalizationSign`). Every
+root is positive or negative, and in the normalized basis
+({forward}`Matrix.ShellLieAlgebra.normalizedBasis`) the bracket takes the form of a Chevalley basis:
 
-* `⁅H_h, e_a⁆ = ⟪h, a⟫ e_a`;
-* `⁅e_a, e_(-a)⁆ = H_a` for every root `a`;
-* `⁅e_a, e_b⁆ = N(a, b) e_(a + b)` if `a + b ∈ Φ`, with a unit `N(a, b) = ±1`
-  (`Matrix.ShellLieAlgebra.structureConstant`), and `0` if `a + b` is neither a root nor zero;
-* `N(-a, -b) = -N(a, b)`.
+* $`[H_h, e_a] = \langle h, a\rangle e_a`;
+* $`[e_a, e_{-a}] = H_a` for every root $`a`;
+* $`[e_a, e_b] = N(a, b) e_{a + b}` if $`a + b \in \Phi`, with a unit $`N(a, b) = \pm1`
+  ({forward}`Matrix.ShellLieAlgebra.structureConstant`), and $`0` if $`a + b` is neither a root nor
+  zero;
+* $`N(-a, -b) = -N(a, b)`.
 
-For a simple root `αᵢ` the ordered sign `ε(αᵢ, αᵢ)` is `1`, so the normalization does not change
-the Chevalley generators: `e_(αᵢ) = Eᵢ` and `e_(-αᵢ) = Fᵢ`, the images of the generators of the
-Serre presentation in `TauCeti.Algebra.Lie.NormTwoShell.Serre`.
+For a simple root $`\alpha_i` the ordered sign $`\varepsilon(\alpha_i, \alpha_i)` is $`1`, so the
+normalization does not change the Chevalley generators: $`e_{\alpha_i} = E_i` and
+$`e_{-\alpha_i} = F_i`, the images of the generators of the Serre presentation in
+{module}`TauCeti.Algebra.Lie.NormTwoShell.Serre`.
 
 ## Main definitions
 
-* `Matrix.ShellLieAlgebra.normalizationSign`: the sign `s(a)`.
-* `Matrix.ShellLieAlgebra.normalizedRoot`: the normalized root vector `e_a = s(a) x_a`.
-* `Matrix.ShellLieAlgebra.structureConstant`: the structure constant `N(a, b)`.
-* `Matrix.ShellLieAlgebra.normalizedBasis`: the integral basis of Cartan vectors `H_(αᵢ)` and
-  normalized root vectors.
+* {forward}`Matrix.ShellLieAlgebra.normalizationSign`: the sign $`s(a)`.
+* {forward}`Matrix.ShellLieAlgebra.normalizedRoot`: the normalized root vector $`e_a = s(a) x_a`.
+* {forward}`Matrix.ShellLieAlgebra.structureConstant`: the structure constant $`N(a, b)`.
+* {forward}`Matrix.ShellLieAlgebra.normalizedBasis`: the integral basis of Cartan vectors
+  $`H_{\alpha_i}` and normalized root vectors.
 
 ## Main results
 
-* `Matrix.ShellLieAlgebra.inv_canonicalSection_eq_inl_normalizationSign_mul`: for a positive root
-  `a`, the sign `s(-a)` is the sign of the inverse lift `⟨1, a⟩⁻¹` over `-a`.
-* `Matrix.ShellLieAlgebra.normalizedRoot_lie_normalizedRoot_of_add_eq_zero`:
-  `⁅e_a, e_(-a)⁆ = H_a`.
-* `Matrix.ShellLieAlgebra.normalizedRoot_lie_normalizedRoot_of_mem`:
-  `⁅e_a, e_b⁆ = N(a, b) e_(a + b)` when `a + b` is a root.
-* `Matrix.ShellLieAlgebra.structureConstant_neg_neg`: `N(-a, -b) = -N(a, b)`.
-* `Matrix.ShellLieAlgebra.normalizedRoot_single` and
-  `Matrix.ShellLieAlgebra.normalizedRoot_neg_single`: the normalized simple root vectors are the
-  Chevalley generators.
+* {forward}`Matrix.ShellLieAlgebra.inv_canonicalSection_eq_inl_normalizationSign_mul`: for a
+  positive root $`a`, the sign $`s(-a)` is the sign of the inverse lift $`\langle1, a\rangle^{-1}`
+  over $`-a`.
+* {forward}`Matrix.ShellLieAlgebra.normalizedRoot_lie_normalizedRoot_of_add_eq_zero`:
+  $`[e_a, e_{-a}] = H_a`.
+* {forward}`Matrix.ShellLieAlgebra.normalizedRoot_lie_normalizedRoot_of_mem`:
+  $`[e_a, e_b] = N(a, b) e_{a + b}` when $`a + b` is a root.
+* {forward}`Matrix.ShellLieAlgebra.structureConstant_neg_neg`: $`N(-a, -b) = -N(a, b)`.
+* {forward}`Matrix.ShellLieAlgebra.normalizedRoot_single` and
+  {forward}`Matrix.ShellLieAlgebra.normalizedRoot_neg_single`: the normalized simple root vectors
+  are the Chevalley generators.
 
 ## References
 
-* C. Chevalley, *Sur certains groupes simples*, Tôhoku Math. J. **7** (1955), 14--66.
-* R. Steinberg, *Lectures on Chevalley groups*, University Lecture Series **66**, AMS (2016),
+* C. Chevalley, _Sur certains groupes simples_, Tôhoku Math. J. *7* (1955), 14--66.
+* R. Steinberg, _Lectures on Chevalley groups_, University Lecture Series *66*, AMS (2016),
   §1, Theorem 1.
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, Cambridge University Press (1990),
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, Cambridge University Press (1990),
   §7.8.
 -/
 
@@ -74,28 +82,30 @@ namespace Matrix.ShellLieAlgebra
 
 variable {I : Type*} [Fintype I] [LinearOrder I] (B : Matrix I I ℤ)
 
-/-- **The normalization sign** `s(a)` of a lattice vector `a`: `1` if `a` is nonnegative, and the
-ordered sign `ε(a, a) = (B.orderedSignForm a a).negOnePow` otherwise. On a negative root `a` it is
-the sign of the inverse lift `⟨1, -a⟩⁻¹ = ε(a, a) ⟨1, a⟩` in `Matrix.SignCover B`, see
-`Matrix.SignCover.inv_canonicalSection`. -/
+/-- *The normalization sign* $`s(a)` of a lattice vector {lean}`a`: $`1` if {lean}`a` is
+nonnegative, and the ordered sign $`\varepsilon(a, a)` = {lean}`(B.orderedSignForm a a).negOnePow`
+otherwise. On a negative root {lean}`a` it is the sign of the inverse lift
+$`\langle1, -a\rangle^{-1} = \varepsilon(a, a) \langle1, a\rangle` in {lean}`Matrix.SignCover B`,
+see {name}`Matrix.SignCover.inv_canonicalSection`. -/
 noncomputable def normalizationSign (a : I → ℤ) : ℤˣ := by
   classical
   exact if 0 ≤ a then 1 else (B.orderedSignForm a a).negOnePow
 
-/-- **The normalized root vector** `e_a = s(a) x_a` of a vector `a` of the norm-two shell: the
-root vector `x_a` itself for a nonnegative root, and `ε(a, a) x_a` otherwise. -/
+/-- *The normalized root vector* $`e_a = s(a) x_a` of a vector {lean}`a` of the norm-two shell: the
+root vector $`x_a` itself for a nonnegative root, and $`\varepsilon(a, a) x_a` otherwise. -/
 noncomputable def normalizedRoot (a : B.normTwoShell) : ShellLieAlgebra B :=
   normalizationSign B a • root B a
 
-/-- **The structure constant** `N(a, b) = s(a) s(b) s(a + b) ε(a, b)` of a pair of lattice vectors.
-When `a`, `b` and `a + b` are roots it is the coefficient of `e_(a + b)` in `⁅e_a, e_b⁆`, see
-`Matrix.ShellLieAlgebra.normalizedRoot_lie_normalizedRoot_of_mem`. -/
+/-- *The structure constant* $`N(a, b) = s(a) s(b) s(a + b) \varepsilon(a, b)` of a pair of lattice
+vectors. When {lean}`a`, {lean}`b` and $`a + b` are roots it is the coefficient of $`e_{a + b}` in
+$`[e_a, e_b]`, see {forward}`Matrix.ShellLieAlgebra.normalizedRoot_lie_normalizedRoot_of_mem`. -/
 noncomputable def structureConstant (a b : I → ℤ) : ℤˣ :=
   normalizationSign B a * normalizationSign B b * normalizationSign B (a + b) *
     (B.orderedSignForm a b).negOnePow
 
-/-- **The normalized basis** of `Matrix.ShellLieAlgebra B`: the Cartan vectors `H_(αᵢ)` of the
-coordinate vectors `αᵢ = Pi.single i 1`, followed by the normalized root vectors `e_a`. -/
+/-- *The normalized basis* of {lean}`Matrix.ShellLieAlgebra B`: the Cartan vectors $`H_{\alpha_i}`
+of the coordinate vectors $`\alpha_i`, the value of {name}`Pi.single` at $`i` with entry $`1`,
+followed by the normalized root vectors $`e_a`. -/
 noncomputable def normalizedBasis :
     Module.Basis (I ⊕ B.normTwoShell) ℤ (ShellLieAlgebra B) :=
   (basis B).unitsSMul (Sum.elim 1 fun a ↦ normalizationSign B a)
@@ -122,7 +132,8 @@ theorem normalizationSign_of_not_nonneg {a : I → ℤ} (ha : ¬0 ≤ a) :
     normalizationSign B a = (B.orderedSignForm a a).negOnePow := by
   rw [normalizationSign, ite_eq_right ha]
 
-/-- The normalization sign of the negative of a nonnegative vector `a` is `ε(a, a)`. -/
+/-- The normalization sign of the negative of a nonnegative vector {lean}`a` is
+$`\varepsilon(a, a)`. -/
 theorem normalizationSign_neg_of_nonneg {a : I → ℤ} (ha : 0 ≤ a) :
     normalizationSign B (-a) = (B.orderedSignForm a a).negOnePow := by
   rcases eq_or_ne a 0 with rfl | ha'
@@ -134,8 +145,9 @@ section Cover
 
 attribute [local instance] TauCeti.trivialMulDistribMulAction
 
-/-- **The normalization sign is the sign of the inverse lift**: for a nonnegative vector `a`, the
-inverse of the section value `⟨1, a⟩` in `Matrix.SignCover B` is `s(-a) ⟨1, -a⟩`. -/
+/-- *The normalization sign is the sign of the inverse lift*: for a nonnegative vector {lean}`a`,
+the inverse of the section value $`\langle1, a\rangle` in {lean}`Matrix.SignCover B` is
+$`s(-a) \langle1, -a\rangle`. -/
 theorem inv_canonicalSection_eq_inl_normalizationSign_mul {a : I → ℤ} (ha : 0 ≤ a) :
     ((signFactorSet B).canonicalSection (Multiplicative.ofAdd a))⁻¹ =
       TauCeti.FactorSet.inl (signFactorSet B) (normalizationSign B (-a)) *
@@ -145,9 +157,9 @@ theorem inv_canonicalSection_eq_inl_normalizationSign_mul {a : I → ℤ} (ha : 
 
 end Cover
 
-/-- **The normalization signs of opposite roots** multiply to `ε(a, a)`, for a positive definite
-`B` with even diagonal and nonpositive off-diagonal entries: of `a` and `-a`, exactly one is
-nonnegative. -/
+/-- *The normalization signs of opposite roots* multiply to $`\varepsilon(a, a)`, for a positive
+definite {lean}`B` with even diagonal and nonpositive off-diagonal entries: of {lean}`a` and $`-a`,
+exactly one is nonnegative. -/
 theorem normalizationSign_mul_normalizationSign_neg (hB : B.PosDef) (hev : ∀ i, Even (B i i))
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) {a : I → ℤ} (ha : a ∈ B.normTwoShell) :
     normalizationSign B a * normalizationSign B (-a) = (B.orderedSignForm a a).negOnePow := by
@@ -170,15 +182,15 @@ theorem normalizedRoot_of_not_nonneg {a : B.normTwoShell} (ha : ¬0 ≤ (a : I �
     normalizedRoot B a = (B.orderedSignForm a a).negOnePow • root B a := by
   rw [normalizedRoot_def, normalizationSign_of_not_nonneg ha]
 
-/-- The normalized root vector of a simple root `αᵢ` is the Chevalley generator `Eᵢ`. -/
+/-- The normalized root vector of a simple root $`\alpha_i` is the Chevalley generator $`E_i`. -/
 theorem normalizedRoot_single (hdiag : ∀ i, B i i = 2) (i : I) :
     normalizedRoot B ⟨Pi.single i 1, single_mem_normTwoShell (hdiag i)⟩ =
       chevalleyE B hdiag i := by
   rw [normalizedRoot_of_nonneg (Pi.single_nonneg.mpr zero_le_one), chevalleyE_def]
 
-/-- The normalized root vector of a negative simple root `-αᵢ` is the Chevalley generator `Fᵢ`:
-the ordered sign `ε(αᵢ, αᵢ)` is `1`, since the ordered form only sees the strictly lower triangular
-entries of `B`. -/
+/-- The normalized root vector of a negative simple root $`-\alpha_i` is the Chevalley generator
+$`F_i`: the ordered sign $`\varepsilon(\alpha_i, \alpha_i)` is $`1`, since the ordered form only
+sees the strictly lower triangular entries of {lean}`B`. -/
 theorem normalizedRoot_neg_single (hdiag : ∀ i, B i i = 2) (i : I) :
     normalizedRoot B
         ⟨-Pi.single i 1, neg_mem_normTwoShell.mpr (single_mem_normTwoShell (hdiag i))⟩ =
@@ -189,22 +201,23 @@ theorem normalizedRoot_neg_single (hdiag : ∀ i, B i i = 2) (i : I) :
 
 /-! ### The bracket in the normalized basis -/
 
-/-- The Cartan vector `H_h` acts on the normalized root vector `e_a` by the pairing `⟪h, a⟫`. -/
+/-- The Cartan vector $`H_h` acts on the normalized root vector $`e_a` by the pairing
+$`\langle h, a\rangle`. -/
 @[simp]
 theorem cartan_lie_normalizedRoot (h : I → ℤ) (a : B.normTwoShell) :
     ⁅cartan B h, normalizedRoot B a⁆ = (h ⬝ᵥ B *ᵥ (a : I → ℤ)) • normalizedRoot B a := by
   rw [normalizedRoot_def, ShellLieAlgebra.lie_units_smul, cartan_lie_root, smul_comm]
 
-/-- The bracket `⁅e_a, e_b⁆` of two normalized root vectors is the root bracket of `x_a` and `x_b`,
-rescaled by the product `s(a) s(b)` of their normalization signs. -/
+/-- The bracket $`[e_a, e_b]` of two normalized root vectors is the root bracket of $`x_a` and
+$`x_b`, rescaled by the product $`s(a) s(b)` of their normalization signs. -/
 theorem normalizedRoot_lie_normalizedRoot (a b : B.normTwoShell) :
     ⁅normalizedRoot B a, normalizedRoot B b⁆ =
       (normalizationSign B a * normalizationSign B b) • rootBracket B a b := by
   rw [normalizedRoot_def, normalizedRoot_def, ShellLieAlgebra.units_smul_lie,
     ShellLieAlgebra.lie_units_smul, root_lie_root, smul_smul]
 
-/-- **Opposite normalized root vectors bracket to the coroot**: `⁅e_a, e_(-a)⁆ = H_a`, for a
-positive definite `B` with even diagonal and nonpositive off-diagonal entries. -/
+/-- *Opposite normalized root vectors bracket to the coroot*: $`[e_a, e_{-a}] = H_a`, for a
+positive definite {lean}`B` with even diagonal and nonpositive off-diagonal entries. -/
 @[simp]
 theorem normalizedRoot_lie_normalizedRoot_of_add_eq_zero (hB : B.PosDef)
     (hev : ∀ i, Even (B i i)) (hoff : ∀ i j, i ≠ j → B i j ≤ 0) {a b : B.normTwoShell}
@@ -219,8 +232,8 @@ theorem normalizedRoot_lie_normalizedRoot_of_add_eq_zero (hB : B.PosDef)
   rw [normalizedRoot_lie_normalizedRoot, rootBracket_of_add_eq_zero h, smul_smul, hb, key,
     one_smul]
 
-/-- **The structure constants of the normalized basis**: if `a + b` is a root, then
-`⁅e_a, e_b⁆ = N(a, b) e_(a + b)`. -/
+/-- *The structure constants of the normalized basis*: if $`a + b` is a root, then
+$`[e_a, e_b] = N(a, b) e_{a + b}`. -/
 @[simp]
 theorem normalizedRoot_lie_normalizedRoot_of_mem {a b : B.normTwoShell}
     (h : (a : I → ℤ) + b ∈ B.normTwoShell) :
@@ -240,8 +253,9 @@ theorem normalizedRoot_lie_normalizedRoot_of_notMem_of_add_ne_zero {a b : B.norm
     ⁅normalizedRoot B a, normalizedRoot B b⁆ = 0 := by
   rw [normalizedRoot_lie_normalizedRoot, rootBracket_of_notMem_of_add_ne_zero h h', smul_zero]
 
-/-- **The Chevalley sign rule** `N(-a, -b) = -N(a, b)`, for roots `a`, `b` with `a + b` a root, and
-a positive definite `B` with even diagonal and nonpositive off-diagonal entries. -/
+/-- *The Chevalley sign rule* $`N(-a, -b) = -N(a, b)`, for roots {lean}`a`, {lean}`b` with $`a + b`
+a root, and a positive definite {lean}`B` with even diagonal and nonpositive off-diagonal entries.
+-/
 theorem structureConstant_neg_neg (hB : B.PosDef) (hev : ∀ i, Even (B i i))
     (hoff : ∀ i j, i ≠ j → B i j ≤ 0) {a b : I → ℤ} (ha : a ∈ B.normTwoShell)
     (hb : b ∈ B.normTwoShell) (hab : a + b ∈ B.normTwoShell) :

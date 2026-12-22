@@ -12,6 +12,8 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Affine recursions with geometrically growing forcing
 
@@ -23,7 +25,7 @@ at every step, and is used to bound both the cycle and the total work of full mu
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, proof of Proposition 6.7.4, p. 171 (the case of geometric growth by four).
 -/
 
@@ -31,9 +33,9 @@ public section
 
 namespace TauCeti
 
-/-- Suppose `n` is nonnegative and `q^k n_j ≤ d q^j n_k` for `j ≤ k`.
-If `C ≥ 0`, `0 ≤ p < q`, `w₀ ≤ C n₀` and `wₖ₊₁ ≤ C nₖ₊₁ + p wₖ`, then
-`wₖ ≤ (q C d / (q - p)) nₖ` for every `k`. -/
+/-- Suppose {lean}`n` is nonnegative and $`q^k n_j \le d q^j n_k` for $`j \le k`.
+If $`C \ge 0`, $`0 \le p < q`, $`w_0 \le C n_0` and $`w_{k+1} \le C n_{k+1} + p w_k`, then
+$`w_k \le (q C d / (q - p)) n_k` for every {lean}`k`. -/
 theorem le_mul_of_affine_recursion_of_geometric_growth {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {n w : ℕ → K} {C d p q : K}
     (hC : 0 ≤ C) (hp : 0 ≤ p) (hpq : p < q)

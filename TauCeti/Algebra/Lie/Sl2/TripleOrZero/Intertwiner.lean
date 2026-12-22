@@ -7,31 +7,38 @@ module
 
 public import TauCeti.Algebra.Lie.Sl2.Character
 public import TauCeti.Algebra.Lie.Sl2.TripleOrZero.WeightFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weight filtration determines the restricted `sl₂`-module
+# The weight filtration determines the restricted $`sl_2`-module
 
-Let `(h, e, f)` be a zero-inclusive `sl₂` triple in a Lie algebra `L` (`TauCeti.IsSl2TripleOrZero`)
-and `M` a finite-dimensional `L`-module over an algebraically closed field of characteristic zero.
-Pulling `M` back along the homomorphism `TauCeti.IsSl2TripleOrZero.toLieHom` of the triple makes it
-an `sl₂`-module `M|_t`, on which the standard basis acts by `h`, `e`, `f`. This file proves that the
-dimensions of the steps of the weight filtration `TauCeti.weightFiltration K h M` determine `M|_t`
-up to isomorphism, and conversely: for a second triple `(h', e', f')` in `L'` and module `M'`, the
-two filtrations have the same dimension in every degree exactly when some linear isomorphism
-`M ≃ M'` intertwines the actions of `h`, `e`, `f` with those of `h'`, `e'`, `f'`.
+Let $`(h, e, f)` be a zero-inclusive $`sl_2` triple in a Lie algebra $`L`
+({name}`TauCeti.IsSl2TripleOrZero`) and $`M` a finite-dimensional $`L`-module over an algebraically
+closed field of characteristic zero. Pulling $`M` back along the homomorphism
+{name}`TauCeti.IsSl2TripleOrZero.toLieHom` of the triple makes it an $`sl_2`-module $`M|_t`, on
+which the standard basis acts by $`h`, $`e`, $`f`. This file proves that the dimensions of the steps
+of the weight filtration {name}`TauCeti.weightFiltration` (applied to $`K`, $`h` and $`M`) determine
+$`M|_t` up to isomorphism, and conversely: for a second triple $`(h', e', f')` in $`L'` and module
+$`M'`, the two filtrations have the same dimension in every degree exactly when some linear
+isomorphism $`M \simeq M'` intertwines the actions of $`h`, $`e`, $`f` with those of $`h'`, $`e'`,
+$`f'`.
 
-The dimensions of the steps are the cumulative sums of the dimensions of the eigenspaces of `h`
-(`TauCeti.finrank_weightFiltration_eq_iff_finrank_eigenspace_eq`), and these eigenspace dimensions
-are the formal character of `M|_t` in the coordinate of `h`; a finite-dimensional `sl₂`-module is
-determined by them (`TauCeti.nonempty_lieModuleEquiv_iff_finrank_eigenspace_eq_slFinTwo`), and
-an isomorphism of the restricted modules is exactly an intertwiner of the three actions. This is how
-the recognition of triples compares filtrations: two triples that are to be conjugate must have
-isomorphic restrictions on every module.
+The dimensions of the steps are the cumulative sums of the dimensions of the eigenspaces of $`h`
+({name}`TauCeti.finrank_weightFiltration_eq_iff_finrank_eigenspace_eq`), and these eigenspace
+dimensions are the formal character of $`M|_t` in the coordinate of $`h`; a finite-dimensional
+$`sl_2`-module is determined by them
+({name}`TauCeti.nonempty_lieModuleEquiv_iff_finrank_eigenspace_eq_slFinTwo`), and an isomorphism of
+the restricted modules is exactly an intertwiner of the three actions. This is how the recognition
+of triples compares filtrations: two triples that are to be conjugate must have isomorphic
+restrictions on every module.
 
 ## Main results
 
-* `TauCeti.IsSl2TripleOrZero.finrank_weightFiltration_eq_iff_exists_intertwiner`: equal dimensions
-  of the weight filtrations in every degree are equivalent to an intertwining linear isomorphism.
+* {forward}`TauCeti.IsSl2TripleOrZero.finrank_weightFiltration_eq_iff_exists_intertwiner`: equal
+  dimensions of the weight filtrations in every degree are equivalent to an intertwining linear
+  isomorphism.
 
 ## References
 
@@ -53,12 +60,14 @@ variable {K : Type*} [Field K] [CharZero K]
   [AddCommGroup M'] [Module K M'] [LieRingModule L' M'] [LieModule K L' M'] [FiniteDimensional K M']
   {h e f : L} {h' e' f' : L'}
 
-/-- **The weight filtration determines the restricted `sl₂`-module.** For zero-inclusive triples
-`(h, e, f)` in `L` and `(h', e', f')` in `L'`, and finite-dimensional modules `M` over `L` and `M'`
-over `L'` over an algebraically closed field of characteristic zero, the weight filtrations of `h`
-on `M` and of `h'` on `M'` have the same dimension in every degree exactly when some linear
-isomorphism `M ≃ M'` intertwines the actions of `h`, `e`, `f` with those of `h'`, `e'`, `f'`, that
-is, when the restrictions of `M` and `M'` to `sl₂` along the two triples are isomorphic. -/
+/-- *The weight filtration determines the restricted $`sl_2`-module.* For zero-inclusive triples
+$`(h, e, f)` in {lean}`L` and $`(h', e', f')` in {lean}`L'`, and finite-dimensional modules
+{lean}`M` over {lean}`L` and {lean}`M'` over {lean}`L'` over an algebraically closed field of
+characteristic zero, the weight filtrations of {lean}`h` on {lean}`M` and of {lean}`h'` on
+{lean}`M'` have the same dimension in every degree exactly when some linear isomorphism
+$`M \simeq M'` intertwines the actions of {lean}`h`, {lean}`e`, {lean}`f` with those of {lean}`h'`,
+{lean}`e'`, {lean}`f'`, that is, when the restrictions of {lean}`M` and {lean}`M'` to $`sl_2` along
+the two triples are isomorphic. -/
 theorem finrank_weightFiltration_eq_iff_exists_intertwiner [IsAlgClosed K]
     (t : IsSl2TripleOrZero h e f) (t' : IsSl2TripleOrZero h' e' f') :
     (∀ i : ℤ, finrank K (weightFiltration K h M i) = finrank K (weightFiltration K h' M' i)) ↔

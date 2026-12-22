@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Lie.Presentation.MinusculeWeightTable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss factorization for minuscule weight tables
@@ -14,13 +17,13 @@ The integral raising and lowering matrices of any minuscule weight table satisfy
 rank-one Gauss relation over arbitrary commutative coefficient rings. The middle factor
 is diagonal, with entries given by the simple-coroot coordinates of the weights.
 
-The main result `TauCeti.MinusculeWeightTable.one_add_raising_mul_one_add_lowering`
+The main result {forward}`TauCeti.MinusculeWeightTable.one_add_raising_mul_one_add_lowering`
 supplies the matrix calculation for opposite-root factorization in explicit minuscule carriers.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, §3, for the rank-one relations.
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 6.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3, for the rank-one relations.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 6.
 -/
 
 public section
@@ -55,8 +58,8 @@ private theorem coroot_mulVec_single (i : B) (c : Aˣ) (j : ι) :
   by_cases hr : r = j <;> simp [hr]
 
 /-- The rank-one Gauss factorization for the raising and lowering matrices of a minuscule
-weight table. The only invertibility assumption is that `c` represents `1 + a * b`;
-the middle diagonal matrix evaluates the `i`-th simple coroot at `c`. -/
+weight table. The only invertibility assumption is that {lean}`c` represents $`1 + a \cdot b`;
+the middle diagonal matrix evaluates the {lean}`i`-th simple coroot at {lean}`c`. -/
 theorem one_add_raising_mul_one_add_lowering (i : B) (a b : A) (c : Aˣ)
     (hc : (c : A) = 1 + a * b) :
     (1 + a • (T.raisingMatrix i).map (Int.cast : ℤ → A)) *

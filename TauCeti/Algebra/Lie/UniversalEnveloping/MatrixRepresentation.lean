@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Algebra.Lie.Matrix
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The defining representation of a matrix Lie subalgebra
 
-A Lie subalgebra `K` of square matrices acts faithfully on coordinate vectors `n → R`. The
+A Lie subalgebra $`K` of square matrices acts faithfully on coordinate vectors $`n \to R`. The
 representation of its universal enveloping algebra on this Lie module is
-`TauCeti.UniversalEnvelopingAlgebra.representation R K (n → R)`. This file records the values of
-that representation on Lie generators in matrix terms and
-that a Lie generator acts nilpotently exactly when its underlying matrix is nilpotent.
+{name}`TauCeti.UniversalEnvelopingAlgebra.representation` applied to $`R`, $`K` and $`n \to R`. This
+file records the values of that representation on Lie generators in matrix terms and that a Lie
+generator acts nilpotently exactly when its underlying matrix is nilpotent.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.representation_ι_matrix`: a Lie generator acts through its
-  underlying matrix.
-* `TauCeti.UniversalEnvelopingAlgebra.isNilpotent_representation_ι_matrix_iff`: a Lie generator
-  acts nilpotently exactly when its underlying matrix is nilpotent.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.representation_ι_matrix`: a Lie generator acts
+  through its underlying matrix.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isNilpotent_representation_ι_matrix_iff`: a Lie
+  generator acts nilpotently exactly when its underlying matrix is nilpotent.
 -/
 
 public section

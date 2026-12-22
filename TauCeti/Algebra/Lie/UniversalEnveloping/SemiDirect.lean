@@ -8,36 +8,42 @@ module
 public import TauCeti.Algebra.Lie.SemiDirect.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.CentralQuotient
 public import TauCeti.Algebra.OreExtension.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enveloping algebras of Lie algebras with an adjoined derivation
 
-Let `D` be a derivation of a Lie algebra `L` over a commutative ring `R`, and let
-`L ⋊⁅D.lineHom⁆ R` be the semidirect sum adjoining `D` to `L` as a new element
-`d = inr 1`, with `⁅d, x⁆ = D x`. Fix `z : L` and `c : R`, and write
-`U = U(L) / (ι z - c)` (`TauCeti.UniversalEnvelopingAlgebra.CentralQuotient`). Suppose that `δ` is a
-derivation of `U` extending `D`, that is `δ (ι x) = ι (D x)` for all `x : L`.
+Let $`D` be a derivation of a Lie algebra $`L` over a commutative ring $`R`, and let
+$`L \rtimes_{D} R` be the semidirect sum adjoining $`D` to $`L` as a new element
+$`d = \operatorname{inr}(1)`, with $`[d, x] = D(x)`. Fix $`z : L` and $`c : R`, and write
+$`U = U(L) / (\iota z - c)` ({name}`TauCeti.UniversalEnvelopingAlgebra.CentralQuotient`). Suppose
+that $`\delta` is a derivation of $`U` extending $`D`, that is $`\delta(\iota(x)) = \iota(D(x))` for
+all $`x : L`.
 
-Then the enveloping algebra `U(L ⋊⁅D.lineHom⁆ R) / (ι z - c)` of the larger Lie algebra is the
-differential operator ring `U[X; δ]`, the Ore extension of `U` by `δ` with identity twist
-(`TauCeti.UniversalEnvelopingAlgebra.CentralQuotient.semiDirectSumOreEquiv`). The isomorphism sends
-the image of `x : L` to the constant `C (ι x)` and the adjoined element `d` to the variable `X`.
+Then the enveloping algebra $`U(L \rtimes_{D} R) / (\iota z - c)` of the larger Lie algebra is the
+differential operator ring $`U[X; \delta]`, the Ore extension of $`U` by $`\delta` with identity
+twist ({forward}`TauCeti.UniversalEnvelopingAlgebra.CentralQuotient.semiDirectSumOreEquiv`). The
+isomorphism sends the image of $`x : L` to the constant $`C(\iota(x))` and the adjoined element $`d`
+to the variable $`X`.
 
-Consequently the algebra map `U → U(L ⋊⁅D.lineHom⁆ R) / (ι z - c)` induced by the inclusion of
-`L` is injective (`TauCeti.UniversalEnvelopingAlgebra.CentralQuotient.map_inl_injective`), with no
-field or flatness assumption on `R`, and the larger algebra is a free left `U`-module on the powers
-`dⁿ`: the isomorphism carries the left monomial basis `a Xⁿ` of the Ore extension to `a dⁿ`
-(`TauCeti.UniversalEnvelopingAlgebra.CentralQuotient.semiDirectSumOreEquiv_symm_monomial`).
+Consequently the algebra map $`U \to U(L \rtimes_{D} R) / (\iota z - c)` induced by the inclusion of
+$`L` is injective ({forward}`TauCeti.UniversalEnvelopingAlgebra.CentralQuotient.map_inl_injective`),
+with no field or flatness assumption on $`R`, and the larger algebra is a free left $`U`-module on
+the powers $`d^n`: the isomorphism carries the left monomial basis $`a X^n` of the Ore extension to
+$`a d^n`
+({forward}`TauCeti.UniversalEnvelopingAlgebra.CentralQuotient.semiDirectSumOreEquiv_symm_monomial`).
 
-The main example is the extended affine algebra, which adjoins the degree derivation `t d/dt` to an
-affine Kac--Moody algebra.
+The main example is the extended affine algebra, which adjoins the degree derivation $`t \, d/dt` to
+an affine Kac--Moody algebra.
 
 ## References
 
-* J. C. McConnell and J. C. Robson, *Noncommutative Noetherian Rings*, Chapter 1, §1.2 and §1.7,
+* J. C. McConnell and J. C. Robson, _Noncommutative Noetherian Rings_, Chapter 1, §1.2 and §1.7,
   for differential operator rings and for enveloping algebras of Lie algebras extended by a
   derivation.
-* J. Dixmier, *Enveloping Algebras*, §2.2, for the universal property of enveloping algebras.
+* J. Dixmier, _Enveloping Algebras_, §2.2, for the universal property of enveloping algebras.
 -/
 
 public section
@@ -60,8 +66,8 @@ local notation "O" =>
   OreExtension (AlgHom.id R (CentralQuotient R z c)) (derivationLieAlgebra.toSigmaDerivation δ)
 local notation "U'" => CentralQuotient R (inl D.lineHom z) c
 
-/-- The Lie algebra morphism `(x, t) ↦ C (ι x) + t • X` from the semidirect sum to the
-differential operator ring. -/
+/-- The Lie algebra morphism $`(x, t) \mapsto C(\iota(x)) + t \cdot X` from the semidirect sum to
+the differential operator ring. -/
 private def toOreLieHom (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x)) :
     (L ⋊⁅D.lineHom⁆ R) →ₗ⁅R⁆ O where
   toFun x := C (ι z c x.left) + x.right • X
@@ -78,7 +84,7 @@ private def toOreLieHom (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c 
       zero_smul, add_zero, hδ, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, hX, C_mul]
     module
 
-/-- The algebra morphism `U(L ⋊⁅D.lineHom⁆ R) / (ι z - c) → U[X; δ]`. -/
+/-- The algebra morphism $`U(L \rtimes_{D} R) / (\iota z - c) \to U[X; \delta]`. -/
 private def toOre (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x)) : U' →ₐ[R] O :=
   lift (toOreLieHom hδ) (by simp [toOreLieHom])
 
@@ -100,8 +106,9 @@ private theorem toOre_map_inl (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = �
       simp
   rw [← CAlgHom_eq_C, ← h, AlgHom.comp_apply]
 
-/-- **The adjoined derivation acts on `U` by `δ`**: in `U(L ⋊⁅D.lineHom⁆ R) / (ι z - c)`, the
-commutator of the adjoined element `d` with the image of `a ∈ U` is the image of `δ a`. -/
+/-- *The adjoined derivation acts on $`U` by {lean}`δ`*: in $`U(L \rtimes_{D} R) / (\iota z - c)`,
+the commutator of the adjoined element $`d` with the image of $`a \in U` is the image of
+$`\delta a`. -/
 theorem ι_inr_mul_map_inl (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x)) (a : U) :
     ι (inl D.lineHom z) c (inr D.lineHom 1) * map (inl D.lineHom) rfl a =
       map (inl D.lineHom) rfl a * ι (inl D.lineHom z) c (inr D.lineHom 1) +
@@ -124,8 +131,8 @@ theorem ι_inr_mul_map_inl (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z
     simp only [mul_assoc, hv, mul_add]
     abel
 
-/-- The algebra morphism `U[X; δ] → U(L ⋊⁅D.lineHom⁆ R) / (ι z - c)` sending `C a` to the image of
-`a` and `X` to the adjoined element. -/
+/-- The algebra morphism $`U[X; \delta] \to U(L \rtimes_{D} R) / (\iota z - c)` sending $`C(a)` to
+the image of $`a` and {name}`X` to the adjoined element. -/
 private def ofOre (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x)) : O →ₐ[R] U' :=
   liftAlgHom (map (inl D.lineHom) rfl) (ι (inl D.lineHom z) c (inr D.lineHom 1)) fun a ↦ by
     rw [ι_inr_mul_map_inl hδ, AlgHom.id_apply, derivationLieAlgebra.coe_toSigmaDerivation]
@@ -138,10 +145,11 @@ private theorem ofOre_X (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c 
     ofOre hδ X = ι (inl D.lineHom z) c (inr D.lineHom 1) :=
   liftAlgHom_X _ _ _
 
-/-- **The enveloping algebra of `L` with an adjoined derivation is a differential operator ring.**
-If the derivation `δ` of `U = U(L) / (ι z - c)` extends the derivation `D` of `L`, then
-`U(L ⋊⁅D.lineHom⁆ R) / (ι z - c)` is the Ore extension `U[X; δ]`: the image of `x : L` corresponds
-to `C (ι x)` and the adjoined element `d = inr 1` to `X`. -/
+/-- *The enveloping algebra of {lean}`L` with an adjoined derivation is a differential operator
+ring.* If the derivation {lean}`δ` of $`U = U(L) / (\iota z - c)` extends the derivation {lean}`D`
+of {lean}`L`, then $`U(L \rtimes_{D} R) / (\iota z - c)` is the Ore extension $`U[X; \delta]`: the
+image of $`x : L` corresponds to $`C(\iota(x))` and the adjoined element
+$`d = \operatorname{inr}(1)` to {name}`X`. -/
 def semiDirectSumOreEquiv (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x)) : U' ≃ₐ[R] O :=
   AlgEquiv.ofAlgHom (toOre hδ) (ofOre hδ)
     (OreExtension.algHom_ext
@@ -168,25 +176,26 @@ private theorem semiDirectSumOreEquiv_symm_apply
 -- `SemiDirectSum.inr_eq_mk` rewrite `inl` and `inr` in their left-hand sides. Consumers with a
 -- named semidirect sum restate them as `simp` lemmas, as for the extended affine algebra.
 
-/-- The equivalence sends the image of `x : L` to the constant `C (ι x)`. -/
+/-- The equivalence sends the image of $`x : L` to the constant $`C(\iota(x))`. -/
 theorem semiDirectSumOreEquiv_ι_inl (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x))
     (x : L) : semiDirectSumOreEquiv hδ (ι (inl D.lineHom z) c (inl D.lineHom x)) = C (ι z c x) := by
   rw [semiDirectSumOreEquiv_apply, toOre_ι]
   simp
 
-/-- The equivalence sends the adjoined element `d = inr 1` to the variable `X`. -/
+/-- The equivalence sends the adjoined element $`d = \operatorname{inr}(1)` to the variable
+{name}`X`. -/
 theorem semiDirectSumOreEquiv_ι_inr_one
     (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x)) :
     semiDirectSumOreEquiv hδ (ι (inl D.lineHom z) c (inr D.lineHom 1)) = X := by
   rw [semiDirectSumOreEquiv_apply, toOre_ι_inr_one]
 
-/-- On the image of `U`, the equivalence is the inclusion of the constants. -/
+/-- On the image of $`U`, the equivalence is the inclusion of the constants. -/
 theorem semiDirectSumOreEquiv_map_inl (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x))
     (a : U) : semiDirectSumOreEquiv hδ (map (inl D.lineHom) rfl a) = C a := by
   rw [semiDirectSumOreEquiv_apply, toOre_map_inl]
 
-/-- **The left monomial basis**: the inverse equivalence sends the monomial `a Xⁿ` to `a dⁿ`, the
-product of the image of `a ∈ U` with the `n`-th power of the adjoined element. -/
+/-- *The left monomial basis*: the inverse equivalence sends the monomial $`a X^n` to $`a d^n`, the
+product of the image of $`a \in U` with the {lean}`n`-th power of the adjoined element. -/
 theorem semiDirectSumOreEquiv_symm_monomial
     (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x)) (n : ℕ) (a : U) :
     (semiDirectSumOreEquiv hδ).symm (monomial n a) =
@@ -194,9 +203,9 @@ theorem semiDirectSumOreEquiv_symm_monomial
   rw [semiDirectSumOreEquiv_symm_apply, ← C_mul_X_pow_eq_monomial, map_mul, map_pow, ofOre_C,
     ofOre_X]
 
-/-- **The enveloping algebra of `L` embeds.** If `D` extends to a derivation of
-`U(L) / (ι z - c)`, the algebra map to `U(L ⋊⁅D.lineHom⁆ R) / (ι z - c)` induced by the inclusion
-of `L` is injective. -/
+/-- *The enveloping algebra of {lean}`L` embeds.* If {lean}`D` extends to a derivation of
+$`U(L) / (\iota z - c)`, the algebra map to $`U(L \rtimes_{D} R) / (\iota z - c)` induced by the
+inclusion of {lean}`L` is injective. -/
 theorem map_inl_injective (hδ : ∀ x, (δ : Module.End R U) (ι z c x) = ι z c (D x)) :
     Function.Injective (map (c := c) (inl D.lineHom) (rfl : inl D.lineHom z = _)) := by
   intro a b h

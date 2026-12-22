@@ -10,20 +10,23 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.BaseChange
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.IntegralMatrix
 import TauCeti.Algebra.Coalgebra.Comodule.GroupLike
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the type-B spin carrier
 
-The full-weight type-`Bₙ₊₁` spin carrier is a closed subgroup of `GL_(2^(n+1))`. After base
-change to a commutative ring `R`, its standard representation is therefore the corestriction of
-the standard general-linear comodule along the quotient coordinate morphism.
+The full-weight type-$`B_{n+1}` spin carrier is a closed subgroup of $`\operatorname{GL}_{2^{n+1}}`.
+After base change to a commutative ring $`R`, its standard representation is therefore the
+corestriction of the standard general-linear comodule along the quotient coordinate morphism.
 
 This file proves that the resulting representation, the spin representation of the carrier, is
 faithful over every commutative ring and simple over every field. For simplicity, restriction to
 the spin weight torus separates a nonzero invariant vector into its one-dimensional weight
 components, since the spin weights are pairwise distinct. A numbered simple root generator acts
 on an exterior basis vector by creating and contracting coordinates, so whenever the corresponding
-spin weight pairs to `∓1` with the simple coroot, the positive or negative simple-root element at
+spin weight pairs to $`\mp1` with the simple coroot, the positive or negative simple-root element at
 parameter one has image equal to the original basis vector plus its simple reflection, up to
 sign. Subtracting the original vector therefore gives the reflected vector up to sign. The spin
 weights form a single orbit of the simple reflections, so a coordinate vector reaches every
@@ -31,29 +34,31 @@ other one.
 
 ## Main declarations
 
-* `TauCeti.TypeBSpinCarrier.standardComodule`: the standard comodule on `R^(2^(n+1))`.
-* `TauCeti.TypeBSpinCarrier.isFaithful_standardComodule`: faithfulness of the standard comodule.
-* `TauCeti.TypeBSpinCarrier.mulVec_mem` and `TauCeti.TypeBSpinCarrier.points_mulVec_mem`:
-  subcomodules are stable under carrier-valued points and under concrete carrier points.
-* `TauCeti.TypeBSpinCarrier.single_mem_of_rep_rootGenerator_eq`: a submodule stable under a
+* {forward}`TauCeti.TypeBSpinCarrier.standardComodule`: the standard comodule on $`R^{2^{n+1}}`.
+* {forward}`TauCeti.TypeBSpinCarrier.isFaithful_standardComodule`: faithfulness of the standard
+  comodule.
+* {forward}`TauCeti.TypeBSpinCarrier.mulVec_mem` and
+  {forward}`TauCeti.TypeBSpinCarrier.points_mulVec_mem`: subcomodules are stable under
+  carrier-valued points and under concrete carrier points.
+* {forward}`TauCeti.TypeBSpinCarrier.single_mem_of_rep_rootGenerator_eq`: a submodule stable under a
   numbered simple-root matrix follows each signed basis step of its root generator.
-* `TauCeti.TypeBSpinCarrier.torusCorestrict_eq_ofWeights`: restricted to the weight torus, the
-  standard comodule is the direct sum of the spin weight lines.
-* `TauCeti.TypeBSpinCarrier.isSimpleOrder_of_spinWeights_of_rootSubgroupPoints`: a comodule with
-  the spin weight decomposition whose subcomodules are stable under the numbered simple-root
+* {forward}`TauCeti.TypeBSpinCarrier.torusCorestrict_eq_ofWeights`: restricted to the weight torus,
+  the standard comodule is the direct sum of the spin weight lines.
+* {forward}`TauCeti.TypeBSpinCarrier.isSimpleOrder_of_spinWeights_of_rootSubgroupPoints`: a comodule
+  with the spin weight decomposition whose subcomodules are stable under the numbered simple-root
   matrices is simple over a field.
-* `TauCeti.TypeBSpinCarrier.instIsSimpleOrderSubcomodule`: simplicity over a field.
+* {forward}`TauCeti.TypeBSpinCarrier.instIsSimpleOrderSubcomodule`: simplicity over a field.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Linear Algebraic Groups*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2 and II.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Linear Algebraic Groups_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2 and II.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 
 The corestriction, faithfulness, and point-action arguments, and the shape of the simplicity
-proof, follow the type-`E₆` minuscule carrier in
-`TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`.
+proof, follow the type-$`E_6` minuscule carrier in
+{module -checked}`TauCeti.Algebra.Lie.E6.Minuscule.StandardComodule`.
 -/
 
 public section
@@ -71,7 +76,7 @@ attribute [local instance high] Algebra.toModule
 
 variable (n : ℕ) (R : Type u) [CommRing R]
 
-/-- The standard right comodule of the specialized type-`Bₙ₊₁` spin carrier. -/
+/-- The standard right comodule of the specialized type-$`B_{n+1}` spin carrier. -/
 @[instance_reducible]
 noncomputable def standardComodule :
     Comodule R (coordinateHopfAlgebra n R) (Fin (dimension n) → R) :=
@@ -79,15 +84,15 @@ noncomputable def standardComodule :
 
 attribute [local instance] GeneralLinear.standardComodule standardComodule
 
-/-- **The standard comodule of the specialized type-`Bₙ₊₁` spin carrier is faithful.** -/
+/-- *The standard comodule of the specialized type-$`B_{n+1}` spin carrier is faithful.* -/
 theorem isFaithful_standardComodule :
     Comodule.IsFaithful (k := R) (H := coordinateHopfAlgebra n R)
       (V := Fin (dimension n) → R) :=
   GeneralLinear.isFaithful_corestrictStandardComodule R (dimension n)
     (coordinateMap n R).hom (coordinateMap_surjective n R)
 
-/-- **A subcomodule of the standard carrier comodule is stable under every carrier-valued
-point.** -/
+/-- *A subcomodule of the standard carrier comodule is stable under every carrier-valued
+point.* -/
 theorem mulVec_mem
     (N : Subcomodule R (coordinateHopfAlgebra n R) (Fin (dimension n) → R))
     (g : WithConv (coordinateHopfAlgebra n R →ₐ[R] R)) {w : Fin (dimension n) → R}
@@ -185,7 +190,7 @@ theorem basisCharacter_injective : Function.Injective (basisCharacter n) := by
     (DynkinType.typeBSpinWeight_injective hw)
 
 /-- A simple-root difference of spin weights is precisely a raising edge: the first weight
-pairs to `-1` with the simple coroot and the second index is its simple reflection. -/
+pairs to $`-1` with the simple coroot and the second index is its simple reflection. -/
 theorem basisReflection_eq_of_weight_sub
     (i : Fin (n + 1)) {a b : Fin (dimension n)}
     (hab : basisWeight n b - basisWeight n a = rootGeneratorWeight n (.inl i)) :
@@ -209,10 +214,11 @@ theorem basisReflection_eq_of_weight_sub
   rw [hneg]
   linarith
 
-/-- **Restricting the standard carrier comodule to the spin weight torus gives the direct sum of
-the distinct spin weight lines.** Corestricting along `weightTorusToBaseChangeCoordinateMap`
-turns the standard comodule on `Fin (dimension n) → R` into the comodule in which the coordinate
-basis vector at `a` spans the weight line of the torus character `basisCharacter n a`. -/
+/-- *Restricting the standard carrier comodule to the spin weight torus gives the direct sum of the
+distinct spin weight lines.* Corestricting along {name}`weightTorusToBaseChangeCoordinateMap` turns
+the standard comodule on {lean}`Fin (dimension n) → R` into the comodule in which the coordinate
+basis vector at $`a` spans the weight line of the torus character
+{forward_lean}`basisCharacter n a`. -/
 theorem torusCorestrict_eq_ofWeights :
     let _ := standardComodule n R
     Comodule.Corestrict (weightTorusToBaseChangeCoordinateMap n R).hom.toCoalgHom =
@@ -250,7 +256,7 @@ private theorem single_basisReflection_mem
     rw [coe_latticeBasis n a, coe_latticeBasis n (basisReflection n i a)]
     exact hc
 
-/-- A comodule on `k^(2^(n+1))` with the type-`Bₙ₊₁` spin weight decomposition is simple if its
+/-- A comodule on $`k^{2^{n+1}}` with the type-$`B_{n+1}` spin weight decomposition is simple if its
 subcomodules are stable under the numbered positive and negative simple-root matrices at parameter
 one. This applies both to the specialization of the integral carrier and to the subgroup generated
 directly over the field. -/
@@ -273,8 +279,8 @@ theorem isSimpleOrder_of_spinWeights_of_rootSubgroupPoints
       obtain ⟨l, hl⟩ := DynkinType.exists_typeBSpinReflections_eq (signSet n a)
       exact ⟨l, by rw [foldl_basisReflection, hl, Equiv.symm_apply_apply]⟩
 
-/-- **The standard comodule of the specialized type-`Bₙ₊₁` spin carrier is simple over every
-field.** -/
+/-- *The standard comodule of the specialized type-$`B_{n+1}` spin carrier is simple over every
+field.* -/
 instance instIsSimpleOrderSubcomodule :
     IsSimpleOrder (Subcomodule k (coordinateHopfAlgebra n k) (Fin (dimension n) → k)) :=
   isSimpleOrder_of_spinWeights_of_rootSubgroupPoints n k

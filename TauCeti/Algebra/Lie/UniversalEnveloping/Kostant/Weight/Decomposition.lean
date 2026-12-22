@@ -9,59 +9,66 @@ public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Form
 public import TauCeti.LinearAlgebra.Eigenspace.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible lattices decompose into weight components
 
-Let `U_ℤ = kostantForm e h` be a Kostant integral form in `U(L)`, acting through `ρ` on a rational
-vector space `V`, and let `M ≤ V` be a `U_ℤ`-stable additive subgroup — an *admissible lattice*
-once it is also a lattice. A designated Cartan vector `h j` acts on `V` by an operator whose
-eigenvalues on a representation with integral weights are integers, and the question this file
-answers is whether an element of `M` has *all* of its weight components in `M`. It does, and this
-is what makes the weight components of an admissible lattice into lattices themselves.
+Let $`U_{\mathbb{Z}} = \operatorname{kostantForm}(e, h)` be a Kostant integral form in $`U(L)`,
+acting through $`\rho` on a rational vector space $`V`, and let $`M \le V` be a
+$`U_{\mathbb{Z}}`-stable additive subgroup — an _admissible lattice_ once it is also a lattice. A
+designated Cartan vector $`h(j)` acts on $`V` by an operator whose eigenvalues on a representation
+with integral weights are integers, and the question this file answers is whether an element of $`M`
+has _all_ of its weight components in $`M`. It does, and this is what makes the weight components of
+an admissible lattice into lattices themselves.
 
-Nothing about `M` forces this: `M` is only assumed stable, and the projection onto a weight space
-is a Lagrange interpolation polynomial in the Cartan operator with rational coefficients, so it
-does not obviously preserve an integral structure. The point is that the Kostant form contains not
-just the Cartan vector `h j` but all of its binomial coefficients `(h j choose k)`, and even all
-the coefficients `(h j - a choose k)` of its integer translates
-(`TauCeti.UniversalEnvelopingAlgebra.ringChoose_ι_sub_intCast_mem_kostantForm`). Those act on a
-vector of weight `a + i` by the ordinary binomial coefficient `(i choose k)`, and Newton's
-forward-difference formula (`TauCeti.exists_forall_sum_mul_choose_eq`) writes *any* prescribed
-integer values on `i = 0, …, N` as an integral combination of them. Choosing the values to be the
-indicator of a single weight produces a genuine projector inside `U_ℤ`, which is
-`TauCeti.UniversalEnvelopingAlgebra.exists_mem_kostantForm_forall_apply_eq`.
+Nothing about $`M` forces this: $`M` is only assumed stable, and the projection onto a weight space
+is a Lagrange interpolation polynomial in the Cartan operator with rational coefficients, so it does
+not obviously preserve an integral structure. The point is that the Kostant form contains not just
+the Cartan vector $`h(j)` but all of its binomial coefficients $`\binom{h(j)}{k}`, and even all the
+coefficients $`\binom{h(j) - a}{k}` of its integer translates
+({name}`TauCeti.UniversalEnvelopingAlgebra.ringChoose_ι_sub_intCast_mem_kostantForm`). Those act on
+a vector of weight $`a + i` by the ordinary binomial coefficient $`\binom{i}{k}`, and Newton's
+forward-difference formula ({name}`TauCeti.exists_forall_sum_mul_choose_eq`) writes _any_ prescribed
+integer values on $`i = 0, \ldots, N` as an integral combination of them. Choosing the values to be
+the indicator of a single weight produces a genuine projector inside $`U_{\mathbb{Z}}`, which is
+{forward}`TauCeti.UniversalEnvelopingAlgebra.exists_mem_kostantForm_forall_apply_eq`.
 
 A weight of the whole Cartan family is an integer-valued function on the Cartan indices, and two
 distinct weights differ at some single index, so grouping summands by their value there reduces
 the simultaneous statement
-`TauCeti.UniversalEnvelopingAlgebra.jointWeightComponent_mem_of_kostantStable`
+{forward}`TauCeti.UniversalEnvelopingAlgebra.jointWeightComponent_mem_of_kostantStable`
 to the one-index one. That is Humphreys' Lemma 27.1: an admissible lattice contains every joint
 weight component of each of its elements, so it is the direct sum of the lattices it cuts out of the
 weight spaces. For a single Cartan direction the decomposition is packaged as a submodule identity,
-`TauCeti.UniversalEnvelopingAlgebra.iSup_weightComponent_eq` together with
-`TauCeti.UniversalEnvelopingAlgebra.iSupIndep_weightComponent`.
+{forward}`TauCeti.UniversalEnvelopingAlgebra.iSup_weightComponent_eq` together with
+{forward}`TauCeti.UniversalEnvelopingAlgebra.iSupIndep_weightComponent`.
 
 This is the input the pinned Chevalley--Demazure group scheme needs before its split maximal torus
 can be written down, since the torus is exactly what acts by a character on each weight component.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.exists_mem_kostantForm_forall_apply_eq`: prescribed integer
-  scalars on a window of consecutive weights are realized by a single element of the Kostant form.
-* `TauCeti.UniversalEnvelopingAlgebra.weightComponent_mem_of_kostantStable`: every weight component
-  for one Cartan vector of an element of a Kostant-stable subgroup lies in that subgroup.
-* `TauCeti.UniversalEnvelopingAlgebra.jointWeightComponent_mem_of_kostantStable`: the same for the
-  joint weight components of the whole Cartan family.
-* `TauCeti.UniversalEnvelopingAlgebra.weightComponent`: the weight components of a `ℤ`-submodule.
-* `TauCeti.UniversalEnvelopingAlgebra.iSup_weightComponent_eq` and
-  `TauCeti.UniversalEnvelopingAlgebra.iSupIndep_weightComponent`: a Kostant-stable `ℤ`-submodule of
-  a module with integral weights is the direct sum of its weight components.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.exists_mem_kostantForm_forall_apply_eq`: prescribed
+  integer scalars on a window of consecutive weights are realized by a single element of the Kostant
+  form.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.weightComponent_mem_of_kostantStable`: every weight
+  component for one Cartan vector of an element of a Kostant-stable subgroup lies in that subgroup.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.jointWeightComponent_mem_of_kostantStable`: the same
+  for the joint weight components of the whole Cartan family.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.weightComponent`: the weight components of a
+  $`\mathbb{Z}`-submodule.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.iSup_weightComponent_eq` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.iSupIndep_weightComponent`: a Kostant-stable
+  $`\mathbb{Z}`-submodule of a module with integral weights is the direct sum of its weight
+  components.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -83,13 +90,14 @@ variable (e : ι → L) (h : κ → L)
 
 /-! ## Separating weights inside the Kostant form -/
 
-/-- **The Kostant form separates the weights in a window.** Given a base weight `a`, a window
-length `N` and prescribed integer values `g 0, …, g N`, some element of the Kostant integral form
-acts by the scalar `g i` on every vector of weight `a + i`, simultaneously for all `i ≤ N`.
+/-- *The Kostant form separates the weights in a window.* Given a base weight {lean}`a`, a window
+length {lean}`N` and prescribed integer values $`g 0, \ldots, g N`, some element of the Kostant
+integral form acts by the scalar $`g(i)` on every vector of weight $`a + i`, simultaneously for all
+$`i \le N`.
 
-The element is the integral combination `∑ k ≤ N, c k • (h j - a choose k)` supplied by Newton's
-forward-difference formula; each summand lies in the form because the Cartan binomial coefficients
-of a designated Cartan vector survive integer translation of their argument. -/
+The element is the integral combination $`\sum_{k \le N} c(k) \cdot \binom{h(j) - a}{k}` supplied by
+Newton's forward-difference formula; each summand lies in the form because the Cartan binomial
+coefficients of a designated Cartan vector survive integer translation of their argument. -/
 theorem exists_mem_kostantForm_forall_apply_eq (j : κ) (a : ℤ) (N : ℕ) (g : ℕ → ℤ) :
     ∃ u ∈ kostantForm e h, ∀ i ≤ N, ∀ x : V,
       ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (h j)) x = ((a + i : ℤ) : ℚ) • x →
@@ -120,9 +128,9 @@ theorem exists_mem_kostantForm_forall_apply_eq (j : κ) (a : ℤ) (N : ℕ) (g :
 
 /-! ## Weight components of a stable subgroup -/
 
-/-- **A Kostant-stable subgroup contains the weight components of its elements.** If a vector of
-`M` is written as a finite sum of vectors of pairwise distinct integer weights for the Cartan
-vector `h j`, then each of those vectors already lies in `M`.
+/-- *A Kostant-stable subgroup contains the weight components of its elements.* If a vector of
+{lean}`M` is written as a finite sum of vectors of pairwise distinct integer weights for the Cartan
+vector {lean}`h j`, then each of those vectors already lies in {lean}`M`.
 
 This is the integrality statement behind Humphreys' Lemma 27.1: the projector onto a single weight
 has rational coefficients as a polynomial in the Cartan operator, yet it is realized inside the
@@ -152,13 +160,13 @@ theorem weightComponent_mem_of_kostantStable
     simp [hm₀]
   exact key ▸ hM u hu _ hv
 
-/-- **A Kostant-stable subgroup contains the joint weight components of its elements.** A weight
-is an integer-valued function on the designated Cartan vectors, and a vector of `M` written as a
-finite sum of simultaneous eigenvectors of pairwise distinct weights has each summand in `M`.
+/-- *A Kostant-stable subgroup contains the joint weight components of its elements.* A weight is an
+integer-valued function on the designated Cartan vectors, and a vector of {lean}`M` written as a
+finite sum of simultaneous eigenvectors of pairwise distinct weights has each summand in {lean}`M`.
 
 Two distinct weights differ at some Cartan index, so grouping the summands by their value at that
-index and applying the one-index statement strips off at least one weight while keeping `l₀`. The
-induction is on the set of weights involved, which shrinks strictly at every step. -/
+index and applying the one-index statement strips off at least one weight while keeping {lean}`l₀`.
+The induction is on the set of weights involved, which shrinks strictly at every step. -/
 theorem jointWeightComponent_mem_of_kostantStable
     {S : Type*} [SetLike S V] {M : S}
     (hM : ∀ u ∈ kostantForm e h, ∀ x ∈ M, ρ u x ∈ M)
@@ -194,14 +202,15 @@ theorem jointWeightComponent_mem_of_kostantStable
 
 /-! ## The direct-sum decomposition -/
 
-/-- The `m`-th weight component of a `ℤ`-submodule `M` of `V`: the part of `M` lying in the
-`m`-eigenspace of the operator by which the Cartan vector `h j` acts. -/
+/-- The {lean}`m`-th weight component of a $`\mathbb{Z}`-submodule {lean}`M` of {lean}`V`: the part
+of {lean}`M` lying in the {lean}`m`-eigenspace of the operator by which the Cartan vector
+{lean}`h j` acts. -/
 def weightComponent (M : Submodule ℤ V) (j : κ) (m : ℤ) : Submodule ℤ V :=
   M ⊓ (Module.End.eigenspace (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (h j)))
     (m : ℚ)).restrictScalars ℤ
 
-/-- Membership in a weight component: an element of `M` whose weight for the Cartan vector `h j`
-is `m`. -/
+/-- Membership in a weight component: an element of {lean}`M` whose weight for the Cartan vector
+{lean}`h j` is {lean}`m`. -/
 @[simp]
 theorem mem_weightComponent_iff {M : Submodule ℤ V} {j : κ} {m : ℤ} {x : V} :
     x ∈ weightComponent h ρ M j m ↔
@@ -209,13 +218,13 @@ theorem mem_weightComponent_iff {M : Submodule ℤ V} {j : κ} {m : ℤ} {x : V}
   rw [weightComponent, Submodule.mem_inf]
   exact and_congr_right fun _ => Module.End.mem_eigenspace_iff
 
-/-- A weight component of `M` is contained in `M`. -/
+/-- A weight component of {lean}`M` is contained in {lean}`M`. -/
 theorem weightComponent_le (M : Submodule ℤ V) (j : κ) (m : ℤ) :
     weightComponent h ρ M j m ≤ M := inf_le_left
 
-/-- **A Kostant-stable lattice is spanned by its weight components.** If the Cartan vector `h j`
-acts on `V` with integral weights, then a `ℤ`-submodule stable under the Kostant integral form is
-the sum of the pieces it cuts out of the weight spaces. -/
+/-- *A Kostant-stable lattice is spanned by its weight components.* If the Cartan vector {lean}`h j`
+acts on {lean}`V` with integral weights, then a $`\mathbb{Z}`-submodule stable under the Kostant
+integral form is the sum of the pieces it cuts out of the weight spaces. -/
 theorem iSup_weightComponent_eq {M : Submodule ℤ V}
     (hM : ∀ u ∈ kostantForm e h, ∀ x ∈ M, ρ u x ∈ M) (j : κ)
     (hV : ⨆ m : ℤ, Module.End.eigenspace
@@ -236,9 +245,9 @@ theorem iSup_weightComponent_eq {M : Submodule ℤ V}
   rw [mem_weightComponent_iff]
   exact ⟨weightComponent_mem_of_kostantStable e h ρ hM j hw (hf ▸ hx) hm, hw m hm⟩
 
-/-- **The weight components of a `ℤ`-submodule are independent.** They inherit independence from
-the eigenspaces of the Cartan operator, so the sum in
-`TauCeti.UniversalEnvelopingAlgebra.iSup_weightComponent_eq` is direct. -/
+/-- *The weight components of a $`\mathbb{Z}`-submodule are independent.* They inherit independence
+from the eigenspaces of the Cartan operator, so the sum in
+{name}`TauCeti.UniversalEnvelopingAlgebra.iSup_weightComponent_eq` is direct. -/
 theorem iSupIndep_weightComponent (M : Submodule ℤ V) (j : κ) :
     iSupIndep (weightComponent h ρ M j) := by
   have hQ : iSupIndep fun m : ℤ => Module.End.eigenspace

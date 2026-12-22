@@ -9,21 +9,22 @@ public import TauCeti.Algebra.Module.AuslanderReiten.CocyclePairing
 public import TauCeti.Algebra.Module.AuslanderReiten.PresentationNaturality
 public import TauCeti.Algebra.Module.HomCocycle.Presentation
 
+set_option doc.verso true
+
 /-!
 # Naturality of the Auslander–Reiten pairing in presentations
 
-For a commutative square from `p` to `q`, precomposition on Hom cocycle
-classes is dual to postcomposition with the induced map `D Tr(p) → D Tr(q)`.
-Together with coefficient naturality, this makes the cocycle pairing natural
-in both variables. No minimality or finite-dimensionality of the algebra or
-coefficient module is required.
+For a commutative square from $`p` to $`q`, precomposition on Hom cocycle classes is dual to
+postcomposition with the induced map $`D \operatorname{Tr}(p) \to D \operatorname{Tr}(q)`. Together
+with coefficient naturality, this makes the cocycle pairing natural in both variables. No minimality
+or finite-dimensionality of the algebra or coefficient module is required.
 
 The comparison follows the naturality of Nakayama Hom duality and the
 canonical embedding of the translate into the source Nakayama module.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 

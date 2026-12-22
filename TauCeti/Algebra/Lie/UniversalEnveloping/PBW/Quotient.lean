@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Algebra.Lie.Quotient
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PBW filtrations for Lie quotients
 
 The quotient map of a Lie algebra by a Lie ideal induces a surjective map between corresponding
 PBW filtration steps. This file records the quotient specializations of the general surjectivity
-results in `PBW.Functoriality`.
+results in {module}`TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Functoriality`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.map_mkQ_pbwFiltration`: specialization to a quotient by a
-  Lie ideal.
-* `TauCeti.UniversalEnvelopingAlgebra.map_mkQ_pbwFiltrationPrevious`: the same for the step
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_mkQ_pbwFiltration`: specialization to a quotient
+  by a Lie ideal.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_mkQ_pbwFiltrationPrevious`: the same for the step
   immediately preceding a filtration degree.
-* `TauCeti.UniversalEnvelopingAlgebra.mapFiltration_mkQ_surjective`: the induced linear map between
-  quotient filtration steps is surjective.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapFiltration_mkQ_surjective`: the induced linear map
+  between quotient filtration steps is surjective.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section

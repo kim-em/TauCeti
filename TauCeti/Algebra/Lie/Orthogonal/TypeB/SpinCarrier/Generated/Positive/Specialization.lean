@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Positive.BaseChange
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free
 
+set_option doc.verso true
+
 /-!
 # Specialization of the generated positive type-B spin subgroup
 
@@ -25,13 +27,13 @@ specialization.
 
 ## References
 
-* B. Conrad, *Reductive Group Schemes*, §1.
-* J. S. Milne, *Algebraic Groups* (2017), §2.h.
+* B. Conrad, _Reductive Group Schemes_, §1.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.h.
 
 The construction uses the common-kernel base-change inclusion in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient comparison in
-`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`, together with the type-B spin generator
-comparisons in `Generated.Basic`.
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange.Free` and the quotient comparison in
+{module}`TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange`, together with the type-B spin
+generator comparisons in {module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Generated.Basic`.
 -/
 
 public section

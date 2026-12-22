@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Coordinates
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.GeneratorRelations
 import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Native matrix root coordinates for the split odd orthogonal Lie algebra
 
@@ -18,17 +20,17 @@ matrices), and the positive and negative sum-root families form a module basis o
 odd orthogonal Lie algebra. Coordinates read independent matrix entries, and reconstruction
 uses no division by two. The only coefficient-ring requirement is injectivity of doubling.
 
-The construction composes `LieAlgebra.Orthogonal.typeB.blockEquiv` with the even orthogonal
-coordinates `TauCeti.TypeDStd.rootEntryEquiv`. The negative sum-root family retains the reversed
-indices of that basis. The numbered simple root vectors are basis members; the simple coroots
-are explicit combinations of the individual diagonal members, not those members themselves.
-In positive rank this matters over the integers: the simple coroots have diagonal index two.
-These coordinates support matrix comparisons for fixed Lie algebras of diagram automorphisms.
+The construction composes {name}`LieAlgebra.Orthogonal.typeB.blockEquiv` with the even orthogonal
+coordinates {name}`TauCeti.TypeDStd.rootEntryEquiv`. The negative sum-root family retains the
+reversed indices of that basis. The numbered simple root vectors are basis members; the simple
+coroots are explicit combinations of the individual diagonal members, not those members themselves.
+In positive rank this matters over the integers: the simple coroots have diagonal index two. These
+coordinates support matrix comparisons for fixed Lie algebras of diagram automorphisms.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4--6, Plate II.
-* V. G. Kac, *Infinite Dimensional Lie Algebras*, §7.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4--6, Plate II.
+* V. G. Kac, _Infinite Dimensional Lie Algebras_, §7.9.
 -/
 
 public section

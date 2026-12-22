@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Presentation.Serre
 public import TauCeti.Algebra.Lie.Matrix.IntegralCast
 
+set_option doc.verso true
+
 /-!
 # Transferring integral matrix Serre relations
 

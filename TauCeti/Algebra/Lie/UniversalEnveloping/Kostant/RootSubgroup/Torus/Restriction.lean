@@ -8,13 +8,17 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Torus.Basic
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.Restriction
 
+set_option doc.verso true
+
 /-!
 # Restriction of the character lattice in Kostant torus matrix coordinates
 
-The restriction and range theorems `Module.Basis.weightTorus_torusPointMap`,
-`Module.Basis.weightTorus_mem_range_iff` and `Module.Basis.range_weightTorus_eq_of_injective`
-transport to `kostantTorusMatrix` through the chosen basis. They apply to arbitrary lattice maps
-and weights, without assuming that the lattice is the full weight lattice of a Chevalley datum.
+The restriction and range theorems {name}`Module.Basis.weightTorus_torusPointMap`,
+{name}`Module.Basis.weightTorus_mem_range_iff` and
+{name}`Module.Basis.range_weightTorus_eq_of_injective` transport to
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantTorusMatrix` through the chosen basis. They apply
+to arbitrary lattice maps and weights, without assuming that the lattice is the full weight lattice
+of a Chevalley datum.
 -/
 
 public section

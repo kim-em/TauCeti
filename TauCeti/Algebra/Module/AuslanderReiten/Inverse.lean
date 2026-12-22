@@ -8,22 +8,25 @@ module
 public import TauCeti.Algebra.Module.AuslanderReiten.DualPresentation
 public import TauCeti.Algebra.Module.AuslanderReiten.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Indecomposability and projectivity of right transposes
 
-The inverse translate `Tr D` is the `A`-valued right transpose of a finite minimal projective
-presentation of a right module, the Matlis dual `D N`. This gives an actual left `A`-module, with
-no change of its scalars to the double opposite.
+The inverse translate $`\operatorname{Tr} D` is the $`A`-valued right transpose of a finite minimal
+projective presentation of a right module, the Matlis dual $`D(N)`. This gives an actual left
+$`A`-module, with no change of its scalars to the double opposite.
 
-The right-transpose results here hold over any ring: a minimal right transpose is projective
-exactly when its source is projective, and for a finite-length indecomposable source it is
-indecomposable exactly when the source is not projective. Applied to `D N`, they place the inverse
-translate of a non-injective indecomposable among the non-projective indecomposables
-(`ModuleCat.indecomposable_arInverseTranslate_iff`, `ModuleCat.projective_arInverseTranslate_iff`).
+The right-transpose results here hold over any ring: a minimal right transpose is projective exactly
+when its source is projective, and for a finite-length indecomposable source it is indecomposable
+exactly when the source is not projective. Applied to $`D(N)`, they place the inverse translate of a
+non-injective indecomposable among the non-projective indecomposables
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Translate")}`ModuleCat.indecomposable_arInverseTranslate_iff`,
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Translate")}`ModuleCat.projective_arInverseTranslate_iff`).
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 

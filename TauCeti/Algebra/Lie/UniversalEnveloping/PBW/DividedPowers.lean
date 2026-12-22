@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
 public import TauCeti.RingTheory.DividedPowers.Basis
 
+set_option doc.verso true
+
 /-!
 # Ordered divided-power PBW bases
 
@@ -22,13 +24,13 @@ structure constants need not give integral multiplication coefficients. Nor is t
 Kostant form of a reductive Lie algebra, whose toral factors use binomial polynomials instead
 of divided powers. Integral straightening and the toral factors are separate questions.
 
-The construction rescales `Module.Basis.pbwBasis` and follows the one-generator normalization
-in `TauCeti.RingTheory.DividedPowers.Basis`.
+The construction rescales {name}`Module.Basis.pbwBasis` and follows the one-generator normalization
+in {module}`TauCeti.RingTheory.DividedPowers.Basis`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., II.1.
 -/
 
 public section

@@ -8,85 +8,91 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Commutator.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Commutator.DoublyLaced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley commutator relations for Kostant root subgroups
 
-Let `U_ℤ = kostantForm e h` act on a rational vector space `V` through `ρ`, let `M ≤ V` be a
-`U_ℤ`-stable additive subgroup, and let `eᵢ`, `eⱼ`, `eₖ` be distinguished root vectors with
-nilpotent images. If
+Let $`U_{\mathbb{Z}} = \operatorname{kostantForm}(e, h)` act on a rational vector space $`V` through
+$`\rho`, let $`M \le V` be a $`U_{\mathbb{Z}}`-stable additive subgroup, and let $`e_i`, $`e_j`,
+$`e_k` be distinguished root vectors with nilpotent images. If
 
-```text
+```
 ⁅eᵢ, eⱼ⁆ = c • eₖ,   ⁅eᵢ, eₖ⁆ = 0,   ⁅eⱼ, eₖ⁆ = 0
 ```
 
-for an integer `c` — the situation of two roots `α`, `β` with `α + β` a root but neither
-`2α + β` nor `α + 2β` a root, `c` being the Chevalley structure constant `N_{α β}` — then the
-root subgroups on the points of `M ⊗ A` satisfy the Chevalley commutator relation
+for an integer $`c` — the situation of two roots $`\alpha`, $`\beta` with $`\alpha + \beta` a root
+but neither $`2\alpha + \beta` nor $`\alpha + 2\beta` a root, $`c` being the Chevalley structure
+constant $`N_{\alpha \beta}` — then the root subgroups on the points of $`M \otimes A` satisfy the
+Chevalley commutator relation
 
-```text
+```
 x_α(t) x_β(u) x_α(t)⁻¹ = x_β(u) x_{α+β}(c t u).
 ```
 
 This is the case of the Chevalley commutator formula in which only one further root subgroup
 occurs; in a simply-laced root system every pair of non-proportional roots falls under it or under
-the commuting case. The relation holds over every commutative ring `A`, with no factorial
+the commuting case. The relation holds over every commutative ring $`A`, with no factorial
 inverted, because it descends from the coefficient-one normal-ordering rule for divided powers.
 
-The multiply-laced types `B`, `C`, and `F₄` also produce pairs `α`, `β` for which `2α + β`
-is a root. There the second bracket no longer vanishes: instead
+The multiply-laced types $`B`, $`C`, and $`F_4` also produce pairs $`\alpha`, $`\beta` for which
+$`2\alpha + \beta` is a root. There the second bracket no longer vanishes: instead
 
-```text
+```
 ⁅eᵢ, eⱼ⁆ = c • eₖ,   ⁅eᵢ, ⁅eᵢ, eⱼ⁆⁆ = (2 * d) • e_l,   ⁅eᵢ, e_l⁆ = ⁅eⱼ, eₖ⁆ = 0,
 ```
 
-the factor `2` being what makes `(ad eᵢ)² eⱼ / 2` integral, and the relation acquires one more
+the factor $`2` being what makes $`(ad e_i)^2 e_j / 2` integral, and the relation acquires one more
 factor:
 
-```text
+```
 x_α(t) x_β(u) x_α(t)⁻¹ = x_β(u) x_{α+β}(c t u) x_{2α+β}(d t² u).
 ```
 
-Type `G₂` additionally needs the longer chain with factors at `3α + β` and `3α + 2β`; its
-transport to Kostant root subgroups is in
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.G2.Basic`.
+Type $`G_2` additionally needs the longer chain with factors at $`3\alpha + \beta` and
+$`3\alpha + 2\beta`; its transport to Kostant root subgroups is in
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.G2.Basic`.
 
 The Lie-bracket exponential identities are supplied by
-`TauCeti.UniversalEnvelopingAlgebra.baseChangeExp_mul_baseChangeExp_of_lie_eq` and
-`TauCeti.UniversalEnvelopingAlgebra.baseChangeExp_mul_baseChangeExp_of_lie_lie_eq`; this file
-transports them to `kostantRootSubgroupPoints` in `LinearMap.GeneralLinearGroup`.
+{name}`TauCeti.UniversalEnvelopingAlgebra.baseChangeExp_mul_baseChangeExp_of_lie_eq` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.baseChangeExp_mul_baseChangeExp_of_lie_lie_eq`; this file
+transports them to {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints` in
+{name}`LinearMap.GeneralLinearGroup`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupPoints`: root subgroups of
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commute_kostantRootSubgroupPoints`: root subgroups of
   commuting root vectors commute.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq`: the Chevalley
-  commutator relation, for any `𝔾ₐ`-point carrying the parameter `c * t * u`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq'`: the same relation
-  with that point written out.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_eq`: its conjugation
-  form.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_eq'`: the conjugation
-  form with that point written out.
-* `TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupPoints_of_lie_eq`:
-  the element-commutator form.
-* `TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupPoints_of_lie_eq'`:
-  the element-commutator form with the third point written out.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_lie_eq`: the Chevalley
-  commutator relation for the chain `β`, `α + β`, `2α + β`, for `𝔾ₐ`-points carrying the parameters
-  `c * t * u` and `d * t² * u`.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_lie_eq'`: the same
-  relation with those points written out.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_lie_eq`: its
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq`: the
+  Chevalley commutator relation, for any $`\mathbb{G}_a`-point carrying the parameter
+  $`c \cdot t \cdot u`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq'`: the same
+  relation with that point written out.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_eq`: its
   conjugation form.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_lie_eq'`: the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_eq'`: the
+  conjugation form with that point written out.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupPoints_of_lie_eq`:
+  the element-commutator form.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutatorElement_kostantRootSubgroupPoints_of_lie_eq'`:
+  the element-commutator form with the third point written out.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_lie_eq`: the
+  Chevalley commutator relation for the chain $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`, for
+  $`\mathbb{G}_a`-points carrying the parameters $`c \cdot t \cdot u` and $`d \cdot t^2 \cdot u`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_lie_eq'`: the
+  same relation with those points written out.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_lie_eq`: its
+  conjugation form.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_lie_eq'`: the
   conjugation form with those points written out.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -121,7 +127,7 @@ theorem dividedPower_zsmul_apply_mem (e : ι → L) (h : κ → L)
 
 variable {A : Type*} [CommRing A] [Algebra ℤ A]
 
-/-- **The degenerate Chevalley commutator relation for Kostant root subgroups.** Root subgroups
+/-- *The degenerate Chevalley commutator relation for Kostant root subgroups.* Root subgroups
 attached to commuting root vectors commute. For a root system this is the case of two roots whose
 sum is not a root and which are not opposite. -/
 theorem commute_kostantRootSubgroupPoints {i j : ι} (hij : ⁅e i, e j⁆ = 0)
@@ -134,16 +140,17 @@ theorem commute_kostantRootSubgroupPoints {i j : ι} (hij : ⁅e i, e j⁆ = 0)
   simp only [Units.val_mul, kostantRootSubgroupPoints_val]
   exact commute_baseChangeExp_of_lie_eq_zero ρ M hij _ _ _ _
 
-/-- **The Chevalley commutator relation for Kostant root subgroups.** Suppose the distinguished
-root vectors satisfy `⁅eᵢ, eⱼ⁆ = c • eₖ` with `eₖ` central for both, and let `w` be any
-`𝔾ₐ`-point whose parameter is `c` times the product of the parameters of `f` and `g`. Then
+/-- *The Chevalley commutator relation for Kostant root subgroups.* Suppose the distinguished root
+vectors satisfy $`[e_i, e_j] = c \cdot e_k` with $`e_k` central for both, and let {lean}`w` be any
+$`\mathbb{G}_a`-point whose parameter is {lean}`c` times the product of the parameters of {lean}`f`
+and {lean}`g`. Then
 
-```text
+```
 xᵢ(f) xⱼ(g) = xⱼ(g) xₖ(w) xᵢ(f).
 ```
 
-The hypotheses are exactly the class-two case of the Chevalley commutator formula: `α + β` is a
-root, while `2α + β` and `α + 2β` are not. -/
+The hypotheses are exactly the class-two case of the Chevalley commutator formula: $`\alpha + \beta`
+is a root, while $`2\alpha + \beta` and $`\alpha + 2\beta` are not. -/
 theorem kostantRootSubgroupPoints_mul_of_lie_eq {i j k : ι} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
     (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
@@ -163,8 +170,9 @@ theorem kostantRootSubgroupPoints_mul_of_lie_eq {i j k : ι} {c : ℤ}
   rw [hw]
   exact baseChangeExp_mul_baseChangeExp_of_lie_eq ρ M hij hik hjk (fun _ => hk) _ _ _ _ _
 
-/-- The Chevalley commutator relation with the third `𝔾ₐ`-point written out: it is the point whose
-parameter is `c` times the product of the parameters of `f` and `g`. -/
+/-- The Chevalley commutator relation with the third $`\mathbb{G}_a`-point written out: it is the
+point whose parameter is {lean}`c` times the product of the parameters of {lean}`f` and {lean}`g`.
+-/
 theorem kostantRootSubgroupPoints_mul_of_lie_eq' {i j k : ι} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
     (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
@@ -185,8 +193,8 @@ theorem kostantRootSubgroupPoints_mul_of_lie_eq' {i j k : ι} {c : ℤ}
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).apply_symm_apply _))
 
 /-- The conjugation form of the Chevalley commutator relation: conjugating the root subgroup of
-`eⱼ` by the root subgroup of `eᵢ` multiplies it by the root subgroup of `eₖ`, at the parameter
-`c * t * u`. -/
+$`e_j` by the root subgroup of $`e_i` multiplies it by the root subgroup of $`e_k`, at the parameter
+$`c \cdot t \cdot u`. -/
 theorem kostantRootSubgroupPoints_conj_of_lie_eq {i j k : ι} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
     (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
@@ -204,8 +212,9 @@ theorem kostantRootSubgroupPoints_conj_of_lie_eq {i j k : ι} {c : ℤ}
   rw [kostantRootSubgroupPoints_mul_of_lie_eq e h ρ M hM hij hik hjk hi hj hk f g w hw,
     mul_inv_cancel_right]
 
-/-- The conjugation form of the Chevalley commutator relation with the third `𝔾ₐ`-point written
-out: it is the point whose parameter is `c` times the product of the parameters of `f` and `g`. -/
+/-- The conjugation form of the Chevalley commutator relation with the third $`\mathbb{G}_a`-point
+written out: it is the point whose parameter is {lean}`c` times the product of the parameters of
+{lean}`f` and {lean}`g`. -/
 theorem kostantRootSubgroupPoints_conj_of_lie_eq' {i j k : ι} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
     (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
@@ -225,10 +234,10 @@ theorem kostantRootSubgroupPoints_conj_of_lie_eq' {i j k : ι} {c : ℤ}
     (congrArg Multiplicative.toAdd
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).apply_symm_apply _))
 
-/-- **The canonical class-two Chevalley commutator relation for Kostant root-subgroup
-actions.** Suppose `⁅eᵢ, eⱼ⁆ = c • eₖ`, with `eₖ` commuting with `eᵢ` and `eⱼ`, and let `z`
-have additive parameter `c` times the product of the parameters of `f` and `g`. Then
-`⁅xᵢ(f), xⱼ(g)⁆ = xₖ(z)`. -/
+/-- *The canonical class-two Chevalley commutator relation for Kostant root-subgroup actions.*
+Suppose $`[e_i, e_j] = c \cdot e_k`, with $`e_k` commuting with $`e_i` and $`e_j`, and let {lean}`z`
+have additive parameter {lean}`c` times the product of the parameters of {lean}`f` and {lean}`g`.
+Then $`[x_i(f), x_j(g)] = x_k(z)`. -/
 theorem commutatorElement_kostantRootSubgroupPoints_of_lie_eq {i j k : ι} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
     (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
@@ -246,8 +255,9 @@ theorem commutatorElement_kostantRootSubgroupPoints_of_lie_eq {i j k : ι} {c : 
   rw [(commute_kostantRootSubgroupPoints e h ρ M hM hjk hj hk g z).eq]
   simp
 
-/-- The canonical class-two Chevalley commutator relation with the third `𝔾ₐ`-point written
-out at parameter `c` times the product of the parameters of `f` and `g`. -/
+/-- The canonical class-two Chevalley commutator relation with the third $`\mathbb{G}_a`-point
+written out at parameter {lean}`c` times the product of the parameters of {lean}`f` and {lean}`g`.
+-/
 theorem commutatorElement_kostantRootSubgroupPoints_of_lie_eq' {i j k : ι} {c : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hik : ⁅e i, e k⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
     (hi : IsNilpotent (ρ (_root_.UniversalEnvelopingAlgebra.ι ℚ (e i))))
@@ -266,23 +276,25 @@ theorem commutatorElement_kostantRootSubgroupPoints_of_lie_eq' {i j k : ι} {c :
       (congrArg Multiplicative.toAdd
         ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).apply_symm_apply _))
 
-/-- **The Chevalley commutator relation for Kostant root subgroups along the chain
-`β`, `α + β`, `2α + β`.** Suppose the distinguished root vectors satisfy
+/-- *The Chevalley commutator relation for Kostant root subgroups along the chain
+$`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`.* Suppose the distinguished root vectors satisfy
 
-```text
+```
 ⁅eᵢ, eⱼ⁆ = c • eₖ,   ⁅eᵢ, ⁅eᵢ, eⱼ⁆⁆ = (2 * d) • e_l,
 ```
 
-with `⁅eᵢ, e_l⁆ = ⁅eⱼ, eₖ⁆ = 0`, and let `p`, `q` be `𝔾ₐ`-points whose parameters are
-`c t u` and `d t² u`, where `t` and `u` are the parameters of `f` and `g`. Then
+with $`[e_i, e_l] = [e_j, e_k] = 0`, and let {lean}`p`, {lean}`q` be $`\mathbb{G}_a`-points whose
+parameters are $`c t u` and $`d t^2 u`, where $`t` and $`u` are the parameters of {lean}`f` and
+{lean}`g`. Then
 
-```text
+```
 xᵢ(f) xⱼ(g) = xⱼ(g) xₖ(p) x_l(q) xᵢ(f).
 ```
 
 These hypotheses are the case of the Chevalley commutator formula in which the roots
-`i α + j β` with `i, j > 0` are exactly `α + β` and `2 α + β`; the factor `2` in the second bracket
-records that the integral element of the Kostant form is `(ad eᵢ)² eⱼ / 2`. -/
+$`i \alpha + j \beta` with $`i, j > 0` are exactly $`\alpha + \beta` and $`2 \alpha + \beta`; the
+factor $`2` in the second bracket records that the integral element of the Kostant form is
+$`(ad e_i)^2 e_j / 2`. -/
 theorem kostantRootSubgroupPoints_mul_of_lie_lie_eq {i j k l : ι} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
     (hil : ⁅e i, e l⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
@@ -309,8 +321,9 @@ theorem kostantRootSubgroupPoints_mul_of_lie_lie_eq {i j k l : ι} {c d : ℤ}
   exact baseChangeExp_mul_baseChangeExp_of_lie_lie_eq ρ M hij hiij hil hjk hk hl
     _ _ _ _ _ _
 
-/-- The Chevalley commutator relation for the chain `β`, `α + β`, `2α + β`, with the two extra
-`𝔾ₐ`-points written out: their parameters are `c t u` and `d t² u`. -/
+/-- The Chevalley commutator relation for the chain $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`,
+with the two extra $`\mathbb{G}_a`-points written out: their parameters are $`c t u` and $`d t^2 u`.
+-/
 theorem kostantRootSubgroupPoints_mul_of_lie_lie_eq' {i j k l : ι} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
     (hil : ⁅e i, e l⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
@@ -339,10 +352,10 @@ theorem kostantRootSubgroupPoints_mul_of_lie_lie_eq' {i j k l : ι} {c d : ℤ}
     (congrArg Multiplicative.toAdd
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).apply_symm_apply _))
 
-/-- The conjugation form of the Chevalley commutator relation for the chain
-`β`, `α + β`, `2α + β`:
-conjugating the root subgroup of `eⱼ` by that of `eᵢ` multiplies it by the root subgroups of `eₖ`
-and of `e_l`, at the parameters `c t u` and `d t² u`. -/
+/-- The conjugation form of the Chevalley commutator relation for the chain $`\beta`,
+$`\alpha + \beta`, $`2\alpha + \beta`: conjugating the root subgroup of $`e_j` by that of $`e_i`
+multiplies it by the root subgroups of $`e_k` and of $`e_l`, at the parameters $`c t u` and
+$`d t^2 u`. -/
 theorem kostantRootSubgroupPoints_conj_of_lie_lie_eq {i j k l : ι} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
     (hil : ⁅e i, e l⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)
@@ -367,8 +380,8 @@ theorem kostantRootSubgroupPoints_conj_of_lie_lie_eq {i j k l : ι} {c d : ℤ}
     f g p q hp hq, mul_inv_cancel_right]
 
 /-- The conjugation form of the Chevalley commutator relation for the chain
-`β`, `α + β`, `2α + β`,
-with the two extra `𝔾ₐ`-points written out. -/
+$`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`,
+with the two extra $`\mathbb{G}_a`-points written out. -/
 theorem kostantRootSubgroupPoints_conj_of_lie_lie_eq' {i j k l : ι} {c d : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k) (hiij : ⁅e i, ⁅e i, e j⁆⁆ = (2 * d) • e l)
     (hil : ⁅e i, e l⁆ = 0) (hjk : ⁅e j, e k⁆ = 0)

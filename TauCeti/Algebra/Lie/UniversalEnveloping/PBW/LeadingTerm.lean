@@ -10,6 +10,9 @@ public import Mathlib.Data.List.Sort
 public import Mathlib.Data.Multiset.Sort
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permuting PBW words modulo lower filtration
@@ -21,31 +24,31 @@ the leading term of a word is unchanged when the word is sorted.
 
 An adjacent exchange is the mathematical heart of the proof:
 
-```text
+```
 ι(x) * ι(y) - ι(y) * ι(x) = ι([x,y]).
 ```
 
 The left side has word length two while the right side has word length one. Multiplying by the
-unchanged suffix preserves this one-degree drop. Induction on `List.Perm` then gives the result for
-an arbitrary permutation.
+unchanged suffix preserves this one-degree drop. Induction on {name}`List.Perm` then gives the
+result for an arbitrary permutation.
 
 ## Main definitions and results
 
-* `TauCeti.UniversalEnvelopingAlgebra.pbwMonomial`: the product of a word in a chosen family of
-  Lie-algebra elements.
-* `TauCeti.UniversalEnvelopingAlgebra.map_pbwMonomial`: induced maps act factorwise on PBW
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwMonomial`: the product of a word in a chosen
+  family of Lie-algebra elements.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.map_pbwMonomial`: induced maps act factorwise on PBW
   monomials.
-* `TauCeti.UniversalEnvelopingAlgebra.prod_map_ι_sub_prod_map_ι_mem_pbwFiltrationPrevious_of_perm`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.prod_map_ι_sub_prod_map_ι_mem_pbwFiltrationPrevious_of_perm`:
   permuted words in canonical generators differ by a lower-filtration term.
-* `pbwMonomial_sub_pbwMonomial_mem_pbwFiltrationPrevious_of_perm`:
+* {forward (full := TauCeti.UniversalEnvelopingAlgebra.pbwMonomial_sub_pbwMonomial_mem_pbwFiltrationPrevious_of_perm)}`pbwMonomial_sub_pbwMonomial_mem_pbwFiltrationPrevious_of_perm`:
   the same statement for words in an indexed family.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwMonomial_sub_insertionSort_mem_pbwFiltrationPrevious`:
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwMonomial_sub_insertionSort_mem_pbwFiltrationPrevious`:
   every word has the same leading term as its ordered version.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Chapter V, §17.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapter I, §2.7.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Chapter V, §17.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapter I, §2.7.
 -/
 
 public section
@@ -73,7 +76,7 @@ private theorem prod_map_ι_sub_swap_mem_pbwFiltrationPrevious (x y : L) (l : Li
     mul_mem_pbwFiltration (R := R) (L := L) (ι_mem_pbwFiltration_one R L ⁅x, y⁆)
       (prod_map_ι_mem_pbwFiltration R L le_rfl)
 
-/-- **Permuting a word does not change its leading PBW term.** The products of two permuted lists
+/-- *Permuting a word does not change its leading PBW term.* The products of two permuted lists
 of canonical generators differ by an element of degree strictly below their common length. -/
 theorem prod_map_ι_sub_prod_map_ι_mem_pbwFiltrationPrevious_of_perm {l₁ l₂ : List L}
     (h : l₁.Perm l₂) :
@@ -94,8 +97,8 @@ theorem prod_map_ι_sub_prod_map_ι_mem_pbwFiltrationPrevious_of_perm {l₁ l₂
 
 variable {ιIndex : Type w}
 
-/-- The PBW monomial attached to a word of indices in a family `e : ιIndex → L`. No ordering or
-linear-independence hypothesis on the family is needed. -/
+/-- The PBW monomial attached to a word of indices in a family {lean}`e : ιIndex → L`. No ordering
+or linear-independence hypothesis on the family is needed. -/
 def pbwMonomial (e : ιIndex → L) (word : List ιIndex) :
     _root_.UniversalEnvelopingAlgebra R L :=
   ((word.map e).map ⇑ι).prod

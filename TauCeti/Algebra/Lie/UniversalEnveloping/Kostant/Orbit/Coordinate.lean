@@ -8,25 +8,27 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Orbit.HighestWeight
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # The integral highest-weight coefficient
 
 The Kostant orbit of a nonzero integral highest-weight vector has a unique integral linear
-functional taking that vector to one and killing every other weight sublattice. Thus the
-highest line is a split copy of `ℤ`, not merely a rational line meeting the orbit in a cyclic
-subgroup. After extension to any commutative ring `A`, the chosen highest vector still generates
-a split copy of `A`. In particular it does not vanish on reduction modulo a prime.
+functional taking that vector to one and killing every other weight sublattice. Thus the highest
+line is a split copy of $`\mathbb{Z}`, not merely a rational line meeting the orbit in a cyclic
+subgroup. After extension to any commutative ring $`A`, the chosen highest vector still generates a
+split copy of $`A`. In particular it does not vanish on reduction modulo a prime.
 
 These statements apply to the orbit inside any rational module: neither finite dimension nor
 irreducibility nor generation of the whole rational module is required. The construction uses
 the integral weight decomposition and the normalization of the highest weight line proved in
-`LieAlgebra.Basis.exists_eq_zsmul_of_mem_orbitOfRep_kostantForm`.
+{name}`LieAlgebra.Basis.exists_eq_zsmul_of_mem_orbitOfRep_kostantForm`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 2, Corollary 1 to Theorem 2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §27.1.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 2, Corollary 1 to Theorem 2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §27.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section

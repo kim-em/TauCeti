@@ -14,104 +14,117 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.Algebra.Lie.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-adjoint Lie algebras
 
 A basis identifies matrices skew-adjoint for the Gram matrix of a bilinear form with
 endomorphisms skew-adjoint for the form itself. This file packages that identification as
-`TauCeti.skewAdjointLieEquivOfBasis`.
+{forward}`TauCeti.skewAdjointLieEquivOfBasis`.
 
 ## The adjoint action of a Lie algebra carrying an invariant bilinear form
 
-A bilinear form `B` on a Lie algebra `L` is *invariant* when `B ⁅x, y⁆ z = -B y ⁅x, z⁆`
-(`LinearMap.BilinForm.lieInvariant`). Read with `x` fixed, that equation says exactly that the
-endomorphism `ad x` is skew-adjoint for `B`: invariance of a form and skew-adjointness of the
-adjoint action are the same statement, transposed. So a Lie algebra with an invariant form maps to
-the Lie algebra of skew-adjoint endomorphisms of that form, by `x ↦ ad x`, and the map is a
-homomorphism because `ad` already is.
+A bilinear form $`B` on a Lie algebra $`L` is _invariant_ when $`B([x, y], z) = -B(y, [x, z])`
+({name}`LinearMap.BilinForm.lieInvariant`). Read with $`x` fixed, that equation says exactly that
+the endomorphism $`\operatorname{ad}(x)` is skew-adjoint for $`B`: invariance of a form and
+skew-adjointness of the adjoint action are the same statement, transposed. So a Lie algebra with an
+invariant form maps to the Lie algebra of skew-adjoint endomorphisms of that form, by
+$`x \mapsto ad x`, and the map is a homomorphism because {name}`LieAlgebra.ad` already is.
 
-This file builds that homomorphism, `TauCeti.LieAlgebra.adSkewAdjoint`, against
-`skewAdjointLieSubalgebra` — Mathlib's `𝔰𝔬` of a bilinear form — and identifies the kernel of its
-polar-form specialization `TauCeti.LieAlgebra.adjointSO` with the centre. The two names differ only
-in their codomain: `adSkewAdjoint` lands in the skew-adjoint endomorphisms of `B` itself, while
-`adjointSO` lands in those of the polar form. The form the latter targets is not `B` itself but the
-polar form of the quadratic form `x ↦ B x x`, which is `B + B.flip`; that is the shape a Clifford
-algebra consumes, since the Clifford relation `ι v * ι v = Q v` polarizes to
-`polar Q`. For symmetric `B` the polar form is `2 • B`; skew-adjointness for `B` always implies
-skew-adjointness for `2 • B`, and the two conditions agree when `2` is invertible in `R`, but not in
-general. Stating the codomain against `QuadraticMap.polarBilin` avoids a factor of two travelling
-with every later use.
+This file builds that homomorphism, {forward}`TauCeti.LieAlgebra.adSkewAdjoint`, against
+{name}`skewAdjointLieSubalgebra` — Mathlib's $`\mathfrak{so}` of a bilinear form — and identifies
+the kernel of its polar-form specialization {forward}`TauCeti.LieAlgebra.adjointSO` with the centre.
+The two names differ only in their codomain:
+{forward (full := TauCeti.LieAlgebra.adSkewAdjoint)}`adSkewAdjoint` lands in the skew-adjoint
+endomorphisms of $`B` itself, while {forward (full := TauCeti.LieAlgebra.adjointSO)}`adjointSO`
+lands in those of the polar form. The form the latter targets is not $`B` itself but the polar form
+of the quadratic form $`x \mapsto B x x`, which is $`B` plus {name}`LinearMap.flip` of $`B`; that is
+the shape a Clifford algebra consumes, since the Clifford relation $`\iota(v) \cdot \iota(v) = Q(v)`
+polarizes to $`\operatorname{polar}(Q)`. For symmetric $`B` the polar form is $`2 \cdot B`;
+skew-adjointness for $`B` always implies skew-adjointness for $`2 \cdot B`, and the two conditions
+agree when $`2` is invertible in $`R`, but not in general. Stating the codomain against
+{name}`QuadraticMap.polarBilin` avoids a factor of two travelling with every later use.
 
 The motivating instance is the Killing form of a Lie algebra, whose quadratic form is
-`TauCeti.LieAlgebra.killingQuadraticForm`. It is invariant (`LieModule.traceForm_lieInvariant`) and
-symmetric, so `ad` maps `L` into the skew-adjoint endomorphisms of the polar form `2 • κ`; when `L`
-is Killing-semisimple and `2` is invertible
-the form is moreover nondegenerate, which is the hypothesis under which the skew-adjoint
-endomorphisms are the quadratic elements of the Clifford algebra `Cliff(L, κ)`
-(`CliffordAlgebra.soEquivQuadratic`). Composing the two is the adjoint quadratic lift
-`L → Cliff(L, κ)` whose left-regular action is the subject of Kostant's isotypy theorem; that
-composite is not built here.
+{forward}`TauCeti.LieAlgebra.killingQuadraticForm`. It is invariant
+({name}`LieModule.traceForm_lieInvariant`) and symmetric, so {name}`LieAlgebra.ad` maps $`L` into
+the skew-adjoint endomorphisms of the polar form $`2 \cdot \kappa`; when $`L` is Killing-semisimple
+and $`2` is invertible the form is moreover nondegenerate, which is the hypothesis under which the
+skew-adjoint endomorphisms are the quadratic elements of the Clifford algebra
+$`\operatorname{Cliff}(L, \kappa)`
+({name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Realization")}`CliffordAlgebra.soEquivQuadratic`).
+Composing the two is the adjoint quadratic lift $`L \to \operatorname{Cliff}(L, \kappa)` whose
+left-regular action is the subject of Kostant's isotypy theorem; that composite is not built here.
 
 ## Main definitions
 
-* `TauCeti.skewAdjointLieEquivOfBasis`: the basis transport from skew-adjoint matrices to
+* {forward}`TauCeti.skewAdjointLieEquivOfBasis`: the basis transport from skew-adjoint matrices to
   skew-adjoint endomorphisms.
-* `TauCeti.LieAlgebra.adSkewAdjoint`: the adjoint action of a Lie algebra carrying an invariant
-  bilinear form `B`, as a Lie algebra homomorphism into the skew-adjoint endomorphisms of `B`.
-* `TauCeti.LieAlgebra.adjointSO`: the same map read into the skew-adjoint endomorphisms of the
-  polar form.
-* `TauCeti.LieAlgebra.killingQuadraticForm`: the Killing form read as a quadratic form.
+* {forward}`TauCeti.LieAlgebra.adSkewAdjoint`: the adjoint action of a Lie algebra carrying an
+  invariant bilinear form $`B`, as a Lie algebra homomorphism into the skew-adjoint endomorphisms of
+  $`B`.
+* {forward}`TauCeti.LieAlgebra.adjointSO`: the same map read into the skew-adjoint endomorphisms of
+  the polar form.
+* {forward}`TauCeti.LieAlgebra.killingQuadraticForm`: the Killing form read as a quadratic form.
 
 ## Main results
 
-* `TauCeti.mem_skewAdjointMatricesLieSubalgebra_toMatrix_iff`: matrix skew-adjointness for a Gram
-  matrix is equivalent to basis-free skew-adjointness.
-* `TauCeti.mem_skewAdjointMatricesLieSubalgebra_iff_transposeConj_eq_neg`: for invertible `J`,
-  membership in `skewAdjointMatricesLieSubalgebra J` is `J.transposeConj A = -A`, that is,
-  `J⁻¹ * Aᵀ * J = -A`.
-* `skewAdjointLieSubalgebra.apply_left`: a skew-adjoint endomorphism moves across its
-  form with a sign change, `B (A u) w = -B u (A w)`.
-* `skewAdjointLieSubalgebra.exists_apply_self_ne_zero`: a nonzero skew-adjoint endomorphism
+* {forward}`TauCeti.mem_skewAdjointMatricesLieSubalgebra_toMatrix_iff`: matrix skew-adjointness for
+  a Gram matrix is equivalent to basis-free skew-adjointness.
+* {forward}`TauCeti.mem_skewAdjointMatricesLieSubalgebra_iff_transposeConj_eq_neg`: for invertible
+  $`J`, membership in $`\operatorname{skewAdjointMatricesLieSubalgebra}(J)` is
+  {name}`Matrix.transposeConj` of $`J` applied to $`A` equal to $`-A`, that is,
+  $`J^{-1} \cdot A^T \cdot J = -A`.
+* {forward}`skewAdjointLieSubalgebra.apply_left`: a skew-adjoint endomorphism moves across its
+  form with a sign change, $`B(A(u), w) = -B(u, A(w))`.
+* {forward}`skewAdjointLieSubalgebra.exists_apply_self_ne_zero`: a nonzero skew-adjoint endomorphism
   of a nondegenerate alternating form has a nonzero diagonal pairing when two is regular.
-* `skewAdjointLieSubalgebra.eq_zero_of_isSelfAdjoint`: an endomorphism skew-adjoint and
+* {forward}`skewAdjointLieSubalgebra.eq_zero_of_isSelfAdjoint`: an endomorphism skew-adjoint and
   self-adjoint for a left-separating form vanishes.
-* `TauCeti.LieAlgebra.ad_mem_skewAdjointSubmodule`: invariance of a form is skew-adjointness of the
-  adjoint action.
-* `TauCeti.LieAlgebra.ker_adSkewAdjoint`: the kernel of `adSkewAdjoint` is the centre, so the map is
+* {forward}`TauCeti.LieAlgebra.ad_mem_skewAdjointSubmodule`: invariance of a form is
+  skew-adjointness of the adjoint action.
+* {forward}`TauCeti.LieAlgebra.ker_adSkewAdjoint`: the kernel of
+  {forward (full := TauCeti.LieAlgebra.adSkewAdjoint)}`adSkewAdjoint` is the centre, so the map is
   injective exactly when the centre is trivial
-  (`TauCeti.LieAlgebra.adSkewAdjoint_injective_iff`); the same for the polar-form and Killing
-  specializations (`TauCeti.LieAlgebra.ker_adjointSO`, `TauCeti.LieAlgebra.ker_killingAdjointSO`).
-* `TauCeti.LieAlgebra.polarBilin_killingQuadraticForm` and
-  `TauCeti.LieAlgebra.polar_killingQuadraticForm`: the polar form of the Killing quadratic
-  form is `2 • killingForm`.
-* `TauCeti.LieAlgebra.associated_killingQuadraticForm`: over a ring in which `2` is invertible, the
-  associated bilinear form of the Killing quadratic form is `killingForm`.
-* `TauCeti.LieAlgebra.killingQuadraticForm_nondegenerate`: over a ring in which `2` is invertible,
-  the Killing quadratic form of a Killing-semisimple Lie algebra is nondegenerate.
-* `Module.Basis.dualBasis_polarBilin_killingQuadraticForm_apply`: the basis dual for the polar form
-  is half the Killing-dual basis.
+  ({forward}`TauCeti.LieAlgebra.adSkewAdjoint_injective_iff`); the same for the polar-form and
+  Killing specializations ({forward}`TauCeti.LieAlgebra.ker_adjointSO`,
+  {forward}`TauCeti.LieAlgebra.ker_killingAdjointSO`).
+* {forward}`TauCeti.LieAlgebra.polarBilin_killingQuadraticForm` and
+  {forward}`TauCeti.LieAlgebra.polar_killingQuadraticForm`: the polar form of the Killing quadratic
+  form is {lean}`2 • killingForm`.
+* {forward}`TauCeti.LieAlgebra.associated_killingQuadraticForm`: over a ring in which $`2` is
+  invertible, the associated bilinear form of the Killing quadratic form is {name}`killingForm`.
+* {forward}`TauCeti.LieAlgebra.killingQuadraticForm_nondegenerate`: over a ring in which $`2` is
+  invertible, the Killing quadratic form of a Killing-semisimple Lie algebra is nondegenerate.
+* {forward}`Module.Basis.dualBasis_polarBilin_killingQuadraticForm_apply`: the basis dual for the
+  polar form is half the Killing-dual basis.
 
 ## Implementation notes
 
-`adjointSO` assumes neither that `B` is symmetric nor that the scalars form a field: invariance of
-`B` already forces invariance of `B.flip` (`LinearMap.BilinForm.lieInvariant_flip`), hence of the
-polar form `B + B.flip`, and the argument is a rearrangement of the invariance equation valid over
-any commutative ring. Symmetry is used only where it genuinely bites, in
-`polarBilin_killingQuadraticForm`, which is stated for the Killing form rather than hypothesised.
-Carrying an unused hypothesis on a `def` would in any case be rejected by the `unusedArguments`
-linter.
+{forward (full := TauCeti.LieAlgebra.adjointSO)}`adjointSO` assumes neither that $`B` is symmetric
+nor that the scalars form a field: invariance of $`B` already forces invariance of
+$`(x, y) \mapsto B(y, x)` ({name}`LinearMap.BilinForm.lieInvariant_flip`), hence of the polar form
+$`B` plus {name}`LinearMap.flip` of $`B`, and the argument is a rearrangement of the invariance
+equation valid over any commutative ring. Symmetry is used only where it genuinely bites, in
+{forward (full := TauCeti.LieAlgebra.polarBilin_killingQuadraticForm)}`polarBilin_killingQuadraticForm`,
+which is stated for the Killing form rather than hypothesised. Carrying an unused hypothesis on a
+definition would in any case be rejected by the
+{name (full := Batteries.Linter.unusedArguments)}`unusedArguments` linter.
 
 The polar form and nondegeneracy of the Killing quadratic form are the general facts
-`LinearMap.BilinMap.polarBilin_toQuadraticMap_of_flip` and
-`LinearMap.BilinForm.Nondegenerate.toQuadraticMap` of
-`TauCeti/LinearAlgebra/QuadraticForm/Radical.lean` applied to the Killing form, which is symmetric;
-nothing in either argument is about the Killing form.
+{name}`LinearMap.BilinMap.polarBilin_toQuadraticMap_of_flip` and
+{name}`LinearMap.BilinForm.Nondegenerate.toQuadraticMap` of
+{module}`TauCeti.LinearAlgebra.QuadraticForm.Radical` applied to the Killing form, which is
+symmetric; nothing in either argument is about the Killing form.
 
 The stability of invariance under flipping and addition is a statement about a form on any Lie
-module `M` over `L`, the generality in which Mathlib defines `lieInvariant`, and is stated that way
-here; only from `ad_mem_skewAdjointSubmodule` on, where the adjoint action enters, is the module
-`L` itself.
+module $`M` over $`L`, the generality in which Mathlib defines
+{name (full := LinearMap.BilinForm.lieInvariant)}`lieInvariant`, and is stated that way here; only
+from {forward (full := TauCeti.LieAlgebra.ad_mem_skewAdjointSubmodule)}`ad_mem_skewAdjointSubmodule`
+on, where the adjoint action enters, is the module $`L` itself.
 -/
 
 public section
@@ -178,8 +191,10 @@ theorem coe_skewAdjointLieEquivOfBasis_apply (b : Module.Basis n R M) (B : Bilin
 end Basis
 
 open Matrix in
-/-- For an invertible `J`, a matrix lies in the Lie algebra of matrices skew-adjoint for `J`
-exactly when `J.transposeConj A = -A`, that is, `J⁻¹ * Aᵀ * J = -A`. -/
+/-- For an invertible {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`, a matrix
+lies in the Lie algebra of matrices skew-adjoint for
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` exactly when
+{lean}`J.transposeConj A = -A`, that is, $`J^{-1} \cdot A^T \cdot J = -A`. -/
 theorem mem_skewAdjointMatricesLieSubalgebra_iff_transposeConj_eq_neg {R : Type u}
     [CommRing R] {n : Type w} [Fintype n] [DecidableEq n] {J A : Matrix n n R} (hJ : IsUnit J) :
     A ∈ skewAdjointMatricesLieSubalgebra J ↔ J.transposeConj A = -A := by
@@ -196,7 +211,7 @@ theorem skewAdjointLieSubalgebra_toSubmodule {R M : Type*} [CommRing R] [AddComm
     (skewAdjointLieSubalgebra B).toSubmodule = B.skewAdjointSubmodule := (rfl)
 
 /-- A skew-adjoint endomorphism moves across its bilinear form with a sign change:
-`B (A u) w = -B u (A w)`. -/
+$`B(A(u), w) = -B(u, A(w))`. -/
 theorem skewAdjointLieSubalgebra.apply_left {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] {B : BilinForm R M} (A : skewAdjointLieSubalgebra B) (u w : M) :
     B ((A : Module.End R M) u) w = -B u ((A : Module.End R M) w) := by
@@ -224,7 +239,7 @@ theorem skewAdjointLieSubalgebra.exists_apply_self_ne_zero {R M : Type*} [CommRi
   simp [LinearMap.BilinForm.compLeft_apply]
 
 /-- An endomorphism both skew-adjoint and self-adjoint for a left-separating bilinear form
-vanishes, over a ring without zero divisors in which `2 ≠ 0`. -/
+vanishes, over a ring without zero divisors in which $`2 \ne 0`. -/
 theorem skewAdjointLieSubalgebra.eq_zero_of_isSelfAdjoint {R M : Type*} [CommRing R]
     [NoZeroDivisors R] [NeZero (2 : R)] [AddCommGroup M] [Module R M] {B : BilinForm R M}
     (hB : B.SeparatingLeft) (A : skewAdjointLieSubalgebra B)
@@ -251,8 +266,8 @@ theorem lieInvariant_add (hB : B.lieInvariant L) (hC : C.lieInvariant L) :
   simp only [LinearMap.add_apply, hB x y z, hC x y z, neg_add]
 
 omit [LieAlgebra R L] in
-/-- The polar form of the quadratic form `y ↦ B y y` of an invariant `B` is again invariant: it is
-`B + B.flip`, and both summands are. -/
+/-- The polar form of the quadratic form $`y \mapsto B y y` of an invariant {lean}`B` is again
+invariant: it is {lean}`B + B.flip`, and both summands are. -/
 theorem lieInvariant_polarBilin (hB : B.lieInvariant L) :
     LinearMap.BilinForm.lieInvariant L
       (QuadraticMap.polarBilin (LinearMap.BilinMap.toQuadraticMap B)) := by
@@ -265,8 +280,9 @@ section SkewAdjoint
 
 variable {B : BilinForm R L}
 
-/-- **Invariance is skew-adjointness of the adjoint action.** The invariance equation
-`B ⁅x, y⁆ z = -B y ⁅x, z⁆`, read with `x` held fixed, says that `ad x` is skew-adjoint for `B`. -/
+/-- *Invariance is skew-adjointness of the adjoint action.* The invariance equation
+$`B([x, y], z) = -B(y, [x, z])`, read with {lean}`x` held fixed, says that $`\operatorname{ad}(x)`
+is skew-adjoint for {lean}`B`. -/
 theorem ad_mem_skewAdjointSubmodule (hB : B.lieInvariant L) (x : L) :
     _root_.LieAlgebra.ad R L x ∈ B.skewAdjointSubmodule := by
   rw [LinearMap.mem_skewAdjointSubmodule]
@@ -278,8 +294,10 @@ end SkewAdjoint
 
 section AdjointSO
 
-/-- **The adjoint homomorphism** `ad : L →ₗ⁅R⁆ 𝔰𝔬(L, B)` of a Lie algebra carrying an invariant
-bilinear form `B`: `ad x` is skew-adjoint for `B`, and `ad` is a Lie algebra homomorphism. -/
+/-- *The adjoint homomorphism* $`\operatorname{ad} : L \to \mathfrak{so}(L, B)`, a term of
+{lean}`L →ₗ⁅R⁆ skewAdjointLieSubalgebra B`, of a Lie algebra carrying an invariant
+bilinear form {lean}`B`: $`\operatorname{ad}(x)` is skew-adjoint for {lean}`B`, and
+{name}`LieAlgebra.ad` is a Lie algebra homomorphism. -/
 def adSkewAdjoint (B : BilinForm R L) (hB : B.lieInvariant L) :
     L →ₗ⁅R⁆ skewAdjointLieSubalgebra B where
   toFun x := ⟨_root_.LieAlgebra.ad R L x, ad_mem_skewAdjointSubmodule hB x⟩
@@ -287,13 +305,14 @@ def adSkewAdjoint (B : BilinForm R L) (hB : B.lieInvariant L) :
   map_smul' r x := by ext z; simp
   map_lie' {x y} := by ext z; simp
 
-/-- `adSkewAdjoint` is `ad` with its codomain restricted: as an endomorphism of `L` it is `ad x`. -/
+/-- {name}`adSkewAdjoint` is {name}`LieAlgebra.ad` with its codomain restricted: as an endomorphism
+of {lean}`L` it is $`\operatorname{ad}(x)`. -/
 @[simp]
 theorem coe_adSkewAdjoint (B : BilinForm R L) (hB : B.lieInvariant L) (x : L) :
     (adSkewAdjoint B hB x : Module.End R L) = _root_.LieAlgebra.ad R L x := (rfl)
 
-/-- The kernel of the adjoint homomorphism is the centre, since `adSkewAdjoint` is `ad` with its
-codomain restricted. -/
+/-- The kernel of the adjoint homomorphism is the centre, since {name}`adSkewAdjoint` is
+{name}`LieAlgebra.ad` with its codomain restricted. -/
 @[simp]
 theorem ker_adSkewAdjoint (B : BilinForm R L) (hB : B.lieInvariant L) :
     (adSkewAdjoint B hB).ker = _root_.LieAlgebra.center R L := by
@@ -302,15 +321,15 @@ theorem ker_adSkewAdjoint (B : BilinForm R L) (hB : B.lieInvariant L) :
   ext x
   simp only [LieHom.mem_ker, ← ZeroMemClass.coe_eq_zero, coe_adSkewAdjoint]
 
-/-- The adjoint homomorphism is injective exactly when the centre of `L` is trivial. -/
+/-- The adjoint homomorphism is injective exactly when the centre of {lean}`L` is trivial. -/
 theorem adSkewAdjoint_injective_iff (B : BilinForm R L) (hB : B.lieInvariant L) :
     Function.Injective (adSkewAdjoint B hB) ↔ _root_.LieAlgebra.center R L = ⊥ := by
   rw [← LieHom.ker_eq_bot, ker_adSkewAdjoint]
 
-/-- The adjoint homomorphism read into the skew-adjoint endomorphisms of the *polar* form of
-`x ↦ B x x`, which is `B + B.flip`, and is `2 • B` for symmetric `B`. Skew-adjointness for `B`
-implies skew-adjointness for the polar form, the converse needing `2` to be cancellable; the polar
-form is what the Clifford algebra of `B` sees. -/
+/-- The adjoint homomorphism read into the skew-adjoint endomorphisms of the _polar_ form of
+$`x \mapsto B x x`, which is {lean}`B + B.flip`, and is $`2 \cdot B` for symmetric {lean}`B`.
+Skew-adjointness for {lean}`B` implies skew-adjointness for the polar form, the converse needing
+$`2` to be cancellable; the polar form is what the Clifford algebra of {lean}`B` sees. -/
 def adjointSO (B : BilinForm R L) (hB : B.lieInvariant L) :
     L →ₗ⁅R⁆ skewAdjointLieSubalgebra
       (QuadraticMap.polarBilin (LinearMap.BilinMap.toQuadraticMap B)) :=
@@ -318,24 +337,25 @@ def adjointSO (B : BilinForm R L) (hB : B.lieInvariant L) :
 
 variable (B : BilinForm R L) (hB : B.lieInvariant L)
 
-/-- The polar-form specialization is again `ad` with its codomain restricted. -/
+/-- The polar-form specialization is again {name}`LieAlgebra.ad` with its codomain restricted. -/
 @[simp]
 theorem coe_adjointSO (x : L) :
     (adjointSO B hB x : Module.End R L) = _root_.LieAlgebra.ad R L x :=
   coe_adSkewAdjoint _ (lieInvariant_polarBilin hB) x
 
-/-- The polar-form specialization acts by the bracket. It is not `@[simp]`, since `coe_adjointSO`
-together with `LieAlgebra.ad_apply` already rewrites the left-hand side. -/
+/-- The polar-form specialization acts by the bracket. It is not {attr}`@[simp]`, since
+{name}`coe_adjointSO` together with {name}`LieAlgebra.ad_apply` already rewrites the left-hand side.
+-/
 theorem adjointSO_apply (x y : L) : (adjointSO B hB x : Module.End R L) y = ⁅x, y⁆ := by
   rw [coe_adjointSO, _root_.LieAlgebra.ad_apply]
 
-/-- The kernel of the adjoint homomorphism is the centre, since `adjointSO` is `ad` with its
-codomain restricted. -/
+/-- The kernel of the adjoint homomorphism is the centre, since {name}`adjointSO` is
+{name}`LieAlgebra.ad` with its codomain restricted. -/
 @[simp]
 theorem ker_adjointSO : (adjointSO B hB).ker = _root_.LieAlgebra.center R L :=
   ker_adSkewAdjoint _ (lieInvariant_polarBilin hB)
 
-/-- The adjoint homomorphism is injective exactly when the centre of `L` is trivial. -/
+/-- The adjoint homomorphism is injective exactly when the centre of {lean}`L` is trivial. -/
 theorem adjointSO_injective_iff :
     Function.Injective (adjointSO B hB) ↔ _root_.LieAlgebra.center R L = ⊥ :=
   adSkewAdjoint_injective_iff _ (lieInvariant_polarBilin hB)
@@ -346,28 +366,29 @@ section Killing
 
 variable (R L)
 
-/-- **The Killing quadratic form** `x ↦ κ(x, x)` of a Lie algebra. This is the form whose Clifford
-algebra carries Kostant's isotypic left-regular module; it is nondegenerate whenever `L` is
-Killing-semisimple and `2` is invertible in `R` (`killingQuadraticForm_nondegenerate`). -/
+/-- *The Killing quadratic form* $`x \mapsto \kappa(x, x)` of a Lie algebra. This is the form whose
+Clifford algebra carries Kostant's isotypic left-regular module; it is nondegenerate whenever
+{lean}`L` is Killing-semisimple and $`2` is invertible in {lean}`R`
+({forward}`killingQuadraticForm_nondegenerate`). -/
 noncomputable def killingQuadraticForm : QuadraticForm R L :=
   LinearMap.BilinMap.toQuadraticMap (killingForm R L)
 
-/-- The Killing quadratic form evaluates at `x` to `κ(x, x)`. -/
+/-- The Killing quadratic form evaluates at {lean}`x` to $`\kappa(x, x)`. -/
 @[simp]
 theorem killingQuadraticForm_apply (x : L) :
     killingQuadraticForm R L x = killingForm R L x x :=
   LinearMap.BilinMap.toQuadraticMap_apply _ x
 
-/-- The polar form of the Killing quadratic form is `2 • κ`: here the symmetry of the Killing form
-does the work, collapsing `κ + κ.flip`. -/
+/-- The polar form of the Killing quadratic form is $`2 \cdot \kappa`: here the symmetry of the
+Killing form does the work, collapsing $`\kappa` plus {name}`LinearMap.flip` of $`\kappa`. -/
 @[simp]
 theorem polarBilin_killingQuadraticForm :
     QuadraticMap.polarBilin (killingQuadraticForm R L) = (2 : R) • killingForm R L := by
   rw [killingQuadraticForm]
   exact LinearMap.BilinMap.polarBilin_toQuadraticMap_of_flip (LieModule.traceForm_flip R L L)
 
-/-- The pointwise form of `polarBilin_killingQuadraticForm`: the polar form of the Killing quadratic
-form at `x` and `y` is `2 * κ(x, y)`. -/
+/-- The pointwise form of {name}`polarBilin_killingQuadraticForm`: the polar form of the Killing
+quadratic form at {lean}`x` and {lean}`y` is $`2 \cdot \kappa(x, y)`. -/
 @[simp]
 theorem polar_killingQuadraticForm (x y : L) :
     QuadraticMap.polar (killingQuadraticForm R L) x y = 2 * killingForm R L x y := by
@@ -383,8 +404,9 @@ theorem associated_killingQuadraticForm [Invertible (2 : R)] :
   exact QuadraticMap.associated_left_inverse R (LieModule.traceForm_comm R L L)
 
 /-- The Killing quadratic form is nondegenerate for a Killing-semisimple Lie algebra over a ring in
-which `2` is invertible. Both hypotheses are needed: `IsKilling` is nondegeneracy of `κ` itself, and
-without an invertible `2` the polar form of a quadratic form is a weaker invariant than the form. -/
+which $`2` is invertible. Both hypotheses are needed:
+{name (full := LieAlgebra.IsKilling)}`IsKilling` is nondegeneracy of $`\kappa` itself, and without
+an invertible $`2` the polar form of a quadratic form is a weaker invariant than the form. -/
 theorem killingQuadraticForm_nondegenerate [Invertible (2 : R)] [_root_.LieAlgebra.IsKilling R L] :
     (killingQuadraticForm R L).Nondegenerate := by
   rw [killingQuadraticForm]
@@ -392,14 +414,14 @@ theorem killingQuadraticForm_nondegenerate [Invertible (2 : R)] [_root_.LieAlgeb
     (_root_.LieAlgebra.IsKilling.killingForm_nondegenerate R L) (LieModule.traceForm_flip R L L)
 
 /-- The adjoint homomorphism of a Lie algebra into the skew-adjoint endomorphisms of the polar form
-`2 • κ` of its Killing quadratic form (`polarBilin_killingQuadraticForm`). This is the homomorphism
-whose composite with the quadratic realization inside `Cliff(L, κ)` is the adjoint quadratic lift of
-Kostant's theorem. -/
+$`2 \cdot \kappa` of its Killing quadratic form ({name}`polarBilin_killingQuadraticForm`). This is
+the homomorphism whose composite with the quadratic realization inside
+$`\operatorname{Cliff}(L, \kappa)` is the adjoint quadratic lift of Kostant's theorem. -/
 noncomputable def killingAdjointSO :
     L →ₗ⁅R⁆ skewAdjointLieSubalgebra (QuadraticMap.polarBilin (killingQuadraticForm R L)) :=
   adjointSO (killingForm R L) (LieModule.traceForm_lieInvariant R L L)
 
-/-- The Killing specialization is again `ad` with its codomain restricted. -/
+/-- The Killing specialization is again {name}`LieAlgebra.ad` with its codomain restricted. -/
 @[simp]
 theorem coe_killingAdjointSO (x : L) :
     (killingAdjointSO R L x : Module.End R L) = _root_.LieAlgebra.ad R L x :=
@@ -411,7 +433,8 @@ theorem ker_killingAdjointSO :
     (killingAdjointSO R L).ker = _root_.LieAlgebra.center R L :=
   ker_adjointSO (killingForm R L) (LieModule.traceForm_lieInvariant R L L)
 
-/-- The Killing adjoint homomorphism is injective exactly when the centre of `L` is trivial. -/
+/-- The Killing adjoint homomorphism is injective exactly when the centre of {lean}`L` is trivial.
+-/
 theorem killingAdjointSO_injective_iff :
     Function.Injective (killingAdjointSO R L) ↔ _root_.LieAlgebra.center R L = ⊥ :=
   adjointSO_injective_iff (killingForm R L) (LieModule.traceForm_lieInvariant R L L)
@@ -426,8 +449,8 @@ namespace Module.Basis
 
 variable {K : Type u} [Field K] [Invertible (2 : K)]
 
-/-- The basis dual to `b` for the polar form of the Killing quadratic form is half the
-Killing-dual basis. The factor records that this polar form is `2 • killingForm K L`. -/
+/-- The basis dual to {lean}`b` for the polar form of the Killing quadratic form is half the
+Killing-dual basis. The factor records that this polar form is {lean}`2 • killingForm K L`. -/
 @[simp]
 theorem dualBasis_polarBilin_killingQuadraticForm_apply {ι : Type w} [Finite ι]
     [DecidableEq ι] {L : Type v} [LieRing L] [LieAlgebra K L]

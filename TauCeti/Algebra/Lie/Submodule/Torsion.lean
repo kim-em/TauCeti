@@ -8,30 +8,34 @@ module
 public import Mathlib.Algebra.Lie.Quotient
 public import Mathlib.Algebra.Lie.Semisimple.Defs
 public import Mathlib.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion Lie submodule
 
-The torsion submodule `Submodule.torsion R M` of a Lie module `M` over a commutative ring `R`, the
-elements killed by a non-zero-divisor of `R`, is stable under the Lie action because
-`a • ⁅x, m⁆ = ⁅x, a • m⁆`. This file packages it as a Lie submodule and records the facts that
-cannot be read off from `Submodule.torsion` downstream: the Lie submodule and the quotient by it
-are indexed by `LieSubmodule`, not by its carrier.
+The torsion submodule {name}`Submodule.torsion` $`R` $`M` of a Lie module $`M` over a commutative
+ring $`R`, the elements killed by a non-zero-divisor of $`R`, is stable under the Lie action because
+$`a \cdot [x, m] = [x, a \cdot m]`. This file packages it as a Lie submodule and records the facts
+that cannot be read off from {name}`Submodule.torsion` downstream: the Lie submodule and the
+quotient by it are indexed by {name}`LieSubmodule`, not by its carrier.
 
 ## Main definitions
 
-* `LieSubmodule.torsion`: the torsion submodule of a Lie module, as a Lie submodule.
+* {forward}`LieSubmodule.torsion`: the torsion submodule of a Lie module, as a Lie submodule.
 
 ## Main results
 
-* `LieSubmodule.torsion_eq_bot_iff` and `LieSubmodule.torsion_eq_top_iff`: the torsion Lie
-  submodule is trivial exactly when the module is torsion-free, and everything exactly when the
-  module is torsion. Neither needs `R` to be a domain.
-* `LieSubmodule.torsion_isTorsion` and `LieSubmodule.torsion_quotient`: the torsion Lie submodule is
-  a torsion module, and the quotient by it is torsion-free, so
-  `Module.IsTorsionFree R (M ⧸ LieSubmodule.torsion R L M)` is an instance.
-* `TauCeti.isTorsion_or_isTorsionFree_of_isIrreducible`: an irreducible Lie module is either
-  torsion or torsion-free.
+* {forward}`LieSubmodule.torsion_eq_bot_iff` and {forward}`LieSubmodule.torsion_eq_top_iff`: the
+  torsion Lie submodule is trivial exactly when the module is torsion-free, and everything exactly
+  when the module is torsion. Neither needs $`R` to be a domain.
+* {forward}`LieSubmodule.torsion_isTorsion` and {forward}`LieSubmodule.torsion_quotient`: the
+  torsion Lie submodule is a torsion module, and the quotient by it is torsion-free, so
+  {name}`Module.IsTorsionFree` holds for that quotient as the instance
+  {forward}`LieSubmodule.instIsTorsionFreeQuotientTorsion`.
+* {forward}`TauCeti.isTorsion_or_isTorsionFree_of_isIrreducible`: an irreducible Lie module is
+  either torsion or torsion-free.
 -/
 
 public section
@@ -42,9 +46,9 @@ variable {R L M : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
 variable (R L M) in
-/-- The **torsion Lie submodule** of a Lie module: the torsion submodule `Submodule.torsion R M`
-of the elements killed by a non-zero-divisor of `R`, which is stable under the Lie action because
-`a • ⁅x, m⁆ = ⁅x, a • m⁆`. -/
+/-- The *torsion Lie submodule* of a Lie module: the torsion submodule {lean}`Submodule.torsion R M`
+of the elements killed by a non-zero-divisor of {lean}`R`, which is stable under the Lie action
+because $`a \cdot [x, m] = [x, a \cdot m]`. -/
 def torsion : LieSubmodule R L M :=
   { Submodule.torsion R M with
     lie_mem := fun {x m} hm ↦ by
@@ -62,7 +66,7 @@ theorem mem_torsion_iff (m : M) : m ∈ torsion R L M ↔ ∃ a : nonZeroDivisor
 
 /-- The torsion Lie submodule is trivial exactly when the module is torsion-free. This holds over
 any commutative ring: the non-zero-divisors defining the torsion are exactly the regular elements
-defining torsion-freeness, so unlike `Submodule.isTorsionFree_iff_torsion_eq_bot` no domain
+defining torsion-freeness, so unlike {name}`Submodule.isTorsionFree_iff_torsion_eq_bot` no domain
 hypothesis is needed. -/
 theorem torsion_eq_bot_iff : torsion R L M = ⊥ ↔ Module.IsTorsionFree R M := by
   rw [eq_bot_iff]
@@ -107,7 +111,7 @@ namespace TauCeti
 variable (R L M : Type*) [CommRing R] [LieRing L] [LieAlgebra R L]
 variable [AddCommGroup M] [Module R M] [LieRingModule L M] [LieModule R L M]
 
-/-- **An irreducible Lie module is torsion or torsion-free.** -/
+/-- *An irreducible Lie module is torsion or torsion-free.* -/
 theorem isTorsion_or_isTorsionFree_of_isIrreducible [LieModule.IsIrreducible R L M] :
     Module.IsTorsion R M ∨ Module.IsTorsionFree R M := by
   rcases IsSimpleOrder.eq_bot_or_eq_top (LieSubmodule.torsion R L M) with hbot | htop

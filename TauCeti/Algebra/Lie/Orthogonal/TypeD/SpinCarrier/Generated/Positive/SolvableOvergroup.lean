@@ -15,6 +15,8 @@ import TauCeti.Algebra.Coalgebra.Subcomodule.Coordinate
 import TauCeti.Algebra.Coalgebra.Subcomodule.Corestrict
 import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.Generated.Positive.StandardComodule
 
+set_option doc.verso true
+
 /-!
 # Solvable overgroups of the positive type-D spin subgroup
 
@@ -30,12 +32,14 @@ No identification with the pinned simply connected group scheme is used or prove
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, §§21 and 27.
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, §§21 and 27.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
 * The flag argument follows
-  `TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.SolvableOvergroup`.
-  Spin root moves use `exists_rootSubgroupPoints_inl_mulVec_single_sub`, and adjoint vanishing
-  uses `HopfIdeal.adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.Generated.Positive.SolvableOvergroup`. Spin
+  root moves use
+  {name (full := TauCeti.TypeDSpinCarrier.exists_rootSubgroupPoints_inl_mulVec_single_sub)}`exists_rootSubgroupPoints_inl_mulVec_single_sub`,
+  and adjoint vanishing uses
+  {name (full := TauCeti.HopfIdeal.adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom)}`HopfIdeal.adjointWeightSpace_eq_bot_of_weightTorusCoordinateBialgHom`.
 -/
 
 public section

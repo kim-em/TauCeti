@@ -7,74 +7,83 @@ module
 
 public import TauCeti.Algebra.Lie.Sl2.IntegralLattice
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Weyl.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl element of a standard `sl₂`-module
+# The Weyl element of a standard $`sl_2`-module
 
-The two ladder operators of `TauCeti.Sl2Std K n`, raising and lowering, are nilpotent, so over any
-commutative `ℚ`-algebra `K` they carry a Weyl element
+The two ladder operators of {forward_lean}`TauCeti.Sl2Std K n`, raising and lowering, are nilpotent,
+so over any commutative $`\mathbb{Q}`-algebra $`K` they carry a Weyl element
 
-```text
-n = exp e · exp (-f) · exp e
-```
+$$`n = \exp(e) \cdot \exp(-f) \cdot \exp(e)`
 
-in the unit group of `Module.End K (Sl2Std K n)`. This is Chevalley's
-`n_α = x_α(1) x_{-α}(-1) x_α(1)` in the rank-one representation `V(n)`. This file computes it.
+in the unit group of the endomorphism ring {name}`Module.End` of
+{forward_lean}`TauCeti.Sl2Std K n`. This is Chevalley's
+$`n_{\alpha} = x_{\alpha}(1) x_{-\alpha}(-1) x_{\alpha}(1)` in the rank-one representation $`V(n)`.
+This file computes it.
 
 On the coordinate basis it is the reflection of the weight string, decorated by a sign:
 
-```text
+```
 n · vᵢ = (-1) ^ (n - i) · v_{n - i}.
 ```
 
-The proof is two steps and uses no representation theory. Conjugation by `n` sends the raising
-operator to the negated lowering operator, so `n · v₀` is killed by the lowering operator and is
-therefore a multiple of the lowest weight vector `vₙ`; its `n`-th coordinate is read off the
+The proof is two steps and uses no representation theory. Conjugation by $`n` sends the raising
+operator to the negated lowering operator, so $`n \cdot v_0` is killed by the lowering operator and
+is therefore a multiple of the lowest weight vector $`v_n`; its $`n`-th coordinate is read off the
 exponential series, because the raising operator cannot contribute to that coordinate. That is the
-case `i = 0`. Conjugation by `n` in the other direction, sending the lowering operator to the
-negated raising operator, turns the string relation `f · vᵢ = (n - i) · vᵢ₊₁` into the induction
-step, the coefficient `n - i` being invertible in `ℚ` and hence in `K` while the string continues.
+case $`i = 0`. Conjugation by $`n` in the other direction, sending the lowering operator to the
+negated raising operator, turns the string relation $`f \cdot v_i = (n - i) \cdot v_{i+1}` into the
+induction step, the coefficient $`n - i` being invertible in $`\mathbb{Q}` and hence in $`K` while
+the string continues.
 
 Squaring the formula gives the relation the pinning of a Chevalley group asks for:
 
-```text
+```
 n ^ 2 = (-1) ^ n,
 ```
 
-the rank-one instance of `n_α ^ 2 = h_α(-1)`, since the torus element `h_α(-1)` acts on a weight
-vector of weight `μ` by `(-1) ^ μ(α^∨)` and the weights of `V(n)` are `n - 2i ≡ n (mod 2)`.
+the rank-one instance of $`n_{\alpha}^2 = h_{\alpha}(-1)`, since the torus element $`h_{\alpha}(-1)`
+acts on a weight vector of weight $`\mu` by $`(-1)^{\mu(\alpha^\vee)}` and the weights of $`V(n)`
+are $`n - 2i \equiv n(\operatorname{mod}(2))`.
 
-Both statements are integral, not merely rational. Over `K = ℚ` the Weyl element permutes the
-coordinate basis up to sign, so it preserves the coordinate lattice
-`TauCeti.Sl2Std.integralLattice n`. Its restriction is the existing
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeylRestrict`, whose square is `(-1) ^ n`; base changing
-it along `ℤ → A` gives the same relation for the existing `kostantWeylPoints` over *every*
-commutative ring `A`, including characteristics in which the factorials dividing the exponential
-series need not be invertible. This is the rank-one input the Chevalley--Demazure construction
-consumes, in the same form as the rank-one straightening formula and the rank-one admissible
-lattice.
+Both statements are integral, not merely rational. Over $`K = \mathbb{Q}` the Weyl element permutes
+the coordinate basis up to sign, so it preserves the coordinate lattice
+{forward_lean}`TauCeti.Sl2Std.integralLattice n`. Its restriction is the existing
+{name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylRestrict`, whose square is $`(-1)^n`; base
+changing it along $`\mathbb{Z} \to A` gives the same relation for the existing
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeylPoints)}`kostantWeylPoints` over
+_every_ commutative ring $`A`, including characteristics in which the factorials dividing the
+exponential series need not be invertible. This is the rank-one input the Chevalley--Demazure
+construction consumes, in the same form as the rank-one straightening formula and the rank-one
+admissible lattice.
 
 ## Main definitions
 
-* `TauCeti.Sl2Std.weylUnit`: the Weyl element of `V(n)`, a unit of `Module.End K (Sl2Std K n)`.
-The integral Weyl element is the existing
-`TauCeti.UniversalEnvelopingAlgebra.kostantWeylRestrict`, specialized to `V(n)` over `ℚ` and its
-coordinate lattice; its scalar extension is the existing `kostantWeylPoints`.
+* {forward}`TauCeti.Sl2Std.weylUnit`: the Weyl element of $`V(n)`, a unit of
+  the endomorphism ring {name}`Module.End` of {forward_lean}`TauCeti.Sl2Std K n`.
+  The integral Weyl element is the existing
+  {name}`TauCeti.UniversalEnvelopingAlgebra.kostantWeylRestrict`, specialized to $`V(n)` over
+  $`\mathbb{Q}` and its coordinate lattice; its scalar extension is the existing
+  {name (full := TauCeti.UniversalEnvelopingAlgebra.kostantWeylPoints)}`kostantWeylPoints`.
 
 ## Main results
 
-* `TauCeti.Sl2Std.weylUnit_apply_basis`: `n · vᵢ = (-1) ^ (n - i) · v_{n - i}`, with the matrix
-  form `TauCeti.Sl2Std.weylUnit_apply_apply` in coordinates.
-* `TauCeti.Sl2Std.coe_weylUnit_sq` and `TauCeti.Sl2Std.weylUnit_weylUnit_apply`: `n ^ 2 = (-1) ^ n`.
-* `TauCeti.Sl2Std.kostantWeylRestrict_comp_self` and
-  `TauCeti.Sl2Std.kostantWeylPoints_comp_self`: the same relation for the canonical Kostant Weyl
-  element on the coordinate lattice and on its points over an arbitrary commutative ring.
+* {forward}`TauCeti.Sl2Std.weylUnit_apply_basis`: $`n \cdot v_i = (-1)^{n - i} \cdot v_{n - i}`,
+  with the matrix form {forward}`TauCeti.Sl2Std.weylUnit_apply_apply` in coordinates.
+* {forward}`TauCeti.Sl2Std.coe_weylUnit_sq` and {forward}`TauCeti.Sl2Std.weylUnit_weylUnit_apply`:
+  $`n^2 = (-1)^n`.
+* {forward}`TauCeti.Sl2Std.kostantWeylRestrict_comp_self` and
+  {forward}`TauCeti.Sl2Std.kostantWeylPoints_comp_self`: the same relation for the canonical Kostant
+  Weyl element on the coordinate lattice and on its points over an arbitrary commutative ring.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §6.4.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §6.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
 -/
 
 public section
@@ -94,14 +103,15 @@ variable (K : Type*) [CommRing K] [Algebra ℚ K] (n : ℕ)
 
 /-! ## The Weyl element -/
 
-/-- **The Weyl element of `V(n)`**, the unit `exp e · exp (-f) · exp e` of
-`Module.End K (Sl2Std K n)`. It is Chevalley's `n_α = x_α(1) x_{-α}(-1) x_α(1)` in the rank-one
-representation of highest weight `n`. -/
+/-- *The Weyl element of $`V(n)`*, the unit $`\exp e \cdot \exp (-f) \cdot \exp e` of
+{lean}`Module.End K (Sl2Std K n)`. It is Chevalley's
+$`n_{\alpha} = x_{\alpha}(1) x_{-\alpha}(-1) x_{\alpha}(1)` in the rank-one representation of
+highest weight {lean}`n`. -/
 noncomputable def weylUnit : (Module.End K (Sl2Std K n))ˣ :=
   _root_.TauCeti.weylUnit (isNilpotent_raise (K := K) (n := n))
     (isNilpotent_lower (K := K) (n := n))
 
-/-- The Weyl element of `V(n)` is the threefold product of exponentials. -/
+/-- The Weyl element of $`V(n)` is the threefold product of exponentials. -/
 theorem coe_weylUnit :
     ((weylUnit K n : (Module.End K (Sl2Std K n))ˣ) : Module.End K (Sl2Std K n)) =
       IsNilpotent.exp (raise K n) * IsNilpotent.exp (-(lower K n)) *
@@ -123,7 +133,7 @@ private theorem weylUnit_mul_of_conj_eq_neg {x y : Module.End K (Sl2Std K n)}
   rw [← neg_mul]
   exact (Units.mul_inv_eq_iff_eq_mul _).mp h
 
-/-- **Conjugating the raising operator by the Weyl element.** The relation `n e n⁻¹ = -f`, written
+/-- *Conjugating the raising operator by the Weyl element.* The relation $`n e n^{-1} = -f`, written
 without the inverse. -/
 theorem weylUnit_mul_raise :
     (weylUnit K n : Module.End K (Sl2Std K n)) * raise K n =
@@ -138,8 +148,8 @@ theorem weylUnit_mul_raise :
     (isNilpotent_raise (K := K) (n := n)) (isNilpotent_lower (K := K) (n := n))
   exact weylUnit_mul_of_conj_eq_neg K n h
 
-/-- **Conjugating the lowering operator by the Weyl element.** The relation `n f n⁻¹ = -e`, written
-without the inverse. -/
+/-- *Conjugating the lowering operator by the Weyl element.* The relation $`n f n^{-1} = -e`,
+written without the inverse. -/
 theorem weylUnit_mul_lower :
     (weylUnit K n : Module.End K (Sl2Std K n)) * lower K n =
       -(raise K n * (weylUnit K n : Module.End K (Sl2Std K n))) := by
@@ -155,8 +165,8 @@ theorem weylUnit_mul_lower :
 
 /-! ## The base case of the string -/
 
-/-- The exponential series of a nilpotent operator on `V(n)`, with its rational factorial
-coefficients mapped to `K`. -/
+/-- The exponential series of a nilpotent operator on $`V(n)`, with its rational factorial
+coefficients mapped to {lean}`K`. -/
 private theorem exp_eq_sum_algebraMap_smul {x : Module.End K (Sl2Std K n)} {k : ℕ}
     (hx : x ^ k = 0) :
     IsNilpotent.exp x =
@@ -166,7 +176,7 @@ private theorem exp_eq_sum_algebraMap_smul {x : Module.End K (Sl2Std K n)} {k : 
   rw [algebraMap_smul]
 
 /-- The exponential of the raising operator differs from the identity by a multiple of the raising
-operator, on either side: the series has no constant term beyond `1`. -/
+operator, on either side: the series has no constant term beyond $`1`. -/
 private theorem exists_exp_raise_eq :
     ∃ g : Module.End K (Sl2Std K n),
       IsNilpotent.exp (raise K n) = 1 + raise K n * g ∧
@@ -200,7 +210,7 @@ private theorem exp_raise_basis_zero :
   rw [hg, LinearMap.add_apply, one_apply_eq_self, mul_apply_eq_comp, raise_basis_zero,
     g.map_zero, add_zero]
 
-/-- The lowest coordinate of `exp (-f) · v₀` is the sign `(-1) ^ n`: only the last term of the
+/-- The lowest coordinate of $`\exp (-f) \cdot v_0` is the sign $`(-1)^n`: only the last term of the
 exponential series reaches it, and its falling-factorial coefficient cancels the factorial. -/
 private theorem exp_neg_lower_basis_zero_apply_last :
     (IsNilpotent.exp (-(lower K n)) (basis K n 0)) (Fin.last n) = (-1 : K) ^ n := by
@@ -247,7 +257,7 @@ private theorem exp_neg_lower_basis_zero_apply_last :
   · intro hc
     exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self n)) hc
 
-/-- **The Weyl element on the highest weight vector.** It carries `v₀` to `(-1) ^ n · vₙ`. -/
+/-- *The Weyl element on the highest weight vector.* It carries $`v_0` to $`(-1)^n \cdot v_n`. -/
 private theorem weylUnit_apply_basis_zero :
     (weylUnit K n : Module.End K (Sl2Std K n)) (basis K n 0) =
       ((-1 : K) ^ n) • basis K n (Fin.last n) := by
@@ -267,7 +277,7 @@ private theorem weylUnit_apply_basis_zero :
 
 /-! ## The Weyl element reverses the string -/
 
-/-- The successor produced by `lower_basis` agrees with `Fin.succ`. -/
+/-- The successor produced by {name}`lower_basis` agrees with {name}`Fin.succ`. -/
 private theorem lower_basis_index_eq_succ (i : Fin n) :
     (⟨(i.castSucc : Fin (n + 1)).val + 1, by
         have hi := i.isLt
@@ -276,7 +286,7 @@ private theorem lower_basis_index_eq_succ (i : Fin n) :
   ext
   simp
 
-/-- Raising the reversal of `i.castSucc` produces the reversal of `i.succ`. -/
+/-- Raising the reversal of {lean}`i.castSucc` produces the reversal of {lean}`i.succ`. -/
 private theorem raise_basis_index_rev_castSucc (i : Fin n) :
     (⟨(((i.castSucc : Fin (n + 1)).rev : Fin (n + 1)) : ℕ) - 1, by
         simp only [Fin.val_rev, Fin.val_castSucc]
@@ -285,15 +295,15 @@ private theorem raise_basis_index_rev_castSucc (i : Fin n) :
   simp only [Fin.val_rev, Fin.val_succ, Fin.val_castSucc]
   omega
 
-/-- The sign change in the successor step lowers the exponent of `-1` by one. -/
+/-- The sign change in the successor step lowers the exponent of $`-1` by one. -/
 private theorem neg_neg_one_pow_succ_mul {R : Type*} [CommRing R] (m : ℕ) (c : R) :
     -((-1 : R) ^ (m + 1) * c) = c * (-1 : R) ^ m := by
   rw [pow_succ]
   ring
 
-/-- **The Weyl element reverses the weight string with a sign.** It carries the coordinate basis
-vector `vᵢ` to `(-1) ^ (n - i) · v_{n - i}`, the reflection `s_α` of the weight lattice realised
-inside the group. -/
+/-- *The Weyl element reverses the weight string with a sign.* It carries the coordinate basis
+vector $`v_i` to $`(-1)^{n - i} \cdot v_{n - i}`, the reflection $`s_{\alpha}` of the weight lattice
+realised inside the group. -/
 @[simp]
 theorem weylUnit_apply_basis (i : Fin (n + 1)) :
     (weylUnit K n : Module.End K (Sl2Std K n)) (basis K n i) =
@@ -328,9 +338,10 @@ theorem weylUnit_apply_basis (i : Fin (n + 1)) :
 
 /-! ## The square of the Weyl element -/
 
-/-- **The square of the Weyl element is the scalar `(-1) ^ n`.** This is the rank-one instance of
-Chevalley's relation `n_α ^ 2 = h_α(-1)`: the torus element `h_α(-1)` acts on a weight vector of
-weight `μ` by `(-1) ^ μ(α^∨)`, and every weight of `V(n)` is congruent to `n` modulo two. -/
+/-- *The square of the Weyl element is the scalar $`(-1)^n`.* This is the rank-one instance of
+Chevalley's relation $`n_{\alpha}^2 = h_{\alpha}(-1)`: the torus element $`h_{\alpha}(-1)` acts on a
+weight vector of weight $`\mu` by $`(-1)^{\mu(\alpha^\vee)}`, and every weight of $`V(n)` is
+congruent to {lean}`n` modulo two. -/
 @[simp]
 theorem coe_weylUnit_sq :
     ((weylUnit K n : (Module.End K (Sl2Std K n))ˣ) : Module.End K (Sl2Std K n)) ^ 2 =
@@ -342,7 +353,7 @@ theorem coe_weylUnit_sq :
   have : (i.rev : ℕ) = n - (i : ℕ) := by simp [Fin.val_rev]
   omega
 
-/-- The inverse Weyl element is the Weyl element itself, up to the scalar `(-1) ^ n`. -/
+/-- The inverse Weyl element is the Weyl element itself, up to the scalar $`(-1)^n`. -/
 @[simp]
 theorem coe_inv_weylUnit :
     (((weylUnit K n)⁻¹ : (Module.End K (Sl2Std K n))ˣ) : Module.End K (Sl2Std K n)) =
@@ -351,7 +362,7 @@ theorem coe_inv_weylUnit :
   rw [smul_mul_assoc, ← sq, coe_weylUnit_sq, smul_smul, ← pow_add, ← two_mul, pow_mul,
     neg_one_sq, one_pow, one_smul]
 
-/-- The Weyl element acts on every vector of `V(n)` by `(-1) ^ n` after two applications. -/
+/-- The Weyl element acts on every vector of $`V(n)` by $`(-1)^n` after two applications. -/
 @[simp]
 theorem weylUnit_weylUnit_apply (v : Sl2Std K n) :
     (weylUnit K n : Module.End K (Sl2Std K n))
@@ -361,8 +372,8 @@ theorem weylUnit_weylUnit_apply (v : Sl2Std K n) :
 
 /-! ## The Weyl element in coordinates -/
 
-/-- **The matrix of the Weyl element.** It sends the `i`-th coordinate of the image to the
-reversed coordinate of the source, with the sign `(-1) ^ i`. -/
+/-- *The matrix of the Weyl element.* It sends the {lean}`i`-th coordinate of the image to the
+reversed coordinate of the source, with the sign $`(-1)^i`. -/
 @[simp]
 theorem weylUnit_apply_apply (v : Sl2Std K n) (i : Fin (n + 1)) :
     ((weylUnit K n : Module.End K (Sl2Std K n)) v) i = (-1 : K) ^ (i : ℕ) * v i.rev := by
@@ -386,7 +397,7 @@ theorem weylUnit_apply_apply (v : Sl2Std K n) (i : Fin (n + 1)) :
 
 end RatAlgebra
 
-/-! ## The canonical Kostant Weyl element over `ℤ` and its points -/
+/-! ## The canonical Kostant Weyl element over $`\mathbb{Z}` and its points -/
 
 section Kostant
 
@@ -432,8 +443,8 @@ theorem coe_kostantWeylRestrict_apply (v : MStd) :
     kostantWeylUnit_eq]
   rfl
 
-/-- **The integral form of the relation `n ^ 2 = (-1) ^ n`.** The canonical Kostant Weyl
-automorphism squares to the integer scalar `(-1) ^ n` on the standard coordinate lattice. -/
+/-- *The integral form of the relation $`n^2 = (-1)^n`.* The canonical Kostant Weyl
+automorphism squares to the integer scalar $`(-1)^n` on the standard coordinate lattice. -/
 theorem kostantWeylRestrict_comp_self :
     (wℤ : MStd →ₗ[ℤ] MStd) ∘ₗ (wℤ : MStd →ₗ[ℤ] MStd) =
       ((-1 : ℤ) ^ n) • LinearMap.id := by
@@ -444,8 +455,8 @@ theorem kostantWeylRestrict_comp_self :
   push_cast
   rfl
 
-/-- **The relation over an arbitrary ring of points.** The canonical Kostant Weyl element on
-points squares to `(-1) ^ n` after base change to every commutative ring, including
+/-- *The relation over an arbitrary ring of points.* The canonical Kostant Weyl element on
+points squares to $`(-1)^n` after base change to every commutative ring, including
 characteristics in which the factorials dividing the rational exponential need not be invertible. -/
 theorem kostantWeylPoints_comp_self (A : Type*) [CommRing A] [Algebra ℤ A] :
     (wPts A).toLinearMap ∘ₗ (wPts A).toLinearMap =

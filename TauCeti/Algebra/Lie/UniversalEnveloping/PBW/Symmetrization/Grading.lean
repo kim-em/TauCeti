@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.TotalDegree
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Grading
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Map
 
+set_option doc.verso true
+
 /-!
 # Symmetrization preserves total Lie degree
 
@@ -17,7 +19,7 @@ grading of the Lie algebra. Every permuted word has the same total degree, so av
 preserves that degree as well. Consequently symmetrization commutes with homogeneous
 projections, independently of freeness or finite-dimensionality.
 
-See Dixmier, *Enveloping Algebras*, §2.4, and Petracci, *Universal representations of
+See Dixmier, _Enveloping Algebras_, §2.4, and Petracci, *Universal representations of
 Lie algebras by coderivations*, §8 (arXiv:math/0303020v1).
 -/
 

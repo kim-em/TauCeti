@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.Basic
 public import TauCeti.RingTheory.Nilpotent.RootString.G2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-G₂ commutator relation for Kostant root subgroups
 
-This file transports the integral type-`G₂` exponential identity to the Kostant root subgroups
+This file transports the integral type-$`G_2` exponential identity to the Kostant root subgroups
 attached to an admissible lattice. Suppose six distinguished root vectors follow the positive
 root string
 
-```text
+```
 α, β, α + β, 2α + β, 3α + β, 3α + 2β.
 ```
 
-Write `c`, `d`, `a`, and `b` for the integral coefficients of the last four vectors in the
+Write $`c`, $`d`, $`a`, and $`b` for the integral coefficients of the last four vectors in the
 successive divided brackets. The hypotheses below say directly that these scaled brackets have
 the normalizations required by the integral straightening rule:
 
-```text
+```
 [eα, eβ]       = c e_{α+β},
 c [eα,e_{α+β}] = 2d e_{2α+β},
 d [eα,e_{2α+β}] = 3a e_{3α+β},
@@ -32,40 +35,42 @@ dc [e_{2α+β},e_{α+β}] = 3b e_{3α+2β}.
 
 They also require the vanishing brackets
 
-```text
+```
 [eα,e_{3α+β}] = [eβ,e_{α+β}] = 0.
 ```
 
 The resulting relation is
 
-```text
+```
 xα(t) xβ(u) = xβ(u) x_{α+β}(c t u) x_{2α+β}(d t² u)
   x_{3α+β}(a t³ u) x_{3α+2β}(b t³ u²) xα(t).
 ```
 
 No factorial is inverted in the value ring. Thus the formula is valid in characteristics two and
 three as well as in characteristic zero. Together with the commuting, class-two, and length-two
-relations in `Commutator.Basic`, this supplies one exceptional rank-two pointwise Chevalley
-relation needed by the integral Chevalley--Demazure construction. The remaining type-`G₂`
-configuration, the pair `α`, `α + β`, is treated in
-`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.G2.ShortPair`.
+relations in
+{module}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.Basic`, this
+supplies one exceptional rank-two pointwise Chevalley relation needed by the integral
+Chevalley--Demazure construction. The remaining type-$`G_2` configuration, the pair $`\alpha`,
+$`\alpha + \beta`, is treated in
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Commutator.G2.ShortPair`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul`: the
-  type-`G₂` product relation with its four output points supplied by the caller.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul'`: the
-  same relation with all four output points written explicitly.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_eq_three_nsmul`: the
-  conjugation form of the relation.
-* `TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_eq_three_nsmul'`: the
-  explicit-parameter conjugation form.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul`:
+  the type-$`G_2` product relation with its four output points supplied by the caller.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul'`:
+  the same relation with all four output points written explicitly.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_eq_three_nsmul`:
+  the conjugation form of the relation.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.kostantRootSubgroupPoints_conj_of_lie_eq_three_nsmul'`:
+  the explicit-parameter conjugation form.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -88,11 +93,12 @@ variable (hM : ∀ x ∈ kostantForm e h, ∀ v ∈ M, ρ x v ∈ M)
 attribute [local instance high] Algebra.toModule
 variable {A : Type*} [CommRing A] [Algebra ℤ A]
 
-/-- **The type-`G₂` Chevalley commutator relation for Kostant root subgroups.** The indices
-`i, j, k, l, m, o` correspond respectively to the roots
-`α, β, α + β, 2α + β, 3α + β, 3α + 2β`. The four supplied points have parameters
-`c t u`, `d t² u`, `a t³ u`, and `b t³ u²`. Besides the four displayed scaled bracket
-relations, the brackets of `i` with `m` and of `j` with `k` must vanish. -/
+/-- *The type-$`G_2` Chevalley commutator relation for Kostant root subgroups.* The indices
+$`i, j, k, l, m, o` correspond respectively to the roots
+$`\alpha, \beta, \alpha + \beta, 2\alpha + \beta, 3\alpha + \beta, 3\alpha + 2\beta`. The four
+supplied points have parameters $`c t u`, $`d t^2 u`, $`a t^3 u`, and $`b t^3 u^2`. Besides the four
+displayed scaled bracket relations, the brackets of {lean}`i` with {lean}`m` and of {lean}`j` with
+{lean}`k` must vanish. -/
 theorem kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul
     {i j k l m o : ι} {c d a b : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k)
@@ -157,8 +163,8 @@ theorem kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul
   exact baseChangeExp_mul_baseChangeExp_of_commutator_eq_three_nsmul M hxy hxz hxw hwz hxv
     hyz _ _ _ _ _ _ _ _
 
-/-- The type-`G₂` Chevalley commutator relation with the four additional root-subgroup points
-written explicitly at parameters `c t u`, `d t² u`, `a t³ u`, and `b t³ u²`. -/
+/-- The type-$`G_2` Chevalley commutator relation with the four additional root-subgroup points
+written explicitly at parameters $`c t u`, $`d t^2 u`, $`a t^3 u`, and $`b t^3 u^2`. -/
 theorem kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul'
     {i j k l m o : ι} {c d a b : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k)
@@ -208,9 +214,9 @@ theorem kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul'
       (congrArg Multiplicative.toAdd
         ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).apply_symm_apply _))
 
-/-- The conjugation form of the type-`G₂` Chevalley relation. Conjugating the `β`-root subgroup
-by the `α`-root subgroup produces the four positive-root factors at parameters
-`c t u`, `d t² u`, `a t³ u`, and `b t³ u²`. -/
+/-- The conjugation form of the type-$`G_2` Chevalley relation. Conjugating the $`\beta`-root
+subgroup by the $`\alpha`-root subgroup produces the four positive-root factors at parameters
+$`c t u`, $`d t^2 u`, $`a t^3 u`, and $`b t^3 u^2`. -/
 theorem kostantRootSubgroupPoints_conj_of_lie_eq_three_nsmul
     {i j k l m o : ι} {c d a b : ℤ}
     (hij : ⁅e i, e j⁆ = c • e k)
@@ -248,7 +254,7 @@ theorem kostantRootSubgroupPoints_conj_of_lie_eq_three_nsmul
   rw [kostantRootSubgroupPoints_mul_of_lie_eq_three_nsmul e h ρ M hM hij hik hil hlk him hjk
     hi hj hk hl hm ho f g p q r s hp hq hr hs, mul_inv_cancel_right]
 
-/-- The conjugation form of the type-`G₂` Chevalley relation with all four additional
+/-- The conjugation form of the type-$`G_2` Chevalley relation with all four additional
 root-subgroup points written explicitly. -/
 theorem kostantRootSubgroupPoints_conj_of_lie_eq_three_nsmul'
     {i j k l m o : ι} {c d a b : ℤ}

@@ -8,46 +8,57 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.AssociatedGraded
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Rees.Basic
 public import TauCeti.Algebra.Algebra.DividedCommutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divided commutator of the PBW Rees algebra
 
-Let `L` be a Lie algebra over a commutative ring `R`, with no freeness, finite-rank, or
-characteristic-zero hypothesis. Because commutators in `UniversalEnvelopingAlgebra R L` drop PBW
-filtration degree by at least one (`mul_sub_mul_mem_pbwFiltrationPrevious`), the commutator
-`a * b - b * a` of any two elements of `reesAlgebra R L` has vanishing constant term and `n + 1`-st
-coefficient in `pbwFiltration R L n`. Dividing by the central parameter `reesParameter R L` inside
-`U(L)[X]` therefore produces a unique `R[X]`-bilinear **divided commutator**
-`reesDividedCommutator R L : reesAlgebra R L →ₗ[R[X]] reesAlgebra R L →ₗ[R[X]] reesAlgebra R L`
+Let $`L` be a Lie algebra over a commutative ring $`R`, with no freeness, finite-rank, or
+characteristic-zero hypothesis. Because commutators in {name}`UniversalEnvelopingAlgebra` $`R` $`L`
+drop PBW filtration degree by at least one
+({name (full := TauCeti.UniversalEnvelopingAlgebra.mul_sub_mul_mem_pbwFiltrationPrevious)}`mul_sub_mul_mem_pbwFiltrationPrevious`),
+the commutator $`a \cdot b - b \cdot a` of any two elements of $`\operatorname{reesAlgebra}(R, L)`
+has vanishing constant term and $`n + 1`-st coefficient in $`\operatorname{pbwFiltration}(R, L, n)`.
+Dividing by the central parameter $`\operatorname{reesParameter}(R, L)` inside $`U(L)[X]` therefore
+produces a unique $`R[X]`-bilinear *divided commutator*
+{forward (full := TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator)}`reesDividedCommutator`
+$`R` $`L`, an $`R[X]`-linear map from $`\operatorname{reesAlgebra}(R, L)` to the $`R[X]`-linear
+endomorphisms of $`\operatorname{reesAlgebra}(R, L)`,
 obeying
 
-`reesParameter R L * reesDividedCommutator R L a b = a * b - b * a`.
+$`\operatorname{reesParameter}(R, L) \cdot \operatorname{reesDividedCommutator}(R, L, a, b) = a \cdot b - b \cdot a`.
 
-Because multiplication by `reesParameter R L` is central and injective
-(`coeffSubalgebra.commute_X`, `coeffSubalgebra.X_mul_injective`), the generator formula,
-alternation, skew-symmetry, left and right Leibniz rules, `reesParameter`-linearity, commutation
-criterion, and the **Jacobi identity** hold already in `reesAlgebra R L`: the Jacobi identity
-cancels `reesParameter R L` twice from the associative Jacobi identity for commutators.
+Because multiplication by $`\operatorname{reesParameter}(R, L)` is central and injective
+({name (full := TauCeti.coeffSubalgebra.commute_X)}`coeffSubalgebra.commute_X`,
+{name (full := TauCeti.coeffSubalgebra.X_mul_injective)}`coeffSubalgebra.X_mul_injective`), the
+generator formula, alternation, skew-symmetry, left and right Leibniz rules,
+{forward_lean (ns := TauCeti.UniversalEnvelopingAlgebra)}`reesParameter`-linearity, commutation
+criterion, and the *Jacobi identity* hold already in $`\operatorname{reesAlgebra}(R, L)`: the Jacobi
+identity cancels $`\operatorname{reesParameter}(R, L)` twice from the associative Jacobi identity
+for commutators.
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator`: the `R[X]`-bilinear divided
-  commutator `(ab - ba)/t` on `reesAlgebra R L`, requiring no freeness hypothesis on `L`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator`: the $`R[X]`-bilinear divided
+  commutator $`(ab - ba)/t` on $`\operatorname{reesAlgebra}(R, L)`, requiring no freeness hypothesis
+  on $`L`.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.commutator_coeff_mem_pbwFiltrationPrevious`: coefficients of a
-  Rees commutator drop PBW filtration degree by one.
-* `TauCeti.UniversalEnvelopingAlgebra.reesParameter_mul_reesDividedCommutator`: defining equation of
-  the divided commutator.
-* `TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator_eq_zero_iff`: vanishing characterizes
-  commutation in `reesAlgebra R L`.
-* `TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator_jacobi`: exact Jacobi identity of the
-  divided commutator.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.commutator_coeff_mem_pbwFiltrationPrevious`:
+  coefficients of a Rees commutator drop PBW filtration degree by one.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reesParameter_mul_reesDividedCommutator`: defining
+  equation of the divided commutator.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator_eq_zero_iff`: vanishing
+  characterizes commutation in $`\operatorname{reesAlgebra}(R, L)`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.reesDividedCommutator_jacobi`: exact Jacobi identity
+  of the divided commutator.
 
 ## References
 
-* J. Dixmier, *Enveloping Algebras*, Graduate Studies in Mathematics 11, AMS (1996), §2.3, for
+* J. Dixmier, _Enveloping Algebras_, Graduate Studies in Mathematics 11, AMS (1996), §2.3, for
   filtered enveloping algebras and their Rees algebras.
 -/
 
@@ -65,7 +76,7 @@ variable (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L]
 
 local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 
-/-- Every coefficient of a commutator in `reesAlgebra R L` lies one step lower in the PBW
+/-- Every coefficient of a commutator in {lean}`reesAlgebra R L` lies one step lower in the PBW
 filtration. -/
 theorem commutator_coeff_mem_pbwFiltrationPrevious (a b : reesAlgebra R L) (n : ℕ) :
     ((a * b - b * a : reesAlgebra R L) : U[X]).coeff n ∈ pbwFiltrationPrevious R L n := by
@@ -87,15 +98,15 @@ private theorem exists_reesParameter_mul_eq_commutator (a b : reesAlgebra R L) :
   · rw [← pbwFiltrationPrevious_succ]
     exact commutator_coeff_mem_pbwFiltrationPrevious R L a b (n + 1)
 
-/-- The **divided commutator** on the PBW Rees algebra, sending `(a, b)` to the unique element `c`
-satisfying `reesParameter R L * c = a * b - b * a`, bundled as an `R[X]`-bilinear map. Requires no
-freeness hypothesis on `L`. -/
+/-- The *divided commutator* on the PBW Rees algebra, sending $`(a, b)` to the unique element $`c`
+satisfying $`\operatorname{reesParameter}(R, L) \cdot c = a \cdot b - b \cdot a`, bundled as an
+$`R[X]`-bilinear map. Requires no freeness hypothesis on {lean}`L`. -/
 noncomputable def reesDividedCommutator :
     reesAlgebra R L →ₗ[R[X]] reesAlgebra R L →ₗ[R[X]] reesAlgebra R L :=
   TauCeti.Algebra.dividedCommutator R[X] (reesAlgebra R L) (reesParameter R L)
     (reesParameter_mul_injective R L) (exists_reesParameter_mul_eq_commutator R L)
 
-/-- **Defining relation of the divided commutator.** -/
+/-- *Defining relation of the divided commutator.* -/
 @[simp]
 theorem reesParameter_mul_reesDividedCommutator (a b : reesAlgebra R L) :
     reesParameter R L * reesDividedCommutator R L a b = a * b - b * a := by
@@ -128,7 +139,8 @@ theorem evalOne_reesDividedCommutator (a b : reesAlgebra R L) :
     (reesParameter_mul_reesDividedCommutator R L a b)
   simpa only [map_mul, coeffSubalgebra.evalOne_X, one_mul, map_sub] using h
 
-/-- `reesDividedCommutator R L a b` is the unique solution `c` to `a * b - b * a = t * c`. -/
+/-- {lean}`reesDividedCommutator R L a b` is the unique solution {lean}`c` to
+$`a \cdot b - b \cdot a = t \cdot c`. -/
 theorem reesDividedCommutator_eq_iff {a b c : reesAlgebra R L} :
     reesDividedCommutator R L a b = c ↔ a * b - b * a = reesParameter R L * c := by
   rw [reesDividedCommutator, TauCeti.Algebra.dividedCommutator_eq_iff]
@@ -260,7 +272,7 @@ theorem reesDividedCommutator_reesParameter_mul_right (a b : reesAlgebra R L) :
     (reesParameter_mul_injective R L) (exists_reesParameter_mul_eq_commutator R L)
     a b (commute_reesParameter R L a)
 
-/-- **Exact Jacobi identity** for `reesDividedCommutator` in `reesAlgebra R L`. -/
+/-- *Exact Jacobi identity* for {name}`reesDividedCommutator` in {lean}`reesAlgebra R L`. -/
 theorem reesDividedCommutator_jacobi (a b c : reesAlgebra R L) :
     reesDividedCommutator R L (reesDividedCommutator R L a b) c +
       reesDividedCommutator R L (reesDividedCommutator R L b c) a +

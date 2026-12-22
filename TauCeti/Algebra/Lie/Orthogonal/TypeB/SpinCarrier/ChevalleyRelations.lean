@@ -10,46 +10,49 @@ import TauCeti.Algebra.Lie.Orthogonal.TypeB.Serre.Relations
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.ChevalleyRelations
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classical
 import TauCeti.LinearAlgebra.Matrix.UnipotentCommutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple-root Chevalley relations of the type-B spin carrier
 
-The numbered positive and negative simple-root subgroups of the full-weight type-`B` spin carrier
+The numbered positive and negative simple-root subgroups of the full-weight type-$`B` spin carrier
 satisfy the zero-commutator Chevalley relations. Root subgroups of the same sign commute when their
 nodes are not adjacent in the Dynkin diagram, while root subgroups of opposite signs commute at
 distinct nodes. These statements hold over every commutative coefficient ring, including rings of
 positive characteristic.
 
 Together with the torus conjugation equations, these relations provide part of the pinned root
-subgroup data for comparing the spin carrier with a simply connected group scheme of type `B`.
+subgroup data for comparing the spin carrier with a simply connected group scheme of type $`B`.
 At a single bond, the root points also satisfy the nested identities
-`⁅⁅xᵢ(t), xⱼ(s)⁆, x₋ⱼ(r)⁆ = xᵢ(t * s * r)` and their negative-root counterparts. Both directed
-Cartan entries must be `-1`, excluding the terminal double bond. The square-zero and Serre
+$`[[x_i(t), x_j(s)], x_{-j}(r)] = x_i(t s r)` and their negative-root counterparts. Both directed
+Cartan entries must be $`-1`, excluding the terminal double bond. The square-zero and Serre
 calculations take place on the integral spin lattice before changing coefficients. Full nonzero
 commutator formulas involving the remaining nonsimple root subgroups are not asserted here.
 
 ## Main results
 
-* `TauCeti.TypeBSpinCarrier.commute_rootSubgroupPoints_inl_inl`: positive root subgroups at
+* {forward}`TauCeti.TypeBSpinCarrier.commute_rootSubgroupPoints_inl_inl`: positive root subgroups at
   nonadjacent nodes commute.
-* `TauCeti.TypeBSpinCarrier.commute_rootSubgroupPoints_inr_inr`: negative root subgroups at
+* {forward}`TauCeti.TypeBSpinCarrier.commute_rootSubgroupPoints_inr_inr`: negative root subgroups at
   nonadjacent nodes commute.
-* `TauCeti.TypeBSpinCarrier.commute_rootSubgroupPoints_inl_inr` and
-  `TauCeti.TypeBSpinCarrier.commute_rootSubgroupPoints_inr_inl`: opposite-sign root subgroups at
-  distinct nodes commute.
-* `TauCeti.TypeBSpinCarrier.commutatorElement_commutatorElement_rootSubgroupPoints_inl` and
-  `TauCeti.TypeBSpinCarrier.commutatorElement_commutatorElement_rootSubgroupPoints_inr`:
+* {forward}`TauCeti.TypeBSpinCarrier.commute_rootSubgroupPoints_inl_inr` and
+  {forward}`TauCeti.TypeBSpinCarrier.commute_rootSubgroupPoints_inr_inl`: opposite-sign root
+  subgroups at distinct nodes commute.
+* {forward}`TauCeti.TypeBSpinCarrier.commutatorElement_commutatorElement_rootSubgroupPoints_inl` and
+  {forward}`TauCeti.TypeBSpinCarrier.commutatorElement_commutatorElement_rootSubgroupPoints_inr`:
   positive and negative root points at a single bond satisfy the A₂ nested commutator identities.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* R. W. Carter, _Simple Groups of Lie Type_, Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 * The formal argument follows
-  `TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, specialized to the type-`B` Serre
-  generators and spin representation. The nested group identities use
-  `Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`.
+  {module -checked}`TauCeti.Algebra.Lie.E7.Minuscule.ChevalleyRelations`, specialized to the
+  type-$`B` Serre generators and spin representation. The nested group identities use
+  {name}`Matrix.coe_commutatorElement_commutatorElement_eq_one_add_smul`.
 -/
 
 public section
@@ -103,28 +106,28 @@ private theorem commute_rootSubgroupPoints_of_lie_eq_zero
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm s)
       ((AdditiveGroup.gaPointsMulEquiv (R := ℤ) (A := A)).symm t)).eq
 
-/-- Positive numbered simple-root subgroups at nonadjacent type-`B` nodes commute over every
+/-- Positive numbered simple-root subgroups at nonadjacent type-$`B` nodes commute over every
 commutative ring. -/
 theorem commute_rootSubgroupPoints_inl_inl {i j : Fin (n + 1)} (hij : CM i j = 0)
     (A : Type u) [CommRing A] (s t : Multiplicative A) :
     Commute (rootSubgroupPoints n (.inl i) A s) (rootSubgroupPoints n (.inl j) A t) :=
   commute_rootSubgroupPoints_of_lie_eq_zero (lie_positive_positive_eq_zero hij) A s t
 
-/-- Negative numbered simple-root subgroups at nonadjacent type-`B` nodes commute over every
+/-- Negative numbered simple-root subgroups at nonadjacent type-$`B` nodes commute over every
 commutative ring. -/
 theorem commute_rootSubgroupPoints_inr_inr {i j : Fin (n + 1)} (hij : CM i j = 0)
     (A : Type u) [CommRing A] (s t : Multiplicative A) :
     Commute (rootSubgroupPoints n (.inr i) A s) (rootSubgroupPoints n (.inr j) A t) :=
   commute_rootSubgroupPoints_of_lie_eq_zero (lie_negative_negative_eq_zero hij) A s t
 
-/-- Positive and negative numbered simple-root subgroups at distinct type-`B` nodes commute over
+/-- Positive and negative numbered simple-root subgroups at distinct type-$`B` nodes commute over
 every commutative ring. -/
 theorem commute_rootSubgroupPoints_inl_inr {i j : Fin (n + 1)} (hij : i ≠ j)
     (A : Type u) [CommRing A] (s t : Multiplicative A) :
     Commute (rootSubgroupPoints n (.inl i) A s) (rootSubgroupPoints n (.inr j) A t) :=
   commute_rootSubgroupPoints_of_lie_eq_zero (lie_positive_negative_eq_zero hij) A s t
 
-/-- Negative and positive numbered simple-root subgroups at distinct type-`B` nodes commute over
+/-- Negative and positive numbered simple-root subgroups at distinct type-$`B` nodes commute over
 every commutative ring. -/
 theorem commute_rootSubgroupPoints_inr_inl {i j : Fin (n + 1)} (hij : i ≠ j)
     (A : Type u) [CommRing A] (s t : Multiplicative A) :

@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.CartanSubalgebra
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # The Cartan subalgebra of the signed shell Lie algebra
 
@@ -22,8 +24,8 @@ subalgebra over the rationals, without requiring a Killing-form computation.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, third edition, §7.8.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§8 and 14.
+* V. G. Kac, _Infinite dimensional Lie algebras_, third edition, §7.8.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§8 and 14.
 -/
 
 public section

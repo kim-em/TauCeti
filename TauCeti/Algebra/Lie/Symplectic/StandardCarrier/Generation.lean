@@ -8,49 +8,57 @@ module
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.IntegralMatrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Numbered root-subgroup matrix identifications of the type-`C` carrier
+# Numbered root-subgroup matrix identifications of the type-$`C` carrier
 
-`TauCeti.SpStd.groupScheme n` is the explicit full-weight Chevalley carrier of type `C_(n+1)`, the
-smallest closed subgroup scheme of `GL_(2n+2)` containing the divided-power exponentials of the
-Bourbaki-numbered Chevalley generators together with the weight torus of the standard lattice.
-`TauCeti.SpStd.mem_GLSymplecticFin_of_mem_points` is the containment in one direction, that every
-point of the carrier preserves the standard alternating form. This file identifies the carrier's
-four families of numbered simple-root points with the corresponding elementary generators of
-`TauCeti.GLSymplecticFin` over every commutative ring.
+{forward_lean}`TauCeti.SpStd.groupScheme n` is the explicit full-weight Chevalley carrier of type
+$`C_{n+1}`, the smallest closed subgroup scheme of $`\operatorname{GL}_{2n+2}` containing the
+divided-power exponentials of the Bourbaki-numbered Chevalley generators together with the weight
+torus of the standard lattice. {name}`TauCeti.SpStd.mem_GLSymplecticFin_of_mem_points` is the
+containment in one direction, that every point of the carrier preserves the standard alternating
+form. This file identifies the carrier's four families of numbered simple-root points with the
+corresponding elementary generators of {name}`TauCeti.GLSymplecticFin` over every commutative ring.
 
 ## The numbered root subgroups
 
 Each numbered root generator squares to zero in the standard representation, so its divided-power
-exponential is `1 + u X` for `X` the integral matrix `TauCeti.SpStd.rootIntMatrix` of the
-generator, which `AlternatingForm.lean` computes in the enumerated coordinate basis: the single
-unit `E_{i,m+i}` at the final node, the difference `E_{i,i+1} - E_{m+i+1,m+i}` of two units at a
-nonfinal one. Those are the matrices of the symplectic group's long-root transvection at the
-terminal coordinate and of its difference short-root element at an adjacent pair, so the carrier's
-four families of numbered root points are the corresponding elements of `TauCeti.GLSymplecticFin`,
-and the terminal coordinate is what makes them the Bourbaki simple roots of type `C`.
+exponential is $`1 + u X` for $`X` the integral matrix {name}`TauCeti.SpStd.rootIntMatrix` of the
+generator, which {module}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.AlternatingForm` computes
+in the enumerated coordinate basis: the single unit $`E_{i,m+i}` at the final node, the difference
+$`E_{i,i+1} - E_{m+i+1,m+i}` of two units at a nonfinal one. Those are the matrices of the
+symplectic group's long-root transvection at the terminal coordinate and of its difference
+short-root element at an adjacent pair, so the carrier's four families of numbered root points are
+the corresponding elements of {name}`TauCeti.GLSymplecticFin`, and the terminal coordinate is what
+makes them the Bourbaki simple roots of type $`C`.
 
 ## What is not proved
 
 Only the identifications of the numbered root points are proved here. Using these four equations
-together with `TauCeti.GLSymplecticFin.eq_top_of_adjacent_of_long`,
-`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic` establishes the equality of
-defining Hopf ideals over `ℤ` and the canonical commutative-ring point-group equality and
-equivalence `TauCeti.SpStd.points_eq_GLSymplecticFin` and
-`TauCeti.SpStd.pointsMulEquivGLSymplecticFin`. Nothing below asserts that the carrier is reductive,
-that its weight torus is maximal, or that the two group *schemes* agree.
+together with
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.EuclideanGeneration")}`TauCeti.GLSymplecticFin.eq_top_of_adjacent_of_long`,
+{module -checked}`TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic` establishes the
+equality of defining Hopf ideals over $`\mathbb{Z}` and the canonical commutative-ring point-group
+equality and equivalence
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic")}`TauCeti.SpStd.points_eq_GLSymplecticFin`
+and
+{name (scope := "TauCeti.Algebra.Lie.Symplectic.StandardCarrier.Symplectic.Basic")}`TauCeti.SpStd.pointsMulEquivGLSymplecticFin`.
+Nothing below asserts that the carrier is reductive, that its weight torus is maximal, or that the
+two group _schemes_ agree.
 
 ## Main results
 
-* `TauCeti.SpStd.rootSubgroupPoints_inl_last_eq_positiveLongRootTransvectionUnit` and its three
-  siblings: each numbered root point is the corresponding long-root transvection or difference
+* {forward}`TauCeti.SpStd.rootSubgroupPoints_inl_last_eq_positiveLongRootTransvectionUnit` and its
+  three siblings: each numbered root point is the corresponding long-root transvection or difference
   short-root element of the symplectic group, over every commutative ring.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 11.3.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 11.3.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 public section
 

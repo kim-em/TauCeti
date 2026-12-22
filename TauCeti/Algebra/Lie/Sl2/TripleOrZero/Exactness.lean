@@ -9,10 +9,12 @@ public import TauCeti.Algebra.Lie.Sl2.TripleOrZero.WeightFiltration
 import TauCeti.LinearAlgebra.Eigenspace.Transport
 public import Mathlib.Algebra.Exact.Basic
 
+set_option doc.verso true
+
 /-!
 # Exactness of the weight filtration
 
-For the neutral element of a zero-inclusive `sl₂` triple, every map of finite-dimensional
+For the neutral element of a zero-inclusive $`sl_2` triple, every map of finite-dimensional
 Lie modules is strict for the increasing weight filtration: its image on a step is the
 intersection of its whole image with that step. In particular, surjections remain surjective
 on every step, and short exact sequences remain exact on every step. The filtration on a
@@ -88,8 +90,8 @@ variable {M'' : Type*} [AddCommGroup M''] [Module K M'']
   [LieRingModule L M''] [LieModule K L M'']
 
 /-- Exact pairs of module maps remain exact on every filtration step. Together with
-`injective_weightFiltrationMap` and `surjective_weightFiltrationMap`, this says that taking
-a step preserves short exact sequences of finite-dimensional modules. -/
+{name}`injective_weightFiltrationMap` and {name}`surjective_weightFiltrationMap`, this says that
+taking a step preserves short exact sequences of finite-dimensional modules. -/
 theorem exact_weightFiltrationMap (u : M →ₗ⁅K,L⁆ M') (v : M' →ₗ⁅K,L⁆ M'')
     (huv : Function.Exact u v) (t : TauCeti.IsSl2TripleOrZero h e f) (i : ℤ) :
     Function.Exact (u.weightFiltrationMap h i) (v.weightFiltrationMap h i) := by

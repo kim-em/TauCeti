@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Lie.Matrix.NegConjTranspose
 public import TauCeti.Algebra.Lie.Matrix.NegTranspose
 public import TauCeti.Algebra.Lie.Symplectic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative transpose on the symplectic Lie algebra
 
-The symplectic Lie algebra is stable under transpose. Restricting the matrix Lie
-automorphism `TauCeti.negTransposeLieEquiv` via `LieSubalgebra.restrictNegTranspose` gives its
-involution `X ↦ -Xᵀ`.
-On symplectic Lie matrices it is conjugation by `J`, just as inverse transpose is
-conjugation by `J` on the symplectic group. The fixed and negated vectors are
-respectively the skew-symmetric and symmetric symplectic Lie matrices. Over `ℝ` it is the
-restriction `LieSubalgebra.restrictNegConjTranspose` of negative conjugate transpose
-(`LieAlgebra.Symplectic.restrictNegConjTranspose_sp`), so it is an instance of the matrix Cartan
-criterion of `TauCeti.Algebra.Lie.CartanInvolution.Matrix`.
+The symplectic Lie algebra is stable under transpose. Restricting the matrix Lie automorphism
+{name}`TauCeti.negTransposeLieEquiv` via {name}`LieSubalgebra.restrictNegTranspose` gives its
+involution $`X \mapsto -X^T`. On symplectic Lie matrices it is conjugation by $`J`, just as inverse
+transpose is conjugation by $`J` on the symplectic group. The fixed and negated vectors are
+respectively the skew-symmetric and symmetric symplectic Lie matrices. Over $`\mathbb{R}` it is the
+restriction {name}`LieSubalgebra.restrictNegConjTranspose` of negative conjugate transpose
+({forward}`LieAlgebra.Symplectic.restrictNegConjTranspose_sp`), so it is an instance of the matrix
+Cartan criterion of {module -checked}`TauCeti.Algebra.Lie.CartanInvolution.Matrix`.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition.
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition.
 -/
 
 public section
@@ -39,7 +41,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (l R)
 
-/-- The involutive Lie automorphism `X ↦ -Xᵀ` of the symplectic Lie algebra. -/
+/-- The involutive Lie automorphism $`X \mapsto -X^T` of the symplectic Lie algebra. -/
 def cartanInvolution : sp l R ≃ₗ⁅R⁆ sp l R :=
   (sp l R).restrictNegTranspose fun _ ↦ transpose_mem_sp
 
@@ -80,7 +82,9 @@ theorem cartanInvolution_eq_neg_iff (X : sp l R) :
     cartanInvolution l R X = -X ↔ (X : Matrix (l ⊕ l) (l ⊕ l) R)ᵀ = X :=
   (sp l R).restrictNegTranspose_eq_neg_iff _ X
 
-/-- On the real symplectic Lie algebra, `X ↦ -Xᴴ` is `LieAlgebra.Symplectic.cartanInvolution`. -/
+/-- On the real symplectic Lie algebra, {lean}`fun X : Matrix (l ⊕ l) (l ⊕ l) ℝ ↦ -Xᴴ` is
+{name}`LieAlgebra.Symplectic.cartanInvolution`.
+-/
 theorem restrictNegConjTranspose_sp :
     (sp l ℝ).restrictNegConjTranspose (fun _ ↦ conjTranspose_mem_sp) = cartanInvolution l ℝ :=
   LieEquiv.ext fun X ↦ Subtype.ext <| by

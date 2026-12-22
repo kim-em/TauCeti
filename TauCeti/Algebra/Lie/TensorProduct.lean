@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.Prod
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie homomorphisms from products to tensor products
@@ -18,7 +21,7 @@ in separate tensor factors.
 
 ## Main definitions
 
-* `LieHom.prodToTensor`: the induced Lie homomorphism from a product to a tensor product.
+* {forward}`LieHom.prodToTensor`: the induced Lie homomorphism from a product to a tensor product.
 -/
 
 public section
@@ -45,7 +48,7 @@ def prodToTensor (f : L →ₗ⁅R⁆ A) (g : M →ₗ⁅R⁆ B) : (L × M) →�
     abel
 
 /-- Compute the product-to-tensor Lie homomorphism on a pair:
-`prodToTensor f g (x, y) = f x ⊗ 1 + 1 ⊗ g y`. -/
+{lean}`∀ (x : L) (y : M), prodToTensor f g (x, y) = f x ⊗ₜ[R] (1 : B) + (1 : A) ⊗ₜ[R] g y`. -/
 @[simp]
 theorem prodToTensor_apply (f : L →ₗ⁅R⁆ A) (g : M →ₗ⁅R⁆ B) (z : L × M) :
     prodToTensor f g z = f z.1 ⊗ₜ[R] (1 : B) + (1 : A) ⊗ₜ[R] g z.2 := by

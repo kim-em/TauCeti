@@ -10,15 +10,17 @@ public import TauCeti.Algebra.Module.AuslanderReiten.Full
 public import TauCeti.Algebra.Module.AuslanderReiten.Faithful
 public import TauCeti.Algebra.Category.ModuleCat.Projective.Stable
 
+set_option doc.verso true
+
 /-!
 # Transposes and translates detect indecomposable isomorphism classes
 
 For non-projective finite-length indecomposable modules, an isomorphism between transposes
 of finite projective presentations implies an isomorphism of the original modules. When
-the transposes have finite length over a commutative base ring `R`, the same holds for their
+the transposes have finite length over a commutative base ring $`R`, the same holds for their
 Matlis duals, the Auslander--Reiten translates. For minimal presentations this becomes an iff: the
 translate detects isomorphism classes on the non-projective indecomposables. Over an Artin algebra
-every finite presentation has a transpose of finite length over `R`.
+every finite presentation has a transpose of finite length over $`R`.
 
 Minimality is needed only for the forward implication. Arbitrary finite projective
 presentations suffice for reflection.
@@ -28,7 +30,7 @@ detection of non-projective indecomposable isomorphism classes, and Matlis bidua
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -82,7 +84,7 @@ variable {R : Type*} [CommRing R] [Algebra R A] {E : Type w} [AddCommGroup E] [M
 include hE
 
 /-- Isomorphic Auslander--Reiten translates detect isomorphism of non-projective,
-finite-length indecomposable modules when both transposes have finite length over `R`.
+finite-length indecomposable modules when both transposes have finite length over {lean}`R`.
 No minimality of either finite projective presentation is needed. -/
 theorem nonempty_linearEquiv_of_auslanderReitenTranslate (P : FiniteProjectivePresentation M)
     (Q : FiniteProjectivePresentation N) (hTrP : IsFiniteLength R (AuslanderReitenTranspose P.p))
@@ -98,7 +100,7 @@ theorem nonempty_linearEquiv_of_auslanderReitenTranslate (P : FiniteProjectivePr
 
 /-- On non-projective finite-length indecomposables, the Auslander--Reiten translate
 computed from finite minimal projective presentations detects exactly the module
-isomorphism classes, when the transposes have finite length over `R`. Only the source needs an
+isomorphism classes, when the transposes have finite length over {lean}`R`. Only the source needs an
 explicit non-projectivity hypothesis. -/
 theorem nonempty_linearEquiv_auslanderReitenTranslate_iff (P : FiniteProjectivePresentation M)
     (Q : FiniteProjectivePresentation N)

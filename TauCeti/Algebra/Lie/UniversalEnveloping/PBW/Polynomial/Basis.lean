@@ -8,26 +8,30 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
 public import Mathlib.Algebra.Polynomial.Basis
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered polynomial bases of an enveloping algebra
 
-Given an ordered finite basis `b` of a Lie algebra and a polynomial basis `p i` for each
-coordinate, the ordered products of `p i k` evaluated at the generators `ι (b i)` form a
+Given an ordered finite basis $`b` of a Lie algebra and a polynomial basis $`p(i)` for each
+coordinate, the ordered products of $`p(i, k)` evaluated at the generators $`\iota(b(i))` form a
 basis of the enveloping algebra. No commutativity of the generators is required.
 
-`Module.Basis.pbwPolynomialEquiv` identifies the tensor product of the one-variable polynomial
-spaces with the enveloping algebra, by ordered evaluation. Transporting tensor-product bases
-along this equivalence gives `Module.Basis.pbwPolynomialBasis`. In particular, different
-coordinates may use different polynomial bases, allowing binomial Cartan factors and
+{forward}`Module.Basis.pbwPolynomialEquiv` identifies the tensor product of the one-variable
+polynomial spaces with the enveloping algebra, by ordered evaluation. Transporting tensor-product
+bases along this equivalence gives {forward}`Module.Basis.pbwPolynomialBasis`. In particular,
+different coordinates may use different polynomial bases, allowing binomial Cartan factors and
 divided-power root factors in the same basis.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§17, 26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§17, 26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
-The construction uses the ordered PBW basis and Mathlib's `Module.Basis.piTensorProduct`.
+The construction uses the ordered PBW basis and Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.PiTensorProduct.Basis")}`Module.Basis.piTensorProduct`.
 -/
 
 public section
@@ -90,7 +94,7 @@ theorem pbwPolynomialEquiv_tprod (p : Fin n → R[X]) :
   exact (PiTensorProduct.lift.tprod p).trans (b.orderedPolynomialEvaluation_apply p)
 
 /-- The inverse polynomial PBW equivalence recovers the pure tensor from an ordered product.
-Use this with `rw`: simplification unfolds the Lie generators inside the product. -/
+Use this with {tactic}`rw`: simplification unfolds the Lie generators inside the product. -/
 theorem pbwPolynomialEquiv_symm_prod (p : Fin n → R[X]) :
     b.pbwPolynomialEquiv.symm
         ((List.ofFn fun i => aeval (_root_.UniversalEnvelopingAlgebra.ι R (b i)) (p i)).prod) =

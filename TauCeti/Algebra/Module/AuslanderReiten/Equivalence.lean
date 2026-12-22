@@ -8,24 +8,28 @@ module
 public import TauCeti.Algebra.Module.AuslanderReiten.Full
 public import TauCeti.Algebra.Module.AuslanderReiten.Faithful
 public import TauCeti.Algebra.Module.AuslanderReiten.EssSurj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Auslander–Bridger stable equivalence
 
 Transposition gives an additive equivalence between finitely presented stable left modules
 and the opposite category of finitely presented stable right modules over an arbitrary ring.
-Its inverse takes the cokernel of the `A`-valued dual of a right projective presentation.
+Its inverse takes the cokernel of the $`A`-valued dual of a right projective presentation.
 The inverse's maps are uniquely characterized by transposing them back, using the canonical
 double-transpose recovery. Both composites are naturally isomorphic to the identity.
 
-`stableTransposeEquivalence` accepts independent choices of left and right presentations.
-Its forward functor is `stableTransposeFunctor`; its inverse has the explicit right-transpose
-objects, rather than objects chosen by abstract essential surjectivity. The morphisms remain
-those of the existing stable quotient, modulo maps through arbitrary projectives.
+{forward (full := TauCeti.stableTransposeEquivalence)}`stableTransposeEquivalence` accepts
+independent choices of left and right presentations. Its forward functor is
+{name (full := TauCeti.stableTransposeFunctor)}`stableTransposeFunctor`; its inverse has the
+explicit right-transpose objects, rather than objects chosen by abstract essential surjectivity. The
+morphisms remain those of the existing stable quotient, modulo maps through arbitrary projectives.
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Section 2.1.
 -/
 
 public section

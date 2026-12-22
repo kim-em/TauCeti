@@ -10,27 +10,29 @@ public import TauCeti.RingTheory.FilteredAlgebra.ExtendedIdeal
 
 import TauCeti.RingTheory.AdicCompletion.Finite
 
+set_option doc.verso true
+
 /-!
 # Integral adic completion of a universal enveloping algebra
 
-For an ideal `I` of the scalar ring, `I.envelopingAdicCompletion L` is the integral inverse limit of
-`U(L) / Iⁿ U(L)`. In particular `I = Ideal.span {π}` gives the integral scalar-adic
-completed enveloping `R`-algebra of a Lie lattice. The positive-order quotient convention
-of `AlgFiltration` retains
-`U(L) / I^(k+1) U(L)` at order `k`.
+For an ideal $`I` of the scalar ring, {forward}`Ideal.envelopingAdicCompletion` of $`I` and $`L` is
+the integral inverse limit of $`U(L) / I^n U(L)`. In particular $`I` equal to {name}`Ideal.span` of
+$`\{\pi\}` gives the integral scalar-adic completed enveloping $`R`-algebra of a Lie lattice. The
+positive-order quotient convention of {name}`TauCeti.AlgFiltration` retains $`U(L) / I^{k+1} U(L)`
+at order $`k`.
 
-When the underlying `R`-module of the Lie algebra is free, its PBW basis makes the ordinary
-enveloping algebra free over `R`.
-Thus `I`-adic separatedness of `R` implies separatedness of the enveloping algebra, giving an
-embedding into its completion without finite-rank or noetherian hypotheses.
-See `TauCeti.Algebra.Lie.UniversalEnveloping.Adic.PBW` for finitely supported PBW coordinates
-in `R / Iⁿ` on the finite-order quotients and coordinatewise reduction between finite orders.
+When the underlying $`R`-module of the Lie algebra is free, its PBW basis makes the ordinary
+enveloping algebra free over $`R`. Thus $`I`-adic separatedness of $`R` implies separatedness of the
+enveloping algebra, giving an embedding into its completion without finite-rank or noetherian
+hypotheses. See {module}`TauCeti.Algebra.Lie.UniversalEnveloping.Adic.PBW` for finitely supported
+PBW coordinates in $`R / I^n` on the finite-order quotients and coordinatewise reduction between
+finite orders.
 
 ## References
 
 * K. Ardakov and S. J. Wadsley, *On irreducible representations of compact p-adic analytic
   groups*, Annals of Mathematics 178 (2013), §3.7 and §10.4.
-* W. Fu, *Sharp bounds for multiplicities of Bianchi modular forms*, Annals of Mathematics
+* W. Fu, _Sharp bounds for multiplicities of Bianchi modular forms_, Annals of Mathematics
   200 (2024), §§3–4.
 -/
 
@@ -53,8 +55,9 @@ abbrev envelopingAdicCompletion := (I.envelopingAdicFiltration L).completion
 abbrev envelopingAdicToCompletionₐ : U →ₐ[R] I.envelopingAdicCompletion L :=
   I.extendedIdealToCompletionₐ U
 
-/-- The canonical map into the integral completion is injective when `L` is free as an
-`R`-module and `R` is `I`-adically separated. Finite rank and completeness are not needed. -/
+/-- The canonical map into the integral completion is injective when {lean}`L` is free as an
+{lean}`R`-module and {lean}`R` is {lean}`I`-adically separated. Finite rank and completeness are not
+needed. -/
 theorem envelopingAdicToCompletionₐ_injective [Module.Free R L] [IsHausdorff I R] :
     Function.Injective (I.envelopingAdicToCompletionₐ L) := by
   classical

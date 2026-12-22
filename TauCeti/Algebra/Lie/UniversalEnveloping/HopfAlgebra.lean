@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Antipode
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Bialgebra
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf algebra structure on a universal enveloping algebra
@@ -19,19 +22,20 @@ antipode reverses products and negates the canonical Lie generators. This file j
 independently useful bialgebra and antipode constructions: the antipode is a two-sided
 convolution inverse of the identity.
 
-The Hopf instance uses Mathlib's `HopfAlgebra.ofConvInverse`; multiplication of coalgebra
-representations is handled by Mathlib's `Coalgebra.Repr.mul`.
+The Hopf instance uses Mathlib's {name}`HopfAlgebra.ofConvInverse`; multiplication of coalgebra
+representations is handled by Mathlib's {name}`Coalgebra.Repr.mul`.
 
 ## Main declarations
 
-* `TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebra`: the canonical Hopf algebra structure.
-* `TauCeti.UniversalEnvelopingAlgebra.hopfAlgebraStructAntipode_eq_antipode`: the Hopf
-  antipode is `UniversalEnvelopingAlgebra.antipode`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebra`: the canonical Hopf algebra
+  structure.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.hopfAlgebraStructAntipode_eq_antipode`: the Hopf
+  antipode is {name}`UniversalEnvelopingAlgebra.antipode`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -52,7 +56,7 @@ local notation "convAntipode" => (toConv (_root_.UniversalEnvelopingAlgebra.anti
 local notation "convId" => (toConv LinearMap.id : WithConv (U →ₗ[R] U))
 
 /-- The sum manipulation common to the two convolution computations below: an inner sum that
-collapses to a scalar multiple of `1` factors out of the surrounding products. -/
+collapses to a scalar multiple of $`1` factors out of the surrounding products. -/
 private theorem sum_sum_mul_mul_eq_smul_sum {ια ιβ : Type*} (s : Finset ια) (t : Finset ιβ)
     (F G : ια → U) (P Q : ιβ → U) (r : R)
     (h : ∑ i ∈ s, F i * G i = r • (1 : U)) :
@@ -115,9 +119,9 @@ private theorem idConv_mul_antipodeConv_mul_apply (a b : U)
     rb.left (fun j => _root_.UniversalEnvelopingAlgebra.antipode R (rb.right j)) ra.left
     (fun i => _root_.UniversalEnvelopingAlgebra.antipode R (ra.right i)) _ hrb
 
-/-- A linear endomorphism that agrees with `a ↦ ε a • 1` on scalars and on the canonical Lie
-generators, and whose agreement set is closed under multiplication, agrees with it everywhere:
-the elements where it agrees form a subalgebra, and the generators generate. -/
+/-- A linear endomorphism that agrees with $`a \mapsto \varepsilon a \cdot 1` on scalars and on the
+canonical Lie generators, and whose agreement set is closed under multiplication, agrees with it
+everywhere: the elements where it agrees form a subalgebra, and the generators generate. -/
 private theorem eq_counit_smul_one_of_ι (f : U →ₗ[R] U)
     (hmul : ∀ a b : U, f a = (Coalgebra.counit (R := R) a) • (1 : U) →
       f b = (Coalgebra.counit (R := R) b) • (1 : U) →
@@ -155,8 +159,8 @@ private theorem idConv_mul_antipodeConv_apply (a : U) :
 
 /-- A universal enveloping algebra with its standard bialgebra structure is a Hopf algebra.
 
-The antipode is `UniversalEnvelopingAlgebra.antipode`, the linear endomorphism underlying
-the anti-automorphism `UniversalEnvelopingAlgebra.antipodeEquiv`: it reverses the order of
+The antipode is {name}`UniversalEnvelopingAlgebra.antipode`, the linear endomorphism underlying
+the anti-automorphism {name}`UniversalEnvelopingAlgebra.antipodeEquiv`: it reverses the order of
 products and negates every canonical Lie generator. -/
 noncomputable instance instHopfAlgebra : HopfAlgebra R U :=
   HopfAlgebra.ofConvInverse (_root_.UniversalEnvelopingAlgebra.antipode R)

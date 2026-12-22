@@ -9,12 +9,15 @@ public import Mathlib.Algebra.Lie.UniversalEnveloping
 public import TauCeti.RingTheory.FilteredAlgebra.Basic
 public import TauCeti.RingTheory.Ideal.Extended
 
+set_option doc.verso true
+
 /-!
 # Scalar-adic filtration of an enveloping algebra
 
-For an ideal `I` of the scalar ring, `I.envelopingAdicFiltration L` filters the universal
-enveloping algebra by powers of the extended scalar ideal. The PBW coordinate descriptions
-of its finite quotients are in `TauCeti.Algebra.Lie.UniversalEnveloping.Adic.PBW`.
+For an ideal $`I` of the scalar ring, {forward}`Ideal.envelopingAdicFiltration` of $`I` and $`L`
+filters the universal enveloping algebra by powers of the extended scalar ideal. The PBW coordinate
+descriptions of its finite quotients are in
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Adic.PBW`.
 -/
 
 public section

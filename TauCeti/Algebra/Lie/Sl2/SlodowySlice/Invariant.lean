@@ -9,48 +9,54 @@ public import TauCeti.Algebra.Lie.AdjointAction.SymmetricInvariants
 public import TauCeti.Algebra.Lie.Sl2.SlodowySlice.Basic
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant polynomial functions on the Slodowy slice
 
-Let `(h, e, f)` be an `sl₂` triple in a finite-dimensional Lie algebra `L` over a field `K` of
-characteristic zero. The adjoint quotient restricted to the Slodowy slice `S = e + ker (ad f)` is
-the family of invariant polynomial functions `p ∈ S(L*)^L` restricted to `S`. This file shows that
-these restrictions are graded for the contracting action `c • x = c ^ 2 • Ad (λ c⁻¹) x`
-(`IsSl2Triple.contractingAction`):
+Let $`(h, e, f)` be an $`sl_2` triple in a finite-dimensional Lie algebra $`L` over a field $`K` of
+characteristic zero. The adjoint quotient restricted to the Slodowy slice
+$`S = e + \ker(\operatorname{ad}(f))` is the family of invariant polynomial functions
+$`p \in S(L^*)^L` restricted to $`S`. This file shows that these restrictions are graded for the
+contracting action $`c \cdot x = c^2 \cdot \operatorname{Ad}(\lambda(c^{-1}))(x)`
+({name}`IsSl2Triple.contractingAction`):
 
-* a polynomial function `p`, homogeneous of degree `d` and killed by the coadjoint action of `h`,
-  satisfies `p (c • x) = c ^ (2 * d) * p x` for every unit `c` and every `x : L`
-  (`IsSl2Triple.lift_eval_contractingAction_apply`);
-* consequently, for a point `x = e + ∑ₙ vₙ` with `vₙ` of weight `-n` for `ad h`, such as a point
-  of the slice (`IsSl2Triple.exists_contractingAction_eq`), the polynomial curve
-  `c ↦ e + ∑ₙ c ^ (n + 2) • vₙ` satisfies `p (e + ∑ₙ c ^ (n + 2) • vₙ) = c ^ (2 * d) * p x` for
-  *every* `c ∈ K`, including `c = 0`, where the curve passes through `e`
-  (`IsSl2Triple.lift_eval_add_sum_pow_smul`).
+* a polynomial function $`p`, homogeneous of degree $`d` and killed by the coadjoint action of $`h`,
+  satisfies $`p(c \cdot x) = c^{2 \cdot d} \cdot p(x)` for every unit $`c` and every $`x : L`
+  ({forward}`IsSl2Triple.lift_eval_contractingAction_apply`);
+* consequently, for a point $`x = e + \sum_n v_n` with $`v_n` of weight $`-n` for
+  $`\operatorname{ad}(h)`, such as a point of the slice
+  ({name}`IsSl2Triple.exists_contractingAction_eq`), the polynomial curve
+  $`c \mapsto e + \sum_n c^{n + 2} \cdot v_n` satisfies
+  $`p(e + \sum_n c^{n + 2} \cdot v_n) = c^{2 \cdot d} \cdot p(x)` for _every_ $`c \in K`, including
+  $`c = 0`, where the curve passes through $`e` ({forward}`IsSl2Triple.lift_eval_add_sum_pow_smul`).
 
-Informally: the contracting action has the positive weights `n + 2` on the weight spaces of
-`ker (ad f)`, and the second statement says that, along these weights, the restriction of a
-homogeneous invariant of degree `d` to the slice has weighted degree `2 * d`. Taking `p` of
-positive degree with `p x = 0`, the whole curve, including its limit `e`, stays in the zero locus
-of `p`; so the contraction of the slice to `e` restricts to the zero fibre of the adjoint
-quotient on the slice.
+Informally: the contracting action has the positive weights $`n + 2` on the weight spaces of
+$`\ker(\operatorname{ad}(f))`, and the second statement says that, along these weights, the
+restriction of a homogeneous invariant of degree $`d` to the slice has weighted degree $`2 \cdot d`.
+Taking $`p` of positive degree with $`p(x) = 0`, the whole curve, including its limit $`e`, stays in
+the zero locus of $`p`; so the contraction of the slice to $`e` restricts to the zero fibre of the
+adjoint quotient on the slice.
 
-The key input is that a polynomial function killed by `h` is invariant under the grading
-automorphisms `Ad (λ s)` (`TauCeti.SymmetricAlgebra.lift_eval_gradingAut_apply`), so only the
-scalar factor `c ^ 2` of the contracting action moves its values.
+The key input is that a polynomial function killed by $`h` is invariant under the grading
+automorphisms $`\operatorname{Ad}(\lambda(s))`
+({name}`TauCeti.SymmetricAlgebra.lift_eval_gradingAut_apply`), so only the scalar factor $`c^2` of
+the contracting action moves its values.
 
 ## Main results
 
-* `IsSl2Triple.lift_eval_contractingAction_apply`: invariant polynomial functions of degree `d`
-  scale by `c ^ (2 * d)` under the contracting action.
-* `IsSl2Triple.lift_eval_add_sum_pow_smul`: the same scaling along the polynomial contraction
-  curves, for every scalar `c`.
+* {forward}`IsSl2Triple.lift_eval_contractingAction_apply`: invariant polynomial functions of degree
+  $`d` scale by $`c^{2 \cdot d}` under the contracting action.
+* {forward}`IsSl2Triple.lift_eval_add_sum_pow_smul`: the same scaling along the polynomial
+  contraction curves, for every scalar $`c`.
 
 ## References
 
-* P. Slodowy, *Simple Singularities and Simple Algebraic Groups*, Lecture Notes in Mathematics
+* P. Slodowy, _Simple Singularities and Simple Algebraic Groups_, Lecture Notes in Mathematics
   815, Springer, 1980, §7.4.
-* W. L. Gan and V. Ginzburg, *Quantization of Slodowy slices*, Int. Math. Res. Not. 2002,
+* W. L. Gan and V. Ginzburg, _Quantization of Slodowy slices_, Int. Math. Res. Not. 2002,
   no. 5, 243–255, §2.
 -/
 
@@ -63,10 +69,10 @@ namespace IsSl2Triple
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   [FiniteDimensional K L] {h e f : L}
 
-/-- **Invariant polynomial functions are graded for the contracting action.** If `p ∈ S(L*)` is
-homogeneous of degree `d` and killed by the coadjoint action of `h`, for instance a homogeneous
-invariant polynomial function, then `p (c • x) = c ^ (2 * d) * p x` for the contracting action of
-every unit `c` on every `x : L`. -/
+/-- *Invariant polynomial functions are graded for the contracting action.* If $`p \in S(L^*)` is
+homogeneous of degree {lean}`d` and killed by the coadjoint action of {lean}`h`, for instance a
+homogeneous invariant polynomial function, then $`p(c \cdot x) = c^{2 \cdot d} \cdot p(x)` for the
+contracting action of every unit {lean}`c` on every $`x : L`. -/
 theorem lift_eval_contractingAction_apply (t : IsSl2Triple h e f) {d : ℕ}
     {p : _root_.SymmetricAlgebra K (Dual K L)} (hp : p ∈ homogeneousSubmodule K (Dual K L) d)
     (hph : lieModuleDerivation K L (Dual K L) h p = 0) (c : Kˣ) (x : L) :
@@ -78,12 +84,13 @@ theorem lift_eval_contractingAction_apply (t : IsSl2Triple h e f) {d : ℕ}
   refine (lift_smul_of_mem_homogeneousSubmodule (f := Dual.eval K L _) (hp := hp) ..).trans ?_
   rw [lift_eval_gradingAut_apply _ hph, smul_eq_mul, pow_mul]
 
-/-- **Invariant polynomial functions along the contraction curves.** Let `x = e + ∑ₙ vₙ` with
-`vₙ` in the eigenspace of `ad h` of weight `-n`; by `IsSl2Triple.exists_contractingAction_eq`
-every point of the Slodowy slice has this form. If `p ∈ S(L*)` is homogeneous of degree `d` and
-killed by the coadjoint action of `h`, then `p (e + ∑ₙ c ^ (n + 2) • vₙ) = c ^ (2 * d) * p x` for
-every `c ∈ K`. For units `c` the left side is `p (c • x)` for the contracting action; at `c = 0` the
-curve passes through `e`. -/
+/-- *Invariant polynomial functions along the contraction curves.* Let $`x = e + \sum_n v_n` with
+$`v_n` in the eigenspace of {forward_lean}`ad h` of weight $`-n`; by
+{name}`IsSl2Triple.exists_contractingAction_eq` every point of the Slodowy slice has this form. If
+$`p \in S(L^*)` is homogeneous of degree {lean}`d` and killed by the coadjoint action of {lean}`h`,
+then $`p(e + \sum_n c^{n + 2} \cdot v_n) = c^{2 \cdot d} \cdot p(x)` for every $`c \in K`. For units
+{lean}`c` the left side is $`p (c \cdot x)` for the contracting action; at $`c = 0` the curve passes
+through {lean}`e`. -/
 theorem lift_eval_add_sum_pow_smul (t : IsSl2Triple h e f) {v : ℕ →₀ L}
     (hv : ∀ n : ℕ, v n ∈ (ad K L h).eigenspace (-(n : K))) {d : ℕ}
     {p : _root_.SymmetricAlgebra K (Dual K L)} (hp : p ∈ homogeneousSubmodule K (Dual K L) d)

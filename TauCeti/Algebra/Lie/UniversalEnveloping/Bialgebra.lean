@@ -8,51 +8,55 @@ module
 public import Mathlib.RingTheory.Bialgebra.Hom
 public import TauCeti.Algebra.Bialgebra.Primitive
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bialgebra structure on a universal enveloping algebra
 
 This file equips the universal enveloping algebra of a Lie algebra with its standard
 cocommutative bialgebra structure. Every element of the original Lie algebra is primitive:
-its comultiplication is `x ⊗ 1 + 1 ⊗ x`, and its counit is zero.
+its comultiplication is $`x \otimes 1 + 1 \otimes x`, and its counit is zero.
 
 The Kostant integral form is generated inside a universal enveloping algebra by divided powers of
 root vectors and binomial coefficients in coroots; its stability under this comultiplication is one
-of the facts that make it a Hopf algebra over `ℤ`
-(`TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebraKostantForm`).
+of the facts that make it a Hopf algebra over $`\mathbb{Z}`
+({name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.HopfAlgebra")}`TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebraKostantForm`).
 
 ## Main definitions
 
-* `TauCeti.UniversalEnvelopingAlgebra.instBialgebra`: the bialgebra structure. Its
-  comultiplication and counit are given inline, so that `Bialgebra.comulAlgHom` and
-  `Bialgebra.counitAlgHom` are the names for them.
-* `TauCeti.UniversalEnvelopingAlgebra.mapBialgHom`: the bialgebra homomorphism induced by a Lie
-  homomorphism.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.instBialgebra`: the bialgebra structure. Its
+  comultiplication and counit are given inline, so that {name}`Bialgebra.comulAlgHom` and
+  {name}`Bialgebra.counitAlgHom` are the names for them.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapBialgHom`: the bialgebra homomorphism induced by a
+  Lie homomorphism.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.comul_ι`: the comultiplication of a Lie generator.
-* `TauCeti.UniversalEnvelopingAlgebra.isPrimitiveElem_ι`: every canonical Lie image is
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.comul_ι`: the comultiplication of a Lie generator.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.isPrimitiveElem_ι`: every canonical Lie image is
   primitive over any commutative ring.
-* `TauCeti.UniversalEnvelopingAlgebra.counit_ι`: the counit of a Lie generator.
-* `TauCeti.UniversalEnvelopingAlgebra.comul_ι_pow`: the comultiplication of a generator power.
-* `TauCeti.UniversalEnvelopingAlgebra.comul_ι_dividedPower` and
-  `TauCeti.UniversalEnvelopingAlgebra.comul_ι_choose`: the coefficient-one coproduct formulas
-  for the two families of Kostant generators.
-* `TauCeti.UniversalEnvelopingAlgebra.mapBialgHom_id` and
-  `TauCeti.UniversalEnvelopingAlgebra.mapBialgHom_comp`: the induced bialgebra homomorphisms are
-  functorial.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.counit_ι`: the counit of a Lie generator.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.comul_ι_pow`: the comultiplication of a generator
+  power.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.comul_ι_dividedPower` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.comul_ι_choose`: the coefficient-one coproduct
+  formulas for the two families of Kostant generators.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.mapBialgHom_id` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.mapBialgHom_comp`: the induced bialgebra
+  homomorphisms are functorial.
 
 ## References
 
-The construction follows J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*,
-§26, and J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+The construction follows J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_,
+§26, and J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 
 The formal development is modelled on the closest Mathlib analogue,
-`Mathlib/RingTheory/Bialgebra/SymmetricAlgebra.lean` by Robert Hawkins, which makes the generators
-of a symmetric algebra primitive: the declaration order (structure, generator equations,
-cocommutativity), the use of `Bialgebra.ofAlgHom` on maps produced by a universal property, and
-the identification of the instance projections with those maps are all adapted from that file.
+{module -checked}`Mathlib.RingTheory.Bialgebra.SymmetricAlgebra` by Robert Hawkins, which makes the
+generators of a symmetric algebra primitive: the declaration order (structure, generator equations,
+cocommutativity), the use of {name}`Bialgebra.ofAlgHom` on maps produced by a universal property,
+and the identification of the instance projections with those maps are all adapted from that file.
 -/
 
 public section
@@ -74,10 +78,11 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 /-- The standard cocommutative bialgebra structure on a universal enveloping algebra: the unique
 one for which every Lie generator is primitive.
 
-The comultiplication and the counit are supplied inline, as the algebra homomorphisms the
-universal property produces from `x ↦ x ⊗ 1 + 1 ⊗ x` and from `0`, so that `Bialgebra.comulAlgHom`
-and `Bialgebra.counitAlgHom` remain the names for them. How they act on Lie generators is recorded
-by `comulAlgHom_ι` and `counitAlgHom_ι` below. -/
+The comultiplication and the counit are supplied inline, as the algebra homomorphisms the universal
+property produces from $`x \mapsto x \otimes 1 + 1 \otimes x` and from $`0`, so that
+{name}`Bialgebra.comulAlgHom` and {name}`Bialgebra.counitAlgHom` remain the names for them. How they
+act on Lie generators is recorded by {forward}`TauCeti.UniversalEnvelopingAlgebra.comulAlgHom_ι` and
+{forward}`TauCeti.UniversalEnvelopingAlgebra.counitAlgHom_ι` below. -/
 instance instBialgebra : Bialgebra R U :=
   Bialgebra.ofAlgHom
     (_root_.UniversalEnvelopingAlgebra.lift R
@@ -125,19 +130,20 @@ instance instBialgebra : Bialgebra R U :=
         TensorProduct.tmul_zero, add_zero]
       rfl)
 
-/-- The comultiplication of `instBialgebra`, evaluated at a Lie generator.
+/-- The comultiplication of {name}`instBialgebra`, evaluated at a Lie generator.
 
-Together with `counitAlgHom_ι` this is the only place where the internal shape of
-`Bialgebra.ofAlgHom` is used: the comultiplication of the instance just above is the algebra
-homomorphism given to it, so the universal property computes it on generators. The generator
-equations below go through these two lemmas rather than through unification. -/
+Together with {forward}`TauCeti.UniversalEnvelopingAlgebra.counitAlgHom_ι` this is the only place
+where the internal shape of {name}`Bialgebra.ofAlgHom` is used: the comultiplication of the instance
+just above is the algebra homomorphism given to it, so the universal property computes it on
+generators. The generator equations below go through these two lemmas rather than through
+unification. -/
 private theorem comulAlgHom_ι (x : L) :
     Bialgebra.comulAlgHom R U (_root_.UniversalEnvelopingAlgebra.ι R x) =
       _root_.UniversalEnvelopingAlgebra.ι R x ⊗ₜ[R] 1 +
         1 ⊗ₜ[R] _root_.UniversalEnvelopingAlgebra.ι R x :=
   _root_.UniversalEnvelopingAlgebra.lift_ι_apply R _ x
 
-/-- The counit of `instBialgebra` kills the Lie generators. -/
+/-- The counit of {name}`instBialgebra` kills the Lie generators. -/
 private theorem counitAlgHom_ι (x : L) :
     Bialgebra.counitAlgHom R U (_root_.UniversalEnvelopingAlgebra.ι R x) = 0 :=
   _root_.UniversalEnvelopingAlgebra.lift_ι_apply R _ x
@@ -151,8 +157,9 @@ theorem comul_ι (x : L) :
   rw [← Bialgebra.comulAlgHom_apply (R := R)]
   exact comulAlgHom_ι R L x
 
-/-- The `simp`-normal form of `comul_ι`, stated for the canonical generators as `simp` writes
-them: `ι R x` unfolds to `mkAlgHom R L (TensorAlgebra.ι R x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`comul_ι`, stated for the canonical generators as
+{tactic}`simp` writes them: $`\iota R x` unfolds to
+{lean}`_root_.UniversalEnvelopingAlgebra.mkAlgHom R L (TensorAlgebra.ι R x)`. -/
 @[simp]
 theorem comul_ι' (x : L) :
     Coalgebra.comul (R := R)
@@ -167,7 +174,7 @@ theorem isPrimitiveElem_ι (x : L) :
   apply Bialgebra.isPrimitiveElem_iff_comul_eq_tmul_add_tmul.mpr
   simpa only [add_comm] using comul_ι R L x
 
-/-- Primitivity of a canonical Lie image in the normal form used by `simp`. -/
+/-- Primitivity of a canonical Lie image in the normal form used by {tactic}`simp`. -/
 @[simp]
 theorem isPrimitiveElem_ι' (x : L) :
     Bialgebra.IsPrimitiveElem R
@@ -181,8 +188,9 @@ theorem counit_ι (x : L) :
   rw [← Bialgebra.counitAlgHom_apply (R := R)]
   exact counitAlgHom_ι R L x
 
-/-- The `simp`-normal form of `counit_ι`, stated for the canonical generators as `simp` writes
-them: `ι R x` unfolds to `mkAlgHom R L (TensorAlgebra.ι R x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`counit_ι`, stated for the canonical generators as
+{tactic}`simp` writes them: $`\iota R x` unfolds to
+{lean}`_root_.UniversalEnvelopingAlgebra.mkAlgHom R L (TensorAlgebra.ι R x)`. -/
 @[simp]
 theorem counit_ι' (x : L) :
     Coalgebra.counit (R := R)
@@ -217,8 +225,8 @@ theorem comul_ι_dividedPower (x : L) (n : ℕ) :
           Associative.dividedPower ij.2 (_root_.UniversalEnvelopingAlgebra.ι ℚ x) :=
   TauCeti.Bialgebra.comul_dividedPower_of_primitive _ (comul_ι ℚ L x) n
 
-/-- The `simp`-normal form of `comul_ι_dividedPower`, stated for canonical generators as
-`simp` writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`comul_ι_dividedPower`, stated for canonical generators
+as {tactic}`simp` writes them. -/
 @[simp]
 theorem comul_ι_dividedPower' (x : L) (n : ℕ) :
     (Coalgebra.comul (R := ℚ))
@@ -237,8 +245,8 @@ theorem counit_ι_dividedPower (x : L) (n : ℕ) :
         (Associative.dividedPower (n + 1) (_root_.UniversalEnvelopingAlgebra.ι ℚ x)) = 0 :=
   TauCeti.Bialgebra.counit_dividedPower_of_counit_eq_zero _ (counit_ι ℚ L x) n
 
-/-- The `simp`-normal form of `counit_ι_dividedPower`, stated for canonical generators as
-`simp` writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`counit_ι_dividedPower`, stated for canonical generators
+as {tactic}`simp` writes them. -/
 @[simp]
 theorem counit_ι_dividedPower' (x : L) (n : ℕ) :
     (Coalgebra.counit (R := ℚ))
@@ -255,8 +263,8 @@ theorem comul_ι_choose (x : L) (n : ℕ) :
           Ring.choose (_root_.UniversalEnvelopingAlgebra.ι ℚ x) ij.2 :=
   TauCeti.Bialgebra.comul_choose_of_primitive _ (comul_ι ℚ L x) n
 
-/-- The `simp`-normal form of `comul_ι_choose`, stated for canonical generators as `simp`
-writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`comul_ι_choose`, stated for canonical generators as
+{tactic}`simp` writes them. -/
 @[simp]
 theorem comul_ι_choose' (x : L) (n : ℕ) :
     (Coalgebra.comul (R := ℚ))
@@ -275,8 +283,8 @@ theorem counit_ι_choose (x : L) (n : ℕ) :
         (Ring.choose (_root_.UniversalEnvelopingAlgebra.ι ℚ x) (n + 1)) = 0 :=
   TauCeti.Bialgebra.counit_choose_of_counit_eq_zero _ (counit_ι ℚ L x) n
 
-/-- The `simp`-normal form of `counit_ι_choose`, stated for canonical generators as `simp`
-writes them. -/
+/-- The {tactic}`simp`-normal form of {name}`counit_ι_choose`, stated for canonical generators as
+{tactic}`simp` writes them. -/
 @[simp]
 theorem counit_ι_choose' (x : L) (n : ℕ) :
     (Coalgebra.counit (R := ℚ))
@@ -310,7 +318,7 @@ noncomputable def mapBialgHom (f : LieHom R L₁ L₂) :
         Bialgebra.comulAlgHom_apply, map_ι, comul_ι, map_add,
         Algebra.TensorProduct.map_tmul, map_one])
 
-/-- The algebra homomorphism underlying `mapBialgHom` is the induced map `map`. -/
+/-- The algebra homomorphism underlying {name}`mapBialgHom` is the induced map {name}`map`. -/
 @[simp]
 theorem mapBialgHom_toAlgHom (f : LieHom R L₁ L₂) :
     (mapBialgHom R f : _root_.UniversalEnvelopingAlgebra R L₁ →ₐ[R]
@@ -324,8 +332,9 @@ theorem mapBialgHom_ι (f : LieHom R L₁ L₂) (x : L₁) :
       _root_.UniversalEnvelopingAlgebra.ι R (f x) :=
   map_ι R f x
 
-/-- The `simp`-normal form of `mapBialgHom_ι`, stated for the canonical generators as `simp`
-writes them: `ι R x` unfolds to `mkAlgHom R L (TensorAlgebra.ι R x)`. -/
+/-- The {tactic}`simp`-normal form of {name}`mapBialgHom_ι`, stated for the canonical generators as
+{tactic}`simp` writes them: $`\iota R x` unfolds to
+{lean}`_root_.UniversalEnvelopingAlgebra.mkAlgHom R L₁ (TensorAlgebra.ι R x)`. -/
 @[simp]
 theorem mapBialgHom_ι' (f : LieHom R L₁ L₂) (x : L₁) :
     mapBialgHom R f

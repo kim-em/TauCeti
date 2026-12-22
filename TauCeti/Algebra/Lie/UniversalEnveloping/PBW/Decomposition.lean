@@ -14,6 +14,9 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
 public import TauCeti.Data.Finsupp.Sum
 public import TauCeti.Data.Multiset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PBW decomposition relative to a Lie subalgebra
@@ -27,7 +30,7 @@ and to induced highest weight modules.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.4 and §20.3.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.4 and §20.3.
 -/
 
 public section
@@ -45,7 +48,8 @@ section Adapted
 variable (B : LieSubalgebra R L) {A : Submodule R L} (hA : IsCompl A (B : Submodule R L))
   {ιA : Type w₁} {ιB : Type w₂} (bA : Basis ιA R A) (bB : Basis ιB R B)
 
-/-- The basis of `L` listing the basis `bA` of the complement before the basis `bB` of `B`. -/
+/-- The basis of {lean}`L` listing the basis {lean}`bA` of the complement before the basis
+{lean}`bB` of {lean}`B`. -/
 private noncomputable def adaptedBasis : Basis (ιA ⊕ₗ ιB) R L :=
   ((bA.prod bB).map (Submodule.prodEquivOfIsCompl A (B : Submodule R L) hA)).reindex toLex
 
@@ -85,7 +89,7 @@ variable (B : LieSubalgebra R L) {A : Submodule R L} (hA : IsCompl A (B : Submod
   [LinearOrder ιA] [LinearOrder ιB]
 
 /-- The PBW basis indexed separately by the exponents on a complement and on the subalgebra.
-Its values are the products described by `relativePBWBasis_apply`. -/
+Its values are the products described by {forward}`relativePBWBasis_apply`. -/
 noncomputable def relativePBWBasis :
     Basis ((ιA →₀ ℕ) × (ιB →₀ ℕ)) R U :=
   (adaptedBasis B hA bA bB).pbwBasis.reindex Finsupp.sumLexFinsuppEquivProdFinsupp
@@ -120,9 +124,9 @@ theorem relativePBWBasis_apply
   simp only [pbwMonomial_def, List.map_map, Function.comp_def, adaptedBasis_inl, adaptedBasis_inr,
     LieSubalgebra.coe_incl]
 
-/-- **The relative PBW basis is adapted to the PBW filtration.** An element has filtration degree
-at most `k` exactly when its relative PBW coordinates are supported on pairs of exponent vectors
-of total degree at most `k`. -/
+/-- *The relative PBW basis is adapted to the PBW filtration.* An element has filtration degree at
+most {lean}`k` exactly when its relative PBW coordinates are supported on pairs of exponent vectors
+of total degree at most {lean}`k`. -/
 theorem mem_pbwFiltration_iff_relativePBWBasis_repr {k : ℕ} {a : U} :
     a ∈ pbwFiltration R L k ↔
       ∀ p ∈ ((relativePBWBasis B hA bA bB).repr a).support, p.1.degree + p.2.degree ≤ k := by
@@ -200,7 +204,7 @@ theorem mulEquiv_symm_mul (h : IsCompl (A : Submodule R L) (B : Submodule R L))
       a ⊗ₜ b := by
   rw [← mulEquiv_tmul A B h, LinearEquiv.symm_apply_apply]
 
-/-- The relative PBW decomposition in terms of Mathlib's `IsTensorProduct`: when two free Lie
+/-- The relative PBW decomposition in terms of Mathlib's {name}`IsTensorProduct`: when two free Lie
 subalgebras complement each other as modules, the ambient enveloping algebra is the tensor product
 of their enveloping algebras through multiplication. -/
 theorem isTensorProduct_mul (h : IsCompl (A : Submodule R L) (B : Submodule R L))

@@ -9,41 +9,44 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Injective
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Lie.Module
 public import TauCeti.LinearAlgebra.SymmetricPower.Algebra
 import TauCeti.Algebra.BigOperators.Ring.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degreewise PBW symmetrization
 
-When `n!` is a unit in the commutative base ring, averaging the ordered products of Lie
-generators defines a canonical linear map from the `n`th symmetric power to the enveloping
-algebra. Its leading PBW symbol is the product of the symmetric generators. When `L` is free
-as an `R`-module, this gives an injective map on every homogeneous symmetric-algebra component,
+When $`n!` is a unit in the commutative base ring, averaging the ordered products of Lie
+generators defines a canonical linear map from the $`n`th symmetric power to the enveloping
+algebra. Its leading PBW symbol is the product of the symmetric generators. When $`L` is free
+as an $`R`-module, this gives an injective map on every homogeneous symmetric-algebra component,
 splitting its PBW symbol.
 
-This is the degreewise filtered comparison used to lift invariant symmetric polynomials to
-the enveloping algebra without changing their leading terms. Symmetrization intertwines the
-adjoint action of `L` on `S(L)` with the commutator action `u ↦ ⁅ι x, u⁆` on `U(L)`: bracketing
-a symmetrized word with `ι x` symmetrizes the sum of the words in which one letter `y` is replaced
-by `⁅x, y⁆`. Hence the symmetrization of a homogeneous Lie invariant `p ∈ S(L)^L` is central in
-`U(L)`, and for free `L` the converse holds as well. These are the central elements whose leading
-symbols are the given invariants, in the proof of the Harish-Chandra isomorphism by Chevalley's
-restriction theorem.
+This is the degreewise filtered comparison used to lift invariant symmetric polynomials to the
+enveloping algebra without changing their leading terms. Symmetrization intertwines the adjoint
+action of $`L` on $`S(L)` with the commutator action $`u \mapsto [\iota x, u]` on $`U(L)`:
+bracketing a symmetrized word with $`\iota x` symmetrizes the sum of the words in which one letter
+$`y` is replaced by $`[x, y]`. Hence the symmetrization of a homogeneous Lie invariant
+$`p \in S(L)^L` is central in $`U(L)`, and for free $`L` the converse holds as well. These are the
+central elements whose leading symbols are the given invariants, in the proof of the Harish-Chandra
+isomorphism by Chevalley's restriction theorem.
 
 ## Main results
 
-* `TauCeti.UniversalEnvelopingAlgebra.lie_ι_pbwSymmetrization_tprod`: the commutator of `ι x`
-  with a symmetrized word.
-* `TauCeti.UniversalEnvelopingAlgebra.lie_ι_pbwHomogeneousSymmetrization`: symmetrization is
-  equivariant for the adjoint actions on `S(L)` and `U(L)`.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousSymmetrization_mem_center`: the
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.lie_ι_pbwSymmetrization_tprod`: the commutator of
+  $`\iota x` with a symmetrized word.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.lie_ι_pbwHomogeneousSymmetrization`: symmetrization
+  is equivariant for the adjoint actions on $`S(L)` and $`U(L)`.
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousSymmetrization_mem_center`: the
   symmetrization of a homogeneous Lie invariant is central.
-* `TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousSymmetrization_mem_center_iff` and
-  `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization_mem_center_iff`: for free `L`, a
+* {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwHomogeneousSymmetrization_mem_center_iff` and
+  {forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization_mem_center_iff`: for free $`L`, a
   symmetrization is central exactly when the symmetric polynomial is a Lie invariant.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §23.3.
-* J. Dixmier, *Enveloping Algebras*, §2.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §23.3.
+* J. Dixmier, _Enveloping Algebras_, §2.4.
 
 The Lean code is adapted from the closed Tau Ceti PR
 https://github.com/TauCetiProject/TauCeti/pull/18162 (feat: construct degreewise PBW
@@ -224,8 +227,8 @@ theorem mk_pbwHomogeneousSymmetrization (n : ℕ) (hn : IsUnit (n.factorial : R)
     LinearEquiv.apply_symm_apply, pbwHomogeneousSymmetrization_apply] using
     mk_pbwSymmetrization R L n hn ((SymmetricPower.equivHomogeneous n).symm p)
 
-/-- Homogeneous symmetrization sends the `n`-th power of a generator of `S(L)` to the `n`-th power
-of the corresponding generator of `U(L)`. -/
+/-- Homogeneous symmetrization sends the {lean}`n`-th power of a generator of $`S(L)` to the
+{lean}`n`-th power of the corresponding generator of $`U(L)`. -/
 @[simp]
 theorem pbwHomogeneousSymmetrization_ι_pow (n : ℕ) (hn : IsUnit (n.factorial : R)) (x : L)
     (h : SymmetricAlgebra.ι R L x ^ n ∈ homogeneousSubmodule R L n) :
@@ -239,16 +242,16 @@ theorem pbwHomogeneousSymmetrization_ι_pow (n : ℕ) (hn : IsUnit (n.factorial 
     SymmetricPower.equivHomogeneous_symm_prod_ι n (fun _ ↦ x) hprod,
     pbwSymmetrization_tprod_const]
 
-/-- Homogeneous and tensor symmetrization in degree `n` have the same range. -/
+/-- Homogeneous and tensor symmetrization in degree {lean}`n` have the same range. -/
 theorem range_pbwHomogeneousSymmetrization (n : ℕ) (hn : IsUnit (n.factorial : R)) :
     LinearMap.range (pbwHomogeneousSymmetrization R L n hn) =
       LinearMap.range (pbwSymmetrization R L n hn) :=
   LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)
 
-/-- **Symmetrization is onto.** When every factorial is a unit of `R`, the enveloping algebra is
-spanned by the symmetrizations of all degrees. A word of length `n` in the generators is its own
-symmetrization up to an element of PBW filtration degree `n - 1`, so this follows by induction on
-the length of words. No freeness of `L` is needed. -/
+/-- *Symmetrization is onto.* When every factorial is a unit of {lean}`R`, the enveloping algebra is
+spanned by the symmetrizations of all degrees. A word of length $`n` in the generators is its own
+symmetrization up to an element of PBW filtration degree $`n - 1`, so this follows by induction on
+the length of words. No freeness of {lean}`L` is needed. -/
 theorem iSup_range_pbwSymmetrization_eq_top (hn : ∀ n : ℕ, IsUnit (n.factorial : R)) :
     ⨆ n, LinearMap.range (pbwSymmetrization R L n (hn n)) = ⊤ := by
   set S := ⨆ n, LinearMap.range (pbwSymmetrization R L n (hn n))
@@ -278,9 +281,9 @@ theorem iSup_range_pbwSymmetrization_eq_top (hn : ∀ n : ℕ, IsUnit (n.factori
 
 section Center
 
-/-- **The commutator with a Lie generator, on a symmetrized word.** Bracketing the
-symmetrization of `m 0, …, m (n - 1)` with `ι x` gives the sum of the symmetrizations of the
-words in which one letter `m k` is replaced by `⁅x, m k⁆`. -/
+/-- *The commutator with a Lie generator, on a symmetrized word.* Bracketing the symmetrization of
+$`m 0, \ldots, m (n - 1)` with $`\iota x` gives the sum of the symmetrizations of the words in which
+one letter $`m(k)` is replaced by $`[x, m(k)]`. -/
 theorem lie_ι_pbwSymmetrization_tprod (n : ℕ) (hn : IsUnit (n.factorial : R)) (x : L)
     (m : Fin n → L) :
     ⁅ι x, pbwSymmetrization R L n hn (⨂ₛ[R] i, m i)⁆ =
@@ -303,9 +306,10 @@ theorem lie_ι_pbwSymmetrization_tprod (n : ℕ) (hn : IsUnit (n.factorial : R))
   · simp
   · simp [hik, σ.injective.ne hik]
 
-/-- **Symmetrization is equivariant for the adjoint actions.** If `q` is the image of the
-homogeneous symmetric polynomial `p` under the adjoint action of `x` on `S(L)`, then the
-symmetrization of `q` is the commutator of `ι x` with the symmetrization of `p`. -/
+/-- *Symmetrization is equivariant for the adjoint actions.* If {lean}`q` is the image of the
+homogeneous symmetric polynomial {lean}`p` under the adjoint action of {lean}`x` on $`S(L)`, then
+the symmetrization of {lean}`q` is the commutator of $`\iota x` with the symmetrization of
+{lean}`p`. -/
 theorem lie_ι_pbwHomogeneousSymmetrization (n : ℕ) (hn : IsUnit (n.factorial : R)) (x : L)
     {p q : homogeneousSubmodule R L n}
     (hpq : lieModuleDerivation R L L x (p : SymmetricAlgebra R L) = q) :
@@ -342,8 +346,8 @@ theorem lie_ι_pbwHomogeneousSymmetrization (n : ℕ) (hn : IsUnit (n.factorial 
   rw [pbwHomogeneousSymmetrization_apply, pbwHomogeneousSymmetrization_apply, hq]
   exact h
 
-/-- **Symmetrizing a Lie invariant gives a central element.** The symmetrization of a
-homogeneous element of `S(L)^L` commutes with every element of `U(L)`. -/
+/-- *Symmetrizing a Lie invariant gives a central element.* The symmetrization of a
+homogeneous element of $`S(L)^L` commutes with every element of $`U(L)`. -/
 theorem pbwHomogeneousSymmetrization_mem_center (n : ℕ) (hn : IsUnit (n.factorial : R))
     {p : homogeneousSubmodule R L n} (hp : (p : SymmetricAlgebra R L) ∈ lieInvariants R L L) :
     pbwHomogeneousSymmetrization R L n hn p ∈ Subalgebra.center R U := by
@@ -351,7 +355,7 @@ theorem pbwHomogeneousSymmetrization_mem_center (n : ℕ) (hn : IsUnit (n.factor
   rw [← lie_skew, lie_ι_pbwHomogeneousSymmetrization R L n hn x (q := 0)
     (by rw [mem_lieInvariants.mp hp x, Submodule.coe_zero]), map_zero, neg_zero]
 
-/-- **Symmetrizing a Lie-invariant symmetric tensor gives a central element.** -/
+/-- *Symmetrizing a Lie-invariant symmetric tensor gives a central element.* -/
 theorem pbwSymmetrization_mem_center (n : ℕ) (hn : IsUnit (n.factorial : R)) {t : Sym[R]^n L}
     (ht : SymmetricPower.toSymmetricAlgebra R L n t ∈ lieInvariants R L L) :
     pbwSymmetrization R L n hn t ∈ Subalgebra.center R U := by
@@ -381,9 +385,9 @@ theorem pbwSymmetrization_injective (n : ℕ) (hn : IsUnit (n.factorial : R)) :
   apply pbwHomogeneousSymmetrization_injective R L n hn
   simpa only [pbwHomogeneousSymmetrization_equivHomogeneous] using h
 
-/-- **The symmetrization of a homogeneous polynomial is central exactly when the polynomial is a
-Lie invariant**, for `L` free over `R`. Symmetrization intertwines the adjoint actions on `S(L)`
-and on `U(L)`, and it is injective on each homogeneous component. -/
+/-- *The symmetrization of a homogeneous polynomial is central exactly when the polynomial is a Lie
+invariant*, for {lean}`L` free over {lean}`R`. Symmetrization intertwines the adjoint actions on
+$`S(L)` and on $`U(L)`, and it is injective on each homogeneous component. -/
 @[simp↓] -- Fire before `pbwHomogeneousSymmetrization_apply` unfolds the left-hand side.
 theorem pbwHomogeneousSymmetrization_mem_center_iff (n : ℕ) (hn : IsUnit (n.factorial : R))
     {p : homogeneousSubmodule R L n} :
@@ -398,8 +402,8 @@ theorem pbwHomogeneousSymmetrization_mem_center_iff (n : ℕ) (hn : IsUnit (n.fa
       (mem_center_iff_forall_lie_ι R L).mp h x, neg_zero, map_zero]
   exact congrArg Subtype.val (pbwHomogeneousSymmetrization_injective R L n hn hq)
 
-/-- **The symmetrization of a symmetric tensor is central exactly when the tensor is a Lie
-invariant**, read in `S(L)`, for `L` free over `R`. -/
+/-- *The symmetrization of a symmetric tensor is central exactly when the tensor is a Lie
+invariant*, read in $`S(L)`, for {lean}`L` free over {lean}`R`. -/
 @[simp]
 theorem pbwSymmetrization_mem_center_iff (n : ℕ) (hn : IsUnit (n.factorial : R))
     {t : Sym[R]^n L} :

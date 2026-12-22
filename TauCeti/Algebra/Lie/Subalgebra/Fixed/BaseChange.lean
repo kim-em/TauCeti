@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.BaseChange.Hom
 public import TauCeti.Algebra.Lie.Subalgebra.Fixed.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Flat scalar extension of fixed Lie subalgebras
 
@@ -17,8 +19,8 @@ extended endomorphism. Mathlib's flat tensor equalizer theorem makes this compar
 an equivalence over a flat coefficient algebra. Both the comparison and its inverse
 are natural under intertwining maps.
 
-Flatness is essential: negation on the zero-bracket Lie algebra `ℤ` has no nonzero
-fixed element, whereas after extension to `ZMod 2` every element is fixed.
+Flatness is essential: negation on the zero-bracket Lie algebra $`\mathbb{Z}` has no nonzero
+fixed element, whereas after extension to {lean}`ZMod 2` every element is fixed.
 -/
 
 public section

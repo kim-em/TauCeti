@@ -8,24 +8,28 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Abelian
 public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Symmetrization.Map
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Powers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrization of products, up to lower PBW degree
 
-Let `L` be a Lie algebra over a commutative `ℚ`-algebra `R`, and let
-`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap R L : S(L) → U(L)` be the symmetrization
-map. It is linear but not multiplicative. This file shows that it is multiplicative up to lower
-PBW degree: its leading symbols multiply.
+Let $`L` be a Lie algebra over a commutative $`\mathbb{Q}`-algebra $`R`, and let
+{name}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap` $`R` $`L` $`: S(L) \to U(L)` be the
+symmetrization map. It is linear but not multiplicative. This file shows that it is multiplicative
+up to lower PBW degree: its leading symbols multiply.
 
-* On a word `ι x₁ ⋯ ι xₙ` of `S(L)`, symmetrization returns the ordered product
-  `ι x₁ ⋯ ι xₙ` of `U(L)` up to PBW degree strictly less than `n`
-  (`pbwSymmetrizationMap_prod_map_ι_sub_mem_pbwFiltrationPrevious`).
-* If `p` and `q` have degrees at most `i` and `j`, then
-  `sym (p * q) - sym p * sym q` has PBW degree strictly less than `i + j`
-  (`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_mul_sub_mem_pbwFiltrationPrevious`).
+* On a word $`\iota x_1 \cdots \iota x_n` of $`S(L)`, symmetrization returns the ordered product
+  $`\iota x_1 \cdots \iota x_n` of $`U(L)` up to PBW degree strictly less than $`n`
+  ({forward (full := TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_prod_map_ι_sub_mem_pbwFiltrationPrevious)}`pbwSymmetrizationMap_prod_map_ι_sub_mem_pbwFiltrationPrevious`).
+* If $`p` and $`q` have degrees at most $`i` and $`j`, then
+  $`\operatorname{sym}(p \cdot q) - \operatorname{sym}(p) \cdot \operatorname{sym}(q)` has PBW
+  degree strictly less than $`i + j`
+  ({forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_mul_sub_mem_pbwFiltrationPrevious`).
 
-For an abelian Lie algebra, symmetrization is the algebra isomorphism `S(L) ≃ₐ U(L)`
-(`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_eq_symmetricAlgebraEquiv`).
+For an abelian Lie algebra, symmetrization is the algebra isomorphism $`S(L) \simeq_{a} U(L)`
+({forward}`TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrizationMap_eq_symmetricAlgebraEquiv`).
 -/
 
 public section
@@ -40,9 +44,9 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra R L
 local notation "ι" => _root_.UniversalEnvelopingAlgebra.ι R (L := L)
 local notation "F" => TauCeti.Algebra.wordFiltration (SymmetricAlgebra.ι R L)
 
-/-- **Symmetrization of a word is the ordered product up to lower degree**: on the product of the
-symmetric generators `ι x` for `x` in a list `l`, symmetrization returns the ordered product of the
-enveloping generators up to PBW degree strictly less than the length of `l`. -/
+/-- *Symmetrization of a word is the ordered product up to lower degree*: on the product of the
+symmetric generators $`\iota x` for $`x` in a list {lean}`l`, symmetrization returns the ordered
+product of the enveloping generators up to PBW degree strictly less than the length of {lean}`l`. -/
 theorem pbwSymmetrizationMap_prod_map_ι_sub_mem_pbwFiltrationPrevious (l : List L) :
     pbwSymmetrizationMap R L (l.map (SymmetricAlgebra.ι R L)).prod - (l.map ι).prod ∈
       pbwFiltrationPrevious R L l.length := by
@@ -79,8 +83,10 @@ private theorem pbwSymmetrizationMap_prod_mul_prod_sub_mem_pbwFiltrationPrevious
   have := add_mem h₁₂ hprod
   rwa [sub_add_sub_cancel] at this
 
-/-- **Symmetrization is multiplicative up to lower degree**: if `p` and `q` have degrees at most
-`i` and `j`, then `sym (p * q) - sym p * sym q` has PBW degree strictly less than `i + j`. -/
+/-- *Symmetrization is multiplicative up to lower degree*: if {lean}`p` and {lean}`q` have degrees
+at most {lean}`i` and {lean}`j`, then
+$`\operatorname{sym}(p \cdot q) - \operatorname{sym}(p) \cdot \operatorname{sym}(q)` has PBW degree
+strictly less than $`i + j`. -/
 theorem pbwSymmetrizationMap_mul_sub_mem_pbwFiltrationPrevious {i j : ℕ}
     {p q : SymmetricAlgebra R L} (hp : p ∈ F i) (hq : q ∈ F j) :
     pbwSymmetrizationMap R L (p * q) - pbwSymmetrizationMap R L p * pbwSymmetrizationMap R L q ∈
@@ -103,14 +109,15 @@ theorem pbwSymmetrizationMap_mul_sub_mem_pbwFiltrationPrevious {i j : ℕ}
   simpa only [Submodule.mem_comap, LinearMap.sub_apply, LinearMap.comp_apply,
     LinearMap.mulLeft_apply] using hq' hq
 
-/-- **For an abelian Lie algebra, symmetrization is the isomorphism `S(L) ≃ₐ U(L)`**: both send a
-power `ι x ^ n` to `ι x ^ n`. -/
+/-- *For an abelian Lie algebra, symmetrization is the isomorphism $`S(L) \simeq_{a} U(L)`*: both
+send a power $`\iota x^n` to $`\iota x^n`. -/
 theorem pbwSymmetrizationMap_eq_symmetricAlgebraEquiv [IsLieAbelian L] :
     pbwSymmetrizationMap R L = (symmetricAlgebraEquiv R L).toLinearMap :=
   TauCeti.SymmetricAlgebra.linearMap_ext_ι_pow R L fun x n ↦ by
     simp [pbwSymmetrizationMap_ι_pow]
 
-/-- For an abelian Lie algebra, symmetrization agrees with the isomorphism `S(L) ≃ₐ U(L)`. -/
+/-- For an abelian Lie algebra, symmetrization agrees with the isomorphism $`S(L) \simeq_{a} U(L)`.
+-/
 theorem pbwSymmetrizationMap_apply_of_isLieAbelian [IsLieAbelian L]
     (p : SymmetricAlgebra R L) :
     pbwSymmetrizationMap R L p = symmetricAlgebraEquiv R L p :=

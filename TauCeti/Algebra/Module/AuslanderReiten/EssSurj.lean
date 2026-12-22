@@ -9,12 +9,14 @@ public import TauCeti.Algebra.Module.AuslanderReiten.DualPresentation
 public import TauCeti.Algebra.Module.AuslanderReiten.Functor
 public import TauCeti.Algebra.Module.AuslanderReiten.DoubleTranspose.Basic
 
+set_option doc.verso true
+
 /-!
 # Essential surjectivity of the stable transpose
 
 Every finitely presented right module is the transpose of a finite projective presentation
 of a finitely presented left module. Dualizing a right presentation with values in the
-regular module `A` produces the left presentation; evaluation recovers the original right
+regular module $`A` produces the left presentation; evaluation recovers the original right
 module when that presentation is transposed.
 
 Consequently the stable transpose functor is essentially surjective for every choice of
@@ -23,7 +25,7 @@ the Auslander–Bridger duality between finitely presented stable left and right
 
 ## References
 
-* M. Auslander, M. Bridger, *Stable module theory*, Section 2.1.
+* M. Auslander, M. Bridger, _Stable module theory_, Section 2.1.
 -/
 
 public section

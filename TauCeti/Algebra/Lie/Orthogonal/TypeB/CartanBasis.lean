@@ -9,22 +9,24 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
 
+set_option doc.verso true
+
 /-!
 # The simple-coroot basis of the split type-B Cartan
 
-The Bourbaki simple coroots of `Bₙ₊₁` have diagonal coordinates
-`ε₀ - ε₁, …, εₙ₋₁ - εₙ, 2εₙ`. They form a basis of the diagonal Cartan over any
-commutative ring in which `2` is invertible. This identifies the concrete Cartan with the
-simple-coroot coordinates used by highest-weight theory, and supplies its independence and
-Lie-span statements for the construction of a split Lie algebra basis.
+The Bourbaki simple coroots of $`B_{n+1}` have diagonal coordinates
+$`\varepsilon_0 - \varepsilon_1, \ldots, \varepsilon_{n-1} - \varepsilon_n, 2\varepsilon_n`. They
+form a basis of the diagonal Cartan over any commutative ring in which $`2` is invertible. This
+identifies the concrete Cartan with the simple-coroot coordinates used by highest-weight theory, and
+supplies its independence and Lie-span statements for the construction of a split Lie algebra basis.
 
-The change-of-basis determinant is `2`, including in rank one. Thus the ring hypothesis is
+The change-of-basis determinant is $`2`, including in rank one. Thus the ring hypothesis is
 essential: in characteristic two the final coroot vanishes.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Plate II.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §13.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Plate II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §13.
 -/
 
 public section
@@ -93,7 +95,7 @@ private theorem isBasis_corootInCartan :
   rw [det_corootInCartan]
   exact isUnit_of_invertible (2 : K)
 
-/-- The Bourbaki simple coroots as a basis of the split type-`Bₙ₊₁` diagonal Cartan. -/
+/-- The Bourbaki simple coroots as a basis of the split type-$`B_{n+1}` diagonal Cartan. -/
 noncomputable def typeBSimpleCorootBasis (n : ℕ) :
     Module.Basis (Fin (n + 1)) K (typeBDiagonalCartan K (Fin (n + 1))) :=
   Module.Basis.mk isBasis_corootInCartan.1 isBasis_corootInCartan.2.ge
@@ -106,7 +108,7 @@ theorem coe_typeBSimpleCorootBasis_apply (i : Fin (n + 1)) :
   rw [typeBSimpleCorootBasis, Module.Basis.mk_apply]
   rfl
 
-/-- The numbered simple coroots are linearly independent in the split type-`B` Lie algebra. -/
+/-- The numbered simple coroots are linearly independent in the split type-$`B` Lie algebra. -/
 theorem linearIndependent_typeBSimpleCorootGenerator :
     LinearIndependent K (typeBSimpleCorootGenerator (K := K) (n := n)) := by
   convert (typeBSimpleCorootBasis (K := K) n).linearIndependent.map'
