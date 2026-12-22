@@ -10,22 +10,28 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Monoidal
 public import TauCeti.CategoryTheory.GradedObject.MonObj
 
+set_option doc.verso true
+
 /-!
 # Exterior multiplication of module sheaves
 
-For a sheaf of modules `M` over a sheaf of commutative rings, exterior multiplication is
-`⋀ⁱ M ⊗ ⋀ʲ M ⟶ ⋀ⁱ⁺ʲ M`. It is natural in `M`, associative and unital through `⋀⁰ M ≅ R`,
-and graded commutative with sign `(-1)^(i*j)`. On a scheme these maps live in the canonical
-monoidal category `X.Modules`, and supply the wedge multiplication used in determinants of
-extensions of locally free sheaves.
+For a sheaf of modules $`M` over a sheaf of commutative rings, exterior multiplication is
+$`\bigwedge^i M \otimes \bigwedge^j M \longrightarrow \bigwedge^{i+j} M`. It is natural in $`M`,
+associative and unital through $`\bigwedge^0 M \cong R`, and graded commutative with sign
+$`(-1)^{i\cdot j}`. On a scheme these maps live in the canonical monoidal category
+{name (scope := "Mathlib.AlgebraicGeometry.Modules.Sheaf")}`AlgebraicGeometry.Scheme.Modules` of
+$`X`, and supply the wedge multiplication used in determinants of extensions of locally free
+sheaves.
 
-Following `SheafOfModules.symmetricPowerMul`, the construction sheafifies the sectionwise
-product and precomposes with the tensor comparison of monoidal sheafification. The laws
-are transported from the sectionwise exterior products along this braided monoidal functor.
+Following
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Mul")}`SheafOfModules.symmetricPowerMul`,
+the construction sheafifies the sectionwise product and precomposes with the tensor comparison of
+monoidal sheafification. The laws are transported from the sectionwise exterior products along this
+braided monoidal functor.
 
 ## References
 
-* The Stacks Project, *Sheaves of Modules*, Tags 01CF and 01CG.
+* The Stacks Project, _Sheaves of Modules_, Tags 01CF and 01CG.
 -/
 
 public section
@@ -53,8 +59,8 @@ def exteriorPowerMul (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : ℕ) :
         (PresheafOfModulesOfCommRing.exteriorPowerMul M.val i j) ≫
       (exteriorPowerIso (i + j) M).inv
 
-/-- Exterior multiplication is sheafified sectionwise multiplication, through `exteriorPowerIso`
-and the tensor comparison of sheafification. -/
+/-- Exterior multiplication is sheafified sectionwise multiplication, through
+{name}`exteriorPowerIso` and the tensor comparison of sheafification. -/
 theorem exteriorPowerMul_def (M : SheafOfModules.{u} (ringCatSheaf R)) (i j : ℕ) :
     exteriorPowerMul M i j =
       ((exteriorPowerIso i M).hom ⊗ₘ (exteriorPowerIso j M).hom) ≫

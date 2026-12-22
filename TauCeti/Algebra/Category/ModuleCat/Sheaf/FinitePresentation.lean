@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite presentation of locally free sheaves
@@ -14,12 +17,12 @@ This file supplies a general site-level criterion for a locally free sheaf of mo
 finitely presented. Locally free data gives presentations with the chosen bases as generators
 and no relations, so finiteness of the local bases is enough.
 
-The main result is `SheafOfModules.LocalGeneratorsData.isFinitePresentation`. In particular, when
-the site has binary products, the free sheaf of modules on a finite type is finitely presented
-(`TauCeti.SheafOfModules.isFinitePresentation_free`).
+The main result is {forward}`SheafOfModules.LocalGeneratorsData.isFinitePresentation`. In
+particular, when the site has binary products, the free sheaf of modules on a finite type is
+finitely presented ({forward}`TauCeti.SheafOfModules.isFinitePresentation_free`).
 
 The presentations used are those of Mathlib's
-`SheafOfModules.LocalGeneratorsData.quasiCoherentData`.
+{name}`SheafOfModules.LocalGeneratorsData.quasiCoherentData`.
 -/
 
 public section

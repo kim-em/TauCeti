@@ -13,28 +13,32 @@ import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.Algebra.Category.FGModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated free modules
 
-For a ring `R`, `TauCeti.isFreeModule R` is the object property of `ModuleCat R` of being a free
-`R`-module, and `TauCeti.isFreeFiniteModule R` is its meet with Mathlib's `ModuleCat.isFG R`: the
-finitely generated free `R`-modules. The objects of the full subcategory of
-`TauCeti.isFreeFiniteModule R` carry `Module.Free R` and `Module.Finite R` instances. For `R = ℤ`
-these are the lattices `ℤⁿ`.
+For a ring $`R`, {forward}`TauCeti.isFreeModule` of $`R` is the object property of
+{forward_lean}`ModuleCat R` of being a free $`R`-module, and {forward}`TauCeti.isFreeFiniteModule`
+of $`R` is its meet with Mathlib's {name}`ModuleCat.isFG` of $`R`: the finitely generated free
+$`R`-modules. The objects of the full subcategory of {forward_lean}`TauCeti.isFreeFiniteModule R`
+carry {forward_lean}`Module.Free R` and {forward_lean}`Module.Finite R` instances. For
+$`R = \mathbb{Z}` these are the lattices $`\mathbb{Z}^n`.
 
 ## Main definitions
 
-* `TauCeti.isFreeModule`: the free modules.
-* `TauCeti.isFreeFiniteModule`: the finitely generated free modules.
+* {forward}`TauCeti.isFreeModule`: the free modules.
+* {forward}`TauCeti.isFreeFiniteModule`: the finitely generated free modules.
 
 ## Main results
 
-* `TauCeti.isFreeModule_iff`, `TauCeti.isFreeFiniteModule_iff`: membership.
+* {forward}`TauCeti.isFreeModule_iff`, {forward}`TauCeti.isFreeFiniteModule_iff`: membership.
 * The finitely generated free modules are closed under finite products, so their full subcategory
   has finite biproducts.
-* `TauCeti.not_isIdempotentComplete_isFreeFiniteModule_prod`: over a product `R × S` of two nonzero
-  rings, the finitely generated free modules are not idempotent complete.
+* {forward}`TauCeti.not_isIdempotentComplete_isFreeFiniteModule_prod`: over a product $`R \times S`
+  of two nonzero rings, the finitely generated free modules are not idempotent complete.
 -/
 
 public section
@@ -47,11 +51,11 @@ namespace TauCeti
 
 variable (R : Type u) [Ring R]
 
-/-- Free modules, as a property of objects of `ModuleCat R`. -/
+/-- Free modules, as a property of objects of {lean}`ModuleCat R`. -/
 def isFreeModule : ObjectProperty (ModuleCat.{v} R) :=
   fun M ↦ Module.Free R M
 
-/-- Finitely generated free modules, as a property of objects of `ModuleCat R`. -/
+/-- Finitely generated free modules, as a property of objects of {lean}`ModuleCat R`. -/
 def isFreeFiniteModule : ObjectProperty (ModuleCat.{v} R) :=
   isFreeModule R ⊓ ModuleCat.isFG R
 
@@ -90,7 +94,7 @@ instance : (isFreeFiniteModule.{v} R).IsClosedUnderBinaryProducts :=
     let e := (ModuleCat.biprodIsoProd M N).toLinearEquiv.symm
     exact isFreeFiniteModule_iff.mpr ⟨Module.Free.of_equiv e, Module.Finite.equiv e⟩
 
-/-- **Finitely generated free modules are closed under finite products**, so their full
+/-- *Finitely generated free modules are closed under finite products*, so their full
 subcategory has finite biproducts. -/
 instance : (isFreeFiniteModule.{v} R).IsClosedUnderFiniteProducts :=
   ObjectProperty.IsClosedUnderFiniteProducts.mk'
@@ -105,9 +109,9 @@ instance (S : Type u) [CommRing S] : (isFreeFiniteModule S).IsMonoidal where
       ⟨Module.Free.tensor, ObjectProperty.prop_tensor (P₁ := ModuleCat.isFG S)
         (P₂ := ModuleCat.isFG S) (Q := ModuleCat.isFG S) (X₁ := M) (X₂ := N) hMfin hNfin⟩
 
-/-- **The finitely generated free modules over a product of two nonzero rings are not idempotent
-complete.** The idempotent `(1, 0)` of `R × S` would split through a free module killed
-by `(0, 1)`, which is zero since a nonzero free module is faithful. -/
+/-- *The finitely generated free modules over a product of two nonzero rings are not idempotent
+complete.* The idempotent $`(1, 0)` of $`R \times S` would split through a free module killed
+by $`(0, 1)`, which is zero since a nonzero free module is faithful. -/
 theorem not_isIdempotentComplete_isFreeFiniteModule_prod (R S : Type u) [Ring R]
     [Ring S] [Nontrivial R] [Nontrivial S] :
     ¬ IsIdempotentComplete (isFreeFiniteModule.{u} (R × S)).FullSubcategory := by

@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Sites.SheafHom
 public import Mathlib.CategoryTheory.Sites.Subsheaf
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 import Mathlib.CategoryTheory.Sites.Spaces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of linear morphisms
@@ -20,25 +23,30 @@ from the first to the second form a sheaf of sets; only the target has to be a s
 the gluing input for the dual sheaf: take the target to be the structure sheaf.
 The construction works over any site and does not require commutativity of the rings.
 
-Over an object `U`, a section is an additive morphism between the restrictions of the source
-and the target to the slice over `U`, whose components are linear over the restricted structure
+Over an object $`U`, a section is an additive morphism between the restrictions of the source
+and the target to the slice over $`U`, whose components are linear over the restricted structure
 sheaf. Restriction pulls such morphisms back along arrows. Linearity is local because
 equality of target sections can be checked on a covering sieve, so compatible local linear
 morphisms glue uniquely.
 
-The resulting sheaf `PresheafOfModules.linearHom` has local sections over `U` equivalent to
-morphisms between the restricted presheaves of modules (`PresheafOfModules.linearHomObjEquiv`).
-When the source is a sheaf as well, they are equivalent to morphisms between the restricted
-module sheaves, and global sections are equivalent to morphisms of the original module sheaves.
-The declarations `SheafOfModules.linearHomObjEquiv`, `SheafOfModules.linearHomSectionsEquiv`,
-and `SheafOfModules.linearHomObjEquiv_map_app` expose these identifications and their behavior
-under restriction. They support dot notation directly, for example `M.val.linearHom N` and
-`M.linearHomObjEquiv N U`.
+The resulting sheaf {forward}`PresheafOfModules.linearHom` has local sections over $`U` equivalent
+to morphisms between the restricted presheaves of modules
+({forward}`PresheafOfModules.linearHomObjEquiv`). When the source is a sheaf as well, they are
+equivalent to morphisms between the restricted module sheaves, and global sections are equivalent to
+morphisms of the original module sheaves. The declarations
+{forward}`SheafOfModules.linearHomObjEquiv`, {forward}`SheafOfModules.linearHomSectionsEquiv`, and
+{forward}`SheafOfModules.linearHomObjEquiv_map_app` expose these identifications and their behavior
+under restriction. They support dot notation directly, for example
+{forward_lean (ns := SheafOfModules)}`fun {C : Type} [CategoryTheory.Category C] {J : CategoryTheory.GrothendieckTopology C} {R : CategoryTheory.Sheaf J RingCat} (M N : SheafOfModules R) => M.val.linearHom N`
+and
+{forward_lean (ns := SheafOfModules)}`fun {C : Type} [CategoryTheory.Category C] {J : CategoryTheory.GrothendieckTopology C} {R : CategoryTheory.Sheaf J RingCat} (M N : SheafOfModules R) (U : C) => M.linearHomObjEquiv N U`.
 
 ## Sources
 
-The construction builds on Mathlib's `presheafHom`. Its gluing proof uses the sheaf result
-`Presheaf.IsSheaf.hom` together with the subfunctor criterion `Subfunctor.isSheaf_iff`.
+The construction builds on Mathlib's {name (full := CategoryTheory.presheafHom)}`presheafHom`. Its
+gluing proof uses the sheaf result
+{name (full := CategoryTheory.Presheaf.IsSheaf.hom)}`Presheaf.IsSheaf.hom` together with the
+subfunctor criterion {name (full := CategoryTheory.Subfunctor.isSheaf_iff)}`Subfunctor.isSheaf_iff`.
 
 This file constructs the underlying sheaf of sets; it does not equip it with a module
 structure or identify it with a categorical internal Hom.
@@ -102,8 +110,8 @@ def linearHom : Sheaf J (Type (max u v w')) where
   obj := (linearHomSubfunctor M N).toFunctor
   property := isSheaf_linearHomSubfunctor M N
 
-/-- Sections over `U` of the sheaf of local linear morphisms from a presheaf of modules are
-precisely the morphisms between the restrictions to the slice over `U`. -/
+/-- Sections over {lean}`U` of the sheaf of local linear morphisms from a presheaf of modules are
+precisely the morphisms between the restrictions to the slice over {lean}`U`. -/
 def linearHomObjEquiv (U : C) :
     (M.linearHom N).obj.obj (op U) ≃
       ((pushforward₀ (Over.forget U) R.obj).obj M ⟶
@@ -156,8 +164,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- Sections of the linear Hom sheaf over an object are precisely morphisms between the
 restricted sheaves of modules.
 
-The lemmas `linearHomObjEquiv_app` and `linearHomObjEquiv_symm_app` give the componentwise
-evaluation formulas in both directions. -/
+The lemmas {forward}`linearHomObjEquiv_app` and {forward}`linearHomObjEquiv_symm_app` give the
+componentwise evaluation formulas in both directions. -/
 def linearHomObjEquiv (U : C) :
     (M.val.linearHom N).obj.obj (op U) ≃ (M.over U ⟶ N.over U) :=
   (M.val.linearHomObjEquiv N U).trans
@@ -185,8 +193,9 @@ theorem linearHomObjEquiv_map_app {U V W : C} (f : V ⟶ U) (g : W ⟶ V)
         ((linearHomObjEquiv M N U φ).val.app (op (Over.mk (g ≫ f)))) m :=
   M.val.linearHomObjEquiv_map_app N f g φ m
 
-/-- The local section attached to the restriction `φ.over U` is the section of `presheafHom`
-that Mathlib's `presheafHomSectionsEquiv` attaches to `φ`, read over `U`. -/
+/-- The local section attached to the restriction {lean}`φ.over U.unop` is the section of
+{name}`presheafHom` that Mathlib's {name}`presheafHomSectionsEquiv` attaches to {lean}`φ`, read over
+{lean}`U`. -/
 private theorem val_linearHomObjEquiv_symm_over (φ : M ⟶ N) (U : Cᵒᵖ) :
     ((linearHomObjEquiv M N U.unop).symm (φ.over U.unop)).val =
       ((presheafHomSectionsEquiv M.val.presheaf N.val.presheaf).symm

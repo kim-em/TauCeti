@@ -9,30 +9,32 @@ public import TauCeti.Algebra.Category.ModuleCat.Presheaf.ExteriorPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
 public import Mathlib.CategoryTheory.Adjunction.Mates
 
+set_option doc.verso true
+
 /-!
 # The exterior-power pullback comparison for module presheaves
 
-Pushforward, including restriction of scalars, has a canonical comparison from the exterior
-power of a pushforward to the pushforward of the exterior power. On sections it sends a wedge
-over the source coefficient ring to the same wedge over the target coefficient ring.
-Taking its mate under the pullback--pushforward adjunction constructs a natural map
-`α* (⋀ⁿ M) ⟶ ⋀ⁿ (α* M)` for pullback of module presheaves. Only the adjunction is needed
-for this construction. This supplies the sectionwise input to exterior-power pullback comparisons
-for sheaves. Unlike precomposition alone, restriction of scalars does not generally give an
-isomorphism of exterior powers. When the coefficient map is an isomorphism, the pushforward
-comparison is invertible.
+Pushforward, including restriction of scalars, has a canonical comparison from the exterior power of
+a pushforward to the pushforward of the exterior power. On sections it sends a wedge over the source
+coefficient ring to the same wedge over the target coefficient ring. Taking its mate under the
+pullback--pushforward adjunction constructs a natural map
+$`\alpha^*(\bigwedge^n M) \to \bigwedge^n(\alpha^* M)` for pullback of module presheaves. Only the
+adjunction is needed for this construction. This supplies the sectionwise input to exterior-power
+pullback comparisons for sheaves. Unlike precomposition alone, restriction of scalars does not
+generally give an isomorphism of exterior powers. When the coefficient map is an isomorphism, the
+pushforward comparison is invertible.
 
 In degree one the pushforward comparison is the identity, read through the identifications
-`⋀¹ M ≅ M`. In degree zero it is the unit map `S ⟶ α_* R` of the lax monoidal pushforward, read
-through the identifications `⋀⁰ M ≅ R`.
+$`\bigwedge^1 M \cong M`. In degree zero it is the unit map $`S \to \alpha_* R` of the lax monoidal
+pushforward, read through the identifications $`\bigwedge^0 M \cong R`.
 
 The construction uses the module-level restriction-of-scalars comparison and Mathlib's
-`CategoryTheory.mateEquiv` for the pullback--pushforward adjunction. The wedge formula specifies
-the pushforward comparison, and the unit equation specifies the pullback comparison.
+{name}`CategoryTheory.mateEquiv` for the pullback--pushforward adjunction. The wedge formula
+specifies the pushforward comparison, and the unit equation specifies the pullback comparison.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -112,7 +114,7 @@ theorem pushforwardExteriorPowerComparison_app_app_mk (n : ℕ)
   ModuleCat.restrictScalarsExteriorPowerComparison_app_mk (α.app U).hom n
     (M.obj (F.op.obj U)) m
 
-/-- In degree one, the pushforward comparison is the identity of `α_* M`, read through the
+/-- In degree one, the pushforward comparison is the identity of $`\alpha_* M`, read through the
 identifications of first exterior powers with the presheaves themselves. -/
 @[reassoc (attr := simp)]
 theorem pushforwardExteriorPowerComparison_app_comp_map_exteriorPowerOneIso
@@ -141,8 +143,8 @@ theorem pushforwardExteriorPowerComparison_app_comp_map_exteriorPowerOneIso
       (M := PresheafOfModulesOfCommRing.obj M (F.op.obj U)) m))).trans
       (hS.trans (ModuleCat.exteriorPower.iso₁_hom_apply m)).symm
 
-/-- In degree zero, the pushforward comparison is the unit map `S ⟶ α_* R` of the lax monoidal
-pushforward, read through the identifications `⋀⁰ M ≅ R`. -/
+/-- In degree zero, the pushforward comparison is the unit map $`S \to \alpha_* R` of the lax
+monoidal pushforward, read through the identifications $`\bigwedge^0 M \cong R`. -/
 @[reassoc (attr := simp)]
 theorem pushforwardExteriorPowerComparison_app_comp_map_exteriorPowerZeroIso
     (M : PresheafOfModulesOfCommRing.{u} R) :

@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Kernels
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels under functors to modules
 
-For a functor `F : C ⥤ ModuleCat R` preserving the kernel of a morphism `f`, the fibre of
-`kernel f` maps onto the kernel of the linear map `F.map f`: every element killed by `F.map f`
-is the image of an element of `F.obj (kernel f)` under `F.map (kernel.ι f)`.
+For a functor $`F` from $`C` to {name}`ModuleCat` $`R` preserving the kernel of a morphism $`f`, the
+fibre of $`\operatorname{kernel}(f)` maps onto the kernel of the linear map $`F(f)`: every element
+killed by $`F(f)` is the image of an element of $`F(\operatorname{kernel}(f))` under $`F(\iota_f)`.
 
 ## Main results
 
-* `CategoryTheory.Functor.exists_map_kernel_ι_eq`: an element killed by `F.map f` comes from the
-  fibre of `kernel f`.
-* `CategoryTheory.Functor.map_map_apply_eq_zero`: on values, `F.map g` kills the image of
-  `F.map f` when `f ≫ g = 0`.
+* {forward}`CategoryTheory.Functor.exists_map_kernel_ι_eq`: an element killed by $`F(f)` comes
+  from the fibre of $`\operatorname{kernel}(f)`.
+* {forward}`CategoryTheory.Functor.map_map_apply_eq_zero`: on values, $`F(g)` kills the image of
+  $`F(f)` when $`f \gg g = 0`.
 -/
 
 public section
@@ -31,8 +34,8 @@ open Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] {R : Type*} [Ring R]
 
-/-- For a functor to modules preserving the kernel of `f`, an element killed by `F.map f` comes
-from the fibre of the kernel of `f`. -/
+/-- For a functor to modules preserving the kernel of {lean}`f`, an element killed by
+{lean}`F.map f` comes from the fibre of the kernel of {lean}`f`. -/
 theorem exists_map_kernel_ι_eq (F : C ⥤ ModuleCat R) [F.PreservesZeroMorphisms] {P Y : C}
     (f : P ⟶ Y) [HasKernel f] [PreservesLimit (parallelPair f 0) F] (x : F.obj P)
     (hx : (F.map f).hom x = 0) : ∃ y, (F.map (kernel.ι f)).hom y = x :=
@@ -40,8 +43,8 @@ theorem exists_map_kernel_ι_eq (F : C ⥤ ModuleCat R) [F.PreservesZeroMorphism
     rw [← ModuleCat.comp_apply, PreservesKernel.iso_inv_ι,
       ModuleCat.kernelIsoKer_inv_kernel_ι_apply]⟩
 
-/-- For a functor to modules preserving zero morphisms, `F.map g` kills the image of `F.map f`
-when `f ≫ g = 0`. -/
+/-- For a functor to modules preserving zero morphisms, {lean}`F.map g` kills the image of
+{lean}`F.map f` when $`f \gg g = 0`. -/
 theorem map_map_apply_eq_zero (F : C ⥤ ModuleCat R) [F.PreservesZeroMorphisms] {A B Y : C}
     {f : A ⟶ B} {g : B ⟶ Y} (h : f ≫ g = 0) (u : F.obj A) :
     (F.map g).hom ((F.map f).hom u) = 0 := by

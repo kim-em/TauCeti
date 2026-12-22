@@ -14,6 +14,8 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import Mathlib.CategoryTheory.Abelian.Injective.Basic
 import Mathlib.CategoryTheory.Abelian.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Dual short exact sequences of right modules
 

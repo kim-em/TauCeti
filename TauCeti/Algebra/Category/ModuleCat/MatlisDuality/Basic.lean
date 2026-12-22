@@ -8,38 +8,45 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Algebra
 public import TauCeti.RingTheory.MatlisDuality.Basic
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Matlis dual on bundled modules over an algebra
 
-Let `R` be a commutative ring and `A` an `R`-algebra. This file packages the Matlis dual
-`D_R = Hom_R(-, E)` of `TauCeti/RingTheory/MatlisDuality/Basic.lean` as contravariant
-additive functors between `ModuleCat A` and `ModuleCat Aᵐᵒᵖ`, and evaluation as a natural
-isomorphism on modules of finite length over `R`, when `E` is injective and `Hom_R(R ⧸ 𝔪, E)` has
-length one for every maximal ideal `𝔪`, for instance when `E` is an injective hull of `R ⧸ J(R)`
-and `R ⧸ J(R)` is semisimple.
+Let $`R` be a commutative ring and $`A` an $`R`-algebra. This file packages the Matlis dual
+$`D_R = \operatorname{Hom}_R(-, E)` of {module}`TauCeti.RingTheory.MatlisDuality.Basic` as
+contravariant additive functors between {name}`ModuleCat` $`A` and
+$`\operatorname{ModuleCat}(A^{\mathrm{op}})`, and evaluation as a natural isomorphism on modules of
+finite length over $`R`, when $`E` is injective and $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has
+length one for every maximal ideal $`\mathfrak{m}`, for instance when $`E` is an injective hull of
+$`R / J(R)` and $`R / J(R)` is semisimple.
 
 ## Main definitions
 
-* `ModuleCat.matlisDual` and `ModuleCat.matlisDualOp`: `D_R` as a contravariant additive functor
-  from left to right modules and from right to left modules; `D_R` sends surjections of right
-  modules to monomorphisms (`ModuleCat.mono_matlisDualOp_map_of_surjective`).
-* `ModuleCat.matlisDualEvalIso` and `ModuleCat.matlisDualEvalIsoOp`: biduality for bundled modules
-  of finite length over `R`.
+* {forward}`ModuleCat.matlisDual` and {forward}`ModuleCat.matlisDualOp`: $`D_R` as a contravariant
+  additive functor from left to right modules and from right to left modules; $`D_R` sends
+  surjections of right modules to monomorphisms
+  ({forward}`ModuleCat.mono_matlisDualOp_map_of_surjective`).
+* {forward}`ModuleCat.matlisDualEvalIso` and {forward}`ModuleCat.matlisDualEvalIsoOp`: biduality for
+  bundled modules of finite length over $`R`.
 
 ## Implementation notes
 
-A module over an `R`-algebra `A` is bundled in `ModuleCat A`, which remembers only the action of
-`A`, so its `R`-action is recovered through the algebra map, by `ModuleCat.moduleOfAlgebra`. On the
-dual of a module this equals the `R`-action on the values only propositionally, not definitionally.
-The bundled duals `ModuleCat.matlisDualObj` and `ModuleCat.matlisDualOpObj` are therefore not
-reducible to `MatlisDual`, and are compared with it by `ModuleCat.matlisDualObjEquiv` and
-`ModuleCat.matlisDualOpObjEquiv`, and with the dual of any linearly equivalent right module by
-`ModuleCat.matlisDualOpObjEquivOfLinearEquiv`.
+A module over an $`R`-algebra $`A` is bundled in {name}`ModuleCat` $`A`, which remembers only the
+action of $`A`, so its $`R`-action is recovered through the algebra map, by
+{name}`ModuleCat.moduleOfAlgebra`. On the dual of a module this equals the $`R`-action on the values
+only propositionally, not definitionally. The bundled duals {forward}`ModuleCat.matlisDualObj` and
+{forward}`ModuleCat.matlisDualOpObj` are therefore not reducible to
+{name (full := TauCeti.MatlisDual)}`MatlisDual`, and are compared with it by
+{forward}`ModuleCat.matlisDualObjEquiv` and {forward}`ModuleCat.matlisDualOpObjEquiv`, and with the
+dual of any linearly equivalent right module by
+{forward}`ModuleCat.matlisDualOpObjEquivOfLinearEquiv`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Section II.3.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Section II.3.
 -/
 
 public section
@@ -61,7 +68,7 @@ variable (R : Type u) [CommRing R] {A : Type t} [Ring A] [Algebra R A] (E : Type
 
 section Left
 
-/-- The Matlis dual of a left `A`-module, as a bundled right `A`-module. -/
+/-- The Matlis dual of a left {lean}`A`-module, as a bundled right {lean}`A`-module. -/
 def matlisDualObj (M : ModuleCat.{w} A) : ModuleCat.{max w v} Aᵐᵒᵖ :=
   ModuleCat.of Aᵐᵒᵖ (MatlisDual R E M)
 
@@ -69,7 +76,8 @@ def matlisDualObj (M : ModuleCat.{w} A) : ModuleCat.{max w v} Aᵐᵒᵖ :=
 def matlisDualObjEquiv (M : ModuleCat.{w} A) : matlisDualObj R E M ≃ₗ[Aᵐᵒᵖ] MatlisDual R E M :=
   LinearEquiv.refl _ _
 
-/-- The underlying `R`-module of the bundled dual of a left module is the module of linear maps. -/
+/-- The underlying {lean}`R`-module of the bundled dual of a left module is the module of linear
+maps. -/
 def matlisDualObjLinearEquiv (M : ModuleCat.{w} A) : matlisDualObj R E M ≃ₗ[R] (M →ₗ[R] E) :=
   ((matlisDualObjEquiv R E M).restrictScalars R).trans (equivLinearMap R E M)
 
@@ -97,7 +105,7 @@ theorem matlisDualObjEquiv_map_apply {M M' : ModuleCat.{w} A} (g : M ⟶ M')
       equivLinearMap R E M' (matlisDualObjEquiv R E M' φ) (g x) :=
   map_apply g.hom (matlisDualObjEquiv R E M' φ) x
 
-/-- The Matlis dual `D_R = Hom_R(-, E)`, from left to right `A`-modules. -/
+/-- The Matlis dual $`D_R = \operatorname{Hom}_R(-, E)`, from left to right {lean}`A`-modules. -/
 @[expose, simps]
 def matlisDual : (ModuleCat.{w} A)ᵒᵖ ⥤ ModuleCat.{max w v} Aᵐᵒᵖ where
   obj M := matlisDualObj R E M.unop
@@ -128,7 +136,7 @@ end Left
 
 section Right
 
-/-- The Matlis dual of a right `A`-module, as a bundled left `A`-module. -/
+/-- The Matlis dual of a right {lean}`A`-module, as a bundled left {lean}`A`-module. -/
 def matlisDualOpObj (N : ModuleCat.{w} Aᵐᵒᵖ) : ModuleCat.{max w v} A :=
   ModuleCat.of A (MatlisDual R E N)
 
@@ -156,8 +164,8 @@ theorem matlisDualOpObjEquiv_smul (N : ModuleCat.{w} Aᵐᵒᵖ) (c : R)
     matlisDualOpObjEquiv R E N (c • φ) = c • matlisDualOpObjEquiv R E N φ := by
   rw [← IsScalarTower.algebraMap_smul A c φ, map_smul, IsScalarTower.algebraMap_smul]
 
-/-- The bundled dual of a right module `N` is the Matlis dual of any right module `N'` linearly
-equivalent to it, for any action of `R` on `N'` compatible with `Aᵐᵒᵖ`. -/
+/-- The bundled dual of a right module {lean}`N` is the Matlis dual of any right module {lean}`N'`
+linearly equivalent to it, for any action of {lean}`R` on {lean}`N'` compatible with $`A^{mop}`. -/
 def matlisDualOpObjEquivOfLinearEquiv {N' : Type*} [AddCommGroup N'] [Module Aᵐᵒᵖ N'] [Module R N']
     [IsScalarTower R Aᵐᵒᵖ N'] (N : ModuleCat.{w} Aᵐᵒᵖ) (e : N' ≃ₗ[Aᵐᵒᵖ] N) :
     matlisDualOpObj R E N ≃ₗ[A] MatlisDual R E N' :=
@@ -171,7 +179,7 @@ theorem matlisDualOpObjEquivOfLinearEquiv_apply {N' : Type*} [AddCommGroup N'] [
       equivLinearMap R E N (matlisDualOpObjEquiv R E N φ) (e x) :=
   congrOp_apply e _ x
 
-/-- The Matlis dual `D_R = Hom_R(-, E)`, from right to left `A`-modules. -/
+/-- The Matlis dual $`D_R = \operatorname{Hom}_R(-, E)`, from right to left {lean}`A`-modules. -/
 @[expose, simps]
 def matlisDualOp : (ModuleCat.{w} Aᵐᵒᵖ)ᵒᵖ ⥤ ModuleCat.{max w v} A where
   obj N := matlisDualOpObj R E N.unop
@@ -187,7 +195,7 @@ def matlisDualOp : (ModuleCat.{w} Aᵐᵒᵖ)ᵒᵖ ⥤ ModuleCat.{max w v} A wh
     ext x
     simp
 
-/-- **The Matlis dual of a surjection is a monomorphism**: precomposition with a surjective map
+/-- *The Matlis dual of a surjection is a monomorphism*: precomposition with a surjective map
 of right modules is injective. -/
 theorem mono_matlisDualOp_map_of_surjective {N N' : ModuleCat.{w} Aᵐᵒᵖ} (π : N ⟶ N')
     (hπ : Function.Surjective π) : Mono ((matlisDualOp R E).map π.op) := by
@@ -250,7 +258,8 @@ theorem matlisDualOpMap_smul {N N' : ModuleCat.{w} Aᵐᵒᵖ} (c : R) (f : N �
 instance : (matlisDualOp R E (A := A)).Linear R where
   map_smul := fun f c ↦ matlisDualOpMap_smul R E c f.unop
 
-/-- The dual of an endomorphism acting as multiplication by `r : R` is multiplication by `r`. -/
+/-- The dual of an endomorphism acting as multiplication by $`r : R` is multiplication by {lean}`r`.
+-/
 theorem matlisDualOpMap_eq_smul_id {N : ModuleCat.{w} Aᵐᵒᵖ} (r : R) (g : N ⟶ N)
     (hg : ∀ x, g x = r • x) : matlisDualOpMap R E g = r • 𝟙 _ := by
   have h : g = r • 𝟙 N := by
@@ -258,9 +267,9 @@ theorem matlisDualOpMap_eq_smul_id {N : ModuleCat.{w} Aᵐᵒᵖ} (r : R) (g : N
     simp [hg]
   rw [h, matlisDualOpMap_smul, matlisDualOpMap_id]
 
-/-- The dual of a finitely generated right module over an `R`-algebra `A` that is finitely
-generated as an `R`-module, with values in a Noetherian `R`-module, is finitely generated over
-`A`. -/
+/-- The dual of a finitely generated right module over an {lean}`R`-algebra {lean}`A` that is
+finitely generated as an {lean}`R`-module, with values in a Noetherian {lean}`R`-module, is finitely
+generated over {lean}`A`. -/
 theorem finite_matlisDualOpObj [IsNoetherian R E] [Module.Finite R A] (N : ModuleCat.{w} Aᵐᵒᵖ)
     [Module.Finite Aᵐᵒᵖ N] : Module.Finite A (matlisDualOpObj R E N) := by
   have : Module.Finite R Aᵐᵒᵖ := Module.Finite.equiv (MulOpposite.opLinearEquiv R)
@@ -279,15 +288,15 @@ variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
 
 include hE
 
-/-- Matlis biduality for a left `A`-module `M` of finite length over `R`, as an isomorphism
-`M ≅ D_R (D_R M)` of bundled modules. -/
+/-- Matlis biduality for a left {lean}`A`-module {lean}`M` of finite length over {lean}`R`, as an
+isomorphism $`M \cong D_R(D_R(M))` of bundled modules. -/
 def matlisDualEvalIso (M : ModuleCat.{max v w} A) (hM : IsFiniteLength R M) :
     M ≅ matlisDualOpObj R E (matlisDualObj R E M) :=
   ((MatlisDual.evalEquiv hE hM).trans
     ((MatlisDual.congrOp (matlisDualObjEquiv R E M)).trans
       (matlisDualOpObjEquiv R E (matlisDualObj R E M)).symm)).toModuleIso
 
-/-- The isomorphism `M ≅ D_R (D_R M)` is evaluation. -/
+/-- The isomorphism $`M \cong D_R(D_R(M))` is evaluation. -/
 @[simp]
 theorem matlisDualEvalIso_hom_apply (M : ModuleCat.{max v w} A)
     (hM : IsFiniteLength R M) (x : M) (φ : matlisDualObj R E M) :
@@ -295,15 +304,15 @@ theorem matlisDualEvalIso_hom_apply (M : ModuleCat.{max v w} A)
       equivLinearMap R E M (matlisDualObjEquiv R E M φ) x := by
   simp [matlisDualEvalIso]
 
-/-- Matlis biduality for a right `A`-module `N` of finite length over `R`, as an isomorphism
-`N ≅ D_R (D_R N)` of bundled modules. -/
+/-- Matlis biduality for a right {lean}`A`-module {lean}`N` of finite length over {lean}`R`, as an
+isomorphism $`N \cong D_R(D_R(N))` of bundled modules. -/
 def matlisDualEvalIsoOp (N : ModuleCat.{max v w} Aᵐᵒᵖ) (hN : IsFiniteLength R N) :
     N ≅ matlisDualObj R E (matlisDualOpObj R E N) :=
   ((MatlisDual.evalEquivOp (A := A) hE hN).trans
     ((MatlisDual.congr (matlisDualOpObjEquiv R E N)).trans
       (matlisDualObjEquiv R E (matlisDualOpObj R E N)).symm)).toModuleIso
 
-/-- The isomorphism `N ≅ D_R (D_R N)` is evaluation. -/
+/-- The isomorphism $`N \cong D_R(D_R(N))` is evaluation. -/
 @[simp]
 theorem matlisDualEvalIsoOp_hom_apply (N : ModuleCat.{max v w} Aᵐᵒᵖ)
     (hN : IsFiniteLength R N) (x : N) (φ : matlisDualOpObj R E N) :
@@ -311,7 +320,7 @@ theorem matlisDualEvalIsoOp_hom_apply (N : ModuleCat.{max v w} Aᵐᵒᵖ)
       equivLinearMap R E N (matlisDualOpObjEquiv R E N φ) x := by
   simp [matlisDualEvalIsoOp]
 
-/-- The isomorphism `M ≅ D_R (D_R M)` is natural in `M`. -/
+/-- The isomorphism $`M \cong D_R(D_R(M))` is natural in {lean}`M`. -/
 theorem matlisDualEvalIso_hom_naturality {M M' : ModuleCat.{max v w} A} (g : M ⟶ M')
     (hM : IsFiniteLength R M) (hM' : IsFiniteLength R M') :
     g ≫ (matlisDualEvalIso hE M' hM').hom =
@@ -321,7 +330,7 @@ theorem matlisDualEvalIso_hom_naturality {M M' : ModuleCat.{max v w} A} (g : M �
   ext φ
   simp
 
-/-- The isomorphism `N ≅ D_R (D_R N)` is natural in `N`. -/
+/-- The isomorphism $`N \cong D_R(D_R(N))` is natural in {lean}`N`. -/
 theorem matlisDualEvalIsoOp_hom_naturality {N N' : ModuleCat.{max v w} Aᵐᵒᵖ}
     (g : N ⟶ N') (hN : IsFiniteLength R N) (hN' : IsFiniteLength R N') :
     g ≫ (matlisDualEvalIsoOp hE N' hN').hom =
@@ -331,8 +340,8 @@ theorem matlisDualEvalIsoOp_hom_naturality {N N' : ModuleCat.{max v w} Aᵐᵒ�
   ext φ
   simp
 
-/-- Evaluation on the dual `D_R M` of `M` is precomposition with the inverse of evaluation on `M`.
-This is the triangle identity of the Matlis duality. -/
+/-- Evaluation on the dual $`D_R M` of {lean}`M` is precomposition with the inverse of evaluation on
+{lean}`M`. This is the triangle identity of the Matlis duality. -/
 theorem matlisDualEvalIsoOp_matlisDualObj_hom (M : ModuleCat.{max v w} A)
     (hM : IsFiniteLength R M) (hM' : IsFiniteLength R (matlisDualObj R E M)) :
     (matlisDualEvalIsoOp hE (A := A) (matlisDualObj R E M) hM').hom =

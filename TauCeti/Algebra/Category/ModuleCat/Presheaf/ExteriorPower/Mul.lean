@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.ExteriorPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.ExteriorPower.Mul
 
+set_option doc.verso true
+
 /-!
 # Exterior multiplication of module presheaves
 
@@ -17,7 +19,8 @@ It is natural, associative and unital, and the braiding acts with the Koszul sig
 maps and identities are the presheaf input to exterior multiplication of module sheaves.
 
 The construction follows the sectionwise monoidal pattern of
-`PresheafOfModulesOfCommRing.symmetricPowerMul`, using exterior rather than symmetric products.
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Presheaf.SymmetricPower.Basic")}`PresheafOfModulesOfCommRing.symmetricPowerMul`,
+using exterior rather than symmetric products.
 -/
 
 public section

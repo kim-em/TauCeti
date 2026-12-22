@@ -14,6 +14,9 @@ import Mathlib.CategoryTheory.Sites.Abelian
 import Mathlib.CategoryTheory.Sites.EpiMono
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Exactness
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting generating sections
@@ -27,20 +30,21 @@ section is, locally on a covering sieve, a linear combination of the restricted 
 is the form in which generators are used to compute stalks.
 
 The iterated-slice specialization provides the transport used to combine local bases over a
-refinement. It is adapted from
-[Brian Nugent's implementation](https://github.com/leanprover-community/mathlib4/blob/d58ff62e7a9df910516798545083fcd91b20dda6/Mathlib/Algebra/Category/ModuleCat/Sheaf/Generators.lean).
+refinement. It is adapted from [Brian Nugent's
+implementation](https://github.com/leanprover-community/mathlib4/blob/d58ff62e7a9df910516798545083fcd91b20dda6/Mathlib/Algebra/Category/ModuleCat/Sheaf/Generators.lean).
 
 ## Main declarations
 
-* `SheafOfModules.GeneratingSections.equivOfIso_apply_π`: the generating morphism after
+* {forward}`SheafOfModules.GeneratingSections.equivOfIso_apply_π`: the generating morphism after
   transport along an isomorphism;
-* `SheafOfModules.GeneratingSections.mapIso`: generating sections carried along a
+* {forward}`SheafOfModules.GeneratingSections.mapIso`: generating sections carried along a
   colimit-preserving functor and read through an isomorphism;
-* `SheafOfModules.GeneratingSections.restrict`: generating sections restricted along an arrow;
-* `SheafOfModules.GeneratingSections.ofIteratedSlice`: generating sections on an iterated slice,
-  read as generating sections on the slice over the underlying object;
-* `SheafOfModules.GeneratingSections.exists_sieve_sum_smul_eq`: finitely many generating sections
-  generate every section locally.
+* {forward}`SheafOfModules.GeneratingSections.restrict`: generating sections restricted along an
+  arrow;
+* {forward}`SheafOfModules.GeneratingSections.ofIteratedSlice`: generating sections on an iterated
+  slice, read as generating sections on the slice over the underlying object;
+* {forward}`SheafOfModules.GeneratingSections.exists_sieve_sum_smul_eq`: finitely many generating
+  sections generate every section locally.
 -/
 
 public section
@@ -69,8 +73,8 @@ theorem _root_.SheafOfModules.GeneratingSections.equivOfIso_apply_I (e : M ≅ N
     (σ : M.GeneratingSections) : (GeneratingSections.equivOfIso e σ).I = σ.I :=
   rfl
 
-/-- Transporting generating sections along an isomorphism `e` composes the generating morphism
-with `e`. -/
+/-- Transporting generating sections along an isomorphism {lean}`e` composes the generating morphism
+with {lean}`e`. -/
 @[simp]
 theorem _root_.SheafOfModules.GeneratingSections.equivOfIso_apply_π (e : M ≅ N)
     (σ : M.GeneratingSections) : (GeneratingSections.equivOfIso e σ).π = σ.π ≫ e.hom :=
@@ -101,8 +105,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
   (F : SheafOfModules.{u} R ⥤ SheafOfModules.{u} S) [PreservesColimitsOfSize.{u, u} F]
   (η : unit S ≅ F.obj (unit R)) (e : F.obj M ≅ N)
 
-/-- Generating sections carried along a colimit-preserving functor `F` and then read through an
-isomorphism `e : F.obj M ≅ N`. -/
+/-- Generating sections carried along a colimit-preserving functor {lean}`F` and then read through
+an isomorphism {lean}`e : F.obj M ≅ N`. -/
 noncomputable def _root_.SheafOfModules.GeneratingSections.mapIso : N.GeneratingSections :=
   GeneratingSections.equivOfIso e (σ.map F η)
 
@@ -112,7 +116,8 @@ theorem _root_.SheafOfModules.GeneratingSections.mapIso_I : (σ.mapIso F η e).I
   (rfl)
 
 /-- The generating morphism of carried generating sections is the mapped generating morphism
-followed by the isomorphism, read along the identification `mapIso_I` of the index types. -/
+followed by the isomorphism, read along the identification
+{name (full := SheafOfModules.GeneratingSections.mapIso_I)}`mapIso_I` of the index types. -/
 @[simp]
 theorem _root_.SheafOfModules.GeneratingSections.mapIso_π :
     eqToHom (congrArg (free (R := S)) (GeneratingSections.mapIso_I σ F η e).symm) ≫
@@ -143,9 +148,9 @@ variable {C : Type u₁} [Category.{v₁} C] [HasPullbacks C] {J : GrothendieckT
   [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- Generating sections of `M.over X` restricted along `f : Y ⟶ X` to generating sections of
-`M.over Y`: they are carried by the restriction functor `overMap R f`, which is identified with
-restriction to `Y` by `overFunctorMap`. -/
+/-- Generating sections of {lean}`M.over X` restricted along $`f : Y \longrightarrow X` to
+generating sections of {lean}`M.over Y`: they are carried by the restriction functor
+{lean}`overMap R f`, which is identified with restriction to {lean}`Y` by {name}`overFunctorMap`. -/
 def _root_.SheafOfModules.GeneratingSections.restrict {M : SheafOfModules.{u} R} {X Y : C}
     (G : (M.over X).GeneratingSections) (f : Y ⟶ X) : (M.over Y).GeneratingSections :=
   G.mapIso (overMap R f) (overMapUnitIso f).symm ((overFunctorMap R f).app M)
@@ -157,8 +162,9 @@ theorem _root_.SheafOfModules.GeneratingSections.restrict_I {M : SheafOfModules.
   GeneratingSections.mapIso_I _ _ _ _
 
 /-- The generating morphism of restricted generating sections is obtained by mapping the original
-generating morphism and then applying the comparison with restriction to `Y`, read along the
-identification `restrict_I` of the index types. -/
+generating morphism and then applying the comparison with restriction to {lean}`Y`, read along the
+identification {name (full := SheafOfModules.GeneratingSections.restrict_I)}`restrict_I` of the
+index types. -/
 @[simp]
 theorem _root_.SheafOfModules.GeneratingSections.restrict_π {M : SheafOfModules.{u} R} {X Y : C}
     (G : (M.over X).GeneratingSections) (f : Y ⟶ X) :
@@ -186,8 +192,9 @@ section IteratedSlice
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}} {M : SheafOfModules.{u} R}
 
-/-- Generating sections of the twice-restricted sheaf `(M.over Z).over Y`, read along
-`Sheaf.iteratedSliceEquivalence` as generating sections of the restriction of `M` to `Y.left`. -/
+/-- Generating sections of the twice-restricted sheaf {lean}`(M.over Z).over Y`, read along
+{name}`Sheaf.iteratedSliceEquivalence` as generating sections of the restriction of {lean}`M` to
+{lean}`Y.left`. -/
 noncomputable def _root_.SheafOfModules.GeneratingSections.ofIteratedSlice {Z : C} {Y : Over Z}
     [HasSheafify (J.over Y.left) AddCommGrpCat.{u}]
     [(J.over Y.left).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -212,9 +219,10 @@ theorem _root_.SheafOfModules.GeneratingSections.ofIteratedSlice_I {Z : C} {Y : 
         (Sheaf.iteratedSliceEquivalenceUnitSheafIso R Y)
         (Sheaf.iteratedSliceEquivalenceInverseObjIso R Y M))
 
-/-- The generating morphism after transport off an iterated slice is the mapped generating
-morphism followed by the comparison with restriction to `Y.left`, read along the identification
-`ofIteratedSlice_I` of the index types. -/
+/-- The generating morphism after transport off an iterated slice is the mapped generating morphism
+followed by the comparison with restriction to {lean}`Y.left`, read along the identification
+{name (full := SheafOfModules.GeneratingSections.ofIteratedSlice_I)}`ofIteratedSlice_I` of the index
+types. -/
 @[simp]
 theorem _root_.SheafOfModules.GeneratingSections.ofIteratedSlice_π {Z : C} {Y : Over Z}
     [HasSheafify (J.over Y.left) AddCommGrpCat.{u}]
@@ -234,7 +242,8 @@ theorem _root_.SheafOfModules.GeneratingSections.ofIteratedSlice_π {Z : C} {Y :
         (Sheaf.iteratedSliceEquivalenceUnitSheafIso R Y)
         (Sheaf.iteratedSliceEquivalenceInverseObjIso R Y M))
 
-/-- Reading a local basis through `Sheaf.iteratedSliceEquivalence` again gives a local basis. -/
+/-- Reading a local basis through {name}`Sheaf.iteratedSliceEquivalence` again gives a local basis.
+-/
 instance _root_.SheafOfModules.GeneratingSections.isIso_ofIteratedSlice_π
     {Z : C} {Y : Over Z}
     [HasSheafify (J.over Y.left) AddCommGrpCat.{u}]
@@ -268,8 +277,9 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C} {R : Sheaf 
   [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   {M : SheafOfModules.{u} R}
 
-/-- Finitely many generating sections generate every section locally: a section `m` of `M` over
-`Y` is, on a covering sieve of `Y`, a linear combination of the restricted generators. -/
+/-- Finitely many generating sections generate every section locally: a section {lean}`m` of
+{lean}`M` over {lean}`Y` is, on a covering sieve of {lean}`Y`, a linear combination of the
+restricted generators. -/
 theorem _root_.SheafOfModules.GeneratingSections.exists_sieve_sum_smul_eq
     (G : M.GeneratingSections) [Fintype G.I] {Y : C} (m : M.val.obj (Opposite.op Y)) :
     ∃ S ∈ J Y, ∀ ⦃Z : C⦄ (f : Z ⟶ Y), S f → ∃ a : G.I → R.obj.obj (Opposite.op Z),

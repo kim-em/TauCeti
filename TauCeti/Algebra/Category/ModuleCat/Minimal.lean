@@ -12,6 +12,9 @@ public import TauCeti.CategoryTheory.Minimal
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal summands of module morphisms
@@ -22,15 +25,15 @@ of the source fixing the map is invertible. This reduction removes redundant sum
 from right almost split morphisms before forming their kernel sequences. Dually, a map with
 finite-length target lands in a direct summand of the target, onto which it is left minimal:
 every endomorphism of that summand fixing the map is invertible
-(`ModuleCat.exists_retract_left_minimal`).
+({forward}`ModuleCat.exists_retract_left_minimal`).
 
 The proof uses Mathlib's Fitting decomposition
-`LinearMap.eventually_isCompl_ker_pow_range_pow` and minimizes `Module.length` among
+{name}`LinearMap.eventually_isCompl_ker_pow_range_pow` and minimizes {name}`Module.length` among
 retracts through which the original map factors.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section V.1.
 -/
 

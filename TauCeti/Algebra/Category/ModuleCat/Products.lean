@@ -8,30 +8,35 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.Algebra.DirectSum.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts of modules as direct sums
 
-The categorical coproduct `∐_ι M` of copies of a module `M` in `ModuleCat R` is the module
-`ι →₀ M` of finitely supported families: Mathlib identifies the coproduct with the direct sum
-(`ModuleCat.coprodIsoDirectSum`), and the direct sum of copies of `M` with `ι →₀ M`
-(`finsuppLEquivDirectSum`). The resulting linear equivalence sends the summand inclusion of index
-`i` to `Finsupp.single i`.
+The categorical coproduct $`\coprod_\iota M` of copies of a module $`M` in {name}`ModuleCat` $`R` is
+the module $`\iota \to_0 M` of finitely supported families: Mathlib identifies the coproduct with
+the direct sum ({name}`ModuleCat.coprodIsoDirectSum`), and the direct sum of copies of $`M` with
+$`\iota \to_0 M` ({name}`finsuppLEquivDirectSum`). The resulting linear equivalence sends the
+summand inclusion of index $`i` to {name}`Finsupp.single` $`i`.
 
-For an arbitrary family, Mathlib's identification `ModuleCat.coprodIsoDirectSum` of the coproduct
-with the direct sum is natural: it carries the coproduct `Sigma.map φ` of a family of morphisms to
-the direct sum `DirectSum.lmap` of the underlying linear maps.
+For an arbitrary family, Mathlib's identification {name}`ModuleCat.coprodIsoDirectSum` of the
+coproduct with the direct sum is natural: it carries the coproduct {forward_lean}`Sigma.map φ` of a
+family of morphisms to the direct sum {name}`DirectSum.lmap` of the underlying linear maps.
 
 ## Main declarations
 
-* `ModuleCat.coprodLinearEquivFinsupp`: the linear equivalence `∐_ι M ≃ₗ[R] (ι →₀ M)`.
-* `ModuleCat.coprodLinearEquivFinsupp_ι_apply`, `ModuleCat.coprodLinearEquivFinsupp_symm_single`: it
-  sends the summand inclusion of index `i` to `Finsupp.single i`.
-* `ModuleCat.coprodIsoDirectSum_hom_naturality`: `ModuleCat.coprodIsoDirectSum` carries
-  `Sigma.map φ` to `DirectSum.lmap`.
-* `ModuleCat.piIsoPi_hom_apply`, `ModuleCat.piIsoPi_hom_naturality`,
-  `ModuleCat.piIsoPi_inv_naturality`: dually, the coordinates of `ModuleCat.piIsoPi` are the
-  product projections, and it carries `Pi.map φ` to `LinearMap.piMap`.
+* {forward}`ModuleCat.coprodLinearEquivFinsupp`: the linear equivalence between $`\coprod_\iota M`
+  and $`\iota \to_0 M` over $`R`.
+* {forward}`ModuleCat.coprodLinearEquivFinsupp_ι_apply`,
+  {forward}`ModuleCat.coprodLinearEquivFinsupp_symm_single`: it sends the summand inclusion of index
+  $`i` to {name}`Finsupp.single` $`i`.
+* {forward}`ModuleCat.coprodIsoDirectSum_hom_naturality`: {name}`ModuleCat.coprodIsoDirectSum`
+  carries {forward_lean}`Sigma.map φ` to {name}`DirectSum.lmap`.
+* {forward}`ModuleCat.piIsoPi_hom_apply`, {forward}`ModuleCat.piIsoPi_hom_naturality`,
+  {forward}`ModuleCat.piIsoPi_inv_naturality`: dually, the coordinates of {name}`ModuleCat.piIsoPi`
+  are the product projections, and it carries {forward_lean}`Pi.map φ` to {name}`LinearMap.piMap`.
 -/
 
 public section
@@ -46,8 +51,8 @@ namespace ModuleCat
 
 variable {R : Type u} [Ring R] (M : ModuleCat.{max v w} R) (ι : Type v)
 
-/-- The coproduct `∐_ι M` of copies of a module `M` is the module `ι →₀ M` of finitely supported
-families, the summand of index `i` going to the families supported at `i`. -/
+/-- The coproduct $`\coprod_\iota M` of copies of a module {lean}`M` is the module {lean}`ι →₀ M` of
+finitely supported families, the summand of index $`i` going to the families supported at $`i`. -/
 def coprodLinearEquivFinsupp : (∐ fun _ : ι ↦ M : ModuleCat.{max v w} R) ≃ₗ[R] (ι →₀ M) :=
   open scoped Classical in
   (coprodIsoDirectSum fun _ : ι ↦ M).toLinearEquiv.trans
@@ -55,8 +60,8 @@ def coprodLinearEquivFinsupp : (∐ fun _ : ι ↦ M : ModuleCat.{max v w} R) �
 
 variable {M ι}
 
-/-- `ModuleCat.coprodLinearEquivFinsupp` sends `x` in the summand of index `i` to the family
-supported at `i` with value `x`. -/
+/-- {name}`ModuleCat.coprodLinearEquivFinsupp` sends {lean}`x` in the summand of index {lean}`i` to
+the family supported at {lean}`i` with value {lean}`x`. -/
 @[simp]
 theorem coprodLinearEquivFinsupp_ι_apply (i : ι) (x : M) :
     coprodLinearEquivFinsupp M ι (Sigma.ι (fun _ : ι ↦ M) i x) = Finsupp.single i x := by
@@ -64,15 +69,15 @@ theorem coprodLinearEquivFinsupp_ι_apply (i : ι) (x : M) :
   rw [coprodLinearEquivFinsupp, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
     ι_coprodIsoDirectSum_hom_apply, finsuppLEquivDirectSum_symm_lof]
 
-/-- The inverse of `ModuleCat.coprodLinearEquivFinsupp` sends the family supported at `i` with
-value `x` to `x` in the summand of index `i`. -/
+/-- The inverse of {name}`ModuleCat.coprodLinearEquivFinsupp` sends the family supported at
+{lean}`i` with value {lean}`x` to {lean}`x` in the summand of index {lean}`i`. -/
 @[simp]
 theorem coprodLinearEquivFinsupp_symm_single (i : ι) (x : M) :
     (coprodLinearEquivFinsupp M ι).symm (Finsupp.single i x) = Sigma.ι (fun _ : ι ↦ M) i x := by
   rw [LinearEquiv.symm_apply_eq, coprodLinearEquivFinsupp_ι_apply]
 
-/-- Under `coprodIsoDirectSum`, the coproduct of a family of morphisms is the direct sum
-`DirectSum.lmap` of the underlying linear maps. -/
+/-- Under {name}`coprodIsoDirectSum`, the coproduct of a family of morphisms is the direct sum
+{name}`DirectSum.lmap` of the underlying linear maps. -/
 @[reassoc]
 theorem coprodIsoDirectSum_hom_naturality [DecidableEq ι] {Z Z' : ι → ModuleCat.{max v w} R}
     (φ : ∀ i, Z i ⟶ Z' i) :
@@ -83,14 +88,14 @@ theorem coprodIsoDirectSum_hom_naturality [DecidableEq ι] {Z Z' : ι → Module
 
 section product
 
-/-- The `i`-th coordinate of the image under `ModuleCat.piIsoPi` of an element of the categorical
-product is its `i`-th projection. -/
+/-- The {lean}`i`-th coordinate of the image under {name}`ModuleCat.piIsoPi` of an element of the
+categorical product is its {lean}`i`-th projection. -/
 theorem piIsoPi_hom_apply (Z : ι → ModuleCat.{max v w} R) [HasProduct Z] (x : ↑(∏ᶜ Z)) (i : ι) :
     (piIsoPi Z).hom x i = Pi.π Z i x := by
   simpa using piIsoPi_hom_ker_subtype_apply Z i x
 
-/-- Under `piIsoPi`, the product `LinearMap.piMap` of a family of linear maps is the product
-`Pi.map φ` of the corresponding morphisms. -/
+/-- Under {name}`piIsoPi`, the product {name}`LinearMap.piMap` of a family of linear maps is the
+product {forward_lean}`Pi.map φ` of the corresponding morphisms. -/
 @[reassoc]
 theorem piIsoPi_inv_naturality {Z Z' : ι → ModuleCat.{max v w} R} [HasProduct Z] [HasProduct Z']
     (φ : ∀ i, Z i ⟶ Z' i) :
@@ -101,15 +106,15 @@ theorem piIsoPi_inv_naturality {Z Z' : ι → ModuleCat.{max v w} R} [HasProduct
   ext
   simp
 
-/-- `Pi.map φ` sends the element of the categorical product with coordinates `b i` to the element
-with coordinates `φ i (b i)`. -/
+/-- {forward_lean}`Pi.map φ` sends the element of the categorical product with coordinates $`b(i)`
+to the element with coordinates $`\varphi(i, b(i))`. -/
 theorem piIsoPi_inv_naturality_apply {Z Z' : ι → ModuleCat.{max v w} R} [HasProduct Z]
     [HasProduct Z'] (φ : ∀ i, Z i ⟶ Z' i) (b : ∀ i, Z i) :
     Limits.Pi.map φ ((piIsoPi Z).inv b) = (piIsoPi Z').inv fun i ↦ φ i (b i) :=
   ConcreteCategory.congr_hom (piIsoPi_inv_naturality φ) b
 
-/-- Under `piIsoPi`, the product `Pi.map φ` of a family of morphisms is the product
-`LinearMap.piMap` of the underlying linear maps. -/
+/-- Under {name}`piIsoPi`, the product {forward_lean}`Pi.map φ` of a family of morphisms is the
+product {name}`LinearMap.piMap` of the underlying linear maps. -/
 @[reassoc]
 theorem piIsoPi_hom_naturality {Z Z' : ι → ModuleCat.{max v w} R} [HasProduct Z] [HasProduct Z']
     (φ : ∀ i, Z i ⟶ Z' i) :

@@ -17,30 +17,41 @@ import Mathlib.CategoryTheory.Abelian.Injective.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Opposites
 import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The contravariant linear-map functor on `ModuleCat`
+# The contravariant linear-map functor on {name}`ModuleCat`
 
-Given rings `A` and `B` and commuting left `A`- and left `B`-module structures on `E` (that is,
-`[Module A E] [Module B E]` and `[SMulCommClass A B E]`), taking `A`-linear maps into `E` defines
+Given rings $`A` and $`B` and commuting left $`A`- and left $`B`-module structures on $`E` (that is,
+{name}`Module` instances of $`A` and $`B` on $`E` and an {name}`SMulCommClass` instance for
+$`A`, $`B`, $`E`), taking $`A`-linear maps into $`E` defines
 a contravariant additive functor
 
-* `ModuleCat.lcompFunctor A B E : (ModuleCat A)ᵒᵖ ⥤ ModuleCat B` (`M ↦ M →ₗ[A] E`),
+* {forward}`ModuleCat.lcompFunctor`, applied to $`A`, $`B`, $`E`, a functor from
+  $`(\operatorname{ModuleCat} A)^{\mathrm{op}}` to $`\operatorname{ModuleCat} B`
+  ($`M \mapsto \operatorname{Hom}_A(M, E)`),
 
-constructed by composing `ModuleCat.uliftFunctor`, `preadditiveYonedaObj`, and
-`ModuleCat.restrictScalars` along the action map from `B` to `End (ULift E)`. As a result it
-preserves finite limits, and when `[Small.{v} A]` and `[Module.Injective A E]`, it preserves finite
-colimits and homology (`CategoryTheory.Functor.PreservesHomology`).
+constructed by composing {name}`ModuleCat.uliftFunctor`,
+{name (full := CategoryTheory.preadditiveYonedaObj)}`preadditiveYonedaObj`, and
+{name}`ModuleCat.restrictScalars` along the action map from $`B` to
+{forward_lean}`CategoryTheory.End (ULift E)`. As a result it preserves finite limits, and when
+{forward_lean}`[Small.{v} A]` and $`E` is {name}`Module.Injective` over $`A`, it preserves finite
+colimits and homology ({name}`CategoryTheory.Functor.PreservesHomology`).
 
-The object and morphism abbreviations `ModuleCat.lcompObj` and `ModuleCat.lcompMap` come with
-the `B`-linear identification `ModuleCat.lcompObjEquiv : lcompObj A B E M ≃ₗ[B] (M →ₗ[A] E)` and
-the pointwise precomposition rule `ModuleCat.lcompObjEquiv_map_apply`.
+The object and morphism abbreviations {forward}`ModuleCat.lcompObj` and
+{forward}`ModuleCat.lcompMap` come with the $`B`-linear identification
+{forward}`ModuleCat.lcompObjEquiv` of $`\operatorname{lcompObj}(A, B, E, M)` with the $`A`-linear
+maps $`M \to E` and the pointwise precomposition rule
+{forward}`ModuleCat.lcompObjEquiv_map_apply`.
 
-When `E` is also equipped with `[SMulCommClass B A E]` and `M` is identified with its double dual
-`Hom_B(Hom_A(M, E), E)` via an arbitrary linear equivalence,
-`ModuleCat.lcompBidualIsoOfLinearEquiv` packages that equivalence as a categorical isomorphism
-`M ≅ lcompObj B A E (lcompObj A B E M)`, together with evaluation, naturality, and the triangle
-identity when the equivalence is evaluation.
+When $`E` is also equipped with an {name}`SMulCommClass` instance for $`B`, $`A`, $`E`
+and $`M` is identified with its double dual
+$`\operatorname{Hom}_B(\operatorname{Hom}_A(M, E), E)` via an arbitrary linear equivalence,
+{forward}`ModuleCat.lcompBidualIsoOfLinearEquiv` packages that equivalence as a categorical
+isomorphism $`M \cong \operatorname{lcompObj}(B, A, E, \operatorname{lcompObj}(A, B, E, M))`,
+together with evaluation, naturality, and the triangle identity when the equivalence is evaluation.
 -/
 
 public section
@@ -58,8 +69,8 @@ section Lcomp
 variable (A : Type u) [Ring A] (B : Type u') [Ring B] (E : Type v)
   [AddCommGroup E] [Module A E] [Module B E] [SMulCommClass A B E]
 
-/-- Left multiplication by `B` on `ULift E` as a ring homomorphism into the endomorphism ring of
-`(ModuleCat.uliftFunctor.{w, v} A).obj (ModuleCat.of A E)`. -/
+/-- Left multiplication by {lean}`B` on {lean}`ULift E` as a ring homomorphism into the endomorphism
+ring of {lean}`(ModuleCat.uliftFunctor.{w, v} A).obj (ModuleCat.of A E)`. -/
 private def lcompActionHom :
     B →+* End ((ModuleCat.uliftFunctor.{w, v} A).obj (ModuleCat.of A E)) where
   toFun b := End.of <| ModuleCat.ofHom
@@ -75,27 +86,30 @@ private def lcompActionHom :
     apply End.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro ⟨x⟩
     simp [End.add_asHom, add_smul]; rfl
 
-/-- The contravariant Hom functor `Hom_A(-, E) : (ModuleCat A)ᵒᵖ ⥤ ModuleCat B` for commuting
-left `A`- and left `B`-module structures on `E`, built from `ModuleCat.uliftFunctor`,
-`preadditiveYonedaObj`, and `ModuleCat.restrictScalars`. -/
+/-- The contravariant Hom functor
+$`\operatorname{Hom}_A(-, E) : \operatorname{ModuleCat}(A)^{\mathrm{op}} \to \operatorname{ModuleCat}(B)`
+for commuting left {lean}`A`- and left {lean}`B`-module structures on {lean}`E`, built from
+{name}`ModuleCat.uliftFunctor`, {name}`preadditiveYonedaObj`, and {name}`ModuleCat.restrictScalars`.
+-/
 def lcompFunctor : (ModuleCat.{w} A)ᵒᵖ ⥤ ModuleCat.{max v w} B :=
   (ModuleCat.uliftFunctor.{v, w} A).op ⋙
     preadditiveYonedaObj ((ModuleCat.uliftFunctor.{w, v} A).obj (ModuleCat.of A E)) ⋙
     ModuleCat.restrictScalars (lcompActionHom A B E)
 
-/-- The bundled `B`-module `M →ₗ[A] E` of `A`-linear maps from a bundled `A`-module `M` into a
-module `E` with commuting left `A`- and left `B`-module structures, realized as
-`(lcompFunctor A B E).obj (op M)`. -/
+/-- The bundled {lean}`B`-module {lean}`M →ₗ[A] E` of {lean}`A`-linear maps from a bundled
+{lean}`A`-module {lean}`M` into a module {lean}`E` with commuting left {lean}`A`- and left
+{lean}`B`-module structures, realized as {lean}`(lcompFunctor A B E).obj (op M)`. -/
 abbrev lcompObj (M : ModuleCat.{w} A) : ModuleCat.{max v w} B :=
   (lcompFunctor A B E).obj (op M)
 
-/-- Precomposition along an `A`-linear morphism `M ⟶ M'` induces a `B`-linear morphism
-`Hom_A(M', E) ⟶ Hom_A(M, E)`. -/
+/-- Precomposition along an {lean}`A`-linear morphism $`M \longrightarrow M'` induces a
+{lean}`B`-linear morphism $`\operatorname{Hom}_A(M', E) \longrightarrow \operatorname{Hom}_A(M, E)`.
+-/
 abbrev lcompMap {M M' : ModuleCat.{w} A} (g : M ⟶ M') :
     lcompObj A B E M' ⟶ lcompObj A B E M :=
   (lcompFunctor A B E).map g.op
 
-/-- The underlying `B`-module of `lcompObj A B E M` is `M →ₗ[A] E`. -/
+/-- The underlying {lean}`B`-module of {lean}`lcompObj A B E M` is {lean}`M →ₗ[A] E`. -/
 def lcompObjEquiv (M : ModuleCat.{w} A) : lcompObj A B E M ≃ₗ[B] (M →ₗ[A] E) where
   toFun φ := ULift.moduleEquiv.toLinearMap ∘ₗ φ.hom ∘ₗ ULift.moduleEquiv.symm.toLinearMap
   invFun f := ModuleCat.ofHom
@@ -153,8 +167,8 @@ section Bidual
 variable (A : Type u) [Ring A] (B : Type u') [Ring B] (E : Type v)
   [AddCommGroup E] [Module A E] [Module B E] [SMulCommClass A B E] [SMulCommClass B A E]
 
-/-- Package a bidual linear equivalence `M ≃ₗ[A] ((M →ₗ[A] E) →ₗ[B] E)` as a categorical
-isomorphism `M ≅ lcompObj B A E (lcompObj A B E M)`. -/
+/-- Package a bidual linear equivalence {lean}`M ≃ₗ[A] ((M →ₗ[A] E) →ₗ[B] E)` as a categorical
+isomorphism {lean}`M ≅ lcompObj B A E (lcompObj A B E M)`. -/
 def lcompBidualIsoOfLinearEquiv (M : ModuleCat.{max v w} A)
     (e : M ≃ₗ[A] ((M →ₗ[A] E) →ₗ[B] E)) :
     M ≅ lcompObj B A E (lcompObj A B E M) :=
@@ -169,8 +183,8 @@ theorem lcompBidualIsoOfLinearEquiv_hom_apply (M : ModuleCat.{max v w} A)
       lcompObjEquiv A B E M f m := by
   simp [lcompBidualIsoOfLinearEquiv, LinearEquiv.congrLeft_apply, he]
 
-/-- Naturality of `lcompBidualIsoOfLinearEquiv` with respect to `A`-linear morphisms when `e` and
-`e'` are evaluation. -/
+/-- Naturality of {name}`lcompBidualIsoOfLinearEquiv` with respect to {lean}`A`-linear morphisms
+when {lean}`e` and {lean}`e'` are evaluation. -/
 theorem lcompBidualIsoOfLinearEquiv_hom_naturality {M M' : ModuleCat.{max v w} A} (g : M ⟶ M')
     (e : M ≃ₗ[A] ((M →ₗ[A] E) →ₗ[B] E))
     (he : ∀ (m : M) (f : M →ₗ[A] E), e m f = f m)
@@ -183,8 +197,8 @@ theorem lcompBidualIsoOfLinearEquiv_hom_naturality {M M' : ModuleCat.{max v w} A
   ext φ
   simp [lcompBidualIsoOfLinearEquiv_hom_apply, he, he']
 
-/-- Triangle identity for `lcompBidualIsoOfLinearEquiv`: evaluation on `Hom_A(M, E)` is
-precomposition with the inverse of evaluation on `M`. -/
+/-- Triangle identity for {name}`lcompBidualIsoOfLinearEquiv`: evaluation on
+$`\operatorname{Hom}_A(M, E)` is precomposition with the inverse of evaluation on {lean}`M`. -/
 theorem lcompBidualIsoOfLinearEquiv_lcompObj_hom (M : ModuleCat.{max v w} A)
     (e : M ≃ₗ[A] ((M →ₗ[A] E) →ₗ[B] E))
     (he : ∀ (m : M) (f : M →ₗ[A] E), e m f = f m)

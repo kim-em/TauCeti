@@ -15,29 +15,37 @@ public import TauCeti.CategoryTheory.MorphismProperty.Colimits
 
 import TauCeti.CategoryTheory.Sites.Grothendieck
 import TauCeti.LinearAlgebra.DirectSum.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local isomorphisms of presheaves of modules are stable under tensor products
 
-Let `R` be a presheaf of commutative rings on a small site `(C, J)`. A morphism `f` of presheaves
-of `R`-modules is a *local isomorphism* when its underlying morphism of presheaves of abelian
-groups lies in `J.W`, i.e. becomes an isomorphism after sheafification. This file proves that the
-sectionwise tensor product of presheaves of modules preserves local isomorphisms in each variable:
-the morphism property `J.W.inverseImage (PresheafOfModules.toPresheaf _)` is monoidal.
+Let $`R` be a presheaf of commutative rings on a small site $`(C, J)`. A morphism $`f` of presheaves
+of $`R`-modules is a _local isomorphism_ when its underlying morphism of presheaves of abelian
+groups lies in {name}`CategoryTheory.GrothendieckTopology.W` of $`J`, i.e. becomes an isomorphism
+after sheafification. This file proves that the sectionwise tensor product of presheaves of modules
+preserves local isomorphisms in each variable: the morphism property obtained as the
+{name (full := CategoryTheory.MorphismProperty.inverseImage)}`inverseImage` of
+{name}`CategoryTheory.GrothendieckTopology.W` of $`J` under {name}`PresheafOfModules.toPresheaf`
+is {name (full := CategoryTheory.MorphismProperty.IsMonoidal)}`IsMonoidal`.
 
 This is the input needed to compare iterated sheafified tensor products of sheaves of modules:
-sheafifying `M ⊗ N` before tensoring with `P` does not change the sheafification of the result.
+sheafifying $`M \otimes N` before tensoring with $`P` does not change the sheafification of the
+result.
 
 ## Main declarations
 
-* `PresheafOfModules.isLocallySurjective_whiskerLeft`: tensoring with any presheaf of modules
-  preserves local surjectivity;
-* `PresheafOfModules.isLocallyInjective_free_whiskerLeft`: tensoring with a free presheaf of
-  modules preserves local injectivity;
-* `PresheafOfModules.inverseImage_W_toPresheaf_whiskerLeft` and
-  `PresheafOfModules.inverseImage_W_toPresheaf_whiskerRight`: tensoring with any presheaf of
-  modules preserves local isomorphisms;
-* `PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf`: the resulting `IsMonoidal` instance.
+* {forward}`PresheafOfModules.isLocallySurjective_whiskerLeft`: tensoring with any presheaf of
+  modules preserves local surjectivity;
+* {forward}`PresheafOfModules.isLocallyInjective_free_whiskerLeft`: tensoring with a free presheaf
+  of modules preserves local injectivity;
+* {forward}`PresheafOfModules.inverseImage_W_toPresheaf_whiskerLeft` and
+  {forward}`PresheafOfModules.inverseImage_W_toPresheaf_whiskerRight`: tensoring with any presheaf
+  of modules preserves local isomorphisms;
+* {forward}`PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf`: the resulting
+  {name}`CategoryTheory.MorphismProperty.IsMonoidal` instance.
 
 -/
 
@@ -54,8 +62,8 @@ section Locality
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {R : Cᵒᵖ ⥤ CommRingCat.{u}}
 
-/-- Tensoring with a presheaf of modules `P` preserves local surjectivity: a section of
-`P ⊗ N'` is locally a sum of elementary tensors whose second factors lift along `f`. -/
+/-- Tensoring with a presheaf of modules {lean}`P` preserves local surjectivity: a section of
+$`P \otimes N'` is locally a sum of elementary tensors whose second factors lift along {lean}`f`. -/
 theorem _root_.PresheafOfModules.isLocallySurjective_whiskerLeft
     (P : PresheafOfModulesOfCommRing.{u} R) {N N' : PresheafOfModulesOfCommRing.{u} R}
     (f : N ⟶ N') [Presheaf.IsLocallySurjective J ((PresheafOfModules.toPresheaf _).map f)] :
@@ -81,9 +89,10 @@ theorem _root_.PresheafOfModules.isLocallySurjective_whiskerLeft
       exact ⟨a' + b', (map_add _ a' b').trans
         ((congrArg₂ (· + ·) ha' hb').trans (map_add _ a b).symm)⟩
 
-/-- Tensoring with the free presheaf of modules on a presheaf of types `F` preserves local
-injectivity. A section of `free F ⊗ N` killed by `free F ◁ f` has all its coefficients killed by
-`f`, and these finitely many coefficients vanish together on a covering sieve. -/
+/-- Tensoring with the free presheaf of modules on a presheaf of types {lean}`F` preserves local
+injectivity. A section of $`\operatorname{free}(F) \otimes N` killed by
+{lean}`(PresheafOfModules.free _).obj F ◁ f` has all its coefficients killed by {lean}`f`, and these
+finitely many coefficients vanish together on a covering sieve. -/
 theorem _root_.PresheafOfModules.isLocallyInjective_free_whiskerLeft (F : Cᵒᵖ ⥤ Type u)
     {N N' : PresheafOfModulesOfCommRing.{u} R} (f : N ⟶ N')
     [Presheaf.IsLocallyInjective J ((PresheafOfModules.toPresheaf _).map f)] :
@@ -133,7 +142,7 @@ private lemma isStableUnderColimitsOfShape_inverseImage_W_toPresheaf (K : Type*)
   rw [J.W_eq_inverseImage_isomorphisms, MorphismProperty.inverseImage_inverseImage]
   infer_instance
 
-/-- If tensoring with each term of a diagram preserves a local isomorphism `f`, then so does
+/-- If tensoring with each term of a diagram preserves a local isomorphism {lean}`f`, then so does
 tensoring with the colimit of the diagram. -/
 private lemma inverseImage_W_toPresheaf_whiskerLeft_of_isColimit {K : Type*} [Category K]
     [PreservesColimitsOfShape K (PresheafOfModules.toPresheaf.{u} (R ⋙ forget₂ _ _))]

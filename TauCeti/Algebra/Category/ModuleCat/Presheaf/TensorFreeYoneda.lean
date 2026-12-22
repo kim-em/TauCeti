@@ -9,35 +9,40 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Free
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.FreeYoneda
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of the tensor product with a free presheaf on a representable
 
-Let `R` be a presheaf of commutative rings on a category `C`, let `M` and `N` be presheaves of
-`R`-modules, and let `U` be an object of `C`. This file establishes the restriction--extension
-correspondence: morphisms `M ⊗ freeYoneda R U ⟶ N` out of the tensor product with the free
-presheaf of modules `TauCeti.PresheafOfModules.freeYoneda R U` on the presheaf represented by `U`
-are the same as morphisms of restrictions `M|_U ⟶ N|_U` on the slice over `U`, where restriction
-to the slice is `PresheafOfModulesOfCommRing.pushforward₀ (Over.forget U) R`.
+Let $`R` be a presheaf of commutative rings on a category $`C`, let $`M` and $`N` be presheaves of
+$`R`-modules, and let $`U` be an object of $`C`. This file establishes the restriction--extension
+correspondence: morphisms $`M \otimes \operatorname{freeYoneda}(R, U) \longrightarrow N` out of the
+tensor product with the free presheaf of modules {name}`TauCeti.PresheafOfModules.freeYoneda`
+applied to $`R` and $`U` on the presheaf represented by $`U` are the same as morphisms of
+restrictions $`M|_U \longrightarrow N|_U` on the slice over $`U`, where restriction to the slice is
+{name}`PresheafOfModulesOfCommRing.pushforward₀` along
+{name (full := CategoryTheory.Over.forget)}`Over.forget` of $`U`, for $`R`.
 
-A morphism `ψ` out of the tensor product restricts to the map sending a section `m` over
-`g : V ⟶ U` to `ψ (m ⊗ g)`; conversely a morphism of restrictions `φ` extends to the map sending
-a pure tensor `m ⊗ g` to the value of the component of `φ` at `g` on `m`. The correspondence is
-natural in both arguments. Combined with the tensor--Hom adjunction it computes the sections of
-the internal Hom of presheaves of modules, in
-`TauCeti.Algebra.Category.ModuleCat.Presheaf.InternalHom`.
+A morphism $`\psi` out of the tensor product restricts to the map sending a section $`m` over
+$`g : V \longrightarrow U` to $`\psi (m \otimes g)`; conversely a morphism of restrictions
+$`\varphi` extends to the map sending a pure tensor $`m \otimes g` to the value of the component of
+$`\varphi` at $`g` on $`m`. The correspondence is natural in both arguments. Combined with the
+tensor--Hom adjunction it computes the sections of the internal Hom of presheaves of modules, in
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Presheaf.InternalHom`.
 
 ## Main declarations
 
-* `TauCeti.PresheafOfModules.restrictOfTensorFreeYoneda` and
-  `TauCeti.PresheafOfModules.tensorFreeYonedaOfRestrict`: the two directions of the
+* {forward}`TauCeti.PresheafOfModules.restrictOfTensorFreeYoneda` and
+  {forward}`TauCeti.PresheafOfModules.tensorFreeYonedaOfRestrict`: the two directions of the
   correspondence, characterized by
-  `TauCeti.PresheafOfModules.restrictOfTensorFreeYoneda_app_apply` and
-  `TauCeti.PresheafOfModules.tensorFreeYonedaOfRestrict_app_tmul_freeMk`;
-* `TauCeti.PresheafOfModules.tensorFreeYonedaHomEquiv`: the correspondence
-  `(M ⊗ freeYoneda R U ⟶ N) ≃ (M|_U ⟶ N|_U)`, natural in the target by
-  `TauCeti.PresheafOfModules.tensorFreeYonedaHomEquiv_comp` and in the source by
-  `TauCeti.PresheafOfModules.tensorFreeYonedaHomEquiv_whiskerRight_comp`.
+  {forward}`TauCeti.PresheafOfModules.restrictOfTensorFreeYoneda_app_apply` and
+  {forward}`TauCeti.PresheafOfModules.tensorFreeYonedaOfRestrict_app_tmul_freeMk`;
+* {forward}`TauCeti.PresheafOfModules.tensorFreeYonedaHomEquiv`: the correspondence
+  $`(M \otimes \operatorname{freeYoneda}(R, U) \longrightarrow N) \simeq (M|_U \longrightarrow N|_U)`,
+  natural in the target by {forward}`TauCeti.PresheafOfModules.tensorFreeYonedaHomEquiv_comp` and in
+  the source by {forward}`TauCeti.PresheafOfModules.tensorFreeYonedaHomEquiv_whiskerRight_comp`.
 -/
 
 public section
@@ -57,9 +62,9 @@ open _root_.PresheafOfModules PresheafOfModulesOfCommRing
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ CommRingCat.{v}}
 variable (U : C) (M N : PresheafOfModulesOfCommRing.{v} R)
 
-/-- The morphism of restrictions to the slice over `U` induced by a morphism out of the tensor
-product with the free presheaf represented by `U`: over `g : V ⟶ U`, it tensors a section with
-the basis element indexed by `g`. -/
+/-- The morphism of restrictions to the slice over {lean}`U` induced by a morphism out of the tensor
+product with the free presheaf represented by {lean}`U`: over $`g : V \longrightarrow U`, it tensors
+a section with the basis element indexed by $`g`. -/
 def restrictOfTensorFreeYoneda (ψ : M ⊗ freeYoneda R U ⟶ N) :
     (pushforward₀ (Over.forget U) R).obj M ⟶ (pushforward₀ (Over.forget U) R).obj N :=
   homMk (fun X ↦ ModuleCat.ofHom ((ψ.app' (op X.unop.left)).hom ∘ₗ
@@ -78,17 +83,18 @@ def restrictOfTensorFreeYoneda (ψ : M ⊗ freeYoneda R U ⟶ N) :
         rfl
       exact (congrArg (ConcreteCategory.hom (ψ.app' (op Y.unop.left))) h').symm.trans h)
 
-/-- The component at `X : Over U` of the morphism of restrictions induced by `ψ` sends a section
-`m` over `X.left` to `ψ (m ⊗ X.hom)`.
+/-- The component at {lean}`X : Over U` of the morphism of restrictions induced by {lean}`ψ` sends a
+section {lean}`m` over {lean}`X.left` to {lean}`ψ.app' (op X.left) (m ⊗ₜ ModuleCat.freeMk X.hom)`.
 
-The section is taken in the domain of the component, the restriction of `M` to the slice
-evaluated at `X`, so that the lemma rewrites goals about components of morphisms of restrictions;
-a section of `M` over `X.left` may be passed as well, since the two modules are definitionally
-equal.
+The section is taken in the domain of the component, the restriction of {lean}`M` to the slice
+evaluated at {lean}`X`, so that the lemma rewrites goals about components of morphisms of
+restrictions; a section of {lean}`M` over {lean}`X.left` may be passed as well, since the two
+modules are definitionally equal.
 
-This is not a simp lemma: the component is a morphism of modules over the ring of the slice
-presheaf `(Over.forget U).op ⋙ R` at `X`, and simp rewrites that ring to `R.obj (op X.left)`
-inside the implicit arguments of the coercion, so the left-hand side has no simp normal form. -/
+This is not a simp lemma: the component is a morphism of modules over the ring of the slice presheaf
+{lean}`(Over.forget U).op ⋙ R` at {lean}`X`, and simp rewrites that ring to
+{lean}`R.obj (op X.left)` inside the implicit arguments of the coercion, so the left-hand side has
+no simp normal form. -/
 theorem restrictOfTensorFreeYoneda_app_apply (ψ : M ⊗ freeYoneda R U ⟶ N) (X : Over U)
     (m : ((pushforward₀ (Over.forget U) R).obj M).obj (op X)) :
     (restrictOfTensorFreeYoneda U M N ψ).app' (op X) m =
@@ -99,8 +105,8 @@ theorem restrictOfTensorFreeYoneda_app_apply (ψ : M ⊗ freeYoneda R U ⟶ N) (
     ((freeYoneda R U).obj (op X.left))).flip (ModuleCat.freeMk X.hom) m) = _
   rfl
 
-/-- The component at `g : V ⟶ U` of a morphism of restrictions to the slice over `U`, as a
-linear map over the ring of sections over `V`. -/
+/-- The component at $`g : V \longrightarrow U` of a morphism of restrictions to the slice over
+{lean}`U`, as a linear map over the ring of sections over {lean}`V`. -/
 private def componentLinearMap
     (φ : (pushforward₀ (Over.forget U) R).obj M ⟶ (pushforward₀ (Over.forget U) R).obj N)
     {V : C} (g : V ⟶ U) : M.obj (op V) →ₗ[R.obj (op V)] N.obj (op V) where
@@ -108,9 +114,10 @@ private def componentLinearMap
   map_add' m m' := map_add (φ.app' (op (Over.mk g))).hom m m'
   map_smul' r m := map_smul (φ.app' (op (Over.mk g))).hom r m
 
-/-- The morphism out of the tensor product with the free presheaf represented by `U` induced by
-a morphism of restrictions to the slice over `U`: a pure tensor of a section over `V` with the
-basis element indexed by `g : V ⟶ U` is sent to the value of the component at `g`. -/
+/-- The morphism out of the tensor product with the free presheaf represented by {lean}`U` induced
+by a morphism of restrictions to the slice over {lean}`U`: a pure tensor of a section over $`V` with
+the basis element indexed by $`g : V \longrightarrow U` is sent to the value of the component at
+$`g`. -/
 def tensorFreeYonedaOfRestrict
     (φ : (pushforward₀ (Over.forget U) R).obj M ⟶ (pushforward₀ (Over.forget U) R).obj N) :
     M ⊗ freeYoneda R U ⟶ N :=
@@ -139,9 +146,9 @@ def tensorFreeYonedaOfRestrict
       exact (congrArg (fun L ↦ L (M.map f m)) e₁).trans
         (h.trans (congrArg (N.map f) (congrArg (fun L ↦ L m) e₂).symm)))
 
-/-- The morphism out of the tensor product induced by a morphism of restrictions `φ` sends the
-pure tensor of a section `m` over `V` with the basis element indexed by `g : V ⟶ U` to the value
-of the component of `φ` at `g` on `m`. -/
+/-- The morphism out of the tensor product induced by a morphism of restrictions {lean}`φ` sends the
+pure tensor of a section {lean}`m` over {lean}`V` with the basis element indexed by
+$`g : V \longrightarrow U` to the value of the component of {lean}`φ` at {lean}`g` on {lean}`m`. -/
 @[simp]
 theorem tensorFreeYonedaOfRestrict_app_tmul_freeMk
     (φ : (pushforward₀ (Over.forget U) R).obj M ⟶ (pushforward₀ (Over.forget U) R).obj N)
@@ -153,9 +160,9 @@ theorem tensorFreeYonedaOfRestrict_app_tmul_freeMk
       (M.obj (op V) →ₗ[R.obj (op V)] N.obj (op V)))
       (↾fun g : V ⟶ U ↦ componentLinearMap U M N φ g) g)
 
-/-- Restricting to the slice over `U` and tensoring with the free presheaf represented by `U`
-are inverse: morphisms `M ⊗ freeYoneda R U ⟶ N` correspond to morphisms of restrictions
-`M|_U ⟶ N|_U`. -/
+/-- Restricting to the slice over {lean}`U` and tensoring with the free presheaf represented by
+{lean}`U` are inverse: morphisms {lean}`M ⊗ freeYoneda R U ⟶ N` correspond to morphisms of
+restrictions $`M|_U \longrightarrow N|_U`. -/
 def tensorFreeYonedaHomEquiv :
     (M ⊗ freeYoneda R U ⟶ N) ≃
       ((pushforward₀ (Over.forget U) R).obj M ⟶ (pushforward₀ (Over.forget U) R).obj N) where
@@ -174,14 +181,14 @@ def tensorFreeYonedaHomEquiv :
     exact tensorFreeYonedaOfRestrict_app_tmul_freeMk U M N φ m X.hom
 
 /-- The forward direction of the restriction--extension correspondence is
-`TauCeti.PresheafOfModules.restrictOfTensorFreeYoneda`. -/
+{name}`TauCeti.PresheafOfModules.restrictOfTensorFreeYoneda`. -/
 @[simp]
 theorem tensorFreeYonedaHomEquiv_apply (ψ : M ⊗ freeYoneda R U ⟶ N) :
     tensorFreeYonedaHomEquiv U M N ψ = restrictOfTensorFreeYoneda U M N ψ := by
   rfl
 
 /-- The inverse direction of the restriction--extension correspondence is
-`TauCeti.PresheafOfModules.tensorFreeYonedaOfRestrict`. -/
+{name}`TauCeti.PresheafOfModules.tensorFreeYonedaOfRestrict`. -/
 @[simp]
 theorem tensorFreeYonedaHomEquiv_symm_apply
     (φ : (pushforward₀ (Over.forget U) R).obj M ⟶ (pushforward₀ (Over.forget U) R).obj N) :

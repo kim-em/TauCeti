@@ -9,34 +9,42 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quotient modules in `ModuleCat`
+# Quotient modules in {name}`ModuleCat`
 
-An object `A` of `ModuleCat R` is frequently *presented* as a quotient `X ⧸ p`, by an isomorphism
-`e : A ≅ ModuleCat.of R (X ⧸ p)` together with a projection `π : ModuleCat.of R X ⟶ A` playing
-the role of `Submodule.mkQ`, in the sense that `π ≫ e.hom = ModuleCat.ofHom p.mkQ`. A linear map
-`f : X₁ →ₗ[R] X₂` carrying `p₁` into `p₂` then induces a map `A₁ ⟶ A₂`, namely `Submodule.mapQ`
-conjugated by the two presentations. Since the presentations are only given up to isomorphism,
-such an induced map is computed through its effect on representatives: it sends the class `π₁ x`
-to the class `π₂ (f x)`, which is Mathlib's `Submodule.mapQ_mkQ` transported along the two
-presentations.
+An object $`A` of {name}`ModuleCat` $`R` is frequently _presented_ as a quotient $`X / p`, by an
+isomorphism $`e : A \cong X / p` in {name}`ModuleCat` $`R` together with a projection
+$`\pi : X \longrightarrow A` (from $`X` viewed as an object of {name}`ModuleCat` $`R`) playing
+the role of {name}`Submodule.mkQ`, in the sense that $`\pi` followed by the forward map of $`e`
+equals {name}`ModuleCat.ofHom` of {name}`Submodule.mkQ` $`p`. A linear map $`f : X_1 \to X_2`,
+$`R`-linear, carrying $`p_1` into $`p_2` then induces a map $`A_1 \longrightarrow A_2`, namely
+{name}`Submodule.mapQ` conjugated by the two presentations. Since the presentations are only given
+up to isomorphism, such an induced map is computed through its effect on representatives: it sends
+the class $`\pi_1 x` to the class $`\pi_2(f(x))`, which is Mathlib's {name}`Submodule.mapQ_mkQ`
+transported along the two presentations.
 
-The canonical short complex `S → M → M ⧸ S` of a submodule is packaged as an abbreviation, so
+The canonical short complex $`S \to M \to M / S` of a submodule is packaged as an abbreviation, so
 that the categorical exactness and extension APIs apply to it directly, together with the
-Mayer–Vietoris short complex of two submodules. For an element `f` of a commutative ring `A`,
-multiplication by `f` followed by the quotient map gives the short complex `A --f--> A ⟶ A ⧸ (f)`,
-which is short exact when `f` is a nonzerodivisor.
+Mayer–Vietoris short complex of two submodules. For an element $`f` of a commutative ring $`A`,
+multiplication by $`f` followed by the quotient map gives the short complex
+$`A --f-\to A \longrightarrow A / (f)`, which is short exact when $`f` is a nonzerodivisor.
 
 ## Main statements
 
-* `ModuleCat.comp_conj_mapQ`: the map induced by `f` on two presented quotients composed with the
-  projection of the source is the projection of the target composed with `f`.
-* `Submodule.shortExact_quotientShortComplex`: `0 → S → M → M ⧸ S → 0` is short exact.
-* `Submodule.shortExact_quotientInfSupShortComplex`: for submodules `S` and `T`, the Mayer–Vietoris
-  sequence `0 → M ⧸ (S ⊓ T) → M ⧸ S × M ⧸ T → M ⧸ (S ⊔ T) → 0` is short exact.
-* `IsLeftRegular.mulQuotientSpanSingletonShortComplex_shortExact`: for a nonzerodivisor `f`, the
-  sequence `0 ⟶ A --f--> A ⟶ A ⧸ (f) ⟶ 0` is short exact.
+* {forward}`ModuleCat.comp_conj_mapQ`: the map induced by $`f` on two presented quotients composed
+  with the projection of the source is the projection of the target composed with $`f`.
+* {forward}`Submodule.shortExact_quotientShortComplex`: $`0 \to S \to M \to M / S \to 0` is short
+  exact.
+* {forward}`Submodule.shortExact_quotientInfSupShortComplex`: for submodules $`S` and $`T`, the
+  Mayer–Vietoris sequence
+  $`0 \to M / (S \sqcap T) \to M / S \times M / T \to M / (S \sqcup T) \to 0` is short exact.
+* {forward}`IsLeftRegular.mulQuotientSpanSingletonShortComplex_shortExact`: for a nonzerodivisor
+  $`f`, the sequence $`0 \longrightarrow A --f-\to A \longrightarrow A / (f) \longrightarrow 0` is
+  short exact.
 -/
 
 public section
@@ -49,10 +57,11 @@ namespace ModuleCat
 
 variable {R : Type v} [Ring R]
 
-/-- A map conjugated from `Submodule.mapQ p₁ p₂ f` along presentations `e₁`, `e₂` of two objects
-as the quotients sends the class `π₁ x` of a representative to the class `π₂ (f x)`. This is
-`Submodule.mapQ_mkQ` transported along the two presentations. On the source side only the
-identity `π₁ ≫ e₁ = ofHom p₁.mkQ` is used, so `e₁` need not be an isomorphism. -/
+/-- A map conjugated from {lean}`Submodule.mapQ p₁ p₂ f` along presentations {lean}`e₁`, {lean}`e₂`
+of two objects as the quotients sends the class $`\pi_1 x` of a representative to the class
+$`\pi_2(f(x))`. This is {name}`Submodule.mapQ_mkQ` transported along the two presentations. On the
+source side only the identity {lean}`π₁ ≫ e₁ = ofHom p₁.mkQ` is used, so {lean}`e₁` need not be an
+isomorphism. -/
 theorem comp_conj_mapQ {X₁ X₂ : Type u} [AddCommGroup X₁] [Module R X₁] [AddCommGroup X₂]
     [Module R X₂] {p₁ : Submodule R X₁} {p₂ : Submodule R X₂} {A₁ A₂ : ModuleCat.{u} R}
     (e₁ : A₁ ⟶ ModuleCat.of R (X₁ ⧸ p₁)) (e₂ : A₂ ≅ ModuleCat.of R (X₂ ⧸ p₂))
@@ -70,7 +79,7 @@ namespace Submodule
 
 variable {A : Type u} [Ring A] {M : Type v} [AddCommGroup M] [Module A M]
 
-/-- The canonical short complex `S → M → M / S`, with the inclusion and quotient maps. -/
+/-- The canonical short complex $`S \to M \to M / S`, with the inclusion and quotient maps. -/
 abbrev quotientShortComplex (S : Submodule A M) : ShortComplex (ModuleCat.{v} A) :=
   ModuleCat.shortComplexOfCompEqZero S.subtype S.mkQ
     (LinearMap.exact_subtype_mkQ S).linearMap_comp_eq_zero
@@ -81,8 +90,8 @@ theorem shortExact_quotientShortComplex (S : Submodule A M) :
   ModuleCat.shortComplex_shortExact _ (LinearMap.exact_subtype_mkQ S)
     S.injective_subtype S.mkQ_surjective
 
-/-- The Mayer–Vietoris short complex `M ⧸ (S ⊓ T) → M ⧸ S × M ⧸ T → M ⧸ (S ⊔ T)` of two
-submodules, sending `x` to `(x, x)` and `(x, y)` to `x - y`. -/
+/-- The Mayer–Vietoris short complex $`M / (S \sqcap T) \to M / S \times M / T \to M / (S \sqcup T)`
+of two submodules, sending $`x` to $`(x, x)` and $`(x, y)` to $`x - y`. -/
 abbrev quotientInfSupShortComplex (S T : Submodule A M) : ShortComplex (ModuleCat.{v} A) :=
   ModuleCat.shortComplexOfCompEqZero
     ((factor (inf_le_left : S ⊓ T ≤ S)).prod (factor (inf_le_right : S ⊓ T ≤ T)))
@@ -103,7 +112,7 @@ theorem quotientInfSupShortComplex_g_hom (S T : Submodule A M) :
       (factor (le_sup_left : S ≤ S ⊔ T)).coprod (-factor (le_sup_right : T ≤ S ⊔ T)) :=
   rfl
 
-/-- The first map of the Mayer–Vietoris short complex sends the class of `x` to the diagonal
+/-- The first map of the Mayer–Vietoris short complex sends the class of {lean}`x` to the diagonal
 pair of its classes. -/
 theorem quotientInfSupShortComplex_f_mk (S T : Submodule A M) (x : M) :
     (quotientInfSupShortComplex S T).f (Quotient.mk x) = (Quotient.mk x, Quotient.mk x) :=
@@ -152,8 +161,8 @@ namespace TauCeti
 
 variable {A : Type u} [CommRing A] (f : A)
 
-/-- The short complex `A --f--> A ⟶ A ⧸ (f)` of `A`-modules: multiplication by `f`, followed by
-the quotient map. -/
+/-- The short complex $`A --f-\to A \longrightarrow A / (f)` of {lean}`A`-modules: multiplication by
+{lean}`f`, followed by the quotient map. -/
 abbrev mulQuotientSpanSingletonShortComplex : ShortComplex (ModuleCat.{u} A) :=
   ModuleCat.shortComplexOfCompEqZero (LinearMap.mulLeft A f)
     (Ideal.Quotient.mkₐ A (Ideal.span {f})).toLinearMap
@@ -165,7 +174,8 @@ namespace IsLeftRegular
 
 variable {A : Type u} [CommRing A] {f : A}
 
-/-- For a nonzerodivisor `f`, the sequence `0 ⟶ A --f--> A ⟶ A ⧸ (f) ⟶ 0` is short exact. -/
+/-- For a nonzerodivisor {lean}`f`, the sequence
+$`0 \longrightarrow A --f-\to A \longrightarrow A / (f) \longrightarrow 0` is short exact. -/
 theorem mulQuotientSpanSingletonShortComplex_shortExact (hf : IsLeftRegular f) :
     (TauCeti.mulQuotientSpanSingletonShortComplex f).ShortExact :=
   ModuleCat.shortComplex_shortExact _ (Ideal.exact_mulLeft_mkₐ_span_singleton f) hf

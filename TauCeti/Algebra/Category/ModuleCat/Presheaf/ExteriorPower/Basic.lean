@@ -7,27 +7,34 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.ExteriorPower.RestrictScalars
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.OfCommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of presheaves of modules
 
-Let `R` be a presheaf of commutative rings on a category `C`. For a presheaf of `R`-modules `M`
-and `n : ℕ`, the `n`-th exterior power of `M` is the presheaf of modules whose sections over `X`
-are the exterior power `⋀[R.obj X]^n (M.obj X)` (Mathlib's `ModuleCat.exteriorPower`), and whose
-restriction along `f : X ⟶ Y` sends `m₁ ∧ ⋯ ∧ mₙ` to `M.map f m₁ ∧ ⋯ ∧ M.map f mₙ`. This is the
-presheaf-level input to exterior powers of sheaves of modules, which are obtained by
-sheafification. As for Mathlib's monoidal structure on these presheaves of modules
-(`PresheafOfModulesOfCommRing.monoidalCategoryStruct`), modules are taken in the universe of the
-rings.
+Let $`R` be a presheaf of commutative rings on a category $`C`. For a presheaf of $`R`-modules $`M`
+and $`n : \mathbb{N}`, the $`n`-th exterior power of $`M` is the presheaf of modules whose sections
+over $`X` are the exterior power $`\bigwedge^n_{R(X)} M(X)` (Mathlib's
+{name}`ModuleCat.exteriorPower`), and whose restriction along $`f : X \longrightarrow Y` sends
+$`m_1 \land \cdots \land m_n` to $`M(f)(m_1) \land \cdots \land M(f)(m_n)`. This is the
+presheaf-level input to exterior powers of sheaves of modules, which are obtained by sheafification.
+As for Mathlib's monoidal structure on these presheaves of modules
+({name (scope := "Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal")}`PresheafOfModulesOfCommRing.monoidalCategoryStruct`),
+modules are taken in the universe of the rings.
 
 ## Main declarations
 
-* `PresheafOfModulesOfCommRing.exteriorPower n` is the `n`-th exterior power, as an
-  endofunctor of presheaves of `R`-modules; `exteriorPower_obj_obj`, `exteriorPower_obj_map_mk`
-  and `exteriorPower_map_app` compute its sections, restriction maps and action on morphisms;
-* `PresheafOfModulesOfCommRing.exteriorPowerZeroIso` identifies the zeroth exterior power
-  with the constant functor at the unit presheaf of modules `R`;
-* `PresheafOfModulesOfCommRing.exteriorPowerOneIso` identifies the first exterior power
+* {forward}`PresheafOfModulesOfCommRing.exteriorPower` $`n` is the $`n`-th exterior power, as an
+  endofunctor of presheaves of $`R`-modules;
+  {forward (full := PresheafOfModulesOfCommRing.exteriorPower_obj_obj)}`exteriorPower_obj_obj`,
+  {forward (full := PresheafOfModulesOfCommRing.exteriorPower_obj_map_mk)}`exteriorPower_obj_map_mk`
+  and {forward (full := PresheafOfModulesOfCommRing.exteriorPower_map_app)}`exteriorPower_map_app`
+  compute its sections, restriction maps and action on morphisms;
+* {forward}`PresheafOfModulesOfCommRing.exteriorPowerZeroIso` identifies the zeroth exterior power
+  with the constant functor at the unit presheaf of modules $`R`;
+* {forward}`PresheafOfModulesOfCommRing.exteriorPowerOneIso` identifies the first exterior power
   with the identity functor.
 -/
 
@@ -43,8 +50,9 @@ namespace PresheafOfModulesOfCommRing
 
 variable {C : Type v} [Category.{w} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
 
-/-- Auxiliary definition for `exteriorPower`: the restriction maps of the exterior power of a
-presheaf of modules, sending `m₁ ∧ ⋯ ∧ mₙ` to `M.map f m₁ ∧ ⋯ ∧ M.map f mₙ`. -/
+/-- Auxiliary definition for {forward}`exteriorPower`: the restriction maps of the exterior power of
+a presheaf of modules, sending $`m_1 \land \cdots \land m_n` to
+$`M(f)(m_1) \land \cdots \land M(f)(m_n)`. -/
 def exteriorPowerObjMap (M : PresheafOfModulesOfCommRing.{u} R) (n : ℕ) {X Y : Cᵒᵖ}
     (f : X ⟶ Y) :
     (M.obj X).exteriorPower n ⟶
@@ -62,7 +70,8 @@ lemma exteriorPowerObjMap_mk (M : PresheafOfModulesOfCommRing.{u} R) (n : ℕ) {
   exact TauCeti.ModuleCat.restrictScalarsExteriorPowerComparison_app_mk
     (R.map f).hom n (M.obj Y) _
 
-/-- Auxiliary definition for `exteriorPower`: the exterior power of a presheaf of modules. -/
+/-- Auxiliary definition for {forward}`exteriorPower`: the exterior power of a presheaf of modules.
+-/
 @[expose]
 def exteriorPowerObj (M : PresheafOfModulesOfCommRing.{u} R) (n : ℕ) :
     PresheafOfModulesOfCommRing.{u} R :=
@@ -98,9 +107,9 @@ lemma exteriorPowerObjMap_naturality {M N : PresheafOfModulesOfCommRing.{u} R} (
     exact congrArg (ModuleCat.exteriorPower.mk (M := N.obj Y) (n := n))
       (funext fun j ↦ PresheafOfModulesOfCommRing.naturality_apply φ f (x j)))
 
-/-- The `n`-th exterior power of presheaves of modules over a presheaf of commutative rings,
-computed sectionwise: its sections over `X` are `⋀[R.obj X]^n (M.obj X)`, and its restriction maps
-send `m₁ ∧ ⋯ ∧ mₙ` to the wedge product of the restrictions of the `mᵢ`. -/
+/-- The {lean}`n`-th exterior power of presheaves of modules over a presheaf of commutative rings,
+computed sectionwise: its sections over $`X` are $`\bigwedge^n_{R(X)} M(X)`, and its restriction
+maps send $`m_1 \land \cdots \land m_n` to the wedge product of the restrictions of the $`m_i`. -/
 @[expose]
 def exteriorPower (n : ℕ) :
     PresheafOfModulesOfCommRing.{u} R ⥤ PresheafOfModulesOfCommRing.{u} R where
@@ -115,7 +124,7 @@ def exteriorPower (n : ℕ) :
     ext X : 1
     exact (ModuleCat.exteriorPower.functor _ n).map_comp (φ.app' X) (ψ.app' X)
 
-/-- The sections of the exterior power over `X` are the exterior power of the sections. -/
+/-- The sections of the exterior power over {lean}`X` are the exterior power of the sections. -/
 lemma exteriorPower_obj_obj (n : ℕ) (M : PresheafOfModulesOfCommRing.{u} R) (X : Cᵒᵖ) :
     ((exteriorPower n).obj M).obj X = (M.obj X).exteriorPower n :=
   rfl
@@ -136,8 +145,8 @@ lemma exteriorPower_map_app (n : ℕ) {M N : PresheafOfModulesOfCommRing.{u} R} 
   rfl
 
 variable (R) in
-/-- The zeroth exterior power of a presheaf of `R`-modules is the unit presheaf of modules `R`,
-naturally; on sections it is `ModuleCat.exteriorPower.iso₀`. -/
+/-- The zeroth exterior power of a presheaf of {lean}`R`-modules is the unit presheaf of modules
+{lean}`R`, naturally; on sections it is {name}`ModuleCat.exteriorPower.iso₀`. -/
 def exteriorPowerZeroIso :
     exteriorPower (R := R) 0 ≅ (Functor.const _).obj (PresheafOfModulesOfCommRing.unit R) :=
   NatIso.ofComponents
@@ -166,8 +175,8 @@ lemma exteriorPowerZeroIso_inv_app_app (M : PresheafOfModulesOfCommRing.{u} R) (
   (rfl)
 
 variable (R) in
-/-- The first exterior power of a presheaf of `R`-modules is the presheaf of modules itself,
-naturally; on sections it is `ModuleCat.exteriorPower.iso₁`. -/
+/-- The first exterior power of a presheaf of {lean}`R`-modules is the presheaf of modules itself,
+naturally; on sections it is {name}`ModuleCat.exteriorPower.iso₁`. -/
 def exteriorPowerOneIso : exteriorPower (R := R) 1 ≅ 𝟭 _ :=
   NatIso.ofComponents
     (fun M ↦ PresheafOfModulesOfCommRing.isoMk

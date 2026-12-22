@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.ModuleCat.Indecomposable
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 import TauCeti.CategoryTheory.Functor.LocalEnd
 
+set_option doc.verso true
+
 /-!
 # Indecomposable modules in the projective stable category
 
@@ -23,7 +25,7 @@ is arbitrary; no self-injectivity or field hypothesis is needed.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Section IV.1.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Section IV.1.
 -/
 
 public section

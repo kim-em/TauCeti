@@ -15,28 +15,31 @@ import TauCeti.CategoryTheory.Exact.Injective
 import TauCeti.CategoryTheory.Exact.Projective
 import Mathlib.Algebra.Category.ModuleCat.Injective
 import Mathlib.Algebra.Category.ModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Matlis dual on stable categories
 
-Let `A` be an algebra over a commutative ring `R` and `E` an injective `R`-module, with
-`D = Hom_R(-, E)`. The dual of a projective right `A`-module is an injective left `A`-module, so
-`D` carries maps through projectives to maps through injectives. It therefore descends to a
-functor from the opposite of right `A`-modules modulo projectives to left `A`-modules modulo
-injectives.
+Let $`A` be an algebra over a commutative ring $`R` and $`E` an injective $`R`-module, with
+$`D = \operatorname{Hom}_R(-, E)`. The dual of a projective right $`A`-module is an injective left
+$`A`-module, so $`D` carries maps through projectives to maps through injectives. It therefore
+descends to a functor from the opposite of right $`A`-modules modulo projectives to left
+$`A`-modules modulo injectives.
 
 ## Main definitions
 
-* `TauCeti.stableMatlisDualOp`: the Matlis dual on stable categories.
-* `TauCeti.projectiveStableFunctorOpCompStableMatlisDualOpIso`: it is compatible with `D` through
-  the quotient functors, with components `TauCeti.stableMatlisDualOpObjIso`.
+* {forward}`TauCeti.stableMatlisDualOp`: the Matlis dual on stable categories.
+* {forward}`TauCeti.projectiveStableFunctorOpCompStableMatlisDualOpIso`: it is compatible with $`D`
+  through the quotient functors, with components {forward}`TauCeti.stableMatlisDualOpObjIso`.
 
 ## Main results
 
-* `TauCeti.projectiveStableIdeal_op_le_comap_matlisDualOp`: the Matlis dual of a map through a
-  projective right module factors through an injective left module.
-* `TauCeti.stableMatlisDualOp_map_projectiveStableFunctor_map`: on the class of a module map, the
-  stable Matlis dual is the class of its dual.
+* {forward}`TauCeti.projectiveStableIdeal_op_le_comap_matlisDualOp`: the Matlis dual of a map
+  through a projective right module factors through an injective left module.
+* {forward}`TauCeti.stableMatlisDualOp_map_projectiveStableFunctor_map`: on the class of a module
+  map, the stable Matlis dual is the class of its dual.
 -/
 
 public section
@@ -54,10 +57,10 @@ attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_mod
 variable (R : Type*) [CommRing R] {A : Type u} [Ring A] [Algebra R A] (E : Type v)
   [AddCommGroup E] [Module R E] [Module.Injective R E] [Small.{v} R]
 
-/-- **The Matlis dual of a map through a projective factors through an injective.** The dual
-`D = Hom_R(-, E)` of a projective right `A`-module is an injective left `A`-module, so `D` carries
-the ideal of maps through projective right modules into the ideal of maps through injective left
-modules. -/
+/-- *The Matlis dual of a map through a projective factors through an injective.* The dual
+$`D = \operatorname{Hom}_R(-, E)` of a projective right {lean}`A`-module is an injective left
+{lean}`A`-module, so $`D` carries the ideal of maps through projective right modules into the ideal
+of maps through injective left modules. -/
 theorem projectiveStableIdeal_op_le_comap_matlisDualOp :
     (ExactStructure.abelian (ModuleCat.{max u v} Aᵐᵒᵖ)).projectiveStableIdeal.op ≤
       (ExactStructure.abelian (ModuleCat.{max u v} A)).injectiveStableIdeal.comap
@@ -77,8 +80,9 @@ theorem projectiveStableIdeal_op_le_comap_matlisDualOp :
   · rw [← Functor.map_comp, ← op_comp, ← h]
     rfl
 
-/-- **The Matlis dual on stable categories**: `D = Hom_R(-, E)` as a functor from the opposite of
-right `A`-modules modulo projectives to left `A`-modules modulo injectives. -/
+/-- *The Matlis dual on stable categories*: $`D = \operatorname{Hom}_R(-, E)` as a functor from the
+opposite of right {lean}`A`-modules modulo projectives to left {lean}`A`-modules modulo injectives.
+-/
 def stableMatlisDualOp :
     ((ExactStructure.abelian (ModuleCat.{max u v} Aᵐᵒᵖ)).ProjectiveStableCategory)ᵒᵖ ⥤
       (ExactStructure.abelian (ModuleCat.{max u v} A)).InjectiveStableCategory :=
@@ -99,9 +103,9 @@ instance : (stableMatlisDualOp R E (A := A)).Additive := by
   unfold stableMatlisDualOp
   infer_instance
 
-/-- **The stable Matlis dual is the Matlis dual on representatives**: passing to right modules
+/-- *The stable Matlis dual is the Matlis dual on representatives*: passing to right modules
 modulo projectives and then applying the stable Matlis dual is naturally isomorphic to applying
-`D` and then passing to left modules modulo injectives. -/
+$`D` and then passing to left modules modulo injectives. -/
 def projectiveStableFunctorOpCompStableMatlisDualOpIso :
     (ExactStructure.abelian (ModuleCat.{max u v} Aᵐᵒᵖ)).projectiveStableFunctor.op ⋙
         stableMatlisDualOp R E ≅
@@ -113,7 +117,8 @@ def projectiveStableFunctorOpCompStableMatlisDualOpIso :
   exact Functor.isoWhiskerRight (eqToIso h).compInverseIso _ ≪≫
     eqToIso (MorphismIdeal.quotientFunctor_comp_map _ _ _ _)
 
-/-- On the class of a right module `N`, the stable Matlis dual is the class of `D N`. -/
+/-- On the class of a right module {lean}`N`, the stable Matlis dual is the class of $`D(N)` (that
+is, {lean}`(ModuleCat.matlisDualOp R E).obj (op N)`). -/
 def stableMatlisDualOpObjIso (N : ModuleCat.{max u v} Aᵐᵒᵖ) :
     (stableMatlisDualOp R E).obj
         (op ((ExactStructure.abelian (ModuleCat.{max u v} Aᵐᵒᵖ)).projectiveStableFunctor.obj N)) ≅
@@ -141,8 +146,8 @@ theorem projectiveStableFunctorOpCompStableMatlisDualOpIso_inv_app
       (stableMatlisDualOpObjIso R E N).inv :=
   (rfl)
 
-/-- **The stable Matlis dual of the class of a map is the class of its dual**, through
-`stableMatlisDualOpObjIso`. -/
+/-- *The stable Matlis dual of the class of a map is the class of its dual*, through
+{name}`stableMatlisDualOpObjIso`. -/
 @[simp, reassoc]
 theorem stableMatlisDualOp_map_projectiveStableFunctor_map {N N' : ModuleCat.{max u v} Aᵐᵒᵖ}
     (f : N ⟶ N') :

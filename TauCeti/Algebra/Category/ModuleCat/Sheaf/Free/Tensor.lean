@@ -8,15 +8,20 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 import Mathlib.CategoryTheory.Preadditive.Biproducts
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products with finite free sheaves of modules
 
-For a finite index type `I` and a sheaf of modules `M`, tensoring `M` with the free sheaf
-`free I` distributes over the finite biproduct decomposition `free I ≅ ⨁_I unit` because
-`tensorLeft M` preserves colimits (being a left adjoint). This gives the canonical isomorphism
-`(⨁_I M) ≅ M ⊗ free I` (`SheafOfModules.biproductConstIsoTensorFree`), together with its
-compatibility formulas on summand inclusions.
+For a finite index type $`I` and a sheaf of modules $`M`, tensoring $`M` with the free sheaf
+$`\operatorname{free}(I)` distributes over the finite biproduct decomposition
+$`\operatorname{free}(I) \cong \bigoplus_I \operatorname{unit}` because
+$`\operatorname{tensorLeft}(M)` preserves colimits (being a left adjoint). This gives the canonical
+isomorphism $`\left(\bigoplus_I M\right) \cong M \otimes \operatorname{free}(I)`
+({forward}`SheafOfModules.biproductConstIsoTensorFree`), together with its compatibility formulas on
+summand inclusions.
 -/
 
 public section
@@ -36,7 +41,7 @@ variable [J.HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
 variable [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable {R : Sheaf J CommRingCat.{u}}
 
-/-- A finite biproduct of copies of `M` is isomorphic to `M ⊗ free I`. -/
+/-- A finite biproduct of copies of {lean}`M` is isomorphic to {lean}`M ⊗ free I`. -/
 def _root_.SheafOfModules.biproductConstIsoTensorFree
     (M : _root_.SheafOfModules.{u} (ringCatSheaf R)) (I : Type u) [Finite I] :
     (⨁ fun _ : I ↦ M) ≅ M ⊗ free (R := ringCatSheaf R) I := by
@@ -52,8 +57,8 @@ def _root_.SheafOfModules.biproductConstIsoTensorFree
       (fun _ : I ↦ 𝟙_ (_root_.SheafOfModules.{u} (ringCatSheaf R)))).symm ≪≫
     whiskerLeftIso M (biproductIsoFree (R := R) I)
 
-/-- `biproductConstIsoTensorFree` sends the `i`-th summand inclusion to `M ◁ ιFree i`, up to the
-right unitor of `M`. -/
+/-- {name}`biproductConstIsoTensorFree` sends the {lean}`i`-th summand inclusion to
+{lean}`M ◁ ιFree i`, up to the right unitor of {lean}`M`. -/
 @[reassoc (attr := simp)]
 theorem _root_.SheafOfModules.biproduct_ι_biproductConstIsoTensorFree_hom
     (M : _root_.SheafOfModules.{u} (ringCatSheaf R)) {I : Type u} [Finite I] (i : I) :
@@ -72,8 +77,8 @@ theorem _root_.SheafOfModules.biproduct_ι_biproductConstIsoTensorFree_hom
   exact congrArg ((ρ_ M).inv ≫ ·)
     ((MonoidalCategory.whiskerLeft_comp M _ _).symm.trans (by simp))
 
-/-- The inverse of `biproductConstIsoTensorFree` sends `M ◁ ιFree i` to the `i`-th summand
-inclusion, up to the right unitor of `M`. -/
+/-- The inverse of {name}`biproductConstIsoTensorFree` sends {lean}`M ◁ ιFree i` to the {lean}`i`-th
+summand inclusion, up to the right unitor of {lean}`M`. -/
 @[reassoc (attr := simp)]
 theorem _root_.SheafOfModules.whiskerLeft_ιFree_biproductConstIsoTensorFree_inv
     (M : _root_.SheafOfModules.{u} (ringCatSheaf R)) {I : Type u} [Finite I] (i : I) :

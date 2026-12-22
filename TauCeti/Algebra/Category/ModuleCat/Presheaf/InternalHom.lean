@@ -10,52 +10,61 @@ public import TauCeti.Algebra.Category.ModuleCat.Presheaf.MonoidalClosed
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.TensorFreeYoneda
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the internal Hom of presheaves of modules
 
-Let `R` be a presheaf of commutative rings on a small category `C`, and let `M` and `N` be
-presheaves of `R`-modules. The internal Hom `𝓗om(M, N)` of presheaves of modules is only
+Let $`R` be a presheaf of commutative rings on a small category $`C`, and let $`M` and $`N` be
+presheaves of $`R`-modules. The internal Hom $`\mathcal{H}om(M, N)` of presheaves of modules is only
 characterized by the tensor--Hom adjunction (it is produced by the adjoint functor theorem in
-`TauCeti.PresheafOfModules.monoidalClosed`). This file computes its sections: a section of
-`𝓗om(M, N)` over `U` is a morphism of presheaves of modules `M|_U ⟶ N|_U` on the slice over `U`,
-where restriction to the slice is `PresheafOfModulesOfCommRing.pushforward₀ (Over.forget U) R`.
+{name}`TauCeti.PresheafOfModules.monoidalClosed`). This file computes its sections: a section of
+$`\mathcal{H}om(M, N)` over $`U` is a morphism of presheaves of modules $`M|_U \longrightarrow N|_U`
+on the slice over $`U`, where restriction to the slice is
+{name}`PresheafOfModulesOfCommRing.pushforward₀` along {name}`CategoryTheory.Over.forget` $`U` (for
+the ring $`R`).
 
-By Mathlib's `PresheafOfModules.freeYonedaEquiv`, a section over `U` is a morphism out of the
-free presheaf of modules `TauCeti.PresheafOfModules.freeYoneda R U` on the presheaf represented by
-`U`; by the tensor--Hom adjunction it is a morphism `M ⊗ freeYoneda R U ⟶ N`; and by the
-restriction--extension correspondence `TauCeti.PresheafOfModules.tensorFreeYonedaHomEquiv` these
-are the morphisms of restrictions. The identification is compatible with restriction along
-morphisms of `C` and natural in both arguments. This is the sectionwise description of the
-internal Hom which restriction and stalk comparisons of internal Homs of sheaves of modules rest
-on.
+By Mathlib's {name}`PresheafOfModules.freeYonedaEquiv`, a section over $`U` is a morphism out of the
+free presheaf of modules {name}`TauCeti.PresheafOfModules.freeYoneda` $`R` $`U` on the presheaf
+represented by $`U`; by the tensor--Hom adjunction it is a morphism
+$`M \otimes \operatorname{freeYoneda}(R, U) \longrightarrow N`; and by the restriction--extension
+correspondence {name}`TauCeti.PresheafOfModules.tensorFreeYonedaHomEquiv` these are the morphisms of
+restrictions. The identification is compatible with restriction along morphisms of $`C` and natural
+in both arguments. This is the sectionwise description of the internal Hom which restriction and
+stalk comparisons of internal Homs of sheaves of modules rest on.
 
 As a first application, restriction to a slice commutes with internal Hom. Restriction
-`pushforward₀ (Over.forget X) R` is a monoidal functor, so it has a canonical comparison
-`𝓗om(M, N)|_X ⟶ 𝓗om(M|_X, N|_X)` (`CategoryTheory.Functor.ihomComparison`). Over an object
-`Y` of the slice over `X`, both sides have sections identified with morphisms of restrictions:
-to the slice over `Y.left` of `C` on the left, and to the iterated slice over `Y` on the right.
-Under these identifications the comparison is restriction along Mathlib's iterated-slice
-equivalence `Over.iteratedSliceEquiv Y`, so it is bijective on sections, and the comparison is an
-isomorphism for every `M`, with no finiteness condition.
+{name}`PresheafOfModulesOfCommRing.pushforward₀` along {name}`CategoryTheory.Over.forget` $`X` (for
+the ring $`R`) is a monoidal functor, so it has a canonical comparison
+$`\mathcal{H}om(M, N)|_X \longrightarrow \mathcal{H}om(M|_X, N|_X)`
+({name}`CategoryTheory.Functor.ihomComparison`). Over an object $`Y` of the slice over $`X`, both
+sides have sections identified with morphisms of restrictions: to the slice of $`C` over the
+underlying object $`Y.\mathrm{left}` of $`Y` on the left, and to the iterated slice over $`Y` on
+the right. Under these identifications the
+comparison is restriction along Mathlib's iterated-slice equivalence
+{name}`CategoryTheory.Over.iteratedSliceEquiv` $`Y`, so it is bijective on sections, and the
+comparison is an isomorphism for every $`M`, with no finiteness condition.
 
 ## Main declarations
 
-* `TauCeti.PresheafOfModules.ihomObjEquiv`: the sections of `𝓗om(M, N)` over `U` are the
-  morphisms `M|_U ⟶ N|_U`, characterized by `TauCeti.PresheafOfModules.ihomObjEquiv_apply_app`
-  (a section acts by evaluation of its restrictions), compatible with restriction along
-  morphisms of `C` by `TauCeti.PresheafOfModules.ihomObjEquiv_map_app`, and natural in the target
-  and in the source by `TauCeti.PresheafOfModules.ihomObjEquiv_ihom_map_app` and
-  `TauCeti.PresheafOfModules.ihomObjEquiv_pre_app_app`;
-* `TauCeti.PresheafOfModules.ihomObjEquiv_ihomComparison_natTrans_app_app`: on sections, the
-  internal Hom comparison for restriction to a slice is restriction along the iterated-slice
+* {forward}`TauCeti.PresheafOfModules.ihomObjEquiv`: the sections of $`\mathcal{H}om(M, N)` over
+  $`U` are the morphisms $`M|_U \longrightarrow N|_U`, characterized by
+  {forward}`TauCeti.PresheafOfModules.ihomObjEquiv_apply_app` (a section acts by evaluation of its
+  restrictions), compatible with restriction along morphisms of $`C` by
+  {forward}`TauCeti.PresheafOfModules.ihomObjEquiv_map_app`, and natural in the target and in the
+  source by {forward}`TauCeti.PresheafOfModules.ihomObjEquiv_ihom_map_app` and
+  {forward}`TauCeti.PresheafOfModules.ihomObjEquiv_pre_app_app`;
+* {forward}`TauCeti.PresheafOfModules.ihomObjEquiv_ihomComparison_natTrans_app_app`: on sections,
+  the internal Hom comparison for restriction to a slice is restriction along the iterated-slice
   equivalence;
-* `TauCeti.PresheafOfModules.isIso_ihomComparison_pushforward₀_overForget`: restriction to a slice
-  commutes with internal Hom.
+* {forward}`TauCeti.PresheafOfModules.isIso_ihomComparison_pushforward₀_overForget`: restriction to
+  a slice commutes with internal Hom.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 1.15, for the
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 1.15, for the
   sectionwise description of sheaf Hom which this file establishes for the categorical internal
   Hom of presheaves of modules.
 -/
@@ -79,10 +88,11 @@ section Sections
 variable {C : Type u} [SmallCategory C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
 variable (U : C) (M N : PresheafOfModulesOfCommRing.{u} R)
 
-/-- The sections over `U` of the internal Hom `𝓗om(M, N)` are the morphisms of presheaves of
-modules `M|_U ⟶ N|_U` on the slice over `U`: a section corresponds to a morphism out of the free
-presheaf represented by `U`, hence, by the tensor--Hom adjunction, to a morphism out of
-`M ⊗ freeYoneda R U`, and these are the morphisms of restrictions. -/
+/-- The sections over {lean}`U` of the internal Hom $`\mathcal{H}om(M, N)` are the morphisms of
+presheaves of modules $`M|_U \longrightarrow N|_U` on the slice over {lean}`U`: a section
+corresponds to a morphism out of the free presheaf represented by {lean}`U`, hence, by the
+tensor--Hom adjunction, to a morphism out of {lean}`M ⊗ freeYoneda R U`, and these are the morphisms
+of restrictions. -/
 def ihomObjEquiv :
     ((ihom M).obj N).obj (op U) ≃
       ((pushforward₀ (Over.forget U) R).obj M ⟶ (pushforward₀ (Over.forget U) R).obj N) :=
@@ -90,8 +100,8 @@ def ihomObjEquiv :
     ((((ihom.adjunction M).homEquiv (freeYoneda R U) N).symm).trans
       (tensorFreeYonedaHomEquiv U M N))
 
-/-- The morphism of restrictions corresponding to a section of `𝓗om(M, N)` is obtained by
-uncurrying the corresponding morphism out of the free presheaf represented by `U` and
+/-- The morphism of restrictions corresponding to a section of $`\mathcal{H}om(M, N)` is obtained by
+uncurrying the corresponding morphism out of the free presheaf represented by {lean}`U` and
 restricting. -/
 theorem ihomObjEquiv_apply (s : ((ihom M).obj N).obj (op U)) :
     ihomObjEquiv U M N s =
@@ -100,8 +110,8 @@ theorem ihomObjEquiv_apply (s : ((ihom M).obj N).obj (op U)) :
     ((congrArg (tensorFreeYonedaHomEquiv U M N) (homEquiv_symm_apply_eq _)).trans
       (tensorFreeYonedaHomEquiv_apply U M N _)))
 
-/-- The section of `𝓗om(M, N)` corresponding to a morphism of restrictions is obtained by
-extending it to the tensor product with the free presheaf represented by `U` and currying. -/
+/-- The section of $`\mathcal{H}om(M, N)` corresponding to a morphism of restrictions is obtained by
+extending it to the tensor product with the free presheaf represented by {lean}`U` and currying. -/
 theorem ihomObjEquiv_symm_apply
     (φ : (pushforward₀ (Over.forget U) R).obj M ⟶ (pushforward₀ (Over.forget U) R).obj N) :
     (ihomObjEquiv U M N).symm φ = freeYonedaEquiv (curry (tensorFreeYonedaOfRestrict U M N φ)) :=
@@ -110,12 +120,13 @@ theorem ihomObjEquiv_symm_apply
       ((Equiv.symm_symm_apply _ _).trans ((homEquiv_apply_eq _).trans
         (congrArg (fun f ↦ curry f) (tensorFreeYonedaHomEquiv_symm_apply U M N φ)))))))
 
-/-- The morphism of restrictions corresponding to a section `s` of `𝓗om(M, N)` over `U` acts at
-`g : V ⟶ U` by evaluating the restriction of `s` along `g`.
+/-- The morphism of restrictions corresponding to a section {lean}`s` of $`\mathcal{H}om(M, N)` over
+{lean}`U` acts at $`g : V \longrightarrow U` by evaluating the restriction of {lean}`s` along
+{lean}`g`.
 
 This is not a simp lemma, for the same reason as
-`TauCeti.PresheafOfModules.restrictOfTensorFreeYoneda_app_apply`: simp rewrites the base ring of
-the component inside the implicit arguments of the coercion. -/
+{name}`TauCeti.PresheafOfModules.restrictOfTensorFreeYoneda_app_apply`: simp rewrites the base ring
+of the component inside the implicit arguments of the coercion. -/
 theorem ihomObjEquiv_apply_app (s : ((ihom M).obj N).obj (op U)) {V : C} (g : V ⟶ U)
     (m : M.obj (op V)) :
     (ihomObjEquiv U M N s).app' (op (Over.mk g)) m =
@@ -131,8 +142,8 @@ theorem ihomObjEquiv_apply_app (s : ((ihom M).obj N).obj (op U)) {V : C} (g : V 
       ((ihom.ev M).app N).app' (op V) (TensorProduct.tmul (R.obj (op V)) m x))
       (freeYonedaEquiv_symm_app_freeMk (P := (ihom M).obj N) s g))
 
-/-- Restricting a section of `𝓗om(M, N)` along `g : V ⟶ U` restricts the corresponding morphism
-of restrictions to the slice over `V`. -/
+/-- Restricting a section of $`\mathcal{H}om(M, N)` along $`g : V \longrightarrow U` restricts the
+corresponding morphism of restrictions to the slice over {lean}`V`. -/
 theorem ihomObjEquiv_map_app (s : ((ihom M).obj N).obj (op U)) {V : C} (g : V ⟶ U) {W : C}
     (h : W ⟶ V) (m : M.obj (op W)) :
     (ihomObjEquiv V M N (((ihom M).obj N).map g.op s)).app' (op (Over.mk h)) m =
@@ -143,8 +154,9 @@ theorem ihomObjEquiv_map_app (s : ((ihom M).obj N).obj (op U)) {V : C} (g : V �
     ((ihom.ev M).app N).app' (op W) (TensorProduct.tmul (R.obj (op W)) m x))
     (map_comp_apply ((ihom M).obj N) g.op h.op s).symm
 
-/-- The sections equivalence is natural in the target: applying `𝓗om(M, α)` to a section
-corresponds to postcomposing the morphism of restrictions with the restriction of `α`. -/
+/-- The sections equivalence is natural in the target: applying $`\mathcal{H}om(M, \alpha)` to a
+section corresponds to postcomposing the morphism of restrictions with the restriction of {lean}`α`.
+-/
 theorem ihomObjEquiv_ihom_map_app {N' : PresheafOfModulesOfCommRing.{u} R} (α : N ⟶ N')
     (s : ((ihom M).obj N).obj (op U)) :
     ihomObjEquiv U M N' (((ihom M).map α).app (op U) s) =
@@ -155,8 +167,9 @@ theorem ihomObjEquiv_ihom_map_app {N' : PresheafOfModulesOfCommRing.{u} R} (α :
     ((congrArg (fun f ↦ uncurry f) (freeYonedaEquiv_symm_comp s ((ihom M).map α)).symm).trans
       (uncurry_natural_right _ _))
 
-/-- The sections equivalence is natural in the source: applying `𝓗om(β, N)` to a section
-corresponds to precomposing the morphism of restrictions with the restriction of `β`. -/
+/-- The sections equivalence is natural in the source: applying $`\mathcal{H}om(\beta, N)` to a
+section corresponds to precomposing the morphism of restrictions with the restriction of {lean}`β`.
+-/
 theorem ihomObjEquiv_pre_app_app {M' : PresheafOfModulesOfCommRing.{u} R} (β : M' ⟶ M)
     (s : ((ihom M).obj N).obj (op U)) :
     ihomObjEquiv U M' N (((pre β).app N).app (op U) s) =
@@ -174,10 +187,11 @@ section Restriction
 variable {C : Type u} [SmallCategory C] {R : Cᵒᵖ ⥤ CommRingCat.{u}} (X : C)
 variable (M N : PresheafOfModulesOfCommRing.{u} R)
 
-/-- On sections over `Y`, the internal Hom comparison for restriction to the slice over `X` is
-restriction along the iterated-slice equivalence: a section of `𝓗om(M, N)` over `Y.left`,
-viewed as a morphism `M|_{Y.left} ⟶ N|_{Y.left}`, is sent to the section of
-`𝓗om(M|_X, N|_X)` over `Y` given by the same morphism on the iterated slice over `Y`. -/
+/-- On sections over {lean}`Y`, the internal Hom comparison for restriction to the slice over
+{lean}`X` is restriction along the iterated-slice equivalence: a section of $`\mathcal{H}om(M, N)`
+over {lean}`Y.left`, viewed as a morphism from the restriction of {lean}`M` to the restriction of
+{lean}`N` on the slice over {lean}`Y.left`, is sent to the section of $`\mathcal{H}om(M|_X, N|_X)`
+over {lean}`Y` given by the same morphism on the iterated slice over {lean}`Y`. -/
 theorem ihomObjEquiv_ihomComparison_natTrans_app_app (Y : Over X)
     (s : ((ihom M).obj N).obj (op Y.left)) :
     ihomObjEquiv Y ((pushforward₀ (Over.forget X) R).obj M)
@@ -256,8 +270,9 @@ private theorem bijective_ihomComparison_natTrans_app_app (Y : Over X) :
         ((ihomObjEquiv_ihomComparison_natTrans_app_app X M N Y _).trans
           ((congrArg fwd.map (Equiv.apply_symm_apply _ _)).trans (right_inv ψ)))⟩
 
-/-- Restriction to the slice over `X` commutes with internal Hom: the canonical comparison
-`𝓗om(M, N)|_X ⟶ 𝓗om(M|_X, N|_X)` is an isomorphism for every presheaf of modules `M`. -/
+/-- Restriction to the slice over {lean}`X` commutes with internal Hom: the canonical comparison
+$`\mathcal{H}om(M, N)|_X \longrightarrow \mathcal{H}om(M|_X, N|_X)` is an isomorphism for every
+presheaf of modules {lean}`M`. -/
 instance isIso_ihomComparison_pushforward₀_overForget :
     IsIso ((pushforward₀ (Over.forget X) R).ihomComparison M) := by
   rw [NatTrans.isIso_iff_isIso_app]

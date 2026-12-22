@@ -8,20 +8,27 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Stalk
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pushforward
 public import TauCeti.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps from stalks of presheaves of modules
 
-Mathlib endows the stalk of a presheaf of modules with a module structure over the stalk of
-its ring presheaf, without requiring commutativity. This file gives its linear universal property:
-compatible additive maps on sections that respect scalar multiplication by germs induce a linear
-map from the stalk. Over commutative coefficients, `germSemilinear` bundles the germ map of
-sections as a map semilinear along the ring germ map, and `stalkMapCommRing` is the stalk map of a
+Mathlib endows the stalk of a presheaf of modules with a module structure over the stalk of its ring
+presheaf, without requiring commutativity. This file gives its linear universal property: compatible
+additive maps on sections that respect scalar multiplication by germs induce a linear map from the
+stalk. Over commutative coefficients,
+{forward (full := PresheafOfModules.germSemilinear)}`germSemilinear` bundles the germ map of
+sections as a map semilinear along the ring germ map, and
+{forward (full := PresheafOfModules.stalkMapCommRing)}`stalkMapCommRing` is the stalk map of a
 morphism, linear over the commutative-ring stalk. As a function it is the stalk map of the
-underlying morphism of abelian presheaves (`coe_stalkMapCommRing`). It is functorial, so an
-isomorphism induces the linear stalk equivalence `stalkLinearEquivCommRing`.
-It also constructs the stalk map of a morphism defined on a neighborhood, for use with
-local morphisms such as sections of an internal Hom.
+underlying morphism of abelian presheaves
+({forward (full := PresheafOfModules.coe_stalkMapCommRing)}`coe_stalkMapCommRing`). It is
+functorial, so an isomorphism induces the linear stalk equivalence
+{forward (full := PresheafOfModules.stalkLinearEquivCommRing)}`stalkLinearEquivCommRing`. It also
+constructs the stalk map of a morphism defined on a neighborhood, for use with local morphisms such
+as sections of an internal Hom.
 -/
 
 public section

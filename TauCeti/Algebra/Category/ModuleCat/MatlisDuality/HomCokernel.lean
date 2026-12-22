@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.ModuleCat.MatlisDuality.FiniteLength
 public import TauCeti.CategoryTheory.Linear.HomCokernel.Basic
 import TauCeti.LinearAlgebra.LinearMap.Range
 
+set_option doc.verso true
+
 /-!
 # Matlis duality on Hom cokernels
 
@@ -33,9 +35,10 @@ variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
   (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 
 include hE in
-/-- Dualizing morphisms identifies the cokernel of precomposition with `f` and the
-cokernel of postcomposition with its Matlis dual, when the target `B` has finite length over `R`,
-`E` is injective, and `Hom_R(R/𝔪, E)` has length one for every maximal ideal `𝔪`. -/
+/-- Dualizing morphisms identifies the cokernel of precomposition with {lean}`f` and the cokernel of
+postcomposition with its Matlis dual, when the target {lean}`B` has finite length over {lean}`R`,
+{lean}`E` is injective, and $`\operatorname{Hom}_R(R/\mathfrak{m}, E)` has length one for every
+maximal ideal $`\mathfrak{m}`. -/
 noncomputable def matlisDualOpHomCokernelEquiv {X Y B : ModuleCat.{max v w} Aᵐᵒᵖ}
     (hB : IsFiniteLength R B) (f : X ⟶ Y) :
     HomCokernel R f B ≃ₗ[R]

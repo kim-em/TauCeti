@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FiniteLength.Isomorphism
 
+set_option doc.verso true
+
 /-!
 # Recovering isomorphisms from the projective stable category
 
@@ -17,12 +19,12 @@ sums of non-projective indecomposables. This lets stable inverse comparisons rec
 after projective summands have been excluded.
 
 This is the case of
-`CategoryTheory.Functor.isIso_map_iff_of_isFiniteLength_of_reflects_isZero_retract` for the
+{name}`CategoryTheory.Functor.isIso_map_iff_of_isFiniteLength_of_reflects_isZero_retract` for the
 projective stable functor, which sends exactly the projective modules to zero.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -39,8 +41,8 @@ variable {A : Type u} [Ring A]
 local notation "S" =>
   ExactStructure.projectiveStableFunctor (ExactStructure.abelian (ModuleCat A))
 
-/-- A retract killed by the projective stable functor is projective, hence zero when `M` has no
-nonzero projective retract. -/
+/-- A retract killed by the projective stable functor is projective, hence zero when {lean}`M` has
+no nonzero projective retract. -/
 private theorem isZero_of_retract_of_isZero_projectiveStableFunctor_obj {M : ModuleCat.{v} A}
     (hP : ∀ {P : ModuleCat.{v} A}, Retract P M → Projective P → IsZero P)
     {K : ModuleCat.{v} A} (r : Retract K M) (hK : IsZero ((S).obj K)) : IsZero K :=

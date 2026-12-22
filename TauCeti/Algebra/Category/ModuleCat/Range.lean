@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranges of morphisms of modules followed by an isomorphism or an injection
 
-Following a morphism of modules `f : L ⟶ M` by an isomorphism `e : M ≅ N` transports its range
-along `e`: an element `x` of `N` lies in the range of `f ≫ e.hom` exactly when `e.inv x` lies in
-the range of `f` (`ModuleCat.mem_range_comp_iso_hom`).
+Following a morphism of modules $`f : L \longrightarrow M` by an isomorphism $`e : M \cong N`
+transports its range along $`e`: an element $`x` of $`N` lies in the range of $`f \gg e` exactly
+when $`e^{-1}(x)` lies in the range of $`f` ({forward}`ModuleCat.mem_range_comp_iso_hom`).
 
-Following it by an injective morphism `g : M ⟶ N` identifies `M` with the range `S` of `g` and the
-range of `f` with the range `T` of `f ≫ g`, so the cokernel of `f` is the quotient of `S` by `T`,
-seen inside `S` (`ModuleCat.cokernelIsoQuotientOfInjective`); it sends the class of `x : M` to the
-class of `g x` (`ModuleCat.cokernel_π_cokernelIsoQuotientOfInjective_hom`). This computes a graded
-piece `F_{p+1} / F_p` of a filtration given by subobjects of a module `N` as a quotient of
-submodules of `N`.
+Following it by an injective morphism $`g : M \longrightarrow N` identifies $`M` with the range $`S`
+of $`g` and the range of $`f` with the range $`T` of $`f \gg g`, so the cokernel of $`f` is the
+quotient of $`S` by $`T`, seen inside $`S` ({forward}`ModuleCat.cokernelIsoQuotientOfInjective`); it
+sends the class of $`x : M` to the class of $`g(x)`
+({forward}`ModuleCat.cokernel_π_cokernelIsoQuotientOfInjective_hom`). This computes a graded piece
+$`F_{p+1} / F_p` of a filtration given by subobjects of a module $`N` as a quotient of submodules of
+$`N`.
 -/
 
 public section
@@ -32,17 +36,18 @@ namespace ModuleCat
 
 variable {R : Type u} [Ring R] {L M N : ModuleCat.{v} R}
 
-/-- An element `x` lies in the range of a morphism followed by an isomorphism `e` exactly when
-`e.inv x` lies in the range of the morphism. -/
+/-- An element {lean}`x` lies in the range of a morphism followed by an isomorphism {lean}`e`
+exactly when {lean}`e.inv x` lies in the range of the morphism. -/
 theorem mem_range_comp_iso_hom (f : L ⟶ M) (e : M ≅ N) (x : N) :
     x ∈ LinearMap.range (f ≫ e.hom).hom ↔ e.inv.hom x ∈ LinearMap.range f.hom := by
   rw [hom_comp, LinearMap.range_comp]
   exact Submodule.mem_map_equiv (p := LinearMap.range f.hom) (e := e.toLinearEquiv)
 
-/-- **The cokernel of a morphism into a module embedded in another.** If `g : M ⟶ N` is injective,
-the cokernel of `f : L ⟶ M` is the quotient of the range `S` of `g` by the range `T` of `f ≫ g`,
-seen inside `S`: `g` identifies `M` with `S`, carrying the range of `f` onto `T`. The ranges are
-given as `S` and `T` together with equations, for flexibility. -/
+/-- *The cokernel of a morphism into a module embedded in another.* If $`g : M \longrightarrow N` is
+injective, the cokernel of $`f : L \longrightarrow M` is the quotient of the range {lean}`S` of
+{lean}`g` by the range {lean}`T` of $`f \gg g`, seen inside {lean}`S`: {lean}`g` identifies
+{lean}`M` with {lean}`S`, carrying the range of {lean}`f` onto {lean}`T`. The ranges are given as
+{lean}`S` and {lean}`T` together with equations, for flexibility. -/
 noncomputable def cokernelIsoQuotientOfInjective (f : L ⟶ M) (g : M ⟶ N)
     (hg : Function.Injective g.hom) {S T : Submodule R N} (hS : LinearMap.range g.hom = S)
     (hT : LinearMap.range (f ≫ g).hom = T) :
@@ -56,8 +61,8 @@ noncomputable def cokernelIsoQuotientOfInjective (f : L ⟶ M) (g : M ⟶ N)
       refine exists_congr fun x ↦ ?_
       rw [LinearEquiv.eq_symm_apply, ← Subtype.coe_inj, LinearEquiv.ofInjective_apply])).toModuleIso
 
-/-- The isomorphism `cokernelIsoQuotientOfInjective` sends the class of `x : M` in the cokernel of
-`f` to the class of `g x`, seen in the range `S` of `g`. -/
+/-- The isomorphism {name}`cokernelIsoQuotientOfInjective` sends the class of $`x : M` in the
+cokernel of {lean}`f` to the class of $`g(x)`, seen in the range {lean}`S` of {lean}`g`. -/
 @[reassoc (attr := simp)]
 theorem cokernel_π_cokernelIsoQuotientOfInjective_hom (f : L ⟶ M) (g : M ⟶ N)
     (hg : Function.Injective g.hom) {S T : Submodule R N} (hS : LinearMap.range g.hom = S)
@@ -75,8 +80,8 @@ theorem cokernel_π_cokernelIsoQuotientOfInjective_hom (f : L ⟶ M) (g : M ⟶ 
   exact congrArg _ (Subtype.ext ((LinearEquiv.ofInjective_apply _ _).trans
     (LinearMap.codRestrict_apply _ _ _).symm))
 
-/-- The inverse of `cokernelIsoQuotientOfInjective` sends the class of `g x`, seen in the range `S`
-of `g`, to the class of `x : M` in the cokernel of `f`. -/
+/-- The inverse of {name}`cokernelIsoQuotientOfInjective` sends the class of $`g(x)`, seen in the
+range {lean}`S` of {lean}`g`, to the class of $`x : M` in the cokernel of {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem codRestrict_mkQ_cokernelIsoQuotientOfInjective_inv (f : L ⟶ M) (g : M ⟶ N)
     (hg : Function.Injective g.hom) {S T : Submodule R N} (hS : LinearMap.range g.hom = S)

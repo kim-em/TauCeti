@@ -12,13 +12,16 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Stalk
 public import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullback commutes with exterior powers on ringed spaces
 
-On each stalk, the canonical exterior-power pullback comparison is the scalar-extension
-equivalence for exterior powers along the map of ring stalks. Thus the comparison is an
-isomorphism in every degree for every sheaf of modules. The identification uses
-`SheafOfModules.exteriorPowerStalkEquiv` and `TauCeti.SheafOfModules.pullbackStalkEquiv`.
+On each stalk, the canonical exterior-power pullback comparison is the scalar-extension equivalence
+for exterior powers along the map of ring stalks. Thus the comparison is an isomorphism in every
+degree for every sheaf of modules. The identification uses
+{name}`SheafOfModules.exteriorPowerStalkEquiv` and
+{name}`TauCeti.SheafOfModules.pullbackStalkEquiv`.
 
 ## References
 

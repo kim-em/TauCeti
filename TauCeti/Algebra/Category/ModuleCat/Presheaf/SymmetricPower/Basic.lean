@@ -8,37 +8,48 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers of presheaves of modules
 
-Let `R` be a presheaf of commutative rings on a category `C`. For a presheaf of `R`-modules `M`
-and `n : ℕ`, the `n`-th symmetric power of `M` is the presheaf of modules whose sections over `X`
-are the symmetric power `(M.obj X).symmetricPower n` (`ModuleCat.symmetricPower`, the degree-`n`
-part of the symmetric algebra of `M.obj X`), and whose restriction along `f : X ⟶ Y` sends a
-product `m₁ ⋯ mₙ` to `M.map f m₁ ⋯ M.map f mₙ`. The restriction maps are induced by the
-semilinear restriction maps of `M` through `SymmetricAlgebra.mapₛₗ`. This is the presheaf-level
-input to symmetric powers of sheaves of modules, which are obtained by sheafification. As for
-Mathlib's monoidal structure on these presheaves of modules
-(`PresheafOfModulesOfCommRing.monoidalCategoryStruct`), modules are taken in the universe of the
-rings.
+Let $`R` be a presheaf of commutative rings on a category $`C`. For a presheaf of $`R`-modules $`M`
+and $`n : \mathbb{N}`, the $`n`-th symmetric power of $`M` is the presheaf of modules whose sections
+over $`X` are the symmetric power $`\operatorname{Sym}^n(M(X))` ({name}`ModuleCat.symmetricPower`,
+the degree-$`n` part of the symmetric algebra of $`M(X)`), and whose restriction along
+$`f : X \longrightarrow Y` sends a product $`m_1 \cdots m_n` to $`M(f)(m_1) \cdots M(f)(m_n)`. The
+restriction maps are induced by the semilinear restriction maps of $`M` through
+{name}`SymmetricAlgebra.mapₛₗ`. This is the presheaf-level input to symmetric powers of sheaves of
+modules, which are obtained by sheafification. As for Mathlib's monoidal structure on these
+presheaves of modules ({name}`PresheafOfModulesOfCommRing.monoidalCategoryStruct`), modules are
+taken in the universe of the rings.
 
 ## Main declarations
 
-* `PresheafOfModulesOfCommRing.symmetricPower n` is the `n`-th symmetric power, as an
-  endofunctor of presheaves of `R`-modules; `symmetricPower_obj_obj`,
-  `coe_symmetricPower_obj_map_apply` and `symmetricPower_map_app` compute its sections,
-  restriction maps and action on morphisms;
-* `PresheafOfModulesOfCommRing.symmetricPowerZeroIso` identifies the zeroth symmetric power
-  with the constant functor at the unit presheaf of modules `R`;
-* `PresheafOfModulesOfCommRing.symmetricPowerOneIso` identifies the first symmetric power
+* {forward}`PresheafOfModulesOfCommRing.symmetricPower` $`n` is the $`n`-th symmetric power, as an
+  endofunctor of presheaves of $`R`-modules;
+  {forward (full := PresheafOfModulesOfCommRing.symmetricPower_obj_obj)}`symmetricPower_obj_obj`,
+  {forward (full := PresheafOfModulesOfCommRing.coe_symmetricPower_obj_map_apply)}`coe_symmetricPower_obj_map_apply`
+  and {forward (full := PresheafOfModulesOfCommRing.symmetricPower_map_app)}`symmetricPower_map_app`
+  compute its sections, restriction maps and action on morphisms;
+* {forward}`PresheafOfModulesOfCommRing.symmetricPowerZeroIso` identifies the zeroth symmetric power
+  with the constant functor at the unit presheaf of modules $`R`;
+* {forward}`PresheafOfModulesOfCommRing.symmetricPowerOneIso` identifies the first symmetric power
   with the identity functor;
-* `PresheafOfModulesOfCommRing.symmetricPowerMul` is the multiplication
-  `Symⁱ M ⊗ Symʲ M ⟶ Symⁱ⁺ʲ M`, computed sectionwise by `ModuleCat.symmetricPower.mul`; with
-  the unit `R ⟶ Sym⁰ M` given by `symmetricPowerZeroIso` it satisfies the graded associativity,
-  commutativity and unit laws `symmetricPowerMul_assoc`, `symmetricPowerMul_comm`,
-  `symmetricPowerMul_one_mul` and `symmetricPowerMul_mul_one`, and it is an epimorphism
-  (`PresheafOfModulesOfCommRing.epi_symmetricPowerMul`).
+* {forward}`PresheafOfModulesOfCommRing.symmetricPowerMul` is the multiplication
+  $`\operatorname{Sym}^i M \otimes \operatorname{Sym}^j M \longrightarrow \operatorname{Sym}^{i+j} M`,
+  computed sectionwise by {name}`ModuleCat.symmetricPower.mul`; with the unit
+  $`R \longrightarrow \operatorname{Sym}^0 M` given by
+  {forward (full := PresheafOfModulesOfCommRing.symmetricPowerZeroIso)}`symmetricPowerZeroIso` it
+  satisfies the graded associativity, commutativity and unit laws
+  {forward (full := PresheafOfModulesOfCommRing.symmetricPowerMul_assoc)}`symmetricPowerMul_assoc`,
+  {forward (full := PresheafOfModulesOfCommRing.symmetricPowerMul_comm)}`symmetricPowerMul_comm`,
+  {forward (full := PresheafOfModulesOfCommRing.symmetricPowerMul_one_mul)}`symmetricPowerMul_one_mul`
+  and
+  {forward (full := PresheafOfModulesOfCommRing.symmetricPowerMul_mul_one)}`symmetricPowerMul_mul_one`,
+  and it is an epimorphism ({forward}`PresheafOfModulesOfCommRing.epi_symmetricPowerMul`).
 -/
 
 public section
@@ -55,8 +66,8 @@ open TauCeti.SymmetricAlgebra (homogeneousSubmoduleMapₛₗ)
 
 variable {C : Type v} [Category.{w} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
 
-/-- Auxiliary definition for `symmetricPower`: the restriction maps of the symmetric power of a
-presheaf of modules, induced on degree-`n` parts of symmetric algebras by the semilinear
+/-- Auxiliary definition for {forward}`symmetricPower`: the restriction maps of the symmetric power
+of a presheaf of modules, induced on degree-{lean}`n` parts of symmetric algebras by the semilinear
 restriction map of the presheaf. -/
 def symmetricPowerObjMap (M : PresheafOfModulesOfCommRing.{u} R) (n : ℕ) {X Y : Cᵒᵖ}
     (f : X ⟶ Y) :
@@ -74,7 +85,8 @@ lemma coe_symmetricPowerObjMap_apply (M : PresheafOfModulesOfCommRing.{u} R) (n 
         (M.map f)) x.val :=
   TauCeti.SymmetricAlgebra.coe_homogeneousSubmoduleMapₛₗ_apply _ n x
 
-/-- Auxiliary definition for `symmetricPower`: the symmetric power of a presheaf of modules. -/
+/-- Auxiliary definition for {forward}`symmetricPower`: the symmetric power of a presheaf of
+modules. -/
 @[expose]
 def symmetricPowerObj (M : PresheafOfModulesOfCommRing.{u} R) (n : ℕ) :
     PresheafOfModulesOfCommRing.{u} R :=
@@ -125,9 +137,9 @@ lemma symmetricPowerObjMap_naturality {M N : PresheafOfModulesOfCommRing.{u} R} 
         ((congrArg _ (ModuleCat.symmetricPower.coe_map_apply _ n x).symm).trans
           (coe_symmetricPowerObjMap_apply N n f _).symm))
 
-/-- The `n`-th symmetric power of presheaves of modules over a presheaf of commutative rings,
-computed sectionwise: its sections over `X` are `(M.obj X).symmetricPower n`, and its restriction
-maps send a product `m₁ ⋯ mₙ` to the product of the restrictions of the `mᵢ`. -/
+/-- The {lean}`n`-th symmetric power of presheaves of modules over a presheaf of commutative rings,
+computed sectionwise: its sections over $`X` are $`\operatorname{Sym}^n(M(X))`, and its restriction
+maps send a product $`m_1 \cdots m_n` to the product of the restrictions of the $`m_i`. -/
 @[expose]
 def symmetricPower (n : ℕ) :
     PresheafOfModulesOfCommRing.{u} R ⥤ PresheafOfModulesOfCommRing.{u} R where
@@ -142,14 +154,14 @@ def symmetricPower (n : ℕ) :
     ext X : 1
     exact (ModuleCat.symmetricPower.functor _ n).map_comp (φ.app' X) (ψ.app' X)
 
-/-- The sections of the symmetric power over `X` are the symmetric power of the sections. -/
+/-- The sections of the symmetric power over {lean}`X` are the symmetric power of the sections. -/
 lemma symmetricPower_obj_obj (n : ℕ) (M : PresheafOfModulesOfCommRing.{u} R) (X : Cᵒᵖ) :
     ((symmetricPower n).obj M).obj X = (M.obj X).symmetricPower n :=
   rfl
 
 /-- The restriction maps of the symmetric power are computed in the symmetric algebra by the
 ring homomorphism induced by the restriction map of the presheaf, which sends the generator of
-`m` to the generator of its restriction (`SymmetricAlgebra.mapₛₗ_ι`). -/
+$`m` to the generator of its restriction ({name}`SymmetricAlgebra.mapₛₗ_ι`). -/
 @[simp]
 lemma coe_symmetricPower_obj_map_apply (n : ℕ) (M : PresheafOfModulesOfCommRing.{u} R)
     {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : (M.obj X).symmetricPower n) :
@@ -166,8 +178,8 @@ lemma symmetricPower_map_app (n : ℕ) {M N : PresheafOfModulesOfCommRing.{u} R}
   rfl
 
 variable (R) in
-/-- The zeroth symmetric power of a presheaf of `R`-modules is the unit presheaf of modules `R`,
-naturally; on sections it is `ModuleCat.symmetricPower.iso₀`. -/
+/-- The zeroth symmetric power of a presheaf of {lean}`R`-modules is the unit presheaf of modules
+{lean}`R`, naturally; on sections it is {name}`ModuleCat.symmetricPower.iso₀`. -/
 def symmetricPowerZeroIso :
     symmetricPower (R := R) 0 ≅ (Functor.const _).obj (PresheafOfModulesOfCommRing.unit R) :=
   NatIso.ofComponents
@@ -199,8 +211,8 @@ lemma symmetricPowerZeroIso_inv_app_app (M : PresheafOfModulesOfCommRing.{u} R) 
   (rfl)
 
 variable (R) in
-/-- The first symmetric power of a presheaf of `R`-modules is the presheaf of modules itself,
-naturally; on sections it is `ModuleCat.symmetricPower.iso₁`. -/
+/-- The first symmetric power of a presheaf of {lean}`R`-modules is the presheaf of modules itself,
+naturally; on sections it is {name}`ModuleCat.symmetricPower.iso₁`. -/
 def symmetricPowerOneIso : symmetricPower (R := R) 1 ≅ 𝟭 _ :=
   NatIso.ofComponents
     (fun M ↦ PresheafOfModulesOfCommRing.isoMk
@@ -232,8 +244,10 @@ section Mul
 
 open MonoidalCategory
 
-/-- The multiplication `Symⁱ M ⊗ Symʲ M ⟶ Symⁱ⁺ʲ M` of symmetric powers of a presheaf of
-modules, given on sections over `X` by the product in the symmetric algebra of `M.obj X`. -/
+/-- The multiplication
+$`\operatorname{Sym}^i M \otimes \operatorname{Sym}^j M \longrightarrow \operatorname{Sym}^{i+j} M`
+of symmetric powers of a presheaf of modules, given on sections over $`X` by the product in the
+symmetric algebra of $`M(X)`. -/
 def symmetricPowerMul (M : PresheafOfModulesOfCommRing.{u} R) (i j : ℕ) :
     (symmetricPower i).obj M ⊗ (symmetricPower j).obj M ⟶ (symmetricPower (i + j)).obj M :=
   PresheafOfModulesOfCommRing.homMk (fun X ↦ ModuleCat.symmetricPower.mul (M.obj X) i j)
@@ -254,7 +268,7 @@ lemma symmetricPowerMul_app (M : PresheafOfModulesOfCommRing.{u} R) (i j : ℕ) 
   (rfl)
 
 /-- The multiplication of symmetric powers of a presheaf of modules is an epimorphism, since it
-is surjective on sections (`ModuleCat.symmetricPower.mul_surjective`). -/
+is surjective on sections ({name}`ModuleCat.symmetricPower.mul_surjective`). -/
 instance epi_symmetricPowerMul (M : PresheafOfModulesOfCommRing.{u} R) (i j : ℕ) :
     Epi (symmetricPowerMul M i j) :=
   PresheafOfModules.epi_of_surjective fun X ↦ ModuleCat.symmetricPower.mul_surjective (M.obj X) i j
@@ -279,7 +293,7 @@ lemma symmetricPowerMul_naturality {M N : PresheafOfModulesOfCommRing.{u} R} (φ
   exact ModuleCat.symmetricPower.mul_naturality (φ.app' X) i j
 
 /-- The multiplication of symmetric powers of a presheaf of modules is associative, up to the
-identification of the degrees `i + (j + k)` and `i + j + k`. -/
+identification of the degrees $`i + (j + k)` and $`i + j + k`. -/
 @[reassoc]
 lemma symmetricPowerMul_assoc (M : PresheafOfModulesOfCommRing.{u} R) (i j k : ℕ) :
     (symmetricPowerMul M i j ▷ (symmetricPower k).obj M) ≫ symmetricPowerMul M (i + j) k =
@@ -293,7 +307,7 @@ lemma symmetricPowerMul_assoc (M : PresheafOfModulesOfCommRing.{u} R) (i j k : �
   exact ModuleCat.symmetricPower.mul_assoc (M.obj X) i j k
 
 /-- The multiplication of symmetric powers of a presheaf of modules is commutative, up to the
-identification of the degrees `i + j` and `j + i`. -/
+identification of the degrees $`i + j` and $`j + i`. -/
 @[reassoc]
 lemma symmetricPowerMul_comm (M : PresheafOfModulesOfCommRing.{u} R) (i j : ℕ) :
     (β_ ((symmetricPower i).obj M) ((symmetricPower j).obj M)).hom ≫ symmetricPowerMul M j i =
@@ -304,8 +318,8 @@ lemma symmetricPowerMul_comm (M : PresheafOfModulesOfCommRing.{u} R) (i j : ℕ)
   rw [eqToHom_symmetricPower_app M (add_comm i j)]
   exact ModuleCat.symmetricPower.mul_comm (M.obj X) i j
 
-/-- The unit `R ⟶ Sym⁰ M` is a left identity for the multiplication of symmetric powers, up to
-the identification of the degrees `0 + n` and `n`. -/
+/-- The unit $`R \longrightarrow \operatorname{Sym}^0 M` is a left identity for the multiplication
+of symmetric powers, up to the identification of the degrees $`0 + n` and {lean}`n`. -/
 @[reassoc]
 lemma symmetricPowerMul_one_mul (M : PresheafOfModulesOfCommRing.{u} R) (n : ℕ) :
     ((symmetricPowerZeroIso R).inv.app M ▷ (symmetricPower n).obj M) ≫
@@ -318,8 +332,8 @@ lemma symmetricPowerMul_one_mul (M : PresheafOfModulesOfCommRing.{u} R) (n : ℕ
   rw [eqToHom_symmetricPower_app M (zero_add n).symm]
   exact ModuleCat.symmetricPower.one_mul (M.obj X) n
 
-/-- The unit `R ⟶ Sym⁰ M` is a right identity for the multiplication of symmetric powers, up to
-the identification of the degrees `n + 0` and `n`. -/
+/-- The unit $`R \longrightarrow \operatorname{Sym}^0 M` is a right identity for the multiplication
+of symmetric powers, up to the identification of the degrees $`n + 0` and {lean}`n`. -/
 @[reassoc]
 lemma symmetricPowerMul_mul_one (M : PresheafOfModulesOfCommRing.{u} R) (n : ℕ) :
     ((symmetricPower n).obj M ◁ (symmetricPowerZeroIso R).inv.app M) ≫

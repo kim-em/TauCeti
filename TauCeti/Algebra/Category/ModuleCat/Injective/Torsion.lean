@@ -10,22 +10,27 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.Algebra.Module.Injective.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion and divisibility of injective modules
 
-For an ideal `I` of a commutative ring `R` and an injective object `E` of `ModuleCat R`,
-`Submodule.torsionBySet R E I` is injective in `ModuleCat (R ⧸ I)`
-(`ModuleCat.injective_torsionBySet_of_injective`, `ModuleCat.injective_torsionBy_of_injective`).
-When `R` is small relative to the module universe, `E` is divisible by every `x ∈ nonZeroDivisors R`
-(`ModuleCat.surjective_smul_of_injective`), so `E ⧸ (x) • ⊤` vanishes
-(`ModuleCat.isZero_quotient_smul_top_of_injective`).
+For an ideal $`I` of a commutative ring $`R` and an injective object $`E` of
+$`\operatorname{ModuleCat}(R)`, the $`I`-torsion submodule of $`E`
+({name}`Submodule.torsionBySet`) is injective in {name}`ModuleCat` of $`R / I` (for $`R` and $`I`)
+({forward}`ModuleCat.injective_torsionBySet_of_injective`,
+{forward}`ModuleCat.injective_torsionBy_of_injective`). When $`R` is small relative to the module
+universe, $`E` is divisible by every $`x \in \operatorname{nonZeroDivisors}(R)`
+({forward}`ModuleCat.surjective_smul_of_injective`), so $`E / (x) \cdot \top` vanishes
+({forward}`ModuleCat.isZero_quotient_smul_top_of_injective`).
 
 ## References
 
-* D. Rees, *A theorem of homological algebra*, Proc. Cambridge Philos. Soc. **52** (1956), 605–610.
-* H. Matsumura, *Commutative Ring Theory*, Section 18, Lemma 2 preceding Theorem 18.2.
-* W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, Section 3.1, Lemma 3.1.16.
+* D. Rees, _A theorem of homological algebra_, Proc. Cambridge Philos. Soc. *52* (1956), 605–610.
+* H. Matsumura, _Commutative Ring Theory_, Section 18, Lemma 2 preceding Theorem 18.2.
+* W. Bruns and J. Herzog, _Cohen–Macaulay Rings_, Section 3.1, Lemma 3.1.16.
 -/
 
 public section
@@ -38,8 +43,8 @@ namespace ModuleCat
 
 variable {R : Type u} [CommRing R]
 
-/-- For an ideal `I` of `R` and an injective `R`-module `E`, the `I`-torsion submodule of `E` is an
-injective `R ⧸ I`-module. -/
+/-- For an ideal {lean}`I` of {lean}`R` and an injective {lean}`R`-module {lean}`E`, the
+{lean}`I`-torsion submodule of {lean}`E` is an injective $`R / I`-module. -/
 theorem injective_torsionBySet_of_injective (I : Ideal R) (E : ModuleCat.{v} R) [Injective E] :
     Injective (of (R ⧸ I) (Submodule.torsionBySet R E I)) where
   factors {Y₁ Y₂} f g _ := by
@@ -65,8 +70,8 @@ theorem injective_torsionBySet_of_injective (I : Ideal R) (E : ModuleCat.{v} R) 
     refine ⟨F.preimage ψR, F.map_injective ?_⟩
     rw [F.map_comp, F.map_preimage, ← cancel_mono ι, Category.assoc, hψR, Injective.comp_factorThru]
 
-/-- For `x : R` and an injective `R`-module `E`, `Submodule.torsionBy R E x` is injective over
-`R ⧸ (x)`. -/
+/-- For $`x : R` and an injective {lean}`R`-module {lean}`E`, {lean}`Submodule.torsionBy R E x` is
+injective over $`R / (x)`. -/
 theorem injective_torsionBy_of_injective (x : R) (E : ModuleCat.{v} R) [Injective E] :
     Injective (of (R ⧸ span {x}) (Submodule.torsionBy R E x)) :=
   Injective.of_iso (((LinearEquiv.ofEq _ _
@@ -75,7 +80,7 @@ theorem injective_torsionBy_of_injective (x : R) (E : ModuleCat.{v} R) [Injectiv
 
 variable [Small.{v} R]
 
-/-- An injective `R`-module is divisible by every nonzerodivisor `x` of `R`. -/
+/-- An injective {lean}`R`-module is divisible by every nonzerodivisor {lean}`x` of {lean}`R`. -/
 theorem surjective_smul_of_injective {x : R} (hx : x ∈ nonZeroDivisors R)
     (E : ModuleCat.{v} R) [Injective E] : Function.Surjective (fun y : E ↦ x • y) := fun y ↦ by
   have : Module.Injective R E := Module.injective_module_of_injective_object R E
@@ -84,7 +89,8 @@ theorem surjective_smul_of_injective {x : R} (hx : x ∈ nonZeroDivisors R)
       rw [smul_eq_mul] at hs; rw [mem_nonZeroDivisors_iff_right.mp hx s hs, zero_smul]
   exact ⟨f 1, by dsimp only; rw [← f.map_smul, smul_eq_mul, mul_one, hf]⟩
 
-/-- Reducing an injective `R`-module modulo a nonzerodivisor `x` yields the zero module. -/
+/-- Reducing an injective {lean}`R`-module modulo a nonzerodivisor {lean}`x` yields the zero module.
+-/
 theorem isZero_quotient_smul_top_of_injective {x : R} (hx : x ∈ nonZeroDivisors R)
     (E : ModuleCat.{v} R) [Injective E] :
     Limits.IsZero (of (R ⧸ span {x}) (E ⧸ span {x} • (⊤ : Submodule R E))) := by

@@ -17,60 +17,77 @@ import Mathlib.CategoryTheory.Abelian.Subcategory
 import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.AdicCompletion.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical Matlis duality over the completion
 
-Let `R` be a commutative Noetherian local ring with maximal ideal `𝔪`, residue field `κ`, and
-`𝔪`-adic completion `R̂`, and let `ι : κ →ₗ[R] E` be an injective envelope of `κ` with
-`E : Type v`. Without any universe-smallness hypothesis on `R`, the canonical `R̂`-module
-structure on `E` gives contravariant additive functors that preserve finite limits:
+Let $`R` be a commutative Noetherian local ring with maximal ideal $`\mathfrak{m}`, residue field
+$`\kappa`, and $`\mathfrak{m}`-adic completion $`\hat{R}`, and let $`\iota : \kappa \to E`, an
+$`R`-linear map, be an injective envelope of $`\kappa` with {forward_lean}`(E : Type v)`. Without
+any universe-smallness hypothesis on $`R`, the canonical $`\hat{R}`-module structure on $`E` gives
+contravariant additive functors that preserve finite limits:
 
-* `TauCeti.IsInjectiveEnvelope.matlisDualAdicCompletion : (ModuleCat R)ᵒᵖ ⥤ ModuleCat R̂`
-  (`M ↦ Hom_R(M, E)`), and
-* `TauCeti.IsInjectiveEnvelope.matlisDualOfAdicCompletion : (ModuleCat R̂)ᵒᵖ ⥤ ModuleCat R`
-  (`N ↦ Hom_{R̂}(N, E)`).
+* {forward}`TauCeti.IsInjectiveEnvelope.matlisDualAdicCompletion`, a functor
+  $`(\mathrm{ModuleCat}\,R)^{\mathrm{op}} \to \mathrm{ModuleCat}\,\hat{R}`
+  ($`M \mapsto \operatorname{Hom}_R(M, E)`), and
+* {forward}`TauCeti.IsInjectiveEnvelope.matlisDualOfAdicCompletion`, a functor
+  $`(\mathrm{ModuleCat}\,\hat{R})^{\mathrm{op}} \to \mathrm{ModuleCat}\,R`
+  ($`N \mapsto \operatorname{Hom}_{\hat{R}}(N, E)`).
 
-When `[Small.{v} R]` holds, `E` is an injective `R`-module and (with its canonical `R̂`-action)
-also an injective `R̂`-module (`TauCeti.IsInjectiveEnvelope.adicCompletion`), so both Matlis dual
-functors also preserve finite colimits and homology (`CategoryTheory.Functor.PreservesHomology`),
-turning every short exact sequence into a short exact sequence
-(`TauCeti.IsInjectiveEnvelope.shortExact_map_matlisDualAdicCompletion` and
-`TauCeti.IsInjectiveEnvelope.shortExact_map_matlisDualOfAdicCompletion`).
+When {forward_lean}`[Small.{v} R]` holds, $`E` is an injective $`R`-module and (with its canonical
+$`\hat{R}`-action) also an injective $`\hat{R}`-module
+({name}`TauCeti.IsInjectiveEnvelope.adicCompletion`), so both Matlis dual functors also preserve
+finite colimits and homology ({name}`CategoryTheory.Functor.PreservesHomology`), turning every short
+exact sequence into a short exact sequence
+({forward}`TauCeti.IsInjectiveEnvelope.shortExact_map_matlisDualAdicCompletion` and
+{forward}`TauCeti.IsInjectiveEnvelope.shortExact_map_matlisDualOfAdicCompletion`).
 
-Under `[Small.{v} R]`, restricting to Artinian `R`-modules and finitely generated `R̂`-modules
-yields the exact Matlis anti-equivalence `TauCeti.IsInjectiveEnvelope.adicCompletionMatlisDuality`
-between `(CategoryTheory.isArtinianObject (C := ModuleCat R)).FullSubcategoryᵒᵖ` and
-`FGModuleCat R̂`, whose inverse unit (unopped) and inverse counit components are evaluation, with
-transport-free linear identifications `adicCompletionMatlisDualityFunctorObjEquiv` and
-`adicCompletionMatlisDualityInverseObjEquiv` on the functor objects. By Mathlib's generic
-exact-equivalence transport (`CategoryTheory.ShortComplex.ShortExact.map_of_exact`,
-`CategoryTheory.ShortExact.shortExact_map_iff`), both functors of the equivalence preserve and
+Under {forward_lean}`[Small.{v} R]`, restricting to Artinian $`R`-modules and finitely generated
+$`\hat{R}`-modules yields the exact Matlis anti-equivalence
+{forward}`TauCeti.IsInjectiveEnvelope.adicCompletionMatlisDuality` between the opposite of the
+{name}`CategoryTheory.ObjectProperty.FullSubcategory` of {name}`CategoryTheory.isArtinianObject`
+objects in {name}`ModuleCat` $`R` and {name}`FGModuleCat` over $`\hat{R}`, whose inverse unit
+(unopped) and inverse counit components are evaluation, with transport-free linear identifications
+{forward (full := TauCeti.IsInjectiveEnvelope.adicCompletionMatlisDualityFunctorObjEquiv)}`adicCompletionMatlisDualityFunctorObjEquiv`
+and
+{forward (full := TauCeti.IsInjectiveEnvelope.adicCompletionMatlisDualityInverseObjEquiv)}`adicCompletionMatlisDualityInverseObjEquiv`
+on the functor objects. By Mathlib's generic exact-equivalence transport
+({name}`CategoryTheory.ShortComplex.ShortExact.map_of_exact`,
+{name}`CategoryTheory.ShortExact.shortExact_map_iff`), both functors of the equivalence preserve and
 reflect short exact sequences.
 
 ## Main definitions
 
-* `TauCeti.IsInjectiveEnvelope.matlisDualAdicCompletion`: the contravariant Matlis dual functor
-  `Hom_R(-, E)` from `ModuleCat R` to `ModuleCat R̂` (does not require `[Small.{v} R]`).
-* `TauCeti.IsInjectiveEnvelope.matlisDualOfAdicCompletion`: the contravariant Matlis dual functor
-  `Hom_{R̂}(-, E)` from `ModuleCat R̂` to `ModuleCat R` (does not require `[Small.{v} R]`).
-* `TauCeti.IsInjectiveEnvelope.adicCompletionMatlisDuality`: assuming `[Small.{v} R]`, the
-  contravariant equivalence between Artinian `R`-modules and finitely generated `R̂`-modules.
+* {forward}`TauCeti.IsInjectiveEnvelope.matlisDualAdicCompletion`: the contravariant Matlis dual
+  functor $`\operatorname{Hom}_R(-, E)` from {name}`ModuleCat` $`R` to {name}`ModuleCat` $`\hat{R}`
+  (does not require {forward_lean}`[Small.{v} R]`).
+* {forward}`TauCeti.IsInjectiveEnvelope.matlisDualOfAdicCompletion`: the contravariant Matlis dual
+  functor $`\operatorname{Hom}_{\hat{R}}(-, E)` from {name}`ModuleCat` $`\hat{R}` to
+  {name}`ModuleCat` $`R` (does not require {forward_lean}`[Small.{v} R]`).
+* {forward}`TauCeti.IsInjectiveEnvelope.adicCompletionMatlisDuality`: assuming
+  {forward_lean}`[Small.{v} R]`, the contravariant equivalence between Artinian $`R`-modules and
+  finitely generated $`\hat{R}`-modules.
 
 ## Main results
 
-Assuming `[Small.{v} R]` for `E : Type v`:
+Assuming {forward_lean}`[Small.{v} R]` for {forward_lean}`(E : Type v)`:
 
-* `PreservesFiniteColimits` and `CategoryTheory.Functor.PreservesHomology` instances for both
-  `matlisDualAdicCompletion` and `matlisDualOfAdicCompletion`.
-* `TauCeti.IsInjectiveEnvelope.shortExact_map_matlisDualAdicCompletion` and
-  `TauCeti.IsInjectiveEnvelope.shortExact_map_matlisDualOfAdicCompletion`: both Matlis dual
+* {name}`CategoryTheory.Limits.PreservesFiniteColimits` and
+  {name}`CategoryTheory.Functor.PreservesHomology` instances for both
+  {forward (full := TauCeti.IsInjectiveEnvelope.matlisDualAdicCompletion)}`matlisDualAdicCompletion`
+  and
+  {forward (full := TauCeti.IsInjectiveEnvelope.matlisDualOfAdicCompletion)}`matlisDualOfAdicCompletion`.
+* {forward}`TauCeti.IsInjectiveEnvelope.shortExact_map_matlisDualAdicCompletion` and
+  {forward}`TauCeti.IsInjectiveEnvelope.shortExact_map_matlisDualOfAdicCompletion`: both Matlis dual
   functors reverse short exact sequences of modules.
 
 ## References
 
 * The Stacks Project, Remark 47.7.9, Tag 0EGL.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Theorem 3.2.13.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Theorem 3.2.13.
 -/
 
 public section
@@ -91,25 +108,28 @@ include hι
 
 section Functors
 
-/-- The contravariant Matlis dual functor `Hom_R(-, E)` from `ModuleCat R` to `ModuleCat R̂`. -/
+/-- The contravariant Matlis dual functor $`\operatorname{Hom}_R(-, E)` from {lean}`ModuleCat R` to
+{name}`ModuleCat` $`\hat{R}`. -/
 def matlisDualAdicCompletion :
     (ModuleCat.{w} R)ᵒᵖ ⥤ ModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R) :=
   letI := AdicCompletion.torsionModule hι.mem_primaryComponent
   ModuleCat.lcompFunctor R (_root_.AdicCompletion (maximalIdeal R) R) E
 
-/-- The Matlis dual `Hom_R(M, E)` of a bundled `R`-module `M`, as a bundled `R̂`-module via the
-canonical completion action on `E`, realized as `hι.matlisDualAdicCompletion.obj (op M)`. -/
+/-- The Matlis dual $`\operatorname{Hom}_R(M, E)` of a bundled {lean}`R`-module {lean}`M`, as a
+bundled $`\hat{R}`-module via the canonical completion action on {lean}`E`, realized as
+{lean}`hι.matlisDualAdicCompletion.obj (op M)`. -/
 abbrev matlisDualAdicCompletionObj (M : ModuleCat.{w} R) :
     ModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R) :=
   hι.matlisDualAdicCompletion.obj (op M)
 
-/-- Precomposition along an `R`-linear morphism `M ⟶ M'` induces an `R̂`-linear morphism between
-their Matlis duals. -/
+/-- Precomposition along an {lean}`R`-linear morphism $`M \longrightarrow M'` induces an
+$`\hat{R}`-linear morphism between their Matlis duals. -/
 abbrev matlisDualAdicCompletionMap {M M' : ModuleCat.{w} R} (g : M ⟶ M') :
     hι.matlisDualAdicCompletionObj M' ⟶ hι.matlisDualAdicCompletionObj M :=
   hι.matlisDualAdicCompletion.map g.op
 
-/-- The underlying `R̂`-module of `hι.matlisDualAdicCompletion.obj (op M)` is `M →ₗ[R] E`. -/
+/-- The underlying $`\hat{R}`-module of {lean}`hι.matlisDualAdicCompletion.obj (op M)` is
+{lean}`M →ₗ[R] E`. -/
 def matlisDualAdicCompletionObjEquiv (M : ModuleCat.{w} R) :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
     hι.matlisDualAdicCompletion.obj (op M) ≃ₗ[_root_.AdicCompletion (maximalIdeal R) R]
@@ -162,29 +182,29 @@ instance :
   dsimp only [matlisDualAdicCompletion]
   infer_instance
 
-/-- The contravariant Matlis dual functor `Hom_{R̂}(-, E)` from `ModuleCat R̂` to
-`ModuleCat R`. -/
+/-- The contravariant Matlis dual functor $`\operatorname{Hom}_{\hat{R}}(-, E)` from
+{name}`ModuleCat` $`\hat{R}` to {lean}`ModuleCat R`. -/
 def matlisDualOfAdicCompletion :
     (ModuleCat.{w} (_root_.AdicCompletion (maximalIdeal R) R))ᵒᵖ ⥤ ModuleCat.{max v w} R :=
   letI := AdicCompletion.torsionModule hι.mem_primaryComponent
   ModuleCat.lcompFunctor (_root_.AdicCompletion (maximalIdeal R) R) R E
 
-/-- The Matlis dual `Hom_{R̂}(N, E)` of a bundled `R̂`-module `N`, as a bundled `R`-module,
-realized as `hι.matlisDualOfAdicCompletion.obj (op N)`. -/
+/-- The Matlis dual $`\operatorname{Hom}_{\hat{R}}(N, E)` of a bundled $`\hat{R}`-module {lean}`N`,
+as a bundled {lean}`R`-module, realized as {lean}`hι.matlisDualOfAdicCompletion.obj (op N)`. -/
 abbrev matlisDualOfAdicCompletionObj
     (N : ModuleCat.{w} (_root_.AdicCompletion (maximalIdeal R) R)) :
     ModuleCat.{max v w} R :=
   hι.matlisDualOfAdicCompletion.obj (op N)
 
-/-- Precomposition along an `R̂`-linear morphism `N ⟶ N'` induces an `R`-linear morphism between
-their Matlis duals. -/
+/-- Precomposition along an $`\hat{R}`-linear morphism $`N \longrightarrow N'` induces an
+{lean}`R`-linear morphism between their Matlis duals. -/
 abbrev matlisDualOfAdicCompletionMap
     {N N' : ModuleCat.{w} (_root_.AdicCompletion (maximalIdeal R) R)} (g : N ⟶ N') :
     hι.matlisDualOfAdicCompletionObj N' ⟶ hι.matlisDualOfAdicCompletionObj N :=
   hι.matlisDualOfAdicCompletion.map g.op
 
-/-- The underlying `R`-module of `hι.matlisDualOfAdicCompletion.obj (op N)` is
-`N →ₗ[R̂] E`. -/
+/-- The underlying {lean}`R`-module of {lean}`hι.matlisDualOfAdicCompletion.obj (op N)` is
+the module of $`\hat{R}`-linear maps from $`N` to $`E`. -/
 def matlisDualOfAdicCompletionObjEquiv
     (N : ModuleCat.{w} (_root_.AdicCompletion (maximalIdeal R) R)) :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -277,16 +297,16 @@ instance :
         ModuleCat.{max v w} R).PreservesHomology :=
   inferInstance
 
-/-- **Exactness of `Hom_R(-, E)`**: assuming `[Small.{v} R]` for `E : Type v`, applying
-`matlisDualAdicCompletion` reverses every short exact sequence of `R`-modules into a short exact
-sequence of `R̂`-modules. -/
+/-- *Exactness of $`\operatorname{Hom}_R(-, E)`*: assuming {lean}`[Small.{v} R]` for
+{lean}`E : Type v`, applying {name}`matlisDualAdicCompletion` reverses every short exact sequence of
+{lean}`R`-modules into a short exact sequence of $`\hat{R}`-modules. -/
 theorem shortExact_map_matlisDualAdicCompletion {S : ShortComplex (ModuleCat.{w} R)}
     (hS : S.ShortExact) : (S.op.map hι.matlisDualAdicCompletion).ShortExact :=
   hS.op.map_of_exact hι.matlisDualAdicCompletion
 
-/-- **Exactness of `Hom_{R̂}(-, E)`**: assuming `[Small.{v} R]` for `E : Type v`, applying
-`matlisDualOfAdicCompletion` reverses every short exact sequence of `R̂`-modules into a short exact
-sequence of `R`-modules. -/
+/-- *Exactness of $`\operatorname{Hom}_{\hat{R}}(-, E)`*: assuming {lean}`[Small.{v} R]` for
+{lean}`E : Type v`, applying {name}`matlisDualOfAdicCompletion` reverses every short exact sequence
+of $`\hat{R}`-modules into a short exact sequence of {lean}`R`-modules. -/
 theorem shortExact_map_matlisDualOfAdicCompletion
     {T : ShortComplex (ModuleCat.{w} (_root_.AdicCompletion (maximalIdeal R) R))}
     (hT : T.ShortExact) :
@@ -301,8 +321,8 @@ section EvalIso
 
 variable [Small.{v} R]
 
-/-- General Matlis biduality for a bundled Artinian `R`-module `M`, as an isomorphism
-`M ≅ Hom_{R̂}(Hom_R(M, E), E)`. -/
+/-- General Matlis biduality for a bundled Artinian {lean}`R`-module {lean}`M`, as an isomorphism
+$`M \cong \operatorname{Hom}_{\hat{R}}(\operatorname{Hom}_R(M, E), E)`. -/
 def evalIsoAdicCompletionOfIsArtinian (M : ModuleCat.{max v w} R) (hM : IsArtinian R M) :
     M ≅ hι.matlisDualOfAdicCompletionObj (hι.matlisDualAdicCompletionObj M) :=
   letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -322,8 +342,8 @@ theorem evalIsoAdicCompletionOfIsArtinian_hom_apply (M : ModuleCat.{max v w} R)
     (hι.evalEquivAdicCompletionOfIsArtinian M)
     (hι.evalEquivAdicCompletionOfIsArtinian_apply_apply M) m f
 
-/-- General Matlis biduality for a bundled finitely generated `R̂`-module `N`, as an isomorphism
-`N ≅ Hom_R(Hom_{R̂}(N, E), E)`. -/
+/-- General Matlis biduality for a bundled finitely generated $`\hat{R}`-module {lean}`N`, as an
+isomorphism $`N \cong \operatorname{Hom}_R(\operatorname{Hom}_{\hat{R}}(N, E), E)`. -/
 def evalIsoOfFiniteAdicCompletion
     (N : ModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R))
     (hN : Module.Finite (_root_.AdicCompletion (maximalIdeal R) R) N) :
@@ -346,7 +366,7 @@ theorem evalIsoOfFiniteAdicCompletion_hom_apply
     (hι.evalEquivOfFiniteAdicCompletion N)
     (hι.evalEquivOfFiniteAdicCompletion_apply_apply N) x f
 
-/-- `evalIsoAdicCompletionOfIsArtinian` is natural in `M`. -/
+/-- {name}`evalIsoAdicCompletionOfIsArtinian` is natural in {lean}`M`. -/
 theorem evalIsoAdicCompletionOfIsArtinian_hom_naturality {M M' : ModuleCat.{max v w} R}
     (g : M ⟶ M') (hM : IsArtinian R M) (hM' : IsArtinian R M') :
     g ≫ (hι.evalIsoAdicCompletionOfIsArtinian M' hM').hom =
@@ -362,7 +382,7 @@ theorem evalIsoAdicCompletionOfIsArtinian_hom_naturality {M M' : ModuleCat.{max 
     (hι.evalEquivAdicCompletionOfIsArtinian M')
     (hι.evalEquivAdicCompletionOfIsArtinian_apply_apply M')
 
-/-- `evalIsoOfFiniteAdicCompletion` is natural in `N`. -/
+/-- {name}`evalIsoOfFiniteAdicCompletion` is natural in {lean}`N`. -/
 theorem evalIsoOfFiniteAdicCompletion_hom_naturality
     {N N' : ModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R)} (g : N ⟶ N')
     (hN : Module.Finite (_root_.AdicCompletion (maximalIdeal R) R) N)
@@ -380,8 +400,8 @@ theorem evalIsoOfFiniteAdicCompletion_hom_naturality
     (hι.evalEquivOfFiniteAdicCompletion N')
     (hι.evalEquivOfFiniteAdicCompletion_apply_apply N')
 
-/-- Triangle identity: evaluation on `Hom_R(M, E)` is precomposition with the inverse of
-evaluation on `M`. -/
+/-- Triangle identity: evaluation on $`\operatorname{Hom}_R(M, E)` is precomposition with the
+inverse of evaluation on {lean}`M`. -/
 theorem evalIsoOfFiniteAdicCompletion_matlisDualAdicCompletionObj_hom
     (M : ModuleCat.{max v w} R) (hM : IsArtinian R M)
     (hM' : Module.Finite (_root_.AdicCompletion (maximalIdeal R) R)
@@ -425,11 +445,13 @@ private theorem evalIsoOfFiniteAdicCompletion_fullSubcategory_naturality
   hι.evalIsoOfFiniteAdicCompletion_hom_naturality g
     ((ModuleCat.isFG_iff _).mp hY) ((ModuleCat.isFG_iff _).mp hY')
 
-/-- **General Matlis duality over the completion**: assuming `[Small.{v} R]` for `E : Type v`,
-`Hom_R(-, E)` and `Hom_{R̂}(-, E)` form a contravariant equivalence between Artinian `R`-modules
-and finitely generated `R̂`-modules, whose inverse unit component on the Artinian side (unopped,
-`(hι.adicCompletionMatlisDuality.unitIso.inv.app M).unop`) and inverse counit component on the
-finite side (`hι.adicCompletionMatlisDuality.counitIso.inv.app N`) are evaluation. -/
+/-- *General Matlis duality over the completion*: assuming {lean}`[Small.{v} R]` for
+{lean}`E : Type v`, $`\operatorname{Hom}_R(-, E)` and $`\operatorname{Hom}_{\hat{R}}(-, E)` form a
+contravariant equivalence between Artinian {lean}`R`-modules and finitely generated
+$`\hat{R}`-modules, whose inverse unit component on the Artinian side (unopped,
+{lean}`fun M => (hι.adicCompletionMatlisDuality.unitIso.inv.app M).unop`) and inverse counit
+component on the finite side ({lean}`fun N => hι.adicCompletionMatlisDuality.counitIso.inv.app N`)
+are evaluation. -/
 def adicCompletionMatlisDuality :
     (isArtinianObject (C := ModuleCat.{max v w} R)).FullSubcategoryᵒᵖ ≌
       FGModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R) :=
@@ -467,8 +489,8 @@ def adicCompletionMatlisDuality :
       exact hι.evalIsoOfFiniteAdicCompletion_matlisDualAdicCompletionObj_hom M
         ((ModuleCat.isArtinianObject_iff _).mp hM) hM')
 
-/-- The underlying `R̂`-module of `hι.adicCompletionMatlisDuality.functor.obj M` is
-`M.unop.obj →ₗ[R] E`. -/
+/-- The underlying $`\hat{R}`-module of {lean}`hι.adicCompletionMatlisDuality.functor.obj M` is
+{lean}`M.unop.obj →ₗ[R] E`. -/
 def adicCompletionMatlisDualityFunctorObjEquiv
     (M : (isArtinianObject (C := ModuleCat.{max v w} R)).FullSubcategoryᵒᵖ) :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -477,8 +499,9 @@ def adicCompletionMatlisDualityFunctorObjEquiv
   letI := AdicCompletion.torsionModule hι.mem_primaryComponent
   hι.matlisDualAdicCompletionObjEquiv M.unop.obj
 
-/-- The underlying `R`-module of `(hι.adicCompletionMatlisDuality.inverse.obj N).unop.obj` is
-`N →ₗ[R̂] E`. -/
+/-- The underlying {lean}`R`-module of
+{lean}`(hι.adicCompletionMatlisDuality.inverse.obj N).unop.obj` is the module of $`\hat{R}`-linear
+maps from $`N` to $`E`. -/
 def adicCompletionMatlisDualityInverseObjEquiv
     (N : FGModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R)) :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -501,7 +524,7 @@ theorem adicCompletionMatlisDuality_inverse_obj_unop_obj
   dsimp only [adicCompletionMatlisDuality]
   exact ObjectProperty.antiEquivalence_inverse_obj_unop_obj N
 
-/-- Applying `adicCompletionMatlisDuality.functor` to a morphism acts as precomposition. -/
+/-- Applying {lean}`hι.adicCompletionMatlisDuality.functor` to a morphism acts as precomposition. -/
 @[simp]
 theorem adicCompletionMatlisDualityFunctorObjEquiv_map_apply
     {M M' : (isArtinianObject (C := ModuleCat.{max v w} R)).FullSubcategoryᵒᵖ} (g : M ⟶ M')
@@ -513,7 +536,7 @@ theorem adicCompletionMatlisDualityFunctorObjEquiv_map_apply
   rw [ObjectProperty.antiEquivalence_functor_map_hom]
   exact hι.matlisDualAdicCompletionObjEquiv_map_apply g.unop.hom φ x
 
-/-- Applying `adicCompletionMatlisDuality.inverse` to a morphism acts as precomposition. -/
+/-- Applying {lean}`hι.adicCompletionMatlisDuality.inverse` to a morphism acts as precomposition. -/
 @[simp]
 theorem adicCompletionMatlisDualityInverseObjEquiv_map_apply
     {N N' : FGModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R)} (g : N ⟶ N')
@@ -525,8 +548,8 @@ theorem adicCompletionMatlisDualityInverseObjEquiv_map_apply
   rw [ObjectProperty.antiEquivalence_inverse_map_unop_hom]
   exact hι.matlisDualOfAdicCompletionObjEquiv_map_apply g.hom φ x
 
-/-- The unop of the inverse of the unit of `adicCompletionMatlisDuality` is evaluation
-`M → Hom_{R̂}(Hom_R(M, E), E)`. -/
+/-- The unop of the inverse of the unit of {name}`adicCompletionMatlisDuality` is evaluation
+$`M \to \operatorname{Hom}_{\hat{R}}(\operatorname{Hom}_R(M, E), E)`. -/
 @[simp]
 theorem adicCompletionMatlisDuality_unitIso_inv_app_apply
     (M : (isArtinianObject (C := ModuleCat.{max v w} R)).FullSubcategoryᵒᵖ) (m : M.unop.obj)
@@ -544,7 +567,8 @@ theorem adicCompletionMatlisDuality_unitIso_inv_app_apply
   exact hι.evalIsoAdicCompletionOfIsArtinian_hom_apply M.unop.obj
     ((ModuleCat.isArtinianObject_iff _).mp M.unop.property) m f
 
-/-- The unop of the forward unit of `adicCompletionMatlisDuality` is the inverse of evaluation. -/
+/-- The unop of the forward unit of {name}`adicCompletionMatlisDuality` is the inverse of
+evaluation. -/
 @[simp]
 theorem adicCompletionMatlisDuality_unitIso_hom_app_apply
     (M : (isArtinianObject (C := ModuleCat.{max v w} R)).FullSubcategoryᵒᵖ)
@@ -566,8 +590,8 @@ theorem adicCompletionMatlisDuality_unitIso_hom_app_apply
     simp
   rw [hcomp]
 
-/-- The inverse of the counit of `adicCompletionMatlisDuality` is evaluation
-`N → Hom_R(Hom_{R̂}(N, E), E)`. -/
+/-- The inverse of the counit of {name}`adicCompletionMatlisDuality` is evaluation
+$`N \to \operatorname{Hom}_R(\operatorname{Hom}_{\hat{R}}(N, E), E)`. -/
 @[simp]
 theorem adicCompletionMatlisDuality_counitIso_inv_app_apply
     (N : FGModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R)) (x : N)
@@ -584,7 +608,7 @@ theorem adicCompletionMatlisDuality_counitIso_inv_app_apply
   rw [ObjectProperty.antiEquivalence_counitIso_inv_app_hom]
   exact hι.evalIsoOfFiniteAdicCompletion_hom_apply N.obj ((ModuleCat.isFG_iff _).mp N.property) x f
 
-/-- The forward counit of `adicCompletionMatlisDuality` is the inverse of evaluation. -/
+/-- The forward counit of {name}`adicCompletionMatlisDuality` is the inverse of evaluation. -/
 @[simp]
 theorem adicCompletionMatlisDuality_counitIso_hom_app_apply
     (N : FGModuleCat.{max v w} (_root_.AdicCompletion (maximalIdeal R) R))

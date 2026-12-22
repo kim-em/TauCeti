@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.TensorProduct.Stalk.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensor products commute with stalks
 
@@ -15,11 +17,12 @@ stalk comparison is a linear equivalence. Its inverse tensors representatives on
 neighborhood. Neither quasi-coherence nor finite presentation is needed. This is the local
 algebra calculation used to compare tensor products after changing the base ring at a point.
 
-The construction uses the germ universal property and the tensor universal property, following
-the usual proof that tensor products commute with filtered colimits. Mathlib's
-`TensorProduct.directLimitLeft` concerns a fixed scalar ring; here the scalar rings also vary.
-The forward map is `PresheafOfModules.tensorStalkComparison`, and its germ equation determines
-the equivalence. `TopCat.Presheaf.germ_eq` supplies independence of representatives.
+The construction uses the germ universal property and the tensor universal property, following the
+usual proof that tensor products commute with filtered colimits. Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.TensorProduct.DirectLimit")}`TensorProduct.directLimitLeft`
+concerns a fixed scalar ring; here the scalar rings also vary. The forward map is
+{name}`PresheafOfModules.tensorStalkComparison`, and its germ equation determines the equivalence.
+{name}`TopCat.Presheaf.germ_eq` supplies independence of representatives.
 -/
 
 public section

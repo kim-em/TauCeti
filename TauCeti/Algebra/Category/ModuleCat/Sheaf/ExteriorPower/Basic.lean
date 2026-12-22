@@ -8,41 +8,49 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Defs
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.ExteriorPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic exterior powers of sheaves of modules
 
-Given a site `(C, J)` carrying a sheaf of commutative rings `R` and `n : ℕ`, the `n`-th exterior
-power of a sheaf of `R`-modules `M` is obtained by taking sectionwise exterior powers
-`⋀[R(U)]^n M(U)` (`PresheafOfModulesOfCommRing.exteriorPower`) and sheafifying, exactly as
-the tensor product `TauCeti.SheafOfModules.tensorProduct` sheafifies sectionwise tensor products.
-On a scheme `X` this gives `SheafOfModules.exteriorPower X.sheaf n : X.Modules ⥤ X.Modules`, the
-exterior powers of `𝒪ₓ`-modules from which determinants of vector bundles are built.
+Given a site $`(C, J)` carrying a sheaf of commutative rings $`R` and $`n : \mathbb{N}`, the $`n`-th
+exterior power of a sheaf of $`R`-modules $`M` is obtained by taking sectionwise exterior powers
+$`\bigwedge^n_{R(U)} M(U)` ({name}`PresheafOfModulesOfCommRing.exteriorPower`) and sheafifying,
+exactly as the tensor product {name}`TauCeti.SheafOfModules.tensorProduct` sheafifies sectionwise
+tensor products. On a scheme $`X`, applying {forward}`SheafOfModules.exteriorPower` to the
+structure sheaf of $`X` and $`n` gives an endofunctor of the category of $`\mathcal{O}_X`-modules:
+the exterior powers of $`\mathcal{O}_x`-modules from which determinants of vector bundles are built.
 
 ## Main declarations
 
-* `SheafOfModules.exteriorPower R n` is the `n`-th exterior power, as an endofunctor of
-  sheaves of `R`-modules;
-* `SheafOfModules.exteriorPowerIso` and `SheafOfModules.exteriorPower_map` are its
+* {forward}`SheafOfModules.exteriorPower` $`R` $`n` is the $`n`-th exterior power, as an endofunctor
+  of sheaves of $`R`-modules;
+* {forward}`SheafOfModules.exteriorPowerIso` and {forward}`SheafOfModules.exteriorPower_map` are its
   defining identification with the sheafification of the sectionwise exterior power;
-* `SheafOfModules.exteriorPowerAlternatingMap` bundles local wedges as alternating maps;
-* `TauCeti.SheafOfModules.exteriorPowerDesc` descends restriction-compatible alternating maps,
-  with evaluation on local wedges given by `exteriorPowerDesc_mk`;
-* `SheafOfModules.exteriorPower_map_val_app_mk` computes the exterior power of a morphism on
-  sheafified wedges of sections;
-* `TauCeti.SheafOfModules.exteriorPower_hom_ext` checks equality of maps out of an exterior
+* {forward}`SheafOfModules.exteriorPowerAlternatingMap` bundles local wedges as alternating maps;
+* {forward}`TauCeti.SheafOfModules.exteriorPowerDesc` descends restriction-compatible alternating
+  maps, with evaluation on local wedges given by
+  {forward (full := TauCeti.SheafOfModules.exteriorPowerDesc_mk)}`exteriorPowerDesc_mk`;
+* {forward}`SheafOfModules.exteriorPower_map_val_app_mk` computes the exterior power of a morphism
+  on sheafified wedges of sections;
+* {forward}`TauCeti.SheafOfModules.exteriorPower_hom_ext` checks equality of maps out of an exterior
   power on sheafified wedges of local sections;
-* `SheafOfModules.exteriorPowerZeroIso` identifies `⋀⁰ M` with the structure sheaf;
-* `SheafOfModules.exteriorPowerOneIso` identifies `⋀¹ M` with `M`, and
-  `SheafOfModules.unit_comp_val_exteriorPowerOneIso_hom_app` computes it on the sheafification
-  map of the sectionwise first exterior power;
-* `SheafOfModules.presheafPushforwardExteriorPowerIso` identifies the exterior power of the
+* {forward}`SheafOfModules.exteriorPowerZeroIso` identifies $`\bigwedge^0 M` with the structure
+  sheaf;
+* {forward}`SheafOfModules.exteriorPowerOneIso` identifies $`\bigwedge^1 M` with $`M`, and
+  {forward}`SheafOfModules.unit_comp_val_exteriorPowerOneIso_hom_app` computes it on the
+  sheafification map of the sectionwise first exterior power;
+* {forward}`SheafOfModules.presheafPushforwardExteriorPowerIso` identifies the exterior power of the
   pushforward of a presheaf of modules with the pushforward of its exterior power;
-* `SheafOfModules.pushforwardExteriorPowerIso` identifies the pushforward of `⋀ⁿ M` along a
-  continuous and cocontinuous functor with the exterior power of the pushforward of `M`, and
-  `SheafOfModules.overExteriorPowerIso` specializes it to the restriction `(⋀ⁿ M)|_X ≅ ⋀ⁿ (M|_X)`
-  to a slice site; both are natural in `M` (`pushforwardExteriorPowerIso_hom_naturality`,
-  `overExteriorPowerIso_hom_naturality`).
+* {forward}`SheafOfModules.pushforwardExteriorPowerIso` identifies the pushforward of
+  $`\bigwedge^n M` along a continuous and cocontinuous functor with the exterior power of the
+  pushforward of $`M`, and {forward}`SheafOfModules.overExteriorPowerIso` specializes it to the
+  restriction $`(\bigwedge^n M)|_X \cong \bigwedge^n (M|_X)` to a slice site; both are natural in
+  $`M`
+  ({forward (full := SheafOfModules.pushforwardExteriorPowerIso_hom_naturality)}`pushforwardExteriorPowerIso_hom_naturality`,
+  {forward (full := SheafOfModules.overExteriorPowerIso_hom_naturality)}`overExteriorPowerIso_hom_naturality`).
 
 The restriction comparison lets local computations of exterior powers, such as those on the
 charts of a locally free sheaf, be carried out on the restriction to a covering object.
@@ -64,8 +72,8 @@ variable (R : Sheaf J CommRingCat.{u})
 
 namespace SheafOfModules
 
-/-- The `n`-th exterior power of sheaves of `R`-modules: the sectionwise exterior power of the
-underlying presheaf of modules, sheafified. -/
+/-- The {lean}`n`-th exterior power of sheaves of {lean}`R`-modules: the sectionwise exterior power
+of the underlying presheaf of modules, sheafified. -/
 def exteriorPower (n : ℕ) :
     SheafOfModules.{u} (ringCatSheaf R) ⥤ SheafOfModules.{u} (ringCatSheaf R) :=
   (SheafOfModules.forget (ringCatSheaf R)).comp
@@ -120,7 +128,7 @@ def exteriorPowerAlternatingMap (M : SheafOfModules.{u} (ringCatSheaf R)) (n : �
       ((PresheafOfModulesOfCommRing.exteriorPower n).obj M.val)).app U).hom).compAlternatingMap
         (ModuleCat.exteriorPower.mk (M := PresheafOfModulesOfCommRing.obj (R := R.obj) M.val U))
 
-/-- The alternating local wedge evaluates to `exteriorPowerMk`. -/
+/-- The alternating local wedge evaluates to {name}`exteriorPowerMk`. -/
 @[simp]
 theorem exteriorPowerAlternatingMap_apply (M : SheafOfModules.{u} (ringCatSheaf R)) (n : ℕ)
     (U : Cᵒᵖ) (m : Fin n → M.val.obj U) :
@@ -143,8 +151,9 @@ theorem exteriorPower_obj_map_mk (M : SheafOfModules.{u} (ringCatSheaf R)) {n : 
   exact (PresheafOfModules.naturality_apply ε f _).symm.trans
     (congrArg (ε.app V) (PresheafOfModulesOfCommRing.exteriorPower_obj_map_mk n M.val f m))
 
-/-- On sections over `X`, the exterior power of a morphism `φ` sends the sheafified wedge
-`m₁ ∧ ⋯ ∧ mₙ` to the sheafified wedge `φ m₁ ∧ ⋯ ∧ φ mₙ`. -/
+/-- On sections over {lean}`X`, the exterior power of a morphism {lean}`φ` sends the sheafified
+wedge $`m_1 \land \cdots \land m_n` to the sheafified wedge
+$`\varphi m_1 \land \cdots \land \varphi m_n`. -/
 @[simp]
 theorem exteriorPower_map_val_app_mk (n : ℕ) {M N : SheafOfModules.{u} (ringCatSheaf R)}
     (φ : M ⟶ N) (X : Cᵒᵖ) (m : Fin n → PresheafOfModulesOfCommRing.obj (R := R.obj) M.val X) :
@@ -199,9 +208,9 @@ def exteriorPowerOneIso : exteriorPower R 1 ≅ 𝟭 _ :=
       exact ((PresheafOfModules.sheafification (𝟙 (ringCatSheaf R).obj)).map_comp_assoc _ _ _).trans
         (congrArg _ (TauCeti.SheafOfModules.sheafificationIso_hom_naturality φ)))
 
-/-- On components, `exteriorPowerZeroIso` is the sheafification of the presheaf-level
-identification `PresheafOfModulesOfCommRing.exteriorPowerZeroIso`, followed by the identification of
-the sheafified unit with the structure sheaf. -/
+/-- On components, {name}`exteriorPowerZeroIso` is the sheafification of the presheaf-level
+identification {name}`PresheafOfModulesOfCommRing.exteriorPowerZeroIso`, followed by the
+identification of the sheafified unit with the structure sheaf. -/
 @[simp, reassoc]
 theorem exteriorPowerZeroIso_hom_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (exteriorPowerZeroIso R).hom.app M =
@@ -224,9 +233,9 @@ theorem exteriorPowerZeroIso_inv_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
       (exteriorPowerIso 0 M).inv :=
   (rfl)
 
-/-- On components, `exteriorPowerOneIso` is the sheafification of the presheaf-level
-identification `PresheafOfModulesOfCommRing.exteriorPowerOneIso`, followed by the counit
-`TauCeti.SheafOfModules.sheafificationIso`. -/
+/-- On components, {name}`exteriorPowerOneIso` is the sheafification of the presheaf-level
+identification {name}`PresheafOfModulesOfCommRing.exteriorPowerOneIso`, followed by the counit
+{name}`TauCeti.SheafOfModules.sheafificationIso`. -/
 @[simp, reassoc]
 theorem exteriorPowerOneIso_hom_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (exteriorPowerOneIso R).hom.app M =
@@ -236,8 +245,9 @@ theorem exteriorPowerOneIso_hom_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
         (TauCeti.SheafOfModules.sheafificationIso (ringCatSheaf R) M).hom :=
   (rfl)
 
-/-- On the sheafification map of the sectionwise first exterior power of `M`, the identification
-`⋀¹ M ≅ M` is the sectionwise identification `PresheafOfModulesOfCommRing.exteriorPowerOneIso`. -/
+/-- On the sheafification map of the sectionwise first exterior power of {lean}`M`, the
+identification $`\bigwedge^1 M \cong M` is the sectionwise identification
+{name}`PresheafOfModulesOfCommRing.exteriorPowerOneIso`. -/
 theorem unit_comp_val_exteriorPowerOneIso_hom_app (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (PresheafOfModules.sheafificationAdjunction (𝟙 (ringCatSheaf R).obj)).unit.app
         ((PresheafOfModulesOfCommRing.exteriorPower (R := R.obj) 1).obj M.val) ≫
@@ -272,8 +282,8 @@ omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrp
   [F.IsCocontinuous K J] [HasWeakSheafify K AddCommGrpCat.{u}]
   [K.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- Exterior powers of presheaves of modules commute with the pushforward of presheaves of modules
-underlying `pushforwardModule F R`: over `X`, both sides have sections `⋀[R(F X)]^n M(F X)` and
-the same restriction maps. -/
+underlying $`\operatorname{pushforwardModule}(F, R)`: over $`X`, both sides have sections
+$`\bigwedge^n_{R(F(X))} M(F(X))` and the same restriction maps. -/
 def presheafPushforwardExteriorPowerIso (n : ℕ) :
     PresheafOfModulesOfCommRing.exteriorPower (R := R.obj) n ⋙
         (PresheafOfModules.pushforward (F := F)
@@ -303,7 +313,8 @@ def presheafPushforwardExteriorPowerIso (n : ℕ) :
 omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [F.IsCocontinuous K J] [HasWeakSheafify K AddCommGrpCat.{u}]
   [K.WEqualsLocallyBijective AddCommGrpCat.{u}] in
-/-- On sections, `presheafPushforwardExteriorPowerIso` is the identity of `⋀[R(F X)]^n M(F X)`. -/
+/-- On sections, {name}`presheafPushforwardExteriorPowerIso` is the identity of
+$`\bigwedge^n_{R(F(X))} M(F(X))`. -/
 @[simp]
 theorem presheafPushforwardExteriorPowerIso_hom_app_app (n : ℕ)
     (M : PresheafOfModules.{u} (ringCatSheaf R).obj) (X : Dᵒᵖ) :
@@ -313,16 +324,16 @@ theorem presheafPushforwardExteriorPowerIso_hom_app_app (n : ℕ)
 omit [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [F.IsCocontinuous K J] [HasWeakSheafify K AddCommGrpCat.{u}]
   [K.WEqualsLocallyBijective AddCommGrpCat.{u}] in
-/-- On sections, the inverse of `presheafPushforwardExteriorPowerIso` is the identity of
-`⋀[R(F X)]^n M(F X)`. -/
+/-- On sections, the inverse of {name}`presheafPushforwardExteriorPowerIso` is the identity of
+$`\bigwedge^n_{R(F(X))} M(F(X))`. -/
 @[simp]
 theorem presheafPushforwardExteriorPowerIso_inv_app_app (n : ℕ)
     (M : PresheafOfModules.{u} (ringCatSheaf R).obj) (X : Dᵒᵖ) :
     ((presheafPushforwardExteriorPowerIso (K := K) F n).inv.app M).app X = 𝟙 _ :=
   (rfl)
 
-/-- For each sheaf of modules `M`, pushforward along a continuous and cocontinuous functor
-commutes with the `n`-th exterior power: `F_*(⋀ⁿ M) ≅ ⋀ⁿ (F_* M)`. -/
+/-- For each sheaf of modules {lean}`M`, pushforward along a continuous and cocontinuous functor
+commutes with the {lean}`n`-th exterior power: $`F_*(\bigwedge^n M) \cong \bigwedge^n (F_* M)`. -/
 def pushforwardExteriorPowerIso (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (pushforwardModule (J := K) F R).obj ((exteriorPower R n).obj M) ≅
       (exteriorPower (pushforwardCommRing (J := K) F R) n).obj
@@ -335,9 +346,10 @@ def pushforwardExteriorPowerIso (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf 
         ((presheafPushforwardExteriorPowerIso (K := K) F n).app M.val) ≪≫
     (exteriorPowerIso n ((pushforwardModule (J := K) F R).obj M)).symm
 
-/-- The forward map of `pushforwardExteriorPowerIso` is the sheafification--pushforward comparison
-followed by the sheafified presheaf-level comparison `presheafPushforwardExteriorPowerIso`, read
-through the defining identifications of the two exterior powers. -/
+/-- The forward map of {name}`pushforwardExteriorPowerIso` is the sheafification--pushforward
+comparison followed by the sheafified presheaf-level comparison
+{name}`presheafPushforwardExteriorPowerIso`, read through the defining identifications of the two
+exterior powers. -/
 @[simp]
 theorem pushforwardExteriorPowerIso_hom (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) :
     (pushforwardExteriorPowerIso F n M).hom =
@@ -352,9 +364,10 @@ theorem pushforwardExteriorPowerIso_hom (n : ℕ) (M : SheafOfModules.{u} (ringC
   -- sheaves of the middle isomorphisms agree with the outer ones only up to unfolding
   (rfl)
 
-/-- `pushforwardExteriorPowerIso`, assembled as a natural isomorphism from the natural
-sheafification--pushforward comparison and the sheafified `presheafPushforwardExteriorPowerIso`.
-Its components are `pushforwardExteriorPowerIso` (`pushforwardExteriorPowerIso_hom_eq`). -/
+/-- {name}`pushforwardExteriorPowerIso`, assembled as a natural isomorphism from the natural
+sheafification--pushforward comparison and the sheafified
+{name}`presheafPushforwardExteriorPowerIso`. Its components are {name}`pushforwardExteriorPowerIso`
+({forward}`SheafOfModules.pushforwardExteriorPowerIso_hom_eq`). -/
 private def pushforwardExteriorPowerNatIso (n : ℕ) :
     exteriorPower R n ⋙ pushforwardModule (J := K) F R ≅
       pushforwardModule (J := K) F R ⋙ exteriorPower (pushforwardCommRing (J := K) F R) n :=
@@ -379,7 +392,7 @@ private theorem pushforwardExteriorPowerIso_hom_eq (n : ℕ)
     (pushforwardSheafificationNatIso_hom_app F (ringCatSheaf R)
       ((PresheafOfModulesOfCommRing.exteriorPower (R := R.obj) n).obj M.val))).symm
 
-/-- `pushforwardExteriorPowerIso` is natural in the sheaf of modules. -/
+/-- {name}`pushforwardExteriorPowerIso` is natural in the sheaf of modules. -/
 @[reassoc]
 theorem pushforwardExteriorPowerIso_hom_naturality (n : ℕ)
     {M N : SheafOfModules.{u} (ringCatSheaf R)} (φ : M ⟶ N) :
@@ -391,8 +404,8 @@ theorem pushforwardExteriorPowerIso_hom_naturality (n : ℕ)
   rw [pushforwardExteriorPowerIso_hom_eq, pushforwardExteriorPowerIso_hom_eq]
   exact (pushforwardExteriorPowerNatIso (K := K) F n).hom.naturality φ
 
-/-- For each object `X` of the site, the restriction of `⋀ⁿ M` to the slice site over `X` is the
-`n`-th exterior power of the restriction of `M`. -/
+/-- For each object {lean}`X` of the site, the restriction of $`\bigwedge^n M` to the slice site
+over {lean}`X` is the {lean}`n`-th exterior power of the restriction of {lean}`M`. -/
 def overExteriorPowerIso (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) (X : C)
     [(J.over X).HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
     [HasWeakSheafify (J.over X) AddCommGrpCat.{u}]
@@ -400,8 +413,8 @@ def overExteriorPowerIso (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) (X 
     ((exteriorPower R n).obj M).over X ≅ (exteriorPower (R.over X) n).obj (M.over X) :=
   pushforwardExteriorPowerIso (K := J.over X) (Over.forget X) n M
 
-/-- The forward map of `overExteriorPowerIso` is the slice-site instance of
-`pushforwardExteriorPowerIso_hom`. -/
+/-- The forward map of {name}`overExteriorPowerIso` is the slice-site instance of
+{name}`pushforwardExteriorPowerIso_hom`. -/
 @[simp]
 theorem overExteriorPowerIso_hom (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf R)) (X : C)
     [(J.over X).HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
@@ -411,7 +424,7 @@ theorem overExteriorPowerIso_hom (n : ℕ) (M : SheafOfModules.{u} (ringCatSheaf
       (pushforwardExteriorPowerIso (K := J.over X) (Over.forget X) n M).hom :=
   (rfl)
 
-/-- `overExteriorPowerIso` is natural in the sheaf of modules. -/
+/-- {name}`overExteriorPowerIso` is natural in the sheaf of modules. -/
 @[reassoc]
 theorem overExteriorPowerIso_hom_naturality (n : ℕ) {M N : SheafOfModules.{u} (ringCatSheaf R)}
     (φ : M ⟶ N) (X : C)
@@ -450,7 +463,7 @@ theorem exteriorPower_hom_ext (n : ℕ) (M : _root_.SheafOfModules.{u} (ringCatS
 
 /-- Restriction-compatible alternating maps on local sections descend uniquely to a morphism
 from the sheaf exterior power. Uniqueness follows from
-`TauCeti.SheafOfModules.exteriorPower_hom_ext`. -/
+{name}`TauCeti.SheafOfModules.exteriorPower_hom_ext`. -/
 def exteriorPowerDesc {M N : SheafOfModules.{u} (ringCatSheaf R)} {n : ℕ}
     (a : ∀ U : Cᵒᵖ, (M.val.obj U) [⋀^Fin n]→ₗ[R.obj.obj U] N.val.obj U)
     (ha : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (m : Fin n → M.val.obj U),

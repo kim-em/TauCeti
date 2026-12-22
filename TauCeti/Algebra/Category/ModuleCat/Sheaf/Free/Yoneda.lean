@@ -10,23 +10,26 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 import TauCeti.Algebra.Category.ModuleCat.Presheaf.FreeYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free sheaves of modules on representables
 
-For a sheaf of rings `R`, the sheafification of the free `R`-module presheaf on a
-representable represents sections of module sheaves. A monomorphism of representables
-induces a monomorphism between these free module sheaves. In particular, on the site
-of open subsets, these monomorphisms allow injective module sheaves to extend sections.
-Since sheafification is left adjoint to the faithful inclusion of sheaves of modules into
-presheaves of modules, it carries Mathlib's separating family of free presheaves of modules on
-representables to a separating (`SheafOfModules.isSeparating_freeYonedaFunctor`) and detecting
-family of the category of sheaves of modules. Their flatness over a sheaf of commutative rings is in
-`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Flat`.
+For a sheaf of rings $`R`, the sheafification of the free $`R`-module presheaf on a representable
+represents sections of module sheaves. A monomorphism of representables induces a monomorphism
+between these free module sheaves. In particular, on the site of open subsets, these monomorphisms
+allow injective module sheaves to extend sections. Since sheafification is left adjoint to the
+faithful inclusion of sheaves of modules into presheaves of modules, it carries Mathlib's separating
+family of free presheaves of modules on representables to a separating
+({forward}`SheafOfModules.isSeparating_freeYonedaFunctor`) and detecting family of the category of
+sheaves of modules. Their flatness over a sheaf of commutative rings is in
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Flat`.
 
-The construction combines Mathlib's `PresheafOfModules.freeYonedaEquiv` with
-`PresheafOfModules.sheafificationAdjunction`; the separating family is the sheaf analogue of
-Mathlib's `PresheafOfModules.freeYoneda.isSeparating`.
+The construction combines Mathlib's {name}`PresheafOfModules.freeYonedaEquiv` with
+{name}`PresheafOfModules.sheafificationAdjunction`; the separating family is the sheaf analogue of
+Mathlib's {name}`PresheafOfModules.freeYoneda.isSeparating`.
 
 ## References
 
@@ -51,18 +54,19 @@ section
 
 variable [HasWeakSheafify J AddCommGrpCat.{v}]
 
-/-- The free sheaf of `R`-modules on each representable presheaf. -/
+/-- The free sheaf of {lean}`R`-modules on each representable presheaf. -/
 def freeYonedaFunctor : C ⥤ SheafOfModules.{v} R :=
   yoneda ⋙ PresheafOfModules.free R.obj ⋙ PresheafOfModules.sheafification (𝟙 R.obj)
 
-/-- The free sheaf of `R`-modules on `U` is the sheafification of the free presheaf of modules
-on the presheaf represented by `U`. -/
+/-- The free sheaf of {lean}`R`-modules on {lean}`U` is the sheafification of the free presheaf of
+modules on the presheaf represented by {lean}`U`. -/
 lemma freeYonedaFunctor_obj (U : C) :
     (freeYonedaFunctor R).obj U = (PresheafOfModules.sheafification (𝟙 R.obj)).obj
       ((PresheafOfModules.free R.obj).obj (yoneda.obj U)) :=
   (rfl)
 
-/-- A morphism from the free sheaf on `U` to `M` is a section of `M` over `U`. -/
+/-- A morphism from the free sheaf on {lean}`U` to {lean}`M` is a section of {lean}`M` over
+{lean}`U`. -/
 def freeYonedaEquiv (U : C) (M : SheafOfModules.{v} R) :
     ((freeYonedaFunctor R).obj U ⟶ M) ≃ M.val.obj (op U) :=
   (PresheafOfModules.sheafificationHomEquiv (𝟙 R.obj)).trans
@@ -113,8 +117,9 @@ lemma freeYonedaEquiv_naturality {U V : C} (i : U ⟶ V) (M : SheafOfModules.{v}
   simpa using hn
 
 /-- The free module sheaves on representables form a separating family: two morphisms
-`M ⟶ N` agreeing after precomposition with every morphism out of every `freeYonedaFunctor R`
-object are equal, since such morphisms are exactly the local sections of `M`. -/
+$`M \longrightarrow N` agreeing after precomposition with every morphism out of every
+{lean}`freeYonedaFunctor R` object are equal, since such morphisms are exactly the local sections of
+$`M`. -/
 lemma isSeparating_freeYonedaFunctor :
     ObjectProperty.IsSeparating (.ofObj (freeYonedaFunctor R).obj) := by
   -- Sheafification is left adjoint to a faithful functor, so it carries Mathlib's separating

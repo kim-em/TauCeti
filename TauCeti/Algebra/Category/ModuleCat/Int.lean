@@ -9,20 +9,24 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive homomorphisms as morphisms of integer modules
 
 Bundling additive homomorphisms as integer-linear categorical morphisms preserves and
 reflects vanishing of their composite. This transports zero-composite laws between
-additive groups and `ModuleCat ℤ`.
+additive groups and {lean}`ModuleCat ℤ`.
 
-An endomorphism of `ℤ` in `ModuleCat ℤ` is multiplication by an integer `m`, and its cokernel is
-`ℤ/(m)`. So it is determined up to sign by its cokernel: if the cokernel is `ℤ/n`, it is
-multiplication by `n` or by `-n` (`ModuleCat.eq_smul_id_or_eq_neg_smul_id_of_cokernel_iso_zmod`).
+An endomorphism of $`\mathbb{Z}` in {lean}`ModuleCat ℤ` is multiplication by an integer $`m`, and
+its cokernel is $`\mathbb{Z}/(m)`. So it is determined up to sign by its cokernel: if the cokernel
+is $`\mathbb{Z}/n`, it is multiplication by $`n` or by $`-n`
+({forward}`ModuleCat.eq_smul_id_or_eq_neg_smul_id_of_cokernel_iso_zmod`).
 
-Two objects of `ModuleCat ℤ` with the same prime number of elements are isomorphic
-(`ModuleCat.nonempty_iso_of_card_eq_prime`).
+Two objects of {lean}`ModuleCat ℤ` with the same prime number of elements are isomorphic
+({forward}`ModuleCat.nonempty_iso_of_card_eq_prime`).
 -/
 
 public section
@@ -49,7 +53,8 @@ end AddMonoidHom
 
 namespace ModuleCat
 
-/-- An endomorphism of `ℤ` whose cokernel is `ℤ/n` is multiplication by `n` or by `-n`. -/
+/-- An endomorphism of $`\mathbb{Z}` whose cokernel is $`\mathbb{Z}/n` is multiplication by
+{lean}`n` or by $`-n`. -/
 theorem eq_smul_id_or_eq_neg_smul_id_of_cokernel_iso_zmod {n : ℕ}
     (φ : ModuleCat.of ℤ ℤ ⟶ ModuleCat.of ℤ ℤ) (e : cokernel φ ≅ ModuleCat.of ℤ (ZMod n)) :
     φ = (n : ℤ) • 𝟙 _ ∨ φ = -(n : ℤ) • 𝟙 _ := by
@@ -70,7 +75,7 @@ theorem eq_smul_id_or_eq_neg_smul_id_of_cokernel_iso_zmod {n : ℕ}
   · exact .inl (hφ' n (by rw [h, hcard]))
   · exact .inr (hφ' (-n) (by rw [h, hcard]))
 
-/-- Two objects of `ModuleCat ℤ` with the same prime number of elements are isomorphic. -/
+/-- Two objects of {lean}`ModuleCat ℤ` with the same prime number of elements are isomorphic. -/
 theorem nonempty_iso_of_card_eq_prime {A B : ModuleCat ℤ} {q : ℕ} (hq : q.Prime)
     (hA : Nat.card A = q) (hB : Nat.card B = q) : Nonempty (A ≅ B) :=
   have := Fact.mk hq

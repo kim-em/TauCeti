@@ -8,16 +8,19 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Generator
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Flat
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective presheaves of modules
 
-Let `R` be a presheaf of rings on a small category `C`. Morphisms out of the free presheaf of
-modules on the presheaf represented by `U` are the sections over `U`
-(Mathlib's `PresheafOfModules.freeYonedaEquiv`), and epimorphisms of presheaves of modules are
-surjective on sections, so these free presheaves are projective. Every presheaf of modules is a
-quotient of a coproduct of them (Mathlib's `PresheafOfModules.fromFreeYonedaCoproduct`), so the
-category of presheaves of modules has enough projectives.
+Let $`R` be a presheaf of rings on a small category $`C`. Morphisms out of the free presheaf of
+modules on the presheaf represented by $`U` are the sections over $`U` (Mathlib's
+{name}`PresheafOfModules.freeYonedaEquiv`), and epimorphisms of presheaves of modules are surjective
+on sections, so these free presheaves are projective. Every presheaf of modules is a quotient of a
+coproduct of them (Mathlib's {name}`PresheafOfModules.fromFreeYonedaCoproduct`), so the category of
+presheaves of modules has enough projectives.
 
 A projective presheaf of modules is a retract of such a coproduct, which is the free presheaf of
 modules on a coproduct of representable presheaves. Over a presheaf of commutative rings its
@@ -26,11 +29,11 @@ flat sheaves of modules.
 
 ## Main declarations
 
-* `PresheafOfModules.projective_free_obj_yoneda`: the free presheaf of modules on a representable
-  presheaf is projective.
-* `PresheafOfModules.enoughProjectives`: presheaves of modules have enough projectives.
-* `PresheafOfModulesOfCommRing.flat_obj_of_projective`: the modules of sections of a projective
-  presheaf of modules over a presheaf of commutative rings are flat.
+* {forward}`PresheafOfModules.projective_free_obj_yoneda`: the free presheaf of modules on a
+  representable presheaf is projective.
+* {forward}`PresheafOfModules.enoughProjectives`: presheaves of modules have enough projectives.
+* {forward}`PresheafOfModulesOfCommRing.flat_obj_of_projective`: the modules of sections of a
+  projective presheaf of modules over a presheaf of commutative rings are flat.
 -/
 
 public section
@@ -45,7 +48,8 @@ section
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{v}}
 
-/-- The free presheaf of modules on the presheaf represented by an object `U` is projective. -/
+/-- The free presheaf of modules on the presheaf represented by an object {lean}`U` is projective.
+-/
 instance projective_free_obj_yoneda (U : C) : Projective ((free R).obj (yoneda.obj U)) where
   factors {_ _} f e _ := by
     obtain ⟨m, hm⟩ := surjective_of_epi e _ (freeYonedaEquiv f)

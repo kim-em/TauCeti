@@ -7,23 +7,29 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Localization
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module localization and extension of scalars
 
-For a commutative ring `R` and a submonoid `T` of `R`, Mathlib's
-`ModuleCat.localizedModuleFunctor T` sends an `R`-module `M` to the shrunk localized module
-`Shrink (LocalizedModule T M)`. When `M` lives in a universe `max u v` at least that of `R`,
-unshrinking identifies `M.localizedModule T` with `LocalizedModule T M`
-(`ModuleCat.localizedModuleIso`), naturally in `M` (`ModuleCat.localizedModuleIso_naturality`),
-and composing with `ModuleCat.extendScalarsLocalizationIso` gives a natural isomorphism
-`ModuleCat.localizedModuleFunctor T ≅ ModuleCat.extendScalars (algebraMap R (Localization T))`
-(`ModuleCat.localizedModuleFunctorIsoExtendScalars`). In particular, extension of scalars to a
-localization preserves finite limits.
+For a commutative ring $`R` and a submonoid $`T` of $`R`, Mathlib's
+{name}`ModuleCat.localizedModuleFunctor` $`T` sends an $`R`-module $`M` to the shrunk localized
+module {name}`Shrink` applied to {name}`LocalizedModule` $`T` $`M`. When $`M` lives in a universe
+$`\max(u, v)` at least that of $`R`, unshrinking identifies {name}`ModuleCat.localizedModule` of
+$`M` and $`T` with {name}`LocalizedModule` $`T` $`M` ({forward}`ModuleCat.localizedModuleIso`),
+naturally in $`M` ({forward}`ModuleCat.localizedModuleIso_naturality`), and composing with
+{name}`ModuleCat.extendScalarsLocalizationIso` gives a natural isomorphism
+{name}`ModuleCat.localizedModuleFunctor` $`T` $`\cong` {name}`ModuleCat.extendScalars` along
+{name}`algebraMap` from $`R` to {name}`Localization` $`T`
+({forward}`ModuleCat.localizedModuleFunctorIsoExtendScalars`). In particular, extension of scalars
+to a localization preserves finite limits.
 
-For localization away from a single element `f`, `toLocalizedModuleZPow f n` sends `x` to
-`fⁿ • (x/1)` for any integer `n`. Its image in `M[1/f]` is used to describe the terms of
-a décalage complex. This image is isomorphic to `M` when multiplication by `f` is injective.
+For localization away from a single element $`f`, {forward}`ModuleCat.toLocalizedModuleZPow` applied
+to $`f` and $`n` sends $`x` to $`f^n \cdot (x/1)` for any integer $`n`. Its image in $`M[1/f]` is
+used to describe the terms of a décalage complex. This image is isomorphic to $`M` when
+multiplication by $`f` is injective.
 -/
 
 public section
@@ -57,13 +63,14 @@ theorem isIso_localizedModuleMap_smul_id [Small.{v} R] (M : ModuleCat.{v} R)
   rw [e]
   exact (Module.End.isUnit_iff _).mp (IsLocalizedModule.map_units f (⟨a, ha⟩ : T))
 
-/-- For `M : ModuleCat.{max u v} R`, unshrinking identifies `M.localizedModule T` with
-`LocalizedModule T M` as `Localization T`-modules. -/
+/-- For {lean}`M : ModuleCat.{max u v} R`, unshrinking identifies {lean}`M.localizedModule T` with
+{lean}`LocalizedModule T M` as {lean}`Localization T`-modules. -/
 noncomputable def localizedModuleIso (M : ModuleCat.{max u v} R) (T : Submonoid R) :
     M.localizedModule T ≅ of (Localization T) (LocalizedModule T M) :=
   (Shrink.linearEquiv.{max u v} (Localization T) (LocalizedModule T M)).toModuleIso
 
-/-- `localizedModuleIso` sends `M.localizedModuleMkLinearMap T m` to `LocalizedModule.mk m 1`. -/
+/-- {name}`localizedModuleIso` sends {lean}`M.localizedModuleMkLinearMap T m` to
+{lean}`(LocalizedModule.mk m 1 : LocalizedModule T M)`. -/
 @[simp]
 theorem localizedModuleIso_hom_mkLinearMap (M : ModuleCat.{max u v} R) (T : Submonoid R) (m : M) :
     (M.localizedModuleIso T).hom (M.localizedModuleMkLinearMap T m) = LocalizedModule.mk m 1 :=
@@ -71,8 +78,8 @@ theorem localizedModuleIso_hom_mkLinearMap (M : ModuleCat.{max u v} R) (T : Subm
   -- shrinks `LocalizedModule.mk m 1` via `equivShrink _`.
   (equivShrink (LocalizedModule T M)).symm_apply_apply (LocalizedModule.mk m 1)
 
-/-- The inverse of `localizedModuleIso` sends `m / t` to
-`(1 / t) • localizedModuleMkLinearMap m`. -/
+/-- The inverse of {name}`localizedModuleIso` sends $`m / t` to
+$`(1 / t) \cdot \operatorname{localizedModuleMkLinearMap}(m)`. -/
 @[simp]
 theorem localizedModuleIso_inv_mk (M : ModuleCat.{max u v} R) (T : Submonoid R) (m : M) (t : T) :
     (M.localizedModuleIso T).inv (LocalizedModule.mk m t) =
@@ -84,8 +91,8 @@ theorem localizedModuleIso_inv_mk (M : ModuleCat.{max u v} R) (T : Submonoid R) 
   rw [← ModuleCat.comp_apply, Iso.inv_hom_id, ModuleCat.id_apply, map_smul,
     localizedModuleIso_hom_mkLinearMap, h]
 
-/-- Naturality of `ModuleCat.localizedModuleIso`: `(localizedModuleFunctor T).map f` corresponds
-to `LocalizedModule.map T f.hom`. -/
+/-- Naturality of {name}`ModuleCat.localizedModuleIso`: {lean}`(localizedModuleFunctor T).map f`
+corresponds to {lean}`LocalizedModule.map T f.hom`. -/
 @[reassoc]
 theorem localizedModuleIso_naturality {T : Submonoid R} {M₁ M₂ : ModuleCat.{max u v} R}
     (f : M₁ ⟶ M₂) :
@@ -107,7 +114,7 @@ theorem localizedModuleIso_naturality {T : Submonoid R} {M₁ M₂ : ModuleCat.{
   rw [localizedModuleFunctor_map]
   exact h
 
-/-- Naturality of `M.localizedModuleIso T ≪≫ (M.extendScalarsLocalizationIso T).symm`. -/
+/-- Naturality of {lean}`M.localizedModuleIso T ≪≫ (M.extendScalarsLocalizationIso T).symm`. -/
 private theorem localizedModuleMap_comp_extendScalarsLocalizationIso
     (T : Submonoid R) {M N : ModuleCat.{max u v} R} (f : M ⟶ N) :
     localizedModuleMap T f ≫
@@ -138,8 +145,8 @@ private theorem localizedModuleMap_comp_extendScalarsLocalizationIso
     erw [ExtendScalars.map_tmul, extendScalarsLocalizationIso_hom_one_tmul]
   rw [← Category.assoc, hnat, Category.assoc, hmid, Category.assoc]
 
-/-- Module localization at `T` is naturally isomorphic to extension of scalars along
-`R → Localization T`. -/
+/-- Module localization at {lean}`T` is naturally isomorphic to extension of scalars along
+{lean}`R → Localization T`. -/
 noncomputable def localizedModuleFunctorIsoExtendScalars (T : Submonoid R) :
     localizedModuleFunctor.{max u v} T ≅
       extendScalars.{u, u, max u v} (algebraMap R (Localization T)) :=
@@ -149,7 +156,7 @@ noncomputable def localizedModuleFunctorIsoExtendScalars (T : Submonoid R) :
         (M.extendScalarsLocalizationIso T).symm)
     (fun f ↦ localizedModuleMap_comp_extendScalarsLocalizationIso T f)
 
-/-- Forward component of `localizedModuleFunctorIsoExtendScalars`. -/
+/-- Forward component of {name}`localizedModuleFunctorIsoExtendScalars`. -/
 @[simp]
 theorem localizedModuleFunctorIsoExtendScalars_hom_app (T : Submonoid R)
     (M : ModuleCat.{max u v} R) :
@@ -157,7 +164,7 @@ theorem localizedModuleFunctorIsoExtendScalars_hom_app (T : Submonoid R)
       (M.localizedModuleIso T).hom ≫ (M.extendScalarsLocalizationIso T).inv :=
   (rfl)
 
-/-- Inverse component of `localizedModuleFunctorIsoExtendScalars`. -/
+/-- Inverse component of {name}`localizedModuleFunctorIsoExtendScalars`. -/
 @[simp]
 theorem localizedModuleFunctorIsoExtendScalars_inv_app (T : Submonoid R)
     (M : ModuleCat.{max u v} R) :
@@ -196,7 +203,8 @@ private lemma toLocalizedModuleZPowApp_apply (n : ℤ) (M : ModuleCat.{v} R) (x 
     toLocalizedModuleZPowApp f n M x = (fUnit ^ n) • M.localizedModuleMkLinearMap (.powers f) x :=
   rfl
 
-/-- The natural map `M → M[1/f]` sending `x` to `fⁿ • (x/1)`. The exponent may be negative. -/
+/-- The natural map $`M \to M[1/f]` sending $`x` to $`f^n \cdot (x/1)`. The exponent may be
+negative. -/
 noncomputable def toLocalizedModuleZPow (n : ℤ) : 𝟭 (ModuleCat.{v} R) ⟶
     localizedModuleFunctor (.powers f) ⋙ restrictScalars (algebraMap R (Localization.Away f)) where
   app := toLocalizedModuleZPowApp f n
@@ -220,14 +228,15 @@ lemma toLocalizedModuleZPow_app_apply (M : ModuleCat.{v} R) (n : ℤ) (x : M) :
       (fUnit ^ n) • M.localizedModuleMkLinearMap (.powers f) x :=
   toLocalizedModuleZPowApp_apply f n M x
 
-/-- Raising the exponent by one is equivalent to multiplying the input by `f`. -/
+/-- Raising the exponent by one is equivalent to multiplying the input by {lean}`f`. -/
 lemma toLocalizedModuleZPow_succ_apply (M : ModuleCat.{v} R) (n : ℤ) (x : M) :
     (toLocalizedModuleZPow f (n + 1)).app M x = (toLocalizedModuleZPow f n).app M (f • x) := by
   simp only [Functor.id_obj, Functor.comp_obj, toLocalizedModuleZPow_app_apply]
   rw [zpow_add_one, mul_smul,
     Units.smul_def fUnit, IsUnit.unit_spec, IsScalarTower.algebraMap_smul, map_smul]
 
-/-- Scaling by any integer power of `f` embeds an `f`-torsion-free module in its localization. -/
+/-- Scaling by any integer power of {lean}`f` embeds an {lean}`f`-torsion-free module in its
+localization. -/
 lemma toLocalizedModuleZPow_injective {M : ModuleCat.{v} R} (h : IsSMulRegular M f) (n : ℤ) :
     Function.Injective ((toLocalizedModuleZPow f n).app M) := by
   have hι := (IsLocalizedModule.injective_iff_isRegular (.powers f)

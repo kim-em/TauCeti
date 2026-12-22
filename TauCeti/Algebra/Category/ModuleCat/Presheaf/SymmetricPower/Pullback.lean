@@ -8,32 +8,37 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.SymmetricPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
 public import TauCeti.Algebra.Category.ModuleCat.SymmetricPower.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric-power pullback comparison for module presheaves
 
-Pushforward, including restriction of scalars, has a canonical comparison from the symmetric
-power of a pushforward to the pushforward of the symmetric power. On sections it sends a product
-`m₁ ⋯ mₙ` over the source coefficient ring to the same product over the target coefficient ring.
-Taking its mate under the pullback--pushforward adjunction constructs a natural map
-`α* (Symⁿ M) ⟶ Symⁿ (α* M)` for pullback of module presheaves. Only the adjunction is needed
-for this construction. This supplies the sectionwise input to symmetric-power pullback
-comparisons for sheaves. Restriction of scalars does not generally give an isomorphism of
-symmetric powers; the comparison is invertible when the coefficient presheaf map is an
-isomorphism. In degree zero the pushforward comparison is the unit map `S ⟶ α_* R` of the lax
-monoidal pushforward, read through the identifications `Sym⁰ M ≅ R`. The comparisons are
-compatible with the multiplications of symmetric powers, through the tensor map of the lax
-monoidal pushforward (`TauCeti.PresheafOfModules.pushforwardSymmetricPowerComparison_mul`).
+Pushforward, including restriction of scalars, has a canonical comparison from the symmetric power
+of a pushforward to the pushforward of the symmetric power. On sections it sends a product
+$`m_1 \cdots m_n` over the source coefficient ring to the same product over the target coefficient
+ring. Taking its mate under the pullback--pushforward adjunction constructs a natural map
+$`\alpha^* (\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n (\alpha^* M)` for pullback
+of module presheaves. Only the adjunction is needed for this construction. This supplies the
+sectionwise input to symmetric-power pullback comparisons for sheaves. Restriction of scalars does
+not generally give an isomorphism of symmetric powers; the comparison is invertible when the
+coefficient presheaf map is an isomorphism. In degree zero the pushforward comparison is the unit
+map $`S \longrightarrow \alpha_* R` of the lax monoidal pushforward, read through the
+identifications $`\operatorname{Sym}^0 M \cong R`. The comparisons are compatible with the
+multiplications of symmetric powers, through the tensor map of the lax monoidal pushforward
+({forward}`TauCeti.PresheafOfModules.pushforwardSymmetricPowerComparison_mul`).
 
 The construction follows the exterior-power comparison
-`TauCeti.PresheafOfModules.pullbackExteriorPowerComparison`: it uses the module-level
-restriction-of-scalars comparison `TauCeti.ModuleCat.restrictScalarsSymmetricPowerComparison` and
-Mathlib's `CategoryTheory.mateEquiv` for the pullback--pushforward adjunction. The section formula
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Presheaf.ExteriorPower.Pullback")}`TauCeti.PresheafOfModules.pullbackExteriorPowerComparison`:
+it uses the module-level restriction-of-scalars comparison
+{name}`TauCeti.ModuleCat.restrictScalarsSymmetricPowerComparison` and Mathlib's
+{name}`CategoryTheory.mateEquiv` for the pullback--pushforward adjunction. The section formula
 specifies the pushforward comparison, and the unit equation specifies the pullback comparison.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -94,9 +99,9 @@ def pushforwardSymmetricPowerComparison (n : ℕ) :
     exact (ModuleCat.restrictScalarsSymmetricPowerComparison (α.app U).hom n).naturality
       (φ.app' (F.op.obj U))
 
-/-- On sections over `U`, the pushforward comparison is computed in the symmetric algebra by the
-ring homomorphism induced by the identity of `M(F U)`, viewed as a semilinear map over
-`α.app U`; it sends a product of sections over `S(U)` to the same product over `R(F U)`. -/
+/-- On sections over {lean}`U`, the pushforward comparison is computed in the symmetric algebra by
+the ring homomorphism induced by the identity of $`M(F(U))`, viewed as a semilinear map over
+{lean}`α.app U`; it sends a product of sections over $`S(U)` to the same product over $`R(F(U))`. -/
 @[simp]
 theorem coe_pushforwardSymmetricPowerComparison_app_app_apply (n : ℕ)
     (M : PresheafOfModulesOfCommRing.{u} R) (U : Cᵒᵖ)
@@ -110,7 +115,7 @@ theorem coe_pushforwardSymmetricPowerComparison_app_app_apply (n : ℕ)
   ModuleCat.coe_restrictScalarsSymmetricPowerComparison_app_apply (α.app U).hom n
     (M.obj (F.op.obj U)) x
 
-/-- In degree one, the pushforward comparison is the identity of `α_* M`, read through the
+/-- In degree one, the pushforward comparison is the identity of $`\alpha_* M`, read through the
 identifications of first symmetric powers with the presheaves themselves. -/
 @[reassoc (attr := simp)]
 theorem pushforwardSymmetricPowerComparison_app_comp_map_symmetricPowerOneIso
@@ -141,8 +146,8 @@ theorem pushforwardSymmetricPowerComparison_app_comp_map_symmetricPowerOneIso
     rfl
   · exact SymmetricAlgebra.ι_injective _ _
 
-/-- In degree zero, the pushforward comparison is the unit map `S ⟶ α_* R` of the lax monoidal
-pushforward, read through the identifications `Sym⁰ M ≅ R`. -/
+/-- In degree zero, the pushforward comparison is the unit map $`S \longrightarrow \alpha_* R` of
+the lax monoidal pushforward, read through the identifications $`\operatorname{Sym}^0 M \cong R`. -/
 @[reassoc (attr := simp)]
 theorem pushforwardSymmetricPowerComparison_app_comp_map_symmetricPowerZeroIso
     (M : PresheafOfModulesOfCommRing.{u} R) :
@@ -164,8 +169,8 @@ theorem pushforwardSymmetricPowerComparison_app_comp_map_symmetricPowerZeroIso
     (α.app U).hom (M.obj (F.op.obj U)) x).trans (pushforward_ε_app_apply F α U _).symm
 
 /-- The pushforward comparison is compatible with the multiplications of symmetric powers: a
-product `x · y` of symmetric tensors over `S(U)` is sent to the product of the images of `x`
-and `y` over `R(F U)`, since the comparison is computed by a ring homomorphism of symmetric
+product $`x \cdot y` of symmetric tensors over $`S(U)` is sent to the product of the images of $`x`
+and $`y` over $`R(F(U))`, since the comparison is computed by a ring homomorphism of symmetric
 algebras. -/
 @[reassoc]
 theorem pushforwardSymmetricPowerComparison_mul (M : PresheafOfModulesOfCommRing.{u} R)
@@ -253,7 +258,7 @@ theorem unit_comp_pushforward_pullbackSymmetricPowerComparison (n : ℕ)
 
 /-- On sections in the image of the pullback unit, the pullback comparison is computed in the
 symmetric algebra by the ring homomorphism induced by the unit, viewed as a semilinear map over
-`α.app U`; it sends a product of sections to the product of their images under the unit. -/
+{lean}`α.app U`; it sends a product of sections to the product of their images under the unit. -/
 @[simp]
 theorem coe_pullbackSymmetricPowerComparison_app_app_unit_apply (n : ℕ)
     (M : PresheafOfModulesOfCommRing.{u} S) (U : Cᵒᵖ)

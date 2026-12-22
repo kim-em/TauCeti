@@ -9,23 +9,26 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pushforward
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.Abelian
 import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforwards of presheaves of modules
 
-Mathlib's `PresheafOfModules.pushforward₀ F R` reindexes a presheaf of `R`-modules along a functor
-`F`. On morphisms it keeps the components: `TauCeti.PresheafOfModules.pushforward₀_map_app_apply`
-records that the component at `X` of the pushforward of `α` is the component of `α` at the image of
-`X`.
+Mathlib's {name}`PresheafOfModules.pushforward₀` applied to $`F` and $`R` reindexes a presheaf of
+$`R`-modules along a functor $`F`. On morphisms it keeps the components:
+{forward}`TauCeti.PresheafOfModules.pushforward₀_map_app_apply` records that the component at $`X`
+of the pushforward of $`\alpha` is the component of $`\alpha` at the image of $`X`.
 
-The pushforward `PresheafOfModules.pushforward φ` along a morphism of presheaves of rings
-`φ : S ⟶ F.op ⋙ R` is exact: it preserves finite limits
-(`TauCeti.PresheafOfModules.preservesFiniteLimits_pushforward`) and finite colimits
-(`TauCeti.PresheafOfModules.preservesFiniteColimits_pushforward`), because limits and colimits of
-presheaves of modules are computed on the underlying presheaves of abelian groups, where the
-pushforward is precomposition with `F`. In particular it preserves homology, by Mathlib's
-`CategoryTheory.Functor.preservesHomologyOfExact`, and is additive
-(`TauCeti.PresheafOfModules.additive_pushforward`).
+The pushforward {name}`PresheafOfModules.pushforward` along a morphism of presheaves of rings
+$`\varphi : S \longrightarrow F^{\mathrm{op}} \ggg R` is exact: it preserves finite limits
+({forward}`TauCeti.PresheafOfModules.preservesFiniteLimits_pushforward`) and finite colimits
+({forward}`TauCeti.PresheafOfModules.preservesFiniteColimits_pushforward`), because limits and
+colimits of presheaves of modules are computed on the underlying presheaves of abelian groups, where
+the pushforward is precomposition with $`F`. In particular it preserves homology, by Mathlib's
+{name (scope := "Mathlib.Algebra.Homology.ShortComplex.PreservesHomology")}`CategoryTheory.Functor.preservesHomologyOfExact`,
+and is additive ({forward}`TauCeti.PresheafOfModules.additive_pushforward`).
 -/
 
 public section
@@ -41,16 +44,16 @@ open _root_.PresheafOfModules
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D)
   {R : Dᵒᵖ ⥤ RingCat.{u}}
 
-/-- The pushforward along `F` of a morphism `α` of presheaves of modules has, at `X`, the
-component of `α` at the image of `X`.
+/-- The pushforward along {lean}`F` of a morphism {lean}`α` of presheaves of modules has, at
+{lean}`X`, the component of {lean}`α` at the image of {lean}`X`.
 
-The element is taken in the domain of the pushed-forward component, so that the lemma rewrites
-goals about components of pushed-forward morphisms; an element of `M.obj (op (F.obj X.unop))` may
-be passed as well, since the two modules are definitionally equal.
+The element is taken in the domain of the pushed-forward component, so that the lemma rewrites goals
+about components of pushed-forward morphisms; an element of {lean}`M.obj (op (F.obj X.unop))` may be
+passed as well, since the two modules are definitionally equal.
 
-The `simp↓` attribute rewrites the component before simp normalizes its base ring
-`(F.op ⋙ R).obj X` inside the implicit arguments of the coercion; ordinary `simp` would
-normalize that ring first and prevent this lemma from matching. -/
+The {attr}`simp↓` attribute rewrites the component before simp normalizes its base ring
+{lean}`(F.op ⋙ R).obj X` inside the implicit arguments of the coercion; ordinary {tactic}`simp`
+would normalize that ring first and prevent this lemma from matching. -/
 @[simp↓]
 theorem pushforward₀_map_app_apply {M N : PresheafOfModules.{v} R} (α : M ⟶ N) (X : Cᵒᵖ)
     (m : ((pushforward₀ F R).obj M).obj X) :
@@ -61,7 +64,7 @@ variable {F} {S : Cᵒᵖ ⥤ RingCat.{u}} (φ : S ⟶ F.op ⋙ R)
 
 /-- The pushforward of presheaves of modules preserves finite limits: forgetting the module
 structure creates them, and on underlying presheaves of abelian groups the pushforward is
-precomposition with `F`. The module universe is independent of the site and ring universes,
+precomposition with {lean}`F`. The module universe is independent of the site and ring universes,
 so this also applies when the universe requirements of Mathlib's right adjoint instance do not
 hold. -/
 instance preservesFiniteLimits_pushforward : PreservesFiniteLimits (pushforward.{v} φ) := by
@@ -70,7 +73,7 @@ instance preservesFiniteLimits_pushforward : PreservesFiniteLimits (pushforward.
 
 /-- The pushforward of presheaves of modules preserves finite colimits: forgetting the module
 structure creates them, and on underlying presheaves of abelian groups the pushforward is
-precomposition with `F`. -/
+precomposition with {lean}`F`. -/
 instance preservesFiniteColimits_pushforward : PreservesFiniteColimits (pushforward.{v} φ) := by
   have := preservesFiniteColimits_of_natIso (pushforwardCompToPresheaf.{v} φ).symm
   exact preservesFiniteColimits_of_reflects_of_preserves _ (toPresheaf S)

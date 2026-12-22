@@ -9,18 +9,22 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 public import Mathlib.LinearAlgebra.Dual.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular dual of modules
 
-For a ring `A`, the regular dual `Hom_A(-, A)` sends a left `A`-module `M` to the right
-`A`-module `Module.Dual A M`, on which `A` acts through its action on the target `A`. It is a
-contravariant additive functor, written here as `ModuleCat.regularDual`, a functor from left
-`A`-modules to the opposite of the category of right `A`-modules. A map acts by precomposition.
+For a ring $`A`, the regular dual $`\operatorname{Hom}_A(-, A)` sends a left $`A`-module $`M` to the
+right $`A`-module {name}`Module.Dual` $`A` $`M`, on which $`A` acts through its action on the target
+$`A`. It is a contravariant additive functor, written here as {forward}`ModuleCat.regularDual`, a
+functor from left $`A`-modules to the opposite of the category of right $`A`-modules. A map acts by
+precomposition.
 
 ## Main definitions
 
-* `ModuleCat.regularDual`: the regular dual `Hom_A(-, A)`.
+* {forward}`ModuleCat.regularDual`: the regular dual $`\operatorname{Hom}_A(-, A)`.
 -/
 
 public section
@@ -31,8 +35,8 @@ universe v z
 
 namespace ModuleCat
 
-/-- The regular dual `Hom_A(-, A)`, from left `A`-modules to the opposite of right
-`A`-modules. A map acts by precomposition. -/
+/-- The regular dual $`\operatorname{Hom}_A(-, A)`, from left {lean}`A`-modules to the opposite of
+right {lean}`A`-modules. A map acts by precomposition. -/
 @[expose, simps]
 def regularDual (A : Type v) [Ring A] : ModuleCat.{z} A ⥤ (ModuleCat.{max z v} Aᵐᵒᵖ)ᵒᵖ where
   obj M := op (ModuleCat.of Aᵐᵒᵖ (Module.Dual A M))

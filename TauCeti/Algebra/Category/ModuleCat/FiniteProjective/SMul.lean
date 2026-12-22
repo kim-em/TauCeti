@@ -9,16 +9,19 @@ public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.CategoryTheory.Linear.FullSubcategory
 public import TauCeti.RingTheory.Finiteness.Nakayama.SMul
 import Mathlib.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-units acting invertibly on finitely generated projective modules
 
-Over a domain `R`, a finitely generated projective module is torsion-free, so if multiplication
-by a non-unit `r` of `R` is invertible on it, then it is zero
-(`Module.subsingleton_of_surjective_smul`). This file states this for objects of
-`finiteProjectiveModules R`: `TauCeti.subsingleton_obj_of_isIso_smul`, and
-`TauCeti.subsingleton_obj_of_isIso_of_forall_eq_smul` for any automorphism acting as `r`. For
-`R = ℤ` this applies to finitely generated free abelian groups.
+Over a domain $`R`, a finitely generated projective module is torsion-free, so if multiplication by
+a non-unit $`r` of $`R` is invertible on it, then it is zero
+({name}`Module.subsingleton_of_surjective_smul`). This file states this for objects of
+$`\operatorname{finiteProjectiveModules}(R)`: {forward}`TauCeti.subsingleton_obj_of_isIso_smul`, and
+{forward}`TauCeti.subsingleton_obj_of_isIso_of_forall_eq_smul` for any automorphism acting as $`r`.
+For $`R = \mathbb{Z}` this applies to finitely generated free abelian groups.
 -/
 
 public section
@@ -32,8 +35,8 @@ universe u
 variable {R : Type u} [CommRing R] [IsDomain R]
   (P : (finiteProjectiveModules R).FullSubcategory) {r : R}
 
-/-- A finitely generated projective module over a domain is zero if it has an automorphism `f`
-that acts as multiplication by a non-unit `r`. -/
+/-- A finitely generated projective module over a domain is zero if it has an automorphism {lean}`f`
+that acts as multiplication by a non-unit {lean}`r`. -/
 theorem subsingleton_obj_of_isIso_of_forall_eq_smul (hr : ¬ IsUnit r) (f : P ⟶ P) [IsIso f]
     (hf : ∀ x, f.hom.hom x = r • x) : Subsingleton P.obj := by
   obtain ⟨_, _⟩ := finiteProjectiveModules_iff.mp P.property
@@ -42,8 +45,8 @@ theorem subsingleton_obj_of_isIso_of_forall_eq_smul (hr : ¬ IsUnit r) (f : P �
     ⟨(inv f).hom.hom x, (hf _).symm.trans ?_⟩
   simp
 
-/-- A finitely generated projective module over a domain on which a non-unit `r` acts invertibly
-is zero. -/
+/-- A finitely generated projective module over a domain on which a non-unit {lean}`r` acts
+invertibly is zero. -/
 theorem subsingleton_obj_of_isIso_smul (hr : ¬ IsUnit r) [IsIso (r • 𝟙 P)] :
     Subsingleton P.obj :=
   subsingleton_obj_of_isIso_of_forall_eq_smul P hr (r • 𝟙 P) fun _ ↦ by simp

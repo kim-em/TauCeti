@@ -6,36 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skyscraper presheaves of modules
 
-Let `S` be a presheaf of commutative rings on a topological space `X`, let `x` be a point of `X`
-and let `T` be a module over the stalk `S_x`. The skyscraper presheaf of modules `x_* T` has
-sections `T` over the opens containing `x` and `0` over the others, an element `r` of `S(U)`
-acting on `T` through its germ at `x`. Its sections over `U` are modelled as the functions
-`PLift (x ∈ U) → T`, so that restriction maps are precomposition and need no case split.
+Let $`S` be a presheaf of commutative rings on a topological space $`X`, let $`x` be a point of $`X`
+and let $`T` be a module over the stalk $`S_x`. The skyscraper presheaf of modules $`x_* T` has
+sections $`T` over the opens containing $`x` and $`0` over the others, an element $`r` of $`S(U)`
+acting on $`T` through its germ at $`x`. Its sections over $`U` are modelled as the functions
+{forward_lean (ns := TauCeti.PresheafOfModules)}`PLift (x ∈ (U : TopologicalSpace.Opens (X : TopCat))) → T`,
+so that restriction maps are precomposition and need no case split.
 
-The skyscraper is right adjoint to the stalk at `x`: morphisms `N ⟶ x_* T` of presheaves of
-modules correspond to `S_x`-linear maps `N_x → T` (`PresheafOfModules.skyscraperHomEquiv`). This is
-the module analogue of Mathlib's adjunctions `skyscraperPresheafStalkAdjunction` and
-`stalkSkyscraperSheafAdjunction` for presheaves and sheaves with values in a category.
-Through this adjunction a linear map out of a stalk is the same thing as a morphism of presheaves
-of modules, which is how stalks of functors given by universal properties, such as pullback, are
-computed.
+The skyscraper is right adjoint to the stalk at $`x`: morphisms $`N \longrightarrow x_* T` of
+presheaves of modules correspond to $`S_x`-linear maps $`N_x \to T`
+({forward (full := TauCeti.PresheafOfModules.skyscraperHomEquiv)}`PresheafOfModules.skyscraperHomEquiv`).
+This is the module analogue of Mathlib's adjunctions
+{name (scope := "Mathlib.Topology.Sheaves.Skyscraper")}`skyscraperPresheafStalkAdjunction` and
+{name (scope := "Mathlib.Topology.Sheaves.Skyscraper")}`stalkSkyscraperSheafAdjunction` for
+presheaves and sheaves with values in a category. Through this adjunction a linear map out of a
+stalk is the same thing as a morphism of presheaves of modules, which is how stalks of functors
+given by universal properties, such as pullback, are computed.
 
 ## Main declarations
 
-* `TauCeti.PresheafOfModules.skyscraper`: the skyscraper presheaf of modules at `x` with value
-  `T`;
-* `TauCeti.PresheafOfModules.skyscraperHomEquiv`: the bijection between `S_x`-linear maps
-  `N_x → T` and morphisms `N ⟶ x_* T`, computed on sections by
-  `TauCeti.PresheafOfModules.skyscraperHomEquiv_apply_app_apply` and on germs by
-  `TauCeti.PresheafOfModules.skyscraperHomEquiv_symm_apply_germ`.
+* {forward}`TauCeti.PresheafOfModules.skyscraper`: the skyscraper presheaf of modules at $`x` with
+  value $`T`;
+* {forward}`TauCeti.PresheafOfModules.skyscraperHomEquiv`: the bijection between $`S_x`-linear maps
+  $`N_x \to T` and morphisms $`N \longrightarrow x_* T`, computed on sections by
+  {forward}`TauCeti.PresheafOfModules.skyscraperHomEquiv_apply_app_apply` and on germs by
+  {forward}`TauCeti.PresheafOfModules.skyscraperHomEquiv_symm_apply_germ`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II, Exercise 1.17 (skyscraper sheaves).
+* R. Hartshorne, _Algebraic Geometry_, II, Exercise 1.17 (skyscraper sheaves).
 -/
 
 public section
@@ -53,21 +59,22 @@ namespace PresheafOfModules
 variable {X : TopCat.{u}} (S : X.Presheaf CommRingCat.{u}) (x : X)
   (T : Type u) [AddCommGroup T] [Module (S.stalk x) T]
 
-/-- The `S(U)`-module structure on the sections `PLift (x ∈ U) → T` of the skyscraper over `U`:
-a section `r` acts through its germ `r_x` at `x`. -/
+/-- The $`S(U)`-module structure on the sections {lean}`PLift (x ∈ U) → T` of the skyscraper over
+{lean}`U`: a section $`r` acts through its germ $`r_x` at {lean}`x`. -/
 abbrev skyscraperSectionsModule (U : Opens X) : Module (S.obj (op U)) (PLift (x ∈ U) → T) :=
   @Pi.module _ _ _ _ _ fun p ↦ Module.compHom T (S.germ U x p.down).hom
 
-/-- The sections of the skyscraper presheaf of modules over `U`: a value in `T` when `x ∈ U`, and
-nothing otherwise. Its body is exposed so that sections are functions out of `PLift (x ∈ U)`. -/
+/-- The sections of the skyscraper presheaf of modules over {lean}`U`: a value in {lean}`T` when
+$`x \in U`, and nothing otherwise. Its body is exposed so that sections are functions out of
+{lean}`PLift (x ∈ U)`. -/
 @[expose] def skyscraperObj (U : Opens X) :
     ModuleCat.{u} ((S ⋙ forget₂ CommRingCat RingCat.{u}).obj (op U)) :=
   letI := skyscraperSectionsModule S x T U
   ModuleCat.of (S.obj (op U)) (PLift (x ∈ U) → T)
 
-/-- The skyscraper presheaf of modules at `x` with value the `S_x`-module `T`. Its sections over
-`U` are `T` when `x ∈ U` and `0` otherwise, and `S(U)` acts through germs at `x`. Its body is
-exposed so that sections and restriction maps compute. -/
+/-- The skyscraper presheaf of modules at {lean}`x` with value the $`S_x`-module {lean}`T`. Its
+sections over $`U` are {lean}`T` when $`x \in U` and $`0` otherwise, and $`S(U)` acts through germs
+at {lean}`x`. Its body is exposed so that sections and restriction maps compute. -/
 @[expose] def skyscraper : _root_.PresheafOfModules.{u} (S ⋙ forget₂ CommRingCat RingCat.{u}) where
   obj U := skyscraperObj S x T U.unop
   map {U V} f := ModuleCat.ofHom (X := skyscraperObj S x T U.unop)
@@ -80,7 +87,7 @@ exposed so that sections and restriction maps compute. -/
 
 variable {S x T}
 
-/-- A section of `S` acts on a section of the skyscraper through its germ at `x`. -/
+/-- A section of {lean}`S` acts on a section of the skyscraper through its germ at {lean}`x`. -/
 @[simp]
 lemma skyscraper_smul_apply (U : Opens X) (r : S.obj (op U))
     (s : (skyscraper S x T).obj (op U)) (p : PLift (x ∈ U)) :
@@ -98,8 +105,8 @@ lemma skyscraper_map_apply {U V : (Opens X)ᵒᵖ} (f : U ⟶ V) (s : (skyscrape
 
 variable (x T) (N : _root_.PresheafOfModules.{u} (S ⋙ forget₂ CommRingCat RingCat.{u}))
 
-/-- The morphism into the skyscraper induced by a linear map `g` out of the stalk at `x`: a
-section `m` over `U ∋ x` goes to `g (m_x)`. -/
+/-- The morphism into the skyscraper induced by a linear map {lean}`g` out of the stalk at
+{lean}`x`: a section $`m` over $`U \ni x` goes to $`g (m_x)`. -/
 private def toSkyscraper (g : ↑(TopCat.Presheaf.stalk N.presheaf x) →ₗ[S.stalk x] T) :
     N ⟶ skyscraper S x T where
   app U := ModuleCat.ofHom (X := N.obj U) (Y := (skyscraper S x T).obj U)
@@ -114,7 +121,8 @@ private def toSkyscraper (g : ↑(TopCat.Presheaf.stalk N.presheaf x) →ₗ[S.s
     funext p
     exact congrArg g (TopCat.Presheaf.germ_res_apply N.presheaf f.unop x p.down m)
 
-/-- The component at `U ∋ x` of a morphism into the skyscraper, as an additive map to `T`. -/
+/-- The component at $`U \ni x` of a morphism into the skyscraper, as an additive map to {lean}`T`.
+-/
 private def ofSkyscraperSection (α : N ⟶ skyscraper S x T) (U : Opens X) (hx : x ∈ U) :
     N.obj (op U) →+ T :=
   AddMonoidHom.mk' (fun m ↦ α.app (op U) m ⟨hx⟩)
@@ -132,8 +140,8 @@ private lemma ofSkyscraperSection_smul (α : N ⟶ skyscraper S x T) (U : Opens 
       S.germ U x hx r • ofSkyscraperSection x T N α U hx m :=
   congrFun ((α.app (op U)).hom.map_smul r m) ⟨hx⟩
 
-/-- The linear map out of the stalk at `x` induced by a morphism `α` into the skyscraper: the
-germ of `m` goes to the value of `α m` at `x`. -/
+/-- The linear map out of the stalk at {lean}`x` induced by a morphism {lean}`α` into the
+skyscraper: the germ of $`m` goes to the value of $`\alpha m` at {lean}`x`. -/
 private def ofSkyscraper (α : N ⟶ skyscraper S x T) :
     ↑(TopCat.Presheaf.stalk N.presheaf x) →ₗ[S.stalk x] T :=
   N.stalkLiftCommRing x (ofSkyscraperSection x T N α) (ofSkyscraperSection_res x T N α)
@@ -145,8 +153,8 @@ private lemma ofSkyscraper_germ (α : N ⟶ skyscraper S x T) (U : Opens X) (hx 
   N.stalkLiftCommRing_germ x _ (ofSkyscraperSection_res x T N α)
     (ofSkyscraperSection_smul x T N α) U hx m
 
-/-- The skyscraper at `x` is right adjoint to the stalk at `x`: `S_x`-linear maps `N_x → T`
-correspond to morphisms `N ⟶ x_* T` of presheaves of modules. -/
+/-- The skyscraper at {lean}`x` is right adjoint to the stalk at {lean}`x`: $`S_x`-linear maps
+$`N_x \to T` correspond to morphisms $`N \longrightarrow x_* T` of presheaves of modules. -/
 def skyscraperHomEquiv :
     (↑(TopCat.Presheaf.stalk N.presheaf x) →ₗ[S.stalk x] T) ≃ (N ⟶ skyscraper S x T) where
   toFun := toSkyscraper x T N
@@ -160,8 +168,8 @@ def skyscraperHomEquiv :
     funext p
     exact ofSkyscraper_germ x T N α U.unop p.down m
 
-/-- The morphism into the skyscraper attached to `g` sends a section `m` over `U ∋ x` to
-`g (m_x)`. -/
+/-- The morphism into the skyscraper attached to {lean}`g` sends a section {lean}`m` over $`U \ni x`
+to $`g (m_x)`. -/
 @[simp]
 lemma skyscraperHomEquiv_apply_app_apply
     (g : ↑(TopCat.Presheaf.stalk N.presheaf x) →ₗ[S.stalk x] T) (U : (Opens X)ᵒᵖ)
@@ -171,8 +179,8 @@ lemma skyscraperHomEquiv_apply_app_apply
       g (TopCat.Presheaf.germ N.presheaf U.unop x p.down m)) :=
   (rfl)
 
-/-- The linear map attached to a morphism `α` into the skyscraper sends the germ of `m` to the
-value of `α m` at `x`. -/
+/-- The linear map attached to a morphism {lean}`α` into the skyscraper sends the germ of {lean}`m`
+to the value of $`\alpha m` at {lean}`x`. -/
 @[simp]
 lemma skyscraperHomEquiv_symm_apply_germ (α : N ⟶ skyscraper S x T) (U : Opens X)
     (hx : x ∈ U) (m : N.obj (op U)) :
@@ -182,8 +190,8 @@ lemma skyscraperHomEquiv_symm_apply_germ (α : N ⟶ skyscraper S x T) (U : Open
       α.app (op U) m ⟨hx⟩) :=
   ofSkyscraper_germ x T N α U hx m
 
-/-- Naturality of `skyscraperHomEquiv` in the source: precomposing with `β : N' ⟶ N` corresponds
-to precomposing with the stalk map of `β`. -/
+/-- Naturality of {name}`skyscraperHomEquiv` in the source: precomposing with
+$`\beta : N' \longrightarrow N` corresponds to precomposing with the stalk map of {lean}`β`. -/
 lemma skyscraperHomEquiv_naturality_left
     {N' : _root_.PresheafOfModules.{u} (S ⋙ forget₂ CommRingCat RingCat.{u})} (β : N' ⟶ N)
     (g : ↑(TopCat.Presheaf.stalk N.presheaf x) →ₗ[S.stalk x] T) :

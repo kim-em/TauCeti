@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Injective
 
+set_option doc.verso true
+
 /-!
 # Injectivity of Matlis duals
 
@@ -25,7 +27,7 @@ universe u v w
 
 attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_moduleOfAlgebra
 
-/-- **The Matlis dual of a projective right module is injective.** -/
+/-- *The Matlis dual of a projective right module is injective.* -/
 theorem injective_matlisDualOpObj_of_projective (R : Type*) [CommRing R]
     {A : Type u} [Ring A] [Algebra R A] (E : Type v) [AddCommGroup E] [Module R E]
     [Module.Injective R E] [Small.{v} R] (P : ModuleCat.{max u v w} Aᵐᵒᵖ)

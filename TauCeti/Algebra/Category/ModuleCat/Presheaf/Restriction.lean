@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.OfCommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of linear combinations in presheaves of modules
@@ -16,9 +19,10 @@ gives the corresponding combination with the composite restriction maps.
 
 ## Main declarations
 
-* `PresheafOfModules.map_sum_smul_map`: restriction of a linear combination of restricted sections.
-* `PresheafOfModulesOfCommRing.map_map_smul`: restriction of a scalar multiple with a restricted
-  coefficient.
+* {forward}`PresheafOfModules.map_sum_smul_map`: restriction of a linear combination of restricted
+  sections.
+* {forward}`PresheafOfModulesOfCommRing.map_map_smul`: restriction of a scalar multiple with a
+  restricted coefficient.
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}} (N : PresheafOfModules.{v} R)
 
-/-- Restricting a linear combination of restricted sections along `h₀` gives the corresponding
+/-- Restricting a linear combination of restricted sections along {lean}`h₀` gives the corresponding
 combination with the composite restriction maps. -/
 theorem map_sum_smul_map {U V₀ V : C} (f₀ : V₀ ⟶ U) (h₀ : V ⟶ V₀)
     {ι : Type*} [Fintype ι] {W : ι → C} (g₀ : ∀ k, V₀ ⟶ W k) (n : ∀ k, N.obj (op (W k)))

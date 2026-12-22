@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite biproducts of sheaves of modules
@@ -18,7 +21,7 @@ construct finite free sheaves and their monoidal duality.
 
 ## Main declaration
 
-* `TauCeti.SheafOfModules.hasFiniteBiproducts`.
+* {forward}`TauCeti.SheafOfModules.hasFiniteBiproducts`.
 -/
 
 public section

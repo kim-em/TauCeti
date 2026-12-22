@@ -6,33 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers and pushforward along a left adjoint of sites
 
-Let `F : C ⥤ D` be left adjoint to `G : D ⥤ C`, both continuous, and let `φ` and `ψ` be
-compatible morphisms of sheaves of rings along `F` and `G`. Mathlib's
-`SheafOfModules.pushforwardPushforwardAdj` makes the pushforward along `φ` left adjoint to the
-pushforward along `ψ`. For the inclusion of an open subset `U` of a topological space, the
-pushforward along `φ` is restriction to `U`.
+Let $`F : C \to D` be left adjoint to $`G : D \to C`, both continuous, and let $`\varphi` and
+$`\psi` be compatible morphisms of sheaves of rings along $`F` and $`G`. Mathlib's
+{name}`SheafOfModules.pushforwardPushforwardAdj` makes the pushforward along $`\varphi` left adjoint
+to the pushforward along $`\psi`. For the inclusion of an open subset $`U` of a topological space,
+the pushforward along $`\varphi` is restriction to $`U`.
 
-This file shows that the unit `M ⟶ ψ_* φ_* M` of this adjunction is compatible with the canonical
-exterior-power comparisons `⋀ⁿ (φ_* M) ⟶ φ_* (⋀ⁿ M)` and `⋀ⁿ (ψ_* N) ⟶ ψ_* (⋀ⁿ N)` of the two
-pushforwards: on sections both sides restrict each factor of a wedge along the counit of
-`F ⊣ G`. This is the exterior-power analogue of
-`TauCeti.SheafOfModules.pushforwardPushforwardAdj_unit_app_symmetricPower`, and it is what
-identifies the canonical exterior-power comparison of a pullback along an open immersion with the
-inverse of the restriction isomorphism.
+This file shows that the unit $`M \to \psi_* \varphi_* M` of this adjunction is compatible with the
+canonical exterior-power comparisons $`\bigwedge^n (\varphi_* M) \to \varphi_* (\bigwedge^n M)` and
+$`\bigwedge^n (\psi_* N) \to \psi_* (\bigwedge^n N)` of the two pushforwards: on sections both sides
+restrict each factor of a wedge along the counit of $`F \dashv G`. This is the exterior-power
+analogue of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Restriction")}`TauCeti.SheafOfModules.pushforwardPushforwardAdj_unit_app_symmetricPower`,
+and it is what identifies the canonical exterior-power comparison of a pullback along an open
+immersion with the inverse of the restriction isomorphism.
 
 ## Main declaration
 
-* `TauCeti.SheafOfModules.pushforwardPushforwardAdj_unit_app_exteriorPower`: the unit of the
-  adjunction between pushforwards, evaluated on `⋀ⁿ M`, factors through the two exterior-power
-  comparisons.
+* {forward}`TauCeti.SheafOfModules.pushforwardPushforwardAdj_unit_app_exteriorPower`: the unit of
+  the adjunction between pushforwards, evaluated on $`\bigwedge^n M`, factors through the two
+  exterior-power comparisons.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -67,9 +71,10 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
       _root_.SheafOfModules.pushforwardIdHom (ringCatSheaf S))
 
 -- Adapted from `TauCeti.SheafOfModules.pushforwardPushforwardAdj_unit_app_symmetricPower`.
-/-- The unit `⋀ⁿ M ⟶ ψ_* φ_* (⋀ⁿ M)` of the adjunction between pushforwards is the exterior
-power of the unit of `M`, followed by the exterior-power comparisons of `ψ_*` and of `φ_*`. On
-sections over `V` both sides restrict each factor of a wedge along the counit `F (G V) ⟶ V`. -/
+/-- The unit $`\bigwedge^n M \to \psi_* \varphi_* (\bigwedge^n M)` of the adjunction between
+pushforwards is the exterior power of the unit of {lean}`M`, followed by the exterior-power
+comparisons of $`\psi_*` and of $`\varphi_*`. On sections over $`V` both sides restrict each factor
+of a wedge along the counit $`F(G(V)) \to V`. -/
 theorem pushforwardPushforwardAdj_unit_app_exteriorPower (n : ℕ)
     (M : _root_.SheafOfModules.{u} (ringCatSheaf R)) :
     (_root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ H₁ H₂).unit.app

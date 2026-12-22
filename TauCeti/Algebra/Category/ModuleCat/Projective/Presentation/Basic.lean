@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Projective.FinitePresentation
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+set_option doc.verso true
+
 /-!
 # Short complexes of finite projective presentations
 

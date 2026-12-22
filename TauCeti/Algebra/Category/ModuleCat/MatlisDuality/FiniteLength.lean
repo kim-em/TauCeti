@@ -10,58 +10,63 @@ public import TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.RingTheory.Length.Algebra
 public import TauCeti.CategoryTheory.Preadditive.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matlis duality on modules of finite length
 
-Let `R` be a commutative ring, `A` an `R`-algebra, and `E` an injective `R`-module such that
-`Hom_R(R ⧸ 𝔪, E)` has length one for every maximal ideal `𝔪`: for instance an injective hull of
-`R ⧸ J(R)` when `R ⧸ J(R)` is semisimple
-(`TauCeti.IsInjectiveEnvelope.length_quotient_linearMap_eq_one`), `E = R` for a field `R`, or
-`E = ℚ ⧸ ℤ` for `R = ℤ`. Then the Matlis dual `D_R = Hom_R(-, E)` is an anti-equivalence between the
-left and the right `A`-modules of finite length over `R` (`ModuleCat.matlisDuality`), with
-evaluation `M → D_R (D_R M)` as unit and counit. These are the modules whose restriction of scalars
-to `R` has finite length; over a field they are the finite-dimensional modules.
+Let $`R` be a commutative ring, $`A` an $`R`-algebra, and $`E` an injective $`R`-module such that
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal $`\mathfrak{m}`:
+for instance an injective hull of $`R / J(R)` when $`R / J(R)` is semisimple
+({name (scope := "TauCeti.RingTheory.MatlisDuality.Semilocal")}`TauCeti.IsInjectiveEnvelope.length_quotient_linearMap_eq_one`),
+$`E = R` for a field $`R`, or $`E = \mathbb{Q} / \mathbb{Z}` for $`R = \mathbb{Z}`. Then the Matlis
+dual $`D_R = \operatorname{Hom}_R(-, E)` is an anti-equivalence between the left and the right
+$`A`-modules of finite length over $`R` ({forward}`ModuleCat.matlisDuality`), with evaluation
+$`M \to D_R(D_R(M))` as unit and counit. These are the modules whose restriction of scalars to $`R`
+has finite length; over a field they are the finite-dimensional modules.
 
-When `A` is finitely generated as an `R`-module, a module has finite length over `R` exactly when it
-has finite length over `A` (`TauCeti.isFiniteLength_iff_of_finite`), so the duality is one between
-the categories of left and right `A`-modules of finite length (`ModuleCat.matlisDualityOfFinite`).
-Without finiteness of `A` the two classes can differ, and the duality is on the first: the free
-algebra `k⟨x, y⟩` has simple modules of infinite dimension over `k`, for which evaluation
-`M → D_R (D_R M)` is not surjective.
+When $`A` is finitely generated as an $`R`-module, a module has finite length over $`R` exactly when
+it has finite length over $`A` ({name}`TauCeti.isFiniteLength_iff_of_finite`), so the duality is one
+between the categories of left and right $`A`-modules of finite length
+({forward}`ModuleCat.matlisDualityOfFinite`). Without finiteness of $`A` the two classes can differ,
+and the duality is on the first: the free algebra $`k\langle x, y\rangle` has simple modules of
+infinite dimension over $`k`, for which evaluation $`M \to D_R(D_R(M))` is not surjective.
 
-The construction `ModuleCat.matlisDualityOn` restricts `D_R` to any two classes of modules of
-finite length over `R` that it exchanges. Besides the two dualities above, it gives the duality
+The construction {forward}`ModuleCat.matlisDualityOn` restricts $`D_R` to any two classes of modules
+of finite length over $`R` that it exchanges. Besides the two dualities above, it gives the duality
 between finitely generated modules over an Artin algebra
-(`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`).
+({name (scope := "TauCeti.Algebra.Category.FGModuleCat.MatlisDuality.Basic")}`TauCeti.IsInjectiveEnvelope.fgModuleCatMatlisDuality`).
 
-The consequences of the duality are recorded for bundled modules of finite length over `R`:
+The consequences of the duality are recorded for bundled modules of finite length over $`R`:
 dualizing is bijective on morphisms, reflects isomorphisms, reverses endomorphism rings, and
 preserves and reflects indecomposability.
 
 ## Main definitions
 
-* `ModuleCat.matlisDualityOn`: `D_R` as an anti-equivalence between two classes of modules of
-  finite length over `R` that it exchanges.
-* `ModuleCat.matlisDuality`: the anti-equivalence between left and right `A`-modules of finite
-  length over `R`.
-* `ModuleCat.matlisDualityOfFinite`: for `A` finite over `R`, the anti-equivalence between left and
-  right `A`-modules of finite length.
-* `ModuleCat.matlisDualEndRingEquiv` and `ModuleCat.matlisDualOpEndRingEquiv`: the ring isomorphism
-  `End(M)ᵐᵒᵖ ≃ End(D_R M)`.
+* {forward}`ModuleCat.matlisDualityOn`: $`D_R` as an anti-equivalence between two classes of modules
+  of finite length over $`R` that it exchanges.
+* {forward}`ModuleCat.matlisDuality`: the anti-equivalence between left and right $`A`-modules of
+  finite length over $`R`.
+* {forward}`ModuleCat.matlisDualityOfFinite`: for $`A` finite over $`R`, the anti-equivalence
+  between left and right $`A`-modules of finite length.
+* {forward}`ModuleCat.matlisDualEndRingEquiv` and {forward}`ModuleCat.matlisDualOpEndRingEquiv`: the
+  ring isomorphism $`\operatorname{End}(M)^{mop} \simeq \operatorname{End}(D_R M)`.
 
 ## Main results
 
-* `ModuleCat.bijective_matlisDualMap` and `ModuleCat.bijective_matlisDualOpMap`: dualizing is
-  bijective on morphisms into a module of finite length over `R`.
-* `ModuleCat.nonempty_iso_matlisDualObj_iff` and `ModuleCat.nonempty_iso_matlisDualOpObj_iff`:
-  dualizing reflects isomorphisms.
-* `ModuleCat.indecomposable_matlisDualObj_iff` and `ModuleCat.indecomposable_matlisDualOpObj_iff`:
-  dualizing preserves and reflects indecomposability.
+* {forward}`ModuleCat.bijective_matlisDualMap` and {forward}`ModuleCat.bijective_matlisDualOpMap`:
+  dualizing is bijective on morphisms into a module of finite length over $`R`.
+* {forward}`ModuleCat.nonempty_iso_matlisDualObj_iff` and
+  {forward}`ModuleCat.nonempty_iso_matlisDualOpObj_iff`: dualizing reflects isomorphisms.
+* {forward}`ModuleCat.indecomposable_matlisDualObj_iff` and
+  {forward}`ModuleCat.indecomposable_matlisDualOpObj_iff`: dualizing preserves and reflects
+  indecomposability.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section II.3.
 * The Stacks Project, Section 47.7, Matlis duality, Tag 08Z1.
 -/
@@ -82,23 +87,24 @@ variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
   (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 
 include hE in
-/-- The dual of a left module of finite length over `R` has finite length over `R`. -/
+/-- The dual of a left module of finite length over {lean}`R` has finite length over {lean}`R`. -/
 theorem isFiniteLength_matlisDualObj {M : ModuleCat.{max v w} A} (hM : IsFiniteLength R M) :
     IsFiniteLength R (matlisDualObj R E M) := by
   rw [← Module.length_ne_top_iff] at hM ⊢
   rwa [(matlisDualObjLinearEquiv R E M).length_eq, length_linearMap_of_forall_isMaximal hE]
 
 include hE in
-/-- The dual of a right module of finite length over `R` has finite length over `R`. -/
+/-- The dual of a right module of finite length over {lean}`R` has finite length over {lean}`R`. -/
 theorem isFiniteLength_matlisDualOpObj {N : ModuleCat.{max v w} Aᵐᵒᵖ} (hN : IsFiniteLength R N) :
     IsFiniteLength R (matlisDualOpObj R E N) := by
   rw [← Module.length_ne_top_iff] at hN ⊢
   rwa [((matlisDualOpObjEquiv R E N).restrictScalars R).length_eq,
     (equivLinearMap R E N).length_eq, length_linearMap_of_forall_isMaximal hE]
 
-/-- **Matlis duality on classes of modules it exchanges.** If `P` and `Q` are classes of left and
-right `A`-modules of finite length over `R`, and `D_R` sends `P` into `Q` and `Q` into `P`, then
-`D_R` is an anti-equivalence between them, with evaluation as unit and counit. -/
+/-- *Matlis duality on classes of modules it exchanges.* If {lean}`P` and {lean}`Q` are classes of
+left and right {lean}`A`-modules of finite length over {lean}`R`, and $`D_R` sends {lean}`P` into
+{lean}`Q` and {lean}`Q` into {lean}`P`, then $`D_R` is an anti-equivalence between them, with
+evaluation as unit and counit. -/
 @[expose]
 noncomputable def matlisDualityOn (P : ObjectProperty (ModuleCat.{max v w} A))
     (Q : ObjectProperty (ModuleCat.{max v w} Aᵐᵒᵖ))
@@ -139,14 +145,14 @@ theorem matlisDualityOn_inverse_map_unop_hom {N N' : Q.FullSubcategory} (g : N �
     ((matlisDualityOn hE P Q hP hQ hPQ hQP).inverse.map g).unop.hom = matlisDualOpMap R E g.hom :=
   rfl
 
-/-- The unit of the duality is evaluation `M → D_R (D_R M)`. -/
+/-- The unit of the duality is evaluation $`M \to D_R(D_R(M))`. -/
 @[simp]
 theorem matlisDualityOn_unitIso_inv_app (M : P.FullSubcategoryᵒᵖ) :
     ((matlisDualityOn hE P Q hP hQ hPQ hQP).unitIso.inv.app M).unop.hom =
       (matlisDualEvalIso hE M.unop.obj (hP _ M.unop.property)).hom :=
   rfl
 
-/-- The inverse of the counit of the duality is evaluation `N → D_R (D_R N)`. -/
+/-- The inverse of the counit of the duality is evaluation $`N \to D_R(D_R(N))`. -/
 @[simp]
 theorem matlisDualityOn_counitIso_inv_app (N : Q.FullSubcategory) :
     ((matlisDualityOn hE P Q hP hQ hPQ hQP).counitIso.inv.app N).hom =
@@ -155,10 +161,11 @@ theorem matlisDualityOn_counitIso_inv_app (N : Q.FullSubcategory) :
 
 end OnLemmas
 
-/-- **Matlis duality on modules of finite length.** If `E` is injective and `Hom_R(R ⧸ 𝔪, E)` has
-length one for every maximal ideal `𝔪`, then `D_R = Hom_R(-, E)` is an anti-equivalence between the
-left and the right `A`-modules of finite length over `R`, for every `R`-algebra `A`. Over a field
-these are the finite-dimensional modules. -/
+/-- *Matlis duality on modules of finite length.* If {lean}`E` is injective and
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal $`\mathfrak{m}`,
+then $`D_R = \operatorname{Hom}_R(-, E)` is an anti-equivalence between the left and the right
+{lean}`A`-modules of finite length over {lean}`R`, for every {lean}`R`-algebra {lean}`A`. Over a
+field these are the finite-dimensional modules. -/
 @[expose]
 noncomputable def matlisDuality :
     ((isFiniteLength.{max v w} R).inverseImage
@@ -173,10 +180,10 @@ noncomputable def matlisDuality :
       (isFiniteLength_matlisDualOpObj hE
         ((isFiniteLength_inverseImage_restrictScalars_iff N).mp h)))
 
-/-- **Matlis duality for modules of finite length over a finite algebra.** For an `R`-algebra `A`
-that is finitely generated as an `R`-module, `D_R` is an anti-equivalence between the left and the
-right `A`-modules of finite length, since these are the modules of finite length over `R`
-(`TauCeti.isFiniteLength_iff_of_finite`). -/
+/-- *Matlis duality for modules of finite length over a finite algebra.* For an {lean}`R`-algebra
+{lean}`A` that is finitely generated as an {lean}`R`-module, $`D_R` is an anti-equivalence between
+the left and the right {lean}`A`-modules of finite length, since these are the modules of finite
+length over {lean}`R` ({name}`TauCeti.isFiniteLength_iff_of_finite`). -/
 @[expose]
 noncomputable def matlisDualityOfFinite [Module.Finite R A] :
     (isFiniteLength.{max v w} A).FullSubcategoryᵒᵖ ≌
@@ -221,7 +228,7 @@ theorem matlisDuality_inverse_map_unop_hom
     ((matlisDuality hE).inverse.map g).unop.hom = matlisDualOpMap R E g.hom :=
   rfl
 
-/-- The unit of `ModuleCat.matlisDuality` is evaluation `M → D_R (D_R M)`. -/
+/-- The unit of {name}`ModuleCat.matlisDuality` is evaluation $`M \to D_R(D_R(M))`. -/
 @[simp]
 theorem matlisDuality_unitIso_inv_app
     (M : ((isFiniteLength.{max v w} R).inverseImage
@@ -231,7 +238,8 @@ theorem matlisDuality_unitIso_inv_app
         ((isFiniteLength_inverseImage_restrictScalars_iff _).mp M.unop.property)).hom :=
   rfl
 
-/-- The inverse of the counit of `ModuleCat.matlisDuality` is evaluation `N → D_R (D_R N)`. -/
+/-- The inverse of the counit of {name}`ModuleCat.matlisDuality` is evaluation $`N \to D_R(D_R(N))`.
+-/
 @[simp]
 theorem matlisDuality_counitIso_inv_app
     (N : ((isFiniteLength.{max v w} R).inverseImage
@@ -267,7 +275,7 @@ theorem matlisDualityOfFinite_inverse_map_unop_hom
     ((matlisDualityOfFinite hE).inverse.map g).unop.hom = matlisDualOpMap R E g.hom :=
   rfl
 
-/-- The unit of `ModuleCat.matlisDualityOfFinite` is evaluation `M → D_R (D_R M)`. -/
+/-- The unit of {name}`ModuleCat.matlisDualityOfFinite` is evaluation $`M \to D_R(D_R(M))`. -/
 @[simp]
 theorem matlisDualityOfFinite_unitIso_inv_app
     (M : (isFiniteLength.{max v w} A).FullSubcategoryᵒᵖ) :
@@ -276,8 +284,8 @@ theorem matlisDualityOfFinite_unitIso_inv_app
         ((isFiniteLength_iff _).mp M.unop.property))).hom :=
   rfl
 
-/-- The inverse of the counit of `ModuleCat.matlisDualityOfFinite` is evaluation
-`N → D_R (D_R N)`. -/
+/-- The inverse of the counit of {name}`ModuleCat.matlisDualityOfFinite` is evaluation
+$`N \to D_R(D_R(N))`. -/
 @[simp]
 theorem matlisDualityOfFinite_counitIso_inv_app
     (N : (isFiniteLength.{max v w} Aᵐᵒᵖ).FullSubcategory) :
@@ -292,16 +300,16 @@ section Consequences
 
 /-! ### Consequences of the duality
 
-Each statement below is about modules of finite length over `R`, as objects of `ModuleCat`, and
-is read off from `ModuleCat.matlisDuality`: an anti-equivalence is fully faithful, so it is
-bijective on morphisms, reflects isomorphisms, and identifies endomorphism rings up to reversal of
-multiplication, which in turn transfers indecomposability. -/
+Each statement below is about modules of finite length over $`R`, as objects of {name}`ModuleCat`,
+and is read off from {forward}`ModuleCat.matlisDuality`: an anti-equivalence is fully faithful, so
+it is bijective on morphisms, reflects isomorphisms, and identifies endomorphism rings up to
+reversal of multiplication, which in turn transfers indecomposability. -/
 
 variable {M M' : ModuleCat.{max v w} A}
 
 include hE in
-/-- **Matlis duality is bijective on morphisms** of left modules into a module of finite length over
-`R`. -/
+/-- *Matlis duality is bijective on morphisms* of left modules into a module of finite length over
+{lean}`R`. -/
 theorem bijective_matlisDualMap (hM' : IsFiniteLength R M') :
     Function.Bijective
       (matlisDualMap R E : (M ⟶ M') → (matlisDualObj R E M' ⟶ matlisDualObj R E M)) := by
@@ -319,7 +327,7 @@ theorem bijective_matlisDualMap (hM' : IsFiniteLength R M') :
     simpa using congrArg (fun k ↦ equivLinearMap R E M (k (matlisDualObjEquiv R E M' ψ)) x) hg
 
 include hE in
-/-- **Matlis duality reflects isomorphisms** of left modules of finite length over `R`. -/
+/-- *Matlis duality reflects isomorphisms* of left modules of finite length over {lean}`R`. -/
 theorem nonempty_iso_matlisDualObj_iff (hM : IsFiniteLength R M) (hM' : IsFiniteLength R M') :
     Nonempty (matlisDualObj R E M ≅ matlisDualObj R E M') ↔ Nonempty (M ≅ M') := by
   refine ⟨fun ⟨i⟩ ↦ ?_, fun ⟨i⟩ ↦ ⟨((matlisDual R E).mapIso i.op).symm⟩⟩
@@ -332,8 +340,9 @@ theorem nonempty_iso_matlisDualObj_iff (hM : IsFiniteLength R M) (hM' : IsFinite
   exact ⟨(P.ι.mapIso k.unop).symm⟩
 
 include hE in
-/-- **Matlis duality reverses endomorphism rings**: for a left module `M` of finite length over
-`R`, dualizing is a ring isomorphism `End(M)ᵐᵒᵖ ≃ End(D_R M)`. -/
+/-- *Matlis duality reverses endomorphism rings*: for a left module {lean}`M` of finite length over
+{lean}`R`, dualizing is a ring isomorphism
+$`\operatorname{End}(M)^{mop} \simeq \operatorname{End}(D_R M)`. -/
 noncomputable def matlisDualEndRingEquiv (hM : IsFiniteLength R M) :
     (End M)ᵐᵒᵖ ≃+* End (matlisDualObj R E M) :=
   RingEquiv.ofBijective
@@ -352,8 +361,8 @@ theorem matlisDualEndRingEquiv_apply_asHom (hM : IsFiniteLength R M) (f : (End M
   (rfl)
 
 include hE in
-/-- **Matlis duality preserves and reflects indecomposability** of left modules of finite length
-over `R`. -/
+/-- *Matlis duality preserves and reflects indecomposability* of left modules of finite length
+over {lean}`R`. -/
 theorem indecomposable_matlisDualObj_iff (hM : IsFiniteLength R M) :
     Indecomposable (matlisDualObj R E M) ↔ Indecomposable M :=
   (TauCeti.indecomposable_iff_of_bijective_of_map_comp (matlisDualMap R E)
@@ -363,8 +372,8 @@ theorem indecomposable_matlisDualObj_iff (hM : IsFiniteLength R M) :
 variable {N N' : ModuleCat.{max v w} Aᵐᵒᵖ}
 
 include hE in
-/-- **Matlis duality is bijective on morphisms** of right modules into a module of finite length
-over `R`. -/
+/-- *Matlis duality is bijective on morphisms* of right modules into a module of finite length
+over {lean}`R`. -/
 theorem bijective_matlisDualOpMap (hN' : IsFiniteLength R N') :
     Function.Bijective
       (matlisDualOpMap R E : (N ⟶ N') → (matlisDualOpObj R E N' ⟶ matlisDualOpObj R E N)) := by
@@ -382,9 +391,10 @@ theorem bijective_matlisDualOpMap (hN' : IsFiniteLength R N') :
     simpa using congrArg (fun k ↦ equivLinearMap R E N (k (matlisDualOpObjEquiv R E N' ψ)) x) hg
 
 include hE in
-/-- Matlis duality is linear and bijective on morphisms of right modules into a module of
-finite length over the scalar ring, provided the coefficients `E` are injective and
-`Hom_R(R/𝔪, E)` has length one for every maximal ideal `𝔪`. -/
+/-- Matlis duality is linear and bijective on morphisms of right modules into a module of finite
+length over the scalar ring, provided the coefficients {lean}`E` are injective and
+$`\operatorname{Hom}_R(R/\mathfrak{m}, E)` has length one for every maximal ideal $`\mathfrak{m}`.
+-/
 noncomputable def matlisDualOpHomLinearEquiv
     (hN' : IsFiniteLength R N') :
     (N ⟶ N') ≃ₗ[R] (matlisDualOpObj R E N' ⟶ matlisDualOpObj R E N) :=
@@ -403,7 +413,7 @@ theorem matlisDualOpHomLinearEquiv_apply
   (rfl)
 
 include hE in
-/-- **Matlis duality reflects isomorphisms** of right modules of finite length over `R`. -/
+/-- *Matlis duality reflects isomorphisms* of right modules of finite length over {lean}`R`. -/
 theorem nonempty_iso_matlisDualOpObj_iff (hN : IsFiniteLength R N) (hN' : IsFiniteLength R N') :
     Nonempty (matlisDualOpObj R E N ≅ matlisDualOpObj R E N') ↔ Nonempty (N ≅ N') := by
   refine ⟨fun ⟨i⟩ ↦ ?_, fun ⟨i⟩ ↦ ⟨((matlisDualOp R E).mapIso i.op).symm⟩⟩
@@ -417,8 +427,9 @@ theorem nonempty_iso_matlisDualOpObj_iff (hN : IsFiniteLength R N) (hN' : IsFini
   exact ⟨(Q.ι.mapIso k).symm⟩
 
 include hE in
-/-- **Matlis duality reverses endomorphism rings**: for a right module `N` of finite length over
-`R`, dualizing is a ring isomorphism `End(N)ᵐᵒᵖ ≃ End(D_R N)`. -/
+/-- *Matlis duality reverses endomorphism rings*: for a right module {lean}`N` of finite length over
+{lean}`R`, dualizing is a ring isomorphism
+$`\operatorname{End}(N)^{mop} \simeq \operatorname{End}(D_R N)`. -/
 noncomputable def matlisDualOpEndRingEquiv (hN : IsFiniteLength R N) :
     (End N)ᵐᵒᵖ ≃+* End (matlisDualOpObj R E N) :=
   RingEquiv.ofBijective
@@ -437,8 +448,8 @@ theorem matlisDualOpEndRingEquiv_apply_asHom (hN : IsFiniteLength R N) (f : (End
   (rfl)
 
 include hE in
-/-- **Matlis duality preserves and reflects indecomposability** of right modules of finite length
-over `R`. -/
+/-- *Matlis duality preserves and reflects indecomposability* of right modules of finite length
+over {lean}`R`. -/
 theorem indecomposable_matlisDualOpObj_iff (hN : IsFiniteLength R N) :
     Indecomposable (matlisDualOpObj R E N) ↔ Indecomposable N :=
   (TauCeti.indecomposable_iff_of_bijective_of_map_comp (matlisDualOpMap R E)

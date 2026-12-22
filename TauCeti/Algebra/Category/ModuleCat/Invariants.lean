@@ -8,25 +8,29 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of actions on modules are submodules of invariants
 
-A functor `J : SingleObj G ⥤ ModuleCat R` is an `R`-module `J.obj *` with an action of the monoid
-`G` by the linear maps `J.map g`, and its limit is the module of invariants. This file reads a
-given limit cone concretely: its leg `c.pt ⟶ J.obj *` is injective
-(`ModuleCat.injective_π_app_star_of_isLimit`), and its range is the submodule
-`ModuleCat.invariants J` of the elements fixed by every `J.map g`
-(`ModuleCat.range_π_app_star_of_isLimit`). So the cone point is identified with the invariants,
-whose inclusion is itself a limit cone (`ModuleCat.isLimitInvariantsCone`). Every action of a
-monoid, of any universe, on modules has a limit: `SingleObj G` is small, so Mathlib's
-`ModuleCat.hasLimitsOfShape` applies, and this file registers it as the instance
-`ModuleCat.hasLimitsOfShape_singleObj`.
+A functor $`J \colon \operatorname{SingleObj}(G) \to \operatorname{ModuleCat}(R)` is an $`R`-module
+$`J(\ast)` with an action of the monoid $`G` by the linear maps $`J(g)`, and its limit is the module
+of invariants. This file reads a given limit cone concretely: its leg $`c \to J(\ast)` is injective
+({forward}`ModuleCat.injective_π_app_star_of_isLimit`), and its range is the submodule
+{forward_lean}`ModuleCat.invariants J` of the elements fixed by every $`J(g)`
+({forward}`ModuleCat.range_π_app_star_of_isLimit`). So the cone point is identified with the
+invariants, whose inclusion is itself a limit cone ({forward}`ModuleCat.isLimitInvariantsCone`).
+Every action of a monoid, of any universe, on modules has a limit: {name}`CategoryTheory.SingleObj`
+$`G` is small, so Mathlib's {name}`ModuleCat.hasLimitsOfShape` applies, and this file registers it
+as the instance {forward}`ModuleCat.hasLimitsOfShape_singleObj`.
 
 This is the form in which limit cones over an action, such as the one by which the transfer of a
 finite quotient covering exhibits the homology of the base as the invariants of the homology of the
-total space (`IsQuotientCoveringMap.isLimitHomologyMapConePairTransferCone`), are applied to
-individual classes.
+total space
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Invariants")}`IsQuotientCoveringMap.isLimitHomologyMapConePairTransferCone`),
+are applied to individual classes.
 -/
 
 @[expose] public section
@@ -43,22 +47,22 @@ variable {G : Type w} [Monoid G] {R : Type u} [Ring R] {J : SingleObj G ⥤ Modu
   {c : Cone J} (hc : IsLimit c)
 
 variable (J) in
-/-- The invariants of an action `J : SingleObj G ⥤ ModuleCat R`: the submodule of the elements of
-`J.obj *` fixed by every `J.map g`. -/
+/-- The invariants of an action {lean}`J : SingleObj G ⥤ ModuleCat R`: the submodule of the elements
+of {lean}`J.obj (SingleObj.star G)` fixed by every $`J(g)`. -/
 def invariants : Submodule R (J.obj (SingleObj.star G)) where
   carrier := {y | ∀ g : G, (J.map g).hom y = y}
   add_mem' hx hy g := by simp [hx g, hy g]
   zero_mem' _ := map_zero _
   smul_mem' r _ hx g := by simp [hx g]
 
-/-- An element lies in the invariants of `J` exactly when every `J.map g` fixes it. -/
+/-- An element lies in the invariants of {lean}`J` exactly when every $`J(g)` fixes it. -/
 @[simp]
 theorem mem_invariants_iff {y : J.obj (SingleObj.star G)} :
     y ∈ invariants J ↔ ∀ g : G, (J.map g).hom y = y :=
   Iff.rfl
 
 variable (J) in
-/-- The cone over `J` given by the inclusion of its invariants. -/
+/-- The cone over {lean}`J` given by the inclusion of its invariants. -/
 @[simps pt π_app]
 def invariantsCone : Cone J where
   pt := ModuleCat.of R (invariants J)
@@ -69,9 +73,9 @@ def invariantsCone : Cone J where
         exact (y.property g).symm }
 
 variable (J) in
-/-- **The invariants are the limit of an action.** The inclusion of the invariants of
-`J : SingleObj G ⥤ ModuleCat R` is a limit cone over `J`: a cone over `J` factors through it by
-restricting its leg to the invariants, in which that leg lands. -/
+/-- *The invariants are the limit of an action.* The inclusion of the invariants of
+{lean}`J : SingleObj G ⥤ ModuleCat R` is a limit cone over {lean}`J`: a cone over {lean}`J` factors
+through it by restricting its leg to the invariants, in which that leg lands. -/
 def isLimitInvariantsCone : IsLimit (invariantsCone J) where
   lift s := ModuleCat.ofHom ((s.π.app (SingleObj.star G)).hom.codRestrict _
     fun x g ↦ congr($(s.w g).hom x))
@@ -83,14 +87,16 @@ def isLimitInvariantsCone : IsLimit (invariantsCone J) where
     ext x
     exact Subtype.ext congr($(hm (SingleObj.star G)).hom x)
 
-/-- **Actions on modules have limits**, whatever the universe of the acting monoid: Mathlib's
-`ModuleCat.hasLimitsOfShape` for the small shape `SingleObj G`, registered as an instance. -/
+/-- *Actions on modules have limits*, whatever the universe of the acting monoid: Mathlib's
+{name}`ModuleCat.hasLimitsOfShape` for the small shape {lean}`SingleObj G`, registered as an
+instance. -/
 instance hasLimitsOfShape_singleObj : HasLimitsOfShape (SingleObj G) (ModuleCat.{v} R) :=
   ModuleCat.hasLimitsOfShape
 
 include hc in
-/-- **The leg of a limit cone over an action is injective.** For a limit cone `c` over
-`J : SingleObj G ⥤ ModuleCat R`, its leg `c.pt ⟶ J.obj *` is injective. -/
+/-- *The leg of a limit cone over an action is injective.* For a limit cone {lean}`c` over
+{lean}`J : SingleObj G ⥤ ModuleCat R`, its leg {lean}`c.pt ⟶ J.obj (SingleObj.star G)` is injective.
+-/
 theorem injective_π_app_star_of_isLimit : Function.Injective (c.π.app (SingleObj.star G)).hom :=
   fun x y h ↦ Concrete.isLimit_ext J hc x y fun j ↦ by
     -- The shape `SingleObj G` has a single object.
@@ -98,9 +104,10 @@ theorem injective_π_app_star_of_isLimit : Function.Injective (c.π.app (SingleO
     exact h
 
 include hc in
-/-- **The range of the leg of a limit cone over an action is the invariants.** For a limit cone `c`
-over `J : SingleObj G ⥤ ModuleCat R`, the range of the leg `c.pt ⟶ J.obj *` is the submodule
-`ModuleCat.invariants J` of the elements fixed by every `J.map g`. -/
+/-- *The range of the leg of a limit cone over an action is the invariants.* For a limit cone
+{lean}`c` over {lean}`J : SingleObj G ⥤ ModuleCat R`, the range of the leg
+{lean}`c.pt ⟶ J.obj (SingleObj.star G)` is the submodule {lean}`ModuleCat.invariants J` of the
+elements fixed by every $`J(g)`. -/
 theorem range_π_app_star_of_isLimit :
     LinearMap.range (c.π.app (SingleObj.star G)).hom = invariants J := by
   refine le_antisymm ?_ fun y hy ↦ ?_

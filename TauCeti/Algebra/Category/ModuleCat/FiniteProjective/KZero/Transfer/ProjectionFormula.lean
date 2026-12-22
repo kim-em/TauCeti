@@ -8,44 +8,48 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Ring
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Transfer.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.ScalarChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projection formula for the transfer on projective `K₀`
+# The projection formula for the transfer on projective $`K_0`
 
-The transfer `f_* : K₀(S) →+ K₀(R)` on projective `K₀` along a ring homomorphism
-`f : R →+* S`, together with its basic properties and functoriality, is developed in
-`TauCeti/Algebra/Category/ModuleCat/FiniteProjective/KZero/Transfer/Basic.lean`. This file
-proves the **projection formula** for that transfer over commutative rings.
+The transfer $`f_*`, an additive homomorphism from $`K_0(S)` to $`K_0(R)`, on projective $`K_0`
+along a ring homomorphism $`f \colon R \to S`, together with its basic properties and functoriality,
+is developed in {module}`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Transfer.Basic`.
+This file proves the *projection formula* for that transfer over commutative rings.
 
-For commutative rings `K₀` is a commutative ring under the tensor product, and the transfer
-satisfies the **projection formula** `f_*(y · f^* x) = f_*(y) · x`. This comes from the
-`R`-linear isomorphism `Q ⊗_S (S ⊗_R P) ≅ Q ⊗_R P`
-(`TauCeti.BalancedExtension.restrictScalarsTensorIso`). Taking `y = 1` gives
-`f_* (f^* x) = [S] · x`, where `[S]` is the class of `S` as an `R`-module. When `S` has a basis of
-`n` elements over `R` this is `n • x`; so, for instance, extension along the diagonal
-`k → k × k` followed by the transfer is multiplication by `2` on `K₀(k)`.
+For commutative rings $`K_0` is a commutative ring under the tensor product, and the transfer
+satisfies the *projection formula* $`f_*(y \cdot f^* x) = f_*(y) \cdot x`. This comes from the
+$`R`-linear isomorphism $`Q \otimes_S (S \otimes_R P) \cong Q \otimes_R P`
+({name}`TauCeti.BalancedExtension.restrictScalarsTensorIso`). Taking $`y = 1` gives
+$`f_*(f^* x) = [S] \cdot x`, where $`[S]` is the class of $`S` as an $`R`-module. When $`S` has a
+basis of $`n` elements over $`R` this is $`n \cdot x`; so, for instance, extension along the
+diagonal $`k \to k \times k` followed by the transfer is multiplication by $`2` on $`K_0(k)`.
 
 ## Main definitions
 
-* `RingHom.finiteProjectiveModulesK0Restrict`: the transfer `K₀(S) →+ K₀(R)`. The transfer
-  itself and its ring-level functoriality live in
-  `TauCeti/Algebra/Category/ModuleCat/FiniteProjective/KZero/Transfer/Basic.lean`, whose import
+* {name}`RingHom.finiteProjectiveModulesK0Restrict`: the transfer (an additive homomorphism from
+  $`K_0(S)` to $`K_0(R)`). The transfer itself and its ring-level functoriality live in
+  {module}`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Transfer.Basic`, whose import
   cone is light; this file adds the projection formula for commutative rings.
 
 ## Main results
 
-* `RingHom.finiteProjectiveModulesK0Restrict_mul_map_extendScalars` and
-  `RingHom.finiteProjectiveModulesK0Restrict_map_extendScalars_mul`: the projection formula for
-  commutative rings.
-* `RingHom.finiteProjectiveModulesK0Restrict_map_extendScalars`: `f_* (f^* x) = [S] · x`, and
-  `RingHom.finiteProjectiveModulesK0Restrict_map_extendScalars_of_basis`: `f_* (f^* x) = n • x`
-  when `S` has a basis of `n` elements over `R`.
+* {forward}`RingHom.finiteProjectiveModulesK0Restrict_mul_map_extendScalars` and
+  {forward}`RingHom.finiteProjectiveModulesK0Restrict_map_extendScalars_mul`: the projection formula
+  for commutative rings.
+* {forward}`RingHom.finiteProjectiveModulesK0Restrict_map_extendScalars`:
+  $`f_*(f^* x) = [S] \cdot x`, and
+  {forward}`RingHom.finiteProjectiveModulesK0Restrict_map_extendScalars_of_basis`:
+  $`f_*(f^* x) = n \cdot x` when $`S` has a basis of $`n` elements over $`R`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §2.8, for
-  the transfer on `K₀` along a ring homomorphism making `S` a finitely generated projective
-  `R`-module and its projection formula, and Chapter V, §3.3, for the general transfer.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §2.8, for
+  the transfer on $`K_0` along a ring homomorphism making $`S` a finitely generated projective
+  $`R`-module and its projection formula, and Chapter V, §3.3, for the general transfer.
 -/
 
 public section
@@ -65,7 +69,7 @@ variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
   (hfin : letI := f.toModule; Module.Finite R S)
   (hproj : letI := f.toModule; Module.Projective R S)
 
-/-- The projection formula on classes: `f_*([Q] · [S ⊗_R P]) = f_*[Q] · [P]`. -/
+/-- The projection formula on classes: $`f_*([Q] \cdot [S \otimes_R P]) = f_*[Q] \cdot [P]`. -/
 private theorem finiteProjectiveModulesK0Restrict_of_mul_map_extendScalars_of
     (Q : (finiteProjectiveModules S).FullSubcategory)
     (P : (finiteProjectiveModules R).FullSubcategory) :
@@ -84,8 +88,8 @@ private theorem finiteProjectiveModulesK0Restrict_of_mul_map_extendScalars_of
       whiskerRightIso
         (eqToIso (f.finiteProjectiveModulesRestrictScalars_obj_obj hfin hproj Q).symm) P.obj
 
-/-- **The projection formula.** For commutative rings, the transfer satisfies
-`f_*(y · f^* x) = f_*(y) · x`, where `f^*` is extension of scalars. -/
+/-- *The projection formula.* For commutative rings, the transfer satisfies
+$`f_*(y \cdot f^* x) = f_*(y) \cdot x`, where $`f^*` is extension of scalars. -/
 theorem finiteProjectiveModulesK0Restrict_mul_map_extendScalars
     (y : SplitK0.{u} (finiteProjectiveModules S).FullSubcategory)
     (x : SplitK0.{u} (finiteProjectiveModules R).FullSubcategory) :
@@ -106,8 +110,8 @@ theorem finiteProjectiveModulesK0Restrict_mul_map_extendScalars
     SplitK0.hom_ext fun Q ↦ DFunLike.congr_fun (h Q) x
   exact DFunLike.congr_fun h' y
 
-/-- **The projection formula.** For commutative rings, the transfer satisfies
-`f_*(f^* x · y) = x · f_*(y)`, where `f^*` is extension of scalars. -/
+/-- *The projection formula.* For commutative rings, the transfer satisfies
+$`f_*(f^* x \cdot y) = x \cdot f_*(y)`, where $`f^*` is extension of scalars. -/
 theorem finiteProjectiveModulesK0Restrict_map_extendScalars_mul
     (x : SplitK0.{u} (finiteProjectiveModules R).FullSubcategory)
     (y : SplitK0.{u} (finiteProjectiveModules S).FullSubcategory) :
@@ -116,8 +120,8 @@ theorem finiteProjectiveModulesK0Restrict_map_extendScalars_mul
       x * f.finiteProjectiveModulesK0Restrict hfin hproj y := by
   rw [mul_comm, finiteProjectiveModulesK0Restrict_mul_map_extendScalars, mul_comm]
 
-/-- **Transfer after extension of scalars.** For commutative rings, `f_* (f^* x) = [S] · x`,
-where `[S]` is the class of `S` as an `R`-module through `f`. -/
+/-- *Transfer after extension of scalars.* For commutative rings, $`f_*(f^* x) = [S] \cdot x`,
+where $`[S]` is the class of {lean}`S` as an {lean}`R`-module through {lean}`f`. -/
 theorem finiteProjectiveModulesK0Restrict_map_extendScalars
     (x : SplitK0.{u} (finiteProjectiveModules R).FullSubcategory) :
     f.finiteProjectiveModulesK0Restrict hfin hproj
@@ -128,9 +132,11 @@ theorem finiteProjectiveModulesK0Restrict_map_extendScalars
   rwa [one_mul, ← FiniteProjectiveModules.splitK0_of_finiteProjectiveModulesRegular,
     finiteProjectiveModulesK0Restrict_of] at h
 
-/-- **Transfer after extension of scalars along a free extension.** For commutative rings, if `S`
-has a basis of `n` elements as an `R`-module through `f`, then `f_* (f^* x) = n • x`. For a finite
-field extension of degree `d` this is multiplication by `d`. -/
+/-- *Transfer after extension of scalars along a free extension.* For commutative rings, if
+{lean}`S` has a basis of $`n` elements as an {lean}`R`-module through {lean}`f`, then
+$`f_*(f^* x) = n \cdot x`. For a finite field extension of degree $`d` this is multiplication by
+$`d`.
+-/
 theorem finiteProjectiveModulesK0Restrict_map_extendScalars_of_basis {ι : Type*} [Fintype ι]
     (b : letI := f.toModule; Module.Basis ι R S)
     (x : SplitK0.{u} (finiteProjectiveModules R).FullSubcategory) :

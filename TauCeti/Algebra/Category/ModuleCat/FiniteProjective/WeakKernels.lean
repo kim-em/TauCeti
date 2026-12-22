@@ -8,22 +8,28 @@ module
 public import Mathlib.CategoryTheory.Limits.WeakLimits.WeakKernels
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.ModuleCat.FreeFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak kernels of finitely generated projective modules over a Noetherian ring
 
-Over a left Noetherian ring `R`, the kernel of a map `f : P ⟶ Q` of finitely generated modules is
-finitely generated, so some finite free module `Rⁿ` maps onto it. The composite `w : Rⁿ ⟶ P` is a
-weak kernel of `f` in any full subcategory of finitely generated projective modules containing
-`Rⁿ`: a map `t : T ⟶ P` with `t ≫ f = 0` lands in the kernel, and lifts along `Rⁿ ↠ ker f`
-since `T` is projective. Unlike the kernel, the weak kernel stays inside the subcategory.
+Over a left Noetherian ring $`R`, the kernel of a map $`f : P \longrightarrow Q` of finitely
+generated modules is finitely generated, so some finite free module $`R^n` maps onto it. The
+composite $`w : R^n \longrightarrow P` is a weak kernel of $`f` in any full subcategory of finitely
+generated projective modules containing $`R^n`: a map $`t : T \longrightarrow P` with $`t \gg f = 0`
+lands in the kernel, and lifts along $`R^n \twoheadrightarrow \ker f` since $`T` is projective.
+Unlike the kernel, the weak kernel stays inside the subcategory.
 
 ## Main results
 
-* `TauCeti.hasWeakKernels_of_forall_projective`: the criterion for a full subcategory of
-  `ModuleCat R`.
-* The instances `HasWeakKernels (finiteProjectiveModules R).FullSubcategory` and
-  `HasWeakKernels (isFreeFiniteModule R).FullSubcategory` over a left Noetherian ring.
+* {forward}`TauCeti.hasWeakKernels_of_forall_projective`: the criterion for a full subcategory of
+  {name}`ModuleCat` over $`R`.
+* The instances {forward}`TauCeti.hasWeakKernels_finiteProjectiveModules` and
+  {forward}`TauCeti.hasWeakKernels_isFreeFiniteModule`: over a left Noetherian ring, the full
+  subcategories of {name}`TauCeti.finiteProjectiveModules` and {name}`TauCeti.isFreeFiniteModule`
+  have weak kernels ({name}`CategoryTheory.Limits.HasWeakKernels`).
 -/
 
 public section
@@ -36,9 +42,9 @@ universe u
 
 variable {R : Type u} [Ring R] [IsNoetherianRing R]
 
-/-- **Weak kernels of finitely generated projective modules.** Over a left Noetherian ring `R`, a
-full subcategory of finitely generated projective modules that contains every `Rⁿ` has weak
-kernels: a finite free module mapping onto the kernel of `f` is a weak kernel. -/
+/-- *Weak kernels of finitely generated projective modules.* Over a left Noetherian ring {lean}`R`,
+a full subcategory of finitely generated projective modules that contains every $`R^n` has weak
+kernels: a finite free module mapping onto the kernel of $`f` is a weak kernel. -/
 theorem hasWeakKernels_of_forall_projective (P : ObjectProperty (ModuleCat.{u} R))
     (hP : ∀ X, P X → Module.Finite R X ∧ Module.Projective R X)
     (hfree : ∀ n : ℕ, P (ModuleCat.of R (Fin n → R))) : HasWeakKernels P.FullSubcategory where

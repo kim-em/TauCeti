@@ -11,27 +11,31 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.FinitePrese
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.FiniteLocallyFree
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Closed
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally free sheaves of modules are dualizable
 
-Let `M` be a locally free sheaf of modules of finite type. Its dual-tensor comparison
-`𝓗om(M, 𝒪) ⊗ N ⟶ 𝓗om(M, N)` is an isomorphism for every `N`
-(`SheafOfModules.isIso_dualTensorIhom_of_isLocallyFree`). By the dual-basis criterion
-`TauCeti.exactPairingOfIsIsoDualTensorIhom`, `𝓗om(M, 𝒪)` is therefore a left dual of `M`, with
-evaluation the evaluation of the internal Hom.
+Let $`M` be a locally free sheaf of modules of finite type. Its dual-tensor comparison
+$`\mathcal{H}om(M, \mathcal{O}) \otimes N \longrightarrow \mathcal{H}om(M, N)` is an isomorphism for
+every $`N` ({forward}`SheafOfModules.isIso_dualTensorIhom_of_isLocallyFree`). By the dual-basis
+criterion {name}`TauCeti.exactPairingOfIsIsoDualTensorIhom`, $`\mathcal{H}om(M, \mathcal{O})` is
+therefore a left dual of $`M`, with evaluation the evaluation of the internal Hom.
 
 Whether a morphism of sheaves is invertible can be checked on a cover
-(`SheafOfModules.isIso_of_coversTop`). Take a cover by charts on which `M` is finite free; there
-the dual-tensor comparison is invertible
-(`SheafOfModules.IsLocallyFree.exists_isLocallyFreeData_isFiniteType_isIso_dualTensorIhom`).
+({name}`SheafOfModules.isIso_of_coversTop`). Take a cover by charts on which $`M` is finite free;
+there the dual-tensor comparison is invertible
+({name}`SheafOfModules.IsLocallyFree.exists_isLocallyFreeData_isFiniteType_isIso_dualTensorIhom`).
 Restriction to a chart is strong monoidal and commutes with internal Hom
-(`SheafOfModules.isIso_overIhomComparison`), so it carries the global comparison to the local one
-(`CategoryTheory.Functor.isIso_map_dualTensorIhom_app`).
+({name}`SheafOfModules.isIso_overIhomComparison`), so it carries the global comparison to the local
+one ({name}`CategoryTheory.Functor.isIso_map_dualTensorIhom_app`).
 
-The same charts show that the dual `𝓗om(M, 𝒪)` is again finite locally free
-(`SheafOfModules.isFiniteLocallyFree_ihom_unit`), and hence so is `𝓗om(M, N) ≅ 𝓗om(M, 𝒪) ⊗ N`
-for finite locally free `M` and `N` (`SheafOfModules.isFiniteLocallyFree_ihom`).
+The same charts show that the dual $`\mathcal{H}om(M, \mathcal{O})` is again finite locally free
+({forward}`SheafOfModules.isFiniteLocallyFree_ihom_unit`), and hence so is
+$`\mathcal{H}om(M, N) \cong \mathcal{H}om(M, \mathcal{O}) \otimes N` for finite locally free $`M`
+and $`N` ({forward}`SheafOfModules.isFiniteLocallyFree_ihom`).
 -/
 
 public section
@@ -60,19 +64,22 @@ variable {C : Type u} [SmallCategory C]
   {R : Sheaf J CommRingCat.{u}}
   (M : _root_.SheafOfModules.{u} (ringCatSheaf R))
 
-/-- The monoidal structure on sheaves of modules over the restriction of `R` to `X`. -/
+/-- The monoidal structure on sheaves of modules over the restriction of {lean}`R` to {lean}`X`. -/
 local instance (X : C) : MonoidalCategory
     (_root_.SheafOfModules.{u} ((ringCatSheaf R).over X)) :=
   monoidalCategory (R.over X)
 
-/-- The closed monoidal structure on sheaves of modules over the restriction of `R` to `X`. -/
+/-- The closed monoidal structure on sheaves of modules over the restriction of {lean}`R` to
+{lean}`X`. -/
 local instance (X : C) : MonoidalClosed
     (_root_.SheafOfModules.{u} ((ringCatSheaf R).over X)) :=
   monoidalClosed (R.over X)
 
-/-- The dual-tensor comparison `𝓗om(M, 𝒪) ⊗ N ⟶ 𝓗om(M, N)` of a locally free sheaf of modules of
-finite type is an isomorphism. By `TauCeti.exactPairingOfIsIsoDualTensorIhom`, `𝓗om(M, 𝒪)` is
-then a left dual of `M`. -/
+/-- The dual-tensor comparison
+$`\mathcal{H}om(M, \mathcal{O}) \otimes N \longrightarrow \mathcal{H}om(M, N)` of a locally free
+sheaf of modules of finite type is an isomorphism. By
+{name}`TauCeti.exactPairingOfIsIsoDualTensorIhom`, $`\mathcal{H}om(M, \mathcal{O})` is then a left
+dual of {lean}`M`. -/
 instance _root_.SheafOfModules.isIso_dualTensorIhom_of_isLocallyFree
     [M.IsLocallyFree] [M.IsFiniteType] : IsIso (dualTensorIhom M) := by
   obtain ⟨q, -, -, hq⟩ :=
@@ -91,8 +98,8 @@ instance _root_.SheafOfModules.isIso_dualTensorIhom_of_isLocallyFree
 variable [∀ X Y, HasSheafify ((J.over X).over Y) AddCommGrpCat.{u}]
   [∀ X Y, ((J.over X).over Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- The dual `𝓗om(M, 𝒪)` of a locally free sheaf of modules of finite type is finite locally
-free. -/
+/-- The dual $`\mathcal{H}om(M, \mathcal{O})` of a locally free sheaf of modules of finite type is
+finite locally free. -/
 theorem _root_.SheafOfModules.isFiniteLocallyFree_ihom_unit [M.IsLocallyFree] [M.IsFiniteType] :
     isFiniteLocallyFree (ringCatSheaf R) ((ihom M).obj (𝟙_ _)) := by
   obtain ⟨q, hq, hq'⟩ := IsLocallyFree.exists_isLocallyFreeData_isFiniteType M

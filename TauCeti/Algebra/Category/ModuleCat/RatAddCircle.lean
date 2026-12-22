@@ -9,26 +9,36 @@ public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Topology.Instances.AddCircle.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The short exact sequence `0 → ℤ → ℚ → ℚ/ℤ → 0`
+# The short exact sequence $`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`
 
-The inclusion of the integers into the rationals followed by reduction modulo `1`, with `ℚ/ℤ`
-realized as the rational circle `AddCircle (1 : ℚ)`, is a short exact sequence of `ℤ`-modules.
+The inclusion of the integers into the rationals followed by reduction modulo $`1`, with
+$`\mathbb{Q}/\mathbb{Z}` realized as the rational circle {lean}`AddCircle (1 : ℚ)`, is a short exact
+sequence of $`\mathbb{Z}`-modules.
 
 ## Main definitions
 
-* `ModuleCat.ratAddCircleShortComplex`: the short complex `ℤ → ℚ → ℚ/ℤ` of `ℤ`-modules.
-* `ModuleCat.ratAddCircleMul`: the pairing `ℚ ⊗ ℚ ⟶ ℚ/ℤ`, multiplication followed by reduction
-  modulo `1`.
+* {forward}`ModuleCat.ratAddCircleShortComplex`: the short complex
+  $`\mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z}` of $`\mathbb{Z}`-modules.
+* {forward}`ModuleCat.ratAddCircleMul`: the pairing
+  $`\mathbb{Q} \otimes \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z}`, multiplication followed by
+  reduction modulo $`1`.
 
 ## Main results
 
-* `ModuleCat.ratAddCircleShortComplex_shortExact`: `0 → ℤ → ℚ → ℚ/ℤ → 0` is short exact.
-* `ModuleCat.isIso_zsmul_id_rat`: multiplication by a nonzero integer is an automorphism of `ℚ`.
-* `ModuleCat.whiskerRight_ratAddCircleShortComplex_f_comp_ratAddCircleMul` and
-  `ModuleCat.whiskerLeft_ratAddCircleShortComplex_f_comp_ratAddCircleMul`: on `ℤ ⊗ ℚ` and on
-  `ℚ ⊗ ℤ`, the pairing `ℚ ⊗ ℚ ⟶ ℚ/ℤ` is the action of `ℤ` on `ℚ/ℤ` after reduction modulo `1`.
+* {forward}`ModuleCat.ratAddCircleShortComplex_shortExact`:
+  $`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0` is short exact.
+* {forward}`ModuleCat.isIso_zsmul_id_rat`: multiplication by a nonzero integer is an automorphism of
+  $`\mathbb{Q}`.
+* {forward}`ModuleCat.whiskerRight_ratAddCircleShortComplex_f_comp_ratAddCircleMul` and
+  {forward}`ModuleCat.whiskerLeft_ratAddCircleShortComplex_f_comp_ratAddCircleMul`: on
+  $`\mathbb{Z} \otimes \mathbb{Q}` and on $`\mathbb{Q} \otimes \mathbb{Z}`, the pairing
+  $`\mathbb{Q} \otimes \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z}` is the action of
+  $`\mathbb{Z}` on $`\mathbb{Q}/\mathbb{Z}` after reduction modulo $`1`.
 -/
 
 public noncomputable section
@@ -37,8 +47,9 @@ open CategoryTheory
 
 namespace ModuleCat
 
-/-- The short complex `ℤ → ℚ → ℚ/ℤ` of `ℤ`-modules, with `ℚ/ℤ` the rational circle
-`AddCircle (1 : ℚ)`: the inclusion of the integers followed by reduction modulo `1`. -/
+/-- The short complex $`\mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z}` of
+$`\mathbb{Z}`-modules, with $`\mathbb{Q}/\mathbb{Z}` the rational circle {lean}`AddCircle (1 : ℚ)`:
+the inclusion of the integers followed by reduction modulo $`1`. -/
 abbrev ratAddCircleShortComplex : ShortComplex (ModuleCat.{0} ℤ) where
   X₁ := .of ℤ ℤ
   X₂ := .of ℤ ℚ
@@ -47,14 +58,16 @@ abbrev ratAddCircleShortComplex : ShortComplex (ModuleCat.{0} ℤ) where
   g := ofHom (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℚ))).toIntLinearMap
   zero := by ext; simp
 
-/-- The sequence `0 → ℤ → ℚ → ℚ/ℤ → 0` of `ℤ`-modules is short exact. -/
+/-- The sequence $`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0` of
+$`\mathbb{Z}`-modules is short exact. -/
 theorem ratAddCircleShortComplex_shortExact : ratAddCircleShortComplex.ShortExact :=
   -- exactness at `ℚ`: `x : ℚ` vanishes modulo `1` iff it lies in `zmultiples 1`, the image of
   -- `Int.cast`
   shortComplex_shortExact _ (fun _ ↦ by simp [AddSubgroup.mem_zmultiples_iff])
     (by simpa using Int.cast_injective) (by simpa using QuotientAddGroup.mk_surjective)
 
-/-- Multiplication by a nonzero integer is an automorphism of the `ℤ`-module `ℚ`. -/
+/-- Multiplication by a nonzero integer is an automorphism of the $`\mathbb{Z}`-module
+$`\mathbb{Q}`. -/
 theorem isIso_zsmul_id_rat {m : ℤ} (hm : m ≠ 0) : IsIso (m • 𝟙 (ModuleCat.of ℤ ℚ)) := by
   have hm' : (m : ℚ) ≠ 0 := Int.cast_ne_zero.2 hm
   rw [ConcreteCategory.isIso_iff_bijective]
@@ -66,20 +79,25 @@ theorem isIso_zsmul_id_rat {m : ℤ} (hm : m ≠ 0) : IsIso (m • 𝟙 (ModuleC
 
 open MonoidalCategory
 
-/-- The pairing `ℚ ⊗ ℚ ⟶ ℚ/ℤ` of `ℤ`-modules: multiplication of rationals followed by reduction
-modulo `1`. Together with the actions of `ℤ` on `ℚ/ℤ`, to which it restricts on `ℤ ⊗ ℚ` and on
-`ℚ ⊗ ℤ`, it is a pairing of the sequence `0 → ℤ → ℚ → ℚ/ℤ → 0` with itself. -/
+/-- The pairing $`\mathbb{Q} \otimes \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z}` of
+$`\mathbb{Z}`-modules: multiplication of rationals followed by reduction modulo $`1`. Together with
+the actions of $`\mathbb{Z}` on $`\mathbb{Q}/\mathbb{Z}`, to which it restricts on
+$`\mathbb{Z} \otimes \mathbb{Q}` and on $`\mathbb{Q} \otimes \mathbb{Z}`, it is a pairing of the
+sequence $`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0` with itself. -/
 def ratAddCircleMul : of ℤ ℚ ⊗ of ℤ ℚ ⟶ of ℤ (AddCircle (1 : ℚ)) :=
   ofHom (LinearMap.mul' ℤ ℚ) ≫ ratAddCircleShortComplex.g
 
-/-- The pairing `ℚ ⊗ ℚ ⟶ ℚ/ℤ` sends `a ⊗ b` to the class of `a * b` modulo `1`. -/
+/-- The pairing $`\mathbb{Q} \otimes \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z}` sends
+$`a \otimes b` to the class of $`a \cdot b` modulo $`1`. -/
 @[simp]
 theorem ratAddCircleMul_tmul (a b : ℚ) :
     ratAddCircleMul.hom (a ⊗ₜ b) = ((a * b : ℚ) : AddCircle (1 : ℚ)) :=
   (rfl)
 
-/-- On `ℤ ⊗ ℚ`, the pairing `ℚ ⊗ ℚ ⟶ ℚ/ℤ` is the action of `ℤ` on `ℚ/ℤ` after reduction
-modulo `1`: `m ⊗ b ↦ m • b`. -/
+/-- On $`\mathbb{Z} \otimes \mathbb{Q}`, the pairing
+$`\mathbb{Q} \otimes \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z}` is the action of
+$`\mathbb{Z}` on $`\mathbb{Q}/\mathbb{Z}` after reduction modulo $`1`:
+$`m \otimes b \mapsto m \cdot b`. -/
 theorem whiskerRight_ratAddCircleShortComplex_f_comp_ratAddCircleMul :
     (ratAddCircleShortComplex.f ▷ of ℤ ℚ) ≫ ratAddCircleMul =
       (of ℤ ℤ ◁ ratAddCircleShortComplex.g) ≫ (λ_ (of ℤ (AddCircle (1 : ℚ)))).hom := by
@@ -91,8 +109,10 @@ theorem whiskerRight_ratAddCircleShortComplex_f_comp_ratAddCircleMul :
     MonoidalCategory.leftUnitor_hom_apply]
   simp [← zsmul_eq_mul]
 
-/-- On `ℚ ⊗ ℤ`, the pairing `ℚ ⊗ ℚ ⟶ ℚ/ℤ` is the action of `ℤ` on `ℚ/ℤ` after reduction
-modulo `1`: `a ⊗ m ↦ m • a`. -/
+/-- On $`\mathbb{Q} \otimes \mathbb{Z}`, the pairing
+$`\mathbb{Q} \otimes \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z}` is the action of
+$`\mathbb{Z}` on $`\mathbb{Q}/\mathbb{Z}` after reduction modulo $`1`:
+$`a \otimes m \mapsto m \cdot a`. -/
 theorem whiskerLeft_ratAddCircleShortComplex_f_comp_ratAddCircleMul :
     (of ℤ ℚ ◁ ratAddCircleShortComplex.f) ≫ ratAddCircleMul =
       (ratAddCircleShortComplex.g ▷ of ℤ ℤ) ≫ (ρ_ (of ℤ (AddCircle (1 : ℚ)))).hom := by

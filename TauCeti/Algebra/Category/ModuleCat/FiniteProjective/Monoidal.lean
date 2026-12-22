@@ -10,19 +10,23 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products and duals of finite projective modules
 
-The full subcategory of `ModuleCat R` on finite projective modules inherits its symmetric
+The full subcategory of {name}`ModuleCat` $`R` on finite projective modules inherits its symmetric
 monoidal structure: the tensor product and the unit module remain finite projective. Linear
 dualization is a contravariant endofunctor of this subcategory, and the evaluation map identifies
 each module with its double dual. These constructions provide the affine tensor and dual
 operations to be compared with finite locally free sheaves on a scheme.
 
-The object property `finiteProjectiveModules` is defined in the Cartan-map development. This
-file uses that same property, so the affine vector-bundle category and the category used for
-algebraic `K₀` have the same objects and morphisms.
+The object property {forward_lean (ns := TauCeti.FiniteProjectiveModules)}`finiteProjectiveModules`
+is defined in the Cartan-map development. This file uses that same property, so the affine
+vector-bundle category and the category used for algebraic $`K_0` have the same objects and
+morphisms.
 -/
 
 public section
@@ -49,28 +53,28 @@ instance finiteProjectiveModules_isMonoidal : (finiteProjectiveModules R).IsMono
       ⟨Module.Finite.tensorProduct R M N, Module.Projective.tensorProduct⟩
 
 /-- The symmetric monoidal structure on finite projective modules is inherited from
-`ModuleCat R`. -/
+{lean}`ModuleCat R`. -/
 instance finiteProjectiveModulesSymmetricCategory :
     SymmetricCategory (finiteProjectiveModules R).FullSubcategory :=
   ObjectProperty.fullSymmetricSubcategory _
 
 namespace FiniteProjectiveModules
 
-/-- The underlying module of the tensor unit of finite projective modules is `R`, by definition.
-Mathlib's simp normal form is instead the tensor unit of `ModuleCat R`. -/
+/-- The underlying module of the tensor unit of finite projective modules is {lean}`R`, by
+definition. Mathlib's simp normal form is instead the tensor unit of {lean}`ModuleCat R`. -/
 theorem tensorUnit_obj :
     (𝟙_ (finiteProjectiveModules R).FullSubcategory).obj = ModuleCat.of R R :=
   rfl
 
 /-- The underlying module of a tensor product of finite projective modules is the tensor product
 of the underlying modules, by definition. Mathlib's simp normal form is instead the tensor
-product in `ModuleCat R`. -/
+product in {lean}`ModuleCat R`. -/
 theorem tensorObj_obj (M N : (finiteProjectiveModules R).FullSubcategory) :
     (M ⊗ N).obj = ModuleCat.of R (TensorProduct R M.obj N.obj) :=
   rfl
 
 /-- The braiding of finite projective modules is the braiding of the underlying modules in
-`ModuleCat R`. -/
+{lean}`ModuleCat R`. -/
 @[simp]
 theorem braiding_hom_hom (M N : (finiteProjectiveModules R).FullSubcategory) :
     (β_ M N).hom.hom = (β_ M.obj N.obj).hom :=
@@ -146,13 +150,13 @@ theorem evalIso_naturality {M N : (finiteProjectiveModules R).FullSubcategory} (
       (dualFunctor R).rightOp ⋙ dualFunctor R :=
   NatIso.ofComponents (evalIso R) fun f => evalIso_naturality R f
 
-/-- The forward component of `evalNatIso` is double-dual evaluation. -/
+/-- The forward component of {name}`evalNatIso` is double-dual evaluation. -/
 @[simp]
 theorem evalNatIso_hom_app (M : (finiteProjectiveModules R).FullSubcategory) :
     (evalNatIso R).hom.app M = (evalIso R M).hom :=
   rfl
 
-/-- The inverse component of `evalNatIso` is inverse double-dual evaluation. -/
+/-- The inverse component of {name}`evalNatIso` is inverse double-dual evaluation. -/
 @[simp]
 theorem evalNatIso_inv_app (M : (finiteProjectiveModules R).FullSubcategory) :
     (evalNatIso R).inv.app M = (evalIso R M).inv :=

@@ -9,27 +9,33 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.RingTheory.Length
 public import TauCeti.CategoryTheory.Subobject.Length
 import Mathlib.Algebra.Category.ModuleCat.Subobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The length of a module as an object of `ModuleCat`
+# The length of a module as an object of {name}`ModuleCat`
 
-The length `CategoryTheory.length M` of a module `M` as an object of the abelian category
-`ModuleCat A` is its length `Module.length A M` as a module (`ModuleCat.length_eq`): both are the
-Krull dimension of the lattice of subobjects, which is the lattice of submodules. Through it, the
-statements about lengths of objects of abelian categories, such as the Harada–Sai lemma
-(`TauCeti.map_eq_zero_of_length_le`), apply to modules.
+The length {name}`CategoryTheory.length` $`M` of a module $`M` as an object of the abelian category
+{name}`ModuleCat` $`A` is its length {name}`Module.length` $`A` $`M` as a module
+({forward}`ModuleCat.length_eq`): both are the Krull dimension of the lattice of subobjects, which
+is the lattice of submodules. Through it, the statements about lengths of objects of abelian
+categories, such as the Harada–Sai lemma
+({name (scope := "TauCeti.CategoryTheory.Abelian.HaradaSai")}`TauCeti.map_eq_zero_of_length_le`),
+apply to modules.
 
 ## Main results
 
-* `ModuleCat.length_eq`: `CategoryTheory.length M = Module.length A M`.
+* {forward}`ModuleCat.length_eq`: {name}`CategoryTheory.length` $`M` equals {name}`Module.length`
+  $`A` $`M`.
 
 ## Implementation notes
 
-Mathlib's `ModuleCat.subobjectModule` identifies the subobjects of `M` with its submodules.
+Mathlib's {name}`ModuleCat.subobjectModule` identifies the subobjects of $`M` with its submodules.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Chapter VI, Section 1.
 -/
 
@@ -39,7 +45,7 @@ open CategoryTheory
 
 universe v u
 
-/-- **The length of a module as an object of `ModuleCat A` is its length as a module.** -/
+/-- *The length of a module as an object of {lean}`ModuleCat A` is its length as a module.* -/
 theorem ModuleCat.length_eq {A : Type u} [Ring A] (M : ModuleCat.{v} A) :
     length M = Module.length A M :=
   WithBot.coe_injective (by

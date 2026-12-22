@@ -8,23 +8,26 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Dynamics.FixedPoints.Basic
 public import TauCeti.LinearAlgebra.Complex.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real descent for complex modules with a real structure
 
-`TauCeti.RealStructureModuleCat` is the category of complex modules with a real structure,
+{forward}`TauCeti.RealStructureModuleCat` is the category of complex modules with a real structure,
 a conjugate-linear involution, and complex-linear maps commuting with it. A native complex star
 module gives an object of this category. No Hermitian pairing or finite-dimensionality is required.
 
-Complexification and taking real points are quasi-inverse functors forming an equivalence
-between this category and real modules. The counit is the canonical scalar multiplication map
-`z ⊗ w ↦ z • w` supplied by `TauCeti.realPointsEquiv`; the unit is `w ↦ 1 ⊗ w`, supplied by
-`TauCeti.complexificationRealPointsEquiv`.
-This makes descent natural in the module.
+Complexification and taking real points are quasi-inverse functors forming an equivalence between
+this category and real modules. The counit is the canonical scalar multiplication map
+$`z \otimes w \mapsto z \cdot w` supplied by {name}`TauCeti.realPointsEquiv`; the unit is
+$`w \mapsto 1 \otimes w`, supplied by {name}`TauCeti.complexificationRealPointsEquiv`. This makes
+descent natural in the module.
 
-The fixed-point decomposition follows Serre, *Linear Representations of Finite Groups*,
+The fixed-point decomposition follows Serre, _Linear Representations of Finite Groups_,
 §13.2. The linear equivalence and tensor conjugation are imported from
-`TauCeti.LinearAlgebra.Complex.Conjugation`.
+{module}`TauCeti.LinearAlgebra.Complex.Conjugation`.
 
 ## Implementation notes
 
@@ -135,7 +138,7 @@ theorem complexification_conj (W : ModuleCat.{u} ℝ) :
 theorem complexification_map_hom {V W : ModuleCat.{u} ℝ} (f : V ⟶ W) :
     (complexification.map f).hom = f.hom.baseChange ℂ := (rfl)
 
-/-- The unit of real descent: a real vector is the fixed tensor `1 ⊗ w`.
+/-- The unit of real descent: a real vector is the fixed tensor $`1 \otimes w`.
 Its inverse reads the real tensor coordinate. -/
 noncomputable def descentUnit : 𝟭 (ModuleCat.{u} ℝ) ≅ complexification ⋙ realPoints :=
   NatIso.ofComponents (fun W => (complexificationRealPointsEquiv W).toModuleIso)

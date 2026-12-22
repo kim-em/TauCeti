@@ -9,19 +9,22 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Generator
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import Mathlib.CategoryTheory.Abelian.Subobject
 public import Mathlib.CategoryTheory.Adjunction.AdjointFunctorTheorems
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed monoidal category of presheaves of modules
 
-Let `R₀` be a presheaf of commutative rings on a small category. This file makes presheaves of
-`R₀`-modules into a closed monoidal category. Tensoring presheaves of modules preserves small
+Let $`R_0` be a presheaf of commutative rings on a small category. This file makes presheaves of
+$`R_0`-modules into a closed monoidal category. Tensoring presheaves of modules preserves small
 colimits, and the free modules on representables form a small separating family, so the special
 adjoint functor theorem gives a right adjoint to tensoring by each presheaf of modules.
 
 ## Main declarations
 
-* `TauCeti.PresheafOfModules.monoidalClosed` gives the closed structure on presheaves of modules
-  over a presheaf of commutative rings.
+* {forward}`TauCeti.PresheafOfModules.monoidalClosed` gives the closed structure on presheaves of
+  modules over a presheaf of commutative rings.
 -/
 
 public section

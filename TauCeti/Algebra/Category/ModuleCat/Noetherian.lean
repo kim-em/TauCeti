@@ -12,16 +12,21 @@ public import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.Algebra.Category.ModuleCat.Subobject
 import Mathlib.RingTheory.Noetherian.Basic
 import TauCeti.CategoryTheory.Subobject.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Noetherian modules as Noetherian objects of `ModuleCat`
+# Noetherian modules as Noetherian objects of {name}`ModuleCat`
 
-A bundled module is a Noetherian object of `ModuleCat R` (Mathlib's `IsNoetherianObject`: its
-subobjects satisfy the ascending chain condition) exactly when it is a Noetherian module, since
-`ModuleCat.subobjectModule M` identifies its subobjects with its submodules
-(`ModuleCat.isNoetherianObject_iff`). This is the Noetherian counterpart of
-`ModuleCat.isArtinianObject_iff`. Over a Noetherian ring the object property is equivalent to
-finite generation (`ModuleCat.isNoetherianObject_iff_finite`).
+A bundled module is a Noetherian object of {name}`ModuleCat` $`R` (Mathlib's
+{name}`CategoryTheory.IsNoetherianObject`: its subobjects satisfy the ascending chain condition)
+exactly when it is a Noetherian module, since {name}`ModuleCat.subobjectModule` of $`M` identifies
+its subobjects with its submodules ({forward}`ModuleCat.isNoetherianObject_iff`). This is the
+Noetherian counterpart of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Artinian")}`ModuleCat.isArtinianObject_iff`.
+Over a Noetherian ring the object property is equivalent to finite generation
+({forward}`ModuleCat.isNoetherianObject_iff_finite`).
 -/
 
 public section
@@ -34,8 +39,8 @@ universe u v
 
 variable {R : Type v} [Ring R]
 
-/-- A bundled `R`-module is a Noetherian object of `ModuleCat R` iff it is a Noetherian
-`R`-module. -/
+/-- A bundled {lean}`R`-module is a Noetherian object of {lean}`ModuleCat R` iff it is a Noetherian
+{lean}`R`-module. -/
 @[simp]
 theorem isNoetherianObject_iff (M : ModuleCat.{u} R) :
     IsNoetherianObject M ↔ IsNoetherian R M := by

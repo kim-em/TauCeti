@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Adjunctions
 
+set_option doc.verso true
+
 /-!
 # The lax monoidal forgetful functor on modules
 
 The forgetful functor from modules to types sends a pair of elements to their pure tensor,
-and the unique element of the cartesian unit to `1`. Its lax monoidal structure lets one
+and the unique element of the cartesian unit to $`1`. Its lax monoidal structure lets one
 pass from enrichment in simplicial modules to enrichment in simplicial sets.
 -/
 
@@ -29,7 +31,7 @@ variable (R : Type u) [CommRing R]
 noncomputable instance moduleCatForgetLaxMonoidal : (forget (ModuleCat.{u} R)).LaxMonoidal :=
   (ModuleCat.adj R).rightAdjointLaxMonoidal
 
-/-- The lax unit of the module forgetful functor selects `1`. -/
+/-- The lax unit of the module forgetful functor selects $`1`. -/
 @[simp]
 lemma moduleCatForget_ε_apply (x : 𝟙_ (Type u)) :
     dsimp% Functor.LaxMonoidal.ε (forget (ModuleCat.{u} R)) x = (1 : R) := by

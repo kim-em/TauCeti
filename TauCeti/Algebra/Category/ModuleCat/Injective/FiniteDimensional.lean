@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.Algebra.Module.Injective.Envelope.FiniteDimensional
 import Mathlib.RingTheory.Finiteness.Small
 
+set_option doc.verso true
+
 /-!
 # Finite injective presentations over finite-dimensional algebras
 
@@ -17,9 +19,10 @@ Every finitely generated module over a finite-dimensional algebra embeds into a 
 generated ambient injective module. The injective term stays in the universe of the original
 module.
 
-This packages `TauCeti.exists_isInjectiveEnvelope_of_finite` as Mathlib's
-`InjectivePresentation`. Such presentations let finite-dimensional subcategories test
-injectivity against ambient injectives without leaving the subcategory.
+This packages {name}`TauCeti.exists_isInjectiveEnvelope_of_finite` as Mathlib's
+{name (full := CategoryTheory.InjectivePresentation)}`InjectivePresentation`. Such presentations let
+finite-dimensional subcategories test injectivity against ambient injectives without leaving the
+subcategory.
 
 ## References
 

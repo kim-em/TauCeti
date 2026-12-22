@@ -9,38 +9,43 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import TauCeti.CategoryTheory.Preadditive.Indecomposable
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Indecomposable modules are the indecomposable objects of `ModuleCat`
+# Indecomposable modules are the indecomposable objects of {name}`ModuleCat`
 
-`TauCeti.IsIndecomposableModule A M` says that `M` is nonzero and is not the internal direct sum of
-two nonzero submodules; `CategoryTheory.Indecomposable X` says that `X` is not a zero object and
-that in every decomposition `X ≅ Y ⊞ Z` one of `Y`, `Z` is zero. This file identifies the two for
-objects of `ModuleCat A`, so that a client working with representations — where categorical
-indecomposability is the natural interface — can reach Fitting's lemma and the Krull-Schmidt
-theorem, which are stated for the module predicate.
+{name}`TauCeti.IsIndecomposableModule` $`A` $`M` says that $`M` is nonzero and is not the internal
+direct sum of two nonzero submodules; {name}`CategoryTheory.Indecomposable` $`X` says that $`X` is
+not a zero object and that in every decomposition $`X \cong Y \boxplus Z` one of $`Y`, $`Z` is zero.
+This file identifies the two for objects of {name}`ModuleCat` $`A`, so that a client working with
+representations — where categorical indecomposability is the natural interface — can reach Fitting's
+lemma and the Krull-Schmidt theorem, which are stated for the module predicate.
 
 ## Main results
 
-* `TauCeti.indecomposable_iff_isIndecomposableModule`: an object of `ModuleCat A` is indecomposable
-  exactly when its underlying module is. A bare module `M` reads the same equivalence off as
-  `indecomposable_iff_isIndecomposableModule (ModuleCat.of A M)`.
-* `TauCeti.indecomposable_iff_isLocalRing_end`: an object of `ModuleCat A` whose underlying module
-  has finite length is indecomposable exactly when `CategoryTheory.End` of it is local, which is
-  Fitting's lemma stated categorically.
-* `LinearEquiv.finite_and_indecomposable` transports finite generation and indecomposability
-  together across a linear equivalence, even between module universes.
+* {forward}`TauCeti.indecomposable_iff_isIndecomposableModule`: an object of {name}`ModuleCat` $`A`
+  is indecomposable exactly when its underlying module is. A bare module $`M` reads the same
+  equivalence off as {forward}`TauCeti.indecomposable_iff_isIndecomposableModule` applied to
+  {name}`ModuleCat.of` $`A` $`M`.
+* {forward}`TauCeti.indecomposable_iff_isLocalRing_end`: an object of {name}`ModuleCat` $`A` whose
+  underlying module has finite length is indecomposable exactly when {name}`CategoryTheory.End` of
+  it is local, which is Fitting's lemma stated categorically.
+* {forward}`LinearEquiv.finite_and_indecomposable` transports finite generation and
+  indecomposability together across a linear equivalence, even between module universes.
 
 ## Implementation notes
 
 Both sides reduce to the triviality of the idempotent endomorphisms, by
-`TauCeti.isIndecomposableModule_iff_nontrivial_and_forall_isIdempotentElem` on the module side and
-`TauCeti.indecomposable_iff_idempotent_eq_zero_or_id` on the categorical side; the latter needs
-idempotents to split, which holds because `ModuleCat A` is abelian
-(`CategoryTheory.Idempotents.isIdempotentComplete_of_abelian`). The two idempotent conditions match
-because `ModuleCat.Hom.hom` is a ring isomorphism `End M ≃+* Module.End A M`
-(`ModuleCat.endRingEquiv`), and the remaining halves match because a module object is a zero object
-exactly when its carrier is subsingleton (`ModuleCat.isZero_iff_subsingleton`).
+{name}`TauCeti.isIndecomposableModule_iff_nontrivial_and_forall_isIdempotentElem` on the module side
+and {name}`TauCeti.indecomposable_iff_idempotent_eq_zero_or_id` on the categorical side; the latter
+needs idempotents to split, which holds because {name}`ModuleCat` $`A` is abelian
+({name}`CategoryTheory.Idempotents.isIdempotentComplete_of_abelian`). The two idempotent conditions
+match because {name}`ModuleCat.Hom.hom` is a ring isomorphism
+$`\operatorname{End}(M) \simeq_{+*} \operatorname{End}_A(M)` ({name}`ModuleCat.endRingEquiv`), and
+the remaining halves match because a module object is a zero object exactly when its carrier is
+subsingleton ({name}`ModuleCat.isZero_iff_subsingleton`).
 -/
 
 public section
@@ -53,11 +58,11 @@ universe u v
 
 variable {A : Type u} [Ring A]
 
-/-- **An object of `ModuleCat A` is indecomposable exactly when its underlying module is.** Both
-sides say that the object is nonzero and carries no idempotent endomorphism other than `0` and the
+/-- *An object of {lean}`ModuleCat A` is indecomposable exactly when its underlying module is.* Both
+sides say that the object is nonzero and carries no idempotent endomorphism other than $`0` and the
 identity; on the categorical side that reformulation is
-`TauCeti.indecomposable_iff_idempotent_eq_zero_or_id`, available because `ModuleCat A` is
-abelian, hence idempotent complete. -/
+{name}`TauCeti.indecomposable_iff_idempotent_eq_zero_or_id`, available because {lean}`ModuleCat A`
+is abelian, hence idempotent complete. -/
 theorem indecomposable_iff_isIndecomposableModule (M : ModuleCat.{v} A) :
     Indecomposable M ↔ IsIndecomposableModule A M := by
   rw [indecomposable_iff_idempotent_eq_zero_or_id,
@@ -68,7 +73,7 @@ theorem indecomposable_iff_isIndecomposableModule (M : ModuleCat.{v} A) :
       (congrArg ModuleCat.Hom.hom)
   · exact (h e.hom (ModuleCat.hom_ext_iff.mp he)).imp ModuleCat.hom_ext ModuleCat.hom_ext
 
-/-- **Fitting's lemma, categorically**: an object of `ModuleCat A` whose underlying module has
+/-- *Fitting's lemma, categorically*: an object of {lean}`ModuleCat A` whose underlying module has
 finite length is indecomposable exactly when its ring of endomorphisms in the category is local. -/
 theorem indecomposable_iff_isLocalRing_end (M : ModuleCat.{v} A) (hM : IsFiniteLength A M) :
     Indecomposable M ↔ IsLocalRing (End M) := by

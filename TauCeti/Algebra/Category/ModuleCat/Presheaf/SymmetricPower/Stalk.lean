@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.SymmetricPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers commute with stalks
 
-For a presheaf of modules `M` over a presheaf of commutative rings `R` on a topological space,
-the stalk at `x` of the sectionwise symmetric power `Symⁿ M` is the symmetric power
-`Symⁿ (M_x)` over the ring stalk `R_x`. The comparison sends the germ of a symmetric tensor `s`
-over `U` to the image of `s` under the map of symmetric algebras induced by the germ map
-`M(U) → M_x`. No sheaf condition or finite generation hypothesis is needed.
+For a presheaf of modules $`M` over a presheaf of commutative rings $`R` on a topological space, the
+stalk at $`x` of the sectionwise symmetric power $`\operatorname{Sym}^n M` is the symmetric power
+$`\operatorname{Sym}^n (M_x)` over the ring stalk $`R_x`. The comparison sends the germ of a
+symmetric tensor $`s` over $`U` to the image of $`s` under the map of symmetric algebras induced by
+the germ map $`M(U) \to M_x`. No sheaf condition or finite generation hypothesis is needed.
 
-Every symmetric tensor over `R_x` comes from a single neighbourhood, which gives surjectivity.
-For injectivity, the sectionwise symmetric algebras form a presheaf of commutative rings, and the
-germs of generators induce a map from `Sym (M_x)` to its stalk. This map is a left inverse of the
-comparison on germs, so the symmetric algebra commutes with the filtered colimit.
+Every symmetric tensor over $`R_x` comes from a single neighbourhood, which gives surjectivity. For
+injectivity, the sectionwise symmetric algebras form a presheaf of commutative rings, and the germs
+of generators induce a map from $`\operatorname{Sym} (M_x)` to its stalk. This map is a left inverse
+of the comparison on germs, so the symmetric algebra commutes with the filtered colimit.
 
 ## Main declarations
 
-* `PresheafOfModules.symmetricPowerStalkEquiv`: the stalk of `Symⁿ M` at `x` is `Symⁿ (M_x)`;
-* `PresheafOfModules.exists_homogeneousSubmoduleMapₛₗ_germSemilinear_eq`: every element of
-  `Symⁿ (M_x)` comes from a symmetric tensor over a neighbourhood of `x`;
-* `PresheafOfModules.symmetricPower_germ_hom_ext`: linear maps out of `Symⁿ (M_x)` are
-  determined on the images of sections;
-* `PresheafOfModules.symmetricPowerStalkEquiv_naturality`: naturality in `M`.
+* {forward}`PresheafOfModules.symmetricPowerStalkEquiv`: the stalk of $`\operatorname{Sym}^n M` at
+  $`x` is $`\operatorname{Sym}^n (M_x)`;
+* {forward}`PresheafOfModules.exists_homogeneousSubmoduleMapₛₗ_germSemilinear_eq`: every element of
+  $`\operatorname{Sym}^n (M_x)` comes from a symmetric tensor over a neighbourhood of $`x`;
+* {forward}`PresheafOfModules.symmetricPower_germ_hom_ext`: linear maps out of
+  $`\operatorname{Sym}^n (M_x)` are determined on the images of sections;
+* {forward}`PresheafOfModules.symmetricPowerStalkEquiv_naturality`: naturality in $`M`.
 
 ## References
 
@@ -52,13 +56,13 @@ variable {X : TopCat.{u}} {R : X.Presheaf CommRingCat.{u}}
 
 private abbrev P := (PresheafOfModulesOfCommRing.symmetricPower n).obj M
 
-/-- The restriction maps of `M`, as semilinear maps over the restriction maps of `R`. -/
+/-- The restriction maps of {lean}`M`, as semilinear maps over the restriction maps of {lean}`R`. -/
 private def res {U V : Opens X} (i : U ⟶ V) :
     PresheafOfModulesOfCommRing.obj M (op V) →ₛₗ[(R.map i.op).hom]
       PresheafOfModulesOfCommRing.obj M (op U) :=
   (ModuleCat.semilinearMapAddEquiv (R.map i.op).hom _ _).symm (M.map i.op)
 
-/-- The presheaf of sectionwise symmetric algebras of `M`, as commutative rings. -/
+/-- The presheaf of sectionwise symmetric algebras of {lean}`M`, as commutative rings. -/
 private def symAlg : X.Presheaf CommRingCat.{u} where
   obj U := CommRingCat.of
     (SymmetricAlgebra (R.obj U) (PresheafOfModulesOfCommRing.obj M U))
@@ -92,7 +96,7 @@ private theorem algebraMap_germ (U : Opens X) (hx : x ∈ U) (r : R.obj (op U)) 
         (SymmetricAlgebra (R.obj (op U)) (PresheafOfModulesOfCommRing.obj M (op U))) r) :=
   stalkFunctor_map_germ_apply U x hx (unitMap M) r
 
-/-- The germ of the generator of a section of `M`. -/
+/-- The germ of the generator of a section of {lean}`M`. -/
 private def genSection (U : Opens X) (hx : x ∈ U) : M.obj (op U) →+ ↑((symAlg M).stalk x) :=
   ((symAlg M).germ U x hx).hom.toAddMonoidHom.comp
     (SymmetricAlgebra.ι (R.obj (op U)) (PresheafOfModulesOfCommRing.obj M (op U))).toAddMonoidHom
@@ -179,8 +183,8 @@ private theorem comparisonSection_smul (U : Opens X) (hx : x ∈ U) (r : R.obj (
   (homogeneousSubmoduleMapₛₗ (M.germSemilinear x U hx) n).map_smulₛₗ r t
 
 /-- The canonical linear map from the stalk of a sectionwise symmetric power to the symmetric
-power of the stalk, over the ring stalk: the germ of a symmetric tensor `s` over `U` goes to the
-image of `s` under the map of symmetric algebras induced by the germ map of `M` on `U`. -/
+power of the stalk, over the ring stalk: the germ of a symmetric tensor $`s` over $`U` goes to the
+image of $`s` under the map of symmetric algebras induced by the germ map of {lean}`M` on $`U`. -/
 def symmetricPowerStalkComparison :
     ↑(stalk ((PresheafOfModulesOfCommRing.symmetricPower n).obj M).presheaf x) →ₗ[R.stalk x]
       homogeneousSubmodule (R.stalk x) ↑(stalk M.presheaf x) n :=
@@ -199,8 +203,8 @@ theorem symmetricPowerStalkComparison_germ (U : Opens X) (hx : x ∈ U)
   (P M n).stalkLiftCommRing_germ x _ (comparisonSection_res M x n)
     (comparisonSection_smul M x n) U hx t
 
-/-- Every element of a homogeneous piece of `Sym (M_x)` is the image of a homogeneous section of
-the sectionwise symmetric algebra over some neighbourhood of `x`. -/
+/-- Every element of a homogeneous piece of $`\operatorname{Sym} (M_x)` is the image of a
+homogeneous section of the sectionwise symmetric algebra over some neighbourhood of {lean}`x`. -/
 private theorem exists_mapₛₗ_germSemilinear_eq {i : ℕ}
     {v : SymmetricAlgebra (R.stalk x) ↑(stalk M.presheaf x)}
     (hv : v ∈ homogeneousSubmodule (R.stalk x) ↑(stalk M.presheaf x) i) :
@@ -245,8 +249,8 @@ private theorem exists_mapₛₗ_germSemilinear_eq {i : ℕ}
         exact (map_mul _ _ _).trans
           (congrArg₂ (· * ·) hm (mapₛₗ_germ_mapₛₗ_res M x b ⟨hxU, hxV⟩ t.val))
 
-/-- Every symmetric tensor of the stalk `M_x` is the image of a symmetric tensor over some
-neighbourhood of `x` under the germ map. -/
+/-- Every symmetric tensor of the stalk $`M_x` is the image of a symmetric tensor over some
+neighbourhood of {lean}`x` under the germ map. -/
 theorem exists_homogeneousSubmoduleMapₛₗ_germSemilinear_eq
     (v : homogeneousSubmodule (R.stalk x) ↑(stalk M.presheaf x) n) :
     ∃ (U : Opens X) (hx : x ∈ U)
@@ -262,7 +266,7 @@ private theorem symmetricPowerStalkComparison_surjective :
   obtain ⟨U, hx, t, rfl⟩ := exists_homogeneousSubmoduleMapₛₗ_germSemilinear_eq M x n v
   exact ⟨germ (P M n).presheaf U x hx t, symmetricPowerStalkComparison_germ M x n U hx t⟩
 
-/-- A symmetric tensor over `U` whose image under the germ map vanishes has zero germ. -/
+/-- A symmetric tensor over {lean}`U` whose image under the germ map vanishes has zero germ. -/
 private theorem germ_eq_zero (U : Opens X) (hx : x ∈ U) (t : (P M n).obj (op U))
     (ht : homogeneousSubmoduleMapₛₗ (M.germSemilinear x U hx) n t = 0) :
     germ (P M n).presheaf U x hx t = 0 := by
@@ -292,8 +296,9 @@ private theorem symmetricPowerStalkComparison_injective :
   obtain ⟨U, hx, t, rfl⟩ := exists_germ_eq (P M n).presheaf t
   exact germ_eq_zero M x n U hx t ((symmetricPowerStalkComparison_germ M x n U hx t).symm.trans ht)
 
-/-- Symmetric powers commute with stalks, without a finite generation or sheaf hypothesis:
-the stalk at `x` of the sectionwise symmetric power `Symⁿ M` is `Symⁿ (M_x)` over `R_x`. -/
+/-- Symmetric powers commute with stalks, without a finite generation or sheaf hypothesis: the stalk
+at {lean}`x` of the sectionwise symmetric power $`\operatorname{Sym}^n M` is
+$`\operatorname{Sym}^n (M_x)` over $`R_x`. -/
 def symmetricPowerStalkEquiv :
     ↑(stalk ((PresheafOfModulesOfCommRing.symmetricPower n).obj M).presheaf x) ≃ₗ[R.stalk x]
       homogeneousSubmodule (R.stalk x) ↑(stalk M.presheaf x) n :=
@@ -306,8 +311,8 @@ theorem symmetricPowerStalkEquiv_apply
     (t : ↑(stalk ((PresheafOfModulesOfCommRing.symmetricPower n).obj M).presheaf x)) :
     symmetricPowerStalkEquiv M x n t = symmetricPowerStalkComparison M x n t := (rfl)
 
-/-- The inverse symmetric stalk equivalence sends the image of a symmetric tensor over `U` to its
-germ. -/
+/-- The inverse symmetric stalk equivalence sends the image of a symmetric tensor over {lean}`U` to
+its germ. -/
 @[simp]
 theorem symmetricPowerStalkEquiv_symm_homogeneousSubmoduleMapₛₗ (U : Opens X) (hx : x ∈ U)
     (t : ((PresheafOfModulesOfCommRing.symmetricPower n).obj M).obj (op U)) :
@@ -318,7 +323,7 @@ theorem symmetricPowerStalkEquiv_symm_homogeneousSubmoduleMapₛₗ (U : Opens X
     (symmetricPowerStalkComparison_germ M x n U hx t).symm
 
 /-- Linear maps out of the symmetric power of a stalk agree if they agree on the images of
-symmetric tensors over neighbourhoods of `x`. -/
+symmetric tensors over neighbourhoods of {lean}`x`. -/
 theorem symmetricPower_germ_hom_ext {T : Type*} [AddCommMonoid T] [Module (R.stalk x) T]
     {f g : homogeneousSubmodule (R.stalk x) ↑(stalk M.presheaf x) n →ₗ[R.stalk x] T}
     (h : ∀ (U : Opens X) (hx : x ∈ U)

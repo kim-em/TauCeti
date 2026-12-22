@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural isomorphisms from scalar-multiple inverses after base change
 
-If a natural transformation `u : P ⟶ B` of `ModuleCat S`-valued functors admits componentwise
-morphisms `v b : B.obj b ⟶ P.obj b` composing with `u.app b` to `τ • 𝟙` in both orders, then
-after any `S`-linear endofunctor `Q : ModuleCat S ⥤ ModuleCat S` and base change `K ⊗[S] -` to
-an `S`-algebra `K` in which `τ` becomes a unit, `u` becomes a natural isomorphism
-(`ModuleCat.tensorLeftIsoOfCompEqSmul`).
+If a natural transformation $`u : P \longrightarrow B` of {name}`ModuleCat` $`S`-valued functors
+admits componentwise morphisms $`v(b) : B(b) \longrightarrow P(b)` composing with
+{name}`CategoryTheory.NatTrans.app` of $`u` at $`b` to $`\tau \cdot 𝟙` in both orders, then after
+any $`S`-linear endofunctor $`Q : \operatorname{ModuleCat}(S) \to \operatorname{ModuleCat}(S)` and
+base change $`K \otimes_{S} -` to an $`S`-algebra $`K` in which $`\tau` becomes a unit, $`u` becomes
+a natural isomorphism ({forward}`ModuleCat.tensorLeftIsoOfCompEqSmul`).
 
 ## References
 
-* `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean`
-  (`New.Variety.nonempty_completion_wittOfMaxIdeal_iso`).
+* grh-lean (https://github.com/lsernau/grh-lean at commit
+  647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean)
+  (the source's private lemma giving the completion Witt-vector isomorphism).
 -/
 
 public section
@@ -33,9 +37,11 @@ namespace ModuleCat
 
 universe uD vD w
 
-/-- If `u : P ⟶ B` admits componentwise maps `v b` composing with `u.app b` to `τ • 𝟙` in both
-orders, then after any `S`-linear endofunctor `Q` and base change `K ⊗[S] -` to an `S`-algebra
-`K` in which `τ` is a unit, `u` becomes a natural isomorphism. -/
+/-- If $`u : P \longrightarrow B` admits componentwise maps {lean}`v` at each $`b` composing with
+{name}`CategoryTheory.NatTrans.app` of $`u` at $`b` to $`\tau \cdot 𝟙` in both orders, then after
+any {lean}`S`-linear endofunctor {lean}`Q` and base change $`K \otimes_{S} -` to an
+{lean}`S`-algebra {lean}`K` in which {lean}`τ` is a unit, {lean}`u` becomes a natural isomorphism.
+-/
 noncomputable def tensorLeftIsoOfCompEqSmul
     {D : Type uD} [Category.{vD} D] {S K : Type w} [CommRing S] [Ring K] [Algebra S K]
     {τ : S} (hτ : IsUnit (algebraMap S K τ))
@@ -72,7 +78,8 @@ noncomputable def tensorLeftIsoOfCompEqSmul
         exact hcancel (B.obj b) })
     fun f ↦ (CategoryTheory.Functor.whiskerRight u G).naturality f
 
-/-- The forward morphism of `ModuleCat.tensorLeftIsoOfCompEqSmul` is `whiskerRight u`. -/
+/-- The forward morphism of {name}`ModuleCat.tensorLeftIsoOfCompEqSmul` is
+$`\operatorname{whiskerRight}(u)`. -/
 @[simp]
 theorem tensorLeftIsoOfCompEqSmul_hom
     {D : Type uD} [Category.{vD} D] {S K : Type w} [CommRing S] [Ring K] [Algebra S K]

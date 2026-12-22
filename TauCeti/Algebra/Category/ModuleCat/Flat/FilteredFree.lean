@@ -10,19 +10,23 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.InducedCategory
 
+set_option doc.verso true
+
 /-!
 # Finite free modules over a module
 
-For an `R`-module `M`, `FiniteFreeOver R M` is the small category of linear maps
-`Rⁿ → M`, with commuting triangles as morphisms; transition maps need not be injective.
-Its tautological diagram consists of finite free modules and has a cocone with vertex `M` and
-the given maps as legs.
+For an $`R`-module $`M`, {forward_lean (ns := TauCeti)}`FiniteFreeOver R M` is the small
+category of linear maps $`R^n \to M`, with commuting triangles as morphisms; transition maps need
+not be injective. Its tautological diagram consists of finite free modules and has a cocone with
+vertex $`M` and the given maps as legs.
 
-This is the indexing category of Lazard's theorem: `M` is flat exactly when
-`FiniteFreeOver R M` is filtered, and then the tautological cocone is a colimit, so constructions
-on finite free modules extend to flat modules by filtered colimits
-(`TauCeti.Module.balancedFlat_lazard_tfae` and `TauCeti.Module.BalancedFlat.isDenseAt`, for
-modules over a ring that need not be commutative).
+This is the indexing category of Lazard's theorem: $`M` is flat exactly when
+{forward_lean (ns := TauCeti)}`FiniteFreeOver R M` is filtered, and then the tautological cocone
+is a colimit, so constructions on finite free modules extend to flat modules by filtered colimits
+({name (scope := "TauCeti.RingTheory.Flat.Balanced.Lazard")}`TauCeti.Module.balancedFlat_lazard_tfae`
+and
+{name (scope := "TauCeti.RingTheory.Flat.Balanced.Lazard")}`TauCeti.Module.BalancedFlat.isDenseAt`,
+for modules over a ring that need not be commutative).
 -/
 
 public section
@@ -61,14 +65,14 @@ instance (n : FiniteFreeModuleCat R) :
   dsimp [finiteFreeModuleInclusion, inducedFunctor]
   infer_instance
 
-/-- The small category of finite free modules mapping to `M`, retaining all linear
-maps that commute with the structure maps to `M`. -/
+/-- The small category of finite free modules mapping to {lean}`M`, retaining all linear
+maps that commute with the structure maps to {lean}`M`. -/
 abbrev FiniteFreeOver :=
   CostructuredArrow (finiteFreeModuleInclusion R) (ModuleCat.of R M)
 
 namespace FiniteFreeOver
 
-/-- The object given by a linear map from the standard free module of rank `n`. -/
+/-- The object given by a linear map from the standard free module of rank {lean}`n`. -/
 abbrev mk (n : ℕ) (f : (Fin n →₀ R) →ₗ[R] M) : FiniteFreeOver R M :=
   CostructuredArrow.mk (C := FiniteFreeModuleCat R) (S := finiteFreeModuleInclusion R)
     (Y := (n : FiniteFreeModuleCat R)) (ModuleCat.ofHom f)
@@ -82,7 +86,7 @@ theorem mk_hom (n : ℕ) (f : (Fin n →₀ R) →ₗ[R] M) :
 
 variable {R M}
 
-/-- A linear map commuting with the structure maps defines a morphism over `M`. -/
+/-- A linear map commuting with the structure maps defines a morphism over {lean}`M`. -/
 def homMk {i j : FiniteFreeOver R M}
     (a : (Fin i.left →₀ R) →ₗ[R] (Fin j.left →₀ R))
     (h : j.hom.hom ∘ₗ a = i.hom.hom) : i ⟶ j :=

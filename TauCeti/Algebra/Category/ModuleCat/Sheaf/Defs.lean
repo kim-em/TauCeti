@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import Mathlib.Algebra.Category.Ring.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic definitions for sheaves of modules
@@ -18,13 +21,17 @@ and the vanishing of every sheaf of modules over a sheaf of rings whose sections
 
 ## Main declarations
 
-* `SheafOfModules.ringCatSheaf` forgets commutativity in a sheaf of commutative rings;
-* `SheafOfModules.isZero_of_forall_subsingleton`: sheaves of modules over a sheaf of rings all of
-  whose rings of sections are trivial are zero objects;
-* `SheafOfModules.sheafificationIso` identifies a sheaf of modules with the sheafification of its
-  underlying presheaf, naturally (`SheafOfModules.sheafificationIso_inv_naturality`);
-* `SheafOfModules.unit_comp_val_sheafification_map_comp_sheafificationIso_hom`: the
-  sheafification of a morphism to a sheaf restricts to that morphism along the sheafification map.
+* {forward (full := TauCeti.SheafOfModules.ringCatSheaf)}`SheafOfModules.ringCatSheaf` forgets
+  commutativity in a sheaf of commutative rings;
+* {forward (full := TauCeti.SheafOfModules.isZero_of_forall_subsingleton)}`SheafOfModules.isZero_of_forall_subsingleton`:
+  sheaves of modules over a sheaf of rings all of whose rings of sections are trivial are zero
+  objects;
+* {forward (full := TauCeti.SheafOfModules.sheafificationIso)}`SheafOfModules.sheafificationIso`
+  identifies a sheaf of modules with the sheafification of its underlying presheaf, naturally
+  ({forward (full := TauCeti.SheafOfModules.sheafificationIso_inv_naturality)}`SheafOfModules.sheafificationIso_inv_naturality`);
+* {forward (full := TauCeti.SheafOfModules.unit_comp_val_sheafification_map_comp_sheafificationIso_hom)}`SheafOfModules.unit_comp_val_sheafification_map_comp_sheafificationIso_hom`:
+  the sheafification of a morphism to a sheaf restricts to that morphism along the sheafification
+  map.
 -/
 
 public section
@@ -54,8 +61,9 @@ theorem isZero_of_forall_subsingleton {S : Sheaf J RingCat.{u}}
 
 variable [HasWeakSheafify J AddCommGrpCat.{v}] [J.WEqualsLocallyBijective AddCommGrpCat.{v}]
 
-/-- The sheaf of rings underlying a sheaf of commutative rings on a site; the site-level
-analogue of `AlgebraicGeometry.Scheme.ringCatSheaf`. -/
+/-- The sheaf of rings underlying a sheaf of commutative rings on a site; the site-level analogue of
+{name (scope := "Mathlib.AlgebraicGeometry.Modules.Presheaf")}`AlgebraicGeometry.Scheme.ringCatSheaf`.
+-/
 abbrev ringCatSheaf (R : Sheaf J CommRingCat.{u})
     [J.HasSheafCompose (forget₂ CommRingCat RingCat.{u})] : Sheaf J RingCat.{u} :=
   (sheafCompose J (forget₂ CommRingCat RingCat.{u})).obj R
@@ -68,21 +76,22 @@ instance _root_.SheafOfModules.sectionModule
     Module (R.obj.obj U) (P.val.obj U) :=
   inferInstanceAs (Module ((ringCatSheaf R).obj.obj U) (P.val.obj U))
 
-/-- Sheafifying the underlying presheaf of modules of a sheaf of `R`-modules `M`, for a sheaf of
-rings `R`, recovers `M`; this is the counit of the sheafification adjunction. -/
+/-- Sheafifying the underlying presheaf of modules of a sheaf of {lean}`R`-modules {lean}`M`, for a
+sheaf of rings {lean}`R`, recovers {lean}`M`; this is the counit of the sheafification adjunction.
+-/
 def sheafificationIso (R : Sheaf J RingCat.{u}) (M : SheafOfModules.{v} R) :
     (PresheafOfModules.sheafification (R := R) (𝟙 R.obj)).obj M.val ≅ M :=
   (asIso (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit).app M
 
-/-- The forward map of `sheafificationIso` is the counit of the sheafification adjunction. -/
+/-- The forward map of {name}`sheafificationIso` is the counit of the sheafification adjunction. -/
 @[simp]
 theorem sheafificationIso_hom (R : Sheaf J RingCat.{u}) (M : SheafOfModules.{v} R) :
     (sheafificationIso R M).hom =
       (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit.app M := by
   rw [sheafificationIso, Iso.app_hom, asIso_hom]
 
-/-- `sheafificationIso` is natural: its inverse intertwines a morphism of sheaves of modules with
-the sheafification of the underlying morphism of presheaves of modules. -/
+/-- {name}`sheafificationIso` is natural: its inverse intertwines a morphism of sheaves of modules
+with the sheafification of the underlying morphism of presheaves of modules. -/
 @[reassoc]
 theorem sheafificationIso_inv_naturality {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{v} R}
     (f : M ⟶ N) :
@@ -91,7 +100,7 @@ theorem sheafificationIso_inv_naturality {R : Sheaf J RingCat.{u}} {M N : SheafO
   rw [Iso.comp_inv_eq, assoc, Iso.eq_inv_comp, sheafificationIso_hom, sheafificationIso_hom]
   exact ((PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit.naturality f).symm
 
-/-- The inverse direction of `sheafificationIso_inv_naturality`. -/
+/-- The inverse direction of {name}`sheafificationIso_inv_naturality`. -/
 @[reassoc]
 theorem sheafificationIso_hom_naturality {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{v} R}
     (f : M ⟶ N) :
@@ -100,8 +109,8 @@ theorem sheafificationIso_hom_naturality {R : Sheaf J RingCat.{u}} {M N : SheafO
   rw [sheafificationIso_hom, sheafificationIso_hom]
   exact (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit.naturality f
 
-/-- On the sheafification map of a presheaf of modules `P`, the sheafification of a morphism
-`g : P ⟶ M` to a sheaf, followed by `sheafificationIso`, is `g`. -/
+/-- On the sheafification map of a presheaf of modules {lean}`P`, the sheafification of a morphism
+$`g : P \longrightarrow M` to a sheaf, followed by {name}`sheafificationIso`, is {lean}`g`. -/
 theorem unit_comp_val_sheafification_map_comp_sheafificationIso_hom {R : Sheaf J RingCat.{u}}
     {P : PresheafOfModules.{v} R.obj} {M : SheafOfModules.{v} R} (g : P ⟶ M.val) :
     (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app P ≫

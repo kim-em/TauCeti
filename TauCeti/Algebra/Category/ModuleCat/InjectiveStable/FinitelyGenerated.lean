@@ -9,17 +9,21 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.RingTheory.Finiteness.Defs
 public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.Stable.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated modules modulo injectives
 
 The finitely generated modules form a full subcategory of the injective stable category of
-`ModuleCat A`, whose morphisms are module maps modulo those factoring through an injective module.
+{name}`ModuleCat` over a ring $`A`, whose morphisms are module maps modulo those factoring through
+an injective module.
 
 ## Main definitions
 
-* `TauCeti.FinitelyGeneratedInjectiveStableModule`: finitely generated modules in the injective
-  stable quotient.
+* {forward}`TauCeti.FinitelyGeneratedInjectiveStableModule`: finitely generated modules in the
+  injective stable quotient.
 -/
 
 public section
@@ -33,7 +37,7 @@ universe u v
 variable (A : Type u) [Ring A]
 
 /-- Finitely generated modules, with morphisms taken modulo maps through injective modules. This
-is a full subcategory of the injective stable quotient of `ModuleCat`. -/
+is a full subcategory of the injective stable quotient of {name}`ModuleCat`. -/
 abbrev FinitelyGeneratedInjectiveStableModule :=
   ObjectProperty.FullSubcategory
     (fun M : (ExactStructure.abelian (ModuleCat.{v} A)).InjectiveStableCategory ↦

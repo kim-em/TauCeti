@@ -8,19 +8,23 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Adjunctions
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.RingTheory.Flat.CategoryTheory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products with free modules
 
-A morphism out of the tensor product `M₁ ⊗ (ModuleCat.free S).obj X` of a module with a free
-module is determined by its values on the pure tensors `m ⊗ₜ ModuleCat.freeMk x` of an element of
-`M₁` with a basis element: `TauCeti.ModuleCat.tensor_free_hom_ext` combines Mathlib's
-extensionality lemmas `ModuleCat.MonoidalCategory.tensor_ext` for tensor products and
-`ModuleCat.free_hom_ext` for free modules.
+A morphism out of the tensor product $`M_1 \otimes \operatorname{free}_S(X)` of a module with a free
+module is determined by its values on the pure tensors $`m \otimes \operatorname{freeMk}(x)`, with
+{name}`ModuleCat.freeMk` of an element of $`M_1` with a basis element:
+{forward}`TauCeti.ModuleCat.tensor_free_hom_ext` combines Mathlib's extensionality lemmas
+{name}`ModuleCat.MonoidalCategory.tensor_ext` for tensor products and {name}`ModuleCat.free_hom_ext`
+for free modules.
 
-Free modules are flat: `ModuleCat.preservesFiniteLimits_tensorLeft_forget_comp_free_obj` states this
-for values of `forget ⋙ ModuleCat.free R`, so that instance search finds it for the free-forgetful
-cover of a module.
+Free modules are flat: {forward}`ModuleCat.preservesFiniteLimits_tensorLeft_forget_comp_free_obj`
+states this for values of $`\operatorname{forget} \ggg \operatorname{free}_R`, so that instance
+search finds it for the free-forgetful cover of a module.
 -/
 
 public section

@@ -8,25 +8,29 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical and module projectivity
 
-A module that is projective as an object of `ModuleCat` and receives a surjection from a
+A module that is projective as an object of {name}`ModuleCat` and receives a surjection from a
 projective module is a projective module. No smallness assumption on the ring is needed: the
 splitting of the surjection is produced by the lifting property of the object itself. Likewise a
-retract in `ModuleCat` of a finitely generated or projective module is finitely generated or
+retract in {name}`ModuleCat` of a finitely generated or projective module is finitely generated or
 projective, without smallness assumptions. A module linearly equivalent to the ring is projective
-as an object of `ModuleCat`.
+as an object of {name}`ModuleCat`.
 
 ## Main results
 
-* `LinearMap.moduleProjective_of_projective_of_surjective`: categorical projectivity of a module
-  that is the image of a projective module gives `Module.Projective`.
-* `CategoryTheory.Retract.moduleFinite`, `CategoryTheory.Retract.moduleProjective`: a retract of a
-  finitely generated, respectively projective, module is finitely generated, respectively
+* {forward}`LinearMap.moduleProjective_of_projective_of_surjective`: categorical projectivity of a
+  module that is the image of a projective module gives {name}`Module.Projective`.
+* {forward}`CategoryTheory.Retract.moduleFinite`,
+  {forward}`CategoryTheory.Retract.moduleProjective`: a retract of a finitely generated,
+  respectively projective, module is finitely generated, respectively projective.
+* {forward}`ModuleCat.projective_of_linearEquiv`: a module linearly equivalent to the ring is
   projective.
-* `ModuleCat.projective_of_linearEquiv`: a module linearly equivalent to the ring is projective.
 -/
 
 public section
@@ -37,9 +41,9 @@ universe u v
 
 variable {R : Type u} [Ring R]
 
-/-- A module `M` that is projective as an object of `ModuleCat` and receives a surjection from a
-projective module is projective: the identity of `M` lifts through the surjection, which
-splits it. -/
+/-- A module {lean}`M` that is projective as an object of {name}`ModuleCat` and receives a
+surjection from a projective module is projective: the identity of {lean}`M` lifts through the
+surjection, which splits it. -/
 theorem LinearMap.moduleProjective_of_projective_of_surjective {P M : Type v}
     [AddCommGroup P] [Module R P] [Module.Projective R P] [AddCommGroup M] [Module R M]
     [Projective (ModuleCat.of R M)] {f : P →ₗ[R] M} (hf : Function.Surjective f) :
@@ -64,8 +68,8 @@ theorem moduleProjective {M N : ModuleCat.{v} R} (h : Retract M N) [Module.Proje
 
 end CategoryTheory.Retract
 
-/-- A module linearly equivalent to its ring of scalars is projective as an object of `ModuleCat`:
-the preimage of `1` is a basis. -/
+/-- A module linearly equivalent to its ring of scalars is projective as an object of
+{name}`ModuleCat`: the preimage of $`1` is a basis. -/
 theorem ModuleCat.projective_of_linearEquiv {M : ModuleCat.{u} R} (e : M ≃ₗ[R] R) :
     Projective M :=
   ModuleCat.projective_of_free ((Module.Basis.singleton Unit R).map e.symm)

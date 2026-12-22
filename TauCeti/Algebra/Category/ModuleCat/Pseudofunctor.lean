@@ -8,72 +8,89 @@ module
 public import TauCeti.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.RingTheory.TensorProduct.CoefficientBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module categories over varying coefficient rings
 
-Fix a commutative ring `k` and a `k`-algebra `Λ`, possibly noncommutative. To a commutative
-`k`-algebra `R` attach the category `ModuleCat (R ⊗[k] Λ)` of modules over `Λ` with
-coefficients in `R`. A morphism `f : R ⟶ S` of commutative `k`-algebras gives the base-change
-functor
+Fix a commutative ring $`k` and a $`k`-algebra $`\Lambda`, possibly noncommutative. To a commutative
+$`k`-algebra $`R` attach the category $`\operatorname{ModuleCat}(R \otimes_{k} \Lambda)` of modules
+over $`\Lambda` with coefficients in $`R`. A morphism $`f : R \longrightarrow S` of commutative
+$`k`-algebras gives the base-change functor
 
-`CommAlgCat.moduleCatBaseChange Λ f : ModuleCat (R ⊗[k] Λ) ⥤ ModuleCat (S ⊗[k] Λ)`,
-`N ↦ S ⊗[R] N`,
+$`\operatorname{moduleCatBaseChange}(\Lambda, f) : \operatorname{ModuleCat}(R \otimes_{k} \Lambda) \longrightarrow \operatorname{ModuleCat}(S \otimes_{k} \Lambda)`,
+$`N \mapsto S \otimes_{R} N`,
 
-where `S` is an `R`-algebra through `f` and `s ⊗ l` acts by `s' ⊗ n ↦ (s * s') ⊗ ((1 ⊗ l) • n)`
-(`TauCeti.CoefficientBaseChange.module`). It is additive, and semilinear along `f` on morphisms:
-`(moduleCatBaseChange Λ f).map (r • φ) = f r • (moduleCatBaseChange Λ f).map φ`.
-The algebra maps `f ⊗ id : R ⊗[k] Λ → S ⊗[k] Λ` compose along composites of coefficient maps
-(`CommAlgCat.tensorProductMap_comp_apply`), and `R ⊗[k] Λ` acts on `S ⊗[R] N` through them:
-`(f ⊗ id) z • (s ⊗ n) = s ⊗ (z • n)` (`CommAlgCat.tensorProductMap_smul_moduleCatBaseChangeTmul`).
+where $`S` is an $`R`-algebra through $`f` and $`s \otimes l` acts by
+$`s' \otimes n \mapsto (s \cdot s') \otimes ((1 \otimes l) \cdot n)`
+({name}`TauCeti.CoefficientBaseChange.module`). It is additive, and semilinear along $`f` on
+morphisms:
+$`\operatorname{moduleCatBaseChange}(\Lambda, f)(r \cdot \varphi) = f(r) \cdot \operatorname{moduleCatBaseChange}(\Lambda, f)(\varphi)`.
+The algebra maps $`f \otimes id : R \otimes_{k} \Lambda \to S \otimes_{k} \Lambda` compose along
+composites of coefficient maps ({forward}`CommAlgCat.tensorProductMap_comp_apply`), and
+$`R \otimes_{k} \Lambda` acts on $`S \otimes_{R} N` through them:
+$`(f \otimes id) z \cdot (s \otimes n) = s \otimes (z \cdot n)`
+({forward}`CommAlgCat.tensorProductMap_smul_moduleCatBaseChangeTmul`).
 
-The base change along `𝟙 R` is isomorphic to the identity by `r ⊗ n ↦ r • n`, and the base
-change along a composite is isomorphic to the composite of the base changes by
-`t ⊗ n ↦ t ⊗ (1 ⊗ n)`. These comparisons are associative and unital, so the module categories
-form a pseudofunctor
+The base change along $`\mathbb{1}_{R}` is isomorphic to the identity by
+$`r \otimes n \mapsto r \cdot n`, and the base change along a composite is isomorphic to the
+composite of the base changes by $`t \otimes n \mapsto t \otimes (1 \otimes n)`. These comparisons
+are associative and unital, so the module categories form a pseudofunctor
 
-`CommAlgCat.moduleCatBaseChangePseudofunctor k Λ : LocallyDiscrete (CommAlgCat k) ⥤ᵖ Cat`.
+$`\operatorname{moduleCatBaseChangePseudofunctor}(k, \Lambda) : \operatorname{LocallyDiscrete}(\operatorname{CommAlgCat}(k)) \longrightarrow \operatorname{Cat}`,
+a pseudofunctor.
 
-For `Λ = k`, up to `R ⊗[k] k ≃ R`, this is base change of modules along maps of commutative
-`k`-algebras, the analogue of Mathlib's `CommRingCat.moduleCatExtendScalarsPseudofunctor`. In
-general it is the family of representation categories of `Λ` over all commutative coefficient
-algebras, with its base-change functors and their coherent comparisons. Restricting along a full
-subcategory of coefficient algebras, such as the local Artinian `k`-algebras with residue field
-`k`, gives the corresponding family over that subcategory.
+For $`\Lambda = k`, up to $`R \otimes_{k} k \simeq R`, this is base change of modules along maps of
+commutative $`k`-algebras, the analogue of Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Pseudofunctor")}`CommRingCat.moduleCatExtendScalarsPseudofunctor`.
+In general it is the family of representation categories of $`\Lambda` over all commutative
+coefficient algebras, with its base-change functors and their coherent comparisons. Restricting
+along a full subcategory of coefficient algebras, such as the local Artinian $`k`-algebras with
+residue field $`k`, gives the corresponding family over that subcategory.
 
 ## Main definitions
 
-* `CommAlgCat.moduleCatBaseChange Λ f`: the base-change functor along `f : R ⟶ S`.
-* `CommAlgCat.moduleCatBaseChangeTmul Λ f s n`: the tensor `s ⊗ n` as an element of
-  `(moduleCatBaseChange Λ f).obj N`. The evaluation lemmas of the functor and of the comparisons
-  below are stated on these elements, and a morphism out of a base change is determined by its
-  values on them (`CommAlgCat.moduleCatBaseChange_hom_ext`).
-* `CommAlgCat.moduleCatBaseChangeId Λ R`: the isomorphism of the base change along `𝟙 R` with
-  the identity functor, `r ⊗ n ↦ r • n`.
-* `CommAlgCat.moduleCatBaseChangeComp Λ f g fg h`: for `h : f ≫ g = fg`, the isomorphism of the
-  base change along `fg` with the composite of the base changes, `t ⊗ n ↦ t ⊗ (1 ⊗ n)`.
-* `CommAlgCat.moduleCatBaseChangePseudofunctor k Λ`: the pseudofunctor with these unit and
-  composition comparisons.
+* $`\operatorname{moduleCatBaseChange}(\Lambda, f)`: the base-change functor along
+  $`f : R \longrightarrow S`.
+* $`\operatorname{moduleCatBaseChangeTmul}(\Lambda, f, s, n)`: the tensor $`s \otimes n` as an
+  element of $`\operatorname{moduleCatBaseChange}(\Lambda, f)(N)`. The evaluation lemmas of the
+  functor and of the comparisons below are stated on these elements, and a morphism out of a base
+  change is determined by its values on them ({forward}`CommAlgCat.moduleCatBaseChange_hom_ext`).
+* $`\operatorname{moduleCatBaseChangeId}(\Lambda, R)`: the isomorphism of the base change along
+  $`\mathbb{1}_{R}` with the identity functor, $`r \otimes n \mapsto r \cdot n`.
+* $`\operatorname{moduleCatBaseChangeComp}(\Lambda, f, g, fg, h)`: for $`h : f \gg g = fg`, the
+  isomorphism of the base change along $`fg` with the composite of the base changes,
+  $`t \otimes n \mapsto t \otimes (1 \otimes n)`.
+* $`\operatorname{moduleCatBaseChangePseudofunctor}(k, \Lambda)`: the pseudofunctor with these unit
+  and composition comparisons.
 
 ## Implementation notes
 
-Only `CommAlgCat.moduleCatBaseChange` and the pseudofunctor are exposed, so that their objects
-compute to `S ⊗[R] N` and `ModuleCat (R ⊗[k] Λ)`. The elements
-`moduleCatBaseChangeTmul Λ f s n` are used through their lemmas: additivity in each argument,
-`moduleCatBaseChangeTmul_smul` for scalars of `R`, the eliminator
-`moduleCatBaseChange_obj_inductionOn`, and the unfolding `moduleCatBaseChangeTmul_def`. The
-comparisons are characterized by their component lemmas on these elements, from which the
-coherence laws are proved. Stating these lemmas on elements typed in the base-change object,
-rather than on raw tensors in `S ⊗[R] N`, lets them rewrite morphisms of `ModuleCat` applied to
-those elements.
+Only {forward}`CommAlgCat.moduleCatBaseChange` and the pseudofunctor are exposed, so that their
+objects compute to $`S \otimes_{R} N` and $`\operatorname{ModuleCat}(R \otimes_{k} \Lambda)`. The
+elements $`\operatorname{moduleCatBaseChangeTmul}(\Lambda, f, s, n)` are used through their lemmas:
+additivity in each argument,
+{forward (full := CommAlgCat.moduleCatBaseChangeTmul_smul)}`moduleCatBaseChangeTmul_smul` for
+scalars of $`R`, the eliminator
+{forward (full := CommAlgCat.moduleCatBaseChange_obj_inductionOn)}`moduleCatBaseChange_obj_inductionOn`,
+and the unfolding
+{forward (full := CommAlgCat.moduleCatBaseChangeTmul_def)}`moduleCatBaseChangeTmul_def`. The
+comparisons are characterized by their component lemmas on these elements, from which the coherence
+laws are proved. Stating these lemmas on elements typed in the base-change object, rather than on
+raw tensors in $`S \otimes_{R} N`, lets them rewrite morphisms of {name}`ModuleCat` applied to those
+elements.
 
 ## References
 
 * Edward Frenkel and Dennis Gaitsgory, *Local geometric Langlands correspondence and affine
-  Kac–Moody algebras*, in *Algebraic Geometry and Number Theory*, Progress in Mathematics 253,
+  Kac–Moody algebras*, in _Algebraic Geometry and Number Theory_, Progress in Mathematics 253,
   Birkhäuser, 2006: categories of modules over a varying commutative base and their base change.
-* Mathlib's `CommRingCat.moduleCatExtendScalarsPseudofunctor`, the case `Λ = k` over all
-  commutative rings, whose comparisons are built from adjunctions rather than tensor formulas.
+* Mathlib's
+  {name (scope := "Mathlib.Algebra.Category.ModuleCat.Pseudofunctor")}`CommRingCat.moduleCatExtendScalarsPseudofunctor`,
+  the case $`\Lambda = k` over all commutative rings, whose comparisons are built from adjunctions
+  rather than tensor formulas.
 -/
 
 public section
@@ -93,8 +110,9 @@ section Functor
 
 variable {R S : CommAlgCat.{u} k}
 
-/-- Base change along a morphism `f : R ⟶ S` of commutative `k`-algebras, from modules over
-`R ⊗[k] Λ` to modules over `S ⊗[k] Λ`: `N ↦ S ⊗[R] N`, where `S` is an `R`-algebra through `f`. -/
+/-- Base change along a morphism $`f : R \longrightarrow S` of commutative {lean}`k`-algebras, from
+modules over $`R \otimes_{k} \Lambda` to modules over $`S \otimes_{k} \Lambda`:
+$`N \mapsto S \otimes_{R} N`, where {lean}`S` is an {lean}`R`-algebra through {lean}`f`. -/
 @[expose] noncomputable def moduleCatBaseChange (f : R ⟶ S) :
     ModuleCat.{u} (R ⊗[k] Λ) ⥤ ModuleCat.{u} (S ⊗[k] Λ) :=
   letI := f.hom.toRingHom.toAlgebra
@@ -116,9 +134,10 @@ lemma moduleCatBaseChange_map_hom (f : R ⟶ S) {N N' : ModuleCat.{u} (R ⊗[k] 
     ((moduleCatBaseChange Λ f).map φ).hom = CoefficientBaseChange.map k Λ S φ.hom :=
   rfl
 
-/-- The tensor `s ⊗ n` as an element of the base change `(moduleCatBaseChange Λ f).obj N`. Its
-type is the carrier of the base-change object rather than `S ⊗[R] N`, so that the evaluation
-lemmas of the base-change functor and of its comparisons rewrite morphisms applied to it. -/
+/-- The tensor $`s \otimes n` as an element of the base change
+{lean}`(moduleCatBaseChange Λ f).obj N`. Its type is the carrier of the base-change object rather
+than $`S \otimes_{R} N`, so that the evaluation lemmas of the base-change functor and of its
+comparisons rewrite morphisms applied to it. -/
 noncomputable def moduleCatBaseChangeTmul (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗[k] Λ)}
     (s : S) (n : N) : (moduleCatBaseChange Λ f).obj N :=
   letI := f.hom.toRingHom.toAlgebra
@@ -157,7 +176,8 @@ lemma moduleCatBaseChangeTmul_zero_right (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗
   let _ := f.hom.toRingHom.toAlgebra
   exact TensorProduct.tmul_zero N s
 
-/-- A scalar of `R` moves across the tensor through `f`: `(f r * s) ⊗ n = s ⊗ (r • n)`. -/
+/-- A scalar of {lean}`R` moves across the tensor through {lean}`f`:
+$`(f(r) \cdot s) \otimes n = s \otimes (r \cdot n)`. -/
 lemma moduleCatBaseChangeTmul_smul (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗[k] Λ)} (r : R) (s : S)
     (n : N) :
     moduleCatBaseChangeTmul Λ f (f.hom r * s) n = moduleCatBaseChangeTmul Λ f s (r • n) := by
@@ -166,8 +186,8 @@ lemma moduleCatBaseChangeTmul_smul (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗[k] Λ
   exact TensorProduct.smul_tmul r s n
 
 /-- Induction on elements of a base change: a property of the elements of
-`(moduleCatBaseChange Λ f).obj N` holds if it holds for the tensors
-`moduleCatBaseChangeTmul Λ f s n` and is closed under addition. -/
+{lean}`(moduleCatBaseChange Λ f).obj N` holds if it holds for the tensors
+$`\operatorname{moduleCatBaseChangeTmul}(\Lambda, f, s, n)` and is closed under addition. -/
 @[elab_as_elim]
 lemma moduleCatBaseChange_obj_inductionOn (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗[k] Λ)}
     {motive : (moduleCatBaseChange Λ f).obj N → Prop} (x : (moduleCatBaseChange Λ f).obj N)
@@ -176,7 +196,8 @@ lemma moduleCatBaseChange_obj_inductionOn (f : R ⟶ S) {N : ModuleCat.{u} (R �
   let _ := f.hom.toRingHom.toAlgebra
   exact TensorProduct.inductionOn x tmul add
 
-/-- The action of `S ⊗[k] Λ` on the base change: `(s ⊗ l) • (s' ⊗ n) = (s * s') ⊗ ((1 ⊗ l) • n)`. -/
+/-- The action of $`S \otimes_{k} \Lambda` on the base change:
+$`(s \otimes l) \cdot (s' \otimes n) = (s \cdot s') \otimes ((1 \otimes l) \cdot n)`. -/
 @[simp]
 lemma tmul_smul_moduleCatBaseChangeTmul (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗[k] Λ)} (s s' : S)
     (l : Λ) (n : N) :
@@ -195,7 +216,7 @@ lemma moduleCatBaseChange_map_hom_tmul (f : R ⟶ S) {N N' : ModuleCat.{u} (R �
   have _ := IsScalarTower.of_algHom f.hom
   exact CoefficientBaseChange.map_tmul _ _ _
 
-/-- A morphism out of a base change is determined by its values on the tensors `1 ⊗ n`. -/
+/-- A morphism out of a base change is determined by its values on the tensors $`1 \otimes n`. -/
 lemma moduleCatBaseChange_hom_ext (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗[k] Λ)}
     {P : ModuleCat.{u} (S ⊗[k] Λ)} {φ ψ : (moduleCatBaseChange Λ f).obj N ⟶ P}
     (h : ∀ n : N,
@@ -212,9 +233,9 @@ instance (f : R ⟶ S) : (moduleCatBaseChange Λ f).Additive where
     have _ := IsScalarTower.of_algHom f.hom
     exact ModuleCat.hom_ext (CoefficientBaseChange.map_add _ _)
 
-/-- Base change is semilinear along `f` on morphisms: it sends `r • φ` to `f r • ` its image of
-`φ`, for the `R`-linear structure of `ModuleCat (R ⊗[k] Λ)` and the `S`-linear structure of
-`ModuleCat (S ⊗[k] Λ)`. -/
+/-- Base change is semilinear along {lean}`f` on morphisms: it sends $`r \cdot \varphi` to
+$`f r \cdot` its image of {lean}`φ`, for the {lean}`R`-linear structure of
+{lean}`ModuleCat (R ⊗[k] Λ)` and the {lean}`S`-linear structure of {lean}`ModuleCat (S ⊗[k] Λ)`. -/
 @[simp]
 lemma moduleCatBaseChange_map_smul (f : R ⟶ S) {N N' : ModuleCat.{u} (R ⊗[k] Λ)} (r : R)
     (φ : N ⟶ N') :
@@ -230,8 +251,8 @@ lemma moduleCatBaseChange_map_smul (f : R ⟶ S) {N N' : ModuleCat.{u} (R ⊗[k]
   exact LinearMap.ext fun x ↦
     (algebraMap_smul (S ⊗[k] Λ) (f.hom r) (CoefficientBaseChange.map k Λ S φ.hom x)).symm
 
-/-- An element of `R ⊗[k] Λ` acts on a base change through its image in `S ⊗[k] Λ`:
-`(f ⊗ id) z • (s ⊗ n) = s ⊗ (z • n)`. -/
+/-- An element of $`R \otimes_{k} \Lambda` acts on a base change through its image in
+$`S \otimes_{k} \Lambda`: $`(f \otimes id) z \cdot (s \otimes n) = s \otimes (z \cdot n)`. -/
 lemma tensorProductMap_smul_moduleCatBaseChangeTmul (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗[k] Λ)}
     (z : R ⊗[k] Λ) (s : S) (n : N) :
     Algebra.TensorProduct.map f.hom (AlgHom.id k Λ) z • moduleCatBaseChangeTmul Λ f s n =
@@ -242,8 +263,8 @@ lemma tensorProductMap_smul_moduleCatBaseChangeTmul (f : R ⟶ S) {N : ModuleCat
     simp [moduleCatBaseChangeTmul_smul, ← smul_assoc, TensorProduct.smul_tmul']
   | add z z' hz hz' => rw [map_add, add_smul, add_smul, hz, hz', moduleCatBaseChangeTmul_add_right]
 
-/-- The algebra map `R ⊗[k] Λ → T ⊗[k] Λ` induced by a composite `f ≫ g` is the composite of
-the algebra maps induced by `f` and `g`. -/
+/-- The algebra map $`R \otimes_{k} \Lambda \to T \otimes_{k} \Lambda` induced by a composite
+$`f \gg g` is the composite of the algebra maps induced by {lean}`f` and {lean}`g`. -/
 lemma tensorProductMap_comp_apply {T : CommAlgCat.{u} k} {f : R ⟶ S} {g : S ⟶ T} {fg : R ⟶ T}
     (hfg : f ≫ g = fg) (x : R ⊗[k] Λ) :
     Algebra.TensorProduct.map fg.hom (AlgHom.id k Λ) x =
@@ -254,7 +275,7 @@ lemma tensorProductMap_comp_apply {T : CommAlgCat.{u} k} {f : R ⟶ S} {g : S �
   exact DFunLike.congr_fun
     (Algebra.TensorProduct.map_comp g.hom f.hom (AlgHom.id k Λ) (AlgHom.id k Λ)) x
 
-/-- The scalars of `S` act on a base change by multiplication in the first factor. -/
+/-- The scalars of {lean}`S` act on a base change by multiplication in the first factor. -/
 lemma algebraMap_smul_moduleCatBaseChangeTmul (f : R ⟶ S) {N : ModuleCat.{u} (R ⊗[k] Λ)}
     (s s' : S) (n : N) :
     algebraMap S (S ⊗[k] Λ) s • moduleCatBaseChangeTmul Λ f s' n =
@@ -267,8 +288,8 @@ section Comparison
 
 variable (R : CommAlgCat.{u} k)
 
-/-- The base change along `𝟙 R` is isomorphic to the identity functor, by `r ⊗ n ↦ r • n`
-(`TauCeti.CoefficientBaseChange.lid`). -/
+/-- The base change along {lean}`𝟙 R` is isomorphic to the identity functor, by
+$`r \otimes n \mapsto r \cdot n` ({name}`TauCeti.CoefficientBaseChange.lid`). -/
 noncomputable def moduleCatBaseChangeId : moduleCatBaseChange Λ (𝟙 R) ≅ 𝟭 _ :=
   -- The `R`-algebra structure on `R` given by `𝟙 R` unfolds to `Algebra.id`, so base change
   -- along `𝟙 R` is `R ⊗[R] N` with its standard module structures.
@@ -286,28 +307,28 @@ noncomputable def moduleCatBaseChangeId : moduleCatBaseChange Λ (𝟙 R) ≅ �
       rw [CoefficientBaseChange.map_tmul, CoefficientBaseChange.lid_tmul,
         CoefficientBaseChange.lid_tmul, one_smul, one_smul]
 
-/-- The unit comparison sends `r ⊗ n` to `r • n`.
+/-- The unit comparison sends $`r \otimes n` to $`r \cdot n`.
 
-Not a simp lemma: `simp` first rewrites `(𝟭 _).obj N` to `N` in the types of
-the linear maps (`Functor.id_obj`), after which the left-hand side no longer matches. -/
+Not a simp lemma: {tactic}`simp` first rewrites {lean}`(𝟭 _).obj N` to {lean}`N` in the types of
+the linear maps ({name}`Functor.id_obj`), after which the left-hand side no longer matches. -/
 lemma moduleCatBaseChangeId_hom_app_hom_tmul (N : ModuleCat.{u} (R ⊗[k] Λ)) (r : R) (n : N) :
     ((moduleCatBaseChangeId Λ R).hom.app N).hom (moduleCatBaseChangeTmul Λ (𝟙 R) r n) = r • n :=
   CoefficientBaseChange.lid_tmul r n
 
-/-- The inverse unit comparison sends `n` to `1 ⊗ n`.
+/-- The inverse unit comparison sends {lean}`n` to $`1 \otimes n`.
 
-Not a simp lemma: `simp` first rewrites `(𝟭 _).obj N` to `N` in the types of
-the linear maps (`Functor.id_obj`), after which the left-hand side no longer matches. -/
+Not a simp lemma: {tactic}`simp` first rewrites {lean}`(𝟭 _).obj N` to {lean}`N` in the types of
+the linear maps ({name}`Functor.id_obj`), after which the left-hand side no longer matches. -/
 lemma moduleCatBaseChangeId_inv_app_hom_apply (N : ModuleCat.{u} (R ⊗[k] Λ)) (n : N) :
     ((moduleCatBaseChangeId Λ R).inv.app N).hom n = moduleCatBaseChangeTmul Λ (𝟙 R) 1 n :=
   CoefficientBaseChange.lid_symm_apply n
 
 variable {R} {S T : CommAlgCat.{u} k}
 
-/-- The base change along a composite `fg = f ≫ g` is isomorphic to the composite of the base
-changes, by `t ⊗ n ↦ t ⊗ (1 ⊗ n)`, the inverse of
-`TauCeti.CoefficientBaseChange.cancelBaseChange`. The composite is given as an arbitrary `fg`
-with `f ≫ g = fg`, so that the comparison applies to composites that agree only
+/-- The base change along a composite $`fg = f \gg g` is isomorphic to the composite of the base
+changes, by $`t \otimes n \mapsto t \otimes (1 \otimes n)`, the inverse of
+{name}`TauCeti.CoefficientBaseChange.cancelBaseChange`. The composite is given as an arbitrary
+{lean}`fg` with $`f \gg g = fg`, so that the comparison applies to composites that agree only
 propositionally. -/
 noncomputable def moduleCatBaseChangeComp (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T)
     (h : f ≫ g = fg) :
@@ -351,10 +372,10 @@ noncomputable def moduleCatBaseChangeComp (f : R ⟶ S) (g : S ⟶ T) (fg : R �
       exact congrArg (TensorProduct.tmul S (1 : T))
         (moduleCatBaseChange_map_hom_tmul Λ f φ 1 n).symm
 
-/-- The composition comparison sends `t ⊗ n` to `t ⊗ (1 ⊗ n)`.
+/-- The composition comparison sends $`t \otimes n` to $`t \otimes (1 \otimes n)`.
 
-Not a simp lemma: `simp` first rewrites `(F ⋙ G).obj N` to `G.obj (F.obj N)` in the
-types of the linear maps (`Functor.comp_obj`), after which the left-hand side no longer
+Not a simp lemma: {tactic}`simp` first rewrites $`(F \ggg G)(N)` to $`G(F(N))` in the
+types of the linear maps ({name}`Functor.comp_obj`), after which the left-hand side no longer
 matches. -/
 lemma moduleCatBaseChangeComp_hom_app_hom_tmul (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T)
     (h : f ≫ g = fg) (N : ModuleCat.{u} (R ⊗[k] Λ)) (t : T) (n : N) :
@@ -370,10 +391,11 @@ lemma moduleCatBaseChangeComp_hom_app_hom_tmul (f : R ⟶ S) (g : S ⟶ T) (fg :
   exact CoefficientBaseChange.cancelBaseChange_symm_tmul T
     (LinearEquiv.refl (S ⊗[k] Λ) ((moduleCatBaseChange Λ f).obj N)) t n
 
-/-- The inverse composition comparison sends `t ⊗ (s ⊗ n)` to `(g s * t) ⊗ n`.
+/-- The inverse composition comparison sends $`t \otimes (s \otimes n)` to
+$`(g(s) \cdot t) \otimes n`.
 
-Not a simp lemma: `simp` first rewrites `(F ⋙ G).obj N` to `G.obj (F.obj N)` in the
-types of the linear maps (`Functor.comp_obj`), after which the left-hand side no longer
+Not a simp lemma: {tactic}`simp` first rewrites $`(F \ggg G)(N)` to $`G(F(N))` in the
+types of the linear maps ({name}`Functor.comp_obj`), after which the left-hand side no longer
 matches. -/
 lemma moduleCatBaseChangeComp_inv_app_hom_tmul (f : R ⟶ S) (g : S ⟶ T) (fg : R ⟶ T)
     (h : f ≫ g = fg) (N : ModuleCat.{u} (R ⊗[k] Λ)) (t : T) (s : S) (n : N) :
@@ -390,9 +412,9 @@ lemma moduleCatBaseChangeComp_inv_app_hom_tmul (f : R ⟶ S) (g : S ⟶ T) (fg :
   exact CoefficientBaseChange.cancelBaseChange_tmul T
     (LinearEquiv.refl (S ⊗[k] Λ) ((moduleCatBaseChange Λ f).obj N)) t s n
 
-/-- The composition comparisons are associative: the two composites of composition comparisons
-from the base change along `fgh` to the base change along `h` of the base change along `g` of the
-base change along `f` agree. -/
+/-- The composition comparisons are associative: the two composites of composition comparisons from
+the base change along {lean}`fgh` to the base change along {lean}`h` of the base change along
+{lean}`g` of the base change along {lean}`f` agree. -/
 lemma moduleCatBaseChangeComp_associativity {U : CommAlgCat.{u} k} (f : R ⟶ S) (g : S ⟶ T)
     (h : T ⟶ U) (fg : R ⟶ T) (gh : S ⟶ U) (fgh : R ⟶ U) (hfg : f ≫ g = fg) (hgh : g ≫ h = gh)
     (hfgh : fg ≫ h = fgh) (N : ModuleCat.{u} (R ⊗[k] Λ)) :
@@ -409,9 +431,9 @@ lemma moduleCatBaseChangeComp_associativity {U : CommAlgCat.{u} k} (f : R ⟶ S)
       moduleCatBaseChangeComp_hom_app_hom_tmul, moduleCatBaseChangeComp_hom_app_hom_tmul,
       moduleCatBaseChangeComp_hom_app_hom_tmul]
 
-/-- The left unit law of the comparisons: the composition comparison for `𝟙 R ≫ f = f`,
-followed by the base change along `f` of the unit comparison for `R`, is the identity of
-`S ⊗[R] N`. -/
+/-- The left unit law of the comparisons: the composition comparison for $`𝟙 R \gg f = f`,
+followed by the base change along {lean}`f` of the unit comparison for {lean}`R`, is the identity of
+$`S \otimes_{R} N`. -/
 lemma moduleCatBaseChangeComp_left_unitality (f : R ⟶ S)
     (N : ModuleCat.{u} (R ⊗[k] Λ)) :
     (moduleCatBaseChangeComp Λ (𝟙 R) f f (Category.id_comp f)).hom.app N ≫
@@ -423,8 +445,9 @@ lemma moduleCatBaseChangeComp_left_unitality (f : R ⟶ S)
       moduleCatBaseChange_map_hom_tmul, moduleCatBaseChangeId_hom_app_hom_tmul, one_smul,
       ModuleCat.hom_id, LinearMap.id_apply]
 
-/-- The right unit law of the comparisons: the composition comparison for `f ≫ 𝟙 S = f`,
-followed by the unit comparison for `S` at `S ⊗[R] N`, is the identity of `S ⊗[R] N`. -/
+/-- The right unit law of the comparisons: the composition comparison for $`f \gg 𝟙 S = f`, followed
+by the unit comparison for {lean}`S` at $`S \otimes_{R} N`, is the identity of $`S \otimes_{R} N`.
+-/
 lemma moduleCatBaseChangeComp_right_unitality (f : R ⟶ S)
     (N : ModuleCat.{u} (R ⊗[k] Λ)) :
     (moduleCatBaseChangeComp Λ f (𝟙 S) f (Category.comp_id f)).hom.app N ≫
@@ -438,10 +461,11 @@ lemma moduleCatBaseChangeComp_right_unitality (f : R ⟶ S)
 end Comparison
 
 variable (k) in
-/-- The modules over `Λ` with coefficients in the commutative `k`-algebras, as a pseudofunctor
-`LocallyDiscrete (CommAlgCat k) ⥤ᵖ Cat`: `R ↦ ModuleCat (R ⊗[k] Λ)`, with the base-change
-functors `CommAlgCat.moduleCatBaseChange Λ f` and the comparisons
-`CommAlgCat.moduleCatBaseChangeId` and `CommAlgCat.moduleCatBaseChangeComp`. -/
+/-- The modules over {lean}`Λ` with coefficients in the commutative {lean}`k`-algebras, as a
+pseudofunctor {lean}`LocallyDiscrete (CommAlgCat k) ⥤ᵖ Cat`:
+{lean}`fun R : CommAlgCat k => ModuleCat (R ⊗[k] Λ)`, with the base-change functors
+$`\operatorname{moduleCatBaseChange}(\Lambda, f)` and the comparisons
+{name}`CommAlgCat.moduleCatBaseChangeId` and {name}`CommAlgCat.moduleCatBaseChangeComp`. -/
 @[expose] noncomputable def moduleCatBaseChangePseudofunctor :
     LocallyDiscrete (CommAlgCat.{u} k) ⥤ᵖ Cat.{u, max (u + 1) v} :=
   LocallyDiscrete.mkCatPseudofunctor (obj := fun R ↦ Cat.of (ModuleCat.{u} (R ⊗[k] Λ)))

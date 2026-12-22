@@ -11,26 +11,28 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 import TauCeti.LinearAlgebra.Submodule.Quotient
 public import Mathlib.RingTheory.Jacobson.Semiprimary
 
+set_option doc.verso true
+
 /-!
 # Extensions of projective tops and radical layers
 
-Let `K` be a submodule of a projective module `P`, contained in its Jacobson radical.
-For a semisimple module `N`, pushing out `0 → K → P → P/K → 0` gives a linear
-equivalence `Hom(K, N) ≃ Ext¹(P/K, N)`: every map from `P` to `N` kills `K`, so
-there are no nonzero Hom coboundaries. Writing `J` for the ring's Jacobson radical,
-every map from `K` to `N` also kills `JK`, giving the equivalent computation using
-`Hom(K/JK, N)`.
+Let $`K` be a submodule of a projective module $`P`, contained in its Jacobson radical. For a
+semisimple module $`N`, pushing out $`0 \to K \to P \to P/K \to 0` gives a linear equivalence
+$`\operatorname{Hom}(K, N) \simeq \operatorname{Ext}^1(P/K, N)`: every map from $`P` to $`N` kills
+$`K`, so there are no nonzero Hom coboundaries. Writing $`J` for the ring's Jacobson radical, every
+map from $`K` to $`N` also kills $`JK`, giving the equivalent computation using
+$`\operatorname{Hom}(K/JK, N)`.
 
-In particular, taking `K = JP` computes extensions from the top of a projective
-module using its first radical layer `JP/J²P`. Applied to projective covers of simple
+In particular, taking $`K = JP` computes extensions from the top of a projective
+module using its first radical layer $`JP/J^2P`. Applied to projective covers of simple
 modules, this is the homological step in reading the arrows of an algebra's
 Ext-quiver from its radical layers. The results require neither finite dimension
 nor algebraic closedness, and the coefficient ring can be any commutative ring.
 The pushout formulas also compute pushforward along maps of semisimple coefficients
 by simplification.
 
-The comparisons use `TauCeti.homCokernelEquivExt` and
-`TauCeti.linearMapQuotientSMulTopEquiv`.
+The comparisons use {name}`TauCeti.homCokernelEquivExt` and
+{name}`TauCeti.linearMapQuotientSMulTopEquiv`.
 
 ## References
 
@@ -50,7 +52,7 @@ universe u v w
 variable {k : Type u} {A : Type v} [CommRing k] [Ring A] [Algebra k A]
   {P : ModuleCat.{max u v w} A} [Projective P]
 
-/-- If `K` is contained in the radical of a projective module, pushing out its
+/-- If {lean}`K` is contained in the radical of a projective module, pushing out its
 quotient sequence identifies maps to a semisimple module with extensions. -/
 noncomputable def homEquivExtOfLeJacobson (K : Submodule A P)
     (hK : K ≤ Module.jacobson A P) (N : ModuleCat.{max u v w} A)
@@ -84,9 +86,9 @@ theorem homEquivExtOfLeJacobson_symm_comp_mk₀ (K : Submodule A P)
   rw [← homEquivExtOfLeJacobson_apply (k := k) K hK N f,
     LinearEquiv.symm_apply_apply]
 
-/-- Maps from `K/JK` to a semisimple module compute extensions of `P/K`, where
-`K` is contained in the radical of the projective module `P` and `J` is the ring's
-Jacobson radical. For `K = JP`, the source is Hom out of the first radical layer. -/
+/-- Maps from $`K/JK` to a semisimple module compute extensions of $`P/K`, where
+{lean}`K` is contained in the radical of the projective module {lean}`P` and $`J` is the ring's
+Jacobson radical. For $`K = JP`, the source is Hom out of the first radical layer. -/
 noncomputable def radicalLayerHomEquivExt (K : Submodule A P)
     (hK : K ≤ Module.jacobson A P) (N : ModuleCat.{max u v w} A)
     [IsSemisimpleModule A N] :

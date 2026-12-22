@@ -9,21 +9,25 @@ public import TauCeti.Algebra.Category.ModuleCat.Algebra
 public import TauCeti.Algebra.Category.ModuleCat.KrullSchmidt
 public import TauCeti.CategoryTheory.Preadditive.Radical.Multiplicity
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical of the category of finitely generated modules
 
-Let `A` be a finite-dimensional algebra over a field `k`. For finitely generated `A`-modules `X`
-and `Y`, the morphisms `X ⟶ Y` and `Y ⟶ X` have the same dimension over `k` modulo the radical of
-the module category (`ModuleCat.finrank_quotient_jacobsonRadicalSubmodule_comm`). Both modules
-decompose into finitely many indecomposable modules (`TauCeti.exists_indecomposable_iso_biproduct`),
-which have local endomorphism rings by Fitting's lemma; the dimension modulo the radical is
-additive in both arguments and symmetric between objects with local endomorphism rings
-(`TauCeti.finrank_quotient_jacobsonRadicalSubmodule_comm`).
+Let $`A` be a finite-dimensional algebra over a field $`k`. For finitely generated $`A`-modules $`X`
+and $`Y`, the morphisms $`X \longrightarrow Y` and $`Y \longrightarrow X` have the same dimension
+over $`k` modulo the radical of the module category
+({forward}`ModuleCat.finrank_quotient_jacobsonRadicalSubmodule_comm`). Both modules decompose into
+finitely many indecomposable modules ({name}`TauCeti.exists_indecomposable_iso_biproduct`), which
+have local endomorphism rings by Fitting's lemma; the dimension modulo the radical is additive in
+both arguments and symmetric between objects with local endomorphism rings
+({name}`TauCeti.finrank_quotient_jacobsonRadicalSubmodule_comm`).
 
 ## Main results
 
-* `ModuleCat.finrank_quotient_jacobsonRadicalSubmodule_comm`: symmetry of the dimension of
+* {forward}`ModuleCat.finrank_quotient_jacobsonRadicalSubmodule_comm`: symmetry of the dimension of
   morphisms modulo the radical between finitely generated modules.
 -/
 
@@ -38,9 +42,9 @@ universe u v w
 
 variable (k : Type u) {A : Type v} [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A]
 
-/-- **Symmetry of the radical quotient**: for finitely generated modules `X` and `Y` over a
-finite-dimensional algebra, morphisms `X ⟶ Y` and `Y ⟶ X` have the same dimension modulo the
-radical. -/
+/-- *Symmetry of the radical quotient*: for finitely generated modules {lean}`X` and {lean}`Y` over
+a finite-dimensional algebra, morphisms $`X \longrightarrow Y` and $`Y \longrightarrow X` have the
+same dimension modulo the radical. -/
 theorem finrank_quotient_jacobsonRadicalSubmodule_comm (X Y : ModuleCat.{w} A)
     [Module.Finite A X] [Module.Finite A Y] :
     Module.finrank k ((X ⟶ Y) ⧸ jacobsonRadicalSubmodule k X Y) =

@@ -10,23 +10,26 @@ public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 
+set_option doc.verso true
+
 /-!
 # Tensor evaluation and stable Hom spaces
 
-For a finitely generated left module `M` over a possibly noncommutative algebra `A`,
-the image of evaluation `Hom_A(M,A) ⊗_A N → Hom_A(M,N)` consists exactly of the maps
-factoring through projectives. Consequently its cokernel is the Hom space in the
-projective stable category. The intermediate projectives and the target `N` may be
-arbitrarily large; neither finite presentation nor finite dimensionality is needed.
+For a finitely generated left module $`M` over a possibly noncommutative algebra $`A`, the image of
+evaluation $`\operatorname{Hom}_A(M,A) \otimes_A N \to \operatorname{Hom}_A(M,N)` consists exactly
+of the maps factoring through projectives. Consequently its cokernel is the Hom space in the
+projective stable category. The intermediate projectives and the target $`N` may be arbitrarily
+large; neither finite presentation nor finite dimensionality is needed.
 
-This identifies the tensor description of stable Hom with the existing categorical
-quotient, as used in Auslander–Reiten duality. Evaluation is `balancedDualTensorHom`,
-and the stable quotient is `ExactStructure.projectiveStableFunctor` for the canonical
-abelian exact structure on `ModuleCat A`.
+This identifies the tensor description of stable Hom with the existing categorical quotient, as used
+in Auslander–Reiten duality. Evaluation is {forward}`TauCeti.balancedDualTensorHom`, and the stable
+quotient is
+{name (full := TauCeti.ExactStructure.projectiveStableFunctor)}`ExactStructure.projectiveStableFunctor`
+for the canonical abelian exact structure on $`\operatorname{ModuleCat}(A)`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 

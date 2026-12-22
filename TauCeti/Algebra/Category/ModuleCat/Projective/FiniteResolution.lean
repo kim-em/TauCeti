@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.ProjectiveDimension
 public import TauCeti.CategoryTheory.Exact.Resolution.ProjectiveResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective resolutions of modules of finite projective dimension
 
-Over a left Noetherian ring, a finitely generated module `M` of projective dimension at most `n`
-has a projective resolution `F → M`, in the sense of Mathlib's
-`CategoryTheory.ProjectiveResolution`, whose terms are finitely generated projective modules and
-vanish above degree `n`. The minimal finite free refinement over a Noetherian local ring is
-provided in `TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.ChainComplex`.
+Over a left Noetherian ring, a finitely generated module $`M` of projective dimension at most $`n`
+has a projective resolution $`F \to M`, in the sense of Mathlib's
+{name}`CategoryTheory.ProjectiveResolution`, whose terms are finitely generated projective modules
+and vanish above degree $`n`. The minimal finite free refinement over a Noetherian local ring is
+provided in
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Projective.MinimalResolution.ChainComplex`.
 
 This is the form in which a bound on the projective dimension of a module, such as the residue
 field of a local ring, enters arguments with explicit resolutions: comparison maps into the
@@ -23,20 +27,20 @@ resolution are chain maps of projective resolutions, and over a local ring the r
 are defined.
 
 The resolution is the chain complex of the finite resolution of
-`TauCeti.exists_finiteProjectiveResolution_of_hasProjectiveDimensionLE`, obtained by iterating
+{name}`TauCeti.exists_finiteProjectiveResolution_of_hasProjectiveDimensionLE`, obtained by iterating
 finite free surjections and dimension shifting, made into a projective resolution by
-`TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution`.
+{name}`TauCeti.ExactStructure.FiniteResolution.toProjectiveResolution`.
 
 ## Main results
 
-* `ModuleCat.exists_projectiveResolution_finite`: over a left Noetherian ring, a finite module of
-  projective dimension at most `n` has a projective resolution by finite projective modules
-  vanishing above degree `n`.
+* {forward}`ModuleCat.exists_projectiveResolution_finite`: over a left Noetherian ring, a finite
+  module of projective dimension at most $`n` has a projective resolution by finite projective
+  modules vanishing above degree $`n`.
 
 ## References
 
 * [Stacks Project, Tag 0CXF](https://stacks.math.columbia.edu/tag/0CXF).
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Section 4.1, for projective
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Section 4.1, for projective
   dimension and dimension shifting.
 -/
 
@@ -67,9 +71,9 @@ end TauCeti.ExactStructure.FiniteResolution
 
 namespace ModuleCat
 
-/-- **Finite projective resolutions.** Over a left Noetherian ring, a finitely generated module
-of projective dimension at most `n` has a projective resolution whose terms are finitely
-generated and vanish above degree `n`. -/
+/-- *Finite projective resolutions.* Over a left Noetherian ring, a finitely generated module
+of projective dimension at most {lean}`n` has a projective resolution whose terms are finitely
+generated and vanish above degree {lean}`n`. -/
 theorem exists_projectiveResolution_finite {R : Type u} [Ring R] [IsNoetherianRing R]
     (M : ModuleCat.{u} R) [Module.Finite R M] {n : ℕ} (hM : HasProjectiveDimensionLE M n) :
     ∃ F : ProjectiveResolution M,

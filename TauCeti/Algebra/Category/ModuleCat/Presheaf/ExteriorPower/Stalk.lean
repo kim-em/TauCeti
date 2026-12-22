@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.ModuleCat.Presheaf.ExteriorPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Stalk
 public import TauCeti.Topology.Sheaves.Stalks.FiniteFamilies
 
+set_option doc.verso true
+
 /-!
 # Exterior powers commute with stalks
 
@@ -18,8 +20,9 @@ The comparison sends the germ of a wedge to the wedge of the germs. Its inverse 
 representatives on a common neighbourhood; finiteness of the degree makes this possible.
 No sheaf condition or finite generation hypothesis is needed.
 
-The argument follows the filtered-colimit calculation in the Stacks Project, Tag 01CH,
-with varying coefficient rings, as in `PresheafOfModules.tensorStalkEquiv`.
+The argument follows the filtered-colimit calculation in the Stacks Project, Tag 01CH, with varying
+coefficient rings, as in
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Presheaf.TensorProduct.Stalk.Equiv")}`PresheafOfModules.tensorStalkEquiv`.
 -/
 
 public section

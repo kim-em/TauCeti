@@ -9,23 +9,26 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import Mathlib.RingTheory.Flat.CategoryTheory
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.FreeYoneda
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sectionwise flat presheaves of modules
 
-Let `R` be a presheaf of commutative rings. The tensor product of presheaves of `R`-modules is
-computed sectionwise, so tensoring with a presheaf of modules `P` whose modules of sections
-`P(X)` are all flat over `R(X)` preserves monomorphisms. Free presheaves of modules are
-sectionwise free, by `PresheafOfModules.free_freeObj_obj`, hence sectionwise flat. Sheafifying
+Let $`R` be a presheaf of commutative rings. The tensor product of presheaves of $`R`-modules is
+computed sectionwise, so tensoring with a presheaf of modules $`P` whose modules of sections
+$`P(X)` are all flat over $`R(X)` preserves monomorphisms. Free presheaves of modules are
+sectionwise free, by {name}`PresheafOfModules.free_freeObj_obj`, hence sectionwise flat. Sheafifying
 such presheaves gives flat sheaves of modules, in
-`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Flat`.
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Flat`.
 
 ## Main declarations
 
-* `PresheafOfModulesOfCommRing.preservesMonomorphisms_tensorLeft_of_flat`: tensoring with a
+* {forward}`PresheafOfModulesOfCommRing.preservesMonomorphisms_tensorLeft_of_flat`: tensoring with a
   sectionwise flat presheaf of modules preserves monomorphisms;
-* `PresheafOfModulesOfCommRing.flat_freeObj_obj`: free presheaves of modules over a presheaf of
-  commutative rings are sectionwise flat.
+* {forward}`PresheafOfModulesOfCommRing.flat_freeObj_obj`: free presheaves of modules over a
+  presheaf of commutative rings are sectionwise flat.
 -/
 
 public section

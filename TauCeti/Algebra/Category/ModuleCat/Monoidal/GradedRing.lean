@@ -8,32 +8,39 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.Algebra.DirectSum.Algebra
 public import TauCeti.Algebra.DirectSum.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded rings from homogeneous multiplications of modules
 
-Let `M : ι → ModuleCat R` be a family of `R`-modules indexed by an additive monoid, equipped
-with a unit `one : R ⟶ M 0` and homogeneous multiplications `mul i j : M i ⊗ M j ⟶ M (i + j)`
-satisfying the graded unit and associativity laws, stated up to the identifications of degrees
-`0 + n = n`, `n + 0 = n` and `i + j + k = i + (j + k)`. These are the laws of a monoid object in
-graded `R`-modules, written degree by degree. This file turns such data into Mathlib's graded
-ring structure on the family of carriers:
+Let $`M : \iota \to \operatorname{ModuleCat}(R)` be a family of $`R`-modules indexed by an additive
+monoid, equipped with a unit $`\operatorname{one} : R \longrightarrow M(0)` and homogeneous
+multiplications $`\operatorname{mul}(i, j) : M(i) \otimes M(j) \longrightarrow M(i + j)` satisfying
+the graded unit and associativity laws, stated up to the identifications of degrees $`0 + n = n`,
+$`n + 0 = n` and $`i + j + k = i + (j + k)`. These are the laws of a monoid object in graded
+$`R`-modules, written degree by degree. This file turns such data into Mathlib's graded ring
+structure on the family of carriers:
 
-* `TauCeti.ModuleCat.gRingOfHomogeneous`: the `DirectSum.GRing` structure whose homogeneous
-  product of `a : M i` and `b : M j` is `mul i j (a ⊗ₜ b)` and whose unit is `one 1`;
-* `TauCeti.ModuleCat.gCommRingOfHomogeneous`: the `DirectSum.GCommRing` structure, when the
-  homogeneous multiplications are moreover graded commutative;
-* `TauCeti.ModuleCat.gAlgebraOfHomogeneous`: the `DirectSum.GAlgebra R` structure whose
-  structure map is `one`.
+* {forward}`TauCeti.ModuleCat.gRingOfHomogeneous`: the {name}`DirectSum.GRing` structure whose
+  homogeneous product of $`a : M(i)` and $`b : M(j)` is $`\operatorname{mul}(i, j)(a \otimes b)` and
+  whose unit is $`\operatorname{one}(1)`;
+* {forward}`TauCeti.ModuleCat.gCommRingOfHomogeneous`: the {name}`DirectSum.GCommRing` structure,
+  when the homogeneous multiplications are moreover graded commutative;
+* {forward}`TauCeti.ModuleCat.gAlgebraOfHomogeneous`: the {forward_lean}`DirectSum.GAlgebra R`
+  structure whose structure map is $`\operatorname{one}`.
 
-Through Mathlib's instances on direct sums these make `⨁ i, M i` a (commutative) `R`-algebra in
-which `DirectSum.of _ i a * DirectSum.of _ j b = DirectSum.of _ (i + j) (mul i j (a ⊗ₜ b))`.
-This is the graded analogue of `ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing`, which
-makes a monoid object of `ModuleCat R` a ring. Its main use is to give rings of sections of a
-graded algebra of sheaves of modules their graded multiplication.
+Through Mathlib's instances on direct sums these make $`\bigoplus i, M i` a (commutative)
+$`R`-algebra in which
+$`\operatorname{of}(i, a) \cdot \operatorname{of}(j, b) = \operatorname{of}(i + j, \operatorname{mul}(i, j)(a \otimes b))`.
+This is the graded analogue of
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Internal.Module")}`ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing`,
+which makes a monoid object of {name}`ModuleCat` $`R` a ring. Its main use is to give rings of
+sections of a graded algebra of sheaves of modules their graded multiplication.
 
 None of these structures is an instance, since the homogeneous multiplication is data that is
-not determined by the family `M`.
+not determined by the family $`M`.
 -/
 
 public section
@@ -62,8 +69,8 @@ section AddZeroClass
 variable [AddZeroClass ι] {M : ι → ModuleCat.{u} R} {one : 𝟙_ (ModuleCat.{u} R) ⟶ M 0}
   {mul : ∀ i j, M i ⊗ M j ⟶ M (i + j)}
 
-/-- The left unit law, applied to `r ⊗ₜ a`: multiplying by the image of `r` in degree zero is
-scalar multiplication by `r`, as elements of the graded monoid. -/
+/-- The left unit law, applied to $`r \otimes a`: multiplying by the image of {lean}`r` in degree
+zero is scalar multiplication by {lean}`r`, as elements of the graded monoid. -/
 lemma gradedMonoid_mk_mul_one_hom_tmul
     (one_mul : ∀ n, (one ▷ M n) ≫ mul 0 n =
       (λ_ (M n)).hom ≫ eqToHom (congrArg M (zero_add n).symm))
@@ -74,8 +81,8 @@ lemma gradedMonoid_mk_mul_one_hom_tmul
     congr($(ModuleCat.hom_ext_iff.mp (one_mul n)) (r ⊗ₜ a))).trans
     (gradedMonoid_mk_eqToHom_hom M (zero_add n).symm _)
 
-/-- The right unit law, applied to `a ⊗ₜ r`: multiplying by the image of `r` in degree zero is
-scalar multiplication by `r`, as elements of the graded monoid. -/
+/-- The right unit law, applied to $`a \otimes r`: multiplying by the image of {lean}`r` in degree
+zero is scalar multiplication by {lean}`r`, as elements of the graded monoid. -/
 lemma gradedMonoid_mk_mul_tmul_one_hom
     (mul_one : ∀ n, (M n ◁ one) ≫ mul n 0 =
       (ρ_ (M n)).hom ≫ eqToHom (congrArg M (add_zero n).symm))
@@ -101,10 +108,11 @@ variable [AddMonoid ι] (M : ι → ModuleCat.{u} R) (one : 𝟙_ (ModuleCat.{u}
       eqToHom (congrArg M (add_assoc i j k).symm))
 include one_mul mul_one mul_assoc
 
-/-- The graded ring structure on the carriers of a family of modules `M` with a unit
-`one : R ⟶ M 0` and homogeneous multiplications `mul i j : M i ⊗ M j ⟶ M (i + j)` satisfying the
-graded unit and associativity laws. The product of `a : M i` and `b : M j` is
-`mul i j (a ⊗ₜ b)` and the unit is `one 1`. -/
+/-- The graded ring structure on the carriers of a family of modules {lean}`M` with a unit
+{lean}`one : R ⟶ M 0` and homogeneous multiplications
+$`\operatorname{mul}(i, j) : M(i) \otimes M(j) \longrightarrow M(i + j)` satisfying the graded unit
+and associativity laws. The product of $`a : M(i)` and $`b : M(j)` is
+$`\operatorname{mul}(i, j)(a \otimes b)` and the unit is {lean}`one 1`. -/
 @[expose, instance_reducible]
 def gRingOfHomogeneous : DirectSum.GRing (fun i ↦ M i) :=
   TauCeti.DirectSum.gRingOfMul
@@ -120,7 +128,7 @@ def gRingOfHomogeneous : DirectSum.GRing (fun i ↦ M i) :=
         congr($(ModuleCat.hom_ext_iff.mp (mul_assoc i j k)) (a ⊗ₜ b ⊗ₜ c))).trans
         (gradedMonoid_mk_eqToHom_hom M (add_assoc i j k).symm _))
 
-/-- In `gRingOfHomogeneous`, the product of homogeneous elements is the given homogeneous
+/-- In {name}`gRingOfHomogeneous`, the product of homogeneous elements is the given homogeneous
 multiplication applied to their tensor product. -/
 @[simp]
 lemma gRingOfHomogeneous_gMul {i j : ι} (a : M i) (b : M j) :
@@ -128,15 +136,15 @@ lemma gRingOfHomogeneous_gMul {i j : ι} (a : M i) (b : M j) :
     GradedMonoid.GMul.mul (A := fun i ↦ M i) a b = (mul i j).hom (a ⊗ₜ b) :=
   rfl
 
-/-- In `gRingOfHomogeneous`, the unit is the image of `1` under the given unit. -/
+/-- In {name}`gRingOfHomogeneous`, the unit is the image of $`1` under the given unit. -/
 @[simp]
 lemma gRingOfHomogeneous_gOne :
     letI := gRingOfHomogeneous M one mul one_mul mul_one mul_assoc
     GradedMonoid.GOne.one (A := fun i ↦ M i) = one.hom 1 :=
   rfl
 
-/-- The graded `R`-algebra structure of `gRingOfHomogeneous`: its structure map
-`R → M 0` is the given unit `one`. -/
+/-- The graded {lean}`R`-algebra structure of {name}`gRingOfHomogeneous`: its structure map
+{lean}`R → M 0` is the given unit {lean}`one`. -/
 @[expose, instance_reducible]
 def gAlgebraOfHomogeneous :
     @DirectSum.GAlgebra ι R (fun i ↦ M i) _ _ _ _
@@ -151,7 +159,7 @@ def gAlgebraOfHomogeneous :
       (gradedMonoid_mk_mul_tmul_one_hom mul_one r x.2).symm
     smul_def r x := (gradedMonoid_mk_mul_one_hom_tmul one_mul r x.2).symm }
 
-/-- The structure map of `gAlgebraOfHomogeneous` is the given unit. -/
+/-- The structure map of {name}`gAlgebraOfHomogeneous` is the given unit. -/
 @[simp]
 lemma gAlgebraOfHomogeneous_toFun (r : R) :
     letI := gRingOfHomogeneous M one mul one_mul mul_one mul_assoc
@@ -174,7 +182,7 @@ variable [AddCommMonoid ι] (M : ι → ModuleCat.{u} R) (one : 𝟙_ (ModuleCat
   (mul_comm : ∀ i j, (β_ (M i) (M j)).hom ≫ mul j i =
     mul i j ≫ eqToHom (congrArg M (add_comm i j)))
 
-/-- The graded commutative ring structure of `gRingOfHomogeneous`, when the homogeneous
+/-- The graded commutative ring structure of {name}`gRingOfHomogeneous`, when the homogeneous
 multiplications are moreover graded commutative. -/
 @[expose, instance_reducible]
 def gCommRingOfHomogeneous : DirectSum.GCommRing (fun i ↦ M i) where

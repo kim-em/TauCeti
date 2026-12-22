@@ -9,64 +9,69 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 public import TauCeti.CategoryTheory.Exact.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative exact structure of a ring homomorphism
 
-Let `f : A →+* B` be a ring homomorphism. The **relative exact structure**
-`f.relativeExactStructure` on the category of `B`-modules has as conflations the short exact
-sequences of `B`-modules which split as sequences of `A`-modules: the maps of the sequence are
-`B`-linear, and only the splitting is `A`-linear. This is the exact structure of Hochschild's
-relative homological algebra. Its projective objects are the relatively projective `B`-modules,
-and its extension groups are the relative `Ext` groups.
+Let $`f`, from $`A` to $`B`, be a ring homomorphism. The *relative exact structure*
+{forward}`RingHom.relativeExactStructure` of $`f` on the category of $`B`-modules has as conflations
+the short exact sequences of $`B`-modules which split as sequences of $`A`-modules: the maps of the
+sequence are $`B`-linear, and only the splitting is $`A`-linear. This is the exact structure of
+Hochschild's relative homological algebra. Its projective objects are the relatively projective
+$`B`-modules, and its extension groups are the relative $`\operatorname{Ext}` groups.
 
-It is induced, in the sense of `TauCeti.ExactStructure.induced`, from the split exact structure
-on `A`-modules along restriction of scalars, which is an exact functor.
+It is induced, in the sense of {name}`TauCeti.ExactStructure.induced`, from the split exact
+structure on $`A`-modules along restriction of scalars, which is an exact functor.
 
-The two extreme cases are the canonical and the split exact structures on `B`-modules. When `A` is
-semisimple, for instance a field, every short exact sequence of `A`-modules splits and the relative
-exact structure is the canonical one. When every `A`-linear map of `B`-modules is `B`-linear, for
-instance when `f` is surjective, it is the split one.
+The two extreme cases are the canonical and the split exact structures on $`B`-modules. When $`A` is
+semisimple, for instance a field, every short exact sequence of $`A`-modules splits and the relative
+exact structure is the canonical one. When every $`A`-linear map of $`B`-modules is $`B`-linear, for
+instance when $`f` is surjective, it is the split one.
 
-In hopfological algebra, `A` is a module algebra over a finite-dimensional Hopf algebra `H` and
-`f` is the inclusion `a ↦ a # 1` of `A` in the smash product `A # H`. The relative exact structure
-of this inclusion is the exact structure underlying Qi's homotopy category of `A # H`-modules.
+In hopfological algebra, $`A` is a module algebra over a finite-dimensional Hopf algebra $`H` and
+$`f` is the inclusion $`a \mapsto a \# 1` of $`A` in the smash product $`A \# H`. The relative exact
+structure of this inclusion is the exact structure underlying Qi's homotopy category of
+$`A \# H`-modules.
 
-The API is dot notation on the ring homomorphism: use `f.relativeExactStructure_conflation_iff S`.
+The API is dot notation on the ring homomorphism: use
+{forward}`RingHom.relativeExactStructure_conflation_iff`, applied to $`f` and $`S`.
 
 ## Main definitions
 
-* `RingHom.relativeExactStructure`: the relative exact structure on `ModuleCat B` of a ring
-  homomorphism `f : A →+* B`.
+* {forward}`RingHom.relativeExactStructure`: the relative exact structure on
+  $`\operatorname{ModuleCat}(B)` of a ring homomorphism $`f`, from $`A` to $`B`,.
 
 ## Main results
 
-* `RingHom.relativeExactStructure_conflation_iff`: a short complex of `B`-modules is a
-  conflation exactly when its restriction to `A` splits.
-* `RingHom.relativeExactStructure_conflation_iff_shortExact_and_isSplitMono` and
-  `RingHom.relativeExactStructure_conflation_iff_shortExact_and_isSplitEpi`: the conflations
-  are the short exact sequences whose first map has an `A`-linear retraction, equivalently whose
-  second map has an `A`-linear section.
-* `RingHom.relativeExactStructure_isInflation_iff` and
-  `RingHom.relativeExactStructure_isDeflation_iff`: the inflations are the `B`-linear maps with
-  an `A`-linear retraction, and the deflations those with an `A`-linear section.
-* `RingHom.isConflationExact_id_relativeExactStructure` and
-  `RingHom.isConflationExact_restrictScalars_relativeExactStructure`: relative conflations are
-  short exact, and restriction of scalars sends them to split sequences.
-* `RingHom.isConflationExact_restrictScalars_of_comp_eq`: the relative exact structure is
+* {forward}`RingHom.relativeExactStructure_conflation_iff`: a short complex of $`B`-modules is a
+  conflation exactly when its restriction to $`A` splits.
+* {forward}`RingHom.relativeExactStructure_conflation_iff_shortExact_and_isSplitMono` and
+  {forward}`RingHom.relativeExactStructure_conflation_iff_shortExact_and_isSplitEpi`: the
+  conflations are the short exact sequences whose first map has an $`A`-linear retraction,
+  equivalently whose second map has an $`A`-linear section.
+* {forward}`RingHom.relativeExactStructure_isInflation_iff` and
+  {forward}`RingHom.relativeExactStructure_isDeflation_iff`: the inflations are the $`B`-linear maps
+  with an $`A`-linear retraction, and the deflations those with an $`A`-linear section.
+* {forward}`RingHom.isConflationExact_id_relativeExactStructure` and
+  {forward}`RingHom.isConflationExact_restrictScalars_relativeExactStructure`: relative conflations
+  are short exact, and restriction of scalars sends them to split sequences.
+* {forward}`RingHom.isConflationExact_restrictScalars_of_comp_eq`: the relative exact structure is
   functorial in commutative squares of ring homomorphisms.
-* `RingHom.relativeExactStructure_eq_abelian`: over a semisimple ring `A` every short exact
-  sequence of `B`-modules is a conflation.
-* `RingHom.relativeExactStructure_eq_split`: when restriction of scalars is full, only the split
-  sequences of `B`-modules are conflations.
+* {forward}`RingHom.relativeExactStructure_eq_abelian`: over a semisimple ring $`A` every short
+  exact sequence of $`B`-modules is a conflation.
+* {forward}`RingHom.relativeExactStructure_eq_split`: when restriction of scalars is full, only the
+  split sequences of $`B`-modules are conflations.
 
 ## References
 
-* G. Hochschild, *Relative homological algebra*, Transactions of the American Mathematical
-  Society **82** (1956), 246--269.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
-  <https://arxiv.org/abs/0811.1480>, Remark 5.4.
-* You Qi, *Hopfological algebra*, Compositio Mathematica **150** (2014), 1--45.
+* G. Hochschild, _Relative homological algebra_, Transactions of the American Mathematical
+  Society *82* (1956), 246--269.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
+  {url}`https://arxiv.org/abs/0811.1480`, Remark 5.4.
+* You Qi, _Hopfological algebra_, Compositio Mathematica *150* (2014), 1--45.
 -/
 
 public section
@@ -79,18 +84,18 @@ universe v u₁ u₂ u₃ u₄
 
 variable {A : Type u₁} {B : Type u₂} [Ring A] [Ring B] (f : A →+* B)
 
-/-- The **relative exact structure** of a ring homomorphism `f : A →+* B`, on the category of
-`B`-modules: a short complex of `B`-modules is a conflation when it is short exact and its
-restriction of scalars along `f` is a split short complex of `A`-modules
-(`RingHom.relativeExactStructure_conflation_iff_shortExact_and_isSplitMono`). Short exactness
-follows from the splitting (`RingHom.relativeExactStructure_conflation_iff`). -/
+/-- The *relative exact structure* of a ring homomorphism {lean}`f : A →+* B`, on the category of
+{lean}`B`-modules: a short complex of {lean}`B`-modules is a conflation when it is short exact and
+its restriction of scalars along {lean}`f` is a split short complex of {lean}`A`-modules
+({forward}`RingHom.relativeExactStructure_conflation_iff_shortExact_and_isSplitMono`). Short
+exactness follows from the splitting ({forward}`RingHom.relativeExactStructure_conflation_iff`). -/
 noncomputable def relativeExactStructure : ExactStructure (ModuleCat.{v} B) :=
   (ExactStructure.abelian (ModuleCat.{v} B)).induced
     (ExactStructure.isConflationExact_abelian (restrictScalars.{v} f))
     (ExactStructure.split (ModuleCat.{v} A))
 
-/-- The relative exact structure is induced from the split exact structure on `A`-modules, along
-restriction of scalars from the canonical exact structure on `B`-modules. -/
+/-- The relative exact structure is induced from the split exact structure on {lean}`A`-modules,
+along restriction of scalars from the canonical exact structure on {lean}`B`-modules. -/
 theorem relativeExactStructure_def :
     f.relativeExactStructure =
       (ExactStructure.abelian (ModuleCat.{v} B)).induced
@@ -98,8 +103,8 @@ theorem relativeExactStructure_def :
         (ExactStructure.split (ModuleCat.{v} A)) :=
   (rfl)
 
-/-- A short complex of `B`-modules is a conflation of the relative exact structure exactly when
-its restriction of scalars to `A` splits. -/
+/-- A short complex of {lean}`B`-modules is a conflation of the relative exact structure exactly
+when its restriction of scalars to {lean}`A` splits. -/
 @[simp]
 theorem relativeExactStructure_conflation_iff (S : ShortComplex (ModuleCat.{v} B)) :
     f.relativeExactStructure.Conflation S ↔
@@ -125,8 +130,8 @@ theorem isConflationExact_restrictScalars_relativeExactStructure :
   rw [relativeExactStructure_def]
   exact ExactStructure.isConflationExact_induced _ _
 
-/-- The conflations of the relative exact structure are the short exact sequences of `B`-modules
-whose first map has an `A`-linear retraction. -/
+/-- The conflations of the relative exact structure are the short exact sequences of
+{lean}`B`-modules whose first map has an {lean}`A`-linear retraction. -/
 theorem relativeExactStructure_conflation_iff_shortExact_and_isSplitMono
     (S : ShortComplex (ModuleCat.{v} B)) :
     f.relativeExactStructure.Conflation S ↔
@@ -137,8 +142,8 @@ theorem relativeExactStructure_conflation_iff_shortExact_and_isSplitMono
   have hS' := hS.map_of_exact (restrictScalars.{v} f)
   exact ⟨ShortComplex.Splitting.ofExactOfRetraction _ hS'.exact r.retraction r.id hS'.epi_g⟩
 
-/-- The conflations of the relative exact structure are the short exact sequences of `B`-modules
-whose second map has an `A`-linear section. -/
+/-- The conflations of the relative exact structure are the short exact sequences of
+{lean}`B`-modules whose second map has an {lean}`A`-linear section. -/
 theorem relativeExactStructure_conflation_iff_shortExact_and_isSplitEpi
     (S : ShortComplex (ModuleCat.{v} B)) :
     f.relativeExactStructure.Conflation S ↔
@@ -149,8 +154,8 @@ theorem relativeExactStructure_conflation_iff_shortExact_and_isSplitEpi
   have hS' := hS.map_of_exact (restrictScalars.{v} f)
   exact ⟨ShortComplex.Splitting.ofExactOfSection _ hS'.exact s.section_ s.id hS'.mono_f⟩
 
-/-- The inflations of the relative exact structure are the `B`-linear maps with an `A`-linear
-retraction. -/
+/-- The inflations of the relative exact structure are the {lean}`B`-linear maps with an
+{lean}`A`-linear retraction. -/
 @[simp]
 theorem relativeExactStructure_isInflation_iff {M N : ModuleCat.{v} B} (i : M ⟶ N) :
     f.relativeExactStructure.IsInflation i ↔ IsSplitMono ((restrictScalars.{v} f).map i) := by
@@ -163,8 +168,8 @@ theorem relativeExactStructure_isInflation_iff {M N : ModuleCat.{v} B} (i : M �
       (ShortComplex.mk i (cokernel.π i) (cokernel.condition i))).mpr
         ⟨.mk (ShortComplex.exact_cokernel i), hi⟩)
 
-/-- The deflations of the relative exact structure are the `B`-linear maps with an `A`-linear
-section. -/
+/-- The deflations of the relative exact structure are the {lean}`B`-linear maps with an
+{lean}`A`-linear section. -/
 @[simp]
 theorem relativeExactStructure_isDeflation_iff {M N : ModuleCat.{v} B} (p : M ⟶ N) :
     f.relativeExactStructure.IsDeflation p ↔ IsSplitEpi ((restrictScalars.{v} f).map p) := by
@@ -178,12 +183,12 @@ theorem relativeExactStructure_isDeflation_iff {M N : ModuleCat.{v} B} (p : M �
         ⟨.mk (ShortComplex.exact_kernel p), hp⟩)
 
 /-- The relative exact structure is functorial in commutative squares of ring homomorphisms: if
-`b ∘ f = f' ∘ a`, then restriction of scalars along `b` sends the conflations of `f'` to
-conflations of `f`.
+$`b \circ f = f' \circ a`, then restriction of scalars along {lean}`b` sends the conflations of
+{lean}`f'` to conflations of {lean}`f`.
 
-For `a` the identity this restricts scalars along `b : B →+* B'` between the relative exact
-structures of `f` and `b ∘ f`; for `b` the identity it says that a sequence which splits over `A'`
-splits over `A`. -/
+For {lean}`a` the identity this restricts scalars along {lean}`b : B →+* B'` between the relative
+exact structures of {lean}`f` and $`b \circ f`; for {lean}`b` the identity it says that a sequence
+which splits over {lean}`A'` splits over {lean}`A`. -/
 theorem isConflationExact_restrictScalars_of_comp_eq {A' : Type u₃} {B' : Type u₄} [Ring A']
     [Ring B'] {f' : A' →+* B'} (a : A →+* A') (b : B →+* B') (h : b.comp f = f'.comp a) :
     f'.relativeExactStructure.IsConflationExact f.relativeExactStructure
@@ -196,9 +201,9 @@ theorem isConflationExact_restrictScalars_of_comp_eq {A' : Type u₃} {B' : Type
     (ExactStructure.isConflationExact_split (restrictScalars.{v} a))).of_iso
       ((restrictScalarsComp'.{v} a f' _ rfl).symm ≪≫ restrictScalarsComp'.{v} f b _ h.symm)
 
-/-- Over a semisimple ring `A`, every short exact sequence of `A`-modules splits, so the relative
-exact structure of `f : A →+* B` is the canonical exact structure of the abelian category of
-`B`-modules. -/
+/-- Over a semisimple ring {lean}`A`, every short exact sequence of {lean}`A`-modules splits, so the
+relative exact structure of {lean}`f : A →+* B` is the canonical exact structure of the abelian
+category of {lean}`B`-modules. -/
 theorem relativeExactStructure_eq_abelian [IsSemisimpleRing A] :
     f.relativeExactStructure = ExactStructure.abelian (ModuleCat.{v} B) := by
   refine ExactStructure.ext _ _ fun S ↦ ?_
@@ -211,9 +216,11 @@ theorem relativeExactStructure_eq_abelian [IsSemisimpleRing A] :
   exact ⟨⟨Projective.factorThru (𝟙 _) ((restrictScalars.{v} f).map S.g),
     Projective.factorThru_comp _ _⟩⟩
 
-/-- When restriction of scalars along `f : A →+* B` is full, that is, when every `A`-linear map
-of `B`-modules is `B`-linear, the relative exact structure is the split exact structure. This
-applies to a surjective `f`, by `RingHom.full_restrictScalars`. -/
+/-- When restriction of scalars along {lean}`f : A →+* B` is full, that is, when every
+{lean}`A`-linear map of {lean}`B`-modules is {lean}`B`-linear, the relative exact structure is the
+split exact structure. This applies to a surjective {lean}`f`, by
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.RestrictScalars")}`RingHom.full_restrictScalars`.
+-/
 theorem relativeExactStructure_eq_split [(restrictScalars.{v} f).Full] :
     f.relativeExactStructure = ExactStructure.split (ModuleCat.{v} B) := by
   refine ExactStructure.ext _ _ fun S ↦ ?_

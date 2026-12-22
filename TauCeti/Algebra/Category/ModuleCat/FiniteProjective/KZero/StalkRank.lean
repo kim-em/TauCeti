@@ -16,81 +16,96 @@ import TauCeti.RingTheory.Idempotents.BalancedExtension
 import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 import TauCeti.RingTheory.Spectrum.Prime.Idempotent
 import TauCeti.Topology.LocallyConstant.CharFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The locally constant rank on projective `K₀` and its section
+# The locally constant rank on projective $`K_0` and its section
 
-Let `R` be a commutative ring and `K₀(R)` the split Grothendieck group of finitely generated
-projective `R`-modules, a commutative ring under the tensor product. A finitely generated
-projective module `P` has a rank at every prime `p`, the rank of the free `Rₚ`-module `Pₚ`
-(`Module.rankAtStalk`), and this rank is a locally constant function on `Spec R`. It is additive
-on direct sums and multiplicative on tensor products, so it induces a ring homomorphism
+Let $`R` be a commutative ring and $`K_0(R)` the split Grothendieck group of finitely generated
+projective $`R`-modules, a commutative ring under the tensor product. A finitely generated
+projective module $`P` has a rank at every prime $`p`, the rank of the free $`R_p`-module $`P_p`
+({name}`Module.rankAtStalk`), and this rank is a locally constant function on
+$`\operatorname{Spec} R`. It is additive on direct sums and multiplicative on tensor products, so it
+induces a ring homomorphism
 
-  `rank : K₀(R) →+* H(R)`, `H(R) = LocallyConstant (Spec R) ℤ`.
+  the ring homomorphism $`\operatorname{rank}` from $`K_0(R)` to $`H(R)`,
+  $`H(R) = \operatorname{LocallyConstant}(\operatorname{Spec} R, \mathbb{Z})`.
 
 No connectedness is assumed: on a disconnected spectrum the rank of a projective module need not
-be constant, and `H(R)` is larger than `ℤ`.
+be constant, and $`H(R)` is larger than $`\mathbb{Z}`.
 
-The rank homomorphism is split surjective. A clopen subset `U ⊆ Spec R` is the basic open set of
-a unique idempotent `e_U` of `R`, and the module `P_U = R ⧸ (1 - e_U) ≅ R e_U` is finitely
-generated projective of rank the characteristic function `χ_U` of `U`. These classes satisfy
-`[P_⊤] = 1`, `[P_{U ∩ V}] = [P_U] [P_V]` and `[P_{Uᶜ}] = 1 - [P_U]`, the last because
-`R ≅ P_U × P_{Uᶜ}`. Since the locally constant integer functions on the compact space `Spec R` are
-the integer combinations of characteristic functions of clopen sets, there is a unique ring
-homomorphism
+The rank homomorphism is split surjective. A clopen subset $`U \subseteq \operatorname{Spec} R` is
+the basic open set of a unique idempotent $`e_U` of $`R`, and the module
+$`P_U = R / (1 - e_U) \cong R e_U` is finitely generated projective of rank the characteristic
+function $`\chi_U` of $`U`. These classes satisfy $`[P_\top] = 1`, $`[P_{U \cap V}] = [P_U] [P_V]`
+and $`[P_{U^c}] = 1 - [P_U]`, the last because $`R \cong P_U \times P_{U^c}`. Since the locally
+constant integer functions on the compact space $`\operatorname{Spec} R` are the integer
+combinations of characteristic functions of clopen sets, there is a unique ring homomorphism
 
-  `rankSection : H(R) →+* K₀(R)`, `χ_U ↦ [P_U]`,
+  the ring homomorphism $`\operatorname{rankSection}` from $`H(R)` to $`K_0(R)`,
+  $`\chi_U \mapsto [P_U]`,
 
-and `rank ∘ rankSection = id`. Thus the rank is a split surjection of rings, whose kernel is the
-reduced `K₀` of `R`.
+and $`\operatorname{rank} \circ \operatorname{rankSection} = \operatorname{id}`. Thus the rank is a
+split surjection of rings, whose kernel is the reduced $`K_0` of $`R`.
 
-The rank is natural under extension of scalars along any ring homomorphism `f : R →+* S`: the
-extended module `S ⊗_R P` has rank at a prime `q` of `S` the rank of `P` at `f⁻¹ q`, so the rank
-of the image of a class under `K₀(f)` (`RingHom.finiteProjectiveModulesSplitK0Extend`) is the
-pullback of its rank along `Spec S → Spec R`.
+The rank is natural under extension of scalars along any ring homomorphism $`f` from $`R` to $`S`:
+the extended module $`S \otimes_R P` has rank at a prime $`q` of $`S` the rank of $`P` at
+$`f^{-1} q`, so the rank of the image of a class under $`K_0(f)`
+({name}`RingHom.finiteProjectiveModulesSplitK0Extend`) is the pullback of its rank along
+$`\operatorname{Spec} S \to \operatorname{Spec} R`.
 
-The rank section is natural under extension of scalars along any ring homomorphism
-`f : R →+* S`. The idempotent of the preimage of `U` under `Spec f : Spec S → Spec R` is `f e_U`,
-so `S ⊗_R P_U ≅ S ⧸ (1 - f e_U)` is the module of that preimage, and hence the extension of
-`rankSection g` along `f` is the rank section of the pullback `g ∘ Spec f`.
+The rank section is natural under extension of scalars along any ring homomorphism $`f` from $`R` to
+$`S`. The idempotent of the preimage of $`U` under
+$`\operatorname{Spec} f : \operatorname{Spec} S \to \operatorname{Spec} R` is $`f e_U`, so
+$`S \otimes_R P_U \cong S / (1 - f e_U)` is the module of that preimage, and hence the extension of
+$`\operatorname{rankSection}(g)` along $`f` is the rank section of the pullback
+$`g \circ \operatorname{Spec} f`.
 
 ## Main definitions
 
-* `TauCeti.FiniteProjectiveModules.rank`: the rank homomorphism
-  `K₀(R) →+* LocallyConstant (PrimeSpectrum R) ℤ`.
-* `TauCeti.FiniteProjectiveModules.clopenProjective`: the finitely generated projective module
-  `P_U = R ⧸ (1 - e_U)` of a clopen subset `U` of the prime spectrum.
-* `TauCeti.FiniteProjectiveModules.clopenProjectiveEquivSpanSingleton`: the `R`-linear equivalence
-  between `P_U` and the principal ideal `R e_U`.
-* `TauCeti.FiniteProjectiveModules.rankSection`: the ring homomorphism
-  `LocallyConstant (PrimeSpectrum R) ℤ →+* K₀(R)` sending `χ_U` to `[P_U]`.
-* `TauCeti.FiniteProjectiveModules.balancedExtensionClopenProjectiveEquiv`: the `S`-linear
-  equivalence between `S ⊗_R P_U` and `P_{(Spec f)⁻¹ U}`.
+* {forward}`TauCeti.FiniteProjectiveModules.rank`: the rank homomorphism
+  from $`K_0(R)` to $`\operatorname{LocallyConstant}(\operatorname{PrimeSpectrum} R, \mathbb{Z})`.
+* {forward}`TauCeti.FiniteProjectiveModules.clopenProjective`: the finitely generated projective
+  module $`P_U = R / (1 - e_U)` of a clopen subset $`U` of the prime spectrum.
+* {forward}`TauCeti.FiniteProjectiveModules.clopenProjectiveEquivSpanSingleton`: the $`R`-linear
+  equivalence between $`P_U` and the principal ideal $`R e_U`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankSection`: the ring homomorphism from
+  $`\operatorname{LocallyConstant}(\operatorname{PrimeSpectrum} R, \mathbb{Z})` to $`K_0(R)` sending
+  $`\chi_U` to $`[P_U]`.
+* {forward}`TauCeti.FiniteProjectiveModules.balancedExtensionClopenProjectiveEquiv`: the $`S`-linear
+  equivalence between $`S \otimes_R P_U` and $`P_{(\operatorname{Spec} f)^{-1} U}`.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveModules.rank_of`: the rank of `[P]` at `p` is the rank of `Pₚ`.
-* `TauCeti.FiniteProjectiveModules.rank_of_clopenProjective`: `P_U` has rank `χ_U`.
-* `TauCeti.FiniteProjectiveModules.of_clopenProjective_top`,
-  `TauCeti.FiniteProjectiveModules.of_clopenProjective_inf` and
-  `TauCeti.FiniteProjectiveModules.of_clopenProjective_compl`: the classes `[P_U]` form a
-  homomorphism of Boolean algebras from the clopen sets to the idempotents of `K₀(R)`.
-* `TauCeti.FiniteProjectiveModules.rankSection_apply`: the rank section sends `f` to
-  `∑ n [P_{f⁻¹{n}}]`.
-* `TauCeti.FiniteProjectiveModules.rank_rankSection`: the rank is a retraction of the section, so
-  `rank` is surjective and `rankSection` is injective.
-* `TauCeti.FiniteProjectiveModules.rank_comp_extend`,
-  `TauCeti.FiniteProjectiveModules.rank_extend`: the rank commutes with extension of scalars.
-* `TauCeti.FiniteProjectiveModules.extend_clopenProjective`: extension of scalars along `f` sends
-  `[P_U]` to the class of the module of the preimage of `U` under `Spec f`.
-* `TauCeti.FiniteProjectiveModules.extend_comp_rankSection`,
-  `TauCeti.FiniteProjectiveModules.extend_rankSection`: the rank section commutes with extension
-  of scalars.
+* {forward}`TauCeti.FiniteProjectiveModules.rank_of`: the rank of $`[P]` at $`p` is the rank of
+  $`P_p`.
+* {forward}`TauCeti.FiniteProjectiveModules.rank_of_clopenProjective`: $`P_U` has rank $`\chi_U`.
+* {forward}`TauCeti.FiniteProjectiveModules.of_clopenProjective_top`,
+  {forward}`TauCeti.FiniteProjectiveModules.of_clopenProjective_inf` and
+  {forward}`TauCeti.FiniteProjectiveModules.of_clopenProjective_compl`: the classes $`[P_U]` form a
+  homomorphism of Boolean algebras from the clopen sets to the idempotents of $`K_0(R)`.
+* {forward}`TauCeti.FiniteProjectiveModules.rankSection_apply`: the rank section sends $`f` to
+  $`\sum_n n [P_{f^{-1}\{n\}}]`.
+* {forward}`TauCeti.FiniteProjectiveModules.rank_rankSection`: the rank is a retraction of the
+  section, so {forward (full := TauCeti.FiniteProjectiveModules.rank)}`rank` is surjective and
+  {forward (full := TauCeti.FiniteProjectiveModules.rankSection)}`rankSection` is injective.
+* {forward}`TauCeti.FiniteProjectiveModules.rank_comp_extend`,
+  {forward}`TauCeti.FiniteProjectiveModules.rank_extend`: the rank commutes with extension of
+  scalars.
+* {forward}`TauCeti.FiniteProjectiveModules.extend_clopenProjective`: extension of scalars along
+  $`f` sends $`[P_U]` to the class of the module of the preimage of $`U` under
+  $`\operatorname{Spec} f`.
+* {forward}`TauCeti.FiniteProjectiveModules.extend_comp_rankSection`,
+  {forward}`TauCeti.FiniteProjectiveModules.extend_rankSection`: the rank section commutes with
+  extension of scalars.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §2, the rank
-  `rank : K₀(R) → H₀(R)` and its splitting, pp. 71–72 (Definition 2.3 and Lemma 2.3.1 there).
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §2, the rank
+  $`\operatorname{rank} : K_0(R) \to H_0(R)` and its splitting, pp. 71–72 (Definition 2.3 and Lemma
+  2.3.1 there).
 -/
 
 public section
@@ -124,9 +139,9 @@ private noncomputable def rankInvariant :
     ext p
     simp [Module.rankAtStalk_eq_of_equiv (biprodLinearEquiv P Q), Module.rankAtStalk_prod]
 
-/-- **The rank homomorphism** `K₀(R) →+* H(R)`. It sends the class of a finitely generated
-projective module `P` to its rank function `p ↦ rank_{Rₚ} Pₚ`, a locally constant integer
-function on `Spec R`. -/
+/-- *The rank homomorphism* from $`K_0(R)` to $`H(R)`. It sends the class of a finitely generated
+projective module $`P` to its rank function $`p \mapsto \operatorname{rank}_{R_p} P_p`, a locally
+constant integer function on $`\operatorname{Spec} R`. -/
 noncomputable def rank :
     SplitK0.{u} (finiteProjectiveModules R).FullSubcategory →+*
       LocallyConstant (PrimeSpectrum R) ℤ :=
@@ -143,7 +158,8 @@ noncomputable def rank :
         Pi.mul_apply]
       exact_mod_cast congr_fun (Module.rankAtStalk_tensorProduct Q.obj) p)
 
-/-- The rank of the class of `P` at a prime `p` is the rank of the free `Rₚ`-module `Pₚ`. -/
+/-- The rank of the class of {lean}`P` at a prime {lean}`p` is the rank of the free $`R_p`-module
+$`P_p`. -/
 @[simp]
 theorem rank_of (P : (finiteProjectiveModules R).FullSubcategory) (p : PrimeSpectrum R) :
     rank R (SplitK0.of.{u} P) p = Module.rankAtStalk P.obj p := by
@@ -151,9 +167,9 @@ theorem rank_of (P : (finiteProjectiveModules R).FullSubcategory) (p : PrimeSpec
 
 /-! ### The projective module of a clopen set -/
 
-/-- The finitely generated projective module `P_U = R ⧸ (1 - e_U)` of a clopen subset `U` of
-`Spec R`, where `e_U` is the idempotent whose basic open set is `U`. It is isomorphic to the ideal
-`R e_U`, and its rank is the characteristic function of `U`. -/
+/-- The finitely generated projective module $`P_U = R / (1 - e_U)` of a clopen subset {lean}`U` of
+$`\operatorname{Spec} R`, where $`e_U` is the idempotent whose basic open set is {lean}`U`. It is
+isomorphic to the ideal $`R e_U`, and its rank is the characteristic function of {lean}`U`. -/
 noncomputable def clopenProjective (U : Clopens (PrimeSpectrum R)) :
     (finiteProjectiveModules R).FullSubcategory :=
   ⟨ModuleCat.of R (R ⧸ Ideal.span {1 - (isIdempotentElemEquivClopens.symm U).val}),
@@ -161,21 +177,21 @@ noncomputable def clopenProjective (U : Clopens (PrimeSpectrum R)) :
       Module.Projective.quotient_span_singleton_of_isIdempotentElem
         (isIdempotentElemEquivClopens.symm U).prop.one_sub⟩⟩
 
-/-- The underlying module of `P_U` is `R ⧸ (1 - e_U)`. -/
+/-- The underlying module of $`P_U` is $`R / (1 - e_U)`. -/
 theorem clopenProjective_obj (U : Clopens (PrimeSpectrum R)) :
     (clopenProjective R U).obj =
       ModuleCat.of R (R ⧸ Ideal.span {1 - (isIdempotentElemEquivClopens.symm U).val}) :=
   (rfl)
 
-/-- The projective module `P_U = R ⧸ (1 - e_U)` is linearly isomorphic to the principal ideal
-`R e_U` of the idempotent `e_U` cutting out `U`. -/
+/-- The projective module $`P_U = R / (1 - e_U)` is linearly isomorphic to the principal ideal
+$`R e_U` of the idempotent $`e_U` cutting out {lean}`U`. -/
 noncomputable def clopenProjectiveEquivSpanSingleton (U : Clopens (PrimeSpectrum R)) :
     (clopenProjective R U).obj ≃ₗ[R]
       (Ideal.span {(isIdempotentElemEquivClopens.symm U).val} : Ideal R) :=
   (eqToIso (clopenProjective_obj R U)).toLinearEquiv.trans
     (isIdempotentElemEquivClopens.symm U).prop.spanSingletonEquivQuotientOneSub.symm
 
-/-- Evaluation of `clopenProjectiveEquivSpanSingleton` on a quotient representative. -/
+/-- Evaluation of {name}`clopenProjectiveEquivSpanSingleton` on a quotient representative. -/
 @[simp]
 theorem clopenProjectiveEquivSpanSingleton_apply_mk (U : Clopens (PrimeSpectrum R)) (r : R) :
     (clopenProjectiveEquivSpanSingleton R U
@@ -193,7 +209,7 @@ theorem clopenProjectiveEquivSpanSingleton_apply_mk (U : Clopens (PrimeSpectrum 
     IsIdempotentElem.spanSingletonEquivQuotientOneSub_symm_mk, SetLike.val_smul, smul_eq_mul,
     TauCeti.coe_spanSingletonGenerator]
 
-/-- Inverse evaluation of `clopenProjectiveEquivSpanSingleton` on an ideal element. -/
+/-- Inverse evaluation of {name}`clopenProjectiveEquivSpanSingleton` on an ideal element. -/
 @[simp]
 theorem clopenProjectiveEquivSpanSingleton_symm_apply (U : Clopens (PrimeSpectrum R))
     (x : (Ideal.span {(isIdempotentElemEquivClopens.symm U).val} : Ideal R)) :
@@ -207,8 +223,8 @@ theorem clopenProjectiveEquivSpanSingleton_symm_apply (U : Clopens (PrimeSpectru
     (IsIdempotentElem.spanSingletonEquivQuotientOneSub_apply
       (isIdempotentElemEquivClopens.symm U).prop x)
 
-/-- The module `P_U` has rank the characteristic function of `U`: rank one at the primes of `U`
-and rank zero elsewhere. -/
+/-- The module $`P_U` has rank the characteristic function of {lean}`U`: rank one at the primes of
+{lean}`U` and rank zero elsewhere. -/
 @[simp]
 theorem rank_of_clopenProjective (U : Clopens (PrimeSpectrum R)) :
     rank R (SplitK0.of.{u} (clopenProjective R U)) = LocallyConstant.charFn ℤ U.isClopen := by
@@ -227,7 +243,7 @@ theorem rank_of_clopenProjective (U : Clopens (PrimeSpectrum R)) :
   · simp [hU.mp h]
   · simp [not_not.mp (hU.not.mp h)]
 
-/-- The projective module of the whole spectrum is `R`: `[P_⊤] = 1`. -/
+/-- The projective module of the whole spectrum is {lean}`R`: $`[P_\top] = 1`. -/
 @[simp]
 theorem of_clopenProjective_top : SplitK0.of.{u} (clopenProjective R ⊤) = 1 := by
   rw [SplitK0.one_def]
@@ -239,8 +255,8 @@ theorem of_clopenProjective_top : SplitK0.of.{u} (clopenProjective R ⊤) = 1 :=
       eqToIso (tensorUnit_obj R).symm))
   rw [isIdempotentElemEquivClopens_symm_top, sub_self, Ideal.span_singleton_eq_bot]
 
-/-- The projective module of an intersection is the tensor product: `[P_{U ∩ V}] = [P_U] [P_V]`,
-since `R ⧸ (1 - e) ⊗ R ⧸ (1 - f) ≅ R ⧸ (1 - e f)` for idempotents `e` and `f`. -/
+/-- The projective module of an intersection is the tensor product: $`[P_{U \cap V}] = [P_U] [P_V]`,
+since $`R / (1 - e) \otimes R / (1 - f) \cong R / (1 - e f)` for idempotents $`e` and $`f`. -/
 theorem of_clopenProjective_inf (U V : Clopens (PrimeSpectrum R)) :
     SplitK0.of.{u} (clopenProjective R (U ⊓ V)) =
       SplitK0.of.{u} (clopenProjective R U) * SplitK0.of.{u} (clopenProjective R V) := by
@@ -262,8 +278,8 @@ theorem of_clopenProjective_inf (U V : Clopens (PrimeSpectrum R)) :
           (eqToIso (clopenProjective_obj R V)).toLinearEquiv.symm) ≪≫
       eqToIso (tensorObj_obj R _ _).symm))
 
-/-- The projective modules of complementary clopen sets add up to `R`:
-`[P_{Uᶜ}] = 1 - [P_U]`, since `R ≅ R ⧸ (1 - e) × R ⧸ (e)` for an idempotent `e`. -/
+/-- The projective modules of complementary clopen sets add up to {lean}`R`:
+$`[P_{U^c}] = 1 - [P_U]`, since $`R \cong R / (1 - e) \times R / (e)` for an idempotent $`e`. -/
 theorem of_clopenProjective_compl (U : Clopens (PrimeSpectrum R)) :
     SplitK0.of.{u} (clopenProjective R Uᶜ) = 1 - SplitK0.of.{u} (clopenProjective R U) := by
   set e := isIdempotentElemEquivClopens.symm U
@@ -281,31 +297,32 @@ theorem of_clopenProjective_compl (U : Clopens (PrimeSpectrum R)) :
 
 /-! ### The rank section -/
 
-/-- **The rank section** `H(R) →+* K₀(R)`: the ring homomorphism sending the characteristic
-function of a clopen set `U ⊆ Spec R` to the class of `P_U = R ⧸ (1 - e_U)`, and a locally constant
-function `f` to `∑ n [P_{f⁻¹{n}}]`. It is the only ring homomorphism with these values on
-characteristic functions, by `LocallyConstant.ringHom_ext_charFn`. -/
+/-- *The rank section* from $`H(R)` to $`K_0(R)`: the ring homomorphism sending the characteristic
+function of a clopen set $`U \subseteq \operatorname{Spec} R` to the class of
+$`P_U = R / (1 - e_U)`, and a locally constant function $`f` to $`\sum_n n [P_{f^{-1}\{n\}}]`. It is
+the only ring homomorphism with these values on characteristic functions, by
+{name}`LocallyConstant.ringHom_ext_charFn`. -/
 noncomputable def rankSection :
     LocallyConstant (PrimeSpectrum R) ℤ →+*
       SplitK0.{u} (finiteProjectiveModules R).FullSubcategory :=
   LocallyConstant.ringHomOfClopens (c := fun U ↦ SplitK0.of.{u} (clopenProjective R U))
     (of_clopenProjective_top R) (of_clopenProjective_inf R) (of_clopenProjective_compl R)
 
-/-- The rank section sends the characteristic function of `U` to the class of `P_U`. -/
+/-- The rank section sends the characteristic function of {lean}`U` to the class of $`P_U`. -/
 @[simp]
 theorem rankSection_charFn (U : Clopens (PrimeSpectrum R)) :
     rankSection R (LocallyConstant.charFn ℤ U.isClopen) = SplitK0.of.{u} (clopenProjective R U) :=
   LocallyConstant.ringHomOfClopens_charFn _ _ _ U
 
-/-- The rank section sends a locally constant function `f` to `∑ n [P_{f⁻¹{n}}]`, summed over any
-finite set of integers containing the values of `f`. -/
+/-- The rank section sends a locally constant function {lean}`f` to $`\sum_n n [P_{f^{-1}\{n\}}]`,
+summed over any finite set of integers containing the values of {lean}`f`. -/
 theorem rankSection_apply (f : LocallyConstant (PrimeSpectrum R) ℤ) {s : Finset ℤ}
     (hs : Set.range f ⊆ s) :
     rankSection R f = ∑ n ∈ s, n • SplitK0.of.{u} (clopenProjective R (f.fiberClopens n)) :=
   LocallyConstant.ringHomOfClopens_apply _ _ _ f hs
 
-/-- **The rank is split surjective.** The rank section is a right inverse of the rank: the class
-`rankSection f` has rank `f`. -/
+/-- *The rank is split surjective.* The rank section is a right inverse of the rank: the class
+{lean}`rankSection R f` has rank {lean}`f`. -/
 @[simp]
 theorem rank_rankSection (f : LocallyConstant (PrimeSpectrum R) ℤ) :
     rank R (rankSection R f) = f := by
@@ -313,7 +330,8 @@ theorem rank_rankSection (f : LocallyConstant (PrimeSpectrum R) ℤ) :
     LocallyConstant.ringHom_ext_charFn fun U ↦ by simp
   exact DFunLike.congr_fun h f
 
-/-- Every locally constant integer function on `Spec R` is the rank of a class in `K₀(R)`. -/
+/-- Every locally constant integer function on $`\operatorname{Spec} R` is the rank of a class in
+$`K_0(R)`. -/
 theorem rank_surjective : Function.Surjective (rank R) :=
   fun f ↦ ⟨rankSection R f, rank_rankSection R f⟩
 
@@ -325,9 +343,10 @@ theorem rankSection_injective : Function.Injective (rankSection R) :=
 
 variable {R} {S : Type u} [CommRing S]
 
-/-- **The rank is natural under extension of scalars.** Along a ring homomorphism `f : R →+* S`,
-the composite of `rank` with `f.finiteProjectiveModulesSplitK0Extend` equals pullback along
-`Spec f : Spec S → Spec R` followed by `rank`. -/
+/-- *The rank is natural under extension of scalars.* Along a ring homomorphism {lean}`f : R →+* S`,
+the composite of {name}`rank` with {lean}`f.finiteProjectiveModulesSplitK0Extend` equals pullback
+along $`\operatorname{Spec} f : \operatorname{Spec} S \to \operatorname{Spec} R` followed by
+{name}`rank`. -/
 theorem rank_comp_extend (f : R →+* S) :
     (rank S).comp f.finiteProjectiveModulesSplitK0Extend =
       (LocallyConstant.comapRingHom
@@ -340,8 +359,9 @@ theorem rank_comp_extend (f : R →+* S) :
   rw [Module.rankAtStalk_eq_of_equiv (f.finiteProjectiveModulesExtendScalarsObjEquiv P).symm,
     Module.rankAtStalk_baseChange, RingHom.algebraMap_toAlgebra]
 
-/-- **The rank is natural under extension of scalars.** Along a ring homomorphism `f : R →+* S`,
-extending scalars of a class `x ∈ K₀(R)` pulls back its rank along `Spec f : Spec S → Spec R`. -/
+/-- *The rank is natural under extension of scalars.* Along a ring homomorphism {lean}`f : R →+* S`,
+extending scalars of a class $`x \in K_0(R)` pulls back its rank along
+$`\operatorname{Spec} f : \operatorname{Spec} S \to \operatorname{Spec} R`. -/
 @[simp]
 theorem rank_extend (f : R →+* S) (x : SplitK0.{u} (finiteProjectiveModules R).FullSubcategory) :
     rank S (f.finiteProjectiveModulesSplitK0Extend x) =
@@ -351,16 +371,17 @@ theorem rank_extend (f : R →+* S) (x : SplitK0.{u} (finiteProjectiveModules R)
       rw [RingHom.comp_apply, LocallyConstant.comapRingHom_apply_apply,
         LocallyConstant.coe_comap_apply])
 
-/-- Pointwise rank of a scalar-extended class at a prime `q` of `S`. -/
+/-- Pointwise rank of a scalar-extended class at a prime {lean}`q` of {lean}`S`. -/
 theorem rank_extend_apply (f : R →+* S)
     (x : SplitK0.{u} (finiteProjectiveModules R).FullSubcategory) (q : PrimeSpectrum S) :
     rank S (f.finiteProjectiveModulesSplitK0Extend x) q = rank R x (q.comap f) := by
   rw [rank_extend, LocallyConstant.coe_comap_apply, ContinuousMap.coe_mk]
 
-/-- **Base change of a clopen projective module.** Along a ring homomorphism `f : R →+* S`,
-extending scalars of the finitely generated projective module `P_U` of a clopen subset
-`U ⊆ Spec R` gives an `S`-linear equivalence with the projective module of the preimage
-`Clopens.comap ⟨PrimeSpectrum.comap f, PrimeSpectrum.continuous_comap f⟩ U`. -/
+/-- *Base change of a clopen projective module.* Along a ring homomorphism {lean}`f : R →+* S`,
+extending scalars of the finitely generated projective module $`P_U` of a clopen subset
+$`U \subseteq \operatorname{Spec} R` gives an {lean}`S`-linear equivalence with the projective
+module of the preimage
+{lean}`Clopens.comap ⟨PrimeSpectrum.comap f, PrimeSpectrum.continuous_comap f⟩ U`. -/
 noncomputable def balancedExtensionClopenProjectiveEquiv (f : R →+* S)
     (U : Clopens (PrimeSpectrum R)) :
     BalancedExtension f (clopenProjective R U).obj ≃ₗ[S]
@@ -377,7 +398,7 @@ noncomputable def balancedExtensionClopenProjectiveEquiv (f : R →+* S)
           (congrArg Subtype.val (isIdempotentElemEquivClopens_symm_preimage f U))).symm)).trans
         (clopenProjectiveEquivSpanSingleton S _).symm
 
-/-- Evaluation of `balancedExtensionClopenProjectiveEquiv` on a pure tensor of a quotient
+/-- Evaluation of {name}`balancedExtensionClopenProjectiveEquiv` on a pure tensor of a quotient
 representative. -/
 @[simp]
 theorem balancedExtensionClopenProjectiveEquiv_tmul_mk (f : R →+* S)
@@ -414,10 +435,12 @@ theorem balancedExtensionClopenProjectiveEquiv_tmul_mk (f : R →+* S)
   rw [show s * (f r * e') - s * f r = -(s * f r) * (1 - e') by ring]
   exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
 
-/-- **Extension of scalars pulls back the clopen projective modules.** Along a ring homomorphism
-`f : R →+* S`, the extension `S ⊗_R P_U` of the module of a clopen subset `U` of `Spec R` is the
-module of its preimage under `Spec f : Spec S → Spec R`: both are `S ⧸ (1 - f e_U)`, since the
-idempotent of the preimage is `f e_U` (`PrimeSpectrum.isIdempotentElemEquivClopens_symm_preimage`).
+/-- *Extension of scalars pulls back the clopen projective modules.* Along a ring homomorphism
+{lean}`f : R →+* S`, the extension $`S \otimes_R P_U` of the module of a clopen subset {lean}`U` of
+$`\operatorname{Spec} R` is the module of its preimage under
+$`\operatorname{Spec} f : \operatorname{Spec} S \to \operatorname{Spec} R`: both are
+$`S / (1 - f e_U)`, since the idempotent of the preimage is $`f e_U`
+({name}`PrimeSpectrum.isIdempotentElemEquivClopens_symm_preimage`).
 -/
 theorem extend_clopenProjective (f : R →+* S) (U : Clopens (PrimeSpectrum R)) :
     f.finiteProjectiveModulesSplitK0Extend (SplitK0.of.{u} (clopenProjective R U)) =
@@ -426,9 +449,9 @@ theorem extend_clopenProjective (f : R →+* S) (U : Clopens (PrimeSpectrum R)) 
   (RingHom.finiteProjectiveModulesSplitK0Extend_of f _).trans
     (SplitK0.of_extendScalars_obj (balancedExtensionClopenProjectiveEquiv f U))
 
-/-- **The rank section is natural under extension of scalars.** Along a ring homomorphism
-`f : R →+* S`, extending scalars of `rankSection` agrees with pulling back along `Spec f`
-followed by `rankSection`. -/
+/-- *The rank section is natural under extension of scalars.* Along a ring homomorphism
+{lean}`f : R →+* S`, extending scalars of {name}`rankSection` agrees with pulling back along
+$`\operatorname{Spec} f` followed by {name}`rankSection`. -/
 theorem extend_comp_rankSection (f : R →+* S) :
     f.finiteProjectiveModulesSplitK0Extend.comp (rankSection R) =
       (rankSection S).comp
@@ -458,9 +481,11 @@ theorem extend_comp_rankSection (f : R →+* S) :
   simp only [RingHom.comp_apply, rankSection_charFn, hchar]
   exact extend_clopenProjective f U
 
-/-- **The rank section is natural under extension of scalars.** Along a ring homomorphism
-`f : R →+* S`, extending the class `rankSection g` of a locally constant function `g` on `Spec R`
-gives the rank section of its pullback `g ∘ Spec f` along `Spec f : Spec S → Spec R`. -/
+/-- *The rank section is natural under extension of scalars.* Along a ring homomorphism
+{lean}`f : R →+* S`, extending the class $`\operatorname{rankSection}(g)` of a locally constant
+function {lean}`g` on $`\operatorname{Spec} R` gives the rank section of its pullback
+$`g \circ \operatorname{Spec} f` along
+$`\operatorname{Spec} f : \operatorname{Spec} S \to \operatorname{Spec} R`. -/
 @[simp]
 theorem extend_rankSection (f : R →+* S) (g : LocallyConstant (PrimeSpectrum R) ℤ) :
     f.finiteProjectiveModulesSplitK0Extend (rankSection R g) =

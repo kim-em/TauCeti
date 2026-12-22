@@ -8,19 +8,21 @@ module
 public import TauCeti.CategoryTheory.Exact.Stable.Injective
 public import TauCeti.Algebra.Category.ModuleCat.FiniteLength.Isomorphism
 
+set_option doc.verso true
+
 /-!
 # Recovering isomorphisms from the injective stable category
 
 The injective stable quotient detects invertibility and isomorphism classes between finite-length
 modules with no nonzero injective retracts. Indecomposability is not required. This is the dual of
-`TauCeti.Algebra.Category.ModuleCat.ProjectiveStable.Isomorphism`, and the case of
-`CategoryTheory.Functor.isIso_map_iff_of_isFiniteLength_of_reflects_isZero_retract` for the
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.ProjectiveStable.Isomorphism`, and the case of
+{name}`CategoryTheory.Functor.isIso_map_iff_of_isFiniteLength_of_reflects_isZero_retract` for the
 injective stable functor,
 which sends exactly the injective modules to zero.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 
@@ -37,7 +39,7 @@ variable {A : Type u} [Ring A]
 local notation "S" =>
   ExactStructure.injectiveStableFunctor (ExactStructure.abelian (ModuleCat A))
 
-/-- A retract killed by the injective stable functor is injective, hence zero when `M` has no
+/-- A retract killed by the injective stable functor is injective, hence zero when {lean}`M` has no
 nonzero injective retract. -/
 private theorem isZero_of_retract_of_isZero_injectiveStableFunctor_obj {M : ModuleCat.{v} A}
     (hP : ∀ {P : ModuleCat.{v} A}, Retract P M → Injective P → IsZero P)

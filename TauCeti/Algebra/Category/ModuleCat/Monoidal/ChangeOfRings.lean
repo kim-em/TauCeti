@@ -10,26 +10,32 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import TauCeti.CategoryTheory.Monoidal.Braided.Adjunction
 
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of rings and tensor products of modules
 
 Extension and restriction of scalars along a morphism of commutative rings are compatible with the
-symmetric braiding on module categories (`TauCeti.ModuleCat.restrictScalarsLaxBraided`,
-`TauCeti.ModuleCat.extendScalarsBraided`).
+symmetric braiding on module categories ({forward}`TauCeti.ModuleCat.restrictScalarsLaxBraided`,
+{forward}`TauCeti.ModuleCat.extendScalarsBraided`).
 
-For a morphism `f : A →+* P` and a `P`-module `M`, tensoring an extension of scalars with `M`
-over `P` is tensoring with `M` over `A`: `M ⊗[P] (P ⊗[A] X) ≅ M ⊗[A] X`, naturally in the
-`A`-module `X` (`ModuleCat.extendScalarsCompTensorLeftIso`). This computes `Tor` over `A` by a
-projective resolution over `P` after a flat extension of scalars. Specializing to
-`M = 𝟙_ (ModuleCat P)` identifies extension followed by restriction of scalars with tensoring by
-`P` over `A` (`ModuleCat.extendScalarsCompRestrictScalarsIso`). When restriction of scalars along
-`f` is full, the counit `P ⊗[A] M₂ ⟶ M₂` is an isomorphism, so restriction of scalars preserves
-binary tensor products (`ModuleCat.isIso_laxMonoidal_μ_restrictScalars`).
+For a morphism $`f`, a ring homomorphism from $`A` to $`P`, and a $`P`-module $`M`, tensoring an
+extension of scalars with $`M` over $`P` is tensoring with $`M` over $`A`:
+$`M \otimes_{P} (P \otimes_{A} X) \cong M \otimes_{A} X`, naturally in the $`A`-module $`X`
+({forward}`ModuleCat.extendScalarsCompTensorLeftIso`). This computes $`\operatorname{Tor}` over $`A`
+by a projective resolution over $`P` after a flat extension of scalars. Specializing to
+$`M = \mathbb{1}_{\operatorname{ModuleCat}(P)}` identifies extension followed by restriction of
+scalars with tensoring by $`P` over $`A` ({forward}`ModuleCat.extendScalarsCompRestrictScalarsIso`).
+When restriction of scalars along $`f` is full, the counit $`P \otimes_{A} M_2 \longrightarrow M_2`
+is an isomorphism, so restriction of scalars preserves binary tensor products
+({forward}`ModuleCat.isIso_laxMonoidal_μ_restrictScalars`).
 
-For a morphism `f : R →+* S` of commutative rings, `ModuleCat.extendScalars_ε_apply` and
-`ModuleCat.extendScalars_μ_tmul` record the elementwise action of the monoidal unit and tensorator
-of `ModuleCat.extendScalars f`.
+For a morphism $`f`, a ring homomorphism from $`R` to $`S` of commutative rings,
+{forward}`ModuleCat.extendScalars_ε_apply` and {forward}`ModuleCat.extendScalars_μ_tmul` record the
+elementwise action of the monoidal unit and tensorator of {name}`ModuleCat.extendScalars` along
+$`f`.
 -/
 
 public section
@@ -64,8 +70,8 @@ universe u
 
 variable {A P : Type u} [CommRing A] [CommRing P] (f : A →+* P)
 
-/-- The `A`-linear equivalence `M ⊗[P] (P ⊗[A] X) ≃ M ⊗[A] X`, `m ⊗ (s ⊗ x) ↦ (s • m) ⊗ x`,
-where `A` acts through `f`. -/
+/-- The {lean}`A`-linear equivalence $`M \otimes_{P} (P \otimes_{A} X) \simeq M \otimes_{A} X`,
+$`m \otimes (s \otimes x) \mapsto (s \cdot m) \otimes x`, where {lean}`A` acts through {lean}`f`. -/
 private noncomputable def tensorExtendScalarsLinearEquiv (M : ModuleCat.{u} P)
     (X : ModuleCat.{u} A) :
     (restrictScalars f).obj (M ⊗ (extendScalars f).obj X) ≃ₗ[A]
@@ -75,16 +81,17 @@ private noncomputable def tensorExtendScalarsLinearEquiv (M : ModuleCat.{u} P)
   haveI : IsScalarTower A P M := IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   (TensorProduct.AlgebraTensorModule.cancelBaseChange A P P M X).restrictScalars A
 
-/-- **Projection formula for extension of scalars.** For `f : A →+* P` and a `P`-module `M`,
-`M ⊗[P] (P ⊗[A] X) ≅ M ⊗[A] X` as `A`-modules, naturally in the `A`-module `X`; it sends
-`m ⊗ (s ⊗ x)` to `(s • m) ⊗ x`. -/
+/-- *Projection formula for extension of scalars.* For {lean}`f : A →+* P` and a {lean}`P`-module
+{lean}`M`, $`M \otimes_{P} (P \otimes_{A} X) \cong M \otimes_{A} X` as {lean}`A`-modules, naturally
+in the {lean}`A`-module $`X`; it sends $`m \otimes (s \otimes x)` to $`(s \cdot m) \otimes x`. -/
 noncomputable def extendScalarsCompTensorLeftIso (M : ModuleCat.{u} P) :
     extendScalars.{u, u, u} f ⋙ tensorLeft M ⋙ restrictScalars.{u} f ≅
       tensorLeft ((restrictScalars f).obj M) :=
   (NatIso.ofComponents (fun X ↦ (tensorExtendScalarsLinearEquiv f M X).toModuleIso.symm)
     fun _ ↦ by apply MonoidalCategory.tensor_ext; intros; rfl).symm
 
-/-- The forward map of `extendScalarsCompTensorLeftIso` sends `m ⊗ (s ⊗ x)` to `(s • m) ⊗ x`. -/
+/-- The forward map of {name}`extendScalarsCompTensorLeftIso` sends $`m \otimes (s \otimes x)` to
+$`(s \cdot m) \otimes x`. -/
 @[simp]
 theorem extendScalarsCompTensorLeftIso_hom_app_tmul (M : ModuleCat.{u} P) (X : ModuleCat.{u} A)
     (m : M) (s : P) (x : X) :
@@ -94,7 +101,8 @@ theorem extendScalarsCompTensorLeftIso_hom_app_tmul (M : ModuleCat.{u} P) (X : M
       TensorProduct.tmul A (M := (restrictScalars f).obj M) (N := X) (s • m) x :=
   (rfl)
 
-/-- The inverse of `extendScalarsCompTensorLeftIso` sends `m ⊗ x` to `m ⊗ (1 ⊗ x)`. -/
+/-- The inverse of {name}`extendScalarsCompTensorLeftIso` sends $`m \otimes x` to
+$`m \otimes (1 \otimes x)`. -/
 @[simp]
 theorem extendScalarsCompTensorLeftIso_inv_app_tmul (M : ModuleCat.{u} P) (X : ModuleCat.{u} A)
     (m : (restrictScalars f).obj M) (x : X) :
@@ -105,9 +113,10 @@ theorem extendScalarsCompTensorLeftIso_inv_app_tmul (M : ModuleCat.{u} P) (X : M
       TensorProduct.tmul P (M := M) (N := (extendScalars f).obj X) m ((1 : P) ⊗ₜ[A, f] x) :=
   (rfl)
 
-/-- **Extension followed by restriction of scalars is tensoring with the target ring.** For
-`f : A →+* P`, `extendScalars f ⋙ restrictScalars f` is naturally isomorphic to left tensoring
-with `(restrictScalars f).obj (𝟙_ (ModuleCat P))`, sending `s ⊗ x` to `s ⊗ x`. -/
+/-- *Extension followed by restriction of scalars is tensoring with the target ring.* For
+{lean}`f : A →+* P`, {lean}`extendScalars f ⋙ restrictScalars f` is naturally isomorphic to left
+tensoring with {lean}`(restrictScalars f).obj (𝟙_ (ModuleCat P))`, sending $`s \otimes x` to
+$`s \otimes x`. -/
 noncomputable def extendScalarsCompRestrictScalarsIso :
     extendScalars.{u, u, u} f ⋙ restrictScalars.{u} f ≅
       tensorLeft ((restrictScalars f).obj (𝟙_ (ModuleCat.{u} P))) :=
@@ -125,7 +134,8 @@ private lemma smul_one_unit (s : P) :
       (s : (restrictScalars f).obj (𝟙_ (ModuleCat.{u} P))) :=
   mul_one s
 
-/-- The forward map of `extendScalarsCompRestrictScalarsIso` sends `s ⊗ x` to `s ⊗ x`. -/
+/-- The forward map of {name}`extendScalarsCompRestrictScalarsIso` sends $`s \otimes x` to
+$`s \otimes x`. -/
 @[simp]
 theorem extendScalarsCompRestrictScalarsIso_hom_app_tmul (X : ModuleCat.{u} A)
     (s : P) (x : X) :
@@ -161,7 +171,8 @@ theorem extendScalarsCompRestrictScalarsIso_hom_app_tmul (X : ModuleCat.{u} A)
           (s : (restrictScalars f).obj (𝟙_ (ModuleCat.{u} P))) x := by
         rw [smul_one_unit]
 
-/-- The inverse of `extendScalarsCompRestrictScalarsIso` sends `s ⊗ x` to `s ⊗ x`. -/
+/-- The inverse of {name}`extendScalarsCompRestrictScalarsIso` sends $`s \otimes x` to
+$`s \otimes x`. -/
 @[simp]
 theorem extendScalarsCompRestrictScalarsIso_inv_app_tmul (X : ModuleCat.{u} A)
     (s : (restrictScalars f).obj (𝟙_ (ModuleCat.{u} P))) (x : X) :
@@ -204,9 +215,9 @@ theorem extendScalarsCompRestrictScalarsIso_inv_app_tmul (X : ModuleCat.{u} A)
         ((ExtendScalars.smul_tmul f s' 1 x).trans (by rw [mul_one])))
   exact hstep₁.trans hstep₂
 
-/-- When restriction of scalars along `f : A →+* P` is full, for instance when `f` is surjective or
-a localization, it preserves binary tensor products: the lax monoidal comparison
-`M₁ ⊗[A] M₂ ⟶ M₁ ⊗[P] M₂` is an isomorphism. -/
+/-- When restriction of scalars along {lean}`f : A →+* P` is full, for instance when {lean}`f` is
+surjective or a localization, it preserves binary tensor products: the lax monoidal comparison
+$`M_1 \otimes_{A} M_2 \longrightarrow M_1 \otimes_{P} M_2` is an isomorphism. -/
 instance isIso_laxMonoidal_μ_restrictScalars [(restrictScalars.{u} f).Full]
     (M₁ M₂ : ModuleCat.{u} P) :
     IsIso (Functor.LaxMonoidal.μ (restrictScalars.{u} f) M₁ M₂) := by
@@ -227,7 +238,8 @@ section Monoidal
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
-/-- The monoidal unit `Functor.LaxMonoidal.ε (extendScalars f)` sends `s : S` to `s ⊗ₜ 1`. -/
+/-- The monoidal unit {lean}`Functor.LaxMonoidal.ε (extendScalars f)` sends $`s : S` to
+{lean}`s ⊗ₜ[R, f] (1 : R)`. -/
 @[simp]
 theorem extendScalars_ε_apply (s : S) :
     Functor.LaxMonoidal.ε (extendScalars.{u, u, u} f) s = s ⊗ₜ[R, f] (1 : R) :=
@@ -235,8 +247,8 @@ theorem extendScalars_ε_apply (s : S) :
   (ConcreteCategory.congr_hom (extendScalars_ε f) s).trans
     (TensorProduct.AlgebraTensorModule.rid_symm_apply R S s)
 
-/-- On pure tensors, the tensorator `Functor.LaxMonoidal.μ (extendScalars f)` sends
-`(s₁ ⊗ₜ m₁) ⊗ₜ (s₂ ⊗ₜ m₂)` to `(s₁ * s₂) ⊗ₜ (m₁ ⊗ₜ m₂)`. -/
+/-- On pure tensors, the tensorator {lean}`Functor.LaxMonoidal.μ (extendScalars f)` sends
+$`(s_1 \otimes m_1) \otimes (s_2 \otimes m_2)` to $`(s_1 s_2) \otimes (m_1 \otimes m_2)`. -/
 @[simp]
 theorem extendScalars_μ_tmul (M₁ M₂ : ModuleCat.{u} R) (s₁ s₂ : S) (m₁ : M₁) (m₂ : M₂) :
     Functor.LaxMonoidal.μ (extendScalars.{u, u, u} f) M₁ M₂

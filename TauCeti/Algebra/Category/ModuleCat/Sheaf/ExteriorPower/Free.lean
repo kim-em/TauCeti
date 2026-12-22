@@ -8,31 +8,38 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of free sheaves of modules
 
-Let `R` be a sheaf of commutative rings on a small site. If `I` is a finite linearly ordered type,
-the `n`-th exterior power of the free sheaf of `R`-modules on `I` is free on the set
-`Set.powersetCard I n` of `n`-element subsets of `I`: over each object `W`, the sections of
-`free I` form a free `R(W)`-module with basis the sections `eᵢ = freeSection i`
-(`TauCeti.SheafOfModules.freeBasis`), so their `n`-th exterior power is free with basis the
-wedge products `e_{i₁} ∧ ⋯ ∧ e_{iₙ}` for `i₁ < ⋯ < iₙ` (Mathlib's `Module.Basis.exteriorPower`).
-These bases are preserved by the restriction maps, so they identify the sectionwise exterior
-power of `free I` with the underlying presheaf of `free (Set.powersetCard I n)`, and sheafifying
-gives `⋀ⁿ (free I) ≅ free (Set.powersetCard I n)`.
+Let $`R` be a sheaf of commutative rings on a small site. If $`I` is a finite linearly ordered type,
+the $`n`-th exterior power of the free sheaf of $`R`-modules on $`I` is free on the set
+{forward_lean}`Set.powersetCard I n` of $`n`-element subsets of $`I`: over each object $`W`, the
+sections of $`\operatorname{free}(I)` form a free $`R(W)`-module with basis the sections
+$`e_i = \operatorname{freeSection}(i)` ({name}`TauCeti.SheafOfModules.freeBasis`), so their $`n`-th
+exterior power is free with basis the wedge products $`e_{i_1} \land \cdots \land e_{i_n}` for
+$`i_1 < \cdots < i_n` (Mathlib's {name}`Module.Basis.exteriorPower`). These bases are preserved by
+the restriction maps, so they identify the sectionwise exterior power of $`\operatorname{free}(I)`
+with the underlying presheaf of $`\operatorname{free}(\operatorname{powersetCard}(I, n))`, and
+sheafifying gives
+$`\bigwedge^n \operatorname{free}(I) \cong \operatorname{free}(\operatorname{powersetCard}(I, n))`.
 
 ## Main declarations
 
-* `SheafOfModules.presheafExteriorPowerFreeIso`: the sectionwise exterior power of `free I` is
-  the underlying presheaf of `free (Set.powersetCard I n)`, sending the wedge product of the
-  basis sections indexed by `s` to the basis section indexed by `s`
-  (`presheafExteriorPowerFreeIso_hom_app_ιMulti_family`);
-* `SheafOfModules.exteriorPowerFreeIso`: `⋀ⁿ (free I) ≅ free (Set.powersetCard I n)`.
+* {forward}`SheafOfModules.presheafExteriorPowerFreeIso`: the sectionwise exterior power of
+  $`\operatorname{free}(I)` is the underlying presheaf of
+  $`\operatorname{free}(\operatorname{powersetCard}(I, n))`, sending the wedge product of the basis
+  sections indexed by $`s` to the basis section indexed by $`s`
+  ({forward (full := SheafOfModules.presheafExteriorPowerFreeIso_hom_app_ιMulti_family)}`presheafExteriorPowerFreeIso_hom_app_ιMulti_family`);
+* {forward}`SheafOfModules.exteriorPowerFreeIso`:
+  $`\bigwedge^n \operatorname{free}(I) \cong \operatorname{free}(\operatorname{powersetCard}(I, n))`.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16
 -/
 
 public section
@@ -53,10 +60,11 @@ namespace SheafOfModules
 
 variable (I : Type u) [Finite I] [LinearOrder I]
 
-/-- The sectionwise `n`-th exterior power of the free sheaf of modules on a finite linearly
-ordered type `I` is the underlying presheaf of the free sheaf on the `n`-element subsets of `I`:
-over each object `W` it maps the basis of `⋀[R(W)]^n` induced by `freeBasis I W` to
-`freeBasis (Set.powersetCard I n) W`. -/
+/-- The sectionwise {lean}`n`-th exterior power of the free sheaf of modules on a finite linearly
+ordered type {lean}`I` is the underlying presheaf of the free sheaf on the {lean}`n`-element subsets
+of {lean}`I`: over each object $`W` it maps the basis of $`\bigwedge^n_{R(W)}` induced by
+$`\operatorname{freeBasis}(I, W)` to
+$`\operatorname{freeBasis}(\operatorname{powersetCard}(I, n), W)`. -/
 def presheafExteriorPowerFreeIso (n : ℕ) :
     (PresheafOfModulesOfCommRing.exteriorPower (R := R.obj) n).obj
         (free (R := ringCatSheaf R) I).val ≅
@@ -83,8 +91,9 @@ def presheafExteriorPowerFreeIso (n : ℕ) :
         ((congrArg ((free (R := ringCatSheaf R) (Set.powersetCard I n)).val.map f)
           (Module.Basis.equiv_apply _ _ _ _)).trans (freeBasis_map _ f s)).symm)
 
-/-- `presheafExteriorPowerFreeIso` sends the wedge product, in increasing order, of the basis
-sections of `free I` indexed by an `n`-element subset `s` to the basis section indexed by `s`. -/
+/-- {name}`presheafExteriorPowerFreeIso` sends the wedge product, in increasing order, of the basis
+sections of $`\operatorname{free}(I)` indexed by an {lean}`n`-element subset {lean}`s` to the basis
+section indexed by {lean}`s`. -/
 theorem presheafExteriorPowerFreeIso_hom_app_ιMulti_family (n : ℕ) (W : Cᵒᵖ)
     (s : Set.powersetCard I n) :
     (presheafExteriorPowerFreeIso (R := R) I n).hom.app W
@@ -96,9 +105,9 @@ theorem presheafExteriorPowerFreeIso_hom_app_ιMulti_family (n : ℕ) (W : Cᵒ�
   rw [h, ← exteriorPower.basis_apply]
   exact (Module.Basis.equiv_apply _ _ _ _).trans (TauCeti.SheafOfModules.freeBasis_apply _ W s)
 
-/-- The inverse of `presheafExteriorPowerFreeIso` sends the basis section indexed by an
-`n`-element subset `s` to the wedge product, in increasing order, of the basis sections of
-`free I` indexed by `s`. -/
+/-- The inverse of {name}`presheafExteriorPowerFreeIso` sends the basis section indexed by an
+{lean}`n`-element subset {lean}`s` to the wedge product, in increasing order, of the basis sections
+of $`\operatorname{free}(I)` indexed by {lean}`s`. -/
 theorem presheafExteriorPowerFreeIso_inv_app_freeSection (n : ℕ) (W : Cᵒᵖ)
     (s : Set.powersetCard I n) :
     (presheafExteriorPowerFreeIso (R := R) I n).inv.app W
@@ -109,8 +118,8 @@ theorem presheafExteriorPowerFreeIso_inv_app_freeSection (n : ℕ) (W : Cᵒᵖ)
   exact ((PresheafOfModules.evaluation _ W).mapIso
     (presheafExteriorPowerFreeIso (R := R) I n)).hom_inv_id_apply _
 
-/-- The `n`-th exterior power of the free sheaf of modules on a finite linearly ordered type `I`
-is the free sheaf on the `n`-element subsets of `I`. -/
+/-- The {lean}`n`-th exterior power of the free sheaf of modules on a finite linearly ordered type
+{lean}`I` is the free sheaf on the {lean}`n`-element subsets of {lean}`I`. -/
 def exteriorPowerFreeIso (n : ℕ) :
     (exteriorPower R n).obj (free (R := ringCatSheaf R) I) ≅
       free (R := ringCatSheaf R) (Set.powersetCard I n) :=
@@ -119,8 +128,8 @@ def exteriorPowerFreeIso (n : ℕ) :
       (presheafExteriorPowerFreeIso I n) ≪≫
     TauCeti.SheafOfModules.sheafificationIso (ringCatSheaf R) (free _)
 
-/-- The forward map of `exteriorPowerFreeIso` is the sheafification of
-`presheafExteriorPowerFreeIso`, followed by the identification of the sheafified underlying
+/-- The forward map of {name}`exteriorPowerFreeIso` is the sheafification of
+{name}`presheafExteriorPowerFreeIso`, followed by the identification of the sheafified underlying
 presheaf of a free sheaf with that sheaf. -/
 @[simp]
 theorem exteriorPowerFreeIso_hom (n : ℕ) :

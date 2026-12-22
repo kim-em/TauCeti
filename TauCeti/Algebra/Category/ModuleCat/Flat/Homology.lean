@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 public import Mathlib.RingTheory.Flat.CategoryTheory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring with a flat module preserves homology
 
-Tensoring on the right with a flat module `M` over a commutative ring is an exact functor
-`ModuleCat R ⥤ ModuleCat R` (`Module.Flat.rTensor_shortComplex_exact`), so it preserves homology.
+Tensoring on the right with a flat module $`M` over a commutative ring is an exact functor from
+{name}`ModuleCat` $`R` to {name}`ModuleCat` $`R` ({name}`Module.Flat.rTensor_shortComplex_exact`),
+so it preserves homology.
 
 Mathlib already provides this for tensoring on the left: there the functor preserves finite limits
-by flatness (`Module.Flat.iff_preservesFiniteLimits_tensorLeft`) and finite colimits as a left
-adjoint, and `CategoryTheory.Functor.preservesHomologyOfExact` applies. For tensoring on the
-right, instance search finds no `PreservesFiniteColimits` instance, so the instance below is
-needed.
+by flatness ({name}`Module.Flat.iff_preservesFiniteLimits_tensorLeft`) and finite colimits as a left
+adjoint, and {name}`CategoryTheory.Functor.preservesHomologyOfExact` applies. For tensoring on the
+right, instance search finds no
+{name (full := CategoryTheory.Limits.PreservesFiniteColimits)}`PreservesFiniteColimits` instance, so
+the instance below is needed.
 
 ## Main results
 
-* `TauCeti.ModuleCat.preservesHomology_tensorRight`: tensoring on the right with a flat module
-  preserves homology.
+* {forward}`TauCeti.ModuleCat.preservesHomology_tensorRight`: tensoring on the right with a flat
+  module preserves homology.
 -/
 
 public section

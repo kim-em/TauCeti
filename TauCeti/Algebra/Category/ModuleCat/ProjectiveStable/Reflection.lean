@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Functor.Indecomposable
 import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 import TauCeti.CategoryTheory.Retract.Basic
 
+set_option doc.verso true
+
 /-!
 # Reflecting indecomposability from the projective stable category
 
@@ -23,7 +25,7 @@ No finite-length, Artinian, or field hypothesis is needed for this implication.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.1.
 -/
 

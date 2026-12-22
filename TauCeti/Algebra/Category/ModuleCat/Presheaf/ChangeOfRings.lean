@@ -8,14 +8,18 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.PushforwardZeroMonoidal
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal change of rings for presheaves of modules
 
-For presheaves of commutative rings `R` and `S` and a morphism `α : R ⟶ S`, restriction of scalars
-from presheaves of `S`-modules to presheaves of `R`-modules is lax symmetric monoidal. The unit
-map on sections over `X` is `α.app X`. The tensor map sends a pure tensor `m ⊗ₜ[R.obj X] n` of
-sections to the pure tensor `m ⊗ₜ[S.obj X] n`, balanced over `S.obj X`.
+For presheaves of commutative rings $`R` and $`S` and a morphism $`\alpha : R \longrightarrow S`,
+restriction of scalars from presheaves of $`S`-modules to presheaves of $`R`-modules is lax
+symmetric monoidal. The unit map on sections over $`X` is $`\alpha_X`. The tensor map sends a pure
+tensor $`m \otimes_{R(X)} n` of sections to the pure tensor $`m \otimes_{S(X)} n`, balanced over
+$`S(X)`.
 
 Combining it with precomposition, the pushforward of presheaves of modules along a functor and
 a morphism of presheaves of commutative rings is lax symmetric monoidal. Consequently its left
@@ -23,17 +27,19 @@ adjoint, the pullback, carries a canonical oplax tensor comparison.
 
 ## Main declarations
 
-* `TauCeti.PresheafOfModules.restrictScalarsLaxMonoidal` equips restriction of scalars with
+* {forward}`TauCeti.PresheafOfModules.restrictScalarsLaxMonoidal` equips restriction of scalars with
   its lax monoidal structure.
-* `TauCeti.PresheafOfModules.restrictScalarsLaxBraided` gives compatibility with the braiding.
-* `TauCeti.PresheafOfModules.pushforwardLaxMonoidal` equips
-  `PresheafOfModulesOfCommRing.pushforward` with its lax monoidal structure.
-* `TauCeti.PresheafOfModules.pushforwardLaxBraided` shows that pushforward respects the braiding.
-* `TauCeti.PresheafOfModules.isIso_pushforward_μ_of_surjective` shows that the tensor map of
-  pushforward is invertible for sectionwise surjective coefficients.
+* {forward}`TauCeti.PresheafOfModules.restrictScalarsLaxBraided` gives compatibility with the
+  braiding.
+* {forward}`TauCeti.PresheafOfModules.pushforwardLaxMonoidal` equips
+  {name}`PresheafOfModulesOfCommRing.pushforward` with its lax monoidal structure.
+* {forward}`TauCeti.PresheafOfModules.pushforwardLaxBraided` shows that pushforward respects the
+  braiding.
+* {forward}`TauCeti.PresheafOfModules.isIso_pushforward_μ_of_surjective` shows that the tensor map
+  of pushforward is invertible for sectionwise surjective coefficients.
 
 All structure maps and coherence laws are obtained sectionwise from Mathlib's lax monoidal
-restriction of scalars for `ModuleCat`.
+restriction of scalars for {name}`ModuleCat`.
 -/
 
 public section
@@ -68,7 +74,7 @@ def restrictScalarsUnit :
         ModuleCat.restrictScalars_η, ModuleCat.comp_apply, ModuleCat.restrictScalars_η]
       exact congr($(α.naturality f).hom r))
 
-/-- On sections over `X`, the unit map for restriction of scalars is `α.app X`. -/
+/-- On sections over {lean}`X`, the unit map for restriction of scalars is {lean}`α.app X`. -/
 @[simp]
 lemma restrictScalarsUnit_app_apply (X : Cᵒᵖ) (r : R.obj X) :
     (restrictScalarsUnit α).app' X r = α.app X r :=
@@ -92,8 +98,8 @@ def restrictScalarsTensor (M N : PresheafOfModulesOfCommRing.{u} S) :
         PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul]
       rfl)
 
-/-- On sections over `X`, the tensor map for restriction of scalars sends the pure tensor
-`m ⊗ₜ n` over `R.obj X` to the same pure tensor over `S.obj X`. -/
+/-- On sections over {lean}`X`, the tensor map for restriction of scalars sends the pure tensor
+$`m \otimes n` over {lean}`R.obj X` to the same pure tensor over {lean}`S.obj X`. -/
 @[simp]
 lemma restrictScalarsTensor_app_tmul (M N : PresheafOfModulesOfCommRing.{u} S)
     (X : Cᵒᵖ) (m : M.obj X) (n : N.obj X) :
@@ -143,7 +149,7 @@ instance pushforwardLaxMonoidal (F : C ⥤ D) {R : Dᵒᵖ ⥤ CommRingCat.{u}}
   inferInstanceAs (PresheafOfModulesOfCommRing.pushforward₀ F R ⋙
     PresheafOfModulesOfCommRing.restrictScalars α).LaxMonoidal
 
-/-- On sections over `X`, the unit map for pushforward is `α.app X`. -/
+/-- On sections over {lean}`X`, the unit map for pushforward is {lean}`α.app X`. -/
 @[simp]
 lemma pushforward_ε_app_apply (F : C ⥤ D) {R : Dᵒᵖ ⥤ CommRingCat.{u}}
     {S : Cᵒᵖ ⥤ CommRingCat.{u}} (α : S ⟶ F.op ⋙ R) (X : Cᵒᵖ) (r : S.obj X) :
@@ -151,8 +157,8 @@ lemma pushforward_ε_app_apply (F : C ⥤ D) {R : Dᵒᵖ ⥤ CommRingCat.{u}}
       α.app X r :=
   restrictScalarsUnit_app_apply α X r
 
-/-- On sections over `X`, the tensor map for pushforward sends the pure tensor `m ⊗ₜ n` over
-`S.obj X` to the same pure tensor over `R.obj (op (F.obj X.unop))`. -/
+/-- On sections over {lean}`X`, the tensor map for pushforward sends the pure tensor $`m \otimes n`
+over {lean}`S.obj X` to the same pure tensor over {lean}`R.obj (Opposite.op (F.obj X.unop))`. -/
 @[simp]
 lemma pushforward_μ_app_tmul (F : C ⥤ D) {R : Dᵒᵖ ⥤ CommRingCat.{u}}
     {S : Cᵒᵖ ⥤ CommRingCat.{u}} (α : S ⟶ F.op ⋙ R)

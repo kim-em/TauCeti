@@ -12,14 +12,17 @@ public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective resolutions of ideal quotients
 
-`Ideal.quotientProjectiveResolution I` resolves `A ⧸ I` by prepending the regular module
-`A` to the chosen projective resolution of `I`. Its complex and augmentation are described by
-`Ideal.quotientProjectiveResolution_complex` and
-`Ideal.quotientProjectiveResolution_π_f_zero`.
+For an ideal $`I`, {forward}`Ideal.quotientProjectiveResolution` resolves $`A / I` by prepending
+the regular module $`A` to the chosen projective resolution of $`I`. Its complex and augmentation
+are described by {forward}`Ideal.quotientProjectiveResolution_complex` and
+{forward}`Ideal.quotientProjectiveResolution_π_f_zero`.
 -/
 
 public section
@@ -32,9 +35,9 @@ universe u
 
 variable {A : Type u} [Ring A]
 
-/-- The projective resolution of `A ⧸ I` obtained by prepending `A` to the chosen projective
-resolution of `I`. The final differential is the resolution map followed by the ideal inclusion,
-and the augmentation is the quotient map. -/
+/-- The projective resolution of $`A / I` obtained by prepending {lean}`A` to the chosen projective
+resolution of {lean}`I`. The final differential is the resolution map followed by the ideal
+inclusion, and the augmentation is the quotient map. -/
 noncomputable def quotientProjectiveResolution (I : Ideal A) :
     ProjectiveResolution (ModuleCat.of A (A ⧸ I)) := by
   -- Resolve the ideal first, then prepend the ambient ring.
@@ -91,7 +94,8 @@ noncomputable def quotientProjectiveResolution (I : Ideal A) :
         exact (ShortComplex.moduleCat_exact_iff _).1 P.exact₀ x hx'
       | succ n => exact P.exact_succ n
 
-/-- The ideal-quotient resolution is the resolution of `I` augmented by its inclusion into `A`.
+/-- The ideal-quotient resolution is the resolution of {lean}`I` augmented by its inclusion into
+{lean}`A`.
 -/
 theorem quotientProjectiveResolution_complex (I : Ideal A) :
     (quotientProjectiveResolution I).complex =
@@ -103,7 +107,7 @@ theorem quotientProjectiveResolution_complex (I : Ideal A) :
   rfl
 
 /-- The augmentation in degree zero is the quotient map, after identifying the degree-zero
-object with the regular module through `quotientProjectiveResolution_complex`. -/
+object with the regular module through {name}`quotientProjectiveResolution_complex`. -/
 theorem quotientProjectiveResolution_π_f_zero (I : Ideal A) :
     eqToHom (show ModuleCat.of A A = (quotientProjectiveResolution I).complex.X 0 by
       rw [quotientProjectiveResolution_complex]; rfl) ≫

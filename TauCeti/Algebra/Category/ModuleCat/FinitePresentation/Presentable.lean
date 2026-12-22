@@ -20,25 +20,29 @@ import TauCeti.Algebra.Module.FinitePresentation
 import TauCeti.CategoryTheory.Preadditive.ModCat.FiniteFree
 import TauCeti.CategoryTheory.Preadditive.ModCat.Presentable
 import TauCeti.CategoryTheory.Subobject.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite presentability in the category of modules over a ring
 
 For a ring small in the universe of its modules, a module is finitely presentable as an object
-of `ModuleCat` exactly when it has a finite module presentation. After shrinking the ring,
+of {name}`ModuleCat` exactly when it has a finite module presentation. After shrinking the ring,
 the equivalence with modules over a one-object preadditive category identifies the two notions.
 
-Finite presentability is invariant under equivalences of categories, so it also identifies
-finitely presented right modules over a ring `A` with the covariant functors on `SingleObj Aᵐᵒᵖ`
-presented by finite sums of representables
-(`ModuleCat.isFinitelyPresentedFunctor_moduleCatMulOppositeEquivModCatOp_iff`).
+Finite presentability is invariant under equivalences of categories, so it also identifies finitely
+presented right modules over a ring $`A` with the covariant functors on
+$`\operatorname{SingleObj}(A^{\mathrm{mop}})` presented by finite sums of representables
+({forward}`ModuleCat.isFinitelyPresentedFunctor_moduleCatMulOppositeEquivModCatOp_iff`).
 
-For a ring `A` small in a universe `v`, the equivalence `TauCeti.moduleCatEquivModCatSmallModel A`
-between left `A`-modules in `v` and modules over the small model of `SingleObj Aᵐᵒᵖ` identifies the
+For a ring $`A` small in a universe $`v`, the equivalence
+{forward}`TauCeti.moduleCatEquivModCatSmallModel` applied to $`A` between left $`A`-modules in $`v`
+and modules over the small model of $`\operatorname{SingleObj}(A^{\mathrm{mop}})` identifies the
 finitely generated projective modules on both sides
-(`ModuleCat.proj_moduleCatEquivModCatSmallModel_functor_obj_iff`). Since the representable modules
-over the small model are finitely generated projective, they are Noetherian objects when `A` is
-left Noetherian; this is what makes the results on modules over preadditive categories whose
+({forward}`ModuleCat.proj_moduleCatEquivModCatSmallModel_functor_obj_iff`). Since the representable
+modules over the small model are finitely generated projective, they are Noetherian objects when
+$`A` is left Noetherian; this is what makes the results on modules over preadditive categories whose
 representables are Noetherian apply to left modules over a left Noetherian ring.
 -/
 
@@ -73,9 +77,9 @@ theorem isFinitelyPresentable_iff_finitePresentation [Small.{v} A] (M : ModuleCa
   · intro hM
     exact Module.FinitePresentation.restrictScalars_of_ringEquiv (M := M) e
 
-/-- **Transfer of finite presentation for right modules**: a right `A`-module is finitely
-presented exactly when the corresponding covariant module over `SingleObj Aᵐᵒᵖ` is the cokernel
-of a morphism between finite sums of representable functors. -/
+/-- *Transfer of finite presentation for right modules*: a right {lean}`A`-module is finitely
+presented exactly when the corresponding covariant module over {lean}`SingleObj Aᵐᵒᵖ` is the
+cokernel of a morphism between finite sums of representable functors. -/
 theorem isFinitelyPresentedFunctor_moduleCatMulOppositeEquivModCatOp_iff
     (N : ModuleCat.{u} Aᵐᵒᵖ) :
     IsFinitelyPresentedFunctor ((moduleCatMulOppositeEquivModCatOp A).functor.obj N).obj ↔
@@ -88,9 +92,9 @@ theorem isFinitelyPresentedFunctor_moduleCatMulOppositeEquivModCatOp_iff
 
 open scoped SmallModel
 
-/-- **Transfer of finitely generated projectivity**: a left `A`-module, in a universe `v` in which
-`A` is small, is projective and finitely generated exactly when the corresponding module over the
-small model of `SingleObj Aᵐᵒᵖ` is a finitely generated projective module. -/
+/-- *Transfer of finitely generated projectivity*: a left {lean}`A`-module, in a universe $`v` in
+which {lean}`A` is small, is projective and finitely generated exactly when the corresponding module
+over the small model of {lean}`SingleObj Aᵐᵒᵖ` is a finitely generated projective module. -/
 theorem proj_moduleCatEquivModCatSmallModel_functor_obj_iff [Small.{v} A] (M : ModuleCat.{v} A) :
     ModCat.proj _ ((moduleCatEquivModCatSmallModel A).functor.obj M) ↔
       Module.Projective A M ∧ Module.Finite A M := by
@@ -111,8 +115,9 @@ open scoped SmallModel
 
 variable {A : Type u} [Ring A] [Small.{v} A] [IsNoetherianRing A]
 
-/-- Over a left Noetherian ring `A`, the representable modules over the small model of
-`SingleObj Aᵐᵒᵖ` are Noetherian objects: they correspond to finitely generated left `A`-modules. -/
+/-- Over a left Noetherian ring {lean}`A`, the representable modules over the small model of
+{lean}`SingleObj Aᵐᵒᵖ` are Noetherian objects: they correspond to finitely generated left
+{lean}`A`-modules. -/
 instance (X : SmallModel.{v} (SingleObj Aᵐᵒᵖ)) :
     IsNoetherianObject ((yoneda (SmallModel.{v} (SingleObj Aᵐᵒᵖ))).obj X) := by
   let E := moduleCatEquivModCatSmallModel.{v} A

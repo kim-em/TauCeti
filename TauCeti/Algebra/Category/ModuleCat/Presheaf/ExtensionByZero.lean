@@ -16,33 +16,41 @@ import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Limits.Shapes.Products
 import TauCeti.Algebra.Category.ModuleCat.AB
 import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact extension by zero for presheaves of modules
 
-For a category `C`, an object `U : C`, presheaves of rings `R` on `C` and `S` on `Over U`, and an
-isomorphism `φ : S ⟶ (Over.forget U).op ⋙ R`, we construct the left adjoint to
-`PresheafOfModules.pushforward.{v} φ` whenever the hom-types `X ⟶ U` are `v`-small, sending a
-presheaf of `S`-modules `F` to the presheaf whose sections over `V` are the coproduct
-`∐_{h : V ⟶ U} F(V, h)`, with scalars on each summand restricted along the corresponding
-component of `inv φ`. Smallness ensures that this coproduct exists in the chosen universe,
-so we can index it directly by arrows into `U`.
+For a category $`C`, an object $`U : C`, presheaves of rings $`R` on $`C` and $`S` on
+$`\operatorname{Over}(U)`, and an isomorphism
+$`\varphi : S \longrightarrow (\operatorname{Over.forget}(U))^{\mathrm{op}} \ggg R`, we construct
+the left adjoint to {name}`PresheafOfModules.pushforward` along $`\varphi` (with modules in
+universe $`v`) whenever the hom-types $`X \longrightarrow U` are $`v`-small, sending a presheaf of
+$`S`-modules $`F` to the presheaf whose sections over $`V` are the coproduct
+$`\coprod_{h : V \longrightarrow U} F(V, h)`, with scalars on each summand restricted along the
+corresponding component of $`\operatorname{inv}(\varphi)`. Smallness ensures that this coproduct
+exists in the chosen universe, so we can index it directly by arrows into $`U`.
 
-For `f : W ⟶ V`, restriction sends the summand at `h` to the one at `f ≫ h` by the
-restriction map of `F.restrictScalarsObj (inv φ)` on the corresponding slice morphism.
-On a preorder there is just one summand when `V ≤ U` and none otherwise.
+For $`f : W \longrightarrow V`, restriction sends the summand at $`h` to the one at $`f \gg h` by
+the restriction map of $`\operatorname{restrictScalarsObj}(F, \operatorname{inv}(\varphi))` on the
+corresponding slice morphism. On a preorder there is just one summand when $`V \le U` and none
+otherwise.
 
-Coproducts of modules are exact (`AB4`), so this left adjoint
-`PresheafOfModules.pullback φ` preserves finite limits. On a preorder site, sheafification
-then gives exact extension by zero for sheaves of modules, so restriction to `Over U` preserves
-injective sheaves of modules. See `TauCeti.Algebra.Category.ModuleCat.Sheaf.ExtensionByZero`.
+Coproducts of modules are exact ({name}`CategoryTheory.AB4`), so this left adjoint,
+{name}`PresheafOfModules.pullback` along $`\varphi`, preserves finite limits. On a preorder site,
+sheafification then gives exact extension by zero for sheaves of modules, so restriction to
+$`\operatorname{Over}(U)` preserves injective sheaves of modules. See
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.Sheaf.ExtensionByZero`.
 
 ## Main declarations
 
-* `PresheafOfModules.isRightAdjoint_pushforward_over`: existence of the left adjoint to restriction
-  to `Over U` in arbitrary module universes `v` for which `X ⟶ U` is `v`-small.
-* `PresheafOfModules.preservesFiniteLimits_pullback_over`: left exactness of the pullback from
-  `Over U`.
+* {forward}`PresheafOfModules.isRightAdjoint_pushforward_over`: existence of the left adjoint to
+  restriction to $`\operatorname{Over}(U)` in arbitrary module universes $`v` for which
+  $`X \longrightarrow U` is $`v`-small.
+* {forward}`PresheafOfModules.preservesFiniteLimits_pullback_over`: left exactness of the pullback
+  from $`\operatorname{Over}(U)`.
 
 ## References
 
@@ -66,7 +74,7 @@ variable {C : Type u₁} [Category.{v₁} C] (U : C)
 /-- The object of the opposite slice corresponding to a summand. -/
 private abbrev overObj {V : C} (h : V ⟶ U) : (Over U)ᵒᵖ := op (Over.mk h)
 
-/-- The morphism in the opposite slice induced by precomposition with `f.unop`. -/
+/-- The morphism in the opposite slice induced by precomposition with {lean}`f.unop`. -/
 private def overHom {V W : Cᵒᵖ} (f : V ⟶ W) (h : V.unop ⟶ U) {k : W.unop ⟶ U}
     (e : f.unop ≫ h = k) : overObj U h ⟶ overObj U k :=
   (Over.homMk f.unop e : Over.mk k ⟶ Over.mk h).op
@@ -74,7 +82,8 @@ private def overHom {V W : Cᵒᵖ} (f : V ⟶ W) (h : V.unop ⟶ U) {k : W.unop
 variable {U} {R : Cᵒᵖ ⥤ RingCat.{w}} {S : (Over U)ᵒᵖ ⥤ RingCat.{w}}
   (φ : S ⟶ (Over.forget U).op ⋙ R) [IsIso φ]
 
-/-- The `h`-th summand of the extension of `F` at `V`, with scalars transported along `inv φ`. -/
+/-- The {lean}`h`-th summand of the extension of {lean}`F` at {lean}`V`, with scalars transported
+along {lean}`inv φ`. -/
 private abbrev summand (F : PresheafOfModules.{v} S) {V : Cᵒᵖ} (h : V.unop ⟶ U) :
     ModuleCat.{v} (R.obj V) :=
   ((restrictScalars (inv φ)).obj F).obj (overObj U h)
@@ -114,7 +123,7 @@ private lemma summandMap_comp (F : PresheafOfModules.{v} S) {V W Z : Cᵒᵖ}
   (F.restrictScalarsObj (inv φ)).map_comp (overHom U f h rfl)
     (overHom U g (f.unop ≫ h) rfl)
 
-/-- Transport an element to its summand and restrict the scalars back along `φ`. -/
+/-- Transport an element to its summand and restrict the scalars back along {lean}`φ`. -/
 private def restrictObjMap (F : PresheafOfModules.{v} S) (X : (Over U)ᵒᵖ) :
     F.obj X ⟶ (ModuleCat.restrictScalars (φ.app X).hom).obj
       (summand φ F (V := op X.unop.left) X.unop.hom) :=
@@ -145,13 +154,14 @@ private lemma extendSummand_hom_apply {F : PresheafOfModules.{v} S} {M : Preshea
     ((asIso φ).symm.app (overObj U h)).ringCatIsoToRingEquiv (M.obj V) _).trans ?_
   exact ModuleCat.restrictScalars.map_apply ((inv φ).app (overObj U h)).hom (β.app (overObj U h)) x
 
-/-- The functor giving the summand indexed by `h` at `V`. -/
+/-- The functor giving the summand indexed by {lean}`h` at {lean}`V`. -/
 private def summandFunctor (V : Cᵒᵖ) (h : V.unop ⟶ U) :
     PresheafOfModules.{v} S ⥤ ModuleCat.{v} (R.obj V) :=
   PresheafOfModules.evaluation S (overObj U h) ⋙
     ModuleCat.restrictScalars ((inv φ).app (overObj U h)).hom
 
-/-- The discrete diagram of summands at `V : Cᵒᵖ`, as a functor from `PresheafOfModules.{v} S`. -/
+/-- The discrete diagram of summands at $`V : C^{\mathrm{op}}`, as a functor from
+{lean}`PresheafOfModules.{v} S`. -/
 private def diagramFunctor (V : Cᵒᵖ) :
     PresheafOfModules.{v} S ⥤ Discrete (V.unop ⟶ U) ⥤ ModuleCat.{v} (R.obj V) :=
   Functor.pi' (summandFunctor φ V) ⋙ (piEquivalenceFunctorDiscrete _ _).functor
@@ -173,7 +183,8 @@ private instance diagramFunctor_preservesFiniteLimits (V : Cᵒᵖ) :
 
 variable [∀ X : C, Small.{v} (X ⟶ U)]
 
-/-- The extension of a presheaf to `V : Cᵒᵖ`, as the coproduct over `V.unop ⟶ U`. -/
+/-- The extension of a presheaf to $`V : C^{\mathrm{op}}`, as the coproduct over {lean}`V.unop ⟶ U`.
+-/
 private abbrev obj (F : PresheafOfModules.{v} S) (V : Cᵒᵖ) : ModuleCat.{v} (R.obj V) :=
   ∐ summand φ F (V := V)
 
@@ -193,7 +204,7 @@ private lemma ι_map (F : PresheafOfModules.{v} S) {V W : Cᵒᵖ} (f : V ⟶ W)
   subst k
   exact Limits.Sigma.ι_comp_desc _ _
 
-/-- Extension by zero of a presheaf of modules from `Over U` to `C`. -/
+/-- Extension by zero of a presheaf of modules from {lean}`Over U` to {lean}`C`. -/
 private def presheaf (F : PresheafOfModules.{v} S) : PresheafOfModules.{v} R where
   obj := obj φ F
   map := map φ F
@@ -221,7 +232,7 @@ private def mapApp {F G : PresheafOfModules.{v} S} (α : F ⟶ G) (V : Cᵒᵖ) 
     obj φ F V ⟶ obj φ G V :=
   Limits.Sigma.map fun h ↦ ((restrictScalars (inv φ)).map α).app (overObj U h)
 
-/-- Extension by zero as a functor `PresheafOfModules.{v} S ⥤ PresheafOfModules.{v} R`. -/
+/-- Extension by zero as a functor {lean}`PresheafOfModules.{v} S ⥤ PresheafOfModules.{v} R`. -/
 private def functor : PresheafOfModules.{v} S ⥤ PresheafOfModules.{v} R where
   obj := presheaf φ
   map α :=
@@ -247,7 +258,7 @@ private lemma functor_map_app {F G : PresheafOfModules.{v} S} (α : F ⟶ G) (V 
   rfl
 
 /-- Restricting along the underlying arrow of a slice morphism sends the source
-summand into the target summand by the restriction map of `F`. -/
+summand into the target summand by the restriction map of {lean}`F`. -/
 private lemma ι_map_apply (F : PresheafOfModules.{v} S) {X Y : (Over U)ᵒᵖ} (f : X ⟶ Y)
     (x : F.obj X) :
     (map φ F ((Over.forget U).op.map f)).hom
@@ -262,7 +273,7 @@ private lemma ι_map_apply (F : PresheafOfModules.{v} S) {X Y : (Over U)ᵒᵖ} 
     ((summandMap_hom_apply φ F ((Over.forget U).op.map f) X.unop.hom (Over.w f.unop) x).trans
       (F.congr_map_apply hf x))
 
-/-- Restrict a morphism to the summand indexed by the structure map of `X`. -/
+/-- Restrict a morphism to the summand indexed by the structure map of {lean}`X`. -/
 private def restrictApp {F : PresheafOfModules.{v} S} {M : PresheafOfModules.{v} R}
     (α : presheaf φ F ⟶ M) (X : (Over U)ᵒᵖ) :
     F.obj X ⟶ (ModuleCat.restrictScalars (φ.app X).hom).obj (M.obj (op X.unop.left)) :=
@@ -328,7 +339,7 @@ private lemma extendHom_app {F : PresheafOfModules.{v} S} {M : PresheafOfModules
     (extendHom φ β).app V = extendApp φ β V :=
   rfl
 
-/-- Hom-set equivalence between extension by zero and restriction to `Over U`. -/
+/-- Hom-set equivalence between extension by zero and restriction to {lean}`Over U`. -/
 private def homEquiv (F : PresheafOfModules.{v} S) (M : PresheafOfModules.{v} R) :
     ((functor φ).obj F ⟶ M) ≃ (F ⟶ (PresheafOfModules.pushforward.{v} φ).obj M) where
   toFun := restrictHom φ
@@ -351,7 +362,7 @@ private lemma homEquiv_symm_apply_app {F : PresheafOfModules.{v} S} {M : Preshea
     ((homEquiv φ F M).symm β).app V = extendApp φ β V :=
   rfl
 
-/-- Extension by zero is left adjoint to restriction to `Over U`. -/
+/-- Extension by zero is left adjoint to restriction to {lean}`Over U`. -/
 private def adjunction : functor.{v} φ ⊣ PresheafOfModules.pushforward.{v} φ :=
   Adjunction.mkOfHomEquiv
     { homEquiv := homEquiv φ
@@ -372,7 +383,8 @@ private def adjunction : functor.{v} φ ⊣ PresheafOfModules.pushforward.{v} φ
         refine Eq.trans ?_ (pushforward_map_app_apply φ β X ((restrictApp φ α X).hom x)).symm
         exact congrArg (β.app (op X.unop.left)).hom (restrictApp_hom_apply φ α X x).symm }
 
-/-- Evaluating extension by zero at `V` is taking the coproduct of `diagramFunctor φ V`. -/
+/-- Evaluating extension by zero at {lean}`V` is taking the coproduct of {lean}`diagramFunctor φ V`.
+-/
 private def evaluationIsoColim (V : Cᵒᵖ) :
     functor.{v} φ ⋙ PresheafOfModules.evaluation R V ≅ diagramFunctor φ V ⋙ colim :=
   -- At V the object and morphism formulas are exactly Sigma.functor applied to the
@@ -396,15 +408,15 @@ variable {C : Type u₁} [Category.{v₁} C] {U : C}
   {R : Cᵒᵖ ⥤ RingCat.{w}} {S : (Over U)ᵒᵖ ⥤ RingCat.{w}}
   (φ : S ⟶ (Over.forget U).op ⋙ R) [IsIso φ]
 
-/-- Restriction of module presheaves to `Over U` along an isomorphism of presheaves of rings has a
-left adjoint in every module universe `v` for which each hom-type `X ⟶ U` is `v`-small, given by
-extension by zero. -/
+/-- Restriction of module presheaves to {lean}`Over U` along an isomorphism of presheaves of rings
+has a left adjoint in every module universe $`v` for which each hom-type $`X \longrightarrow U` is
+$`v`-small, given by extension by zero. -/
 instance isRightAdjoint_pushforward_over [∀ X : C, Small.{v} (X ⟶ U)] :
     (PresheafOfModules.pushforward.{v} φ).IsRightAdjoint :=
   (ExtensionByZero.adjunction.{v} φ).isRightAdjoint
 
-/-- Extension by zero from `Over U` along an isomorphism of presheaves of rings preserves finite
-limits. Together with its left adjoint structure, this makes extension by zero exact. -/
+/-- Extension by zero from {lean}`Over U` along an isomorphism of presheaves of rings preserves
+finite limits. Together with its left adjoint structure, this makes extension by zero exact. -/
 instance preservesFiniteLimits_pullback_over [∀ X : C, Small.{v} (X ⟶ U)] :
     PreservesFiniteLimits (PresheafOfModules.pullback.{v} φ) :=
   preservesFiniteLimits_of_natIso

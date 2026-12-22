@@ -7,28 +7,36 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Submodule
 public import Mathlib.CategoryTheory.Subfunctor.Sieves
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring a morphism through a submodule of a presheaf of modules
 
-Mathlib's `PresheafOfModules.Submodule` packages a family of submodules of the sections of a
-presheaf of modules `M`, stable under restriction, together with the inclusion `N.ι` of the
-associated presheaf of modules into `M`. This file supplies the universal property of that
-inclusion, in the style of `CategoryTheory.Subfunctor.lift`: a morphism all of whose sections land
-in `N` factors through `N`, uniquely because `N.ι` is a monomorphism.
+Mathlib's {name}`PresheafOfModules.Submodule` packages a family of submodules of the sections of a
+presheaf of modules $`M`, stable under restriction, together with the inclusion
+{name (full := PresheafOfModules.Submodule.ι)}`ι` of the associated presheaf of modules $`N` into
+$`M`. This file supplies the universal property of that
+inclusion, in the style of
+{name (scope := "Mathlib.CategoryTheory.Subfunctor.Basic")}`CategoryTheory.Subfunctor.lift`: a
+morphism all of whose sections land in $`N` factors through $`N`, uniquely because
+{name}`PresheafOfModules.Submodule.ι` of $`N` is a monomorphism.
 
 ## Main declarations
 
-* `PresheafOfModules.Submodule.lift`: the factorization, with `lift_ι` recording that it does
-  factor the given morphism;
-* `PresheafOfModules.Submodule.isIso_lift`: the factorization is an isomorphism when the morphism
-  is injective on sections with image exactly `N`;
-* `PresheafOfModules.Submodule.range_ι_app`: the sections of `N` are exactly the image of `N.ι`;
-* `PresheafOfModules.Submodule.toSubfunctor_sieveOfSection_apply`: the sieve of a section relative
-  to `N` consists of the arrows along which the section restricts into `N`.
+* {forward}`PresheafOfModules.Submodule.lift`: the factorization, with
+  {forward (full := PresheafOfModules.Submodule.lift_ι)}`lift_ι` recording that it does factor the
+  given morphism;
+* {forward}`PresheafOfModules.Submodule.isIso_lift`: the factorization is an isomorphism when the
+  morphism is injective on sections with image exactly $`N`;
+* {forward}`PresheafOfModules.Submodule.range_ι_app`: the sections of $`N` are exactly the image of
+  {name (full := PresheafOfModules.Submodule.ι)}`ι` of $`N`;
+* {forward}`PresheafOfModules.Submodule.toSubfunctor_sieveOfSection_apply`: the sieve of a section
+  relative to $`N` consists of the arrows along which the section restricts into $`N`.
 
-The factorization is `AddMonoidHom.codRestrict` applied section by section, assembled by Mathlib's
-`PresheafOfModules.homMk`.
+The factorization is {name}`AddMonoidHom.codRestrict` applied section by section, assembled by
+Mathlib's {name}`PresheafOfModules.homMk`.
 -/
 
 public section
@@ -42,8 +50,8 @@ namespace PresheafOfModules.Submodule
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
   {M P : PresheafOfModules.{v} R}
 
-/-- A morphism of presheaves of modules all of whose sections lie in a submodule `N` of the
-target factors through the presheaf of modules attached to `N`. -/
+/-- A morphism of presheaves of modules all of whose sections lie in a submodule {lean}`N` of the
+target factors through the presheaf of modules attached to {lean}`N`. -/
 noncomputable def lift (N : M.Submodule) (φ : P ⟶ M)
     (hφ : ∀ (U : Cᵒᵖ) (s : P.obj U), φ.app U s ∈ N.obj U) :
     P ⟶ N.toPresheafOfModules :=
@@ -54,33 +62,33 @@ noncomputable def lift (N : M.Submodule) (φ : P ⟶ M)
         exact Subtype.ext (naturality_apply φ f x) }
     fun U r m ↦ Subtype.ext ((φ.app U).hom.map_smul r m)
 
-/-- On sections, `N.lift φ hφ` followed by the inclusion of `N` is `φ`. -/
+/-- On sections, {lean}`N.lift φ hφ` followed by the inclusion of {lean}`N` is {lean}`φ`. -/
 @[simp]
 lemma lift_app_coe (N : M.Submodule) (φ : P ⟶ M)
     (hφ : ∀ (U : Cᵒᵖ) (s : P.obj U), φ.app U s ∈ N.obj U) (U : Cᵒᵖ) (s : P.obj U) :
     ((N.lift φ hφ).app U s).val = φ.app U s :=
   (rfl)
 
-/-- `N.lift φ hφ` factors `φ` through the inclusion `N.ι`. -/
+/-- {lean}`N.lift φ hφ` factors {lean}`φ` through the inclusion {lean}`N.ι`. -/
 @[reassoc (attr := simp)]
 lemma lift_ι (N : M.Submodule) (φ : P ⟶ M)
     (hφ : ∀ (U : Cᵒᵖ) (s : P.obj U), φ.app U s ∈ N.obj U) :
     N.lift φ hφ ≫ N.ι = φ :=
   (rfl)
 
-/-- The inclusion `N.ι` sends every section of `N` into the defining submodule. -/
+/-- The inclusion {lean}`N.ι` sends every section of {lean}`N` into the defining submodule. -/
 lemma ι_app_mem (N : M.Submodule) (U : Cᵒᵖ) (s : N.toPresheafOfModules.obj U) :
     N.ι.app U s ∈ N.obj U :=
   s.property
 
-/-- The image of the inclusion `N.ι` on sections is the defining submodule. -/
+/-- The image of the inclusion {lean}`N.ι` on sections is the defining submodule. -/
 @[simp]
 lemma range_ι_app (N : M.Submodule) (U : Cᵒᵖ) : Set.range (N.ι.app U) = N.obj U := by
   ext s
   exact ⟨fun ⟨t, ht⟩ ↦ ht ▸ N.ι_app_mem U t, fun hs ↦ ⟨⟨s, hs⟩, rfl⟩⟩
 
-/-- The factorization `N.lift φ hφ` is an isomorphism when `φ` is injective on sections and every
-section of `N` is in the image of `φ`. -/
+/-- The factorization {lean}`N.lift φ hφ` is an isomorphism when {lean}`φ` is injective on sections
+and every section of {lean}`N` is in the image of {lean}`φ`. -/
 lemma isIso_lift (N : M.Submodule) (φ : P ⟶ M)
     (hφ : ∀ (U : Cᵒᵖ) (s : P.obj U), φ.app U s ∈ N.obj U)
     (hinj : ∀ U : Cᵒᵖ, Function.Injective (φ.app U))
@@ -94,8 +102,8 @@ lemma isIso_lift (N : M.Submodule) (φ : P ⟶ M)
   exact (isoMk (fun U ↦ asIso ((N.lift φ hφ).app U))
     fun _ _ f ↦ (N.lift φ hφ).naturality f).isIso_hom
 
-/-- An arrow lies in the sieve of a section `s` relative to `N` exactly when `s` restricts along it
-to a section of `N`. -/
+/-- An arrow lies in the sieve of a section {lean}`s` relative to {lean}`N` exactly when {lean}`s`
+restricts along it to a section of {lean}`N`. -/
 @[simp]
 lemma toSubfunctor_sieveOfSection_apply (N : M.Submodule) {U : Cᵒᵖ} (s : M.obj U) {V : C}
     (f : V ⟶ U.unop) : N.toSubfunctor.sieveOfSection s f ↔ M.map f.op s ∈ N.obj (op V) :=

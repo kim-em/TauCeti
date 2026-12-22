@@ -16,43 +16,49 @@ import TauCeti.CategoryTheory.Exact.Injective
 import TauCeti.CategoryTheory.Exact.Projective
 import TauCeti.RingTheory.Artinian.FiniteLength
 public import TauCeti.RingTheory.MatlisDuality.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable Matlis duality over an Artin algebra
 
-Let `A` be an Artin algebra over a commutative Artinian ring `R`, and `E` an injective `R`-module
-such that `Hom_R(R ⧸ 𝔪, E)` has length one for every maximal ideal `𝔪` of `R`. Then
-`D = Hom_R(-, E)` is a duality between finitely generated right and left `A`-modules
-(`ModuleCat.matlisDualityOn`), and it exchanges projectives and injectives. So the stable Matlis
-dual (`TauCeti.stableMatlisDualOp`) restricts to an equivalence between the opposite of finitely
-presented right modules modulo projectives and finitely generated left modules modulo injectives.
+Let $`A` be an Artin algebra over a commutative Artinian ring $`R`, and $`E` an injective
+$`R`-module such that $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal
+ideal $`\mathfrak{m}` of $`R`. Then $`D = \operatorname{Hom}_R(-, E)` is a duality between finitely
+generated right and left $`A`-modules ({name}`ModuleCat.matlisDualityOn`), and it exchanges
+projectives and injectives. So the stable Matlis dual ({name}`TauCeti.stableMatlisDualOp`) restricts
+to an equivalence between the opposite of finitely presented right modules modulo projectives and
+finitely generated left modules modulo injectives.
 
-Faithfulness: if `D f` factors through an injective, it extends across the monomorphism `D π`
-(`ModuleCat.mono_matlisDualOp_map_of_surjective`) for a surjection `π : P ⟶ N` from a finitely
-generated projective; the extension is the dual of a map `N' ⟶ P`, since `D` is full on maps into
-a module of finite length (`ModuleCat.bijective_matlisDualOpMap`), and `f` factors through it
-since `D` is faithful. Fullness and essential surjectivity come from biduality.
+Faithfulness: if $`D f` factors through an injective, it extends across the monomorphism $`D \pi`
+({name}`ModuleCat.mono_matlisDualOp_map_of_surjective`) for a surjection
+$`\pi : P \longrightarrow N` from a finitely generated projective; the extension is the dual of a
+map $`N' \longrightarrow P`, since $`D` is full on maps into a module of finite length
+({name}`ModuleCat.bijective_matlisDualOpMap`), and $`f` factors through it since $`D` is faithful.
+Fullness and essential surjectivity come from biduality.
 
 ## Main definitions
 
-* `TauCeti.finiteStableMatlisDualOp`: the stable Matlis dual from finitely presented right modules
-  modulo projectives to finitely generated left modules modulo injectives.
-* `TauCeti.finiteStableMatlisDualEquivalence`: over an Artin algebra, it is an equivalence.
-* `TauCeti.matlisDualStableObj` and `TauCeti.finiteStableMatlisDualEquivalenceInverseObjIso`:
-  the chosen quasi-inverse sends `M` to the class of `D M`.
+* {forward}`TauCeti.finiteStableMatlisDualOp`: the stable Matlis dual from finitely presented right
+  modules modulo projectives to finitely generated left modules modulo injectives.
+* {forward}`TauCeti.finiteStableMatlisDualEquivalence`: over an Artin algebra, it is an equivalence.
+* {forward}`TauCeti.matlisDualStableObj` and
+  {forward}`TauCeti.finiteStableMatlisDualEquivalenceInverseObjIso`: the chosen quasi-inverse sends
+  $`M` to the class of $`D M`.
 
 ## Main results
 
-* `TauCeti.projectiveStableFunctor_map_eq_zero_of_matlisDualOp`: a map into a finitely generated
-  right module whose dual factors through an injective factors through a projective.
-* `TauCeti.bijective_stableMatlisDualOp_map`: the stable Matlis dual is bijective on stable maps
-  into a finitely generated right module.
-* `TauCeti.finiteStableMatlisDualEquivalenceInverseObjIso_naturality`: the quasi-inverse acts on
-  maps as `D`.
+* {forward}`TauCeti.projectiveStableFunctor_map_eq_zero_of_matlisDualOp`: a map into a finitely
+  generated right module whose dual factors through an injective factors through a projective.
+* {forward}`TauCeti.bijective_stableMatlisDualOp_map`: the stable Matlis dual is bijective on stable
+  maps into a finitely generated right module.
+* {forward}`TauCeti.finiteStableMatlisDualEquivalenceInverseObjIso_naturality`: the quasi-inverse
+  acts on maps as $`D`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Sections II.3 and IV.1.
 -/
 
@@ -77,9 +83,10 @@ variable {R E} [IsArtinianRing R] [Module.Finite R A]
   (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 include hE
 
-/-- **A map whose dual factors through an injective factors through a projective.** For a map
-`f : N' ⟶ N` of right modules over an Artin algebra with `N` finitely generated, if `D f` factors
-through an injective left module, then `f` factors through a projective right module. -/
+/-- *A map whose dual factors through an injective factors through a projective.* For a map
+$`f : N' \longrightarrow N` of right modules over an Artin algebra with {lean}`N` finitely
+generated, if $`D f` factors through an injective left module, then {lean}`f` factors through a
+projective right module. -/
 theorem projectiveStableFunctor_map_eq_zero_of_matlisDualOp {N N' : ModuleCat.{max u v} Aᵐᵒᵖ}
     [Module.Finite Aᵐᵒᵖ N] (f : N' ⟶ N)
     (hf : (ExactStructure.abelian (ModuleCat.{max u v} A)).injectiveStableFunctor.map
@@ -105,8 +112,8 @@ theorem projectiveStableFunctor_map_eq_zero_of_matlisDualOp {N N' : ModuleCat.{m
   exact ObjectProperty.factorsThrough_comp _
     ((ExactStructure.abelian_isProjective_iff _).mpr inferInstance) h π
 
-/-- **The stable Matlis dual is bijective on stable maps** `N' ⟶ N` of right modules over an
-Artin algebra, for `N` finitely generated. -/
+/-- *The stable Matlis dual is bijective on stable maps* $`N' \longrightarrow N` of right modules
+over an Artin algebra, for {lean}`N` finitely generated. -/
 theorem bijective_stableMatlisDualOp_map (N N' : ModuleCat.{max u v} Aᵐᵒᵖ)
     [Module.Finite Aᵐᵒᵖ N] :
     Function.Bijective
@@ -140,10 +147,10 @@ section Functor
 variable [IsNoetherianRing R] [Module.Finite R A] [Module.Finite R E]
 
 variable (A) in
-/-- **The stable Matlis dual on finitely generated modules**: `D = Hom_R(-, E)` from the opposite
-of finitely presented right modules modulo projectives to finitely generated left modules modulo
-injectives. On objects it is the class of `D N`; it is isomorphic to the stable Matlis dual
-(`TauCeti.finiteStableMatlisDualOpCompιIso`). -/
+/-- *The stable Matlis dual on finitely generated modules*: $`D = \operatorname{Hom}_R(-, E)` from
+the opposite of finitely presented right modules modulo projectives to finitely generated left
+modules modulo injectives. On objects it is the class of $`D N`; it is isomorphic to the stable
+Matlis dual ({forward}`TauCeti.finiteStableMatlisDualOpCompιIso`). -/
 @[expose] def finiteStableMatlisDualOp :
     (FinitelyPresentedStableModule.{u, max u v} Aᵐᵒᵖ)ᵒᵖ ⥤
       FinitelyGeneratedInjectiveStableModule.{u, max u v} A :=
@@ -175,7 +182,7 @@ theorem finiteStableMatlisDualOp_map_hom
   (rfl)
 
 /-- The stable Matlis dual on finitely generated modules is the stable Matlis dual, up to the
-identification of `D N` with its class. -/
+identification of $`D N` with its class. -/
 def finiteStableMatlisDualOpCompιIso :
     finiteStableMatlisDualOp R A E ⋙ ObjectProperty.ι _ ≅
       (ObjectProperty.ι _).op ⋙ stableMatlisDualOp R E :=
@@ -214,7 +221,7 @@ theorem bijective_finiteStableMatlisDualOp_map
 
 omit hE in
 variable (R E) in
-/-- The class of the dual `D M` of a finitely generated left module, as a finitely presented right
+/-- The class of the dual $`D M` of a finitely generated left module, as a finitely presented right
 module modulo projectives. -/
 noncomputable abbrev matlisDualStableObj
     (M : FinitelyGeneratedInjectiveStableModule.{u, max u v} A) :
@@ -229,8 +236,8 @@ noncomputable abbrev matlisDualStableObj
     exact Module.finitePresentation_of_finite Aᵐᵒᵖ
       ((ModuleCat.matlisDual R E).obj (op M.obj.as))⟩
 
-/-- **Biduality modulo injectives**: the stable Matlis dual of `D M` is `M`, through evaluation
-`M ≅ D (D M)`. -/
+/-- *Biduality modulo injectives*: the stable Matlis dual of $`D M` is {lean}`M`, through evaluation
+$`M \cong D (D M)`. -/
 noncomputable def finiteStableMatlisDualOpObjIso
     (M : FinitelyGeneratedInjectiveStableModule.{u, max u v} A) :
     (finiteStableMatlisDualOp R A E).obj (op (matlisDualStableObj R E M)) ≅ M :=
@@ -247,15 +254,15 @@ theorem finiteStableMatlisDualOpObjIso_hom_hom
   (rfl)
 
 /-- Every finitely generated module is, modulo injectives, the dual of a finitely presented right
-module: `M ≅ D (D M)`. -/
+module: $`M \cong D (D M)`. -/
 theorem essSurj_finiteStableMatlisDualOp : (finiteStableMatlisDualOp R A E).EssSurj where
   mem_essImage M := ⟨op (matlisDualStableObj R E M), ⟨finiteStableMatlisDualOpObjIso hE M⟩⟩
 
 omit [IsNoetherianRing R] [Module.Finite R E] in
 variable (R E A) in
-/-- **The stable Matlis duality over an Artin algebra**: `D = Hom_R(-, E)` is an equivalence from
-the opposite of finitely presented right modules modulo projectives to finitely generated left
-modules modulo injectives. -/
+/-- *The stable Matlis duality over an Artin algebra*: $`D = \operatorname{Hom}_R(-, E)` is an
+equivalence from the opposite of finitely presented right modules modulo projectives to finitely
+generated left modules modulo injectives. -/
 @[expose] def finiteStableMatlisDualEquivalence :
     (FinitelyPresentedStableModule.{u, max u v} Aᵐᵒᵖ)ᵒᵖ ≌
       FinitelyGeneratedInjectiveStableModule.{u, max u v} A :=
@@ -271,8 +278,9 @@ theorem finiteStableMatlisDualEquivalence_functor :
     (finiteStableMatlisDualEquivalence R A E hE).functor = finiteStableMatlisDualOp R A E :=
   (rfl)
 
-/-- **The inverse of the stable Matlis duality is the Matlis dual of left modules.** The chosen
-quasi-inverse of `TauCeti.finiteStableMatlisDualEquivalence` sends `M` to the class of `D M`. -/
+/-- *The inverse of the stable Matlis duality is the Matlis dual of left modules.* The chosen
+quasi-inverse of {name}`TauCeti.finiteStableMatlisDualEquivalence` sends {lean}`M` to the class of
+$`D M`. -/
 noncomputable def finiteStableMatlisDualEquivalenceInverseObjIso
     (M : FinitelyGeneratedInjectiveStableModule.{u, max u v} A) :
     (finiteStableMatlisDualEquivalence R A E hE).inverse.obj M ≅ op (matlisDualStableObj R E M) :=
@@ -288,8 +296,9 @@ theorem finiteStableMatlisDualEquivalenceInverseObjIso_hom
         (finiteStableMatlisDualEquivalence R A E hE).unitIso.inv.app _ :=
   (rfl)
 
-/-- **The square of biduality modulo injectives**: for a representative `g₀` of `g : M ⟶ M'`, the
-stable Matlis dual of the class of `D g₀` corresponds to `g`. -/
+/-- *The square of biduality modulo injectives*: for a representative {lean}`g₀` of
+$`g : M \longrightarrow M'`, the stable Matlis dual of the class of $`D g_0` corresponds to
+{lean}`g`. -/
 theorem finiteStableMatlisDualOpObjIso_naturality
     {M M' : FinitelyGeneratedInjectiveStableModule.{u, max u v} A} (g : M ⟶ M')
     (g₀ : M.obj.as ⟶ M'.obj.as)
@@ -314,8 +323,8 @@ theorem finiteStableMatlisDualOpObjIso_naturality
   refine (Iso.eq_inv_comp _).mpr ((Category.assoc _ _ _).symm.trans ((Iso.comp_inv_eq _).mpr ?_))
   exact (ModuleCat.matlisDualEvalIso_hom_naturality hE g₀ _ _).symm
 
-/-- **Naturality of the inverse of the stable Matlis duality.** For a representative `g₀` of
-`g : M ⟶ M'`, the chosen quasi-inverse sends `g` to the class of `D g₀`. -/
+/-- *Naturality of the inverse of the stable Matlis duality.* For a representative {lean}`g₀` of
+$`g : M \longrightarrow M'`, the chosen quasi-inverse sends {lean}`g` to the class of $`D g_0`. -/
 theorem finiteStableMatlisDualEquivalenceInverseObjIso_naturality
     {M M' : FinitelyGeneratedInjectiveStableModule.{u, max u v} A} (g : M ⟶ M')
     (g₀ : M.obj.as ⟶ M'.obj.as)

@@ -15,52 +15,62 @@ import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.Algebra.Category.ModuleCat.Projective.Dimension
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Projective dimension under `Tor`-acyclic base change and homological epimorphisms
+# Projective dimension under $`\operatorname{Tor}`-acyclic base change and homological epimorphisms
 
-For a commutative `R`-algebra `S` and an `R`-module `M`, flat base change satisfies
-`pd_S (S ⊗[R] M) ≤ pd_R M` (`ModuleCat.projectiveDimension_tensorProduct_le`). Flatness of `S`
-over `R` is only used to keep projective presentations exact after tensoring with `S`, so for a
-fixed module `M` of projective dimension at most `d` it suffices that `Tor_{i+1}^R(M, S) = 0` for
-`i < d` (`ModuleCat.hasProjectiveDimensionLE_tensorProduct_of_isZero_Tor`): along a projective
-presentation `0 → K → P → M → 0`, vanishing of `Tor₁^R(M, S)` makes `0 → S ⊗[R] K → S ⊗[R] P →
-S ⊗[R] M → 0` exact, while vanishing of the higher `Tor` groups shifts to `K`.
+For a commutative $`R`-algebra $`S` and an $`R`-module $`M`, flat base change satisfies
+$`pd_S (S \otimes_{R} M) \le pd_R M`
+({name (scope := "TauCeti.RingTheory.Flat.ProjectiveDimension")}`ModuleCat.projectiveDimension_tensorProduct_le`).
+Flatness of $`S` over $`R` is only used to keep projective presentations exact after tensoring with
+$`S`, so for a fixed module $`M` of projective dimension at most $`d` it suffices that
+$`\operatorname{Tor}_{i+1}^R(M, S) = 0` for $`i < d`
+({forward}`ModuleCat.hasProjectiveDimensionLE_tensorProduct_of_isZero_Tor`): along a projective
+presentation $`0 \to K \to P \to M \to 0`, vanishing of $`\operatorname{Tor}_1^R(M, S)` makes
+$`0 \to S \otimes_{R} K \to S \otimes_{R} P \to S \otimes_{R} M \to 0` exact, while vanishing of the
+higher $`\operatorname{Tor}` groups shifts to $`K`.
 
-The `Tor`-vanishing hypothesis cannot be dropped in general: over `R = ℤ` and `S = ℤ ⧸ 4ℤ`, the
-module `M = ℤ ⧸ 2ℤ` has projective dimension `1` over `ℤ`, `Tor₁^ℤ(ℤ ⧸ 2ℤ, ℤ ⧸ 4ℤ) ≠ 0`, and
-`S ⊗[ℤ] M ≃ ℤ ⧸ 2ℤ` has infinite projective dimension over `ℤ ⧸ 4ℤ`.
+The $`\operatorname{Tor}`-vanishing hypothesis cannot be dropped in general: over $`R = \mathbb{Z}`
+and $`S = \mathbb{Z} / 4\mathbb{Z}`, the module $`M = \mathbb{Z} / 2\mathbb{Z}` has projective
+dimension $`1` over $`\mathbb{Z}`,
+$`\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z} / 2\mathbb{Z}, \mathbb{Z} / 4\mathbb{Z}) \ne 0`, and
+$`S \otimes_{\mathbb{Z}} M \simeq \mathbb{Z} / 2\mathbb{Z}` has infinite projective dimension over
+$`\mathbb{Z} / 4\mathbb{Z}`.
 
-Combining this base-change bound with the homological epimorphism criterion for `Tor`
-(`ModuleCat.isZero_Tor_succ_restrictScalars`) transports projective dimension bounds forward along
-any ring homomorphism `f : A →+* B` whose restriction of scalars is full, such as a surjection or a
-localization: if `Tor_{i+1}^A(B, B) = 0` for `i < d`, then every `B`-module `M` has
-`B ⊗[A] M ≃ M` and `Tor_{i+1}^A(M, B) = 0` for `i < d`, so `pd_B M ≤ pd_A M` when `pd_A M ≤ d`
-(`ModuleCat.hasProjectiveDimensionLE_of_restrictScalars`,
-`ModuleCat.projectiveDimension_le_restrictScalars`).
+Combining this base-change bound with the homological epimorphism criterion for
+$`\operatorname{Tor}` ({name}`ModuleCat.isZero_Tor_succ_restrictScalars`) transports projective
+dimension bounds forward along any ring homomorphism $`f` from $`A` to $`B` whose restriction of
+scalars is full, such as a surjection or a localization: if $`\operatorname{Tor}_{i+1}^A(B, B) = 0`
+for $`i < d`, then every $`B`-module $`M` has $`B \otimes_{A} M \simeq M` and
+$`\operatorname{Tor}_{i+1}^A(M, B) = 0` for $`i < d`, so $`pd_B M \le pd_A M` when $`pd_A M \le d`
+({forward}`ModuleCat.hasProjectiveDimensionLE_of_restrictScalars`,
+{forward}`ModuleCat.projectiveDimension_le_restrictScalars`).
 
 Dimension shifting along projective presentations in the first variable also shows that
-`Torᵢ^R(M, N) = 0` for `i > d` whenever `M` has projective dimension at most `d`
-(`ModuleCat.isZero_Tor_of_hasProjectiveDimensionLE`).
+$`\operatorname{Tor}_i^R(M, N) = 0` for $`i > d` whenever $`M` has projective dimension at most $`d`
+({forward}`ModuleCat.isZero_Tor_of_hasProjectiveDimensionLE`).
 
 ## Main results
 
-* `ModuleCat.isZero_Tor_of_hasProjectiveDimensionLE`: `Torᵢ^R(M, N)` vanishes for `i` above the
-  projective dimension of `M`.
-* `ModuleCat.hasProjectiveDimensionLE_tensorProduct_of_isZero_Tor`,
-  `ModuleCat.hasProjectiveDimensionLT_tensorProduct_of_isZero_Tor`,
-  `ModuleCat.projectiveDimension_tensorProduct_le_of_isZero_Tor`: `Tor`-acyclic base change does
-  not increase projective dimension.
-* `ModuleCat.hasProjectiveDimensionLT_of_restrictScalars`,
-  `ModuleCat.hasProjectiveDimensionLE_of_restrictScalars`,
-  `ModuleCat.projectiveDimension_le_restrictScalars`: projective dimension bounds descend from
-  restriction of scalars along a homological epimorphism of commutative rings.
+* {forward}`ModuleCat.isZero_Tor_of_hasProjectiveDimensionLE`: $`\operatorname{Tor}_i^R(M, N)`
+  vanishes for $`i` above the projective dimension of $`M`.
+* {forward}`ModuleCat.hasProjectiveDimensionLE_tensorProduct_of_isZero_Tor`,
+  {forward}`ModuleCat.hasProjectiveDimensionLT_tensorProduct_of_isZero_Tor`,
+  {forward}`ModuleCat.projectiveDimension_tensorProduct_le_of_isZero_Tor`:
+  $`\operatorname{Tor}`-acyclic base change does not increase projective dimension.
+* {forward}`ModuleCat.hasProjectiveDimensionLT_of_restrictScalars`,
+  {forward}`ModuleCat.hasProjectiveDimensionLE_of_restrictScalars`,
+  {forward}`ModuleCat.projectiveDimension_le_restrictScalars`: projective dimension bounds descend
+  from restriction of scalars along a homological epimorphism of commutative rings.
 
 ## References
 
 * W. Geigle and H. Lenzing, *Perpendicular categories with applications to representations and
   sheaves*, J. Algebra 144 (1991), Proposition 4.4.
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*,
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_,
   Invent. Math. 209 (2017), proof of Proposition 11.31.
 -/
 
@@ -77,8 +87,9 @@ section Tor
 
 variable {R : Type u} [CommRing R]
 
-/-- **`Tor` vanishes above the projective dimension.** If `M` has projective dimension at most
-`d`, then `Torᵢ^R(M, N) = 0` for every `i > d` and every module `N`. -/
+/-- *{name}`Tor` vanishes above the projective dimension.* If {lean}`M` has projective dimension at
+most {lean}`d`, then $`\operatorname{Tor}_i^R(M, N) = 0` for every $`i > d` and every module
+{lean}`N`. -/
 theorem isZero_Tor_of_hasProjectiveDimensionLE (M : Type u) [AddCommGroup M] [Module R M]
     (N : ModuleCat.{u} R) {d i : ℕ} (h : HasProjectiveDimensionLE (of R M) d) (hi : d < i) :
     IsZero (((Tor (ModuleCat.{u} R) i).obj (of R M)).obj N) := by
@@ -105,8 +116,8 @@ section TensorProduct
 
 variable {R : Type u} [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
 
-/-- For a surjection `f : P → M` with `Tor₁^R(M, S) = 0`, tensoring with `S` identifies
-`S ⊗[R] ker f` with `ker (1_S ⊗ f)` in `ModuleCat S`. -/
+/-- For a surjection $`f : P \to M` with $`\operatorname{Tor}_1^R(M, S) = 0`, tensoring with
+{lean}`S` identifies $`S \otimes_{R} \ker f` with $`\ker (1_S \otimes f)` in {lean}`ModuleCat S`. -/
 private noncomputable def tensorKerIsoOfIsZeroTorOne {P M : Type u} [AddCommGroup P] [Module R P]
     [AddCommGroup M] [Module R M] {f : P →ₗ[R] M} (hf : Function.Surjective f)
     (hTor : IsZero (((Tor (ModuleCat.{u} R) 1).obj (of R M)).obj (of R S))) :
@@ -129,9 +140,9 @@ private noncomputable def tensorKerIsoOfIsZeroTorOne {P M : Type u} [AddCommGrou
       hom_inv_id := hom_ext (LinearMap.ext e.symm_apply_apply)
       inv_hom_id := hom_ext (LinearMap.ext e.apply_symm_apply) }
 
-/-- **`Tor`-acyclic base change of projective dimension.** If `M` has projective dimension at most
-`d` over `R` and `Tor_{i+1}^R(M, S) = 0` for all `i < d`, then `S ⊗[R] M` has projective dimension
-at most `d` over `S`. -/
+/-- *{name}`Tor`-acyclic base change of projective dimension.* If {lean}`M` has projective dimension
+at most {lean}`d` over {lean}`R` and $`\operatorname{Tor}_{i+1}^R(M, S) = 0` for all $`i < d`, then
+$`S \otimes_{R} M` has projective dimension at most {lean}`d` over {lean}`S`. -/
 theorem hasProjectiveDimensionLE_tensorProduct_of_isZero_Tor (M : Type u) [AddCommGroup M]
     [Module R M] {d : ℕ} (h : HasProjectiveDimensionLE (of R M) d)
     (hTor : ∀ i < d, IsZero (((Tor (ModuleCat.{u} R) (i + 1)).obj (of R M)).obj (of R S))) :
@@ -156,9 +167,10 @@ theorem hasProjectiveDimensionLE_tensorProduct_of_isZero_Tor (M : Type u) [AddCo
     exact ((TensorProduct.AlgebraTensorModule.lTensor S S f).hasProjectiveDimensionLE_succ_iff_ker
       (LinearMap.lTensor_surjective S hf) d).mpr this
 
-/-- **`Tor`-acyclic base change of projective dimension (`<` form).** If `M` has projective
-dimension less than `n` over `R` and `Tor_{i+1}^R(M, S) = 0` whenever `i + 1 < n`, then `S ⊗[R] M`
-has projective dimension less than `n` over `S`. -/
+/-- *{name}`Tor`-acyclic base change of projective dimension ($`<` form).* If {lean}`M` has
+projective dimension less than {lean}`n` over {lean}`R` and $`\operatorname{Tor}_{i+1}^R(M, S) = 0`
+whenever $`i + 1 < n`, then $`S \otimes_{R} M` has projective dimension less than {lean}`n` over
+{lean}`S`. -/
 theorem hasProjectiveDimensionLT_tensorProduct_of_isZero_Tor (M : Type u) [AddCommGroup M]
     [Module R M] {n : ℕ} (h : HasProjectiveDimensionLT (of R M) n)
     (hTor : ∀ i, i + 1 < n →
@@ -172,7 +184,8 @@ theorem hasProjectiveDimensionLT_tensorProduct_of_isZero_Tor (M : Type u) [AddCo
     exact hasProjectiveDimensionLE_tensorProduct_of_isZero_Tor S M h
       fun i hi ↦ hTor i (Nat.succ_lt_succ hi)
 
-/-- If `Tor_{i+1}^R(M, S) = 0` for all `i`, then `pd_S (S ⊗[R] M) ≤ pd_R M`. -/
+/-- If $`\operatorname{Tor}_{i+1}^R(M, S) = 0` for all $`i`, then
+$`pd_S (S \otimes_{R} M) \le pd_R M`. -/
 theorem projectiveDimension_tensorProduct_le_of_isZero_Tor (M : Type u) [AddCommGroup M]
     [Module R M]
     (hTor : ∀ i, IsZero (((Tor (ModuleCat.{u} R) (i + 1)).obj (of R M)).obj (of R S))) :
@@ -186,11 +199,11 @@ section RestrictScalars
 
 variable {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B) [(restrictScalars.{u} f).Full]
 
-/-- **Projective dimension along a homological epimorphism (`<` form).** Let `f : A →+* B` be a
+/-- *Projective dimension along a homological epimorphism ($`<` form).* Let {lean}`f : A →+* B` be a
 ring homomorphism whose restriction of scalars is full, for instance a surjective homomorphism or a
-localization. If `M` has projective dimension less than `n` as an `A`-module and
-`Tor_{i+1}^A(B, B) = 0` whenever `i + 1 < n`, then `M` has projective dimension less than `n` as a
-`B`-module. -/
+localization. If {lean}`M` has projective dimension less than {lean}`n` as an {lean}`A`-module and
+$`\operatorname{Tor}_{i+1}^A(B, B) = 0` whenever $`i + 1 < n`, then {lean}`M` has projective
+dimension less than {lean}`n` as a {lean}`B`-module. -/
 theorem hasProjectiveDimensionLT_of_restrictScalars (M : ModuleCat.{u} B) {n : ℕ}
     (h : HasProjectiveDimensionLT ((restrictScalars f).obj M) n)
     (hTor : ∀ i, i + 1 < n → IsZero (((Tor (ModuleCat.{u} A) (i + 1)).obj
@@ -209,10 +222,10 @@ theorem hasProjectiveDimensionLT_of_restrictScalars (M : ModuleCat.{u} B) {n : �
       asIso ((extendRestrictScalarsAdj f).counit.app M)) n
     (hasProjectiveDimensionLT_tensorProduct_of_isZero_Tor B N h hTorN)
 
-/-- **Projective dimension along a homological epimorphism.** Let `f : A →+* B` be a ring
-homomorphism whose restriction of scalars is full. If `M` has projective dimension at most `d` as
-an `A`-module and `Tor_{i+1}^A(B, B) = 0` for all `i < d`, then `M` has projective dimension at
-most `d` as a `B`-module. -/
+/-- *Projective dimension along a homological epimorphism.* Let {lean}`f : A →+* B` be a ring
+homomorphism whose restriction of scalars is full. If {lean}`M` has projective dimension at most
+{lean}`d` as an {lean}`A`-module and $`\operatorname{Tor}_{i+1}^A(B, B) = 0` for all $`i < d`, then
+{lean}`M` has projective dimension at most {lean}`d` as a {lean}`B`-module. -/
 theorem hasProjectiveDimensionLE_of_restrictScalars (M : ModuleCat.{u} B) {d : ℕ}
     (h : HasProjectiveDimensionLE ((restrictScalars f).obj M) d)
     (hTor : ∀ i < d, IsZero (((Tor (ModuleCat.{u} A) (i + 1)).obj
@@ -220,8 +233,9 @@ theorem hasProjectiveDimensionLE_of_restrictScalars (M : ModuleCat.{u} B) {d : �
     HasProjectiveDimensionLE M d :=
   hasProjectiveDimensionLT_of_restrictScalars f M h fun i hi ↦ hTor i (Nat.lt_of_succ_lt_succ hi)
 
-/-- Along a homological epimorphism `f : A →+* B`, meaning `(restrictScalars f).Full` and
-`Tor_{i+1}^A(B, B) = 0` for all `i`, every `B`-module `M` satisfies `pd_B M ≤ pd_A M`. -/
+/-- Along a homological epimorphism {lean}`f : A →+* B`, meaning {lean}`(restrictScalars f).Full`
+and $`\operatorname{Tor}_{i+1}^A(B, B) = 0` for all $`i`, every {lean}`B`-module {lean}`M` satisfies
+$`pd_B M \le pd_A M`. -/
 theorem projectiveDimension_le_restrictScalars (M : ModuleCat.{u} B)
     (hTor : ∀ i, IsZero (((Tor (ModuleCat.{u} A) (i + 1)).obj
       ((restrictScalars f).obj (of B B))).obj ((restrictScalars f).obj (of B B)))) :

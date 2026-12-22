@@ -9,13 +9,15 @@ public import TauCeti.Algebra.Category.ModuleCat.Presheaf.ExteriorPower.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Stalk
 
+set_option doc.verso true
+
 /-!
 # Stalks of exterior powers of sheaves of modules
 
 The stalk of a sheaf exterior power is the exterior power of the stalk over the ring stalk.
 The equivalence is natural in the module sheaf and sends the germ of a sheafified wedge to the
 wedge of the germs of its factors.
-It combines `PresheafOfModules.exteriorPowerStalkEquiv` with invariance under sheafification.
+It combines {name}`PresheafOfModules.exteriorPowerStalkEquiv` with invariance under sheafification.
 
 ## References
 
@@ -36,8 +38,8 @@ namespace SheafOfModules
 variable {X : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
   (M : SheafOfModules.{u} (ringCatSheaf R)) (x : X) (n : ℕ)
 
-/-- The stalk of the `n`-th exterior power of a sheaf of modules is canonically the
-`n`-th exterior power of its stalk. -/
+/-- The stalk of the {lean}`n`-th exterior power of a sheaf of modules is canonically the
+{lean}`n`-th exterior power of its stalk. -/
 def exteriorPowerStalkEquiv :
     ↑(stalk ((exteriorPower R n).obj M).val.presheaf x) ≃ₗ[↑(stalk R.obj x)]
       ⋀[↑(stalk R.obj x)]^n ↑(stalk M.val.presheaf x) :=

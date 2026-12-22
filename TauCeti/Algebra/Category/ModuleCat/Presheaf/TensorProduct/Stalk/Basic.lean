@@ -8,20 +8,25 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Stalk
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import Mathlib.LinearAlgebra.TensorProduct.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of sectionwise tensor products of presheaves of modules
 
-For presheaves of modules `M`, `N` over a presheaf of commutative rings on a topological space,
+For presheaves of modules $`M`, $`N` over a presheaf of commutative rings on a topological space,
 this file constructs the canonical linear map from the stalk of their sectionwise tensor product
-(Mathlib's `PresheafOfModulesOfCommRing.Monoidal.tensorObj`) to the tensor product of their
+(Mathlib's {name}`PresheafOfModulesOfCommRing.Monoidal.tensorObj`) to the tensor product of their
 stalks over the ring stalk, and computes its values on germs of pure tensors.
 The comparison is not asserted to be invertible.
 
 ## Main declarations
 
-* `PresheafOfModules.tensorStalkComparison`: the comparison as a linear map over the ring stalk;
-* `PresheafOfModules.tensorStalkComparison_germ_tmul`: its value on the germ of a pure tensor.
+* {forward}`PresheafOfModules.tensorStalkComparison`: the comparison as a linear map over the ring
+  stalk;
+* {forward}`PresheafOfModules.tensorStalkComparison_germ_tmul`: its value on the germ of a pure
+  tensor.
 -/
 
 public section

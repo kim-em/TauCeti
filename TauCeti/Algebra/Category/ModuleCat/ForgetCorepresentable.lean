@@ -9,29 +9,34 @@ public import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import Mathlib.Algebra.Module.Shrink
 public import Mathlib.CategoryTheory.Limits.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The forgetful functor on modules is corepresentable
 
-For a ring `R` that is `v`-small, the forgetful functor `ModuleCat.{v} R ⥤ Type v` is
-corepresented by `R` itself, shrunk to `Type v`: a linear map out of `R` is determined by the
-image of `1`. This is the module analogue of Mathlib's
-`AddCommGrpCat.forget_isCorepresentable`.
+For a ring $`R` that is $`v`-small, the forgetful functor
+$`\operatorname{ModuleCat}_{v}(R) \to \operatorname{Type}_{v}` is corepresented by $`R` itself,
+shrunk to {forward_lean}`Type v`: a linear map out of $`R` is determined by the image of $`1`. This
+is the module analogue of Mathlib's
+{name (scope := "Mathlib.Algebra.Category.Grp.ForgetCorepresentable")}`AddCommGrpCat.forget_isCorepresentable`.
 
 Since corepresentable functors preserve all limits that exist, of any size
-(`CategoryTheory.Functor.IsCorepresentable`), the forgetful functor on `R`-modules preserves
+({name}`CategoryTheory.Functor.IsCorepresentable`), the forgetful functor on $`R`-modules preserves
 limits indexed by large categories as well. For instance, it preserves the limits expressing the
-sheaf condition on a large site such as the small étale site of a scheme, so a sheaf of
-`R`-modules there has an underlying sheaf of sets
-(`CategoryTheory.GrothendieckTopology.HasSheafCompose`).
-Mathlib's `ModuleCat.forget_preservesLimitsOfSize` only covers limits whose index category is
-no larger than the universe of the modules.
+sheaf condition on a large site such as the small étale site of a scheme, so a sheaf of $`R`-modules
+there has an underlying sheaf of sets
+({name (scope := "Mathlib.CategoryTheory.Sites.Whiskering")}`CategoryTheory.GrothendieckTopology.HasSheafCompose`).
+Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Limits")}`ModuleCat.forget_preservesLimitsOfSize`
+only covers limits whose index category is no larger than the universe of the modules.
 
 Evaluation at the shrunk unit is also an additive natural isomorphism
-(`TauCeti.moduleCatPreadditiveCoyonedaShrinkRingIso`). When the universes agree, it gives
+({forward}`TauCeti.moduleCatPreadditiveCoyonedaShrinkRingIso`). When the universes agree, it gives
 evaluation at one as an isomorphism to the underlying abelian-group functor
-(`TauCeti.moduleCatPreadditiveCoyonedaRingIso`). Its inverse sends an element `m` to the map
-`r ↦ r • m`.
+({forward}`TauCeti.moduleCatPreadditiveCoyonedaRingIso`). Its inverse sends an element $`m` to the
+map $`r \mapsto r \cdot m`.
 -/
 
 public section
@@ -44,26 +49,27 @@ namespace ModuleCat
 
 variable (R : Type u) [Ring R] [Small.{v} R]
 
-/-- A linear map out of `R`, shrunk to `Type v`, is determined by the image of `1`. -/
+/-- A linear map out of {lean}`R`, shrunk to {lean}`Type v`, is determined by the image of $`1`. -/
 noncomputable def shrinkHomEquiv (M : ModuleCat.{v} R) : (of R (Shrink.{v} R) ⟶ M) ≃ M :=
   homEquiv.trans <| ((Shrink.linearEquiv R R).congrLeft M ℕ).toEquiv.trans
     (LinearMap.ringLmapEquivSelf R ℕ M).toEquiv
 
-/-- `shrinkHomEquiv` evaluates a linear map at the shrunk unit. -/
+/-- {name}`shrinkHomEquiv` evaluates a linear map at the shrunk unit. -/
 @[simp]
 lemma shrinkHomEquiv_apply (M : ModuleCat.{v} R) (f : of R (Shrink.{v} R) ⟶ M) :
     shrinkHomEquiv R M f = f (equivShrink R 1) := by
   simp [shrinkHomEquiv, homEquiv]
 
-/-- The inverse of `shrinkHomEquiv` sends `m` to the linear map `r ↦ r • m`. -/
+/-- The inverse of {name}`shrinkHomEquiv` sends {lean}`m` to the linear map $`r \mapsto r \cdot m`.
+-/
 @[simp]
 lemma shrinkHomEquiv_symm_apply (M : ModuleCat.{v} R) (m : M) :
     (shrinkHomEquiv R M).symm m =
       ofHom ((LinearMap.toSpanSingleton R M m).comp (Shrink.linearEquiv R R).toLinearMap) := by
   ext; simp [shrinkHomEquiv, homEquiv]
 
-/-- The forgetful functor `ModuleCat.{v} R ⥤ Type v` is corepresented by `R`, shrunk to
-`Type v`. -/
+/-- The forgetful functor {lean}`ModuleCat.{v} R ⥤ Type v` is corepresented by {lean}`R`, shrunk to
+{lean}`Type v`. -/
 noncomputable def coyonedaObjIsoForget :
     coyoneda.obj (op (of R (Shrink.{v} R))) ≅ forget (ModuleCat.{v} R) :=
   NatIso.ofComponents fun M ↦ (shrinkHomEquiv R M).toIso
@@ -128,7 +134,7 @@ end ModuleCat
 
 namespace TauCeti
 
-/-- Evaluation at `1` identifies additive Hom from the regular module with the underlying
+/-- Evaluation at $`1` identifies additive Hom from the regular module with the underlying
 abelian-group functor, by transporting the comparison for the shrunk regular module. -/
 noncomputable def moduleCatPreadditiveCoyonedaRingIso (R : Type u) [Ring R] :
     preadditiveCoyoneda.obj (op (ModuleCat.of R R)) ≅
@@ -141,7 +147,7 @@ end TauCeti
 
 namespace ModuleCat
 
-/-- The additive Hom comparison for the regular module is evaluation at `1`. -/
+/-- The additive Hom comparison for the regular module is evaluation at $`1`. -/
 @[simp]
 lemma moduleCatPreadditiveCoyonedaRingIso_hom_app_apply {R : Type u} [Ring R]
     (M : ModuleCat.{u} R) (f : of R R ⟶ M) :
@@ -154,7 +160,7 @@ lemma moduleCatPreadditiveCoyonedaRingIso_hom_app_apply {R : Type u} [Ring R]
     change shrinkHomEquiv R M ((Shrink.linearEquiv R R).toModuleIso.hom ≫ f) = _
     simp [shrinkHomEquiv_apply])
 
-/-- The inverse additive Hom comparison sends an element to the map taking `1` to it. -/
+/-- The inverse additive Hom comparison sends an element to the map taking $`1` to it. -/
 @[simp]
 lemma moduleCatPreadditiveCoyonedaRingIso_inv_app_apply {R : Type u} [Ring R]
     (M : ModuleCat.{u} R) (m : M) :

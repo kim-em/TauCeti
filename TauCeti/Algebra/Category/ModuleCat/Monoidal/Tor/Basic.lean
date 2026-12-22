@@ -29,65 +29,80 @@ import TauCeti.CategoryTheory.Monoidal.Tor.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.LinearAlgebra.End.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Tor` of modules: flatness, short exact sequences and locally nilpotent endomorphisms
+# $`\operatorname{Tor}` of modules: flatness, short exact sequences and locally nilpotent
+endomorphisms
 
-Let `A` be a commutative ring and `φ i` a family of endomorphisms of an `A`-module `Y` that is
-locally nilpotent: every element of `Y` is killed by all sufficiently long composites of the maps
-`φ i`, which is to say `⨆ d, Module.End.wordKer (fun i ↦ (φ i).hom) d = ⊤`. Then for every
-`A`-module `N` and every `n`, the induced family of endomorphisms of Mathlib's
-`Tor'ₙ^A(N, Y)`, the derived functor of the tensor product in its first variable, is again
-locally nilpotent (`CategoryTheory.iSup_wordKer_Tor'_map_eq_top`).
+Let $`A` be a commutative ring and $`\varphi i` a family of endomorphisms of an $`A`-module $`Y`
+that is locally nilpotent: every element of $`Y` is killed by all sufficiently long composites of
+the maps $`\varphi i`, which is to say
+$`\sup_d \operatorname{wordKer}(i \mapsto \varphi i, d) = \top`. Then for every $`A`-module $`N` and
+every $`n`, the induced family of endomorphisms of Mathlib's $`\operatorname{Tor}'^{A}_n(N, Y)`, the
+derived functor of the tensor product in its first variable, is again locally nilpotent
+({forward}`CategoryTheory.iSup_wordKer_Tor'_map_eq_top`).
 
-Indeed `Tor'ₙ^A(N, Y)` is the homology of `P ⊗ Y` for a projective resolution `P` of `N`, with
-the maps `φ i` acting through the second factor. Local nilpotence passes to tensor products
-(`Module.End.iSup_wordKer_lTensor_eq_top`) and from a complex to its homology
-(`HomologicalComplex.iSup_wordKer_homologyMap_eq_top`).
+Indeed $`\operatorname{Tor}'^{A}_n(N, Y)` is the homology of $`P \otimes Y` for a projective
+resolution $`P` of $`N`, with the maps $`\varphi i` acting through the second factor. Local
+nilpotence passes to tensor products ({name}`Module.End.iSup_wordKer_lTensor_eq_top`) and from a
+complex to its homology ({name}`HomologicalComplex.iSup_wordKer_homologyMap_eq_top`).
 
-A typical family is that of operators lowering a grading of `Y` by `ℕ`, such as the
-divided-difference operators on a polynomial ring. This is how the divided-difference argument
-for the invariants of a reflection group reaches `Tor'` without a grading on `Tor'` itself.
+A typical family is that of operators lowering a grading of $`Y` by $`\mathbb{N}`, such as the
+divided-difference operators on a polynomial ring. This is how the divided-difference argument for
+the invariants of a reflection group reaches $`\operatorname{Tor}'` without a grading on
+$`\operatorname{Tor}'` itself.
 
-The vanishing of `Tor'₁^A(N, M)` for all `N` implies that `M` is flat
-(`ModuleCat.flat_of_isZero_Tor'_one`). It suffices to apply this vanishing to `N = A ⧸ I`:
-a projective resolution of `I`, augmented by its inclusion into `A`, computes this `Tor'₁`
-and detects injectivity of `I ⊗ M → A ⊗ M`.
+The vanishing of $`\operatorname{Tor}'^{A}_1(N, M)` for all $`N` implies that $`M` is flat
+({forward}`ModuleCat.flat_of_isZero_Tor'_one`). It suffices to apply this vanishing to $`N = A / I`:
+a projective resolution of $`I`, augmented by its inclusion into $`A`, computes this
+$`\operatorname{Tor}'_1` and detects injectivity of $`I \otimes M \to A \otimes M`.
 
-Mathlib's `Tor`, which derives the second variable, is computed by `X ⊗ P` for a projective
-resolution `P` of `M`. The terms of `P` are flat, so a short exact sequence
-`0 → X₁ → X₂ → X₃ → 0` gives a short exact sequence of complexes `Xᵢ ⊗ P`, and its long exact
-homology sequence relates the groups `Torₙ(Xᵢ, M)`. We record the vanishing statements it gives:
-`Torₙ(X₁, M)` vanishes with `Torₙ₊₁(X₃, M)` and `Torₙ(X₂, M)`
-(`CategoryTheory.ShortComplex.ShortExact.isZero_Tor_X₁`), `Torₙ(X₂, M)` vanishes with `Torₙ(X₁, M)`
-and `Torₙ(X₃, M)` (`CategoryTheory.ShortComplex.ShortExact.isZero_Tor_X₂`), in particular
-`Torₙ(X × Y, M)` vanishes with `Torₙ(X, M)` and `Torₙ(Y, M)` (`ModuleCat.isZero_Tor_prod`),
-`Torₙ₊₁(X₃, M)` vanishes with `Torₙ₊₁(X₂, M)` and `Torₙ(X₁, M)`
-(`CategoryTheory.ShortComplex.ShortExact.isZero_Tor_succ_X₃`), `Tor₁(X₃, M)` vanishes with
-`Tor₁(X₂, M)` when `X₁ ⊗ M → X₂ ⊗ M` is injective
-(`CategoryTheory.ShortComplex.ShortExact.isZero_Tor_one_X₃`), and conversely the vanishing of
-`Tor₁(X₃, M)` makes `X₁ ⊗ M → X₂ ⊗ M` injective
-(`CategoryTheory.ShortComplex.ShortExact.rTensor_injective_of_isZero_Tor_one`). Flat modules have
-vanishing higher `Tor` (`ModuleCat.isZero_Tor_succ_of_flat`), and `Torₙ₊₁(X ⧸ N, M)` vanishes when
-`N` is a directed union of submodules `Nᵢ` with `Torₙ₊₁(X ⧸ Nᵢ, M) = 0`
-(`ModuleCat.isZero_Tor_succ_quotient_iSup`), since an element of `N ⊗ P` already comes from a
-finitely generated submodule of `N`.
+Mathlib's $`\operatorname{Tor}`, which derives the second variable, is computed by $`X \otimes P`
+for a projective resolution $`P` of $`M`. The terms of $`P` are flat, so a short exact sequence
+$`0 \to X_1 \to X_2 \to X_3 \to 0` gives a short exact sequence of complexes $`X_i \otimes P`, and
+its long exact homology sequence relates the groups $`\operatorname{Tor}_n(X_i, M)`. We record the
+vanishing statements it gives: $`\operatorname{Tor}_n(X_1, M)` vanishes with
+$`\operatorname{Tor}_{n+1}(X_3, M)` and $`\operatorname{Tor}_n(X_2, M)`
+({forward}`CategoryTheory.ShortComplex.ShortExact.isZero_Tor_X₁`), $`\operatorname{Tor}_n(X_2, M)`
+vanishes with $`\operatorname{Tor}_n(X_1, M)` and $`\operatorname{Tor}_n(X_3, M)`
+({forward}`CategoryTheory.ShortComplex.ShortExact.isZero_Tor_X₂`), in particular
+$`\operatorname{Tor}_n(X \times Y, M)` vanishes with $`\operatorname{Tor}_n(X, M)` and
+$`\operatorname{Tor}_n(Y, M)` ({forward}`ModuleCat.isZero_Tor_prod`),
+$`\operatorname{Tor}_{n+1}(X_3, M)` vanishes with $`\operatorname{Tor}_{n+1}(X_2, M)` and
+$`\operatorname{Tor}_n(X_1, M)`
+({forward}`CategoryTheory.ShortComplex.ShortExact.isZero_Tor_succ_X₃`),
+$`\operatorname{Tor}_1(X_3, M)` vanishes with $`\operatorname{Tor}_1(X_2, M)` when
+$`X_1 \otimes M \to X_2 \otimes M` is injective
+({forward}`CategoryTheory.ShortComplex.ShortExact.isZero_Tor_one_X₃`), and conversely the vanishing
+of $`\operatorname{Tor}_1(X_3, M)` makes $`X_1 \otimes M \to X_2 \otimes M` injective
+({forward}`CategoryTheory.ShortComplex.ShortExact.rTensor_injective_of_isZero_Tor_one`). Flat
+modules have vanishing higher $`\operatorname{Tor}` ({forward}`ModuleCat.isZero_Tor_succ_of_flat`),
+and $`\operatorname{Tor}_{n+1}(X / N, M)` vanishes when $`N` is a directed union of submodules
+$`N_i` with $`\operatorname{Tor}_{n+1}(X / N_i, M) = 0`
+({forward}`ModuleCat.isZero_Tor_succ_quotient_iSup`), since an element of $`N \otimes P` already
+comes from a finitely generated submodule of $`N`.
 
-`Tor` vanishing is invariant under flat base change: for a flat ring homomorphism `f : A →+* B`,
-a `B`-module `M` and an `A`-module `N`, `Torₙ^A(M, N)` vanishes exactly when
-`Torₙ^B(M, B ⊗[A] N)` does (`ModuleCat.isZero_Tor_restrictScalars_iff`). Extension of scalars
-along `f` carries a projective resolution of `N` to one of `B ⊗[A] N`, and
-`M ⊗[B] (B ⊗[A] -) ≅ M ⊗[A] -` (`ModuleCat.extendScalarsCompTensorLeftIso`). Along a ring
-homomorphism `f : A →+* B` whose restriction of scalars is full, such as a surjection or a
-localization, the vanishing of `Tor_{k+1}^A(B, B)` for `k ≤ n` implies the vanishing of
-`Tor_{n+1}^A(M, B)` for every `B`-module `M` (`ModuleCat.isZero_Tor_succ_restrictScalars`), by
-dimension shifting along projective presentations over `B`.
+$`\operatorname{Tor}` vanishing is invariant under flat base change: for a flat ring homomorphism
+$`f \colon A \to B`, a $`B`-module $`M` and an $`A`-module $`N`, $`\operatorname{Tor}_n^A(M, N)`
+vanishes exactly when $`\operatorname{Tor}_n^B(M, B \otimes_{A} N)` does
+({forward}`ModuleCat.isZero_Tor_restrictScalars_iff`). Extension of scalars along $`f` carries a
+projective resolution of $`N` to one of $`B \otimes_{A} N`, and
+$`M \otimes_{B} (B \otimes_{A} -) \cong M \otimes_{A} -`
+({name}`ModuleCat.extendScalarsCompTensorLeftIso`). Along a ring homomorphism $`f \colon A \to B`
+whose restriction of scalars is full, such as a surjection or a localization, the vanishing of
+$`\operatorname{Tor}_{k+1}^A(B, B)` for $`k \le n` implies the vanishing of
+$`\operatorname{Tor}_{n+1}^A(M, B)` for every $`B`-module $`M`
+({forward}`ModuleCat.isZero_Tor_succ_restrictScalars`), by dimension shifting along projective
+presentations over $`B`.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Section 2.4, for left derived functors
-  computed from a projective resolution, and Section 3.2 for `Tor` and flatness.
+  computed from a projective resolution, and Section 3.2 for $`\operatorname{Tor}` and flatness.
 -/
 
 public section
@@ -100,10 +115,10 @@ universe u
 
 variable {A : Type u} [CommRing A]
 
-/-- **`Tor'` preserves local nilpotence in its underived variable.** If every element of an
-`A`-module `Y` is killed by all sufficiently long composites of the endomorphisms `φ i`, then every
-element of `Tor'ₙ^A(N, Y)` is killed by all sufficiently long composites of the induced
-endomorphisms. -/
+/-- *{name}`Tor'` preserves local nilpotence in its underived variable.* If every element of an
+{lean}`A`-module {lean}`Y` is killed by all sufficiently long composites of the endomorphisms
+$`\varphi i`, then every element of $`\operatorname{Tor}'^{A}_n(N, Y)` is killed by all sufficiently
+long composites of the induced endomorphisms. -/
 theorem iSup_wordKer_Tor'_map_eq_top (N : ModuleCat.{u} A) {Y : ModuleCat.{u} A} {ι : Type*}
     (φ : ι → (Y ⟶ Y)) (h : ⨆ d, Module.End.wordKer (fun i ↦ (φ i).hom) d = ⊤) (n : ℕ) :
     ⨆ d, Module.End.wordKer (fun i ↦ (((Tor' (ModuleCat.{u} A) n).obj N).map (φ i)).hom) d =
@@ -139,7 +154,7 @@ universe u
 
 variable {A : Type u} [CommRing A]
 
-/-- A module is flat if its first `Tor'` with every module vanishes. -/
+/-- A module is flat if its first {name}`Tor'` with every module vanishes. -/
 theorem flat_of_isZero_Tor'_one (M : ModuleCat.{u} A)
     (h : ∀ N : ModuleCat.{u} A, IsZero (((Tor' (ModuleCat.{u} A) 1).obj N).obj M)) :
     Module.Flat A M := by
@@ -181,7 +196,7 @@ theorem flat_of_isZero_Tor'_one (M : ModuleCat.{u} A)
 
 end ModuleCat
 
-/-! ### `Tor` along short exact sequences in the first variable -/
+/-! ### $`\operatorname{Tor}` along short exact sequences in the first variable -/
 
 namespace ModuleCat
 
@@ -192,7 +207,8 @@ universe u
 
 variable {A : Type u} [CommRing A] {M : ModuleCat.{u} A}
 
-/-- The complex `X ⊗ P` for a projective resolution `P` of `M`; its homology is `Tor(X, M)`. -/
+/-- The complex $`X \otimes P` for a projective resolution {lean}`P` of {lean}`M`; its homology is
+$`\operatorname{Tor}(X, M)`. -/
 private abbrev tensorResolution (P : ProjectiveResolution M) (X : ModuleCat.{u} A) :
     ChainComplex (ModuleCat.{u} A) ℕ :=
   (((tensoringLeft _).obj X).mapHomologicalComplex _).obj P.complex
@@ -224,7 +240,8 @@ private lemma shortExact_tensorResolutionShortComplex (P : ProjectiveResolution 
   · rw [ModuleCat.epi_iff_surjective]
     exact LinearMap.rTensor_surjective _ ((ModuleCat.epi_iff_surjective _).1 hS.epi_g)
 
-/-- `Tor_{n+1}(X, M)` vanishes exactly when `X ⊗ P` is exact in degree `n + 1`. -/
+/-- $`\operatorname{Tor}_{n+1}(X, M)` vanishes exactly when $`X \otimes P` is exact in degree
+$`n + 1`. -/
 private lemma isZero_Tor_succ_iff (P : ProjectiveResolution M) (X : ModuleCat.{u} A) (n : ℕ) :
     IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj X).obj M) ↔
       ∀ y : (X ⊗ P.complex.X (n + 1) : ModuleCat.{u} A),
@@ -240,14 +257,15 @@ private lemma isZero_Tor_succ_iff (P : ProjectiveResolution M) (X : ModuleCat.{u
     Functor.mapHomologicalComplex_obj_d, curriedTensor_obj_obj, curriedTensor_obj_map,
     hom_whiskerLeft]
 
-/-- **Flat modules are `Tor`-acyclic.** If `X` is flat, then `Tor_{n+1}(X, M) = 0` for every
-module `M`. -/
+/-- *Flat modules are {name}`Tor`-acyclic.* If {lean}`X` is flat, then
+$`\operatorname{Tor}_{n+1}(X, M) = 0` for every module {lean}`M`. -/
 theorem isZero_Tor_succ_of_flat (X M : ModuleCat.{u} A) [Module.Flat A X] (n : ℕ) :
     IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj X).obj M) :=
   Functor.isZero_leftDerived_succ ((tensoringLeft _).obj X) M n
 
-/-- **`Tor` of a quotient by a directed union.** If `N` is a directed family of submodules of `X`
-and `Tor_{n+1}(X ⧸ N i, M)` vanishes for every `i`, then `Tor_{n+1}(X ⧸ ⨆ i, N i, M)` vanishes. -/
+/-- *{name}`Tor` of a quotient by a directed union.* If {lean}`N` is a directed family of submodules
+of {lean}`X` and $`\operatorname{Tor}_{n+1}(X / N i, M)` vanishes for every $`i`, then
+$`\operatorname{Tor}_{n+1}(X / \sup_i N i, M)` vanishes. -/
 theorem isZero_Tor_succ_quotient_iSup {X : ModuleCat.{u} A} {ι : Type*} [Nonempty ι]
     {N : ι → Submodule A X} (hN : Directed (· ≤ ·) N) (n : ℕ)
     (h : ∀ i, IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj (of A (X ⧸ N i))).obj M)) :
@@ -292,9 +310,9 @@ variable {A : Type u} [CommRing A] {S : ShortComplex (ModuleCat.{u} A)} (hS : S.
 
 include hS
 
-/-- **Dimension shifting to the kernel for `Tor` in the first variable**: for a short exact
-sequence `0 → X₁ → X₂ → X₃ → 0`, if `Tor_{n+1}(X₃, M)` and `Tor_n(X₂, M)` vanish then so does
-`Tor_n(X₁, M)`. -/
+/-- *Dimension shifting to the kernel for {name}`Tor` in the first variable*: for a short exact
+sequence $`0 \to X_1 \to X_2 \to X_3 \to 0`, if $`\operatorname{Tor}_{n+1}(X_3, M)` and
+$`\operatorname{Tor}_n(X_2, M)` vanish then so does $`\operatorname{Tor}_n(X_1, M)`. -/
 theorem isZero_Tor_X₁ {n : ℕ}
     (h₃ : IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj S.X₃).obj M))
     (h₂ : IsZero (((Tor (ModuleCat.{u} A) n).obj S.X₂).obj M)) :
@@ -304,8 +322,9 @@ theorem isZero_Tor_X₁ {n : ℕ}
   rw [isZero_Tor_iff P] at h₃ h₂ ⊢
   exact (hT.homology_exact₁ (n + 1) n rfl).isZero_X₂ (h₃.eq_of_src _ _) (h₂.eq_of_tgt _ _)
 
-/-- **`Tor` is half exact in the first variable**: for a short exact sequence
-`0 → X₁ → X₂ → X₃ → 0`, if `Tor_n(X₁, M)` and `Tor_n(X₃, M)` vanish then so does `Tor_n(X₂, M)`. -/
+/-- *{name}`Tor` is half exact in the first variable*: for a short exact sequence
+$`0 \to X_1 \to X_2 \to X_3 \to 0`, if $`\operatorname{Tor}_n(X_1, M)` and
+$`\operatorname{Tor}_n(X_3, M)` vanish then so does $`\operatorname{Tor}_n(X_2, M)`. -/
 theorem isZero_Tor_X₂ {n : ℕ} (h₁ : IsZero (((Tor (ModuleCat.{u} A) n).obj S.X₁).obj M))
     (h₃ : IsZero (((Tor (ModuleCat.{u} A) n).obj S.X₃).obj M)) :
     IsZero (((Tor (ModuleCat.{u} A) n).obj S.X₂).obj M) := by
@@ -314,9 +333,9 @@ theorem isZero_Tor_X₂ {n : ℕ} (h₁ : IsZero (((Tor (ModuleCat.{u} A) n).obj
   rw [isZero_Tor_iff P] at h₁ h₃ ⊢
   exact (hT.homology_exact₂ n).isZero_X₂ (h₁.eq_of_src _ _) (h₃.eq_of_tgt _ _)
 
-/-- **Dimension shifting for `Tor` in the first variable**: for a short exact sequence
-`0 → X₁ → X₂ → X₃ → 0`, if `Tor_{n+1}(X₂, M)` and `Tor_n(X₁, M)` vanish then so does
-`Tor_{n+1}(X₃, M)`. -/
+/-- *Dimension shifting for {name}`Tor` in the first variable*: for a short exact sequence
+$`0 \to X_1 \to X_2 \to X_3 \to 0`, if $`\operatorname{Tor}_{n+1}(X_2, M)` and
+$`\operatorname{Tor}_n(X_1, M)` vanish then so does $`\operatorname{Tor}_{n+1}(X_3, M)`. -/
 theorem isZero_Tor_succ_X₃ {n : ℕ}
     (h₂ : IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj S.X₂).obj M))
     (h₁ : IsZero (((Tor (ModuleCat.{u} A) n).obj S.X₁).obj M)) :
@@ -327,9 +346,10 @@ theorem isZero_Tor_succ_X₃ {n : ℕ}
   exact (hT.homology_exact₃ (n + 1) n rfl).isZero_X₂ (h₂.eq_of_src _ _) (h₁.eq_of_tgt _ _)
 
 omit hS in
-/-- In degree zero, the homology of `X ⊗ P` is isomorphic to `X ⊗ M` through
-`fromLeftDerivedZero'`, so `H₀(S.f ⊗ P)` is a monomorphism precisely when `S.f ⊗ M` is
-injective. -/
+/-- In degree zero, the homology of $`X \otimes P` is isomorphic to $`X \otimes M` through
+{name (full := CategoryTheory.ProjectiveResolution.fromLeftDerivedZero')}`fromLeftDerivedZero'`, so
+the map $`H_0(f \otimes P)` induced by {lean}`S.f` is a monomorphism precisely when
+{lean}`S.f.hom.rTensor M` is injective. -/
 private lemma mono_homologyMap_zero_iff (P : ProjectiveResolution M) :
     Mono (HomologicalComplex.homologyMap (tensorResolutionShortComplex P S).f 0) ↔
       Function.Injective (S.f.hom.rTensor M) := by
@@ -361,8 +381,9 @@ private lemma mono_homologyMap_zero_iff (P : ProjectiveResolution M) :
       exact mono_of_mono _ (e S.X₂)
   simpa [ModuleCat.mono_iff_injective, ModuleCat.hom_whiskerRight] using hmono
 
-/-- **`Tor₁` of a cokernel**: for a short exact sequence `0 → X₁ → X₂ → X₃ → 0`, if
-`Tor₁(X₂, M)` vanishes and `X₁ ⊗ M → X₂ ⊗ M` is injective, then `Tor₁(X₃, M)` vanishes. -/
+/-- *$`\operatorname{Tor}_1` of a cokernel*: for a short exact sequence
+$`0 \to X_1 \to X_2 \to X_3 \to 0`, if $`\operatorname{Tor}_1(X_2, M)` vanishes and
+$`X_1 \otimes M \to X_2 \otimes M` is injective, then $`\operatorname{Tor}_1(X_3, M)` vanishes. -/
 theorem isZero_Tor_one_X₃ (h₂ : IsZero (((Tor (ModuleCat.{u} A) 1).obj S.X₂).obj M))
     (h₁ : Function.Injective (S.f.hom.rTensor M)) :
     IsZero (((Tor (ModuleCat.{u} A) 1).obj S.X₃).obj M) := by
@@ -373,8 +394,9 @@ theorem isZero_Tor_one_X₃ (h₂ : IsZero (((Tor (ModuleCat.{u} A) 1).obj S.X�
   have hδ : hT.δ 1 0 rfl = 0 := (hT.homology_exact₁ 1 0 rfl).mono_g_iff.1 this
   exact (hT.homology_exact₃ 1 0 rfl).isZero_X₂ (h₂.eq_of_src _ _) hδ
 
-/-- **Injectivity of a tensor product from `Tor₁` of the cokernel**: for a short exact sequence
-`0 → X₁ → X₂ → X₃ → 0`, if `Tor₁(X₃, M)` vanishes then `X₁ ⊗ M → X₂ ⊗ M` is injective. -/
+/-- *Injectivity of a tensor product from $`\operatorname{Tor}_1` of the cokernel*: for a short
+exact sequence $`0 \to X_1 \to X_2 \to X_3 \to 0`, if $`\operatorname{Tor}_1(X_3, M)` vanishes then
+$`X_1 \otimes M \to X_2 \otimes M` is injective. -/
 theorem rTensor_injective_of_isZero_Tor_one
     (h₃ : IsZero (((Tor (ModuleCat.{u} A) 1).obj S.X₃).obj M)) :
     Function.Injective (S.f.hom.rTensor M) := by
@@ -394,8 +416,9 @@ universe u
 
 variable {A : Type u} [CommRing A]
 
-/-- **`Tor` of a product**: if `Torₙ(X, M)` and `Torₙ(Y, M)` vanish then so does
-`Torₙ(X × Y, M)`, by half exactness along `0 → X → X × Y → Y → 0`. -/
+/-- *{name}`Tor` of a product*: if $`\operatorname{Tor}_n(X, M)` and $`\operatorname{Tor}_n(Y, M)`
+vanish then so does $`\operatorname{Tor}_n(X \times Y, M)`, by half exactness along
+$`0 \to X \to X \times Y \to Y \to 0`. -/
 theorem isZero_Tor_prod {X Y : ModuleCat.{u} A} (M : ModuleCat.{u} A) {n : ℕ}
     (hX : IsZero (((Tor (ModuleCat.{u} A) n).obj X).obj M))
     (hY : IsZero (((Tor (ModuleCat.{u} A) n).obj Y).obj M)) :
@@ -417,8 +440,9 @@ universe u
 
 variable {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
 
-/-- **Flat base change for the vanishing of `Tor`.** For a flat ring homomorphism `f : A →+* B`, a
-`B`-module `M` and an `A`-module `N`, `Torₙ^A(M, N)` vanishes exactly when `Torₙ^B(M, B ⊗[A] N)`
+/-- *Flat base change for the vanishing of {name}`Tor`.* For a flat ring homomorphism
+{lean}`f : A →+* B`, a {lean}`B`-module {lean}`M` and an {lean}`A`-module {lean}`N`,
+$`\operatorname{Tor}_n^A(M, N)` vanishes exactly when $`\operatorname{Tor}_n^B(M, B \otimes_{A} N)`
 vanishes. -/
 theorem isZero_Tor_restrictScalars_iff (hf : f.Flat) (M : ModuleCat.{u} B) (N : ModuleCat.{u} A)
     (n : ℕ) :
@@ -452,8 +476,9 @@ theorem isZero_Tor_restrictScalars_iff (hf : f.Flat) (M : ModuleCat.{u} B) (N : 
   rw [← hR]
   exact ⟨fun h ↦ h.of_iso e.symm, fun h ↦ h.of_iso e⟩
 
-/-- If `Torₙ^A(B, N) = 0` along `f : A →+* B`, then `Torₙ^A(P, N) = 0` for every projective
-`B`-module `P`: `P` is a retract of a free `B`-module, and restriction of scalars and `Torₙ^A(-, N)`
+/-- If $`\operatorname{Tor}_n^A(B, N) = 0` along {lean}`f : A →+* B`, then
+$`\operatorname{Tor}_n^A(P, N) = 0` for every projective {lean}`B`-module {lean}`P`: {lean}`P` is a
+retract of a free {lean}`B`-module, and restriction of scalars and $`\operatorname{Tor}_n^A(-, N)`
 preserve coproducts and retracts. -/
 theorem isZero_Tor_restrictScalars_of_projective (P : ModuleCat.{u} B) [Projective P]
     (N : ModuleCat.{u} A) (n : ℕ)
@@ -474,9 +499,10 @@ theorem isZero_Tor_restrictScalars_of_projective (P : ModuleCat.{u} B) [Projecti
       (isColimitOfPreserves (restrictScalars.{u} f) (coproductIsCoproduct _)) N fun _ ↦ h
   exact hcoprod.of_mono (r.map (restrictScalars.{u} f ⋙ (Tor (ModuleCat.{u} A) n).flip.obj N)).i
 
-/-- **Homological epimorphism criterion for `Tor`.** Let `f : A →+* B` be a ring homomorphism
-whose restriction of scalars is full, for instance a surjective homomorphism or a localization. If
-`Tor_{k+1}^A(B, B) = 0` for all `k ≤ n`, then `Tor_{n+1}^A(M, B) = 0` for every `B`-module `M`. -/
+/-- *Homological epimorphism criterion for {name}`Tor`.* Let {lean}`f : A →+* B` be a ring
+homomorphism whose restriction of scalars is full, for instance a surjective homomorphism or a
+localization. If $`\operatorname{Tor}_{k+1}^A(B, B) = 0` for all $`k \le n`, then
+$`\operatorname{Tor}_{n+1}^A(M, B) = 0` for every {lean}`B`-module {lean}`M`. -/
 theorem isZero_Tor_succ_restrictScalars [(restrictScalars.{u} f).Full] (M : ModuleCat.{u} B)
     {n : ℕ}
     (h : ∀ k ≤ n, IsZero (((Tor (ModuleCat.{u} A) (k + 1)).obj

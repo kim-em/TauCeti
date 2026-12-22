@@ -8,37 +8,40 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Free
 public import TauCeti.CategoryTheory.GrothendieckGroup.BassK1
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.AlgebraicK1
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bass's `K₁` of finitely generated projective modules is algebraic `K₁`
+# Bass's $`K_1` of finitely generated projective modules is algebraic $`K_1`
 
-Bass's presentation `TauCeti.BassK1` of the category of finitely generated projective right
-`R`-modules has a generator `[P, a]` for every automorphism `a` of such a module `P`. This file
-identifies it with the algebraic `K₁` of `R`, defined from invertible matrices. An invertible
-matrix `u` acts on the free module `Rⁿ` of columns, which gives `[Rⁿ, u]`. Conversely, `[P, a]` is
-sent to the class of the matrix of `a ⊕ 1` on any `P ⊕ Q ≅ Rⁿ`.
+Bass's presentation {name}`TauCeti.BassK1` of the category of finitely generated projective right
+$`R`-modules has a generator $`[P, a]` for every automorphism $`a` of such a module $`P`. This file
+identifies it with the algebraic $`K_1` of $`R`, defined from invertible matrices. An invertible
+matrix $`u` acts on the free module $`R^n` of columns, which gives $`[R^n, u]`. Conversely,
+$`[P, a]` is sent to the class of the matrix of $`a \oplus 1` on any $`P \oplus Q \cong R^n`.
 
 ## Main definitions
 
-* `TauCeti.FiniteProjectiveRight.bassK1Equiv R`: the isomorphism between Bass's `K₁` of finitely
-  generated projective right `R`-modules and algebraic `K₁` of `R`.
+* {forward}`TauCeti.FiniteProjectiveRight.bassK1Equiv` applied to $`R`: the isomorphism between
+  Bass's $`K_1` of finitely generated projective right $`R`-modules and algebraic $`K_1` of $`R`.
 
 ## Main results
 
-* `TauCeti.FiniteProjectiveRight.bassK1Equiv_of`: the image of `[P, a]` is the class of the
-  matrix of `a ⊕ 1` on any `P ⊕ Q ≅ R^ι`.
-* `TauCeti.FiniteProjectiveRight.bassK1Equiv_of_autFreeEquiv`: the image of `[R^ι, u]` is the
-  class of `u`.
+* {forward}`TauCeti.FiniteProjectiveRight.bassK1Equiv_of`: the image of $`[P, a]` is the class of
+  the matrix of $`a \oplus 1` on any $`P \oplus Q \cong R^{\iota}`.
+* {forward}`TauCeti.FiniteProjectiveRight.bassK1Equiv_of_autFreeEquiv`: the image of
+  $`[R^{\iota}, u]` is the class of $`u`.
 
 ## Implementation notes
 
-The class of the matrix of `a ⊕ 1` depends neither on the complement `Q` nor on the
-trivialization: conjugate matrices have the same class, and so do `a ⊕ 1` and `1 ⊕ a` on
-`(P ⊕ Q) ⊕ (P ⊕ Q')`, which are conjugate by the swap of the two copies of `P`.
+The class of the matrix of $`a \oplus 1` depends neither on the complement $`Q` nor on the
+trivialization: conjugate matrices have the same class, and so do $`a \oplus 1` and $`1 \oplus a` on
+$`(P \oplus Q) \oplus (P \oplus Q')`, which are conjugate by the swap of the two copies of $`P`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter III, Lemma 1.6
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter III, Lemma 1.6
   and Corollary 1.6.3.
 -/
 
@@ -56,15 +59,15 @@ namespace FiniteProjectiveRight
 
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-! ### Classes of trivialized automorphisms -/
+/-! # Classes of trivialized automorphisms -/
 
-/-- The class in `K₁(R)` of an automorphism `c` of an object `P` trivialized by
-`t : P ≅ free R ι`: the class of the matrix of `t⁻¹ c t`. -/
+/-- The class in $`K_1(R)` of an automorphism {lean}`c` of an object {lean}`P` trivialized by
+{lean}`t : P ≅ free R ι`: the class of the matrix of $`t^{-1} c t`. -/
 private def trivClass {P : FiniteProjectiveRight R} (t : P ≅ free R ι) (c : P ≅ P) :
     Additive (AlgebraicK1 R) :=
   .ofMul (AlgebraicK1.mkOfFintype R ι ((autFreeEquiv R ι).symm (.of (t.symm ≪≫ c ≪≫ t))))
 
-/-- The class of an automorphism that becomes the matrix `u` in the trivialization. -/
+/-- The class of an automorphism that becomes the matrix {lean}`u` in the trivialization. -/
 private theorem trivClass_eq_of_eq {P : FiniteProjectiveRight R} (t : P ≅ free R ι) (c : P ≅ P)
     (u : GL ι R) (h : t.symm ≪≫ c ≪≫ t = (autFreeEquiv R ι u).asIso) :
     trivClass t c = .ofMul (AlgebraicK1.mkOfFintype R ι u) := by
@@ -93,7 +96,8 @@ private theorem trivClass_conj {P : FiniteProjectiveRight R} (t : P ≅ free R �
   rw [trivClass_trans, trivClass_trans, add_left_comm, ← trivClass_trans t g.symm g,
     Iso.symm_self_id, trivClass_refl, add_zero]
 
-/-- Precomposing the trivialization with an isomorphism `M` transports automorphisms along `M`. -/
+/-- Precomposing the trivialization with an isomorphism {lean}`M` transports automorphisms along
+{lean}`M`. -/
 private theorem trivClass_trans_left {P Q : FiniteProjectiveRight R} (M : Q ≅ P)
     (t : P ≅ free R ι) (c : Q ≅ Q) :
     trivClass (M ≪≫ t) c = trivClass t (M.symm ≪≫ c ≪≫ M) := by
@@ -117,8 +121,9 @@ private theorem trivClass_biprod {P Q : FiniteProjectiveRight R} (t : P ≅ free
     rw [← Category.assoc, ← Category.assoc, cancel_mono]
     apply biprod.hom_ext' <;> apply biprod.hom_ext <;> simp
 
-/-- **Independence of the complement and of the trivialization.** The class of `a ⊕ 1` is the
-same for any two complements `Y₁`, `Y₂` and trivializations of `X ⊞ Y₁` and `X ⊞ Y₂`. -/
+/-- *Independence of the complement and of the trivialization.* The class of $`a \oplus 1` is the
+same for any two complements {lean}`Y₁`, {lean}`Y₂` and trivializations of {lean}`X ⊞ Y₁` and
+{lean}`X ⊞ Y₂`. -/
 private theorem trivClass_mapIso_refl {X Y₁ Y₂ : FiniteProjectiveRight R}
     (t₁ : X ⊞ Y₁ ≅ free R ι) (t₂ : X ⊞ Y₂ ≅ free R κ) (a : X ≅ X) :
     trivClass t₁ (biprod.mapIso a (Iso.refl Y₁)) =
@@ -138,15 +143,15 @@ private theorem trivClass_mapIso_refl {X Y₁ Y₂ : FiniteProjectiveRight R}
   rw [trivClass_refl, zero_add, ← hσ, trivClass_conj] at h₂
   rw [← h₁, h₂]
 
-/-! ### The comparison isomorphism -/
+/-! # The comparison isomorphism -/
 
-/-- The class in `K₁(R)` of an automorphism `a` of `X`: the class of `a ⊕ 1` on a chosen
-`X ⊕ Y ≅ Rⁿ`. -/
+/-- The class in $`K_1(R)` of an automorphism {lean}`a` of {lean}`X`: the class of $`a \oplus 1` on
+a chosen $`X \oplus Y \cong R^n`. -/
 private def bassClass {X : FiniteProjectiveRight R} (a : X ≅ X) : Additive (AlgebraicK1 R) :=
   trivClass (exists_biprod_iso_free X).choose_spec.choose_spec.some
     (biprod.mapIso a (Iso.refl (exists_biprod_iso_free X).choose))
 
-/-- `bassClass a` is the class of `a ⊕ 1` on any `X ⊕ Y ≅ R^ι`. -/
+/-- {lean}`bassClass a` is the class of $`a \oplus 1` on any $`X \oplus Y \cong R^{\iota}`. -/
 private theorem bassClass_eq {X Y : FiniteProjectiveRight R} (t : X ⊞ Y ≅ free R ι)
     (a : X ≅ X) : bassClass a = trivClass t (biprod.mapIso a (Iso.refl Y)) := by
   rw [bassClass]
@@ -181,12 +186,12 @@ private theorem bassClass_mapIso {X X' : FiniteProjectiveRight R} (a : X ≅ X) 
     apply biprod.hom_ext <;> simp
 
 variable (R) in
-/-- The comparison map from Bass's `K₁` to algebraic `K₁`. -/
+/-- The comparison map from Bass's $`K_1` to algebraic $`K_1`. -/
 private def ofBassK1 : BassK1 (FiniteProjectiveRight R) →+ Additive (AlgebraicK1 R) :=
   BassK1.lift bassClass bassClass_congr bassClass_trans bassClass_mapIso
 
 variable (R) in
-/-- The comparison map from algebraic `K₁` to Bass's `K₁`: an invertible matrix acts on the free
+/-- The comparison map from algebraic $`K_1` to Bass's $`K_1`: an invertible matrix acts on the free
 module of columns. -/
 private def toBassK1 : AlgebraicK1 R →* Multiplicative (BassK1 (FiniteProjectiveRight R)) :=
   AlgebraicK1.lift
@@ -209,9 +214,10 @@ private theorem ofBassK1_of_autFreeEquiv (u : GL ι R) :
   exact trivClass_eq_of_eq _ _ _ (by simp)
 
 variable (R) in
-/-- **Bass's `K₁` of finitely generated projective right modules is algebraic `K₁`.** The class
-`[Rⁿ, u]` of an invertible matrix acting on columns is sent to the class of `u`, and the class of
-any automorphism `a` of `X` to the class of the matrix of `a ⊕ 1` on any `X ⊕ Y ≅ Rⁿ`. -/
+/-- *Bass's $`K_1` of finitely generated projective right modules is algebraic $`K_1`.* The class
+$`[R^n, u]` of an invertible matrix acting on columns is sent to the class of $`u`, and the class of
+any automorphism $`a` of $`X` to the class of the matrix of $`a \oplus 1` on any
+$`X \oplus Y \cong R^n`. -/
 def bassK1Equiv : BassK1 (FiniteProjectiveRight R) ≃+ Additive (AlgebraicK1 R) where
   toFun := ofBassK1 R
   invFun x := (toBassK1 R x.toMul).toAdd
@@ -232,8 +238,9 @@ private theorem bassK1Equiv_apply (x : BassK1 (FiniteProjectiveRight R)) :
     bassK1Equiv R x = ofBassK1 R x :=
   (rfl)
 
-/-- **Independence of the complement, the trivialization and the stabilization.** The class of an
-automorphism `a` of `X` is sent to the class of the matrix of `a ⊕ 1` on any `X ⊕ Y ≅ R^ι`. -/
+/-- *Independence of the complement, the trivialization and the stabilization.* The class of an
+automorphism {lean}`a` of {lean}`X` is sent to the class of the matrix of $`a \oplus 1` on any
+$`X \oplus Y \cong R^{\iota}`. -/
 theorem bassK1Equiv_of {X Y : FiniteProjectiveRight R} (t : X ⊞ Y ≅ free R ι) (a : X ≅ X) :
     bassK1Equiv R (BassK1.of a) = .ofMul (AlgebraicK1.mkOfFintype R ι
       ((autFreeEquiv R ι).symm (.of (t.symm ≪≫ biprod.mapIso a (Iso.refl Y) ≪≫ t)))) := by
@@ -247,14 +254,15 @@ theorem bassK1Equiv_of_autFreeEquiv (u : GL ι R) :
       .ofMul (AlgebraicK1.mkOfFintype R ι u) := by
   rw [bassK1Equiv_apply, ofBassK1_of_autFreeEquiv]
 
-/-- The class of an invertible matrix `u` comes from the class `[R^ι, u]`. -/
+/-- The class of an invertible matrix {lean}`u` comes from the class $`[R^{\iota}, u]`. -/
 @[simp]
 theorem bassK1Equiv_symm_ofMul_mkOfFintype (u : GL ι R) :
     (bassK1Equiv R).symm (.ofMul (AlgebraicK1.mkOfFintype R ι u)) =
       BassK1.of (autFreeEquiv R ι u).asIso :=
   (bassK1Equiv R).symm_apply_eq.2 (bassK1Equiv_of_autFreeEquiv u).symm
 
-/-- The class of an invertible matrix `u` of size `n` comes from the class `[Rⁿ, u]`. -/
+/-- The class of an invertible matrix {lean}`u` of size {lean}`n` comes from the class $`[R^n, u]`.
+-/
 @[simp]
 theorem bassK1Equiv_symm_ofMul_mk {n : ℕ} (u : GL (Fin n) R) :
     (bassK1Equiv R).symm (.ofMul (AlgebraicK1.mk R n u)) =

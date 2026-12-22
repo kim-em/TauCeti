@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.LinearAlgebra.Finsupp.LSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely supported functions as a functor on modules
 
-For a type `α`, the functor `TauCeti.ModuleCat.finsuppFunctor R α` sends an `R`-module `M` to the
-module `α →₀ M` of finitely supported functions from `α` to `M`. It is left adjoint to the functor
-that sends `N` to the module `α → N` of all functions, so it preserves all colimits.
+For a type $`\alpha`, the functor {forward_lean}`TauCeti.ModuleCat.finsuppFunctor R α` sends an
+$`R`-module $`M` to the module $`\alpha \to_0 M` of finitely supported functions from $`\alpha` to
+$`M`. It is left adjoint to the functor that sends $`N` to the module $`\alpha \to N` of all
+functions, so it preserves all colimits.
 
 ## Main definitions and results
 
-* `TauCeti.ModuleCat.finsuppFunctor`: the functor `M ↦ (α →₀ M)`.
-* `TauCeti.ModuleCat.isLeftAdjoint_finsuppFunctor`: this functor is a left adjoint.
-* `TauCeti.ModuleCat.finsuppFunctor_preservesColimitsOfSize`: this functor preserves colimits of
-  every size.
+* {forward}`TauCeti.ModuleCat.finsuppFunctor`: the functor $`M \mapsto (\alpha \to_0 M)`.
+* {forward}`TauCeti.ModuleCat.isLeftAdjoint_finsuppFunctor`: this functor is a left adjoint.
+* {forward}`TauCeti.ModuleCat.finsuppFunctor_preservesColimitsOfSize`: this functor preserves
+  colimits of every size.
 -/
 
 public section
@@ -38,8 +42,8 @@ open _root_.ModuleCat
 
 variable (R : Type u) [Ring R] (α : Type v)
 
-/-- The functor that sends a module `M` to the module `α →₀ M` of finitely supported functions from
-`α` to `M`. A linear map acts on the values. -/
+/-- The functor that sends a module $`M` to the module $`\alpha \to_0 M` of finitely supported
+functions from {lean}`α` to $`M`. A linear map acts on the values. -/
 @[expose, simps]
 def finsuppFunctor : ModuleCat.{v} R ⥤ ModuleCat.{v} R where
   obj M := of R (α →₀ M)
@@ -47,8 +51,8 @@ def finsuppFunctor : ModuleCat.{v} R ⥤ ModuleCat.{v} R where
   map_id _ := hom_ext Finsupp.mapRange.linearMap_id
   map_comp f g := hom_ext (Finsupp.mapRange.linearMap_comp g.hom f.hom)
 
-/-- The functor `M ↦ (α →₀ M)` is left adjoint to `N ↦ (α → N)`: a linear map `(α →₀ M) → N` is a
-family of linear maps `M → N`, indexed by `α`. -/
+/-- The functor $`M \mapsto (\alpha \to_0 M)` is left adjoint to $`N \mapsto (\alpha \to N)`: a
+linear map $`(\alpha \to_0 M) \to N` is a family of linear maps $`M \to N`, indexed by {lean}`α`. -/
 instance isLeftAdjoint_finsuppFunctor : (finsuppFunctor.{v} R α).IsLeftAdjoint :=
   -- The module `(finsuppFunctor R α).obj M` is `α →₀ M` by definition. The three proofs below are
   -- statements about `Finsupp.single a x`, and they use this.

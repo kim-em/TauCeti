@@ -10,22 +10,28 @@ public import TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Basic
 public import TauCeti.RingTheory.MatlisDuality.Basic
 
 import TauCeti.CategoryTheory.Preadditive.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivization and the Matlis dual
 
-Let `M` be a module over an `R`-algebra `A`, with endomorphism ring `Γ = Module.End A M`. If the
-dual `D_R A` of the right regular module lies in the additive closure `add M` in `ModuleCat A`, then
-the dual `D_R M` is a finitely generated projective right `Γ`-module
-(`ModuleCat.finite_projective_end_op_matlisDual_of_additiveClosure`). By projectivization
-(`TauCeti.finiteProjectiveModules_preadditiveCoyonedaObj_obj`) `Hom_A(M, D_R A)` is a finitely
-generated projective right `Γ`-module, and the Hom-tensor adjunction
-(`TauCeti.MatlisDual.equivLinearMapDualRegular`) identifies it with `D_R M`.
+Let $`M` be a module over an $`R`-algebra $`A`, with endomorphism ring
+$`\Gamma = \operatorname{End}_A(M)`. If the dual $`D_R A` of the right regular module lies in the
+additive closure $`\operatorname{add}(M)` in {name}`ModuleCat` $`A`, then the dual $`D_R M` is a
+finitely generated projective right $`\Gamma`-module
+({forward}`ModuleCat.finite_projective_end_op_matlisDual_of_additiveClosure`). By projectivization
+({name}`TauCeti.finiteProjectiveModules_preadditiveCoyonedaObj_obj`)
+$`\operatorname{Hom}_A(M, D_R A)` is a finitely generated projective right $`\Gamma`-module, and the
+Hom-tensor adjunction ({name}`TauCeti.MatlisDual.equivLinearMapDualRegular`) identifies it with
+$`D_R M`.
 
 ## Main results
 
-* `ModuleCat.finite_projective_end_op_matlisDual_of_additiveClosure`: if `D_R A` lies in `add M`,
-  then `D_R M` is a finitely generated projective right module over `Module.End A M`.
+* {forward}`ModuleCat.finite_projective_end_op_matlisDual_of_additiveClosure`: if $`D_R A` lies in
+  $`\operatorname{add}(M)`, then $`D_R M` is a finitely generated projective right module over
+  $`\operatorname{End}_A(M)`.
 -/
 
 public section
@@ -38,9 +44,10 @@ universe w
 
 attribute [local instance] RingHomInvPair.of_ringEquiv
 
-/-- **Duals of `add M` and projectivization**: if an object `X` of `add M` has as underlying module
-the dual `D_R A` of the right regular module, then the dual `D_R M` is a finitely generated
-projective right module over `Γ = Module.End A M`, that is a left module over `Γᵐᵒᵖ`. -/
+/-- *Duals of $`\operatorname{add}(M)` and projectivization*: if an object {lean}`X` of
+$`\operatorname{add}(M)` has as underlying module the dual $`D_R A` of the right regular module,
+then the dual $`D_R M` is a finitely generated projective right module over
+$`\Gamma = \operatorname{End}_A(M)`, that is a left module over $`\Gamma^{mop}`. -/
 theorem _root_.ModuleCat.finite_projective_end_op_matlisDual_of_additiveClosure {R : Type*}
     [CommRing R] {E : Type*} [AddCommGroup E] [Module R E] {A : Type*} [Ring A] [Algebra R A]
     (M : ModuleCat.{w} A) [Module R M] [IsScalarTower R A M] {X : ModuleCat.{w} A}

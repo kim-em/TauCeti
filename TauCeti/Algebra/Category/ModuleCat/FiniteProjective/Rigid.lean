@@ -8,31 +8,37 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Dualizable
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective modules form a rigid category
 
-Over a commutative ring `R`, every finite projective module `M` forms an exact pairing in
-`ModuleCat R` with its algebraic dual `Module.Dual R M` (`ModuleCat.exactPairingDual`), and that
-dual is again finite projective. Since the full subcategory of finite projective modules has the
-tensor product, unit and morphisms of `ModuleCat R`, this pairing restricts to it: the right dual
-of `M` is `TauCeti.FiniteProjectiveModules.dual R M`, with evaluation `f ⊗ m ↦ f m`. Through the
-braiding it is also a left dual, so the symmetric monoidal category of finite projective modules
-is rigid.
+Over a commutative ring $`R`, every finite projective module $`M` forms an exact pairing in
+{name}`ModuleCat` over $`R` with its algebraic dual {name}`Module.Dual` of $`M` over $`R`
+({name}`ModuleCat.exactPairingDual`), and that dual is again finite projective. Since the full
+subcategory of finite projective modules has the tensor product, unit and morphisms of
+{name}`ModuleCat` over $`R`, this pairing restricts to it: the right dual of $`M` is
+{forward}`TauCeti.FiniteProjectiveModules.dual` applied to $`R` and $`M`, with evaluation
+$`f \otimes m \mapsto f m`. Through the braiding it is also a left dual, so the symmetric monoidal
+category of finite projective modules is rigid.
 
-Being symmetric and rigid, the category of finite projective modules carries the canonical
-pivotal and spherical structures (`TauCeti.symmetricPivotalCategory`,
-`TauCeti.symmetricSphericalCategory`), and so categorical traces and dimensions. These are
-computed in `TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Trace`.
+Being symmetric and rigid, the category of finite projective modules carries the canonical pivotal
+and spherical structures
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Pivotal.Symmetric")}`TauCeti.symmetricPivotalCategory`,
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Pivotal.Symmetric")}`TauCeti.symmetricSphericalCategory`),
+and so categorical traces and dimensions. These are computed in
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Trace`.
 
 ## Main declarations
 
-* `TauCeti.FiniteProjectiveModules.exactPairing`: the exact pairing of `M` with its algebraic
-  dual, with evaluation and coevaluation those of `ModuleCat.exactPairingDual`
-  (`TauCeti.FiniteProjectiveModules.evaluation_hom`,
-  `TauCeti.FiniteProjectiveModules.coevaluation_hom`).
-* `TauCeti.FiniteProjectiveModules.rigidCategory`: the category of finite projective modules is
-  rigid, with right and left dual of `M` its algebraic dual.
+* {forward}`TauCeti.FiniteProjectiveModules.exactPairing`: the exact pairing of $`M` with its
+  algebraic dual, with evaluation and coevaluation those of {name}`ModuleCat.exactPairingDual`
+  ({forward}`TauCeti.FiniteProjectiveModules.evaluation_hom`,
+  {forward}`TauCeti.FiniteProjectiveModules.coevaluation_hom`).
+* {forward}`TauCeti.FiniteProjectiveModules.rigidCategory`: the category of finite projective
+  modules is rigid, with right and left dual of $`M` its algebraic dual.
 -/
 
 public section
@@ -46,8 +52,8 @@ universe u
 variable (R : Type u) [CommRing R]
 
 /-- A finite projective module and its algebraic dual form an exact pairing in the category of
-finite projective modules: the exact pairing `ModuleCat.exactPairingDual` of `ModuleCat R`,
-restricted to the full subcategory. -/
+finite projective modules: the exact pairing {name}`ModuleCat.exactPairingDual` of
+{lean}`ModuleCat R`, restricted to the full subcategory. -/
 noncomputable instance exactPairing (M : (finiteProjectiveModules R).FullSubcategory) :
     ExactPairing M (dual R M) :=
   letI : ExactPairing ((finiteProjectiveModules R).ι.obj M)
@@ -90,14 +96,14 @@ theorem leftDual_eq (M : (finiteProjectiveModules R).FullSubcategory) :
   (rfl)
 
 /-- The evaluation of a finite projective module with its right dual is the evaluation
-`f ⊗ m ↦ f m` of the algebraic dual in `ModuleCat R`. -/
+$`f \otimes m \mapsto f m` of the algebraic dual in {lean}`ModuleCat R`. -/
 @[simp]
 theorem evaluation_hom (M : (finiteProjectiveModules R).FullSubcategory) :
     (ε_ M Mᘁ).hom = ε_ M.obj (ModuleCat.of R (Module.Dual R M.obj)) :=
   (rfl)
 
 /-- The coevaluation of a finite projective module with its right dual is the coevaluation of the
-algebraic dual in `ModuleCat R`. -/
+algebraic dual in {lean}`ModuleCat R`. -/
 @[simp]
 theorem coevaluation_hom (M : (finiteProjectiveModules R).FullSubcategory) :
     (η_ M Mᘁ).hom = η_ M.obj (ModuleCat.of R (Module.Dual R M.obj)) :=

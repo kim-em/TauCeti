@@ -9,30 +9,34 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction
 public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Comp
 public import TauCeti.CategoryTheory.Monoidal.Functor
 public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composition and unit isomorphisms of extension of scalars are monoidal
 
-For morphisms of commutative rings `f₁₂ : R₁ →+* R₂` and `f₂₃ : R₂ →+* R₃`, Mathlib's
-`ModuleCat.extendScalarsComp f₁₂ f₂₃` identifies extension of scalars along `f₂₃.comp f₁₂` with
-the composite of the two extensions of scalars. This file shows that it is a monoidal natural
-isomorphism for the monoidal structures of `ModuleCat.extendScalars`
-(`Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction`). Its conjugate along the
+For morphisms of commutative rings $`f_{12} \colon R_1 \to R_2` and $`f_{23} \colon R_2 \to R_3`,
+Mathlib's {name}`ModuleCat.extendScalarsComp`, applied to $`f_{12}` and $`f_{23}`, identifies
+extension of scalars along $`f_{23} \circ f_{12}` with the composite of the two extensions of
+scalars. This file shows that it is a monoidal natural isomorphism for the monoidal structures
+of {name}`ModuleCat.extendScalars`
+({module}`Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction`). Its conjugate along the
 extension–restriction adjunctions is the composition isomorphism of restriction of scalars
-(`ModuleCat.conjugateEquiv_extendScalarsComp_hom`), which is monoidal for the induced lax
-monoidal structures; the oplax tensor comparisons, inverse to the tensor comparisons, transfer
-along conjugation (`CategoryTheory.Adjunction.app_tensor_comp_δ_of_conjugateEquiv`).
+({name}`ModuleCat.conjugateEquiv_extendScalarsComp_hom`), which is monoidal for the induced lax
+monoidal structures; the oplax tensor comparisons, inverse to the tensor comparisons, transfer along
+conjugation ({name}`CategoryTheory.Adjunction.app_tensor_comp_δ_of_conjugateEquiv`).
 
-The same holds for the variant `ModuleCat.extendScalarsComp'` along a ring morphism only
+The same holds for the variant {name}`ModuleCat.extendScalarsComp'` along a ring morphism only
 propositionally equal to a composite, and hence for the comparison isomorphisms
-`CategoryTheory.Functor.scalarExtensionCompIso` and
-`CategoryTheory.Functor.scalarExtensionIsoOfIso` of scalar extensions of lax monoidal
-module-valued functors (`TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Comp`). In terms of the
-comonoidal maps `δ`, this is `ModuleCat.δ_extendScalarsComp'_hom_app`.
+{name}`CategoryTheory.Functor.scalarExtensionCompIso` and
+{name}`CategoryTheory.Functor.scalarExtensionIsoOfIso` of scalar extensions of lax monoidal
+module-valued functors ({module}`TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Comp`). In terms
+of the comonoidal maps $`\delta`, this is {forward}`ModuleCat.δ_extendScalarsComp'_hom_app`.
 
-The unitor `ModuleCat.extendScalarsId'`, identifying extension of scalars along a ring morphism
-propositionally equal to the identity with the identity functor, is also a monoidal natural
-isomorphism, with the `δ`-form `ModuleCat.δ_extendScalarsId'_hom_app`.
+The unitor {name}`ModuleCat.extendScalarsId'`, identifying extension of scalars along a ring
+morphism propositionally equal to the identity with the identity functor, is also a monoidal natural
+isomorphism, with the $`\delta`-form {forward}`ModuleCat.δ_extendScalarsId'_hom_app`.
 -/
 
 public section
@@ -74,14 +78,14 @@ instance : NatTrans.IsMonoidal (extendScalarsComp.{u} f₁₂ f₂₃).hom :=
         (conjugateEquiv_extendScalarsComp_hom f₁₂ f₂₃),
       Functor.Monoidal.μ_δ_assoc, Functor.Monoidal.μ_δ, Category.comp_id]
 
-/-- `extendScalarsComp'` is a monoidal natural isomorphism. -/
+/-- {name}`extendScalarsComp'` is a monoidal natural isomorphism. -/
 instance : NatTrans.IsMonoidal (extendScalarsComp' f₁₂ f₂₃ f₁₃ h).hom := by
   subst h
   rw [extendScalarsComp'_rfl]
   infer_instance
 
-/-- `extendScalarsComp'` commutes with the comonoidal structure maps `δ` of extension of scalars:
-this is its monoidality, in terms of `δ`. -/
+/-- {name}`extendScalarsComp'` commutes with the comonoidal structure maps {name}`δ` of extension of
+scalars: this is its monoidality, in terms of {name}`δ`. -/
 @[reassoc]
 theorem δ_extendScalarsComp'_hom_app (M N : ModuleCat.{u} R₁) :
     δ (extendScalars.{u, u, u} f₁₃) M N ≫
@@ -92,7 +96,7 @@ theorem δ_extendScalarsComp'_hom_app (M N : ModuleCat.{u} R₁) :
           δ (extendScalars f₂₃) ((extendScalars f₁₂).obj M) ((extendScalars f₁₂).obj N) := by
   rw [NatTrans.IsMonoidal.δ_comp_tensorHom_app, Functor.OplaxMonoidal.comp_δ]
 
-/-- The unitor `extendScalarsId'` is a monoidal natural isomorphism. -/
+/-- The unitor {name}`extendScalarsId'` is a monoidal natural isomorphism. -/
 instance {R : Type u} [CommRing R] {f : R →+* R} (hf : f = RingHom.id R) :
     NatTrans.IsMonoidal (extendScalarsId'.{u} hf).hom := by
   subst hf
@@ -115,8 +119,8 @@ instance {R : Type u} [CommRing R] {f : R →+* R} (hf : f = RingHom.id R) :
     | add t t' ht ht' =>
       erw [TensorProduct.tmul_add, map_add, map_add, ht, ht']
 
-/-- The unitor `extendScalarsId'` commutes with the comonoidal structure maps `δ` of extension of
-scalars. -/
+/-- The unitor {name}`extendScalarsId'` commutes with the comonoidal structure maps {name}`δ` of
+extension of scalars. -/
 @[reassoc]
 theorem δ_extendScalarsId'_hom_app {R : Type u} [CommRing R] {f : R →+* R}
     (hf : f = RingHom.id R) (M N : ModuleCat.{u} R) :
@@ -132,14 +136,14 @@ namespace CategoryTheory.Functor
 
 variable {K : Type u} [CommRing K] {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
-/-- `scalarExtensionCompIso` is a monoidal natural isomorphism. -/
+/-- {name}`scalarExtensionCompIso` is a monoidal natural isomorphism. -/
 instance (ω : C ⥤ ModuleCat.{u} K) [ω.LaxMonoidal] {R S : Type u} [CommRing R] [Algebra K R]
     [CommRing S] [Algebra K S] (f : R →ₐ[K] S) :
     NatTrans.IsMonoidal (ω.scalarExtensionCompIso f).hom := by
   rw [scalarExtensionCompIso_hom]
   infer_instance
 
-/-- `scalarExtensionIsoOfIso` is a monoidal natural isomorphism. -/
+/-- {name}`scalarExtensionIsoOfIso` is a monoidal natural isomorphism. -/
 instance {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D] (F : C ⥤ D) [F.LaxMonoidal]
     {ω : C ⥤ ModuleCat.{u} K} [ω.LaxMonoidal] {ω' : D ⥤ ModuleCat.{u} K} [ω'.LaxMonoidal]
     (ι : F ⋙ ω' ≅ ω) [NatTrans.IsMonoidal ι.hom] (R : Type u) [CommRing R] [Algebra K R] :
